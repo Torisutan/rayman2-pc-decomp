@@ -15,9 +15,9 @@ The source holds 3267 C functions (`Rayman2.exe/status.json`): where the linker 
 | GAM | 772 | 720 |
 | AI | 702 | 672 |
 | SND | 417 | 405 |
-| GLI | 326 | 237 |
+| GLI | 327 | 238 |
 | MEC | 117 | 93 |
-| MMG | 95 | 55 |
+| MMG | 94 | 54 |
 | IPT | 85 | 73 |
 | GEO | 82 | 73 |
 | SAI | 68 | 65 |
