@@ -40,6 +40,9 @@
 #include "GMT/GmtFunct.h"
 #include "SCT/Sector.h"
 #include "MTH/MTH_xNeg.h"
+#if defined(RAYMAN2_LANGUAGE_ONCE)
+#include "GAM/GAM_langonce.h"
+#endif
 
 extern void __cdecl fn_vInitActionTable(AI_tdstIntelligence *p_stIntelligence);
 
@@ -2412,6 +2415,9 @@ AI_tdstNodeInterpret *__cdecl fn_p_stStringProc(
         AI_M_pfn_fn_vWriteProfileString(
             "RAYMAN2", "Language",
             ((tdstLanguageStructure *)GAM_g_stEngineStructure.p_stLanguageTable)[stParam.uParam.ucValue].szLanguageCode);
+#ifdef RAYMAN2_LANGUAGE_ONCE
+        GAM_fn_vLanguageChosen();
+#endif
         break;
 
     case 0xef:
