@@ -2,6 +2,9 @@
 #include "HIE/HIE_types.h"
 #include "GAM/GAM_globals.h"
 #include "GAM/GAM_pc.h"
+#if defined(RAYMAN2_USER_FOLDER)
+#include "GAM/GAM_userdir.h"
+#endif
 #include "ERM/CpaError.h"
 #include "TMR/TMR.h"
 #include "GLI/Camera.h"
