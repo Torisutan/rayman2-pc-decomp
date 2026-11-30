@@ -12,20 +12,20 @@ The source holds 3267 C functions (`Rayman2.exe/status.json`): where the linker 
 
 | Module | Functions | Byte-exact |
 |---|---:|---:|
-| GAM | 775 | 722 |
+| GAM | 772 | 720 |
 | AI | 702 | 672 |
 | SND | 417 | 405 |
-| GLI | 324 | 238 |
+| GLI | 325 | 239 |
 | MEC | 117 | 93 |
 | MMG | 94 | 54 |
-| IPT | 85 | 73 |
+| IPT | 85 | 72 |
 | GEO | 82 | 73 |
 | SAI | 68 | 65 |
 | HIE | 66 | 48 |
 | AGO | 52 | 26 |
 | FIL | 46 | 33 |
 | INO | 45 | 30 |
-| MGT | 34 | 23 |
+| MGT | 35 | 24 |
 | POS | 30 | 30 |
 | INT | 29 | 23 |
 | SCT | 29 | 23 |
@@ -33,7 +33,7 @@ The source holds 3267 C functions (`Rayman2.exe/status.json`): where the linker 
 | GMT | 17 | 16 |
 | TMR | 17 | 15 |
 | MOR | 15 | 8 |
-| PRT | 9 | 6 |
+| PRT | 10 | 7 |
 | ERM | 8 | 8 |
 | RND | 7 | 7 |
 | MTH | 4 | 3 |
