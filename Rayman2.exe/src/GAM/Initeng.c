@@ -22,6 +22,9 @@
 #if defined(RAYMAN2_ADVANCED_SETTINGS)
 #include "GAM/GAM_advset.h"
 #endif
+#if defined(RAYMAN2_DREAMCAST_LEVELS)
+#include "GAM/Specif/DCLoad.h"
+#endif
 #include "HIE/HIE_types.h"
 
 #include "POS/POS_types.h"
@@ -368,6 +371,9 @@ void __cdecl GAM_pc_fn_vLoadFixStreams(void)
     SNA_pc_vReadAndRelocateSnd(szFixGptPath);
     if (FUN_00418960() != 0)
         gam_fix_rekey_reloc_table();
+#ifdef RAYMAN2_DREAMCAST_LEVELS
+    fn_vDCLoadFix();
+#endif
 }
 void fn_vInitGameLoop(void)
 {
@@ -1056,6 +1062,9 @@ void fn_vInitLevelLoop(void)
 
         if (FUN_00418960() != 0)
             gam_drm_rekey_reloc_table();
+#ifdef RAYMAN2_DREAMCAST_LEVELS
+        fn_vDCLoadLevel();
+#endif
 
         FUN_0044f4d0(4);
         GAM_pc_fn_vReseedLoadTables();
