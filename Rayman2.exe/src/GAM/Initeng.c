@@ -123,11 +123,6 @@ extern void __cdecl FUN_00423610(const char *name);
 #define GAM_g_stMainCharacterPosition (GAM_g_stEngineStructure.stMainCharacterPosition)
 #define GAM_g_stMainCameraPosition    (GAM_g_stEngineStructure.stMainCameraPosition)
 
-#define GAM_g_hCameraList_hLastElement       (GAM_g_stEngineStructure.hCameraList_hLastElementDyn)
-#define GAM_g_hCameraList_lNumberOfElements  (GAM_g_stEngineStructure.hCameraList_lNumberOfElementsDyn)
-#define GAM_g_hAlwaysActive_hLastElement       (GAM_g_stEngineStructure.hAlwaysActiveCharactersList_hLastElementDyn)
-#define GAM_g_hAlwaysActive_lNumberOfElements  (GAM_g_stEngineStructure.hAlwaysActiveCharactersList_lNumberOfElementsDyn)
-
 /* 0x4543c0 */
 extern unsigned char fn_bLoadCurrentGameOptions(void);
 
@@ -550,14 +545,10 @@ void fn_vFirstInitEngine(void)
     GAM_g_stEngineStructure.hDrawSem = fn_hGetDrawSemaphore();
     GAM_g_stEngineStructure.eInputMode = 0;
     GAM_g_stEngineStructure.eDisplayFixMode = 0xff;
-    *(unsigned int *)&CAM_g_hCameraListHead = 0;
-    GAM_g_hCameraList_hLastElement = 0;
-    GAM_g_hCameraList_lNumberOfElements = 0;
+	LST2_M_DynamicInitAnchor(&GAM_g_stEngineStructure.hCameraList);
     GAM_pc_g_hMainCharacterSO = 0;
     *(unsigned int *)&AI_g_p_stMainActor = 0;
-    *(unsigned int *)&GAM_g_hFirstAlwaysActiveCharNode = 0;
-    GAM_g_hAlwaysActive_hLastElement = 0;
-    GAM_g_hAlwaysActive_lNumberOfElements = 0;
+	LST2_M_DynamicInitAnchor(&GAM_g_stEngineStructure.hAlwaysActiveCharactersList);
     AI_GES_ucPreviousLevel = 0;
     AI_GES_ucExitIdToQuitPrevLevel = 0;
     GAM_g_ucLevelGlobalCounter = 0;
@@ -1037,9 +1028,7 @@ void fn_vInitLevelLoop(void)
         GAM_pc_g_hMapMusicSound = (int)SNA_ulReadAndRelocateLong();
         GAM_pc_g_hMapMusicSound = (int)SND_fn_pGetBinEvent((unsigned long)GAM_pc_g_hMapMusicSound);
         SNA_vCloseGptFile();
-        *(unsigned int *)&CAM_g_hCameraListHead = 0;
-        GAM_g_stEngineStructure.hCameraList_hLastElementDyn = NULL;
-        GAM_g_stEngineStructure.hCameraList_lNumberOfElementsDyn = 0;
+        LST2_M_DynamicInitAnchor(&GAM_g_stEngineStructure.hCameraList);
 
         SNA_g_ucNextRelocationTableToLoad = (unsigned char)cTableId;
         SNA_pc_g_ucNextRelocationTableKind = 3;
@@ -1159,14 +1148,10 @@ void fn_vDesInitLevelLoop(void)
     GAM_g_ul4a6ac8 = 0;
     fn_vRemoveAllMicros();
     GAM_pc_fn_vFreeLevelMemoryUseFix();
-    *(unsigned int *)&CAM_g_hCameraListHead = 0;
-    GAM_g_hCameraList_hLastElement = 0;
-    GAM_g_hCameraList_lNumberOfElements = 0;
+	LST2_M_DynamicInitAnchor(&GAM_g_stEngineStructure.hCameraList);
     GAM_pc_g_hMainCharacterSO = 0;
     *(unsigned int *)&AI_g_p_stMainActor = 0;
-    *(unsigned int *)&GAM_g_hFirstAlwaysActiveCharNode = 0;
-    GAM_g_hAlwaysActive_hLastElement = 0;
-    GAM_g_hAlwaysActive_lNumberOfElements = 0;
+	LST2_M_DynamicInitAnchor(&GAM_g_stEngineStructure.hAlwaysActiveCharactersList);
     fn_vReputGameViewportCamera();
 }
 extern void __cdecl Mmg_fn_vStopMmgModule(void);
