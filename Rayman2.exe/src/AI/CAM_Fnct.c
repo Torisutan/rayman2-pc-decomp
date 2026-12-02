@@ -27,8 +27,6 @@ extern void __cdecl fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum, 
 /* 0x0040B830 */
 extern HIE_tdstSuperObject *__cdecl CAM_fn_hGetActiveCamera(long _lViewportNumber);
 #define AI_CAM_M_pfn_hGetActiveCamera        ((void *(__cdecl *)(long))&CAM_fn_hGetActiveCamera)
-extern void *__cdecl fn_h_SectInfoGetCurrentSector(void *h_SectInfo);   /* 0x00419B90 */
-#define AI_CAM_M_pfn_hSectInfoGetCurrentSector fn_h_SectInfoGetCurrentSector
 /* 0x0044C2D0 */
 extern char __cdecl fn_cGetSectorCameraType(void *_hSprObjSector);
 #define AI_CAM_M_pfn_cGetSectorCameraType    ((char  (__cdecl *)(void *))&fn_cGetSectorCameraType)

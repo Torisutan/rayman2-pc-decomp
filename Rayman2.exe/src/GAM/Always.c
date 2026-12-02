@@ -32,7 +32,7 @@ extern int __cdecl SECT_fn_bIsInBorderBox(MTH3D_tdstVector *_p_stPosition, void 
 extern HIE_tdstSuperObject *__cdecl SECT_fn_hResearchInWhatSectorIAm(HIE_tdstSuperObject *SECT_hFatherSector, MTH3D_tdstVector *p_stAbsolutePosition);
 #define ALW_M_pfn_SECT_fn_hResearchInWhatSectorIAm SECT_fn_hResearchInWhatSectorIAm
 /* 0x0042DB20 */
-extern void __cdecl fn_vSectInfoSetCurrentSector(void *h_SectInfo, void *hCurrentSector);
+extern void __cdecl fn_vSectInfoSetCurrentSector(struct tdstSectInfo_ *h_SectInfo, struct HIE_tdstSuperObject *hCurrentSector);
 /* 0x00407AA0 */
 extern void *__cdecl fn_p_stMSLightGetLight(void *h_MSLight);
 #define ALW_M_pfn_fn_vGetBoundingVolumeOfFamily fn_p_stMSLightGetLight
@@ -63,8 +63,8 @@ extern void __cdecl fn_v_DynamicFree(void *param_1);   /* 0x412df0 */
 
 typedef void *MS_tdxHandleToSectInfo;
 
-extern void *__cdecl fn_h_SectInfoGetCurrentSector(void *h_SectInfo);              /* 0x419b90 */
-extern void  __cdecl fn_vSectInfoSetCurrentSector(void *h_SectInfo, void *hSec);   /* 0x42db20 */
+extern struct HIE_tdstSuperObject *__cdecl fn_h_SectInfoGetCurrentSector(struct tdstSectInfo_ *h_SectInfo);              /* 0x419b90 */
+extern void  __cdecl fn_vSectInfoSetCurrentSector(struct tdstSectInfo_ *h_SectInfo, struct HIE_tdstSuperObject *hSec);   /* 0x42db20 */
 extern void  __cdecl fn_vInsertObjectInSectorList(HIE_tdstSuperObject *hSector,
                                                   HIE_tdstSuperObject *hCharacter);/* 0x412740 */
 

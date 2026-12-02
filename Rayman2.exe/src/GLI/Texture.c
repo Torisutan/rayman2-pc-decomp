@@ -9,7 +9,7 @@
 #include "GLI/ui_reset_redraw.h"
 #include <string.h>
 
-extern unsigned char __cdecl FUN_0044f4e0(void);
+extern unsigned char __cdecl SNA_PC_fn_ucGetLoadType(void);
 
 static const unsigned long  k_xBP_One_bits      = 0x3F800000UL;       /* 0x0049c9a8 */
 
@@ -819,7 +819,7 @@ void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
 
     GLI_g_ulNumberOfLoadedTexture++;
     if (bHideProgress == 0
-            && FUN_0044f4e0() != 1
+            && SNA_PC_fn_ucGetLoadType() != 1
             && GLI_g_ulNumberOfLoadedTexture % 0x14u == 0) {
         GLI_AddToProgressBar(1);
     }
