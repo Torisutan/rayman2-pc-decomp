@@ -757,6 +757,8 @@ void __cdecl GLI_pc_fn_vWriteIniString(const char *szSection, const char *szKey,
 extern void __cdecl GLI_fnv_SetDllFileName(const char *szBaseName);
 extern void __cdecl GLI_fnv_SetDriverName(const char *name);
 extern void __cdecl GLI_fnv_SetDeviceName(const char *name);
+extern void __cdecl GLI_fnv_SetModeByString(char *value);
+extern void __cdecl GLI_pc_fn_vParseTexturesMemIni(char *value);
 void __cdecl FUN_00414e70(float xRate);
 extern long GAM_pc_g_lSoundOnHD;
 extern long GAM_pc_g_lComplete;

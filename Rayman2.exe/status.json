@@ -1858,8 +1858,8 @@
 "addr": "0x0040C0C0",
 "name": "fn_vKillAlwaysByPersonalType",
 "src": "src/GAM/Always.c",
-"len": 306,
-"verdict": "MISMATCH"
+"len": 308,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040C200",
@@ -3168,7 +3168,7 @@
 "name": "CAM_fn_vCineinfoInit",
 "src": "src/GAM/Actions/cineinfo.c",
 "len": 232,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00413FD0",
@@ -4924,7 +4924,7 @@
 "addr": "0x004190E0",
 "name": "fn_v_InterpolQuatWithOmega",
 "src": "src/GAM/PlayAnim/a3x_int.c",
-"len": 513,
+"len": 501,
 "verdict": "MISMATCH"
 },
 {
@@ -20611,8 +20611,8 @@
 "addr": "0x00488BB0",
 "name": "CAM_fn_p_stGetCameraOfViewport",
 "src": "src/AI/CAM_Fnct.c",
-"len": 248,
-"verdict": "MISMATCH"
+"len": 254,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00488CB0",

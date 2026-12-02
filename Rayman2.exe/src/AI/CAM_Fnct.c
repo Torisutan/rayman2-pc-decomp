@@ -10,6 +10,8 @@
 #include "GAM/cineinfo.h"
 #include "GAM/TYPECAM.H"
 #include "GAM/Actions/SectInfo.h"
+#include "AI/StrIntel.h"
+#include "HIE/HieSpObj.h"
 
 struct tdstCineinfo_;
 
@@ -464,29 +466,26 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetSectorCameraType(
 AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetCameraOfViewport(
     HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    unsigned long        eFuncId = AI_M_eFuncIdInterpret(p_stTree-1);
-    AI_tdstNodeInterpret *p_stNext = p_stTree;
+    unsigned long        eFuncId = M_eFuncIdInterpret(p_stTree-1);
 
-#define CAM_M_vFullGetSetParamPerso(p_stValue, hPerso)                                         \
-    (p_stValue)->uParam.p_stEngObjValue = ((hPerso) == NULL) ? NULL                             \
-        : ((((HIE_tdstSuperObject *)(hPerso))->ulTypeOfLinkedObject != AI_C_HIE_C_ulActor)      \
-            ? NULL : (struct tdstEngineObject_ *)(((HIE_tdstSuperObject *)(hPerso))->hLinkedObject.p_Void));  \
-    (p_stValue)->eType = 0x0b
-    switch (eFuncId)
+    p_SuperObjPerso =p_SuperObjPerso;
+    switch(eFuncId)
     {
-    case 0x134:
-        p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        CAM_M_vFullGetSetParamPerso(p_stValue, CAM_fn_hGetActiveCamera(p_stValue->uParam.lValue));
-        return p_stNext;
-    case 0x135:
-        CAM_M_vFullGetSetParamPerso(p_stValue, CAM_fn_hGetActiveCamera(AI_CAM_C_e_MainViewport));
-        return p_stTree;
-    default:
-        break;
+
+        case 0x134 :
+            M_EvalNextParameter(p_stValue);
+            M_Full_GetSetParam_Perso(p_stValue, CAM_fn_hGetActiveCamera(M_GetSetParam_lValue(p_stValue)));
+            return(p_stTree);
+
+        case 0x135 :
+            M_Full_GetSetParam_Perso(p_stValue, CAM_fn_hGetActiveCamera(CAM_e_MainViewport));
+            return(p_stTree);
+
+        default :
+            break;
     }
-#undef CAM_M_vFullGetSetParamPerso
-    AI_M_pfn_M_AIFatalError_fn1(0x27);
-    return p_stTree;
+    M_AIFatalError(E_uwAIFatalNotValidFunction);
+    return(p_stTree);
 }
 
 /* 0x00488CB0 */
