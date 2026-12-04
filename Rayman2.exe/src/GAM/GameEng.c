@@ -22,10 +22,7 @@
 #include "GAM/GAM_globals.h"
 #include "SCT/SectExt.h"
 #include "GAM/AlwAct.h"
-
-extern void *__cdecl fn_p_stDynamGetDynamics(void *h_Dynam);
-/* 0x0042DE30 */
-extern void *__cdecl fn_p_stDynamGetParsingDatas(void *h_Dynam);
+#include "DNM/DNM_types.h"
 /* 0x0042DE30 */
 extern void *__cdecl fn_p_stGetAnimInState(void *hState);
 /* 0x00403290 */
@@ -229,8 +226,6 @@ void __cdecl fn_vTreatCharactersInSector(HIE_tdstSuperObject *hCharacter)
 }
 
 /* 0x00412DF0 */
-extern void __cdecl fn_v_DynamicFree(void *param_1);
-
 typedef int GameEng_fn_vTreatCameraHierarchy_knob0, GameEng_fn_vTreatCameraHierarchy_knob1,
 	GameEng_fn_vTreatCameraHierarchy_knob2, GameEng_fn_vTreatCameraHierarchy_knob3;
 

@@ -179,7 +179,6 @@ AI_tdstNodeInterpret *__cdecl fn_p_stGetWpAbsolutePosition(
 #define AI_FUNC_ulUsefulDeltaTimeMs   GAM_g_ulUsefulDeltaTime  /* 0x500434 */
 #define AI_FUNC_xFrameLength          GAM_g_xFrameLength  /* 0x50043C */
 
-#define AI_M_pfn_fn_h_StandardGameGetSuperObject  fn_h_StandardGameGetSuperObject
 #define AI_FUNC_ulInfinitPlus   (0x7F7FFFF8u)
 
 static unsigned long AI_fn_ulQuickSqrtBits(float xSq)

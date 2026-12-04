@@ -304,8 +304,6 @@ ACP_tdxBool __cdecl fn_bTestTypeOfGameMaterial(GMT_tdxHandleToGameMaterial hGame
 #define eCond_CollidePersoZDDWithAnyPerso   0x0d
 #define eCond_CollideModuleZDDWithAnyPerso  0x0e
 
-#define AI_M_pfn_fn_h_StandardGameGetSuperObject fn_h_StandardGameGetSuperObject
-
 #define AI_M_GetSetParam_p_stSupObjValue(p_stParam) M_GetSetParam_p_stSupObjValue(p_stParam)
 
 /* 0x0040D7A0 */
@@ -1100,9 +1098,7 @@ AI_tdstNodeInterpret *__cdecl AI_fn_p_st_pc_ReportSurfaceMaterialCondition(
     }
 }
 
-/* 0x00419B90 */
-extern void *__cdecl fn_p_stDynamGetDynamics(void *h_Dynam);
-#define AI_M_pfn_fn_p_stDynamGetDynamics  fn_p_stDynamGetDynamics
+#include "DNM/DNM_types.h"
 
 #define eCond_HierIsSonOfActor  0x68
 
@@ -1176,7 +1172,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stMechanicOption(
     h_Dynam = ((struct tdstEngineObject_ *)(HIE_fn_hGetSuperObjectObject(hNewSuperObjPerso)))->h_Dynam;
     if (h_Dynam == (void *)0) { *p_lValue = (long)FALSE; return p_stTree; }
 
-    pstDynamic = (DNM_tdstDynamics *)AI_M_pfn_fn_p_stDynamGetDynamics(h_Dynam);
+    pstDynamic = fn_p_stDynamGetDynamics(h_Dynam);
 
     switch (eCondId)
     {
@@ -1307,7 +1303,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stHierarchySon(
     h_Dynam = ((struct tdstEngineObject_ *)(HIE_fn_hGetSuperObjectObject(hNewSuperObjPerso)))->h_Dynam;
     if (h_Dynam != (void *)0)
     {
-        pstDynamic = (DNM_tdstDynamics *)AI_M_pfn_fn_p_stDynamGetDynamics(h_Dynam);
+        pstDynamic = fn_p_stDynamGetDynamics(h_Dynam);
         if (DNM_M_bDynamicsIsComplexSize(pstDynamic))
         {
             if (DNM_M_hDynamicsGetPlatformSO(pstDynamic) == hFather)

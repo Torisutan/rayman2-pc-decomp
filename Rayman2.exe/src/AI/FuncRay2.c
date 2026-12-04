@@ -140,8 +140,6 @@ extern void __cdecl GEO_vGetMinMaxPointOfIndexedAlignedBox(ACP_tdxHandleOfObject
 extern GMT_tdxHandleToGameMaterial fn_hIsTypeExistsInGeoObj(ACP_tdxHandleOfObject _hGeoObj, GMT_tdxMask _wMaterialMask);
 extern ACP_tdxHandleOfObject fn_hIsThisZoneActive(HIE_tdstSuperObject *_hCharacter, unsigned char _ucZoneType, unsigned char _ucZoneNumber);
 
-#define AI_M_pfn_GAM_hGetSuperObjectFromStdGame_fr2 fn_h_StandardGameGetSuperObject
-
 #define AI_M_pfn_POS_vMulMatrixVertex   POS_fn_vMulMatrixVertex
 
 #define AI_FR2_xDegToRad     (0.017453292f)   /* 0x49cccc */
@@ -197,8 +195,7 @@ extern char		TEXT_gc_ViewportFixed;
 void __cdecl TFMT_vUpdateSpacingTable(char *szText);
 void __cdecl TFMT_vUpdateScaleTable(char *szText);
 unsigned char __cdecl TFMT_ucNumberOfCurrentTextAffiche(HIE_tdstSuperObject *p_SuperObjPersoTreated);
-
-extern void *__cdecl fn_p_stDynamGetDynamics(void *h_Dynam);
+#include "DNM/DNM_types.h"
 #define AI_M_pfn_TFMT_vUpdateSpacingTable         TFMT_vUpdateSpacingTable
 #define AI_M_pfn_TFMT_vUpdateScaleTable            TFMT_vUpdateScaleTable
 
@@ -2133,14 +2130,12 @@ AI_tdstNodeInterpret *__cdecl fn_p_stGetZDxCenter(
 {
     long                  eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     AI_tdstNodeInterpret *p_stNode;
-    void                 *hCharacter;
-    struct tdstEngineObject_ *engineObj;
+    HIE_tdstSuperObject  *hCharacter;
     GMT_tdxMask           xMask;
     unsigned char         ucZoneType;
 
     p_stNode   = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-    engineObj  = p_stValue->uParam.p_stEngObjValue;
-    hCharacter = AI_M_pfn_GAM_hGetSuperObjectFromStdGame_fr2(engineObj->h_StandardGame);
+	hCharacter=M_GetSetParam_p_stSupObjValue(p_stValue);
 
     p_stNode = fn_p_stEvalTree(p_SuperObjPerso, p_stNode, p_stValue);
     xMask    = (unsigned short)p_stValue->uParam.ulValue;

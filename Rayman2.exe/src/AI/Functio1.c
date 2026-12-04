@@ -223,8 +223,7 @@ long __cdecl fn_xMSSoundGetBackGroundDistance(void *h_MSSound);
 #pragma optimize("y", off)
 #pragma optimize("", on)
 
-/* 0x00419B90 */
-extern void *__cdecl fn_p_stDynamGetDynamics(void *h_Dynam);
+#include "DNM/DNM_types.h"
 /* 0x00479220 */
 extern unsigned short __cdecl fn_xMaskOfObstacle(void *_p_stObstacle);
 #define AI_M_pfn_fn_xMaskOfObstacle_fn1       fn_xMaskOfObstacle

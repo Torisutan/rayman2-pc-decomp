@@ -64,7 +64,7 @@ extern void __cdecl fn_vLoadEngineClock(void);
 
 #include "IPT/IPT_Def.h"
 extern void __cdecl fn_vSetProcedureActionReturn(unsigned char ucActionReturn);
-extern void *__cdecl fn_hGetStateMechanicsIdCard(tdxHandleToState h_State);
+#include "GAM/STRUCTUR/State.h"
 #include "GAM/PlayAnim/Anim.h"
 
 AI_tdstNodeInterpret *__cdecl fn_p_stSetHitPoints( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject);
@@ -73,8 +73,6 @@ AI_tdstNodeInterpret *__cdecl fn_p_stSubHitPoints( HIE_tdstSuperObject *p_SuperO
 AI_tdstNodeInterpret *__cdecl fn_p_stSetHitPointsMax( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject);
 AI_tdstNodeInterpret *__cdecl fn_p_stAddHitPointsMax( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject);
 AI_tdstNodeInterpret *__cdecl fn_p_stSubHitPointsMax( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject);
-
-#define AI_M_pfn_fn_h_StandardGameGetSuperObject  fn_h_StandardGameGetSuperObject
 
 /* 0x00470210 */
 extern void __cdecl fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum, char *szMsg);
@@ -147,8 +145,6 @@ extern void *__cdecl fn_hMSPrtSrcGetFootPath(void *h_MSPrtSrc);
 
 #define AI_M_p_stMindRaw(obj)  AI_M_stGetMindOfSuperObj(obj)
 
-#define AI_M_pfn_fn_vSetProcedureActionReturn fn_vSetProcedureActionReturn
-
 #define AI_C_ACTION_CHANGE_COMPORT            8
 
 extern ACP_tdxBool __cdecl PLA_fn_bSetNewState(HIE_tdstSuperObject *p_stSuperObject,
@@ -157,10 +153,7 @@ extern ACP_tdxBool __cdecl PLA_fn_bSetNewState(HIE_tdstSuperObject *p_stSuperObj
                                                ACP_tdxBool _bPcSkipTransition);  /* 0x0040FAA0 */
 extern ACP_tdxBool __cdecl PLA_fn_bSetNewStateWithRandom(HIE_tdstSuperObject *p_stSuperObject, void *h_WantedState);
 #define AI_M_pfn_PLA_bSetNewStateWithRandom PLA_fn_bSetNewStateWithRandom
-/* 0x00419B90 */
-extern void *__cdecl fn_p_stDynamGetDynamics(void *h_Dynam);
-#define AI_M_pfn_fn_p_stDynamGetDynamics    fn_p_stDynamGetDynamics
-#define AI_M_pfn_fn_hGetStateMechanicsIdCard fn_hGetStateMechanicsIdCard
+#include "DNM/DNM_types.h"
 #define AI_C_ACTION_ENGINE_STOP_RULE        2
 
 AI_tdstNodeInterpret *AI_g_a_p_stLoopInit[50];
@@ -269,7 +262,6 @@ extern void __cdecl fn_vChangeFxVolumeValue(unsigned long ulValue);
 
 #define AI_M_pfn_HIE_vComputeNewRelativeMatrix HIE_fn_vComputeNewRelativeMatrix
 #define AI_M_pfn_HIE_vRefreshHierarchy       HIE_fn_vRefreshHierarchy
-#define AI_M_3D_pfn_DynamGetDynamics         fn_p_stDynamGetDynamics
 
 #define AI_3D_xDegToRad  AI_xDegToRad   /* 0x0049CBF0 */
 #define AI_3D_xEpsilon   AI_x0_001      /* 0x0049CBF4 */
@@ -575,7 +567,6 @@ extern void *__cdecl GLI_PC_fn_p_vAlloc(unsigned long ulSize);   /* 0x45DC60 */
 /* 0x00482F50 */
 extern unsigned char __cdecl fn_ucInternalTurn(HIE_tdstSuperObject *p_SuperObjPerso, MTH_tdxReal xAngle);
 #define AI_M_pfn_fn_ucInternalTurn             fn_ucInternalTurn
-#define AI_M_pfn_fn_vSetProcedureActionReturn  fn_vSetProcedureActionReturn
 
 #define AI_C_xDegToRad   AI_xDegToRad   /* 0x0049CBF0 */
 #define AI_C_xMilli      AI_x0_001      /* 0x0049CBF4 */
@@ -659,7 +650,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stMiscNoProcedure(
             AI_M_GetCurrentSchedule((AI_tdstIntelligence *)p_stIntel) = AI_M_GetTreeComportSchedule((AI_tdstComport *)p_stComport);
         AI_g_iNumLoop = 0;
 
-        AI_M_pfn_fn_vSetProcedureActionReturn(0xb);
+        fn_vSetProcedureActionReturn(0xb);
         break;
     }
 
@@ -668,7 +659,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stMiscNoProcedure(
         MS_tdxHandleToDynam h_Dynam = M_GetMSHandle(p_SuperObjPerso,Dynam);
         if (h_Dynam != NULL)
         {
-            DNM_tdstDynamics *p_stDynamics = AI_M_pfn_fn_p_stDynamGetDynamics(h_Dynam);
+            DNM_tdstDynamics *p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
             if (p_stDynamics != NULL)
             {
                 void *hMecIdCard = AI_M_pfn_fn_h_GetCurrentDNMIdCard(p_SuperObjPerso);
@@ -719,7 +710,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stKillPersoAndClearVariableProcedure(
             AI_M_pfn_fn_vKillEngineObject(hKilledObject);
 
             if (hKilledObject == M_GetEngineObject(p_SuperObjPerso))
-                AI_M_pfn_fn_vSetProcedureActionReturn(3);
+                fn_vSetProcedureActionReturn(3);
 
             stParam.uParam.p_stEngObjValue = NULL;
             ucVarId = fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
@@ -733,7 +724,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stKillPersoAndClearVariableProcedure(
             AI_M_pfn_fn_vKillEngineObject(hKilledObject);
 
             if (hKilledObject == M_GetEngineObject(p_SuperObjPerso))
-                AI_M_pfn_fn_vSetProcedureActionReturn(3);
+                fn_vSetProcedureActionReturn(3);
         }
         return p_stTree;
 
@@ -1553,7 +1544,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stSaveGameProcedure(
     {
     case 0x65:
         fn_vChangeEngineMode(AI_C_EM_ModeStoppingProgram);
-        AI_M_pfn_fn_vSetProcedureActionReturn(3);
+        fn_vSetProcedureActionReturn(3);
         break;
     case 0x64:
         {
@@ -2006,7 +1997,7 @@ static void AI_v_InternalChangeComportProcedure(
             && bContinueExecution == 0)
         {
             AI_g_iNumLoop = 0;
-            AI_M_pfn_fn_vSetProcedureActionReturn(AI_C_ACTION_CHANGE_COMPORT);
+            fn_vSetProcedureActionReturn(AI_C_ACTION_CHANGE_COMPORT);
         }
     }
 }
@@ -2667,7 +2658,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stChangePersoHorizSighting(
         AI_M_pfn_HIE_vRefreshHierarchy(hNewSuperObjPerso);
 
     if (hDynam != NULL)
-        MEC_vImposeRotationVector(AI_M_3D_pfn_DynamGetDynamics(hDynam),
+        MEC_vImposeRotationVector(fn_p_stDynamGetDynamics(hDynam),
                                            &stXvect, &stSightVector, &stZvect);
     return p_stTree;
 }
@@ -3464,8 +3455,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stFixePositionZDx(
     long                  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    hPerso   = AI_M_pfn_fn_h_StandardGameGetSuperObject(
-                   stParam.uParam.p_stEngObjValue->h_StandardGame);
+    hPerso   = M_GetSetParam_p_stSupObjValue(&stParam);
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lZoneNumber = stParam.uParam.lValue;
@@ -3686,7 +3676,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_SetMechanicRealParameter(
         return(p_stTree);
     }
 
-    pstDynamic = AI_M_pfn_fn_p_stDynamGetDynamics(h_Dynam);
+    pstDynamic = fn_p_stDynamGetDynamics(h_Dynam);
 
     switch (eProcedureId)
     {
@@ -3798,7 +3788,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_SetMechanic3RealParameter(
         return(p_stTree);
     }
 
-    pstDynamic = AI_M_pfn_fn_p_stDynamGetDynamics(h_Dynam);
+    pstDynamic = fn_p_stDynamGetDynamics(h_Dynam);
 
     switch (eProcedureId)
     {
@@ -3901,7 +3891,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_SetMechanicSpeedVector(
         return(p_stTree);
     }
 
-    pstDynamic = AI_M_pfn_fn_p_stDynamGetDynamics(h_Dynam);
+    pstDynamic = fn_p_stDynamGetDynamics(h_Dynam);
 
     switch (eProcedureId)
     {
@@ -3989,7 +3979,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_SetMechanicSpeedReal(
         return(p_stTree);
     }
 
-    pstDynamic = AI_M_pfn_fn_p_stDynamGetDynamics(h_Dynam);
+    pstDynamic = fn_p_stDynamGetDynamics(h_Dynam);
 
     switch (eProcedureId)
     {
@@ -4579,7 +4569,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_SetMechanicListParameter(
             h_Dynam = M_GetMSHandle(hSuperObject,Dynam);
             if (h_Dynam == NULL)
                 return p_stNext;
-            pstDynamic = (DNM_tdstDynamics *)AI_M_pfn_fn_p_stDynamGetDynamics(h_Dynam);
+            pstDynamic = fn_p_stDynamGetDynamics(h_Dynam);
 
             MTH3D_M_vAddVector(&stVector, DNM_M_pDynamicsGetStreamSpeed(pstDynamic), p_stVector);
             MTH3D_M_vCopyVector(DNM_M_pDynamicsGetStreamSpeed(pstDynamic), &stVector);
@@ -5325,7 +5315,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
                         POS_fn_vSetRotationMatrix(pPersoGlobal, &stRotMatrix.stCol_0, &stRotMatrix.stCol_1, &stRotMatrix.stCol_2);
                         AI_M_pfn_HIE_vComputeNewRelativeMatrix(p_SuperObjPerso);
                         if (hDynam != NULL)
-                            MEC_vImposeRotationMatrix(AI_M_3D_pfn_DynamGetDynamics(hDynam), pPersoGlobal);
+                            MEC_vImposeRotationMatrix(fn_p_stDynamGetDynamics(hDynam), pPersoGlobal);
                     }
                 }
             }
@@ -6501,7 +6491,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stSPOSuperimpoed(
 
 			if ( h_Dynam )
 			{
-				DNM_tdstDynamics *p_stDynamics = AI_M_3D_pfn_DynamGetDynamics(h_Dynam);
+				DNM_tdstDynamics *p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
 				MEC_vInitTranslation( p_stDynamics, hNewSuperObjPerso, &stVertex ) ;
 			}
 			AI_M_pfn_HIE_vComputeNewRelativeMatrix(hNewSuperObjPerso);
@@ -6531,7 +6521,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stSPOSuperimpoed(
 
 			if ( h_Dynam )
 			{
-				DNM_tdstDynamics *p_stDynamics = AI_M_3D_pfn_DynamGetDynamics(h_Dynam);
+				DNM_tdstDynamics *p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
 				MEC_vInitTranslation( p_stDynamics, hNewSuperObjPerso, &stVertex ) ;
 			}
 			AI_M_pfn_HIE_vComputeNewRelativeMatrix(hNewSuperObjPerso);
@@ -6731,7 +6721,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stTurnToPosition(
         xAngle = MTH_M_xNeg(xAngle);
 
     if (!AI_M_pfn_fn_ucInternalTurn(hNewSuperObjPerso, xAngle))
-        AI_M_pfn_fn_vSetProcedureActionReturn(1);
+        fn_vSetProcedureActionReturn(1);
 
     return p_stTree;
 }
@@ -7208,13 +7198,12 @@ AI_tdstNodeInterpret *__cdecl fn_p_stTurnPersoProcedure(
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
 
-    p_stAimedObject = AI_M_pfn_fn_h_StandardGameGetSuperObject(
-                          stParam.uParam.p_stEngObjValue->h_StandardGame);
+    p_stAimedObject = M_GetSetParam_p_stSupObjValue(&stParam);
 
     h_Dynam = M_GetMSHandle(hNewSuperObjPerso,Dynam);
     if (h_Dynam)
     {
-        p_stDynamic = AI_M_pfn_fn_p_stDynamGetDynamics(h_Dynam);
+        p_stDynamic = fn_p_stDynamGetDynamics(h_Dynam);
         if (p_stDynamic)
         {
 
@@ -7287,17 +7276,17 @@ AI_tdstNodeInterpret *__cdecl fn_p_stChangeActionProcedure(
         void *h_Dynam = M_GetMSHandle(hNewSuperObjPerso,Dynam);
         if (h_Dynam != NULL)
         {
-            DNM_tdstDynamics *p_stDynamics = AI_M_pfn_fn_p_stDynamGetDynamics(h_Dynam);
+            DNM_tdstDynamics *p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
             if (p_stDynamics != NULL)
             {
-                void *hIdCard = AI_M_pfn_fn_hGetStateMechanicsIdCard(h_WantedState);
+                void *hIdCard = fn_hGetStateMechanicsIdCard(h_WantedState);
                 if (DNM_M_pDynamicsGetCurrentIdCard(p_stDynamics) != hIdCard)
                     DNM_fn_vChangeIdCard(p_stDynamics, hIdCard);
             }
         }
     }
     else
-        AI_M_pfn_fn_vSetProcedureActionReturn(AI_C_ACTION_ENGINE_STOP_RULE);
+        fn_vSetProcedureActionReturn(AI_C_ACTION_ENGINE_STOP_RULE);
     return p_stTree;
 }
 
@@ -7318,17 +7307,17 @@ AI_tdstNodeInterpret *__cdecl fn_p_stChangeActionRandomProcedure(
         h_Dynam = M_GetMSHandle(p_SuperObjPerso,Dynam);
         if (h_Dynam != NULL)
         {
-            p_stDynamics = AI_M_pfn_fn_p_stDynamGetDynamics(h_Dynam);
+            p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
             if (p_stDynamics != NULL)
             {
-                hIdCard = AI_M_pfn_fn_hGetStateMechanicsIdCard(h_WantedState);
+                hIdCard = fn_hGetStateMechanicsIdCard(h_WantedState);
                 if (DNM_M_pDynamicsGetCurrentIdCard(p_stDynamics) != hIdCard)
                     DNM_fn_vChangeIdCard(p_stDynamics, hIdCard);
             }
         }
     }
     else
-        AI_M_pfn_fn_vSetProcedureActionReturn(AI_C_ACTION_ENGINE_STOP_RULE);
+        fn_vSetProcedureActionReturn(AI_C_ACTION_ENGINE_STOP_RULE);
     return p_stNext;
 }
 
@@ -7794,7 +7783,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_st_ACT_SetDrawFlag(
     long                  lBit, lType;
 
     p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    hCharact = AI_M_pfn_fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->h_StandardGame);
+    hCharact = M_GetSetParam_p_stSupObjValue(&stParam);
     p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stNext, &stParam);
     lBit     = stParam.uParam.lValue;
     p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stNext, &stParam);
@@ -7940,10 +7929,11 @@ AI_tdstNodeInterpret *__cdecl fn_p_stAGOProcedure(
     M_EvalNextParameter(&stParam);
     stVec2 = M_GetSetParam_stVertexValue(&stParam);
 
+    /* 0x00419B90 */
     M_EvalNextParameter(&stParam);
     hVisualMaterial = NULL;
-    if (M_GetSetParam_p_stEngineObjValue(&stParam) != NULL)
-        hVisualMaterial = (void *)AI_M_pfn_fn_p_stDynamGetDynamics(M_GetSetParam_p_stEngineObjValue(&stParam));
+    if (M_GetSetParam_hGameMaterial(&stParam) != NULL)
+        hVisualMaterial = GMT_fn_hGetVisualMaterial(M_GetSetParam_hGameMaterial(&stParam));
 
     M_EvalNextParameter(&stParam);
     xValue = M_ReturnParam_xValue(&stParam);
