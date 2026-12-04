@@ -36,9 +36,6 @@ float __cdecl fn_xComputeBestEcartDirectionAngle(float xAngleFollowed, float xAn
 extern float __cdecl fn_xExtendedDistanceBetweenPerso(void *, void *, unsigned char);
 extern float __cdecl fn_xDistanceBetweenPersoAndWP(void *, void *);
 
-/* 0x004838F0 */
-extern void *__cdecl fn_p_stGetPersoInList(void *p_List, unsigned char ucPosition);
-
 #define _WP_D_WAYPOINT_FRIEND_
 #include "AI/WPWayPt.h"
 

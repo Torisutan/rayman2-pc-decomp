@@ -313,10 +313,8 @@ ACP_tdxBool __cdecl fn_bIsCharacterTWODetectedByThisZddOfCharacterOne(
     HIE_tdstSuperObject *, unsigned char, unsigned char, HIE_tdstSuperObject *);
 ACP_tdxBool __cdecl fn_bIsCharacterTWODetectedByCharacterOne(
     HIE_tdstSuperObject *, HIE_tdstSuperObject *);
-unsigned char __cdecl fn_ucAtLeastOnePersoInZdd(void *, unsigned char, ACP_tdxIndex);
 #define AI_M_pfn_fn_bIsCharacterTWODetectedByThisZddOfCharacterOne fn_bIsCharacterTWODetectedByThisZddOfCharacterOne
 #define AI_M_pfn_fn_bIsCharacterTWODetectedByCharacterOne fn_bIsCharacterTWODetectedByCharacterOne
-#define AI_M_pfn_fn_ucAtLeastOnePersoInZdd fn_ucAtLeastOnePersoInZdd
 
 /* 0x00489D60 */
 AI_tdstNodeInterpret *__cdecl fn_p_stZDDCondition(
@@ -395,16 +393,12 @@ ACP_tdxBool __cdecl fn_bThisZdeFromOneVsThisZdeFromTwo(
 /* 0x0040D350 */
 extern unsigned char __cdecl fn_bThisZdeFromOneVsAllZdeFromTwo();
 extern unsigned char __cdecl fn_bThisTypeFromOneVsThisTypeFromTwo();
-extern unsigned char __cdecl fn_ucAtLeastOnePersoInZde();
 #define AI_M_pfn_fn_bThisZdeFromOneVsAllZdeFromTwo \
     ((unsigned char (__cdecl *)(HIE_tdstSuperObject *, unsigned char, unsigned char, \
                                 HIE_tdstSuperObject *, AI_GMT_tdxMask))fn_bThisZdeFromOneVsAllZdeFromTwo)
 #define AI_M_pfn_fn_bThisTypeFromOneVsThisTypeFromTwo \
     ((unsigned char (__cdecl *)(HIE_tdstSuperObject *, AI_GMT_tdxMask, \
                                 HIE_tdstSuperObject *, AI_GMT_tdxMask))fn_bThisTypeFromOneVsThisTypeFromTwo)
-#define AI_M_pfn_fn_ucAtLeastOnePersoInZde \
-    ((unsigned char (__cdecl *)(HIE_tdstSuperObject *, unsigned char, unsigned char, \
-                                AI_GMT_tdxMask))fn_ucAtLeastOnePersoInZde)
 
 #define AI_M_GetSetParam_xMaskValue(p) ((AI_GMT_tdxMask)(p)->uParam.ulValue)
 
@@ -577,7 +571,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stZDECondition(
             xMask           = AI_M_GetSetParam_xMaskValue(&stParam);
 
             if (hCharacter1)
-                *p_lValue = (long)(AI_M_pfn_fn_ucAtLeastOnePersoInZde(
+                *p_lValue = (long)(fn_ucAtLeastOnePersoInZde(
                                        hCharacter1, ucModuleOrCharacter, ucChannelNumber, xMask));
             else
                 *p_lValue = (long)FALSE;

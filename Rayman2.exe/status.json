@@ -2020,7 +2020,7 @@
 "name": "fn_bIsThisZdeInClashWithCharacterZdeOfTypes",
 "src": "src/GAM/ZdxStuff.c",
 "len": 743,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040D290",
@@ -2069,7 +2069,7 @@
 "name": "fn_bIsCharacterTWODetectedByCharacterOne",
 "src": "src/GAM/ZdxStuff.c",
 "len": 352,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040D940",
@@ -16670,7 +16670,7 @@
 "addr": "0x00468180",
 "name": "fn_p_stListZDDZDEProcedure",
 "src": "src/AI/Procedur.c",
-"len": 303,
+"len": 285,
 "verdict": "MISMATCH"
 },
 {
@@ -18505,7 +18505,7 @@
 "name": "fn_p_st_SPO_GetDrawFlag",
 "src": "src/AI/Function.c",
 "len": 106,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0047D710",
@@ -20842,8 +20842,8 @@
 "addr": "0x00489EE0",
 "name": "fn_p_stZDECondition",
 "src": "src/AI/Cond.c",
-"len": 1088,
-"verdict": "MISMATCH"
+"len": 1096,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0048A330",

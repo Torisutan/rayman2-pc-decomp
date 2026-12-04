@@ -67,7 +67,6 @@ extern void __cdecl fn_vSetProcedureActionReturn(unsigned char ucActionReturn);
 extern void *__cdecl fn_hGetStateMechanicsIdCard(tdxHandleToState h_State);
 extern void __cdecl ANI_fn_vFreeze(HIE_tdstSuperObject *hSuperObjPerso);
 extern void __cdecl ANI_fn_vUnFreeze(HIE_tdstSuperObject *hSuperObjPerso);
-extern void *__cdecl fn_p_stGetPersoInList(void *p_List, unsigned char ucPosition);
 
 AI_tdstNodeInterpret *__cdecl fn_p_stSetHitPoints( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, void *p_stObject);
 
@@ -102,43 +101,9 @@ extern void __cdecl fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum, 
 __declspec(dllimport) void *__stdcall ShellExecuteA(void *hWnd, const char *lpOperation, const char *lpFile,
                                                     const char *lpParameters, const char *lpDirectory, int nShowCmd);
 
-/* 0x00483740 */
-extern void __cdecl fn_vAffectZddInList(void *p_List, void *p_stPerso, unsigned char ucModulOrCharact,
-                                        ACP_tdxIndex xZoneId);
-#define AI_M_pfn_fn_vAffectZddInList                 fn_vAffectZddInList
-/* 0x004837A0 */
-extern void __cdecl fn_vAffectZdeInList();
-extern void __cdecl fn_vAffectTypeZdeWithTypeZdeInList();
-#define AI_M_pfn_fn_vAffectZdeInList                 fn_vAffectZdeInList
-#define AI_M_pfn_fn_vAffectTypeZdeWithTypeZdeInList  fn_vAffectTypeZdeWithTypeZdeInList
 /* 0x0042DE20 */
 extern void __cdecl GMT_fn_vResetEntireMask(unsigned short *_p_xMask);
 #define AI_M_pfn_GMT_fn_vResetEntireMask             GMT_fn_vResetEntireMask
-
-/* 0x00483120 */
-extern void __cdecl fn_vPutInList(void *p_List, void *p_Perso);
-#define AI_M_pfn_fn_vPutInList                   fn_vPutInList
-/* 0x483150 */
-extern void __cdecl fn_vInsertPersoAtPositionInList(void *p_List, void *p_Perso, unsigned char ucPosition);
-extern char __cdecl fn_bFindPersoAndDeleteInList(void *p_List, void *p_Perso);
-#define AI_M_pfn_fn_vInsertPersoAtPositionInList fn_vInsertPersoAtPositionInList
-
-extern void __cdecl fn_vDeletePersoAtPositionInList(void *p_List, unsigned char ucPosition);
-#define AI_M_pfn_fn_vDeletePersoAtPositionInList fn_vDeletePersoAtPositionInList
-#define AI_M_pfn_fn_bFindPersoAndDeleteInList    fn_bFindPersoAndDeleteInList
-
-extern AI_tdstNodeInterpret *__cdecl fn_p_stListSelect(void *p_List, char b_cInverse, AI_tdstNodeInterpret *p_stTree);
-#define AI_M_pfn_fn_p_stListSelect               fn_p_stListSelect
-/* 0x004839D0 */
-extern AI_tdstNodeInterpret *__cdecl fn_p_stListSort(void *p_List, unsigned char ucWantedNbElt, char b_cIncrease, AI_tdstNodeInterpret *p_stTree);
-#define AI_M_pfn_fn_p_stListSort                 fn_p_stListSort
-/* 0x4833D0 */
-extern void __cdecl fn_vSortListByFamily(void *p_List, void *hFamily);
-#define AI_M_pfn_fn_vSortListByFamily            fn_vSortListByFamily
-/* 0x483460 */
-extern void __cdecl fn_vSortListByModel(void *p_stList, void *_p_stModel);
-#define AI_M_pfn_fn_vSortListByModel             fn_vSortListByModel
-#define AI_M_pfn_fn_p_stGetPersoInList2          fn_p_stGetPersoInList
 
 #include "AI/AI_Struc.h"
 #include "AI/List.h"
@@ -146,16 +111,6 @@ extern void __cdecl fn_vSortListByModel(void *p_stList, void *_p_stModel);
 #include "SPO/HieDef.h"
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 #include "GAM/Actions/3dData.h"
-
-/* 0x483510 */
-extern void __cdecl fn_vUnionList(void *p_ListA, void *p_ListB, void *p_ListC);
-extern void __cdecl fn_vInterList(void *p_ListA, void *p_ListB, void *p_ListC);
-extern void __cdecl fn_vDiffList(void *p_ListA, void *p_ListB, void *p_ListC);
-extern void __cdecl fn_vAddList(void *p_ListA, void *p_ListB);
-#define AI_M_pfn_fn_vUnionList fn_vUnionList
-#define AI_M_pfn_fn_vInterList fn_vInterList
-#define AI_M_pfn_fn_vDiffList  fn_vDiffList
-#define AI_M_pfn_fn_vAddList   fn_vAddList
 
 #include "AI/AITools.h"
 #include "PRT/PRT_types.h"
@@ -1489,7 +1444,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stListEnsembleProcedure(
 
     if (procId == 0x29)
     {
-        AI_M_pfn_fn_vAddList(p_stListA, p_stListB);
+        fn_vAddList(p_stListA, p_stListB);
         return p_stNext;
     }
 
@@ -1497,9 +1452,9 @@ AI_tdstNodeInterpret *__cdecl fn_p_stListEnsembleProcedure(
     p_stListC = stValue.uParam.p_stEngObjValue;
     switch (procId)
     {
-    case 0x26: AI_M_pfn_fn_vUnionList(p_stListA, p_stListB, p_stListC); break;
-    case 0x27: AI_M_pfn_fn_vInterList(p_stListA, p_stListB, p_stListC); break;
-    case 0x28: AI_M_pfn_fn_vDiffList (p_stListA, p_stListB, p_stListC); break;
+    case 0x26: fn_vUnionList(p_stListA, p_stListB, p_stListC); break;
+    case 0x27: fn_vInterList(p_stListA, p_stListB, p_stListC); break;
+    case 0x28: fn_vDiffList (p_stListA, p_stListB, p_stListC); break;
     default:   break;
     }
     return p_stNext;
@@ -4684,7 +4639,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_SetMechanicListParameter(
             DNM_tdstDynamics    *pstDynamic;
             MTH3D_tdstVector     stVector;
 
-            hSuperObject = AI_M_pfn_fn_p_stGetPersoInList2(p_stList, (unsigned char)ulCounter);
+            hSuperObject = fn_p_stGetPersoInList(p_stList, (unsigned char)ulCounter);
             h_Dynam = M_GetMSHandle(hSuperObject,Dynam);
             if (h_Dynam == NULL)
                 return p_stNext;

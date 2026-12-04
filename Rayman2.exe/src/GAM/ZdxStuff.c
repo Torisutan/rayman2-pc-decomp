@@ -18,6 +18,7 @@
 ACP_tdxHandleOfObject g_hCollisionGeoObj;        /* 0x0050036c */
 ACP_tdxHandleOfObject g_hStaticCollisionGeoObj;  /* 0x00501404 */
 
+#include "GAM/PhysiCol.h"
 #define D_ZdxStuff_StructureDefine
 #include "GAM/ZdxStuff.h"
 
