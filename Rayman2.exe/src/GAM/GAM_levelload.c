@@ -73,7 +73,7 @@ extern void __cdecl SNA_PC_fn_vSetLoadType(unsigned char);
 extern unsigned char fn_bLoadLevelSaveGameAfterLoadLevel(void);
 extern void __cdecl GAM_fn_lSaveBlockEventSlotMemory(void *_p_stBlockEvent, unsigned long _ulIndex);
 extern void __cdecl GLI_PC_fn_vShowProgressUiIfOverlay(void);
-extern void __cdecl AGO_vInit(void);
+#include "AGO/AGO_pub.h"
 extern void __cdecl GLI_PC_fn_vReadIniString(const char *, const char *, unsigned long, char *);
 extern void __cdecl GLD_PC_fn_vRestartFrameTimer(void);
 

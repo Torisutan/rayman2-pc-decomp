@@ -214,10 +214,7 @@ unsigned char __cdecl fn_ucGetDsgVar(unsigned char ucId, unsigned char ucIndex, 
 #include "GLI/Material.h"
 #define AI_M_pfn_GLI_xSetMaterialTextureScrollingCoef GLI_xSetMaterialTextureScrollingCoef
 
-/* 0x00472FA0 */
-extern void AGO_vAddParticle(unsigned long PartType, MTH3D_tdstVector *pPos,
-                             MTH3D_tdstVector *pDir, void *hVisualMaterial, float parameter);
-#define AI_M_pfn_AGO_vAddParticle AGO_vAddParticle
+#include "AGO/AGO_pub.h"
 
 extern void __cdecl fn_vChangeDetailsValue(unsigned long ulValue);
 extern void __cdecl fn_vChangeMusicVolumeValue(unsigned long ulValue);
@@ -262,14 +259,6 @@ extern HIE_tdstSuperObject *__cdecl GAM_fn_hGetCurrentSector(HIE_tdstSuperObject
 #define AI_M_pfn_fn_vMSLightSetLocalLight fn_vMSLightSetLocalLight
 extern void __cdecl fn_vMSLightSetOnlyLocalLight(void *h, unsigned char bOnlyLocalLight);
 #define AI_M_pfn_fn_vMSLightSetOnlyLocalLight fn_vMSLightSetOnlyLocalLight
-
-/* 0x004731B0 */
-extern void __cdecl JFFTXT_vAddText(int StringNumber, MTH3D_tdstVector *p_stPosition, unsigned char *pszString, MTH_tdxReal xParameter);
-#define AI_M_pfn_JFFTXT_vAddText(n, p, s, x) JFFTXT_vAddText((int)(n), (MTH3D_tdstVector *)(p), (unsigned char *)(s), (MTH_tdxReal)(x))
-extern void __cdecl JFFTXT_vExtendText(int StringNumber, int ID, MTH_tdxReal xParameter);
-#define AI_M_pfn_JFFTXT_vExtendText(n, id, x) JFFTXT_vExtendText((int)(n), (int)(id), (MTH_tdxReal)(x))
-extern void __cdecl JFFTXT_vModifyCaracter(int StringNumber, int Position, unsigned char newcar);
-#define AI_M_pfn_JFFTXT_vModifyCaracter JFFTXT_vModifyCaracter
 
 static long AI_PAD_lCheat1Enable_storage;   /* 0x4A708C */
 static long AI_PAD_lCheat2Enable_storage;   /* 0x4A7088 */
@@ -7879,7 +7868,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stAGOProcedure(
     M_EvalNextParameter(&stParam);
     xValue = M_ReturnParam_xValue(&stParam);
 
-    AI_M_pfn_AGO_vAddParticle(ulEffectType, &stVec1, &stVec2, hVisualMaterial, xValue);
+    AGO_vAddParticle(ulEffectType, &stVec1, &stVec2, hVisualMaterial, xValue);
     return(p_stTree);
 }
 
@@ -7953,7 +7942,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stJFFTXTProcedure(
         pszString = fn_szGetStringFromTextOrStringParam(&stParam);
         p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stNext, &stParam);
         xParameter = M_ReturnParam_xValue(&stParam);
-        AI_M_pfn_JFFTXT_vAddText(ulStringNumber, &stPosition, (unsigned char *)pszString, xParameter);
+        JFFTXT_vAddText(ulStringNumber, &stPosition, (unsigned char *)pszString, xParameter);
         return p_stNext;
     }
     case 0x1fa:
@@ -7966,7 +7955,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stJFFTXTProcedure(
         ulID = stParam.uParam.ulValue;
         p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stNext, &stParam);
         xParameter = M_ReturnParam_xValue(&stParam);
-        AI_M_pfn_JFFTXT_vExtendText(ulStringNumber, ulID, xParameter);
+        JFFTXT_vExtendText(ulStringNumber, ulID, xParameter);
         return p_stNext;
     }
     case 0x1fb:
@@ -7979,7 +7968,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stJFFTXTProcedure(
         lPosition = stParam.uParam.lValue;
         p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stNext, &stParam);
         lNewCar = stParam.uParam.lValue;
-        AI_M_pfn_JFFTXT_vModifyCaracter(ulStringNumber, lPosition, lNewCar);
+        JFFTXT_vModifyCaracter(ulStringNumber, lPosition, lNewCar);
         return p_stNext;
     }
     default:

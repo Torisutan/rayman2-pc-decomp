@@ -1649,14 +1649,14 @@
 "name": "fn_vTreatDynamicHierarchy",
 "src": "src/GAM/GameEng.c",
 "len": 585,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040AA10",
 "name": "fn_vTreatDynamicHierarchyOfPlatForms",
 "src": "src/GAM/GameEng.c",
 "len": 379,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040AB90",
@@ -16089,7 +16089,7 @@
 "addr": "0x00461120",
 "name": "AGO_vProcessPart",
 "src": "src/AGO/AGO.c",
-"len": 2476,
+"len": 2480,
 "verdict": "MISMATCH"
 },
 {
@@ -16145,7 +16145,7 @@
 "addr": "0x004626B0",
 "name": "CreateType35AGO",
 "src": "src/AGO/AGO.c",
-"len": 393,
+"len": 395,
 "verdict": "MISMATCH"
 },
 {
@@ -16180,14 +16180,14 @@
 "addr": "0x00462C50",
 "name": "CreateType28AGO",
 "src": "src/AGO/AGO.c",
-"len": 469,
+"len": 465,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00462E30",
 "name": "CreateType67AGO",
 "src": "src/AGO/AGO.c",
-"len": 479,
+"len": 473,
 "verdict": "MISMATCH"
 },
 {
@@ -16236,7 +16236,7 @@
 "addr": "0x004656E0",
 "name": "AGO_Define_OrthogonalVectors",
 "src": "src/AGO/AGO.c",
-"len": 380,
+"len": 370,
 "verdict": "MISMATCH"
 },
 {

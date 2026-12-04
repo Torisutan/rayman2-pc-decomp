@@ -28,7 +28,7 @@
 #include "FON/FON_globals.h"
 #include "GAM/A3d.h"
 
-extern void __cdecl AGO_vInit(void);                     /* 0x0045ffa0 */
+#include "AGO/AGO_pub.h"
 extern char *__cdecl FIL_PC_fn_szGetDirectoryOfSaveGame(void);                 /* 0x00492700 */
 #include "GAM/Always.h"
 #include "SND/sndtype.h"
