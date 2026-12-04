@@ -562,8 +562,7 @@ extern void __cdecl GEO_xDeleteMemoryChannel(unsigned long ulChannel);
 /* 0x4077D0 */
 extern void __cdecl GEO_xSelectMemoryChannel(unsigned int uiMode);
 
-/* 0x00407920 */
-extern void __cdecl GAM_fn_vSetGameMemoryInFix(void);
+#include "GAM/ZeMem.h"
 
 void __cdecl GAM_PC_fn_vFreeLevelMemoryUseFix(void)
 {

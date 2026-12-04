@@ -214,12 +214,7 @@ unsigned char __cdecl fn_ucGetDsgVar(unsigned char ucId, unsigned char ucIndex, 
 
 #include "AGO/AGO_pub.h"
 
-extern void __cdecl fn_vChangeDetailsValue(unsigned long ulValue);
-extern void __cdecl fn_vChangeMusicVolumeValue(unsigned long ulValue);
-extern void __cdecl fn_vChangeFxVolumeValue(unsigned long ulValue);
-#define AI_M_pfn_fn_vChangeDetailsValue     fn_vChangeDetailsValue
-#define AI_M_pfn_fn_vChangeMusicVolumeValue fn_vChangeMusicVolumeValue
-#define AI_M_pfn_fn_vChangeFxVolumeValue    fn_vChangeFxVolumeValue
+#include "GAM/GamOpt.h"
 
 #define AI_M_g_h_StdCamCaracter    (GAM_g_stEngineStructure.h_StdCamCaracter)
 
@@ -3238,15 +3233,15 @@ AI_tdstNodeInterpret *__cdecl fn_p_stOptionChangerProc(
         break;
 
     case 0x97:
-        AI_M_pfn_fn_vChangeDetailsValue(M_GetSetParam_lValue(&stParam));
+        fn_vChangeDetailsValue(M_GetSetParam_lValue(&stParam));
         break;
 
     case 0x98:
-        AI_M_pfn_fn_vChangeMusicVolumeValue(M_GetSetParam_lValue(&stParam));
+        fn_vChangeMusicVolumeValue(M_GetSetParam_lValue(&stParam));
         break;
 
     case 0x99:
-        AI_M_pfn_fn_vChangeFxVolumeValue(M_GetSetParam_lValue(&stParam));
+        fn_vChangeFxVolumeValue(M_GetSetParam_lValue(&stParam));
         break;
 
     case 0x9a:
@@ -5643,7 +5638,6 @@ AI_tdstNodeInterpret *__cdecl fn_p_stSaveCurrentSoundRequest(
 #include "GAM/STRUCTUR/Engmode.h"
 
 #include "AI/AI_Erm.h"
-#include "GAM/GamOpt.h"
 
 /* 0x00470000 */
 AI_tdstNodeInterpret *__cdecl fn_p_stMiscProtectProcedure(

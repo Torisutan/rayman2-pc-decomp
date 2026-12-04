@@ -52,7 +52,6 @@ extern char  AI_PAD_cAnalogValueY_storage;    /* 0x4B9B60 */
 extern char *__cdecl FIL_PC_fn_szGetDirectoryOfOptions(void);
 extern char *__cdecl FIL_PC_fn_szGetTempPath(void);
 
-extern void fn_vValidateAllOption(void);
 extern unsigned char __cdecl IPT_fn_bLoadOptionsFromFile(FILE *p_stFile);
 extern void *_alloca(unsigned int);                        /* 0x0045FE80 */
 
@@ -71,9 +70,6 @@ unsigned char __cdecl GAM_PC_fn_bBuildSaveSlotPath(char *pszOut, long lSlotId);
 long __cdecl fn_lGetNbAvailableSlots(void);
 
 int __cdecl GAM_PC_fn_bDeleteDirectoryTree(char *pszDir);
-void __cdecl fn_vChangeDetailsValue(unsigned long ulValue);
-void __cdecl fn_vChangeMusicVolumeValue(unsigned long ulValue);
-void __cdecl fn_vChangeFxVolumeValue(unsigned long ulValue);
 extern void __cdecl SND_fn_vSetVolumeLineSound(void *pLine, long lNewVolume);
 
 static const char GAM_ENG_szGeneralSaveFmt[] = "%s\\%s\\General.sav";

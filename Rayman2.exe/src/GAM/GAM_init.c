@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include "GAM/GAM_types.h"
+#include "GAM/ZeMem.h"
 #include "GAM/GAM_globals.h"
 #include "GAM/GAM_PC_session.h"
 #include "AI/AI_types.h"
@@ -70,7 +71,6 @@ extern void __cdecl RND_fn_vRemapRandomTable(void);
 #include "SND/sndtype.h"
 #include "SND/sndfile.h"
 
-void __cdecl GAM_fn_vSetGameMemoryInLevel(void);
 void __cdecl GEO_xCreateMemoryChannel(unsigned char ucChannel, unsigned long ulSize);
 void __cdecl GLI_PC_fn_vInitGliBlock0(uint32_t ulSize);
 void __cdecl GLI_PC_fn_vInitGliBlock1(uint32_t ulSize);
@@ -187,7 +187,6 @@ void __cdecl GAM_PC_fn_vProcessExternalCtrlCmds(short nCount);
 void __cdecl FUN_0044f500(unsigned char ucValue);
 
 void __cdecl GEO_xSelectMemoryChannel(unsigned int uiMode);
-void __cdecl GAM_fn_vSetGameMemoryInFix(void);
 
 void __cdecl FUN_00414e70(float xRate);
 

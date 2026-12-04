@@ -3,6 +3,9 @@
 
 #include "GAM/GAM_globals.h"
 
+void GAM_fn_vSetGameMemoryInFix(void);
+void GAM_fn_vSetGameMemoryInLevel(void);
+
 void __cdecl fn_vGameFreeInHLM(void *p_vPointer);
 
 #define GAM_C_ActionMalloc  0

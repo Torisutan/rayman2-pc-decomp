@@ -6,6 +6,8 @@
 #include "AI/AI_types.h"
 #include "GAM/GAM_globals.h"
 #include "GAM/GamOpt.h"
+#include "GAM/ZeMem.h"
+#include "GAM/ObjType.h"
 #include "GAM/GAM_PC_session.h"
 #include "MGT/MGT_globals.h"
 #include "GAM/GAM_types.h"
@@ -61,7 +63,6 @@ extern void __cdecl SND_fn_vSetVolumeLineSound(void *pLine, long lNewVolume);
 /* 0x004099d0 */
 void         GAM_PC_fn_vCheckMemoryCanary(void);
 void __cdecl FUN_004668e0(int iIgnored);
-void         fn_vFirstInitObjectTypeStructure(void);
 void         fn_v_UnclearPreviousLoadedAnims(void);
 unsigned char __cdecl GAM_PC_fn_bDeleteSaveSlot(unsigned int uSlot);
 
@@ -118,7 +119,6 @@ long __cdecl GLD_bDeleteViewport(short hDev_unused, short hVpPacked);
 
 /* 0x4077D0 */
 extern void __cdecl GEO_xSelectMemoryChannel(unsigned int uiMode);
-extern void __cdecl GAM_fn_vSetGameMemoryInLevel(void);
 
 /* 0x00509E74 */
 extern struct IPT_tdstInput_ IPT_g_hInputStructure;
@@ -182,7 +182,6 @@ extern void __cdecl GEO_xDeleteMemoryChannel(unsigned long ulChannel);
 extern void __cdecl Mmg_fn_vFreeBlock(unsigned char ucBlockId, unsigned char ucModuleId, void *p_stMyBlocksInfo);
 extern void __cdecl Mmg_fn_vDeleteBlock(unsigned char ucBlockId, unsigned char ucModuleId, void *p_stMyBlocksInfo);
 extern void __cdecl GEO_xSelectMemoryChannel(unsigned int uiMode);
-extern void __cdecl GAM_fn_vSetGameMemoryInFix(void);
 
 /* 0x00440AE0 */
 extern void __cdecl MGT_PC_fn_vDestroyModifiedObject(short sModuleIdx);
@@ -219,8 +218,6 @@ unsigned char GAM_fn_bIsDesInitMode(void)
 
     return ucReturn;
 }
-
-void fn_vValidateAllOption(void);
 
 void GAM_fn_vChooseTheGoodInit(void)
 {
@@ -351,7 +348,3 @@ void fn_vOneTrame(void)
     p_fn_vDisplayAll();
     p_fn_vReadInput();
 }
-
-void __cdecl fn_vChangeDetailsValue(unsigned long ulValue);
-void __cdecl fn_vChangeMusicVolumeValue(unsigned long ulValue);
-void __cdecl fn_vChangeFxVolumeValue(unsigned long ulValue);

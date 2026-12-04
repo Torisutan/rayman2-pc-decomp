@@ -245,8 +245,6 @@ unsigned char       fn_bPlayerSaveGameAll(void);              /* 0x00410360 */
 unsigned char       fn_bLevelSaveGameAll(void);              /* 0x004103a0 */
 unsigned char       fn_bLoadPlayerSaveGameAfterLoadLevel(void);            /* 0x00410410 */
 
-void                fn_vValidateAllOption(void);
-
 /* 0x0044f4e0 */
 unsigned char       SNA_PC_fn_ucGetLoadType(void);
 void                GAM_PC_fn_vRewindEngineClock(void);
