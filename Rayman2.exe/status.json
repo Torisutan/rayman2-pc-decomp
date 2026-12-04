@@ -1390,7 +1390,7 @@
 "name": "TFMT_pszReadNextChar2",
 "src": "src/GAM/TextFrmt.c",
 "len": 1106,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004094C0",
@@ -1649,14 +1649,14 @@
 "name": "fn_vTreatDynamicHierarchy",
 "src": "src/GAM/GameEng.c",
 "len": 585,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040AA10",
 "name": "fn_vTreatDynamicHierarchyOfPlatForms",
 "src": "src/GAM/GameEng.c",
 "len": 379,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040AB90",
@@ -2055,7 +2055,7 @@
 "name": "fn_bThisTypeFromOneVsThisTypeFromTwo",
 "src": "src/GAM/ZdxStuff.c",
 "len": 549,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040D7A0",
@@ -7745,7 +7745,7 @@
 "addr": "0x0042B480",
 "name": "GLI_PC_fn_vBlendScanlineRGB",
 "src": "src/GLI/DevVpt.c",
-"len": 546,
+"len": 548,
 "verdict": "MISMATCH"
 },
 {
@@ -8894,7 +8894,7 @@
 "name": "CAM_lHaveITakeSThgIntoTheMug",
 "src": "src/MEC/DNMCame.c",
 "len": 397,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00434520",
@@ -8922,7 +8922,7 @@
 "name": "DNM_p_stObstacleCameraObstacle",
 "src": "src/MEC/DNMCame.c",
 "len": 4054,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00435640",
@@ -9299,7 +9299,7 @@
 "addr": "0x00437E60",
 "name": "MEC_fn_vCollideBaseMechanic",
 "src": "src/MEC/MECBhv.c",
-"len": 4629,
+"len": 4630,
 "verdict": "MISMATCH"
 },
 {
@@ -9341,7 +9341,7 @@
 "addr": "0x0043B360",
 "name": "MEC_fn_vGroundObstacleManagement",
 "src": "src/MEC/MECBhv.c",
-"len": 8101,
+"len": 8102,
 "verdict": "MISMATCH"
 },
 {
@@ -9447,7 +9447,7 @@
 "name": "MEC_fn_vImposeSpeed",
 "src": "src/MEC/MECOpt.c",
 "len": 395,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0043E4E0",
@@ -11197,7 +11197,7 @@
 "name": "SNA_PC_vReadAndRelocateSnd",
 "src": "src/MMG/SNA_reloc.c",
 "len": 171,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0044D3A0",
@@ -15606,7 +15606,7 @@
 "addr": "0x0045C850",
 "name": "HIE_fn_hFindAllMirrorsInHierarchy",
 "src": "src/HIE/HieDraw.c",
-"len": 338,
+"len": 333,
 "verdict": "MISMATCH"
 },
 {
@@ -16145,7 +16145,7 @@
 "addr": "0x004626B0",
 "name": "CreateType35AGO",
 "src": "src/AGO/AGO.c",
-"len": 393,
+"len": 395,
 "verdict": "MISMATCH"
 },
 {
@@ -16236,7 +16236,7 @@
 "addr": "0x004656E0",
 "name": "AGO_Define_OrthogonalVectors",
 "src": "src/AGO/AGO.c",
-"len": 380,
+"len": 370,
 "verdict": "MISMATCH"
 },
 {
@@ -17980,7 +17980,7 @@
 "name": "fn_p_stDotProduct",
 "src": "src/AI/FuncRay2.c",
 "len": 100,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00478560",
@@ -18505,7 +18505,7 @@
 "name": "fn_p_st_SPO_GetDrawFlag",
 "src": "src/AI/Function.c",
 "len": 106,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0047D710",
@@ -19968,7 +19968,7 @@
 "name": "CAM_fn_vComputeRefAxis",
 "src": "src/AI/CAM_Base.c",
 "len": 594,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00483E40",

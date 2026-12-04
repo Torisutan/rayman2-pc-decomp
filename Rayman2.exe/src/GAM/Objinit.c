@@ -17,7 +17,7 @@
 #include "GAM/Actions/StdGame.h"
 
 extern void __cdecl HIE_fn_vInitMatrixStack(void);
-void __cdecl fn_vInitAlwaysModel(int eObjIniType);
+#include "GAM/Always.h"
 
 /* 0x00403290 */
 void fn_vInitAllObjectsWhenNewGameStart(void)
@@ -53,8 +53,6 @@ extern void *__cdecl SECT_fn_hCreateElementLstDNMLights(void);
 #include "SCT/Sector.h"
 
 #pragma intrinsic(memcpy)
-
-extern unsigned char __cdecl fn_ucIsAnAlwaysObject(void *p_stEngineObject);
 
 #include "SCT/SectExt.h"
 

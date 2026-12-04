@@ -37,7 +37,7 @@ void __cdecl fn_vUpdateLight(struct HIE_tdstSuperObject_ *hSupObject);
 
 void __cdecl fn_vTreatCharactersInSector(struct HIE_tdstSuperObject_ *hCharacter);
 
-void __cdecl fn_vInitAlwaysModel(int eObjIniType);
+#include "GAM/Always.h"
 
 extern HIE_tdstSuperObject *gp_stDynamicWorld;
 extern HIE_tdstSuperObject *gp_stInactiveDynamicWorld;
@@ -346,7 +346,6 @@ void fn_vTreatDynamicHierarchy(HIE_tdstSuperObject *hSuperObj,
                                    HIE_tdstSuperObject *hMainChar,
                                    MTH3D_tdstVector *p_stMainCharTranslation);
 void fn_vTreatDynamicHierarchyOfPlatForms(HIE_tdstSuperObject *hSuperObj);
-void fn_vKillAllAlwaysInNonActiveSectors(void);
 
 void GAM_fn_vEngine(void);
 
@@ -356,9 +355,6 @@ void fn_vDisplayFix(void);
 #include "GAM/ia_dnm.h"
 
 long PLA_fn_bTestIfEndOfAction(HIE_tdstSuperObject *hSuperObj);
-
-/* 0x0040C0C0 */
-void __cdecl fn_vKillAlwaysByPersonalType(tdObjectType otPersonalType);
 
 /* 0x00409A90 */
 void __cdecl TFMT_ucClearNumberOfCurrentTextAffiche(HIE_tdstSuperObject *p_SuperObjPersoTreated);

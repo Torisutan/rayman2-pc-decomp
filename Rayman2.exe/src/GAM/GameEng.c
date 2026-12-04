@@ -494,8 +494,6 @@ void fn_vTreatDynamicHierarchyOfPlatForms(HIE_tdstSuperObject *hSuperObj)
     HIE_fn_bPopMatrix();
 }
 
-void fn_vKillAllAlwaysInNonActiveSectors(void);
-
 #define GAM_g_hNewMainCharacterSO   (*(HIE_tdstSuperObject **)(GAM_ENGINE_BASE + 0x1FC)) /* 0x50057C */
 
 #define GAM_g_hDevice3D             (GAM_g_stEngineStructure.hGLDDevice)             /* 0x500454 */

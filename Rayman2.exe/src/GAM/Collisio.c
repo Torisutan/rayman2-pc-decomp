@@ -68,7 +68,7 @@ static __inline ACP_tdxBool HIE_fn_SO_bHasNoTransformationMatrix( struct HIE_tds
 
 #include "GAM/ZdxStuff.h"
 
-extern unsigned char  __cdecl fn_ucIsAnAlwaysObject(void *p_stEngineObject);     /* 0x40BC60 */
+#include "GAM/Always.h"
 
 /* 0x0042DE30 */
 void *PO_fn_hGetCollideSet(struct PO_tdstPhysicalObject_ *_hPhysicalObject)

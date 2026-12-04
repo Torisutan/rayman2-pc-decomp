@@ -28,10 +28,8 @@
 #include "FON/FON_globals.h"
 #include "GAM/A3d.h"
 
-extern void __cdecl fn_vKillAllAlways(void);              /* 0x0040c200 */
 extern void __cdecl AGO_vInit(void);                     /* 0x0045ffa0 */
 extern char *__cdecl FIL_PC_fn_szGetDirectoryOfSaveGame(void);                 /* 0x00492700 */
-extern void __cdecl fn_vKillAllAlwaysModel(void);
 #include "GAM/Always.h"
 #include "SND/sndtype.h"
 #include "SND/sndfile.h"
@@ -135,7 +133,7 @@ extern void  __cdecl INO_PC_fn_vShutdown(void);
 /* 0x403290 */
 extern void GAM_fn_vSetEngineInFixMode(void);
 extern void __cdecl GAM_PC_fn_vCloseCdFallbackFile(void);
-extern void __cdecl fn_vLastDesinitFamilyStructure(void);
+#include "GAM/Family.h"
 extern void FON_fn_vDesInitFonts(void);
 
 unsigned char SNA_PC_fn_ucGetLoadType(void);
@@ -156,8 +154,6 @@ extern void __cdecl GLI_xSetViewportCamera(short hDevice, short hViewport, long 
 
 /* 0x500554 */
 extern void __cdecl SND_fn_vKillAllObjectSound(void);
-
-extern void __cdecl fn_vDesinitFamilyStructureForPriority(unsigned char ucPriority);
 extern void __cdecl fn_vRemoveAllMicros(void);
 extern void __cdecl GAM_PC_fn_vFreeLevelMemoryUseFix(void);
 

@@ -53,7 +53,7 @@ extern void  __cdecl fn_vSectInfoSetCurrentSector(struct tdstSectInfo_ *h_SectIn
 extern void  __cdecl fn_vInsertObjectInSectorList(HIE_tdstSuperObject *hSector,
                                                   HIE_tdstSuperObject *hCharacter);/* 0x412740 */
 
-void fn_vKillAllAlways(void);
+#include "GAM/Always.h"
 ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
 
 /* 0x0040BB50 */
