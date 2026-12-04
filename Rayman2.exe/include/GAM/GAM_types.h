@@ -335,9 +335,9 @@ void                fn_vCollSetInitValueSAI(void *hCollSet);
 void                fn_vCollSetFreeInitValueSAI(void *hCollSet);
 struct tdstCollSet_ *fn_h_CollSetRealAlloc(void);
 void                fn_vCollSetFree(struct tdstEngineObject_ *p_stObject);
-void                fn_vCollSetDesinit(struct tdstEngineObject_ *p_stObject, int eObjectInit);
+void                fn_vCollSetDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);
 void                fn_vCorrectAllActivationLists(struct tdstEngineObject_ *p_stObject);
-void                fn_vCollSetInit(struct tdstEngineObject_ *p_stObject, int eObjectInit);
+void                fn_vCollSetInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);
 
 unsigned long       GAM_PC_fn_ulGetQuitFlag(void);
 

@@ -135,14 +135,10 @@ extern void __cdecl GEO_vGetMinMaxPointOfIndexedAlignedBox(ACP_tdxHandleOfObject
 
 #include "POS/PosProto.h"
 #include "PO/POProto.h"
+#include "PCS/PCS_Prt.h"
 
-extern void *PCS_fn_hGetZddGeoObjOfPhysicalCollSet(struct tdstPhysicalCollSet_ *_hPhyCollSet);
-extern void *PCS_fn_hGetZdeGeoObjOfPhysicalCollSet(struct tdstPhysicalCollSet_ *_hPhyCollSet);
-extern void *PCS_fn_hGetZdrGeoObjOfPhysicalCollSet(struct tdstPhysicalCollSet_ *_hPhyCollSet);
 extern GMT_tdxHandleToGameMaterial fn_hIsTypeExistsInGeoObj(ACP_tdxHandleOfObject _hGeoObj, GMT_tdxMask _wMaterialMask);
 extern ACP_tdxHandleOfObject fn_hIsThisZoneActive(HIE_tdstSuperObject *_hCharacter, unsigned char _ucZoneType, unsigned char _ucZoneNumber);
-
-extern void *PCS_fn_hGetZdmGeoObjOfPhysicalCollSet(struct tdstPhysicalCollSet_ *_hPhyCollSet);
 
 #define AI_M_pfn_GAM_hGetSuperObjectFromStdGame_fr2 fn_h_StandardGameGetSuperObject
 
