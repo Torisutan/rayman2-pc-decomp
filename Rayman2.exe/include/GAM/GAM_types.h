@@ -353,11 +353,7 @@ void GAM_fn_vEngine(void);
 /* 0x00419A30 */
 void fn_vDisplayFix(void);
 
-/* 0x00412230 */
-void __cdecl fn_vMakeCharacterReact(HIE_tdstSuperObject *p_stSuperObj);
-
-/* 0x00412150 */
-void __cdecl fn_vMakeCharacterMechanicallyReact(HIE_tdstSuperObject *p_stSuperObj);
+#include "GAM/ia_dnm.h"
 
 long PLA_fn_bTestIfEndOfAction(HIE_tdstSuperObject *hSuperObj);
 

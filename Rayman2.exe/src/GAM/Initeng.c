@@ -707,7 +707,6 @@ extern void __cdecl SNA_PC_fn_vSetLoadType(unsigned char);
 void __cdecl GAM_PC_fn_vReseedLoadTables(void);
 extern unsigned char fn_bLoadLevelSaveGameAfterLoadLevel(void);
 extern void __cdecl fn_vInitAllObjectsWhenSavedGameJustLoaded(void);
-void __cdecl InitArrayOfDynamicFunction(void **p_pfnRecord);
 extern void __cdecl GLI_PC_fn_vShowProgressUiIfOverlay(void);
 #include "GLI/ui_reset_redraw.h"
 #include "GLI/GLI_globals.h"
@@ -1086,7 +1085,7 @@ void fn_vInitLevelLoop(void)
         SND_fn_lSendRequestSound(-1, GAM_g_lSoundObjectTypeMusic, (void *)GAM_PC_g_hMapMusicSound, 0, (void *)0);
     }
 
-    InitArrayOfDynamicFunction((void **)GAM_g_a_pfnDynamicFunction);
+    InitArrayOfDynamicFunction(g_a_pfnDynamicFunction);
     IPT_fn_vResetInputEntry();      /* 0x42e090 */
     PLA_fn_vInitHeaps();
     GAM_PC_g_ul49f2b4 = 0;

@@ -32,9 +32,7 @@ void *g_AlphabetCharacterPointer;
 extern void __cdecl MMG_PC_fn_vInstallTableDsgVars(AI_tdstMind *p_stMind);
 extern void __cdecl MMG_PC_fn_vRunTamperCodeBlock(AI_tdstMind *volatile p_stMind);
 
-/* 0x00412020 */
 extern HIE_tdstSuperObject *g_hCharacterLauchingSoundEvents;
-extern void __cdecl DNM_p_stDynamicsCameraMechanics(void);
 
 /* 0x004B7300 */
 extern unsigned long GAM_PC_g_ulNbFixObject;
@@ -81,7 +79,6 @@ extern void __cdecl GLD_PC_fn_vRestartFrameTimer(void);
 
 void __cdecl GAM_PC_fn_vReseedLoadTables(void);
 unsigned char __cdecl GAM_PC_fn_ucFindLevelNameIndex(char *szName);
-void __cdecl InitArrayOfDynamicFunction(void **p_pfnRecord);
 void __cdecl GAM_PC_fn_vSetLevelLoadFlag(void);
 
 void __cdecl GAM_PC_fn_vProtectFlaggedObjects(int _bSkipTamper);

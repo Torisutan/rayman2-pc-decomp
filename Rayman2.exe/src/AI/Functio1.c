@@ -116,9 +116,7 @@ extern ACP_tdxBool INT_fn_bDetectIntersectSegmentWithBox(MTH3D_tdstVector *p_stV
 #define AI_GCM_ulCurrentTimerCount GAM_g_ulAccumulatedTime  /* 0x5003EC */
 #define AI_C_HIE_Flag_ulNotHitByRayTrace  ((unsigned long)0x40)
 
-/* 0x00411FC0 */
-extern void *__cdecl fn_hSuperObjectGetLastCollidedCharacter(void *hCharacter);
-#define AI_M_pfn_fn_hSuperObjectGetLastCollidedCharacter  fn_hSuperObjectGetLastCollidedCharacter
+#include "GAM/ia_dnm.h"
 
 extern void __cdecl fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum, char *szMsg);
 #define AI_M_pfn_M_AIFatalError_fn1(uwError) \

@@ -113,8 +113,7 @@ extern void __cdecl WP_fnv_WayPoint_ComputeLocation(WP_tdhWayPoint _hWayPoint, M
 extern void *__cdecl WPG_fn_hGetArcList(int *hSrcNode);
 #define AI_M_pfn_WPG_fn_hGetArcList(n)  WPG_fn_hGetArcList((int *)(n))
 
-extern void __cdecl fn_vGetScrollSpeedMatCollided(HIE_tdstSuperObject *p_stSuperObj, MTH3D_tdstVector *p_stVector,
-                                                  unsigned long ulObstacleType);
+#include "GAM/ia_dnm.h"
 
 extern ACP_tdxIndex __cdecl GEO_xGetCenterPointOfIndexedSphere(ACP_tdxHandleOfObject hObject,
                                                                ACP_tdxHandleOfElement hElement,

@@ -161,21 +161,13 @@ AI_tdstNodeInterpret *AI_g_a_p_stLoopTree[50];
 
 #include "GAM/Objinit.h"
 
-/* 0x412040 */
-extern void *__cdecl fn_h_GetCurrentDNMIdCard(void *p_SuperObjPerso);
-#define AI_M_pfn_fn_h_GetCurrentDNMIdCard  fn_h_GetCurrentDNMIdCard
+#include "GAM/ia_dnm.h"
 
-#define AI_M_pfn_fn_szGetStringFromParam   fn_szGetStringFromTextOrStringParam
-
+/* 0x500FAA */
 extern void __cdecl GAM_fn_vAskToChangeLevel(char *szNewLevelName, ACP_tdxBool _bAskForAutosave);
 #define AI_M_pfn_GAM_vAskToChangeLevel     GAM_fn_vAskToChangeLevel
 
-extern void __cdecl fn_vExchangeTwoObjectsInCurrentObjectsTable(HIE_tdstSuperObject *p_stSuperObject, unsigned short w_ObjectA, unsigned short w_ObjectB);
-
-extern unsigned short __cdecl fn_uwGetObjectTableNumberOfelements(tdxHandleToObjectsTablesList _hTargetTable);
-#define AI_M_pfn_fn_uwGetObjectTableNb fn_uwGetObjectTableNumberOfelements
-extern void __cdecl fn_vCopyObjectFromObjectTabletoAnother(tdxHandleToObjectsTablesList _hTargetTable, tdxHandleToObjectsTablesList _hSourceTable,unsigned short _uwTargetObject, unsigned short _uwSourceObject);
-#define AI_M_pfn_fn_vCopyObjectInTable fn_vCopyObjectFromObjectTabletoAnother
+#include "GAM/ObjsTbls.h"
 
 extern void __cdecl fn_vTakeControlOfChannel(struct tdstEngineObject_ *_hActor, unsigned short _uwChannel, ACP_tdxBool _bControlled);
 #define AI_M_pfn_fn_vTakeControlOfChannel fn_vTakeControlOfChannel
@@ -401,9 +393,6 @@ extern void          __cdecl fn_vCollSetSetColliderPriority(struct tdstCollSet_ 
 extern void          __cdecl fn_vCollSetSetColliderType(struct tdstCollSet_ *hCollSet, unsigned char ucType);
 extern void          __cdecl fn_vCollSetSetColliderReal(struct tdstCollSet_ *hCollSet, short wIndex, float xReal);
 extern void          __cdecl fn_vCollSetSetColliderVector(struct tdstCollSet_ *hCollSet, short wIndex, MTH3D_tdstVector *p_stVector);
-
-extern void __cdecl fn_vSuperObjectSetLastCollidedCharacter(HIE_tdstSuperObject *hCharacter, HIE_tdstSuperObject *_h_LastCollidedCharacter);
-#define AI_M_pfn_fn_vSuperObjectSetLastCollidedCharacter fn_vSuperObjectSetLastCollidedCharacter
 
 #define AI_M_pfn_fn_pstGetDNMReport fn_pstGetDNMReport
 
@@ -638,9 +627,12 @@ AI_tdstNodeInterpret *__cdecl fn_p_stMiscNoProcedure(
             DNM_tdstDynamics *p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
             if (p_stDynamics != NULL)
             {
-                void *hMecIdCard = AI_M_pfn_fn_h_GetCurrentDNMIdCard(p_SuperObjPerso);
-                if (hMecIdCard != NULL)
-                    DNM_fn_vChangeIdCard(p_stDynamics, hMecIdCard);
+
+					DNM_tdxHandleToMecIdentityCard hMecIdCard = fn_h_GetCurrentDNMIdCard(p_SuperObjPerso);
+					if ( hMecIdCard )
+					{
+						DNM_fn_vChangeIdCard(p_stDynamics, hMecIdCard);
+					}
             }
         }
         break;
@@ -1409,7 +1401,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stBuildObjectTableFromTableAndStringProcedure
         long          lStart, lEnd;
         unsigned char stStatus[0x30];
 
-        pszChar = AI_M_pfn_fn_szGetStringFromParam(&stParam);
+        pszChar = fn_szGetStringFromTextOrStringParam(&stParam);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         xScreenWidth = M_ReturnParam_xValue(&stParam);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -1427,34 +1419,38 @@ AI_tdstNodeInterpret *__cdecl fn_p_stBuildObjectTableFromTableAndStringProcedure
 
     case 0x5f:
     {
-        short  wNbObjectsInTargetTable = 0, wNbObjectsInSourceTable = 0;
-        short  wTargetObject = 0;
+			short wNbObjectsInTargetTable = 0, wNbObjectsInSourceTable = 0;
+			short wTargetObject = 0;
 
-        void  *hSourceObjectTable = stParam.uParam.p_stEngObjValue;
+			tdxHandleToObjectsTablesList hSourceObjectTable = M_GetSetParam_hObjectTable(&stParam);
 
-        void  *hTargetObjectTable = M_GetMSHandle(p_SuperObjPerso,3dData)->h_CurrentObjectsTable;
-        wNbObjectsInTargetTable = AI_M_pfn_fn_uwGetObjectTableNb(hTargetObjectTable);
-        wNbObjectsInSourceTable = AI_M_pfn_fn_uwGetObjectTableNb(hSourceObjectTable);
+			tdxHandleToObjectsTablesList hTargetObjectTable = fn_h3dDataGetCurrentObjectsTable(M_GetMSHandle(p_SuperObjPerso,3dData));
+			wNbObjectsInTargetTable = fn_uwGetObjectTableNumberOfelements(hTargetObjectTable);
+			wNbObjectsInSourceTable = fn_uwGetObjectTableNumberOfelements(hSourceObjectTable);
 
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        pszChar = AI_M_pfn_fn_szGetStringFromParam(&stParam);
+			M_EvalNextParameter(&stParam);
+			pszChar = fn_szGetStringFromTextOrStringParam(&stParam);
 
-        while ((*pszChar) && (wTargetObject < wNbObjectsInTargetTable))
-        {
+			while ( (*pszChar) && (wTargetObject < wNbObjectsInTargetTable) )
+			{
 
-            short wSourceObject = toupper(*pszChar) - ' ';
-            if (wSourceObject < 0 || wSourceObject >= wNbObjectsInSourceTable)
-                wSourceObject = 0;
-            AI_M_pfn_fn_vCopyObjectInTable(hTargetObjectTable, hSourceObjectTable, wTargetObject, wSourceObject);
-            pszChar++;
-            wTargetObject++;
-        }
+				short wSourceObject = toupper(*pszChar) - ' ';
+				if ( wSourceObject < 0 || wSourceObject >= wNbObjectsInSourceTable )
+					wSourceObject = 0;
 
-        while (wTargetObject < wNbObjectsInTargetTable)
-        {
-            AI_M_pfn_fn_vCopyObjectInTable(hTargetObjectTable, hSourceObjectTable, wTargetObject, 0);
-            wTargetObject++;
-        }
+				fn_vCopyObjectFromObjectTabletoAnother(hTargetObjectTable, hSourceObjectTable, wTargetObject, wSourceObject);
+
+				pszChar ++;
+				wTargetObject ++;
+			}
+
+			while ( wTargetObject < wNbObjectsInTargetTable )
+			{
+
+				fn_vCopyObjectFromObjectTabletoAnother(hTargetObjectTable, hSourceObjectTable, wTargetObject, 0);
+
+				wTargetObject ++;
+			}
     }
         return p_stTree;
 
@@ -2161,7 +2157,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stStringProc(
 
     if (eProcedureId != 0xf2)
     {
-        pszString = AI_M_pfn_fn_szGetStringFromParam(&stParam);
+        pszString = fn_szGetStringFromTextOrStringParam(&stParam);
         if (pszString != NULL)
             wStringLength = (short)strlen(pszString);
 
@@ -2219,7 +2215,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stIntToText(
     AI_tdstNodeInterpret *p_stNext;
 
     p_stNext  = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    pszString = AI_M_pfn_fn_szGetStringFromParam(&stParam);
+    pszString = fn_szGetStringFromTextOrStringParam(&stParam);
 
     p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stNext, &stParam);
     iValue   = M_ReturnParam_lValue(&stParam);
@@ -4568,7 +4564,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stResetLastCollisionActor(
     {
     case 0xeb:
         if (M_GetMSHandle(hNewSuperObjPerso,StandardGame) != NULL)
-            AI_M_pfn_fn_vSuperObjectSetLastCollidedCharacter(hNewSuperObjPerso, NULL);
+            fn_vSuperObjectSetLastCollidedCharacter(hNewSuperObjPerso, NULL);
         break;
     case 0xec:
         p_stReport = AI_M_pfn_fn_pstGetDNMReport(hNewSuperObjPerso);
@@ -7546,7 +7542,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stMenuAndVignetteProcedure(
     {
     case 0x79:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        p_szString = AI_M_pfn_fn_szGetStringFromParam(&stParam);
+        p_szString = fn_szGetStringFromTextOrStringParam(&stParam);
         fn_vAskToDisplayVignette(p_szString);
         return p_stTree;
 

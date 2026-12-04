@@ -194,8 +194,7 @@ void __cdecl fn_v3dDataUpdateBrainCounter(HIE_tdstSuperObject *_hCharacter);
 void __cdecl fn_v3dDataSetBrainComputationFrequency(MS_tdxHandleTo3dData h_3dData, unsigned char _ucFrequency);
 void __cdecl fn_v3dDataSetLightComputationFrequency(MS_tdxHandleTo3dData h_3dData, unsigned char _ucFrequency);
 
-/* 0x004120D0 */
-void __cdecl fn_vMakeCharacterThink(HIE_tdstSuperObject *p_stSuperObj);
+#include "GAM/ia_dnm.h"
 
 /* 0x0040FAA0 */
 ACP_tdxBool __cdecl PLA_fn_bSetNewState(HIE_tdstSuperObject *p_stSuperObject,

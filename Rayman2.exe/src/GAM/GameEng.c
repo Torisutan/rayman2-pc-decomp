@@ -739,8 +739,6 @@ void fn_vDisplayAll(void)
 
 extern void __cdecl GEO_fn_vComputeCameraParametersForCulling(void *, float);
 
-void __cdecl fn_vMakeCharacterReact(HIE_tdstSuperObject *p_stSuperObj);
-
 #define GAM_M_GetEngineObjectOfActor(p_stSuperObject) \
     ((((p_stSuperObject)->ulTypeOfLinkedObject) != HIE_C_ulActor) ? NULL : \
      ((struct tdstEngineObject_ *)(HIE_fn_hGetSuperObjectObject(p_stSuperObject))))
