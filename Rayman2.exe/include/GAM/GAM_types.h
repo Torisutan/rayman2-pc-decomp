@@ -13,8 +13,7 @@
 
 #include "GAM/STRUCTUR/Objects.h"
 
-/* 0x4062F0 */
-void __cdecl fn_vInitAllObjectsWhenMapJustLoaded(void);
+#include "GAM/Objinit.h"
 
 /* 0x40B8D0 */
 void __cdecl CAM_fn_vInitCameras(void);
@@ -32,15 +31,12 @@ HIE_tdstSuperObject *__cdecl CAM_fn_hGetActiveCamera(long _lViewportNumber);
 /* 0x40B950 */
 void __cdecl CAM_fn_vActualizeAViewport(long _lViewport);
 
-/* 0x40AB90 */
-void __cdecl fn_vTreatCameraHierarchy(struct HIE_tdstSuperObject_ *hSuperObj,
-                                      ACP_tdxBool bForcedActivity);
+#include "GAM/GameEng.h"
 
 void __cdecl fn_vUpdateLight(struct HIE_tdstSuperObject_ *hSupObject);
 
 void __cdecl fn_vTreatCharactersInSector(struct HIE_tdstSuperObject_ *hCharacter);
 
-void __cdecl fn_vInitAllObjectTree(int eObjIniType, struct HIE_tdstSuperObject_ *p_stSupObject);
 void __cdecl fn_vInitAlwaysModel(int eObjIniType);
 
 extern HIE_tdstSuperObject *gp_stDynamicWorld;
@@ -354,9 +350,6 @@ void fn_vKillAllAlwaysInNonActiveSectors(void);
 
 void GAM_fn_vEngine(void);
 
-/* 0x0040B150 */
-void fn_vDisplayAll(void);
-
 /* 0x00419A30 */
 void fn_vDisplayFix(void);
 
@@ -367,16 +360,9 @@ void __cdecl fn_vMakeCharacterReact(HIE_tdstSuperObject *p_stSuperObj);
 void __cdecl fn_vMakeCharacterMechanicallyReact(HIE_tdstSuperObject *p_stSuperObj);
 
 long PLA_fn_bTestIfEndOfAction(HIE_tdstSuperObject *hSuperObj);
-void fn_vKillEngineObjectOrAlwaysByPointer(struct tdstEngineObject_ *p_stEngObj);
-
-/* 0x00406220 */
-void __cdecl fn_vKillEngineObjectNotAlways(struct tdstEngineObject_ *p_stObject);
 
 /* 0x0040C0C0 */
 void __cdecl fn_vKillAlwaysByPersonalType(tdObjectType otPersonalType);
-
-/* 0x0040B040 */
-void __cdecl fn_vReputCharacterSuperObjectAtTheWorld(struct HIE_tdstSuperObject_ *h_SupObject);
 
 /* 0x00409A90 */
 void __cdecl TFMT_ucClearNumberOfCurrentTextAffiche(HIE_tdstSuperObject *p_SuperObjPersoTreated);

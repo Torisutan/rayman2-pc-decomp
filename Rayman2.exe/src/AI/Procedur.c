@@ -159,27 +159,16 @@ AI_tdstNodeInterpret *AI_g_a_p_stLoopInit[50];
 long                  AI_g_a_lLoopCpt[50];
 AI_tdstNodeInterpret *AI_g_a_p_stLoopTree[50];
 
-extern void __cdecl fn_vSnifThePlayerIsDead(void);
-#define AI_M_pfn_fn_vSnifThePlayerIsDead   fn_vSnifThePlayerIsDead
+#include "GAM/Objinit.h"
+
 /* 0x412040 */
 extern void *__cdecl fn_h_GetCurrentDNMIdCard(void *p_SuperObjPerso);
 #define AI_M_pfn_fn_h_GetCurrentDNMIdCard  fn_h_GetCurrentDNMIdCard
-
-/* 0x00405FA0 */
-extern void __cdecl fn_vForceActiveAnObject(struct tdstEngineObject_ *p_stObject);
-/* 0x004061B0 */
-extern void __cdecl fn_vDesactiveAnObject(struct tdstEngineObject_ *p_stObject);
-#define AI_M_pfn_fn_vDesactiveAnObject     fn_vDesactiveAnObject
 
 #define AI_M_pfn_fn_szGetStringFromParam   fn_szGetStringFromTextOrStringParam
 
 extern void __cdecl GAM_fn_vAskToChangeLevel(char *szNewLevelName, ACP_tdxBool _bAskForAutosave);
 #define AI_M_pfn_GAM_vAskToChangeLevel     GAM_fn_vAskToChangeLevel
-
-#define AI_M_pfn_fn_vReputCharacterSOAtWorld fn_vReputCharacterSuperObjectAtTheWorld
-
-extern void __cdecl fn_vSnifThePlayerIsDeadWithResurrectionAt(HIE_tdstSuperObject *_hCharacterPositionOne, HIE_tdstSuperObject *_hCharacterPositionTwo);
-#define AI_M_pfn_fn_vSnifPlayerDeadWithResurrection fn_vSnifThePlayerIsDeadWithResurrectionAt
 
 extern void __cdecl fn_vExchangeTwoObjectsInCurrentObjectsTable(HIE_tdstSuperObject *p_stSuperObject, unsigned short w_ObjectA, unsigned short w_ObjectB);
 
@@ -658,7 +647,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stMiscNoProcedure(
     }
 
     case 0x4f:
-        AI_M_pfn_fn_vSnifThePlayerIsDead();
+        fn_vSnifThePlayerIsDead();
         break;
     }
     return p_stTree;

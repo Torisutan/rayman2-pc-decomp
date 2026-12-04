@@ -119,7 +119,7 @@ static int GAM_PC_g_bDesktopNot16Bpp;
 /* 0x401340 */
 static void fn_vEmptyFunction(void) { }
 void __cdecl GAM_fn_vEngine(void);
-void __cdecl fn_vDisplayAll(void);
+#include "GAM/GameEng.h"
 void __cdecl fn_vEngineReadInput(void);
 
 /* 0x0049F374 */

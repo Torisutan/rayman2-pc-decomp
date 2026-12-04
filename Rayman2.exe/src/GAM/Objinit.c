@@ -17,7 +17,6 @@
 #include "GAM/Actions/StdGame.h"
 
 extern void __cdecl HIE_fn_vInitMatrixStack(void);
-void __cdecl fn_vInitAllObjectTree(int eObjIniType, HIE_tdstSuperObject *p_stSupObject);
 void __cdecl fn_vInitAlwaysModel(int eObjIniType);
 
 /* 0x00403290 */
@@ -31,8 +30,6 @@ extern void __cdecl CAM_fn_vReInitCameras(void);
 #define HIE_C_ulMaskSuperObjOrNoAction  0x101
 
 extern void HIE_fn_vPopMatrix(void);
-void __cdecl fn_vInitOneObject(struct tdstEngineObject_ *p_stObject, int eObjIniType);
-void __cdecl fn_vDesinitOneObject(struct tdstEngineObject_ *p_stObject, int eObjIniType);
 #include "DNM/DNM_types.h"
 
 #include "SPO/HieMtStk.h"
@@ -65,7 +62,6 @@ extern unsigned char __cdecl fn_ucIsAnAlwaysObject(void *p_stEngineObject);
 extern void __cdecl SND_fn_vKillAllObjectTypeSound(long type);
 
 ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
-HIE_tdstSuperObject *__cdecl fn_p_stFreeEngineSuperObject(HIE_tdstSuperObject *p_stSuperObject);
 void __cdecl fn_vDestroyAllHierarchy(HIE_tdstSuperObject *p_stSuperObject)
 {
     HIE_tdstSuperObject *p_stChild;
@@ -104,8 +100,6 @@ void __cdecl fn_vDestroyAllHierarchy(HIE_tdstSuperObject *p_stSuperObject)
 
 /* 0x005115D0 */
 unsigned short GAM_g_uw5115d0_storage;
-
-struct tdstEngineObject_ *__cdecl fn_p_stFreeEngineObject(struct tdstEngineObject_ *p_stObject);
 
 HIE_tdstSuperObject *__cdecl fn_p_stFreeEngineSuperObject(HIE_tdstSuperObject *p_stSuperObject)
 {
