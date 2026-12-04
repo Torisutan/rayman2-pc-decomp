@@ -55,8 +55,7 @@ extern void __cdecl fn_vInitActionTable(AI_tdstIntelligence *p_stIntelligence);
 /* 0x00480980 */
 extern AI_tdstNodeInterpret *__cdecl fn_p_stSwapNextParameter2(AI_tdstNodeInterpret *p_stTree);
 
-extern void __cdecl fn_vSaveEngineClock(void);
-extern void __cdecl fn_vLoadEngineClock(void);
+#include "GAM/Clock.h"
 
 #include "GAM/cineinfo.h"
 
@@ -176,20 +175,8 @@ extern void __cdecl fn_vDesactiveAnObject(struct tdstEngineObject_ *p_stObject);
 
 extern void __cdecl GAM_fn_vAskToChangeLevel(char *szNewLevelName, ACP_tdxBool _bAskForAutosave);
 #define AI_M_pfn_GAM_vAskToChangeLevel     GAM_fn_vAskToChangeLevel
-#define AI_M_pfn_HIE_vInvalidateHierarchy  HIE_fn_vInvalidateHierarchy
-#define AI_M_pfn_MEC_vFreePlatformLink     MEC_fn_vFreePlatformLink
 
 #define AI_M_pfn_fn_vReputCharacterSOAtWorld fn_vReputCharacterSuperObjectAtTheWorld
-#define AI_M_pfn_HIE_vChangeFather         HIE_fn_vChangeFather
-#define AI_M_pfn_fn_vSaveEngineClock       fn_vSaveEngineClock
-#define AI_M_pfn_fn_vLoadEngineClock       fn_vLoadEngineClock
-
-/* 0x4187E0 */
-extern void __cdecl fn_v3dDataFactorFrameRate(void *_h3dData, unsigned long _ulFactor100);
-#define AI_M_pfn_fn_v3dDataFactorFrameRate  fn_v3dDataFactorFrameRate
-/* 0x417950 */
-extern void __cdecl CS_fn_vSetCharacterPriority(void *hCollSet, unsigned char ucPriority);
-#define AI_M_pfn_CS_vSetCharacterPriority  CS_fn_vSetCharacterPriority
 
 extern void __cdecl fn_vSnifThePlayerIsDeadWithResurrectionAt(HIE_tdstSuperObject *_hCharacterPositionOne, HIE_tdstSuperObject *_hCharacterPositionTwo);
 #define AI_M_pfn_fn_vSnifPlayerDeadWithResurrection fn_vSnifThePlayerIsDeadWithResurrectionAt
