@@ -9,6 +9,7 @@
 #include "GAM/STRUCTUR/Engmode.h"
 #include "HIE/HieSpObj.h"
 #include "GLI/Object.h"
+#include "SPO/HieMtStk.h"
 
 #define GEO_C_lCullingOut_PC 0x00
 

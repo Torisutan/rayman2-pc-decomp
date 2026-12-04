@@ -99,7 +99,6 @@ void __cdecl fn_vSectInfoAlloc(struct tdstEngineObject_ *p_stObject)
 	p_stObject->h_SectInfo = fn_h_SectInfoRealAlloc();
 }
 #include "GAM/GAM_globals.h"
-extern SECT_tdxHandleOfElementLstCharacter __cdecl SECT_fn_hCreateElementLstCharacter(void);
 
 /* 0x00412330 */
 MS_tdxHandleToSectInfo __cdecl fn_h_SectInfoRealAlloc(void)
@@ -312,7 +311,7 @@ void __cdecl GAM_PC_fn_vStopMatchingSounds(long lKey, void *p_pObject)
     SCT_tdxHandleOfLstSoundEvent plNode;
     unsigned long ulCount;
 
-    pStruct = (SECT_tdxHandleOfSectorObject)((HIE_tdstSuperObject *)p_pObject)->hLinkedObject.p_Void;
+    pStruct = (SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject((HIE_tdstSuperObject *)p_pObject);
     ulCount = LST2_M_StaticGetNumberOfElements(&pStruct->stListOfSoundEvent);
     plNode = LST2_M_StaticGetFirstElement(&pStruct->stListOfSoundEvent);
     for (; ulCount > 0; ulCount--)
