@@ -7,7 +7,7 @@ unsigned long MTH_g_a2048_fSquareRootTable[1024*2];    /* 0x0050DB80 */
 unsigned long MTH_g_a1024_fInverse[1024];              /* 0x0050FBA0 */
 
 /* 0x004445E0 */
-void MTH_pc_vBuildSquareRootTable(void)
+void MTH_PC_vBuildSquareRootTable(void)
 {
     float xTmp;
     int   i;
@@ -20,7 +20,7 @@ void MTH_pc_vBuildSquareRootTable(void)
 }
 
 /* 0x00444660 */
-void MTH_pc_vBuildInverseTable(void)
+void MTH_PC_vBuildInverseTable(void)
 {
     float xTmp;
     int   i;
@@ -32,7 +32,7 @@ void MTH_pc_vBuildInverseTable(void)
 }
 
 /* 0x0050bb60 */
-void MTH_pc_vBuildInvSquareRootTable(void)
+void MTH_PC_vBuildInvSquareRootTable(void)
 {
     float xTmp;
     int   i;
@@ -52,9 +52,9 @@ void MTH_fn_vInit(void)
     MTH_gs_dDecal = pow(2.0, 51.0) * 3.0;
 
     if (MTH_g_bTablesInitialised == 0) {
-        MTH_pc_vBuildSquareRootTable();      /* 0x004445e0 */
-        MTH_pc_vBuildInverseTable();         /* 0x00444660 */
-        MTH_pc_vBuildInvSquareRootTable();   /* 0x004446c0 */
+        MTH_PC_vBuildSquareRootTable();      /* 0x004445e0 */
+        MTH_PC_vBuildInverseTable();         /* 0x00444660 */
+        MTH_PC_vBuildInvSquareRootTable();   /* 0x004446c0 */
         MTH_g_bTablesInitialised = 1;
     }
 }

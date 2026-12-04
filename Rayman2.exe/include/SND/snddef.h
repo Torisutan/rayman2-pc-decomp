@@ -11,6 +11,18 @@
 #define FILE_MODE_C_WIN95
 #endif
 
+typedef struct _SND_tdstInitStruct
+{
+#if !defined(GAMECONSOLE) && !defined(GENERIC)
+        HINSTANCE hProcessInstance;
+        HWND hMainWindow;
+        HANDLE hMutexDX;
+#else
+        int bidon;
+#endif
+
+} SND_tdstInitStruct;
+
 #if !defined(GAMECONSOLE) || defined(WIN95) || defined(WIN32)
 
 #define SND_CALL WINAPI

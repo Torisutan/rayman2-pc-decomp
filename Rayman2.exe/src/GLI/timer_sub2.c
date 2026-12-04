@@ -7,7 +7,7 @@
 #include <mmsystem.h>
 #endif
 
-void __cdecl TMR_pc_fn_vReadTSC(unsigned __int64 *p_uOut)
+void __cdecl TMR_PC_fn_vReadTSC(unsigned __int64 *p_uOut)
 {
 
     __asm {
@@ -19,7 +19,7 @@ void __cdecl TMR_pc_fn_vReadTSC(unsigned __int64 *p_uOut)
     }
 }
 
-unsigned long __cdecl TMR_pc_fn_ulCalibrateTscFreq(void)
+unsigned long __cdecl TMR_PC_fn_ulCalibrateTscFreq(void)
 {
     typedef DWORD (__stdcall *pfn_timeGetTime)(void);
     pfn_timeGetTime pfn_GetTime = timeGetTime;
@@ -33,12 +33,12 @@ unsigned long __cdecl TMR_pc_fn_ulCalibrateTscFreq(void)
     unsigned long    ulDelta;
 
     ulT0 = pfn_GetTime();
-    TMR_pc_fn_vReadTSC(&u64Start);
+    TMR_PC_fn_vReadTSC(&u64Start);
     ulElapsed = pfn_GetTime() - ulT0;
     while (ulElapsed < 1000) {
         ulElapsed = pfn_GetTime() - ulT0;
     }
-    TMR_pc_fn_vReadTSC(&u64End);
+    TMR_PC_fn_vReadTSC(&u64End);
 
     ulStartLo = (unsigned long)u64Start;
     ulEndLo   = (unsigned long)u64End;
@@ -81,7 +81,7 @@ unsigned long __cdecl TMR_pc_fn_ulCalibrateTscFreq(void)
     return 0x13ddc120;
 }
 
-void __cdecl TMR_pc_fn_vSetupTimerPeriod(void)
+void __cdecl TMR_PC_fn_vSetupTimerPeriod(void)
 {
     typedef MMRESULT (__stdcall *pfn_timeGetDevCaps)(LPTIMECAPS, UINT);
     typedef MMRESULT (__stdcall *pfn_timeBeginPeriod)(UINT);
@@ -92,7 +92,7 @@ void __cdecl TMR_pc_fn_vSetupTimerPeriod(void)
         pfn_timeBeginPeriod pfn_BeginPeriod;
         unsigned int uChosen;
 
-        if (TMR_pc_g_bTimerPeriodSet != 0) {
+        if (TMR_PC_g_bTimerPeriodSet != 0) {
             return;
         }
 
@@ -100,8 +100,8 @@ void __cdecl TMR_pc_fn_vSetupTimerPeriod(void)
         pfn_BeginPeriod = timeBeginPeriod;
 
         if (pfn_GetCaps(&tc, sizeof(tc)) != TIMERR_NOERROR) {
-            TMR_pc_g_ulTimerPeriod   = 0;
-            TMR_pc_g_bTimerPeriodSet = 1;
+            TMR_PC_g_ulTimerPeriod   = 0;
+            TMR_PC_g_bTimerPeriodSet = 1;
             return;
         }
 
@@ -109,8 +109,8 @@ void __cdecl TMR_pc_fn_vSetupTimerPeriod(void)
                   ? ((tc.wPeriodMin > 1) ? tc.wPeriodMin : 1u)
                   : tc.wPeriodMax;
 
-        TMR_pc_g_ulTimerPeriod = uChosen;
+        TMR_PC_g_ulTimerPeriod = uChosen;
         pfn_BeginPeriod(uChosen);
-        TMR_pc_g_bTimerPeriodSet = 1;
+        TMR_PC_g_bTimerPeriodSet = 1;
     }
 }
