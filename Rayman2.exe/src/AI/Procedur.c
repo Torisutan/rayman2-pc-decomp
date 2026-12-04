@@ -388,12 +388,6 @@ extern short __cdecl MOR_fn_xStopMorph(HIE_tdstSuperObject *, unsigned short);  
 extern short __cdecl MOR_fn_xMorphing(HIE_tdstSuperObject *, short, short, int, unsigned short); /* 0x443990 */
 extern short __cdecl MOR_fn_xPrepareMorph(HIE_tdstSuperObject *, short, short, int, int, int, unsigned char, unsigned short); /* 0x4435E0 */
 
-extern unsigned char __cdecl fn_ucCollSetGetColliderPriority(void *hCollSet);
-extern void          __cdecl fn_vCollSetSetColliderPriority(struct tdstCollSet_ *hCollSet, unsigned char ucPriority);
-extern void          __cdecl fn_vCollSetSetColliderType(struct tdstCollSet_ *hCollSet, unsigned char ucType);
-extern void          __cdecl fn_vCollSetSetColliderReal(struct tdstCollSet_ *hCollSet, short wIndex, float xReal);
-extern void          __cdecl fn_vCollSetSetColliderVector(struct tdstCollSet_ *hCollSet, short wIndex, MTH3D_tdstVector *p_stVector);
-
 #define AI_M_pfn_fn_pstGetDNMReport fn_pstGetDNMReport
 
 #include "GLI/Init_Gli_helpers.h"
@@ -426,14 +420,6 @@ extern void fn_vChangeViewportRatio(unsigned long ulMode, MTH_tdxReal xRatio);
 extern void __cdecl CS_fn_vSetPrivilegedActivationZone(
     unsigned char ucZoneType, void *hCollSet, short wIndex, unsigned char ePrivilege);
 
-extern void __cdecl fn_vCollSetSetCharacterNoCollisionWithMap(void *h, ACP_tdxBool b);
-extern void __cdecl fn_vCollSetSetCharacterNoCollisionWithProjectile(void *h, ACP_tdxBool b);
-extern void __cdecl fn_vCollSetSetCharacterNoCollisionWithSecondaryCharacter(void *h, ACP_tdxBool b);
-extern void __cdecl fn_vCollSetSetCharacterNoCollisionWithMainCharacter(void *h, ACP_tdxBool b);
-extern void __cdecl fn_vCollSetSetCharacterNoCollisionWithOtherSectors(void *h, ACP_tdxBool b);
-extern void __cdecl fn_vCollSetSetCharacterNoCollisionZdeWithProjectile(void *h, ACP_tdxBool b);
-
-extern void __cdecl fn_vCollSetSetCollComputeFrequency(struct tdstCollSet_ *hCollSet, unsigned char ucFrequency);
 /* 0x418850 */
 extern void __cdecl fn_v3dDataSetBrainComputationFrequency(MS_tdxHandleTo3dData h_3dData, unsigned char _ucFrequency);
 extern void __cdecl fn_v3dDataSetLightComputationFrequency(MS_tdxHandleTo3dData h_3dData, unsigned char _ucFrequency);

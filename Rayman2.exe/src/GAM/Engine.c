@@ -38,7 +38,6 @@ extern char *__cdecl FIL_PC_fn_szGetDirectoryOfSaveGame(void);                 /
 extern void __cdecl MOR_PC_fn_vCleanAllMorphTasks(void); /* 0x00443EF0 */
 extern void __cdecl SND_PrintUsedStaticMemory(void);   /* 0x00403290 */
 #include "GAM/Clock.h"
-extern void __cdecl fn_vTestUnusedComport(void);
 
 /* 0x0049F8D4 */
 unsigned char GAM_PC_g_ucMode6SaveFlag_storage = 1;
@@ -128,7 +127,6 @@ long __cdecl GLD_bDeleteViewport(short hDev_unused, short hVpPacked);
 /* 0x4077D0 */
 extern void __cdecl GEO_xSelectMemoryChannel(unsigned int uiMode);
 extern void __cdecl GAM_fn_vSetGameMemoryInLevel(void);
-extern void __cdecl AI_fn_vAIUseLevelMemory(void);
 
 /* 0x00509E74 */
 extern struct IPT_tdstInput_ IPT_g_hInputStructure;
@@ -193,12 +191,8 @@ extern void __cdecl GLI_PC_fn_vUnloadTexturesOfKey(unsigned long ulKey);
 extern void __cdecl GEO_xDeleteMemoryChannel(unsigned long ulChannel);
 extern void __cdecl Mmg_fn_vFreeBlock(unsigned char ucBlockId, unsigned char ucModuleId, void *p_stMyBlocksInfo);
 extern void __cdecl Mmg_fn_vDeleteBlock(unsigned char ucBlockId, unsigned char ucModuleId, void *p_stMyBlocksInfo);
-extern void __cdecl fn_vFreeAILevelMemory(void);
-extern void __cdecl fn_vDeleteAILevelMemory(void);
 extern void __cdecl GEO_xSelectMemoryChannel(unsigned int uiMode);
 extern void __cdecl GAM_fn_vSetGameMemoryInFix(void);
-
-extern void __cdecl AI_fn_vAIUseFixMemory(void);   /* 0x00466840 */
 
 /* 0x00440AE0 */
 extern void __cdecl MGT_PC_fn_vDestroyModifiedObject(short sModuleIdx);

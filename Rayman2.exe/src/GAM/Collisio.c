@@ -23,12 +23,6 @@ typedef char          (__cdecl *tIsSectorVirtual)(void *hSector);
 /* 0x0040DB90 */
 extern void *__cdecl fn_hMakeOneObjectFromManyZdx(unsigned char ucZoneType, void *hCharacter);
 
-#define fn_bCollSetGetCharNoCollWithProjectile(h)         fn_bCollSetGetCharacterNoCollisionWithProjectile((void *)(h))
-#define fn_bCollSetGetCharNoCollWithSecondaryCharacter(h) fn_bCollSetGetCharacterNoCollisionWithSecondaryCharacter((void *)(h))
-#define fn_bCollSetGetCharNoCollWithMainCharacter(h)      fn_bCollSetGetCharacterNoCollisionWithMainCharacter((void *)(h))
-#define fn_bCollSetGetCharNoCollWithOtherSectors(h)       fn_bCollSetGetCharacterNoCollisionWithOtherSectors((void *)(h))
-#define fn_bCollSetGetCharNoCollWithMap(h)                fn_bCollSetGetCharacterNoCollisionWithMap((void *)(h))
-
 /* 0x00494420 */
 void fn_vNewTestStaticCollideFor2Characters(HIE_tdstSuperObject *hCharacter,
                                                    ACP_tdxHandleOfObject _hDynamicZdm,

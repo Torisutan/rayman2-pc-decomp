@@ -3,6 +3,7 @@
 #include "AI/EnumType.h"
 #include "AI/AI_globals.h"
 #include "GAM/GAM_types.h"
+#include "GAM/Actions/CollSet.h"
 #include "GAM/cineinfo.h"
 #include "GAM/Caps.h"
 #include "GMT/GMT_types.h"
