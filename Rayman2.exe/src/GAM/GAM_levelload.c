@@ -17,7 +17,7 @@
 #include "MMG/SNA_reloc.h"
 #include "GLI/Camera.h"
 #include "GLI/Texture.h"
-#include "GLI/RasterDefaults.h"
+#include "GLI/watrplan.h"
 #include "GLI/ui_reset_redraw.h"
 #include "GLI/GLI_globals.h"
 #include "GLI/light.h"
@@ -35,7 +35,6 @@ extern void __cdecl MMG_PC_fn_vRunTamperCodeBlock(AI_tdstMind *volatile p_stMind
 /* 0x00412020 */
 extern HIE_tdstSuperObject *g_hCharacterLauchingSoundEvents;
 extern void __cdecl DNM_p_stDynamicsCameraMechanics(void);
-extern void __cdecl MEC_p_stDynamicsBaseMechanics(void);
 
 /* 0x004B7300 */
 extern unsigned long GAM_PC_g_ulNbFixObject;

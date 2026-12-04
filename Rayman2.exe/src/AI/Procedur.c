@@ -50,8 +50,8 @@
 
 extern void __cdecl fn_vInitActionTable(AI_tdstIntelligence *p_stIntelligence);
 
-extern void __cdecl MEC_vTurnAroundZAxis(DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xAngle);
-extern void __cdecl MEC_vTurnAbsolute(DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stVector);
+#include "MEC/MecBase.h"
+
 /* 0x00480980 */
 extern AI_tdstNodeInterpret *__cdecl fn_p_stSwapNextParameter2(AI_tdstNodeInterpret *p_stTree);
 
@@ -160,23 +160,7 @@ static HIE_tdstSuperObject *AI_p_stResolveUltraPerso(
 extern void *__cdecl fn_hMSPrtSrcGetFootPath(void *h_MSPrtSrc);
 #define AI_M_pfn_MSPrtSrcGetFootPath   fn_hMSPrtSrcGetFootPath
 
-extern void __cdecl GLI_fn_SinusEffect_vSetState(unsigned char v);   /* 0x00423C00 */
-/* 0x00423C50 */
-extern void __cdecl GLI_fn_SinusEffect_vSetFreq(long _lXFreq, long _lYFreq, long _lZFreq);
-extern void __cdecl GLI_fn_SinusEffect_vSetAmplitude(MTH3D_tdstVector *_p_stAmpVector);
-/* 0x00423C30 */
-extern char __cdecl GLI_fn_SinusEffect_vGetFlag(void);
-extern void __cdecl GLI_fn_SinusEffect_vSetFlag(char _cFlag);
-#define AI_M_pfn_SinusEffect_GetFlag      GLI_fn_SinusEffect_vGetFlag
-#define AI_M_pfn_SinusEffect_SetFlag      GLI_fn_SinusEffect_vSetFlag
-#define AI_M_pfn_SinusEffect_SetState(v)  GLI_fn_SinusEffect_vSetState((unsigned char)(v))
-/* 0x00423E80 */
-extern void __cdecl GLI_vSetSinusEffectOnRLIBase(MTH_tdxReal xRed, MTH_tdxReal xGreen, MTH_tdxReal xBlue);
-extern void __cdecl GLI_vSetSinusEffectOnRLIAmp(MTH_tdxReal xRed, MTH_tdxReal xGreen, MTH_tdxReal xBlue);
-#define AI_M_pfn_SinusEffect_SetRLIBase   GLI_vSetSinusEffectOnRLIBase
-#define AI_M_pfn_SinusEffect_SetRLIAmp    GLI_vSetSinusEffectOnRLIAmp
-#define AI_C_SinusEffect_cAffectSecondViewPort  1
-#define AI_C_SinusEffect_cUseZFactor            2
+#include "GLI/watrplan.h"
 
 #define AI_g_ulEngineDisplayMode  (*(unsigned long *)(GAM_ENGINE_BASE + 0x60))
 
@@ -310,10 +294,6 @@ extern unsigned char __cdecl IPT_fn_bChangeIPTValue(struct IPT_tdstEntryElement_
 
 #define AI_M_g_h_StdCamCaracter    (GAM_g_stEngineStructure.h_StdCamCaracter)
 
-/* 0x432D30 */
-extern void __cdecl MEC_vImposeTranslation(DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stVector);
-extern void __cdecl MEC_vImposeRotationMatrix(DNM_tdstDynamics *p_stDynamic, POS_tdxHandleToPosition hRotationMatrix);
-#define AI_M_pfn_MEC_vImposeRotationMatrix   MEC_vImposeRotationMatrix
 #define AI_M_pfn_HIE_vComputeNewRelativeMatrix HIE_fn_vComputeNewRelativeMatrix
 #define AI_M_pfn_HIE_vRefreshHierarchy       HIE_fn_vRefreshHierarchy
 #define AI_M_3D_pfn_DynamGetDynamics         fn_p_stDynamGetDynamics
@@ -338,12 +318,6 @@ static __inline void fn_v3dDataSetAnimMatrixHasChanged(MS_tdxHandleTo3dData h_3d
 }
 
 #include "AI/GSParam.h"
-
-#define AI_M_pfn_MEC_vImposeRotationVector MEC_vImposeRotationVector
-
-/* 0x432da0 */
-extern void __cdecl MEC_vInitTranslation(DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, MTH3D_tdstVector *p_stVector);
-#define AI_M_pfn_MEC_vInitTranslation MEC_vInitTranslation
 
 extern void *__cdecl fn_hMSLightGetLightNodeInSector(void *_hMSLight);   /* 0x00415FE0 */
 extern void  __cdecl SECT_fn_vIsolateCharListNode(void *_hNode);         /* 0x0044C070 */
@@ -371,16 +345,6 @@ static long AI_PAD_lCheat2Enable_storage;   /* 0x4A7088 */
 #define AI_M_pfn_fn_vAddCapabilities    fn_vAddCapabilities
 #define AI_M_pfn_fn_vSubCapabilities    fn_vSubCapabilities
 #define AI_M_pfn_fn_vChangeCapabilities fn_vChangeCapabilities
-
-/* 0x004720A0 */
-extern void __cdecl GLI_vSetSinEffetBase(MTH_tdxReal xBase);
-#define AI_M_pfn_GLI_vSetSinEffetBase  GLI_vSetSinEffetBase
-
-/* 0x004720E0 */
-extern void __cdecl GLI_vSaveSinusContext(void);
-extern void __cdecl GLI_vRestoreSinusContext(void);
-#define AI_M_pfn_GLI_vSaveSinusContext     GLI_vSaveSinusContext
-#define AI_M_pfn_GLI_vRestoreSinusContext  GLI_vRestoreSinusContext
 
 /* 0x00471D10 */
 extern void __cdecl SND_fn_vChangeVolumeSound(long indice, long type, long lNewVolume);
@@ -414,7 +378,6 @@ extern void __cdecl fn_vInsertObjectInSectorList(HIE_tdstSuperObject *hSector, H
 #define AI_M_pfn_fn_vInsertObjectInSectorList  fn_vInsertObjectInSectorList
 
 #define AI_M_pfn_GLI_vGet3DVertexFromScreenPos GLI_vGet3DVertexFromScreenPos
-
 #define AI_M_pfn_HIE_SO_SwitchSuperImposedTab  HIE_fn_SO_SwitchSuperImposedTab
 
 #define AI_SPO_g_p_stMainActor                 GAM_PC_g_hMainCharacterSO
@@ -515,8 +478,6 @@ extern void __cdecl fn_vSuperObjectSetLastCollidedCharacter(HIE_tdstSuperObject 
 
 #include "GAM/STRUCTUR/Engmode.h"
 
-extern void __cdecl DNM_fn_vSetHangingLimit(DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xValue);
-
 extern float MEC_g_xBaseCoeff;   /* 0x004B72C4 */
 extern float MEC_g_xWalkCoeff;   /* 0x004B72C8 */
 #define AI_DAT_xGlobalMecReal0  MEC_g_xBaseCoeff
@@ -530,9 +491,6 @@ extern float MEC_g_xWalkCoeff;   /* 0x004B72C8 */
 #define AI_M_pfn_MEC_vForcePlatformLink MEC_fn_vForcePlatformLink
 
 AI_tdstNodeInterpret *__cdecl fn_p_PlatformLink( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree);
-
-extern float MEC_g_xClimbSpeedLimit;   /* 0x004A10D4 */
-#define AI_MEC_xClimbSpeedLimit  MEC_g_xClimbSpeedLimit
 
 #define AI_M_pfn_fn_hGetGeometricZdxOfTypeAtIndex fn_hGetGeometricZdxOfTypeAtIndex
 
@@ -2731,7 +2689,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stChangePersoHorizSighting(
         AI_M_pfn_HIE_vRefreshHierarchy(hNewSuperObjPerso);
 
     if (hDynam != NULL)
-        AI_M_pfn_MEC_vImposeRotationVector(AI_M_3D_pfn_DynamGetDynamics(hDynam),
+        MEC_vImposeRotationVector(AI_M_3D_pfn_DynamGetDynamics(hDynam),
                                            &stXvect, &stSightVector, &stZvect);
     return p_stTree;
 }
@@ -4733,16 +4691,18 @@ AI_tdstNodeInterpret *__cdecl fn_p_SetMechanic3Real(
 AI_tdstNodeInterpret *__cdecl fn_p_SetMechanicClimbSpeedLimit(
     HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
 {
-    unsigned long         procId = (unsigned long)M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam    stValue;
-    AI_tdstNodeInterpret *p_stNext;
-    HIE_tdstSuperObject  *p_stResolved;
+	AI_tdstGetSetParam stValue;
+	HIE_tdstSuperObject *hNewSuperObjPerso;
+	MTH_tdxReal xValue;
+	long eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 
-    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(procId), p_SuperObjPerso, &p_stResolved);
+	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hNewSuperObjPerso);
 
-    p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-    AI_MEC_xClimbSpeedLimit = stValue.uParam.xValue;
-    return p_stNext;
+	M_EvalNextParameter(&stValue);
+	xValue = M_GetSetParam_xValue (&stValue);
+
+	MEC_fn_vSetClimbSpeedLimit (xValue);
+	return p_stTree;
 }
 
 /* 0x0046DEA0 */
@@ -5387,7 +5347,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
                         POS_fn_vSetRotationMatrix(pPersoGlobal, &stRotMatrix.stCol_0, &stRotMatrix.stCol_1, &stRotMatrix.stCol_2);
                         AI_M_pfn_HIE_vComputeNewRelativeMatrix(p_SuperObjPerso);
                         if (hDynam != NULL)
-                            AI_M_pfn_MEC_vImposeRotationMatrix(AI_M_3D_pfn_DynamGetDynamics(hDynam), pPersoGlobal);
+                            MEC_vImposeRotationMatrix(AI_M_3D_pfn_DynamGetDynamics(hDynam), pPersoGlobal);
                     }
                 }
             }
@@ -6564,7 +6524,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stSPOSuperimpoed(
 			if ( h_Dynam )
 			{
 				DNM_tdstDynamics *p_stDynamics = AI_M_3D_pfn_DynamGetDynamics(h_Dynam);
-				AI_M_pfn_MEC_vInitTranslation( p_stDynamics, hNewSuperObjPerso, &stVertex ) ;
+				MEC_vInitTranslation( p_stDynamics, hNewSuperObjPerso, &stVertex ) ;
 			}
 			AI_M_pfn_HIE_vComputeNewRelativeMatrix(hNewSuperObjPerso);
 		}
@@ -6594,7 +6554,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stSPOSuperimpoed(
 			if ( h_Dynam )
 			{
 				DNM_tdstDynamics *p_stDynamics = AI_M_3D_pfn_DynamGetDynamics(h_Dynam);
-				AI_M_pfn_MEC_vInitTranslation( p_stDynamics, hNewSuperObjPerso, &stVertex ) ;
+				MEC_vInitTranslation( p_stDynamics, hNewSuperObjPerso, &stVertex ) ;
 			}
 			AI_M_pfn_HIE_vComputeNewRelativeMatrix(hNewSuperObjPerso);
 		}
@@ -7237,7 +7197,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stBaseFrequenceForMenu(
     AI_tdstGetSetParam    stParam;
 
     M_EvalNextParameter(&stParam);
-    AI_M_pfn_GLI_vSetSinEffetBase(M_GetSetParam_xValue(&stParam));
+    GLI_vSetSinEffetBase(M_GetSetParam_xValue(&stParam));
     return(p_stTree);
 }
 
@@ -7248,9 +7208,9 @@ AI_tdstNodeInterpret *__cdecl fn_p_stSaveSinusEffectContext(
     (void)p_SuperObjPerso;
 
     if (procId == 0x1b9)
-        AI_M_pfn_GLI_vSaveSinusContext();
+        GLI_vSaveSinusContext();
     else
-        AI_M_pfn_GLI_vRestoreSinusContext();
+        GLI_vRestoreSinusContext();
     return p_stTree;
 }
 
@@ -7739,9 +7699,9 @@ AI_tdstNodeInterpret *__cdecl fn_p_st_SinusEffect_SetRLIParams(
     xBlue  = stParam.uParam.xValue;
 
     if (procId == 0x3d)
-        AI_M_pfn_SinusEffect_SetRLIBase(xRed, xGreen, xBlue);
+        GLI_vSetSinusEffectOnRLIBase(xRed, xGreen, xBlue);
     else if (procId == 0x3c)
-        AI_M_pfn_SinusEffect_SetRLIAmp(xRed, xGreen, xBlue);
+        GLI_vSetSinusEffectOnRLIAmp(xRed, xGreen, xBlue);
     return p_stNext;
 }
 
@@ -7749,27 +7709,30 @@ AI_tdstNodeInterpret *__cdecl fn_p_st_SinusEffect_SetRLIParams(
 AI_tdstNodeInterpret *__cdecl fn_p_st_SinusEffect_SetState(
     HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stParam;
-    AI_tdstNodeInterpret *p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    char                  cState   = stParam.uParam.cValue;
 
-    if (cState < 64)
-    {
-        AI_M_pfn_SinusEffect_SetState(cState);
-    }
-    else
-    {
-        unsigned char cFlag = AI_M_pfn_SinusEffect_GetFlag();
-        switch (cState)
-        {
-        case 64: cFlag &= (unsigned char)~AI_C_SinusEffect_cAffectSecondViewPort; break;
-        case 65: cFlag |=  AI_C_SinusEffect_cAffectSecondViewPort;                break;
-        case 66: cFlag &= (unsigned char)~AI_C_SinusEffect_cUseZFactor;           break;
-        case 67: cFlag |=  AI_C_SinusEffect_cUseZFactor;                          break;
-        }
-        AI_M_pfn_SinusEffect_SetFlag(cFlag);
-    }
-    return p_stNext;
+	AI_tdstGetSetParam stParam;
+	char			cState;
+	char			cFlag;
+
+	M_EvalNextParameter(&stParam);
+	cState = (ACP_tdxIndex) M_GetSetParam_lValue(&stParam);
+
+	if (cState < 64)
+		GLI_fn_SinusEffect_vSetState( cState );
+	else
+	{
+		cFlag = GLI_fn_SinusEffect_vGetFlag();
+		switch (cState)
+		{
+			case 64: cFlag &=  ~C_SinusEffect_cAffectSecondViewPort;	break;
+			case 65: cFlag |=  C_SinusEffect_cAffectSecondViewPort;		break;
+			case 66: cFlag &=  ~C_SinusEffect_cUseZFactor;				break;
+			case 67: cFlag |=  C_SinusEffect_cUseZFactor;				break;
+		}
+		GLI_fn_SinusEffect_vSetFlag( cFlag );
+	}
+
+	return(p_stTree);
 }
 
 /* 0x00472C40 */

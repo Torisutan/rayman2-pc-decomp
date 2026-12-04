@@ -10,7 +10,7 @@
 #include "AI/CAM_Tool.h"
 #include "AI/WPWayPt.h"
 #include "GAM/MSWay.h"
-extern void __cdecl MEC_fn_vUpdateSpeed(HIE_tdstSuperObject *hSupObj);
+#include "MEC/MecBase.h"
 extern void *__cdecl fn_p_stDynamGetDynamics(void *h_Dynam);
 #include "GAM/STRUCTUR/Engmode.h"
 extern void __cdecl CAM_fn_vUpdateGeneralCamera(struct CAM_tdstUpdateCamera_ *_p_stStruct);

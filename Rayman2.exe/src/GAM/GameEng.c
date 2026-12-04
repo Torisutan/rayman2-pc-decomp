@@ -14,7 +14,7 @@
 #include "GLI/Material.h"
 #include "GLI/Texture.h"
 #include "GLI/misc_trivial.h"
-#include "GLI/RasterDefaults.h"
+#include "GLI/watrplan.h"
 #include "GLI/GLD.h"
 #include "GLI/light.h"
 #include "AGO/AGO.h"

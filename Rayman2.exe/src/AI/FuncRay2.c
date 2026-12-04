@@ -221,9 +221,7 @@ unsigned long TFMT_wPositionModulesAccordingToText2(void *p_stStatus, void *hSup
 /* 0x00408F20 */
 extern void __cdecl TEXT_vComputeLengthOgString(char *p_szString, void *p_stStatus);
 #define AI_M_pfn_TEXT_vComputeLengthOgString       TEXT_vComputeLengthOgString
-/* 0x432da0 */
-extern void __cdecl MEC_vInitTranslation(void *p_stDynamic, void *hSupObj, void *p_stVector);
-#define AI_M_pfn_MEC_vInitTranslation              MEC_vInitTranslation
+#include "MEC/MecBase.h"
 #define AI_M_pfn_PLA_fn_vRefreshGlobalMatrixUnderCharacter PLA_fn_vRefreshGlobalMatrixUnderCharacter
 
 #define AI_M_pfn_HIE_fn_SO_vSetSuperimposedFlag    HIE_fn_SO_vSetSuperimposedFlag
@@ -472,8 +470,8 @@ AI_tdstNodeInterpret *__cdecl fn_p_stCode4TextAffiche(
                     POS_fn_vSetTranslationVector(hPersoGlobalMatrix, &stVertex);
                     if ( h_Dynam )
                     {
-                        void *p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);   /* 0x419B90 */
-                        AI_M_pfn_MEC_vInitTranslation(p_stDynamics, p_SuperObjPersoGenerated, (float *)&stVertex);
+                        struct DNM_tdstDynamics_ *p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);   /* 0x419B90 */
+                        MEC_vInitTranslation( p_stDynamics, p_SuperObjPersoGenerated, &stVertex );
                     }
 
                     AI_M_pfn_HIE_fn_vComputeNewRelativeMatrix(p_SuperObjPersoGenerated);
