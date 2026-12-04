@@ -97,7 +97,6 @@ extern unsigned char __cdecl FUN_0044f4f0(void);
 
 extern void __cdecl GAM_PC_fn_vProcessExternalCtrlCmds();
 #include "SND/sound3D.h"
-extern void __cdecl SND_fn_vSetDopplerFactorSound(long factor);
 
 extern int __cdecl SND_fn_bInitDataLoadSnd(const char *_szFileTitle);
 extern void __cdecl GAM_PC_fn_vCloseExternalCtrlFile(void);
@@ -115,7 +114,6 @@ extern long __cdecl SND_fn_lSendRequestSound(long, long, void *, long, void *);
 
 /* 0x40b950 */
 extern long __cdecl GLD_bSetBackgroundColorForDevice(short, unsigned long);
-extern void __cdecl SND_fn_vKillAllObjectTypeSound(long);
 extern void __cdecl GAM_fn_lSaveBlockEventSlotMemory(void *, unsigned long);
 extern void __cdecl MOR_fn_vRemoveAllMorphedObjects(void);
 extern void __cdecl MGT_fn_vLastDesInitMagnet(void);
@@ -183,7 +181,6 @@ void __cdecl GAM_fn_vEngine(void);
 extern void __cdecl GLI_xSetViewportCamera(short hDevice, short hViewport, long lCam);
 
 /* 0x500554 */
-extern void __cdecl SND_fn_vKillAllObjectSound(void);
 extern void __cdecl fn_vRemoveAllMicros(void);
 extern void __cdecl GAM_PC_fn_vFreeLevelMemoryUseFix(void);
 

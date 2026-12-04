@@ -110,8 +110,7 @@ extern unsigned long __cdecl GLI_fn_lDisplayModeWidth(void);
 extern unsigned long __cdecl GLI_fn_lDisplayModeHeight(void);
 extern long          __cdecl GLI_PC_fn_bApplyDeferredMode(void);   /* 0x00422300 */
 
-extern void __cdecl SND_fn_vReleaseDriverSound(void);   /* 0x00453790 */
-extern void __cdecl SND_fn_vRestoreDriverSound(void);   /* 0x004537A0 */
+#include "SND/sound3D.h"
 
 /* 0x004A6A98 */
 static int GAM_PC_g_bDesktopNot16Bpp;

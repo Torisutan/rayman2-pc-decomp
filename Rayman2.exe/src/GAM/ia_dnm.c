@@ -1,6 +1,7 @@
 #include "GAM/GAM_types.h"
 #include "GAM/Actions/StdGame.h"
 #include "GAM/PlayAnim.h"
+#include "GAM/Actions/3dData.h"
 #include "GAM/STRUCTUR/State.h"
 #include "AI/AI_types.h"
 #include "AI/AI_globals.h"

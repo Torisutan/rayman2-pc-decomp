@@ -279,16 +279,10 @@ static long AI_PAD_lCheat2Enable_storage;   /* 0x4A7088 */
 #define AI_M_pfn_fn_vSubCapabilities    fn_vSubCapabilities
 #define AI_M_pfn_fn_vChangeCapabilities fn_vChangeCapabilities
 
-/* 0x00471D10 */
-extern void __cdecl SND_fn_vChangeVolumeSound(long indice, long type, long lNewVolume);
+#include "SND/sound3D.h"
+
 #define AI_M_pfn_SND_fn_vChangeVolumeSound SND_fn_vChangeVolumeSound
 
-extern void __cdecl SND_fn_vSetDopplerFactorSound(long factor);   /* 0x00452A90 */
-
-extern void __cdecl SND_fn_vPauseSound(void);    /* 0x004536D0 */
-extern void __cdecl SND_fn_vResumeSound(void);   /* 0x00453700 */
-
-extern void __cdecl SND_fn_vKillAllObjectTypeSound(long type);   /* 0x00453080 */
 #define AI_M_pfn_SND_fn_vKillAllObjectTypeSound SND_fn_vKillAllObjectTypeSound
 
 extern long  fn_lGetSubMapNumber(void);    /* 0x00404DB0 */
@@ -420,16 +414,10 @@ extern void fn_vChangeViewportRatio(unsigned long ulMode, MTH_tdxReal xRatio);
 extern void __cdecl CS_fn_vSetPrivilegedActivationZone(
     unsigned char ucZoneType, void *hCollSet, short wIndex, unsigned char ePrivilege);
 
-/* 0x418850 */
-extern void __cdecl fn_v3dDataSetBrainComputationFrequency(MS_tdxHandleTo3dData h_3dData, unsigned char _ucFrequency);
-extern void __cdecl fn_v3dDataSetLightComputationFrequency(MS_tdxHandleTo3dData h_3dData, unsigned char _ucFrequency);
 #define AI_M_pfn_fn_v3dDataSetBrainComputationFrequency fn_v3dDataSetBrainComputationFrequency
 #define AI_M_pfn_fn_v3dDataSetLightComputationFrequency fn_v3dDataSetLightComputationFrequency
 
 #define AI_M_pfn_SND_fn_vSetStereoSound  SND_fn_vSetStereoSound
-
-/* 0x0046FE80 */
-extern void __cdecl SND_fn_vSetStereoSound(int active);
 
 #define AI_M_pfn_MSSoundSetSaturationDistance  fn_vMSSoundSetSaturationDistance
 #define AI_M_pfn_MSSoundSetBackGroundDistance  fn_vMSSoundSetBackGroundDistance

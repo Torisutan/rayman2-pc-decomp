@@ -184,16 +184,6 @@ static __inline void fn_v3dDataUpdateMainBrainCounter(MS_tdxHandleTo3dData h_3dD
 static __inline unsigned short fn_uw3dDataGetMainBrainCounter(MS_tdxHandleTo3dData h_3dData)
     { return (unsigned short)(h_3dData ? h_3dData->uwBrainMainCounter : 0); }
 
-/* 0x004188C0 */
-ACP_tdxBool __cdecl fn_b3dDataCanComputeBrain(HIE_tdstSuperObject *_hCharacter);
-
-/* 0x00418880 */
-void __cdecl fn_v3dDataUpdateBrainCounter(HIE_tdstSuperObject *_hCharacter);
-
-/* 0x00418850 */
-void __cdecl fn_v3dDataSetBrainComputationFrequency(MS_tdxHandleTo3dData h_3dData, unsigned char _ucFrequency);
-void __cdecl fn_v3dDataSetLightComputationFrequency(MS_tdxHandleTo3dData h_3dData, unsigned char _ucFrequency);
-
 #include "GAM/ia_dnm.h"
 
 /* 0x0040FAA0 */

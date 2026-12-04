@@ -57,8 +57,6 @@ extern void *__cdecl SECT_fn_hCreateElementLstDNMLights(void);
 #include "SCT/SectExt.h"
 
 /* 0x00453080 */
-extern void __cdecl SND_fn_vKillAllObjectTypeSound(long type);
-
 ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
 void __cdecl fn_vDestroyAllHierarchy(HIE_tdstSuperObject *p_stSuperObject)
 {
