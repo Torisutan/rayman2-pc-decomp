@@ -229,43 +229,22 @@ GAM_tdeEngineMode   GAM_fn_ucGetEngineMode(void);
 unsigned char       GAM_fn_bIsStoppingProgram(void);   /* 0x004046C0 */
 unsigned char       GAM_fn_bIsDesInitMode(void);       /* 0x004046D0 */
 
-void                fn_vSetFirstLevelName(char *_szName);
-char               *fn_p_szGetFirstLevelName(void);
-
-void                fn_vSetLevelName(char *_szName);
-char               *fn_p_szGetLevelName(void);
-
-void                fn_vSetNextLevelName(char *_szName);
-char               *fn_p_szGetNextLevelName(void);
-void                fn_vFreeNextLevelName(void);
-unsigned char       fn_bIsNextLevelNameValid(void);
-unsigned char       fn_bIsEngineInPause(void);
-long                fn_lGetSubMapNumber(void);
+#include "GAM/Basic.h"
 unsigned long       fn_ulDetermineUsefulDT(void);
 #include "GAM/Clock.h"
-void                fn_vInitEngineWhenInitApplication(void);
-void                fn_vSetEngineInPaused(void);
-void                fn_vResetEngineFromPaused(void);
+#include "GAM/Initeng.h"
 
 void                GAM_fn_vChooseTheGoodInit(void);
 void                fn_vChooseTheGoodDesInit(void);
 
-void                fn_vFirstInitEngine(void);  /* 0x00403430 */
 void                fn_lInitSoundForAnim(void);  /* 0x0040a3e0 */
 void                fn_vInitMicrosFunction(void); /* 0x00411c20 */
 void                fn_vFirstTimeInitCollisionGeometricObject(void); /* 0x0040dd40 */
-void                fn_vInitGameLoop(void);      /* 0x004030c0 */
-void                fn_vInitLevelLoop(void);     /* 0x00403730 */
-void                fn_vInitDeadLoop(void);      /* 0x00403150 */
-void                fn_vReinitTheMap(void);      /* 0x004032A0 */
-void                fn_vDesInitDeadLoop(void);   /* 0x00403280 */
-void                fn_vDesInitLevelLoop(void);  /* 0x004044a0 */
 void                FUN_00403060(void);
 unsigned char       fn_bPlayerSaveGameAll(void);              /* 0x00410360 */
 unsigned char       fn_bLevelSaveGameAll(void);              /* 0x004103a0 */
 unsigned char       fn_bLoadPlayerSaveGameAfterLoadLevel(void);            /* 0x00410410 */
 
-void                GAM_fn_vActualizeAllGameViewportSize(void);
 void                fn_vValidateAllOption(void);
 
 /* 0x0044f4e0 */

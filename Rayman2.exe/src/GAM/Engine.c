@@ -59,12 +59,9 @@ extern void GLI_xAdjustCameraToViewport(short, short, struct GLI_tdstCamera_ *);
 extern void __cdecl SND_fn_vSetVolumeLineSound(void *pLine, long lNewVolume);
 
 /* 0x004099d0 */
-extern void __cdecl GAM_fn_vSetEngineInLevelMode(void);
-
 void         GAM_PC_fn_vCheckMemoryCanary(void);
 void __cdecl FUN_004668e0(int iIgnored);
 void         fn_vFirstInitObjectTypeStructure(void);
-void         GAM_fn_vCreateListOfLevel(void);
 void         fn_v_UnclearPreviousLoadedAnims(void);
 unsigned char __cdecl GAM_PC_fn_bDeleteSaveSlot(unsigned int uSlot);
 
@@ -87,7 +84,6 @@ extern char *__cdecl FIL_PC_fn_szGetDataDir(void);
 extern char *__cdecl FIL_PC_fn_szGetSoundDir(void);
 extern void __cdecl MTH_fn_vInit(void);
 extern void __cdecl GLI_xInitGli(void);
-extern void __cdecl GAM_fn_vCreateGameDeviceAndViewPorts(void);
 extern void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short, unsigned short, void *);
 extern void __cdecl GLI_PC_fn_vAllocOverlayBuffer(void);
 extern void __cdecl FUN_00407760(void);
@@ -133,7 +129,6 @@ extern short __cdecl INO_PC_wCheckInitReturnZero(void *_pvIgnored);
 extern void  __cdecl INO_PC_fn_vShutdown(void);
 
 /* 0x403290 */
-extern void GAM_fn_vSetEngineInFixMode(void);
 extern void __cdecl GAM_PC_fn_vCloseCdFallbackFile(void);
 #include "GAM/Family.h"
 extern void FON_fn_vDesInitFonts(void);
@@ -198,21 +193,7 @@ extern void __cdecl MGT_PC_fn_vReleaseActiveMagnetsClearMods(void);
 extern void __cdecl FIL_fn_vCloseConcatFile(void **hConcatFile);
 extern void __cdecl FIL_fn_vFreeGlobalHandleToFileInConcatFile(void);
 
-void fn_vInitGameLoop(void);
-
-void fn_vReinitTheStaticHierarchie(HIE_tdstSuperObject *hSuperObject);
-
-void fn_vInitDeadLoop(void);
-
-void fn_vDesInitDeadLoop(void);
-
 void __cdecl GAM_PC_fn_vCreateEngineGameMaterial(void);
-
-void fn_vFirstInitEngine(void);
-
-void fn_vReputGameViewportCamera(void);
-
-void fn_vDesInitLevelLoop(void);
 
 /* 0x4046C0 */
 unsigned char GAM_fn_bIsStoppingProgram(void)
@@ -239,7 +220,6 @@ unsigned char GAM_fn_bIsDesInitMode(void)
     return ucReturn;
 }
 
-void GAM_fn_vActualizeAllGameViewportSize(void);
 void fn_vValidateAllOption(void);
 
 void GAM_fn_vChooseTheGoodInit(void)
@@ -371,8 +351,6 @@ void fn_vOneTrame(void)
     p_fn_vDisplayAll();
     p_fn_vReadInput();
 }
-
-void fn_vDestroyFixViewPort(short _hDevice);
 
 void __cdecl fn_vChangeDetailsValue(unsigned long ulValue);
 void __cdecl fn_vChangeMusicVolumeValue(unsigned long ulValue);

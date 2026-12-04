@@ -182,9 +182,6 @@ long          __cdecl GLD_bGiveSpecificAttributesToViewport(
                                           short          hVpPacked,
                                           void          *p_vAttribs);
 
-/* 0x00420a80 */
-extern long __cdecl GLD_bGetViewportAttributes(short hNotUsed, short hVP, void *pstViewAttrib);
-
 #include "GLD/GLD_Pub.h"
 #define GAM_M_stFixViewportAttr (*(struct GLD_tdstViewportAttributes_ *)GAM_g_stEngineStructure.stFixViewportAttr)
 
@@ -1409,8 +1406,3 @@ int GAM_PC_fn_lDispatchAppMessage(MSG *p_msg)
     }
     return iRet;
 }
-
-void __cdecl fn_vCreateFixViewPort(short _hDevice);
-void fn_vCreateGameViewPortCamera(void);
-
-void __cdecl fn_vCreateFixCamera(void);

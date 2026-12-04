@@ -163,8 +163,6 @@ AI_tdstNodeInterpret *AI_g_a_p_stLoopTree[50];
 
 #include "GAM/ia_dnm.h"
 
-/* 0x500FAA */
-extern void __cdecl GAM_fn_vAskToChangeLevel(char *szNewLevelName, ACP_tdxBool _bAskForAutosave);
 #define AI_M_pfn_GAM_vAskToChangeLevel     GAM_fn_vAskToChangeLevel
 
 #include "GAM/ObjsTbls.h"
@@ -275,7 +273,6 @@ static long AI_PAD_lCheat2Enable_storage;   /* 0x4A7088 */
 #define AI_M_pfn_SND_fn_vKillAllObjectTypeSound SND_fn_vKillAllObjectTypeSound
 
 extern long  fn_lGetSubMapNumber(void);    /* 0x00404DB0 */
-extern char *fn_p_szGetLevelName(void);    /* 0x00404DA0 */
 
 #define AI_M_pfn_HIE_SO_vSetSuperimposedFlag   HIE_fn_SO_vSetSuperimposedFlag
 #define AI_M_pfn_HIE_SO_vClearSuperimposedFlag HIE_fn_SO_vClearSuperimposedFlag

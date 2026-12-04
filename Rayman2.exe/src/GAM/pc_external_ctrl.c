@@ -187,7 +187,6 @@ void FIL_fn_vFirstInit(void);
 void FUN_0044d410(void);
 unsigned char __cdecl FUN_0044f4f0(void);
 void __cdecl SNA_PC_fn_vSetLoadType(unsigned char ucValue);
-void GAM_fn_vSetEngineInFixMode(void);
 void FIL_PC_fn_vInitTempPath(void);
 void GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg);
 void __cdecl GAM_PC_fn_vLoadGliDll(void);
