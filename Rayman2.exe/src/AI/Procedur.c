@@ -60,38 +60,19 @@ extern void __cdecl fn_vLoadEngineClock(void);
 
 #include "GAM/cineinfo.h"
 
-extern void          __cdecl IPT_fn_vActivateEntryElement(void *hEntryElement);
-extern void          __cdecl IPT_fn_vDesactivateEntryElement(void *hEntryElement);
-extern unsigned char __cdecl IPT_fn_bModifyIPTAction(void *hElementToChange, void *hReplacingElement);
+#include "IPT/IPT_Main.h"
+
+#include "IPT/IPT_Def.h"
 extern void __cdecl fn_vSetProcedureActionReturn(unsigned char ucActionReturn);
 extern void *__cdecl fn_hGetStateMechanicsIdCard(tdxHandleToState h_State);
-extern void __cdecl ANI_fn_vFreeze(HIE_tdstSuperObject *hSuperObjPerso);
-extern void __cdecl ANI_fn_vUnFreeze(HIE_tdstSuperObject *hSuperObjPerso);
+#include "GAM/PlayAnim/Anim.h"
 
-AI_tdstNodeInterpret *__cdecl fn_p_stSetHitPoints( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, void *p_stObject);
-
-#define AI_M_pfn_fn_p_stSetHitPoints           fn_p_stSetHitPoints
-
-AI_tdstNodeInterpret *__cdecl fn_p_stAddHitPoints( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, void *p_stObject);
-#define AI_M_pfn_fn_p_stAddHitPoints           fn_p_stAddHitPoints
-
-AI_tdstNodeInterpret *__cdecl fn_p_stSubHitPoints( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, void *p_stObject);
-#define AI_M_pfn_fn_p_stSubHitPoints           fn_p_stSubHitPoints
-#define AI_M_pfn_fn_vSetHitPointsInit          fn_vSetHitPointsInit
-#define AI_M_pfn_fn_vSetHitPointsToInitValue   fn_vSetHitPointsToInitValue
-#define AI_M_pfn_fn_vSetHitPointsToMaxValue    fn_vSetHitPointsToMaxValue
-
-AI_tdstNodeInterpret *__cdecl fn_p_stSetHitPointsMax( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, void *p_stObject);
-
-#define AI_M_pfn_fn_p_stSetHitPointsMax        fn_p_stSetHitPointsMax
-
-AI_tdstNodeInterpret *__cdecl fn_p_stAddHitPointsMax( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, void *p_stObject);
-#define AI_M_pfn_fn_p_stAddHitPointsMax        fn_p_stAddHitPointsMax
-
-AI_tdstNodeInterpret *__cdecl fn_p_stSubHitPointsMax( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, void *p_stObject);
-#define AI_M_pfn_fn_p_stSubHitPointsMax        fn_p_stSubHitPointsMax
-#define AI_M_pfn_fn_vSetHitPointsMaxToInit     fn_vSetHitPointsMaxToInitValue
-#define AI_M_pfn_fn_vSetHitPointsMaxToMax      fn_vSetHitPointsMaxToMaxValue
+AI_tdstNodeInterpret *__cdecl fn_p_stSetHitPoints( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject);
+AI_tdstNodeInterpret *__cdecl fn_p_stAddHitPoints( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject);
+AI_tdstNodeInterpret *__cdecl fn_p_stSubHitPoints( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject);
+AI_tdstNodeInterpret *__cdecl fn_p_stSetHitPointsMax( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject);
+AI_tdstNodeInterpret *__cdecl fn_p_stAddHitPointsMax( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject);
+AI_tdstNodeInterpret *__cdecl fn_p_stSubHitPointsMax( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject);
 
 #define AI_M_pfn_fn_h_StandardGameGetSuperObject  fn_h_StandardGameGetSuperObject
 
@@ -163,10 +144,6 @@ extern void *__cdecl fn_hMSPrtSrcGetFootPath(void *h_MSPrtSrc);
 #include "GLI/watrplan.h"
 
 #define AI_g_ulEngineDisplayMode  (*(unsigned long *)(GAM_ENGINE_BASE + 0x60))
-
-#include "IPT/IPT_Hdl.h"
-#define AI_M_pfn_IPT_DesactivateEntryElement IPT_fn_vDesactivateEntryElement
-#define AI_M_pfn_IPT_ActivateEntryElement    IPT_fn_vActivateEntryElement
 
 #define AI_M_p_stMindRaw(obj)  AI_M_stGetMindOfSuperObj(obj)
 
@@ -287,10 +264,6 @@ extern void __cdecl fn_vChangeFxVolumeValue(unsigned long ulValue);
 #define AI_M_pfn_fn_vChangeDetailsValue     fn_vChangeDetailsValue
 #define AI_M_pfn_fn_vChangeMusicVolumeValue fn_vChangeMusicVolumeValue
 #define AI_M_pfn_fn_vChangeFxVolumeValue    fn_vChangeFxVolumeValue
-extern unsigned char __cdecl IPT_fn_bChangeIPTValue(struct IPT_tdstEntryElement_ *_hElement, unsigned char ucWhichTest);
-#define AI_M_pfn_IPT_fn_bChangeIPTValue     IPT_fn_bChangeIPTValue
-#define AI_M_pfn_IPT_fn_bModifyIPTAction    IPT_fn_bModifyIPTAction
-#define AI_IPT_C_Exchange                   1L
 
 #define AI_M_g_h_StdCamCaracter    (GAM_g_stEngineStructure.h_StdCamCaracter)
 
@@ -360,13 +333,6 @@ extern void __cdecl SND_fn_vKillAllObjectTypeSound(long type);   /* 0x00453080 *
 
 extern long  fn_lGetSubMapNumber(void);    /* 0x00404DB0 */
 extern char *fn_p_szGetLevelName(void);    /* 0x00404DA0 */
-
-/* 0x0042E1E0 */
-extern void __cdecl IPT_fn_vDesactiveJoystickAndPadControl(void);
-#define AI_M_pfn_IPT_fn_vDesactiveJoystickAndPadControl IPT_fn_vDesactiveJoystickAndPadControl
-/* 0x0042E220 */
-extern void __cdecl IPT_fn_vActiveJoystickControl(void);
-#define AI_M_pfn_IPT_fn_vActiveJoystickControl   IPT_fn_vActiveJoystickControl
 
 #define AI_M_pfn_HIE_SO_vSetSuperimposedFlag   HIE_fn_SO_vSetSuperimposedFlag
 #define AI_M_pfn_HIE_SO_vClearSuperimposedFlag HIE_fn_SO_vClearSuperimposedFlag
@@ -967,43 +933,55 @@ AI_tdstNodeInterpret *__cdecl fn_p_stDynamProcedure(
 }
 
 /* 0x00467D90 */
-AI_tdstNodeInterpret *__cdecl fn_p_stHitPointsProcedure(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+AI_tdstNodeInterpret *__cdecl fn_p_stHitPointsProcedure(HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
 {
-    unsigned long         procId = (unsigned long)M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam    stParam;
+	AI_tdstGetSetParam stParam;
+	long eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+	M_EvalNextParameter(&stParam);
 
-    switch (procId)
-    {
-    case 0:
-        return AI_M_pfn_fn_p_stSetHitPoints(p_SuperObjPerso, p_stTree, stParam.uParam.p_stEngObjValue);
-    case 1:
-        {
-            void *hPerso = stParam.uParam.p_stEngObjValue;
-            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            AI_M_pfn_fn_vSetHitPointsInit(hPerso, stParam.uParam.ucValue);
-        }
-        return p_stTree;
-    case 2:
-        AI_M_pfn_fn_vSetHitPointsToInitValue(stParam.uParam.p_stEngObjValue);
-        return p_stTree;
-    case 3:
-        AI_M_pfn_fn_vSetHitPointsToMaxValue(stParam.uParam.p_stEngObjValue);
-        return p_stTree;
-    case 4:
-        return AI_M_pfn_fn_p_stAddHitPoints(p_SuperObjPerso, p_stTree, stParam.uParam.p_stEngObjValue);
-    case 5:
-        return AI_M_pfn_fn_p_stSubHitPoints(p_SuperObjPerso, p_stTree, stParam.uParam.p_stEngObjValue);
-    default:
-        return p_stTree;
-    }
+	switch ( eProcedureId )
+	{
+	case 0:
+		return(fn_p_stSetHitPoints(p_SuperObjPerso, p_stTree, M_GetSetParam_p_stEngineObjValue(&stParam)));
+		break;
+
+	case 1:
+		{
+			struct tdstEngineObject_ * hPerso = M_GetSetParam_p_stEngineObjValue(&stParam) ;
+			M_EvalNextParameter(&stParam);
+			fn_vSetHitPointsInit ( hPerso, ( unsigned char ) M_GetSetParam_lValue(&stParam)) ;
+		}
+		return p_stTree;
+		break;
+
+	case 2:
+		fn_vSetHitPointsToInitValue(M_GetSetParam_p_stEngineObjValue(&stParam));
+		return p_stTree;
+		break;
+
+	case 3:
+		fn_vSetHitPointsToMaxValue(M_GetSetParam_p_stEngineObjValue(&stParam));
+		return p_stTree;
+		break;
+
+	case 4:
+		return(fn_p_stAddHitPoints(p_SuperObjPerso, p_stTree, M_GetSetParam_p_stEngineObjValue(&stParam)));
+		break;
+
+	case 5:
+		return(fn_p_stSubHitPoints(p_SuperObjPerso, p_stTree, M_GetSetParam_p_stEngineObjValue(&stParam)));
+		break;
+
+	default:
+		break;
+	}
+	return(p_stTree);
 }
 
 /* 0x00467E80 */
 AI_tdstNodeInterpret *__cdecl fn_p_stSetHitPoints(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, void *p_stObject)
+    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject)
 {
 	AI_tdstGetSetParam stParam;
 	unsigned char ucValue;
@@ -1016,7 +994,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stSetHitPoints(
 
 /* 0x00467EE0 */
 AI_tdstNodeInterpret *__cdecl fn_p_stAddHitPoints(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, void *p_stObject)
+    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject)
 {
 	AI_tdstGetSetParam stParam;
 	unsigned char ucValue;
@@ -1030,7 +1008,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stAddHitPoints(
 
 /* 0x00467F40 */
 AI_tdstNodeInterpret *__cdecl fn_p_stSubHitPoints(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, void *p_stObject)
+    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject)
 {
 	AI_tdstGetSetParam stParam;
 	unsigned char ucValue;
@@ -1062,7 +1040,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stHitPointsMaxProcedure(HIE_tdstSuperObject *
 		break;
 
 	case 8:
-		AI_M_pfn_fn_vSetHitPointsMaxToMax(M_GetSetParam_p_stEngineObjValue(&stParam));
+		fn_vSetHitPointsMaxToMaxValue(M_GetSetParam_p_stEngineObjValue(&stParam));
 		return p_stTree;
 		break;
 
@@ -1082,7 +1060,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stHitPointsMaxProcedure(HIE_tdstSuperObject *
 
 /* 0x00468060 */
 AI_tdstNodeInterpret *__cdecl fn_p_stSetHitPointsMax(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, void *p_stObject)
+    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject)
 {
 	AI_tdstGetSetParam stParam;
 	unsigned char ucValue;
@@ -1095,7 +1073,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stSetHitPointsMax(
 
 /* 0x004680C0 */
 AI_tdstNodeInterpret *__cdecl fn_p_stAddHitPointsMax(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, void *p_stObject)
+    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject)
 {
 	AI_tdstGetSetParam stParam;
 	unsigned char ucValue;
@@ -1110,7 +1088,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stAddHitPointsMax(
 
 /* 0x00468120 */
 AI_tdstNodeInterpret *__cdecl fn_p_stSubHitPointsMax(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, void *p_stObject)
+    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject)
 {
 	AI_tdstGetSetParam stParam;
 	unsigned char ucValue;
@@ -1983,10 +1961,10 @@ AI_tdstNodeInterpret *__cdecl fn_p_stKeyboardProcedure(
     switch (procId)
     {
     case 0x40:
-        AI_M_pfn_IPT_DesactivateEntryElement(IPT_xHandle);
+        IPT_fn_vDesactivateEntryElement(IPT_xHandle);
         break;
     case 0x41:
-        AI_M_pfn_IPT_ActivateEntryElement(IPT_xHandle);
+        IPT_fn_vActivateEntryElement(IPT_xHandle);
         break;
     default:
         break;
@@ -3324,20 +3302,20 @@ AI_tdstNodeInterpret *__cdecl fn_p_stOptionChangerProc(
     {
     case 0x9c:
         {
-            void *IPT_xHandleToChange, *IPT_xHandle;
+            IPT_tdxHandleToEntryElement IPT_xHandleToChange , IPT_xHandle ;
 
-            IPT_xHandleToChange = (void *) M_GetSetParam_lValue(&stParam);
-            M_EvalNextParameter(&stParam);
-            IPT_xHandle = (void *) M_GetSetParam_lValue(&stParam);
-            AI_M_pfn_IPT_fn_bModifyIPTAction(IPT_xHandleToChange, IPT_xHandle);
+            IPT_xHandleToChange = ( IPT_tdxHandleToEntryElement ) M_GetSetParam_lValue ( & stParam ) ;
+            M_EvalNextParameter ( & stParam ) ;
+            IPT_xHandle = ( IPT_tdxHandleToEntryElement ) M_GetSetParam_lValue ( & stParam ) ;
+            IPT_fn_bModifyIPTAction ( IPT_xHandleToChange , IPT_xHandle ) ;
         }
         break;
 
     case 0x9b:
         {
 
-            void *IPT_xHandle = (void *) M_GetSetParam_lValue(&stParam);
-            AI_M_pfn_IPT_fn_bChangeIPTValue(IPT_xHandle, AI_IPT_C_Exchange);
+            IPT_tdxHandleToEntryElement IPT_xHandle = (IPT_tdxHandleToEntryElement) M_GetSetParam_lValue(&stParam);
+            IPT_fn_bChangeIPTValue(IPT_xHandle, IPT_C_Exchange);
         }
         break;
 
@@ -6916,12 +6894,12 @@ AI_tdstNodeInterpret *__cdecl fn_p_stActiveJoystickAnal(
     {
 
     case 0x1a2:
-        AI_M_pfn_IPT_fn_vDesactiveJoystickAndPadControl();
-        AI_M_pfn_IPT_fn_vActiveJoystickControl();
+        IPT_fn_vDesactiveJoystickAndPadControl();
+        IPT_fn_vActiveJoystickControl();
         return p_stTree;
 
     case 0x1a3:
-        AI_M_pfn_IPT_fn_vDesactiveJoystickAndPadControl();
+        IPT_fn_vDesactiveJoystickAndPadControl();
         return p_stTree;
     default:
         break;

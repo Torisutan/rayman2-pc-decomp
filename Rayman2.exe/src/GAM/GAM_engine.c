@@ -110,7 +110,7 @@ extern void __cdecl FUN_0044d420(void);
 /* 0x40b950 */
 extern void __cdecl fn_vStartEngineClock(void);
 extern void __cdecl fn_vInitAllObjectsWhenPlayerDead(void);
-extern void __cdecl IPT_fn_vActivateAllEntryElements(void);
+#include "IPT/IPT_Main.h"
 extern void *__cdecl GAM_p_stGetBlockEventSlotMemory(unsigned long);
 extern long __cdecl SND_fn_lSendRequestSound(long, long, void *, long, void *);
 

@@ -76,7 +76,6 @@ extern unsigned char fn_bLoadLevelSaveGameAfterLoadLevel(void);
 extern void __cdecl fn_vInitAllObjectsWhenSavedGameJustLoaded(void);
 extern void __cdecl GAM_fn_lSaveBlockEventSlotMemory(void *_p_stBlockEvent, unsigned long _ulIndex);
 extern void __cdecl GLI_PC_fn_vShowProgressUiIfOverlay(void);
-extern void __cdecl IPT_fn_vActivateAllEntryElements(void);
 extern void __cdecl AGO_vInit(void);
 extern void __cdecl GLI_PC_fn_vReadIniString(const char *, const char *, unsigned long, char *);
 extern void __cdecl GLD_PC_fn_vRestartFrameTimer(void);

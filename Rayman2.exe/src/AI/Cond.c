@@ -1758,10 +1758,6 @@ AI_tdstNodeInterpret *__cdecl AI_fn_p_stIsOfFamilyOrModel(
     return p_stTree;
 }
 
-/* 0x0042E1C0 */
-extern unsigned char __cdecl IPT_fn_bAJoypadConnected(void);
-#define AI_M_pfn_IPT_AJoypadIsConnected     IPT_fn_bAJoypadConnected
-
 extern int __cdecl SND_fn_bGetStereoSound(void);
 #define AI_M_pfn_SND_IsInStereoMode         SND_fn_bGetStereoSound
 extern int __cdecl SND_fn_bIsMusicPlayingSound(void);
@@ -1772,7 +1768,7 @@ AI_tdstNodeInterpret *__cdecl AI_fn_p_stIsJoypadConnected(
     HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, long *p_lValue)
 {
     (void)p_SuperObjPerso;
-    *p_lValue = (long)(AI_M_pfn_IPT_AJoypadIsConnected() & 0xff);
+    *p_lValue = (long)(IPT_fn_bAJoypadConnected() & 0xff);
     return p_stTree;
 }
 

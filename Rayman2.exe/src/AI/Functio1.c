@@ -14,6 +14,7 @@
 #include "HIE/HIE_types.h"
 #include "HIE/HieSpObj.h"
 #include "AI/AI_types.h"
+#include "IPT/IPT_Main.h"
 #include "SCT/SectExt.h"
 #include "IPT/IPT_Hdl.h"
 #include "AI/EnumType.h"

@@ -160,8 +160,7 @@ typedef struct GAM_PC_tdstMessageBoxRequest_
     int    iResult;
 } GAM_PC_tdstMessageBoxRequest;
 
-/* 0x00403290 */
-extern void __cdecl IPT_fn_vResetInputEntry(void);
+#include "IPT/IPT_Main.h"
 extern void __cdecl IPT_PC_fn_vDesactivateAllEntryElements(void);
 
 /* 0x4e0eb0 */
