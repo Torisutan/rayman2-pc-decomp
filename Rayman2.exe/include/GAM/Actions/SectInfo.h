@@ -24,5 +24,7 @@ void __cdecl fn_vSectInfoSetCurrentSector(MS_tdxHandleToSectInfo h_SectInfo,HIE_
 extern CPA_EXPORT HIE_tdstSuperObject * GAM_fn_hGetCurrentSector(HIE_tdstSuperObject * _hCharacter);
 
 extern CPA_EXPORT void fn_vInsertObjectInSectorList(HIE_tdstSuperObject * hSector,HIE_tdstSuperObject * hCharacter);
+/* 0x00412810 */
+extern CPA_EXPORT void fn_vRemoveObjectInSectorList(HIE_tdstSuperObject * hCharacter);
 
 #endif
