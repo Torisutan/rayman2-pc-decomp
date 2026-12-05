@@ -39,7 +39,6 @@ void __cdecl fn_vAnalyse3DOSSpecialInputActions(void)
 }
 #include "GAM/GAM_types.h"
 #include "GAM/STRUCTUR/Engmode.h"
-void __cdecl IPT_fn_vReadInput(void);
 void __cdecl fn_vAnalyse3DOSSpecialInputActions(void);
 
 void __cdecl fn_vEngineReadInput(void)
