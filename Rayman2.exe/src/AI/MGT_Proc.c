@@ -70,19 +70,19 @@ AI_tdstNodeInterpret *__cdecl MGT_fn_p_stSetParam(
 
         switch(eProcedureId)
         {
-        case 0x32:
+        case eProc_Magnet_SetStrength:
             xValue = M_GetSetParam_xValue(&stValue);
             fn_vMSMagnetSetStrength(hMagnet,xValue);
             break;
-        case 0x33:
+        case eProc_Magnet_SetFar:
             xValue = M_GetSetParam_xValue(&stValue);
             fn_vMSMagnetSetFar(hMagnet,xValue);
             break;
-        case 0x34:
+        case eProc_Magnet_SetNear:
             xValue = M_GetSetParam_xValue(&stValue);
             fn_vMSMagnetSetNear(hMagnet,xValue);
             break;
-        case 0x35:
+        case eProc_Magnet_SetDuration:
             ulDuration = M_GetSetParam_lValue(&stValue);
             fn_vMSMagnetSetDuration(hMagnet, ulDuration);
             break;
@@ -114,19 +114,19 @@ AI_tdstNodeInterpret *__cdecl MGT_fn_p_stGetInfo(
     p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     switch (eFuncId)
     {
-    case 0x37:
+    case eFunc_GetMagnetStrength:
         p_stValue->uParam.xValue = AI_M_pfn_fn_xMSMagnetGetStrength(hMagnet);
         p_stValue->eType         = 8;
         break;
-    case 0x38:
+    case eFunc_GetMagnetFar:
         p_stValue->uParam.xValue = AI_M_pfn_fn_xMSMagnetGetFar(hMagnet);
         p_stValue->eType         = 8;
         break;
-    case 0x39:
+    case eFunc_GetMagnetNear:
         p_stValue->uParam.xValue = AI_M_pfn_fn_xMSMagnetGetNear(hMagnet);
         p_stValue->eType         = 8;
         break;
-    case 0x3a:
+    case eFunc_GetMagnetDuration:
         p_stValue->uParam.ulValue = AI_M_pfn_fn_ulMSMagnetGetDuration(hMagnet);
         p_stValue->eType          = 7;
 
