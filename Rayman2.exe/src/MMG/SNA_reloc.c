@@ -75,8 +75,8 @@ static const char SNA_C_szExtRtl_storage[]   = ".rtl";
 #define SNA_C_szExtRtl          (SNA_C_szExtRtl_storage)
 
 #define SNA_p_pcGetBaseDir      FIL_PC_fn_szGetDirectoryOfLevels
-/* 0x00418960 */
-extern char __cdecl FUN_00418960(void);
+
+#include "GAM/Actions/3dData.h"
 #define SNA_p_bEmbeddedGate     FUN_00418960
 unsigned char __cdecl SNA_PC_bOpenEmbeddedSna(SNA_PC_tdstStream *_p_stFile);   /* 0x0044E8A0 */
 #define SNA_p_iAskInsertCd(t, c, s) Erm_fn_iMessageBox((char *)(t), (char *)(c), (unsigned int)(s))

@@ -266,9 +266,6 @@ typedef void (__stdcall *t_SND_fn_vSetVolumeLine)(void *pLine, long lNewVolume);
 /* 0x00455C90 */
 typedef void (__stdcall *t_SND_fn_vAddVolumeLine)(void *pLine);
 
-/* 0x004534A0 */
-void __cdecl SND_pc_fn_vCopyTypeSubTableDefault(long lTypeId);
-
 static LISTE_MICRO micros_sound;   /* 0x004B7490 *//* 0x004A24B8 */
 
 static SND_pc_tdstAllRetObjectSoundKey SND_pc_g_stRetObjectSoundKeyDefault;
@@ -310,10 +307,6 @@ void init_object_type(void);
 void init_association(void);
 
 /* 0x0045AB10 */
-void SND_pc_fn_vFreeObjectTypeTable(void);
-
-void SND_pc_fn_vFreeVolumeLines(void);
-
 void __cdecl SND_pc_fn_vLoadDriversFromIni(long *plAppInfo);
 
 static long SND_pc_g_lUnnamedA207C = 3;   /* 0x004A207C */

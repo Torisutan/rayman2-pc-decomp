@@ -74,6 +74,9 @@ void          __cdecl FUN_0044d420(void);                               /* 0x004
 
 void          __cdecl SNA_PC_fn_vSetLoadType(unsigned char ucValue);   /* 0x0044F4D0 */
 
+unsigned char __cdecl FUN_0044f4f0(void);                              /* 0x0044F4F0 */
+void          __cdecl FUN_0044f500(unsigned char ucValue);             /* 0x0044F500 */
+
 void          __cdecl SNA_PC_vVerifyCdLevelsFile(void);                 /* 0x0044DE60 */
 
 #ifdef __cplusplus

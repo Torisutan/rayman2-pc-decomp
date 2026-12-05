@@ -1656,7 +1656,7 @@
 "name": "fn_vTreatDynamicHierarchyOfPlatForms",
 "src": "src/GAM/GameEng.c",
 "len": 379,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040AB90",
@@ -11197,7 +11197,7 @@
 "name": "SNA_PC_vReadAndRelocateSnd",
 "src": "src/MMG/SNA_reloc.c",
 "len": 171,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0044D3A0",
@@ -11273,21 +11273,21 @@
 "addr": "0x0044DE60",
 "name": "SNA_PC_vVerifyCdLevelsFile",
 "src": "src/MMG/SNA_reloc.c",
-"len": 2033,
+"len": 2108,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0044E750",
 "name": "SNA_PC_fn_bReadFile",
 "src": "src/MMG/SNA_reloc.c",
-"len": 286,
+"len": 330,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0044E8A0",
 "name": "SNA_PC_bOpenEmbeddedSna",
 "src": "src/MMG/SNA_reloc.c",
-"len": 568,
+"len": 656,
 "verdict": "MISMATCH"
 },
 {
@@ -11301,14 +11301,14 @@
 "addr": "0x0044F220",
 "name": "_SNA_PC_fn_hCreateFileA@28",
 "src": "src/MMG/SNA_reloc.c",
-"len": 296,
+"len": 340,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0044F380",
 "name": "_SNA_PC_fn_dwSetFilePointer@16",
 "src": "src/MMG/SNA_reloc.c",
-"len": 281,
+"len": 325,
 "verdict": "MISMATCH"
 },
 {

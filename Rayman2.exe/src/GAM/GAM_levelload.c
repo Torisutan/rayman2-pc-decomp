@@ -57,14 +57,13 @@ static long GAM_PC_g_lLevelLoadFlag = 1;
 #define GAM_M_stFixAttributes3D (*(GLI_tdstSpecificAttributesFor3D *)GAM_g_stEngineStructure.stFixAttributes3D)
 
 extern long __cdecl GLD_bSetBackgroundColorForDevice(short, unsigned long);
-extern unsigned char __cdecl FUN_0044f4f0(void);
 extern void __cdecl GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg);
 
 extern void   __cdecl GAM_PC_fn_vProcessExternalCtrlCmds(short);
 extern void __cdecl GAM_PC_fn_vCloseExternalCtrlFile(void);
 #include "FIL/File.h"
 extern void __cdecl GLI_PC_fn_vSetTexArchiveFileName(const char *name);
-extern char __cdecl FUN_00418960(void);
+#include "GAM/Actions/3dData.h"
 #include "DNM/DNM_types.h"
 extern void *__stdcall SND_fn_pGetBinEvent(unsigned long ulBinId);
 extern void __cdecl FUN_00421820(void);

@@ -50,7 +50,6 @@ GMT_tdxHandleToGameMaterial GAM_PC_g_hEngineGameMaterial;
 #include "GAM/a3x_mem.h"
 #include "IPT/IPT_Str.h"
 
-extern char __cdecl FUN_00418960(void);
 extern void __cdecl FUN_00421820(void);
 extern void __cdecl GLI_PC_fn_vSetTexArchiveFileName(const char *name);
 
@@ -60,8 +59,6 @@ extern void __cdecl GLI_PC_fn_vSetTexArchiveFileName(const char *name);
 #include "MTH/MTH_fopt.h"
 extern void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short, unsigned short, void *);
 extern void __cdecl GLI_PC_fn_vAllocOverlayBuffer(void);
-extern void __cdecl FUN_00407760(void);
-extern unsigned char __cdecl FUN_0044f4f0(void);
 
 extern void __cdecl GAM_PC_fn_vProcessExternalCtrlCmds();
 #include "SND/sound3D.h"

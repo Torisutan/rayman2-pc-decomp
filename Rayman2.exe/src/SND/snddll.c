@@ -867,9 +867,6 @@ void __stdcall SND_fn_vAddVolumeLine(void *pLine)
 }
 #endif
 
-/* 0x004534A0 */
-void __cdecl SND_pc_fn_vCopyTypeSubTableDefault(long lTypeId);
-
 #include "FIL/FIL_pc.h"
 #include "SND/sndfile.h"
 #include "ERM/CpaError.h"
@@ -1077,9 +1074,6 @@ void __cdecl SND_pc_fn_vLoadCanFreeDataADPCM(HMODULE hModule)
 #include "SND/sndswtch.h"
 #include "SND/sndrndom.h"
 #include "SND/sndtheme.h"
-
-/* 0x00457BA0 */
-SndBool __cdecl SND_fn_bLoadResBinarySwitchOld(tdstBlockResourceDisk *_pBRDisk,tdstBlockResourceMem *_pBRMem,char *pDataBloc);
 
 #pragma intrinsic(strcmp)
 
@@ -1457,10 +1451,6 @@ void init_object_type(void);
 void init_association(void);
 
 /* 0x0045AB10 */
-void SND_pc_fn_vFreeObjectTypeTable(void);
-
-void SND_pc_fn_vFreeVolumeLines(void);
-
 void __cdecl SND_pc_fn_vLoadDriversFromIni(long *plAppInfo);
 
 #if defined(_DLL_COMPILATION_MODE)

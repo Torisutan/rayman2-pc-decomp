@@ -132,13 +132,8 @@ extern void __cdecl FUN_0045ec20(void);
 extern unsigned char __cdecl GAM_PC_fn_bBuildSaveSlotPath(char *p_szOut, long lSlot);
 
 void GLI_PC_fn_vFirstInitErrAndMemory(void);
-unsigned char __cdecl FUN_0044f4f0(void);
 void GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg);
 void FUN_00405a30(void);
 void __cdecl GAM_PC_fn_vProcessExternalCtrlCmds(short nCount);
-
-void __cdecl FUN_0044f500(unsigned char ucValue);
-
-void __cdecl FUN_00414e70(float xRate);
 
 #include "GAM/a3x_mem.h"
