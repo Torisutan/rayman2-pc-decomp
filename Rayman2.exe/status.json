@@ -1649,14 +1649,14 @@
 "name": "fn_vTreatDynamicHierarchy",
 "src": "src/GAM/GameEng.c",
 "len": 585,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040AA10",
 "name": "fn_vTreatDynamicHierarchyOfPlatForms",
 "src": "src/GAM/GameEng.c",
 "len": 379,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040AB90",
@@ -2020,7 +2020,7 @@
 "name": "fn_bIsThisZdeInClashWithCharacterZdeOfTypes",
 "src": "src/GAM/ZdxStuff.c",
 "len": 743,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040D290",
@@ -2111,7 +2111,7 @@
 "name": "fn_hMakeOneObjectFromManyOthers",
 "src": "src/GAM/ZdxStuff.c",
 "len": 353,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040DD40",
@@ -2307,7 +2307,7 @@
 "name": "PLA_fn_vSetCurrFrame",
 "src": "src/GAM/PlayAnim/PlayAnim.c",
 "len": 277,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040FE50",
@@ -2601,21 +2601,21 @@
 "name": "RetMicroSonoreDNX",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00411800",
 "name": "RetMicroSonoreDNY",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00411890",
 "name": "RetMicroSonoreDNZ",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00411920",
@@ -5211,7 +5211,7 @@
 "addr": "0x0041A610",
 "name": "fn_vUpdateFrameMatrix",
 "src": "src/GAM/PlayAnim/a3x_intn.c",
-"len": 485,
+"len": 503,
 "verdict": "MISMATCH"
 },
 {
@@ -7045,7 +7045,7 @@
 "addr": "0x00425D10",
 "name": "GLI_DivideBitmapSurfaceBy2Palette",
 "src": "src/GLI/Texture.c",
-"len": 544,
+"len": 527,
 "verdict": "MISMATCH"
 },
 {
@@ -8922,7 +8922,7 @@
 "name": "DNM_p_stObstacleCameraObstacle",
 "src": "src/MEC/DNMCame.c",
 "len": 4054,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00435640",
@@ -15928,7 +15928,7 @@
 "addr": "0x0045F030",
 "name": "GLI_BlendPixelIntoUiSurface",
 "src": "src/GLI/Texture.c",
-"len": 887,
+"len": 865,
 "verdict": "MISMATCH"
 },
 {
@@ -15957,7 +15957,7 @@
 "name": "GLI_PC_fn_vLoadProgressUiImage",
 "src": "src/GLI/ui_reset_redraw.c",
 "len": 781,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0045FB90",
@@ -16145,7 +16145,7 @@
 "addr": "0x004626B0",
 "name": "CreateType35AGO",
 "src": "src/AGO/AGO.c",
-"len": 393,
+"len": 395,
 "verdict": "MISMATCH"
 },
 {

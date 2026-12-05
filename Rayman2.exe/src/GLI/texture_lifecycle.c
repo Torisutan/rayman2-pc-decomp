@@ -38,8 +38,6 @@ int __cdecl GLI_PC_fn_lHalveTextureWidth(struct GLI_tdstTexture_ *hTexture);
 int __cdecl GLI_PC_fn_lHalveTextureHeight(struct GLI_tdstTexture_ *hTexture);
 int __cdecl GLI_PC_fn_lHalveTextureMipBoth(struct GLI_tdstTexture_ *hTexture);
 
-void __cdecl GLI_PC_fn_vUnloadTexturesOfKey(unsigned char ucChannel);
-
 void __cdecl GLI_PC_fn_vUnloadTexturesOfKeyWrapper(unsigned char ucChannel)
 {
     GLI_PC_fn_vUnloadTexturesOfKey(ucChannel);

@@ -54,10 +54,6 @@ static unsigned int gam_lcg_step(unsigned int seed)
 
 #include "SND/SND.h"
 
-/* 0x004099d0 */
-void __cdecl FUN_004668e0(int iIgnored);
-unsigned char __cdecl GAM_PC_fn_bDeleteSaveSlot(unsigned int uSlot);
-
 #include "GAM/a3x_mem.h"
 #include "IPT/IPT_Str.h"
 
@@ -102,8 +98,7 @@ extern struct IPT_tdstInput_ IPT_g_hInputStructure;
 
 #include "INO/INO.h"
 
-/* 0x403290 */
-extern void __cdecl GAM_PC_fn_vCloseCdFallbackFile(void);
+#include "GLI/CdFileLoader.h"
 #include "GAM/Family.h"
 #include "FON/FonPub.h"
 
@@ -137,8 +132,6 @@ extern void (__cdecl *p_fn_vNetEngine)(void);    /* 0x0049F378 */
 extern void (__cdecl *p_fn_vEngine)(void);       /* 0x0049F37C */
 extern void (__cdecl *p_fn_vDisplayAll)(void);   /* 0x0049F380 */
 
-/* 0x500554 */
-extern void __cdecl GLI_PC_fn_vUnloadTexturesOfKey(unsigned char ucChannel);
 #include "MMG/CpaMmg.h"
 
 /* 0x0045EDA0 */

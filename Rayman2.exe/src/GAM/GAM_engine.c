@@ -44,10 +44,6 @@ char *GAM_gs_pszHiddenSlot = (char *)GAM_ENG_szHiddenSlot;  /* 0x0049F8C0 */
 
 #include "SND/SND.h"
 
-/* 0x004099d0 */
-void __cdecl FUN_004668e0(int iIgnored);
-unsigned char __cdecl GAM_PC_fn_bDeleteSaveSlot(unsigned int uSlot);
-
 /* 0x004A71A4 */
 GMT_tdxHandleToGameMaterial GAM_PC_g_hEngineGameMaterial;
 
@@ -95,8 +91,7 @@ extern struct IPT_tdstInput_ IPT_g_hInputStructure;
 
 #include "INO/INO.h"
 
-/* 0x403290 */
-extern void __cdecl GAM_PC_fn_vCloseCdFallbackFile(void);
+#include "GLI/CdFileLoader.h"
 #include "GAM/Family.h"
 #include "FON/FonPub.h"
 
@@ -105,8 +100,6 @@ extern void __cdecl GAM_PC_fn_vCloseCdFallbackFile(void);
 extern void (__cdecl *p_fn_vEngine)(void);       /* 0x0049F37C */
 extern void (__cdecl *p_fn_vDisplayAll)(void);   /* 0x0049F380 */
 
-/* 0x500554 */
-extern void __cdecl GLI_PC_fn_vUnloadTexturesOfKey(unsigned char ucChannel);
 #include "MMG/CpaMmg.h"
 
 /* 0x0045EDA0 */

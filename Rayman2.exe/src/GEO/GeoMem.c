@@ -7,10 +7,8 @@
 #define E_ucGEOMaxBlocksNb          5
 #define E_uwGEOUnAvailableChannel   2
 
-/* 0x00421870 */
-extern void __cdecl GLI_PC_fn_vUnloadTexturesOfKeyWrapper(unsigned char ucChannel);
-
-extern void __cdecl FUN_00424fe0(unsigned char ucChannel);
+#include "GLI/texture_lifecycle.h"
+#include "GLI/misc_trivial.h"
 
 unsigned char g_ucGEOModuleId = 0xFF;
 

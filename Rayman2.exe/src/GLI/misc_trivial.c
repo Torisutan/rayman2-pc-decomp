@@ -82,8 +82,6 @@ void __cdecl FUN_00421820(void)
     SNA_g_pGptContext = NULL;
 }
 
-void __cdecl FUN_00424fe0(unsigned char ucChannel);
-
 /* 0x00421860 */
 void __cdecl FUN_00421860(unsigned char ucChannel)
 {
