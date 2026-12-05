@@ -28,10 +28,6 @@ HIE_tdstSuperObject *fn_hGetNearestActorInSectorWithAnyCustombit(
     HIE_tdstSuperObject *_hSector,
     unsigned long _ulFilterCustomBits);
 
-/* 0x00478450 */
-AI_tdstNodeInterpret *__cdecl fn_p_stGetNearestActorInCurrentSector(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-
 #define AI_M_pfn_M_AIFatalError_fr2(uwError) \
     fn_vOnAIErm_M_UpdateLastError((unsigned short)(uwError), (char *)0)
 
