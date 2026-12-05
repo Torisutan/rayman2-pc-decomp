@@ -103,18 +103,6 @@ int           SNA_C_pRelocDelta_storage[SNA_C_lRelocTableSize];
 #define SNA_p_vSaveInformationBlock  Mmg_fn_vSaveInformationBlock
 #define SNA_p_vProgress              GLI_AddToProgressBar
 
-void __cdecl SNA_PC_vSortLoadList(SNA_tdstLoadListEntry *_p_stList, int _iCount);
-
-void __cdecl SNA_PC_vInitLoadLists(void);
-
-unsigned char __cdecl SNA_PC_bOpenSnaFamilyFile(void *_p_stFile);
-
-SNA_PC_tdstGptTable *__cdecl SNA_PC_pReadGptTable(void);
-
-void __cdecl SNA_PC_vFreeGptTable(SNA_PC_tdstGptTable *_p_stGpt);
-
-unsigned long __cdecl SNA_PC_bIsBlockInLoadList(unsigned char _ucModuleId, char _cBlockId);
-
 SNA_PC_tdhFile SNA_g_hGptFile;   /* 0x005149BC */
 
 static const char SNA_C_szModeRb[] = "rb";   /* 0x0049F75C */
