@@ -9202,7 +9202,7 @@
 "name": "MEC_fn_vDeleteBaseBackFace",
 "src": "src/MEC/MECTools.c",
 "len": 598,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00437780",
@@ -9216,7 +9216,7 @@
 "name": "MEC_fn_vDeleteHangingObstacle",
 "src": "src/MEC/MECTools.c",
 "len": 373,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00437970",
@@ -21760,14 +21760,14 @@
 "name": "INT_fn_bIntersectSegmentWithTriangle",
 "src": "src/INT/Inters.c",
 "len": 293,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00491380",
 "name": "INT_fn_bIntersectSegmentWithTriangle2",
 "src": "src/INT/Inters.c",
 "len": 327,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004914D0",

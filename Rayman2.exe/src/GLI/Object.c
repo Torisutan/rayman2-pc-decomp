@@ -15,7 +15,6 @@
 #include "GEO/GEO_types.h"
 #include "GLI/light_st.h"
 
-void GEO_vTurnLookAt(GEO_tdstGeometricObject *p_stObj, void *hVpt, POS_tdstCompletePosition *p_stCurrentMatrix);
 void __cdecl FUN_00428da0(int base, short *p, int idx, int arg4);
 extern struct GLI_tdstLight_ *GLI_gs_aDEF_p_CurrentListOfLight[300];
 /* 0x0041DAC0 */
