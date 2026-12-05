@@ -103,9 +103,6 @@ tduRefRes SND_fn_tdGetResourceChoosenRandom(tduRefRes res_random)
 	}
 }
 
-/* 0x0045A4A0 */
-tduRefRes SND_fn_tduGetLowestResourceSnd(tduRefRes uHighRes, struct SoundParam_ *par, SndBool eval);
-
 #include "SND/sndmem.h"
 
 typedef struct random_voice_ random_voice;
