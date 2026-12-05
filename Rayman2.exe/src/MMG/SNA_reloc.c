@@ -19,7 +19,7 @@ extern unsigned int __cdecl GLI_AddToProgressBar(int lIncrement);
 extern void         __cdecl GLI_PC_fn_vFree(void **ppUser);   /* 0x45DCE0 */
 
 extern int          __cdecl Erm_fn_iMessageBox(char *_szText, char *_szTitle, unsigned int _uiStyle);  /* 0x004028F0 */
-extern void         __cdecl GLI_FatalExitOrSleep(void);                                                 /* 0x004011C0 */
+#include "GLI/Init_Gli.h"
 
 extern unsigned char g_ucGameModuleId;   /* 0x0049F630 */
 extern unsigned char g_ucGEOModuleId;    /* 0x0049FBBC */

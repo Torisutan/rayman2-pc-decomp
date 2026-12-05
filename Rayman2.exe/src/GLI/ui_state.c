@@ -49,7 +49,7 @@ void __cdecl GLI_PC_fn_vAllocOverlayBuffer(void)
 }
 #include "GAM/GAM_globals.h"
 #define GLI_PC_p_hCdFallbackFile (&GLI_PC_g_hCdFallbackFile)
-extern void __cdecl GLI_FatalExitOrSleep(void);
+#include "GLI/Init_Gli.h"
 
 static const char GLI_CD_szInsertMsg[] = "Please insert the CD";
 

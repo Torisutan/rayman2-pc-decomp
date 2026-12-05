@@ -38,9 +38,6 @@ extern long GAM_gs_lNbSaveSlots;
 #include "MMG/CpaMmg.h"
 #include "GMT/GMT_types.h"
 
-/* 0x00403290 */
-extern void __cdecl Mmg_fn_cCheckAlignmentValidity(void);
-
 #include "GLI/Init_Gli_helpers.h"
 #include "GLI/misc_trivial.h"
 
@@ -61,17 +58,13 @@ extern void __cdecl FUN_00421860(unsigned char ucChannel);
 
 #include "GLI/Memory.h"
 #include "FON/FonPub.h"
-
-extern void __cdecl GLI_FatalExitOrSleep(void);
-
-extern long __cdecl GLI_fnl_InitDll(void);
+#include "GLI/Init_Gli.h"
 
 #  define GLILOAD_ERR_MSG    "Graphics Dll not found, run install"  /* 0x0049f3c8 */
 #  define GLILOAD_ERR_TITLE  "Setup problem"                        /* 0x0049f3ec */
 
 void *GAM_PC_g_pvGliLoadResume;   /* 0x00511414 */
 void *GAM_PC_g_pvGliLoadExit;     /* 0x00511334 */
-extern void __cdecl GLI_FatalExitOrSleep(void);   /* 0x004011C0 */
 
 #define GAM_PC_M_vNop8 \
     __asm _emit 0x90 __asm _emit 0x90 __asm _emit 0x90 __asm _emit 0x90 \

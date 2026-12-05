@@ -47,9 +47,6 @@ extern unsigned char g_ucErmModuleId;   /* 0x0049F14C */
 /* 0x0042DEC0 */
 void __cdecl IPT_PC_fn_vInitInputDevices(short sHistoricSize, HINSTANCE hInstance, HWND hWindow, long lParam);
 
-/* 0x00403290 */
-extern void __cdecl Mmg_fn_cCheckAlignmentValidity(void);
-
 #include "GLI/Init_Gli_helpers.h"
 #include "GLI/misc_trivial.h"
 
@@ -79,13 +76,10 @@ unsigned char GAM_PC_g_ucLevelMemInitPasses = 2;
 /* 0x0044f530 */
 static const char GAM_PC_szPleaseInsertCD[] = "Please insert the CD";
 
-extern void __cdecl GLI_FatalExitOrSleep(void);
-
-extern long __cdecl GLI_fnl_InitDll(void);
+#include "GLI/Init_Gli.h"
 
 #  define GLILOAD_ERR_MSG    "Graphics Dll not found, run install"  /* 0x0049f3c8 */
 #  define GLILOAD_ERR_TITLE  "Setup problem"                        /* 0x0049f3ec */
-extern void __cdecl GLI_FatalExitOrSleep(void);   /* 0x004011C0 */
 
 #define GAM_PC_M_vNop8 \
     __asm _emit 0x90 __asm _emit 0x90 __asm _emit 0x90 __asm _emit 0x90 \

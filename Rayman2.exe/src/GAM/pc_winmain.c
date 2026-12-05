@@ -15,12 +15,10 @@ void __cdecl MMG_fn_vInit(int bInitMMG);
 
 #include "MMG/MMG_globals.h"
 
-long __cdecl GLI_xIsGliInit(void);
+#include "GLI/Init_Gli.h"
 
 /* 0x00421630 */
 long __cdecl GLD_bReleaseViewportAndDevice(short hDev, short hVP);
-
-int __cdecl GAM_PC_fn_bAreBothEventsIdle(void);
 
 #ifndef USE_SDL
 __declspec(dllimport) DWORD WINAPI timeGetTime(void);

@@ -9,7 +9,7 @@
 #include "MTH/MTH_flt.h"
 #include "MMG/MMG_alloc.h"
 
-extern void __cdecl Mmg_fn_cCheckAlignmentValidity(void);
+#include "MMG/CpaMmg.h"
 
 extern unsigned char __cdecl SNA_PC_fn_ucGetLoadType(void);
 

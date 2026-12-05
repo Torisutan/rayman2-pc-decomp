@@ -138,7 +138,7 @@ void *MMG_PC_g_pvResolveModuleApiExit;      /* 0x00510C20 */
 void *MMG_PC_g_pvCheckToolhelpResume;    /* 0x00510DD8 */
 void *MMG_PC_g_pvCheckToolhelpExit;      /* 0x00510C18 */
 
-void __cdecl GLI_FatalExitOrSleep(void);   /* 0x004011C0 */
+#include "GLI/Init_Gli.h"
 
 #pragma optimize("y", off)
 #pragma optimize("", on)
