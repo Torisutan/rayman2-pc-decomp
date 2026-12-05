@@ -1649,7 +1649,7 @@
 "name": "fn_vTreatDynamicHierarchy",
 "src": "src/GAM/GameEng.c",
 "len": 585,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040AA10",
@@ -14263,7 +14263,7 @@
 "name": "SND_pc_fn_vCopyParamWithVolumeLines",
 "src": "src/SND/sndplay.c",
 "len": 159,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00457840",
@@ -15033,7 +15033,7 @@
 "name": "SND_fn_bSetParamSwitch",
 "src": "src/SND/sndswtch.c",
 "len": 312,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045A830",

@@ -6,13 +6,7 @@
 #include "AI/DsgMem.h"
 #include "AI/DsgVarTable.h"
 
-/* 0x00481D70 */
-extern unsigned char __cdecl fn_ucGetFieldValue(unsigned long ulFieldId, void *p_stContext,
-                                                AI_tdstGetSetParam *p_stValue);
-
-/* 0x004824F0 */
-extern unsigned char __cdecl fn_ucSetFieldValue(unsigned long ulFieldId, void *p_stContext,
-                                                AI_tdstGetSetParam *p_stValue);
+#include "AI/Getset.h"
 
 #include <math.h>
 #include "AI/AI_types.h"

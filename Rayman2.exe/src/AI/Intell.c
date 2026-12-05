@@ -108,9 +108,7 @@ extern AI_tdstTypeTable      a_stTypeTable[];        /* 0x004A4180 */
 unsigned char __cdecl fn_ucGetProcedureActionReturn(void);
 #define AI_pfn_fn_ucGetProcedureActionReturn fn_ucGetProcedureActionReturn
 
-/* 0x00487CF0 */
-extern unsigned char __cdecl fn_ucGetFieldValue(unsigned long ulFieldId, void *p_stContext,
-                                                AI_tdstGetSetParam *p_stValue);
+#include "AI/Getset.h"
 
 #include "AI/DsgMem.h"
 
