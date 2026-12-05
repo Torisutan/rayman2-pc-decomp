@@ -50,11 +50,8 @@ void __cdecl IPT_PC_fn_vInitInputDevices(short sHistoricSize, HINSTANCE hInstanc
 /* 0x00403290 */
 extern void __cdecl Mmg_fn_cCheckAlignmentValidity(void);
 
-extern void __cdecl GLI_fnv_SetDllFileName(const char *szBaseName);
-extern void __cdecl GLI_fnv_SetDllName(const char *name);
-extern void __cdecl GLI_fnv_SetDriverName(const char *name);
-extern void __cdecl GLI_fnv_SetDeviceName(const char *name);
-extern void __cdecl GLI_fnv_SetModeByString(char *value);
+#include "GLI/Init_Gli_helpers.h"
+#include "GLI/misc_trivial.h"
 extern void __cdecl GLI_PC_fn_vParseTexturesMemIni(char *value);
 extern void __cdecl FUN_00424fe0(unsigned char ucChannel);
 
