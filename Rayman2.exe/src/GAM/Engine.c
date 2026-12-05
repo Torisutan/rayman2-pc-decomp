@@ -104,7 +104,7 @@ extern void *__cdecl GAM_p_stGetBlockEventSlotMemory(unsigned long);
 #include "GLI/GLD.h"
 extern void __cdecl GAM_fn_lSaveBlockEventSlotMemory(void *, unsigned long);
 #include "MOR/MOR.h"
-extern void __cdecl MGT_fn_vLastDesInitMagnet(void);
+#include "MGT/MGTProto.h"
 
 /* 0x4077D0 */
 extern void __cdecl GEO_xSelectMemoryChannel(unsigned int uiMode);

@@ -107,8 +107,7 @@ extern AI_tdstProcedureEntry a_stProcedureTable[];   /* 0x004A43E0 */
 #define AI_MAGNET_GROWING      2
 #define AI_MAGNET_RECOVERING   3
 
-/* 0x00440B50 */
-extern void __cdecl MGT_fn_vAddObjectToMagnetList(HIE_tdstSuperObject *p_stObject);
+#include "MGT/MGTProto.h"
 #define AI_M_pfn_MSMagnetGetStatus         fn_lMSMagnetGetStatus
 #define AI_M_pfn_MSMagnetSetStatus         fn_vMSMagnetSetStatus
 #define AI_M_pfn_MSMagnetSetStrength       fn_vMSMagnetSetStrength
@@ -150,8 +149,7 @@ extern ACP_tdxBool __cdecl PLA_fn_bSetNewState(HIE_tdstSuperObject *p_stSuperObj
                                                tdxHandleToState h_WantedState, ACP_tdxBool _bForce,
                                                ACP_tdxBool _bHandleSkippedEventsIfRelevant,
                                                ACP_tdxBool _bPcSkipTransition);  /* 0x0040FAA0 */
-extern ACP_tdxBool __cdecl PLA_fn_bSetNewStateWithRandom(HIE_tdstSuperObject *p_stSuperObject, void *h_WantedState);
-#define AI_M_pfn_PLA_bSetNewStateWithRandom PLA_fn_bSetNewStateWithRandom
+#include "GAM/PlayAnim/PlayAnim.h"
 #include "DNM/DNM_types.h"
 #define AI_C_ACTION_ENGINE_STOP_RULE        2
 
@@ -184,8 +182,6 @@ static __inline void fn_v3dDataSetDrawMask(MS_tdxHandleTo3dData _h3dData,long _l
 {
 	_h3dData->lDrawMask = _lDrawMask;
 }
-/* 0x0040F260 */
-extern void __cdecl PLA_fn_vUpdateTransparencyForModules(HIE_tdstSuperObject *p_stSuperObject);
 
 extern void fn_vAskToDisplayVignette(char *szName);
 
@@ -301,12 +297,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stCustomBitsProc( HIE_tdstSuperObject *p_Supe
 #include "AI/CAM_Base.h"
 #include "HIE/HieSpObj.h"
 
-/* 0x0040fd30 */
-void __cdecl PLA_fn_vSetCurrFrame(HIE_tdstSuperObject *p_stSuperObject, short _wFrame);
-/* 0x0040fd30 */
-void __cdecl PLA_fn_vSetCurrFrame(HIE_tdstSuperObject *p_stSuperObject, short _wFrame);
-#define AI_M_pfn_PLA_fn_vSetCurrFrame PLA_fn_vSetCurrFrame
-
+/* 0x00471020 */
 AI_tdstNodeInterpret *__cdecl fn_p_stVisualGameMaterialProcedure( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree);
 
 #define AI_M_pfn_GLI_xSetMaterialTextureDecalage GLI_xSetMaterialTextureDecalage
@@ -6323,12 +6314,12 @@ AI_tdstNodeInterpret *__cdecl fn_p_stManageFrame(
     case 0x195:
         p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         wFrame   = stParam.uParam.wValue;
-        AI_M_pfn_PLA_fn_vSetCurrFrame(
+        PLA_fn_vSetCurrFrame(
             hNewSuperObjPerso, (short)((wFrame == PLA_C_wRandomFrame) ? -1 : wFrame));
         return p_stNext;
 
     case 0x196:
-        AI_M_pfn_PLA_fn_vSetCurrFrame(hNewSuperObjPerso, PLA_C_wRandomFrame);
+        PLA_fn_vSetCurrFrame(hNewSuperObjPerso, PLA_C_wRandomFrame);
         return p_stTree;
 
     default:
@@ -7204,7 +7195,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stChangeActionRandomProcedure(
     AI_tdstNodeInterpret *p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
 
     h_WantedState = stParam.uParam.p_stEngObjValue;
-    if (AI_M_pfn_PLA_bSetNewStateWithRandom(p_SuperObjPerso, h_WantedState))
+    if (PLA_fn_bSetNewStateWithRandom(p_SuperObjPerso, h_WantedState))
     {
         h_Dynam = M_GetMSHandle(p_SuperObjPerso,Dynam);
         if (h_Dynam != NULL)
