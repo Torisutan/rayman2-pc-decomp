@@ -12170,7 +12170,7 @@
 "name": "SND_fn_pGetBinEvent",
 "src": "src/SND/sndldbin.c",
 "len": 60,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00453F90",
@@ -15033,7 +15033,7 @@
 "name": "SND_fn_bSetParamSwitch",
 "src": "src/SND/sndswtch.c",
 "len": 312,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0045A830",

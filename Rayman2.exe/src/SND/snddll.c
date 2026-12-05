@@ -590,9 +590,6 @@ typedef void (__stdcall *t_SND_fn_vFreeSndEx)(unsigned char, void *);
 #define SND_RT_fn_vFreeSndEx SND_fn_vFreeSndEx
 #include "SND/sndmem.h"
 
-/* 0x00457E60 */
-long SND_fn_lPlaySnd(tduRefRes res,struct SoundParam_* par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback,SndBool* valid);
-
 /* 0x004B749C */
 typedef SndReal (*td_pc_pfn_rRetSoundCoordKey)(long key,long obj);
 typedef struct SND_pc_tdstAllRetObjectSoundKey_ SND_pc_tdstAllRetObjectSoundKey;

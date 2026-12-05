@@ -46,23 +46,6 @@ int  __stdcall SND_fn_bSetParamCD  (long voice_sxd, struct SoundParam_ *par);
 void __stdcall SND_fn_vStopCD(long voice_sxd);
 long __stdcall SND_fn_rGetPosCD    (long voice_sxd);
 int  __stdcall SND_fn_bTestIsPlayingCD(long voice_sxd);
-void SND_CALL SND_fn_vPauseSeq(long voice);
-void SND_CALL SND_fn_vResumeSeq(long voice);
-void SND_CALL SND_fn_vPauseSwitch(long voice);
-void SND_CALL SND_fn_vResumeSwitch(long voice);
-int  SND_CALL SND_fn_bSetParamSwitch(long voice, struct SoundParam_ *par);
-void SND_CALL SND_fn_vStopSwitch(long voice);
-long SND_CALL SND_fn_rGetPosSwitch(long voice);
-int  SND_CALL SND_fn_bTestIsPlayingSwitch(long voice);
-void SND_CALL SND_fn_vPauseRandom(long voice);
-void SND_CALL SND_fn_vResumeRandom(long voice);
-void SND_CALL SND_fn_vStopRandom(long voice);
-int  SND_CALL SND_fn_bTestIsPlayingRandom(long voice);
-long SND_CALL SND_fn_rGetPosRandom(long voice);
-void SND_CALL SND_fn_vPauseTheme(long canal);
-void SND_CALL SND_fn_vResumeTheme(long canal);
-int  SND_CALL SND_fn_bTestIsPlayingTheme(long canal);
-long SND_CALL SND_fn_rGetPosTheme(long voie);   /* 0x00459C80 */
 void __stdcall SND_pc_fn_vNopStd4(long a);
 long SND_CALL SND_fn_lPlayTransitionMidi(tduRefRes FirstRes, tduRefRes NextRes,
                                           SND_td_pfn_vSoundCallback transition_callback,
@@ -77,14 +60,9 @@ SndBool SND_CALL SND_fn_bDoTransitionWithFadeSxd(long voice, tduRefRes new_res);
 
 tduRefRes SND_RES_FANTOME = {0};
 
-long SND_fn_lPlaySnd(tduRefRes res,struct SoundParam_* par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback,SndBool* valid);
 long SND_CALL SND_fn_lPlaySxd(long a1, void *a2, long a3, void *a4, long a5);
 long SND_CALL SND_fn_lPlayMidi(long a1, void *a2, long a3, void *a4, long a5);
 long __stdcall SND_pc_fn_lPlayCD(long a1, void *a2, long a3, void *a4, long a5);
-long SND_fn_lPlaySeq(tduRefRes res,struct SoundParam_ *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback,SndBool *valid);
-long SND_fn_lPlaySwitch(tduRefRes num_res,struct SoundParam_ *par,long prio,void *fn_callback,long par_callback);
-long SND_fn_lPlayRandom(tduRefRes num_res,struct SoundParam_ *par,long prio,void *fn_callback,long par_callback);
-long SND_fn_lPlayTheme(long canal,tduRefRes theme_res,struct SoundParam_ *par,long prio,void *fn_callback,long par_callback,SndBool *valid);
 
 typedef struct SND_tdstIndexedInstance_ *pSND_tdstIndexedInstance;
 
@@ -143,9 +121,6 @@ static SndBool g_iInitCD;
     SND_fn_vDisplayError((uwErr), (char *)(szMsg))
 
 #define SND_C_szEmpty                     ("")
-
-SndBool SND_CALL SND_fn_bSetParamSnd(long voie, struct SoundParam_ *par);
-void SND_CALL SND_fn_vStopSnd(long voie);
 
 #define SND_C_NB_ZONE_MAX		10
 
@@ -837,8 +812,6 @@ SndBool __cdecl SND_fn_bGetStereoSnd(void)
     return SND_fn_bGetStereoSxd();
 }
 
-SndBool SND_CALL SND_fn_bAnyPlayingTheme(void);
-
 /* 0x00458190 */
 SndBool __cdecl SND_fn_bIsMusicPlayingSnd(void)
 {
@@ -1153,9 +1126,6 @@ void __cdecl SND_fn_vSynchroSnd(void)
 #endif
 }
 
-tduRefRes SND_fn_tduGetLowestResourceRandom(tduRefRes uHighRes, struct SoundParam_ *par, SndBool eval);
-tduRefRes SND_fn_tduGetLowestResourceSwitch(tduRefRes uHighRes, struct SoundParam_ *par, SndBool eval);
-
 tduRefRes SND_fn_tduGetLowestResourceSnd(tduRefRes uHighRes, struct SoundParam_ *par, SndBool eval)
 {
 	if (uHighRes.pstPtr==SND_C_RES_FANTOME_PTR) return uHighRes;
@@ -1217,22 +1187,6 @@ int __cdecl SND_pc_fn_iSetResourceVolumeByType(tdstBlockResourceMem *pRes, long 
     }
     return FALSE;
 }
-
-/* 0x00459BE0 */
-void SND_CALL SND_fn_vStopTheme(long canal);
-
-/* 0x0045A2A0 */
-SndBool SND_CALL SND_fn_bSetParamRandom(long voice, struct SoundParam_ *par);
-
-/* 0x0045ACD0 */
-SndBool SND_CALL SND_fn_bSetParamSeq(long voice, struct SoundParam_ *par);
-SndBool SND_CALL SND_fn_bTestIsPlayingSeq(long voice);
-
-/* 0x0045B0B0 */
-void SND_CALL SND_fn_vStopSeq(long voice);
-
-/* 0x004598C0 */
-SndBool SND_CALL SND_fn_bSetParamTheme(long canal, struct SoundParam_ *par);
 
 #define SND_M_PFN_V(f)  ((td_fn_vStopFunc *)(f))
 #define SND_M_PFN_R(f)  ((td_fn_rGetPosFunc *)(f))
