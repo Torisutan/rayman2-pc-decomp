@@ -36,8 +36,7 @@ extern void  __cdecl POS_fn_vSetRotationMatrix(POS_tdstCompletePosition *_hMatri
 extern void  __cdecl AGO_vProcessAllParts(void *p_stVpt);
 extern void  __cdecl HIE_fn_vSendSuperObjectToViewport(void *_hVpt, void *_hSprObj, long _lDrawMask);
 #include "SPO/HieMtStk.h"
-extern void  __cdecl HIE_fn_vPopMatrix(void);
-extern void  __cdecl HIE_fn_vPopOnCameraMatrixStack(void);
+#include "SPO/HieExt.h"
 extern char  DAT_005115c9;
 
 #include "GLD/GLD_Pub.h"

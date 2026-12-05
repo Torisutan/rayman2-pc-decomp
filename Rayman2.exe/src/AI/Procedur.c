@@ -341,7 +341,7 @@ static float AI_PC_xLightSourceRecord[4];
 
 void __cdecl AI_PC_fn_vLightWalkSector(HIE_tdstSuperObject *p_stSuperObj);
 void __cdecl fn_vCalculeLumiereEffet(HIE_tdstSuperObject *p_stSuperObj);
-void HIE_fn_vPopMatrix(void);
+#include "SPO/HieExt.h"
 
 #include "GAM/TextFrmt.h"
 
@@ -369,12 +369,6 @@ extern float MEC_g_xWalkCoeff;   /* 0x004B72C8 */
 AI_tdstNodeInterpret *__cdecl fn_p_PlatformLink( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree);
 
 #define AI_M_pfn_fn_hGetGeometricZdxOfTypeAtIndex fn_hGetGeometricZdxOfTypeAtIndex
-
-extern void __cdecl fn_vChangeViewPortPercent(
-    unsigned long m, unsigned long w, unsigned long ww, unsigned long h,
-    unsigned long ct, unsigned long cl, unsigned long cb, unsigned long cr, int x, int y);
-extern void fn_vChangeViewportRatio(unsigned long ulMode, MTH_tdxReal xRatio);
-#define AI_M_pfn_fn_vChangeViewportRatio  fn_vChangeViewportRatio
 
 extern void __cdecl CS_fn_vSetPrivilegedActivationZone(
     unsigned char ucZoneType, void *hCollSet, short wIndex, unsigned char ePrivilege);
@@ -3293,7 +3287,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stChangeScreen(
 
 	case 0x13d:
 		M_EvalNextParameter(&stParam);
-		AI_M_pfn_fn_vChangeViewportRatio(ulMode, M_ReturnParam_xValue(&stParam));
+		fn_vChangeViewportRatio(ulMode,M_ReturnParam_xValue(&stParam));
 		break;
 
 	default:

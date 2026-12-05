@@ -346,7 +346,7 @@ extern GMT_tdxHandleToGameMaterial g_hTextGameMaterial; /* 0x005115D4 */
 void __cdecl GEO_vSetGameMaterialOfIndexedTriangles(void *hObject, short hElement, void *hMaterial);
 float __cdecl GEO_xGetZFarTransparencyLevel(void);
 void  __cdecl GLI_xSendObjectToViewportWithLights(void *p_stVpt, void *p_stObj, long lDrawModeMask);
-void  HIE_fn_vPopMatrix(void);                    /* 0x0045BFF0 */
+#include "SPO/HieExt.h"
 
 void __cdecl SHW_fn_vSentToViewPort(void *p_stVpt,
                                                     void *p_stSuperObject,

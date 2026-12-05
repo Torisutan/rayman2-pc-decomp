@@ -39,7 +39,7 @@ static __inline void HiePick_vCopyTranslationVector(MTH3D_tdstVector *_p_stTrs, 
 
 #include "GAM/Actions/StdGame.h"
 
-extern void HIE_fn_vPopMatrix(void);
+#include "SPO/HieExt.h"
 
 /* 0x0040db90 */
 extern void *__cdecl fn_hMakeOneObjectFromManyZdx(unsigned char ucZoneType, void *hCharacter);

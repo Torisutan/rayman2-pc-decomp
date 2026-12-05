@@ -27,6 +27,22 @@ extern CPA_EXPORT unsigned char fn_bIsNextLevelNameValid(void);
 
 extern CPA_EXPORT long fn_lGetSubMapNumber(void);
 
+extern CPA_EXPORT void fn_vChangeViewPortPercent
+(
+	unsigned long	_ulMode,
+	unsigned long	_ulWhat,
+	unsigned long	_ulWidth,
+	unsigned long	_ulHeight,
+	unsigned long	_ulClipTop,
+	unsigned long	_ulClipLeft,
+	unsigned long	_ulClipBottom,
+	unsigned long	_ulClipRight,
+	int				_iPosX,
+	int				_iPosY
+);
+
+extern CPA_EXPORT void fn_vChangeViewportRatio ( unsigned long ulMode, MTH_tdxReal xRatio) ;
+
 extern CPA_EXPORT void GAM_fn_vActualizeAllGameViewportSize(void);
 extern CPA_EXPORT void GAM_fn_vCreateGameDeviceAndViewPorts(void);
 extern CPA_EXPORT void GAM_fn_vDestroyGameDeviceAndViewPorts(void);

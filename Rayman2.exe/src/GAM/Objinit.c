@@ -29,7 +29,7 @@ extern void __cdecl CAM_fn_vReInitCameras(void);
 
 #define HIE_C_ulMaskSuperObjOrNoAction  0x101
 
-extern void HIE_fn_vPopMatrix(void);
+#include "SPO/HieExt.h"
 #include "DNM/DNM_types.h"
 
 #include "SPO/HieMtStk.h"
