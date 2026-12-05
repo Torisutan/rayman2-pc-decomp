@@ -1349,9 +1349,6 @@ struct AI_tdstNodeInterpret_ *__cdecl fn_p_stOperatorGetPerso(
 void __cdecl fn_vSetUltraOperatorPerso(HIE_tdstSuperObject *hCurrentSuperObjPerso,
                                        HIE_tdstSuperObject *hNewCurrentSuperObjPerso);
 
-/* 0x00482E20 */
-void *__cdecl fn_pstGetDNMReport(HIE_tdstSuperObject *p_SuperObjPerso);
-
 #define AI_M_pfn_fn_ucIntelligenceRulesEngine     fn_ucIntelligenceRulesEngine     /* 0x00480E00 */
 #define AI_M_pfn_fn_ucIntelligenceScheduleEngine  fn_ucIntelligenceScheduleEngine  /* 0x00480ED0 */
 #define AI_M_pfn_fn_vComputeScheduleInterrupt     fn_vComputeScheduleInterrupt     /* 0x00480F70 */

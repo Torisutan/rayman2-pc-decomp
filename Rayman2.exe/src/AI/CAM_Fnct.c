@@ -25,8 +25,8 @@ struct tdstCineinfo_;
 #define AI_CAM_C_PerIAFlags_VisibilityCopied            0x02
 
 #define AI_CAM_M_pfn_hGetActiveCamera        CAM_fn_hGetActiveCamera
-/* 0x0044C2D0 */
-extern char __cdecl fn_cGetSectorCameraType(void *_hSprObjSector);
+
+#include "SCT/SectExt.h"
 #define AI_CAM_M_pfn_cGetSectorCameraType    fn_cGetSectorCameraType
 #include "DNM/DNM_types.h"
 #define AI_CAM_C_e_MainViewport  1
@@ -443,7 +443,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetSectorCameraType(
     hCamCineinfo = M_GetMSHandle(hCamera, SectInfo);
     hCurrentSectorCamera = (HIE_tdstSuperObject *)fn_h_SectInfoGetCurrentSector(hCamCineinfo);
 
-    lType = (long)fn_cGetSectorCameraType((void *)hCurrentSectorCamera);
+    lType = (long)fn_cGetSectorCameraType(hCurrentSectorCamera);
     p_stValue->uParam.lValue = lType;
     p_stValue->eType = 6;
     return p_stTree;

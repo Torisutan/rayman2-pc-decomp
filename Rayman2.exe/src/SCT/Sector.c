@@ -390,21 +390,21 @@ void __cdecl SECT_fn_vAddTailDNMLightsListNode(HIE_tdstSuperObject *hSector,
 }
 
 /* 0x0044C2C0 */
-char __cdecl SECT_fn_bIsThisSectorVirtual(void *_hSprObjSector)
+ACP_tdxBool SECT_fn_bIsThisSectorVirtual(HIE_tdstSuperObject *_hSprObjSector)
 {
-    return ((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject((HIE_tdstSuperObject *)_hSprObjSector))->xVirtual;
+    return ((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSprObjSector))->xVirtual;
 }
 
 /* 0x0044C2D0 */
-char __cdecl fn_cGetSectorCameraType(void *_hSprObjSector)
+char fn_cGetSectorCameraType(HIE_tdstSuperObject *_hSector)
 {
-    return ((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject((HIE_tdstSuperObject *)_hSprObjSector))->cCameraType;
+    return ((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSector))->cCameraType;
 }
 
 /* 0x0044C2E0 */
-float __cdecl fn_xGetSectorZFar(void *_hSprObjSector)
+MTH_tdxReal fn_xGetSectorZFar(HIE_tdstSuperObject *_hSprObjSector)
 {
-    return ((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject((HIE_tdstSuperObject *)_hSprObjSector))->xZFar;
+    return ((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSprObjSector))->xZFar;
 }
 
 /* 0x0044C2F0 */

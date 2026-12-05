@@ -1316,7 +1316,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stGameMaterialFunction(
 {
     long                  eFuncId = AI_M_eFuncIdInterpret(p_stTree-1);
     GMT_tdxHandleToGameMaterial hGameMaterial = (GMT_tdxHandleToGameMaterial)AI_GMT_C_ulInvalidHandle;
-    void                 *p_stDynamReport;
+    DNM_tdstReport       *p_stDynamReport;
 
     HIE_tdstSuperObject  *hNewSuperObjPerso;
     fn_vGetUltraOperatorPerso(
@@ -1354,7 +1354,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stGameMaterialFunction(
 
     case 0xcc:
         if ((p_stDynamReport = AI_M_pfn_fn_pstGetDNMReport(hNewSuperObjPerso)) != NULL)
-            hGameMaterial = DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetGround((DNM_tdstReport *)p_stDynamReport));
+            hGameMaterial = DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetGround(p_stDynamReport));
         break;
     default:
         break;

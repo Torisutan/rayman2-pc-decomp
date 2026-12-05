@@ -269,6 +269,7 @@ unsigned char __cdecl fn_ucGetConditionUltraOperator(unsigned long eCondId);
         ? (struct tdstEngineObject_ *)0 \
         : (struct tdstEngineObject_ *)(p_stSO)->hLinkedObject.p_Void)
 
+#include "AI/AITools.h"
 #define AI_M_pfn_fn_pstGetDNMReport fn_pstGetDNMReport
 
 ACP_tdxBool __cdecl fn_bTestTypeOfGameMaterial(GMT_tdxHandleToGameMaterial hGameMat, GMT_tdxMask xTestMask);
@@ -809,7 +810,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stMiscCondition(
             unsigned long   ulSurfState;
 
             p_stTree  = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            p_stDynamReport = (DNM_tdstReport *)AI_M_pfn_fn_pstGetDNMReport(p_SuperObjPerso);
+            p_stDynamReport = AI_M_pfn_fn_pstGetDNMReport(p_SuperObjPerso);
             if (p_stDynamReport == (DNM_tdstReport *)0) { *p_lValue = (long)FALSE; return p_stTree; }
 
             ulSurfState = DNM_M_ulReportGetSurfaceState(p_stDynamReport);

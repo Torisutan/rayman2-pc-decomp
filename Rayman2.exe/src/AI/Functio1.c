@@ -171,6 +171,7 @@ extern unsigned char __cdecl GAM_fn_bIsSlotValid(short _wSlotdId);
 long __cdecl fn_xMSSoundGetSaturationDistance(void *h_MSSound);
 long __cdecl fn_xMSSoundGetBackGroundDistance(void *h_MSSound);
 
+#include "AI/AITools.h"
 #define AI_M_pfn_fn_pstGetDNMReport_fn1   fn_pstGetDNMReport
 
 #define AI_C_WOT_ulNoObstacle  0x00000000UL
@@ -919,14 +920,13 @@ AI_tdstNodeInterpret *__cdecl fn_p_stCode4VitesseHorizontaleDuPerso(
 {
     unsigned long        eFuncId = AI_M_eFuncIdInterpret(p_stTree - 1);
     HIE_tdstSuperObject *hNewSuperObjPerso;
-    char                *p_cReport;
+    DNM_tdstReport      *p_stDynamReport;
     MTH_tdxReal          xValue = 0;
 
     fn_vGetUltraOperatorPerso(
         AI_M_pfn_fn_ucGetFunctionUltraOperator_fn1(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
 
-    p_cReport = AI_M_pfn_fn_pstGetDNMReport_fn1(hNewSuperObjPerso);
-    if (p_cReport == (char *)0)
+    if ((p_stDynamReport = AI_M_pfn_fn_pstGetDNMReport_fn1(hNewSuperObjPerso)) == NULL)
         return p_stTree;
 
     switch (eFuncId)
