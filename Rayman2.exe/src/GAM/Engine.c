@@ -57,8 +57,7 @@ static unsigned int gam_lcg_step(unsigned int seed)
 /* 0x00422720 */
 extern void GLI_xAdjustCameraToViewport(short, short, struct GLI_tdstCamera_ *);
 
-/* 0x00408520 */
-extern void __cdecl SND_fn_vSetVolumeLineSound(void *pLine, long lNewVolume);
+#include "SND/SND.h"
 
 /* 0x004099d0 */
 void         GAM_PC_fn_vCheckMemoryCanary(void);
@@ -80,10 +79,7 @@ extern void __cdecl GLI_PC_fn_vSetTexArchiveFileName(const char *name);
 /* 0x4543c0 */
 extern unsigned char fn_bLoadCurrentGameOptions(void);
 
-extern char *__cdecl FIL_PC_fn_szGetDataDir(void);
-extern char *__cdecl FIL_PC_fn_szGetSoundDir(void);
 extern void __cdecl MTH_fn_vInit(void);
-extern void __cdecl GLI_xInitGli(void);
 extern void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short, unsigned short, void *);
 extern void __cdecl GLI_PC_fn_vAllocOverlayBuffer(void);
 extern void __cdecl FUN_00407760(void);
@@ -104,17 +100,11 @@ extern void __cdecl FUN_0044d420(void);
 
 #include "IPT/IPT_Main.h"
 extern void *__cdecl GAM_p_stGetBlockEventSlotMemory(unsigned long);
-extern long __cdecl SND_fn_lSendRequestSound(long, long, void *, long, void *);
 
-/* 0x40b950 */
-extern long __cdecl GLD_bSetBackgroundColorForDevice(short, unsigned long);
+#include "GLI/GLD.h"
 extern void __cdecl GAM_fn_lSaveBlockEventSlotMemory(void *, unsigned long);
-extern void __cdecl MOR_fn_vRemoveAllMorphedObjects(void);
+#include "MOR/MOR.h"
 extern void __cdecl MGT_fn_vLastDesInitMagnet(void);
-extern long __cdecl GLD_bClearViewportWithChoice(short, short, short);
-
-/* 0x004052A0 */
-long __cdecl GLD_bDeleteViewport(short hDev_unused, short hVpPacked);
 
 /* 0x4077D0 */
 extern void __cdecl GEO_xSelectMemoryChannel(unsigned int uiMode);
@@ -282,9 +272,6 @@ void GAM_fn_vChooseTheGoodInit(void)
         return;
     }
 }
-
-unsigned char fn_bPlayerSaveGameAll(void);
-unsigned char fn_bLevelSaveGameAll(void);
 
 /* 0x00404940 */
 void fn_vChooseTheGoodDesInit(void)
