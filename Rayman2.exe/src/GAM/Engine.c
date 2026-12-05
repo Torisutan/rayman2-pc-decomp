@@ -131,7 +131,7 @@ extern void  __cdecl INO_PC_fn_vShutdown(void);
 /* 0x403290 */
 extern void __cdecl GAM_PC_fn_vCloseCdFallbackFile(void);
 #include "GAM/Family.h"
-extern void FON_fn_vDesInitFonts(void);
+#include "FON/FonPub.h"
 
 unsigned char SNA_PC_fn_ucGetLoadType(void);
 void GAM_PC_fn_vDeleteEngineFixViewport(void);

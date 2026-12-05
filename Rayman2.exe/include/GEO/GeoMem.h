@@ -45,3 +45,11 @@
             memset((void *)(Var), 0, (ulSize)); \
         } \
     } while (0)
+
+#include "cpa_expt.h"
+
+extern CPA_EXPORT void
+GEO_xInitGEOError();
+
+extern CPA_EXPORT void
+GEO_xCreateMemoryChannel(unsigned char ucChannel,unsigned long ulSize);

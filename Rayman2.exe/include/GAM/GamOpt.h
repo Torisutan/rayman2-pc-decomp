@@ -39,6 +39,9 @@ char szCurrentFileName[CPA_MAX_PATH];
 
 extern tdstGameOptions g_stGameOptions;
 
+extern CPA_EXPORT void fn_vSetDefaultGameOptionsFileName(char *_szFileName);
+extern CPA_EXPORT void fn_vSetCurrentGameOptionsFileName(char *_szFileName);
+
 extern CPA_EXPORT void fn_vValidateAllOption(void);
 extern CPA_EXPORT void fn_vChangeDetailsValue(unsigned long _ulValue);
 extern CPA_EXPORT void fn_vChangeMusicVolumeValue(unsigned long _ulValue);

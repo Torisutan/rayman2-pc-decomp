@@ -36,8 +36,7 @@ extern char *GAM_gs_pszHiddenSlot;
 extern long GAM_gs_lNbSaveSlots;
 
 #include "MMG/CpaMmg.h"
-/* 0x0042daa0 */
-extern void __cdecl GMT_fn_vInitFor3DOS(void);
+#include "GMT/GMT_types.h"
 /* 0x00403290 */
 extern void __cdecl SND_PrintUsedStaticMemory(void);
 /* 0x00403290 */
@@ -51,10 +50,9 @@ extern void __cdecl GLI_fnv_SetModeByString(char *value);
 extern void __cdecl GLI_PC_fn_vParseTexturesMemIni(char *value);
 extern void __cdecl FUN_00424fe0(unsigned int arg);
 
-extern void __cdecl GEO_xInitGEOError(void);         /* 0x0041BBE0 */
+#include "GEO/GeoMem.h"
 #include "IPT/IPT_Main.h"
 #include "RND/RND_Main.h"
-extern void __cdecl fn_vFirstInitGameMemory(void);   /* 0x004077A0 */
 
 #include "SAI/Sai_main.h"
 
@@ -67,10 +65,9 @@ extern void __cdecl FUN_00421860(unsigned int arg);
 #include "SND/sndtype.h"
 #include "SND/sndfile.h"
 
-void __cdecl GEO_xCreateMemoryChannel(unsigned char ucChannel, unsigned long ulSize);
 void __cdecl GLI_PC_fn_vInitGliBlock0(uint32_t ulSize);
 void __cdecl GLI_PC_fn_vInitGliBlock1(uint32_t ulSize);
-void FON_fn_vFirstInitFONMemory(unsigned long _ulFontTextMemorySize);
+#include "FON/FonPub.h"
 
 extern char *__cdecl FIL_PC_fn_szGetDirectoryOfLevels(void);
 extern void __cdecl GLI_FatalExitOrSleep(void);
@@ -117,8 +114,7 @@ long GAM_PC_g_lComplete;     /* 0x004A6AE0 */
 
 void __cdecl GAM_PC_fn_vLoadExternalCtrlSoundBanks(void);
 
-void __cdecl fn_vSetDefaultGameOptionsFileName(char *pszSrc);   /* 0x00407B20 */
-void __cdecl fn_vSetCurrentGameOptionsFileName(char *pszSrc);   /* 0x00407B50 */
+#include "GAM/GamOpt.h"
 void __cdecl GLD_vSetFrameSynchro(const char *szKey, const char *szValue, const char *szPercent); /* 0x00420D20 */
 void __cdecl GLI_PC_fn_vOpenFileWithCdFallback(char *path);            /* 0x0045ECC0 */
 void __cdecl GLI_fn_vCloseBigFileTextures(void);                         /* 0x004251B0 */
