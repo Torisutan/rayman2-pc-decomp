@@ -5359,7 +5359,7 @@
 "name": "GEO_xComputeSpriteRadius",
 "src": "src/GEO/Culling.c",
 "len": 65,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0041BA30",
@@ -15928,7 +15928,7 @@
 "addr": "0x0045F030",
 "name": "GLI_BlendPixelIntoUiSurface",
 "src": "src/GLI/Texture.c",
-"len": 871,
+"len": 867,
 "verdict": "MISMATCH"
 },
 {
@@ -15957,7 +15957,7 @@
 "name": "GLI_PC_fn_vLoadProgressUiImage",
 "src": "src/GLI/ui_reset_redraw.c",
 "len": 781,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045FB90",

@@ -1,8 +1,8 @@
 #include "GEO/GeoMem.h"
 #include "ERM/CpaError.h"
-#include "MMG/MMG_module.h"
 #include "MMG/MMG_globals.h"
 #include "MMG/MMG_alloc.h"
+#include "MMG/CpaMmg.h"
 
 #define E_ucGEOMaxBlocksNb          5
 #define E_uwGEOUnAvailableChannel   2

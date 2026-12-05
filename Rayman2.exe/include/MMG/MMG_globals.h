@@ -7,10 +7,6 @@ struct tdstBlockInfoPriv_;
 extern unsigned int *g_ulMMGTable_storage;
 #define g_p_ulMMGTable (g_ulMMGTable_storage)
 
-extern struct tdstBlockInfoPriv_ *g_a_p_stMmgModuleBlocksInfo[255];
-
-extern unsigned char g_a_ucBlocksNbInModule[255];
-
 typedef struct tdstChannelInfo_ {
     unsigned long ulThreadId;
     unsigned char ucGroupId;

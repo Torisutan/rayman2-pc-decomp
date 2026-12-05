@@ -118,17 +118,12 @@ char __cdecl Mmg_fn_b_cIsItEqualToOverflowCheckKey(const void *pGuard)
 }
 
 /* 0x00442420 */
-void __cdecl Mmg_fn_vInitSpecificBlock(
-    unsigned char  _ucBlockId,
-    unsigned char  _ucModuleId,
-    void          *_p_stMyBlocksInfo,
-    unsigned long  _ulSize,
-    unsigned long  _ulMaxNbStaticMalloc,
-    unsigned char  _ucAlignment,
-    unsigned char  _ucMode)
+void Mmg_fn_vInitSpecificBlock (unsigned char _ucBlockId, unsigned char _ucModuleId,
+                                struct tdstBlockInfoPriv_ *_p_stMyBlocksInfo, unsigned long _ulSize,
+                                unsigned long _ulMaxNbStaticMalloc, unsigned char _ucAlignment,
+                                unsigned char _ucMode)
 {
-    tdstBlockInfoPriv *p_stMyBlockInfo =
-        (tdstBlockInfoPriv *)_p_stMyBlocksInfo + _ucBlockId;
+    struct tdstBlockInfoPriv_ *p_stMyBlockInfo = _p_stMyBlocksInfo+_ucBlockId;
     char          *p_cBegin;
     unsigned long  ulI;
     Mmg_unitAlloc *p_uaPtr;
