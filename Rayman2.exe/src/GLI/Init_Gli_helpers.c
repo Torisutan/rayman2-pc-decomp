@@ -67,9 +67,6 @@ extern void __cdecl GLI_xInitGli(void);
 extern void __cdecl GLI_vComputeTextures(void);
 extern long __cdecl GLD_fn_bChangeDeviceDisplayMode(short hDev);
 
-/* 0x00420890 */
-long __cdecl GLD_bGetDeviceAttributes(short hDev, void *pstDevAttrib);
-
 /* 0x00422ab0 */
 struct GLI_tdstCamera_;
 void __cdecl GLI_xAdjustCameraToViewport2(void *p_stDev, void *p_stVpt, struct GLI_tdstCamera_ *p_stCam);
