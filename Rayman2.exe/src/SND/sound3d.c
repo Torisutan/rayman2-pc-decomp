@@ -67,10 +67,7 @@ typedef SndReal (__stdcall *t_SND_PerTypeRealFn)(long);
 #include "MMG/MMG_globals.h"
 #include <stdio.h>
 
-void SND_CALL SND_fn_vSetStereoSxd(SndBool active);
-
-/* 0x004537C0 */
-SndBool SND_CALL SND_fn_bGetStereoSxd(void);
+#include "SND/sndxd.h"
 
 #if defined(_DLL_COMPILATION_MODE)
 
@@ -229,8 +226,7 @@ typedef void (__stdcall *t_SND_fn_vAddHistoric)(
 
 void __cdecl stop_un_son_objet(long indice,long type,SND_tduRefEvt evt);
 
-/* 0x00458830 */
-long __cdecl SND_fn_rGetRandomSnd(long max);
+#include "SND/sndrnd.h"
 
 /* 0x00455B10 */
 typedef void (__stdcall *t_SND_fn_vAddEventToObject)(long, long, void *, SND_tduRefEvt);

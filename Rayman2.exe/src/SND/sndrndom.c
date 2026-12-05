@@ -5,7 +5,7 @@
 #define C_NEVER_CHOOSEN -2
 #define C_NOTHING_CHOOSEN -1
 
-long __cdecl SND_fn_rGetRandomSnd(long max);
+#include "SND/sndrnd.h"
 #define SND_RT_fn_rGetRandomSnd SND_fn_rGetRandomSnd
 
 tduRefRes SND_fn_tdGetEffectiveResourceRandom(tduRefRes res_random)

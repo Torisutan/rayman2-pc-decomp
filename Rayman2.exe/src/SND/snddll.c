@@ -733,8 +733,7 @@ void __stdcall SND_fn_vAddHistoric(SND_tduRefEvt evt, long indice, long type, vo
 
 void __cdecl stop_un_son_objet(long indice,long type,SND_tduRefEvt evt);
 
-/* 0x00458830 */
-long __cdecl SND_fn_rGetRandomSnd(long max);
+#include "SND/sndrnd.h"
 #define SND_RT_fn_rGetRandomSnd SND_fn_rGetRandomSnd
 
 #define SND_C_NO_DETUNING  0
