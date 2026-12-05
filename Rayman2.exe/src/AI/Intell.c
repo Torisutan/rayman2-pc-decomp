@@ -44,7 +44,7 @@ static AI_tdp_fn_p_stOperatorFunctionPtr a_pfnOperatorTable[28] =
     AI_M_OP(fn_p_stAffectOperator)
 };
 
-/* 0x004A5EE0 */
+#include "AI/EnumCond.h"
 typedef struct AI_tdstConditionEntry_
 {
     AI_tdp_fn_p_stConditionFunctionPtr p_fn_pCondition;
@@ -52,9 +52,9 @@ typedef struct AI_tdstConditionEntry_
 } AI_tdstConditionEntry;
 #define AI_M_CD(f, u)  { (AI_tdp_fn_p_stConditionFunctionPtr)(f), (u) }
 #if defined(RAYMAN2_DREAMCAST_LEVELS)
-static AI_tdstConditionEntry a_stConditionTable[149 + 1] =
+static AI_tdstConditionEntry a_stConditionTable[eNbCond + 1] =
 #else
-static AI_tdstConditionEntry a_stConditionTable[149] =
+static AI_tdstConditionEntry a_stConditionTable[eNbCond] =
 #endif
 {
       AI_M_CD(fn_p_stBooleanCondition, 0), AI_M_CD(fn_p_stBooleanCondition, 0), AI_M_CD(fn_p_stBooleanCondition, 0), AI_M_CD(fn_p_stBooleanCondition, 0),
@@ -96,6 +96,7 @@ static AI_tdstConditionEntry a_stConditionTable[149] =
     , AI_M_CD(fn_p_stDummyCondition, 0)
 #endif
 };
+typedef char AI_PC_ac_CheckNbCond[(eNbCond == 149) ? 1 : -1];
 extern AI_tdstFunctionEntry  a_stFunctionTable[];    /* 0x004A5460 */
 extern AI_tdstProcedureEntry a_stProcedureTable[];   /* 0x004A43E0 */
 extern AI_tdstTypeTable      a_stTypeTable[];        /* 0x004A4180 */
@@ -532,7 +533,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stEvalCondition(
     AI_tdstGetSetParam   *p_stValue)
 {
   long lValue=(long) FALSE;
-  unsigned long eCondId=M_eCondIdInterpret(p_stTree++);
+  enum tdeCondId_ eCondId=M_eCondIdInterpret(p_stTree++);
    AI_tdp_fn_p_stConditionFunctionPtr p_fn_p_stConditionFunctionPtr=AI_M_pfn_fn_p_fn_pGetConditionFunctionPtr(eCondId);
 
   p_stTree = p_fn_p_stConditionFunctionPtr(p_SuperObjPerso,p_stTree,&lValue);

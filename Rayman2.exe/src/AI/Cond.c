@@ -16,26 +16,7 @@
 #include "GAM/MSMag.h"
 #include "MEC/MECTools.h"
 
-#define eCond_Et              0
-#define eCond_Ou              1
-#define eCond_Not             2
-#define eCond_XOr             3
-#define eCond_Equal           4
-#define eCond_Different       5
-#define eCond_Lesser          6
-#define eCond_Greater         7
-#define eCond_LesserOrEqual   8
-#define eCond_GreaterOrEqual  9
-#define eCond_PressedBut       0x2c
-#define eCond_JustPressedBut   0x2d
-#define eCond_ReleasedBut      0x2e
-#define eCond_JustReleasedBut  0x2f
-
-#define eCond_IsValidObject    0x31
-#define eCond_IsValidWayPoint  0x32
-#define eCond_IsValidGMT       0x33
-#define eCond_IsValidAction    0x34
-#define eCond_IsValidText      0x35
+#include "AI/EnumCond.h"
 
 /* 0x00489830 */
 AI_tdstNodeInterpret *__cdecl fn_p_stComparisonCondition(
@@ -277,25 +258,7 @@ ACP_tdxBool __cdecl fn_bTestTypeOfGameMaterial(GMT_tdxHandleToGameMaterial hGame
 
 #include "MEC/DNMSurSt.h"
 
-#define eCond_ZDMCollideWithGround   0x22
-#define eCond_ZDMCollideWithWall     0x23
-#define eCond_ZDMCollideWithNothing  0x24
-#define eCond_ZDMCollideWithCeiling  0x25
-
-#define eCond_CollideWithGround    0x1b
-#define eCond_CollideWithWall      0x1c
-#define eCond_CollideWithNothing   0x1d
-#define eCond_CollideWithCeiling   0x1e
-#define eCond_CollideWithPerso     0x1f
-#define eCond_CollideWithWater     0x20
-
 #include "AI/GSParam.h"
-
-#define eCond_CollidePersoZDDNoWithPerso    0x0a
-#define eCond_CollideModuleZDDNoWithPerso   0x0b
-#define eCond_CollidePersoAllZDDWithPerso   0x0c
-#define eCond_CollidePersoZDDWithAnyPerso   0x0d
-#define eCond_CollideModuleZDDWithAnyPerso  0x0e
 
 #define AI_M_GetSetParam_p_stSupObjValue(p_stParam) M_GetSetParam_p_stSupObjValue(p_stParam)
 
@@ -392,19 +355,6 @@ extern unsigned char __cdecl fn_bThisTypeFromOneVsThisTypeFromTwo();
                                 HIE_tdstSuperObject *, AI_GMT_tdxMask))fn_bThisTypeFromOneVsThisTypeFromTwo)
 
 #define AI_M_GetSetParam_xMaskValue(p) ((AI_GMT_tdxMask)(p)->uParam.ulValue)
-
-#define eCond_CollidePersoZDENoWithPersoZDENo      0x0f
-#define eCond_CollideModuleZDENoWithPersoZDENo     0x10
-#define eCond_CollidePersoZDENoWithModuleZDENo     0x11
-#define eCond_CollideModuleZDENoWithModuleZDENo    0x12
-#define eCond_CollidePersoZDENoWithPersoTypeZDE    0x13
-#define eCond_CollideModuleZDENoWithPersoTypeZDE   0x14
-#define eCond_CollidePersoTypeZDEWithPersoTypeZDE  0x15
-#define eCond_CollidePersoAllZDEWithPersoAllZDE    0x16
-#define eCond_CollidePersoTypeZDEWithPersoAllZDE   0x17
-#define eCond_CollidePersoAllZDEWithPersoTypeZDE   0x18
-#define eCond_CollidePersoZDENoWithTypeZDE         0x19
-#define eCond_CollideModuleZDENoWithTypeZDE        0x1a
 
 /* 0x00489EE0 */
 AI_tdstNodeInterpret *__cdecl fn_p_stZDECondition(
@@ -606,15 +556,6 @@ AI_tdstNodeInterpret *__cdecl fn_p_stReportOnSurfaceCondition(
     return p_stTree;
 }
 
-#define eCond_CmtIdentifierContainsMask  0x41
-#define eCond_HitByCollider              0x42
-#define eCond_IsTypeOfGMTCollide         0x43
-#define eCond_IsInComport                0x44
-#define eCond_IsInReflexComport          0x45
-#define eCond_ChangeActionEnable         0x47
-#define eCond_EngineReinitRequested      0x48
-#define eCond_IsThereMechEvent           0x49
-
 #define AI_g_eEngineMode      (*(unsigned char *)(GAM_ENGINE_BASE + 0x0))
 #define AI_EM_ModePlaying     9
 
@@ -634,8 +575,6 @@ extern unsigned short __cdecl fn_uwGetNbEngineFrameSinceLastMechEvent(HIE_tdstSu
 
 #define AI_M_pfn_GAM_fn_bIsCharacterActive GAM_fn_bIsCharacterActive
 
-#define eCond_IsPersoActive  0x4c
-
 #include "GAM/PlayAnim/PlayAnim.h"
 #define AI_M_pfn_PLA_fn_bTestIfEndOfAnim    PLA_fn_bTestIfEndOfAnim
 #define AI_M_pfn_PLA_fn_bTestCurrentAction  PLA_fn_bTestCurrentAction
@@ -644,10 +583,6 @@ extern unsigned short __cdecl fn_uwGetNbEngineFrameSinceLastMechEvent(HIE_tdstSu
     fn_vOnAIErm_M_UpdateLastError((unsigned short)(uwError), (char *)0)
 #define AI_E_uwAIFatalNotValidCondition  0x2b
 
-#define eCond_IsInAction      0x46
-#define eCond_CheckActionEnd  0x4d
-#define eCond_CheckAnimEnd    0x6a
-
 #define AI_M_pfn_fn_bFindPersoInList  fn_bFindPersoInList
 #define AI_M_pfn_fn_bFindModelInList  fn_bFindModelInList
 #define AI_M_pfn_fn_bFindFamilyInList fn_bFindFamilyInList
@@ -655,11 +590,6 @@ extern unsigned short __cdecl fn_uwGetNbEngineFrameSinceLastMechEvent(HIE_tdstSu
 #define AI_M_GetSetParam_Dsg_List(p)  ((void *)(p)->uParam.lValue)
 
 #define AI_M_bListEmptyTest(p_vList)  (*(unsigned char *)(p_vList) == 0)
-
-#define eCond_IsPersoInList   0x26
-#define eCond_IsModelInList   0x27
-#define eCond_IsFamilyInList  0x28
-#define eCond_ListEmptyTest   0x29
 
 /* 0x0048A6F0 */
 AI_tdstNodeInterpret *__cdecl fn_p_stListCondition(
@@ -890,10 +820,6 @@ extern unsigned char __cdecl fn_bMSLightGetGiroPhare(void *h_MSLight);
 #define AI_M_pfn_fn_bMSLightGetPulse      fn_bMSLightGetPulse
 #define AI_M_pfn_fn_bMSLightGetGiroPhare  fn_bMSLightGetGiroPhare
 
-#define eCond_IsPersoLightOn           0x3a
-#define eCond_IsPersoLightPulseOn      0x3b
-#define eCond_IsPersoLightGyroPhareOn  0x3c
-
 /* 0x00482A00 */
 void __cdecl fn_vGetCenterOfBoundingVolume(HIE_tdstSuperObject *hPerso, MTH3D_tdstVector *p_stVertex);
 
@@ -939,8 +865,6 @@ unsigned char fn_bPerso1Point1IntersectPerso2Point2(
     }
     return FALSE;
 }
-
-#define eCond_SeePerso  0x36
 
 /* 0x0048ACE0 */
 AI_tdstNodeInterpret *__cdecl fn_p_stSectorCondition(
@@ -1037,8 +961,6 @@ AI_tdstNodeInterpret *__cdecl fn_p_st_HandledCondition(
 
 #define AI_M_pfn_fn_ucIsAlwaysGeneratedByMe fn_ucIsAlwaysGeneratedByMe
 
-#define eCond_Alw_IsMine  0x39
-
 /* 0x0048AF80 */
 AI_tdstNodeInterpret *__cdecl fn_p_stAlw_IsMine(
     HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, long *p_lValue)
@@ -1089,15 +1011,9 @@ AI_tdstNodeInterpret *__cdecl AI_fn_p_st_pc_ReportSurfaceMaterialCondition(
 
 #include "DNM/DNM_types.h"
 
-#define eCond_HierIsSonOfActor  0x68
-
-#define eCond_IsMorphing  0x69
-
 #define AI_MTH_C_EpsilonPlus  1.0e-5f
 
 #define AI_M_bIsNullWithEpsilon(x, eps)  MTH_M_bIsNullWithEpsilon(x, eps)
-
-#define eCond_IsNullVector  0x67
 
 /* 0x0048B2D0 */
 AI_tdstNodeInterpret *__cdecl fn_p_stNullVector(
@@ -1119,31 +1035,6 @@ AI_tdstNodeInterpret *__cdecl fn_p_stNullVector(
 
 #define AI_M_pfn_fn_p_stEvalNextVarIdPerso(a, b, c) \
     fn_p_stOperatorGetPerso((a), (b), (HIE_tdstSuperObject **)(c))
-
-#define eCond_IsGiBlock                 0x4f
-#define eCond_IsMechanicBlock           0x50
-#define eCond_IsMechanicAnimation       0x51
-#define eCond_IsMechanicCollide         0x52
-#define eCond_IsMechanicGravity         0x53
-#define eCond_IsMechanicTilt            0x54
-#define eCond_IsMechanicGi              0x55
-#define eCond_IsMechanicClimb           0x56
-#define eCond_IsMechanicOnGround        0x57
-#define eCond_IsMechanicSpider          0x58
-#define eCond_IsMechanicShoot           0x59
-#define eCond_IsMechanicSwim            0x5a
-#define eCond_IsMechanicNeverFall       0x5b
-#define eCond_IsMechanicCollisionControl 0x5c
-#define eCond_IsMechanicKeepSpeedZ      0x5d
-#define eCond_IsMechanicSpeedLimit      0x5e
-#define eCond_IsMechanicInertia         0x5f
-#define eCond_IsMechanicStream          0x60
-#define eCond_IsMechanicStickOnPlatform 0x61
-#define eCond_IsMechanicPatformCrash    0x62
-#define eCond_IsMechanicScale           0x63
-#define eCond_IsMechanicExec            0x64
-#define eCond_CanFall                   0x65
-#define eCond_IsMechanicCrash           0x66
 
 /* 0x0048B380 */
 AI_tdstNodeInterpret *__cdecl fn_p_stMechanicOption(
@@ -1315,13 +1206,6 @@ AI_tdstNodeInterpret *__cdecl fn_p_stHierarchySon(
 
 #define AI_M_pfn_fn_ulGetCapabilities fn_ulGetCapabilities
 
-#define eCond_HasTheCapability             0x6b
-#define eCond_HasOneOfTheCapabilities      0x6c
-#define eCond_HasTheCapabilityNumber       0x6d
-#define eCond_PersoHasTheCapability        0x6e
-#define eCond_PersoHasOneOfTheCapabilities 0x6f
-#define eCond_PersoHasTheCapabilityNumber  0x70
-
 /* 0x0048B7A0 */
 AI_tdstNodeInterpret *__cdecl fn_p_stCheckCapabilities(
     HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, long *p_lValue)
@@ -1405,9 +1289,6 @@ AI_tdstNodeInterpret *__cdecl fn_p_stIsPersoActive(
 
 #define AI_M_pfn_fn_ucGetStateCustomBits fn_ucGetStateCustomBits
 
-#define eCond_IsCustomBitSet              0x4b
-#define eCond_IsCurrentStateCustomBitSet  0x4e
-
 /* 0x0048B0C0 */
 AI_tdstNodeInterpret *__cdecl fn_p_stCustomBitsCond(
     HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, long *p_lValue)
@@ -1443,8 +1324,6 @@ AI_tdstNodeInterpret *__cdecl fn_p_stCustomBitsCond(
         return p_stTree;
     }
 }
-
-#define eCond_CollisionWP  0x4a
 
 #define _WP_D_WAYPOINT_FRIEND_
 #include "AI/WPWayPt.h"
@@ -1486,8 +1365,6 @@ AI_tdstNodeInterpret *__cdecl fn_p_stCollisionWP(
 
     return(p_stTree);
 }
-
-#define eCond_CollideWithThisPerso  0x21
 
 /* 0x0048A430 */
 AI_tdstNodeInterpret *__cdecl fn_p_stReportThisPerso(
@@ -1601,9 +1478,6 @@ AI_tdstNodeInterpret *__cdecl fn_p_stReportOnZDMSurfaceCondition(
     return p_stTree;
 }
 
-#define eCond_UserEvent_IsSet   0x2a
-#define eCond_UserEvent_IsSet2  0x2b
-
 #include "GAM/Actions/3dData.h"
 
 /* 0x0048AEA0 */
@@ -1652,14 +1526,6 @@ AI_tdstNodeInterpret *__cdecl fn_p_st_UserEvent_IsSet(
     return p_stTree;
 }
 
-#define eCond_MagnetIsActivated  0x71
-
-#define eCond_IsNotInCollWithMap              0x72
-#define eCond_IsNotInCollWithProjectile       0x73
-#define eCond_IsNotInCollWithSecondCharacter  0x74
-#define eCond_IsNotInCollWithMainCharacter    0x75
-#define eCond_IsNotInCollWithOtherSectors     0x76
-
 /* 0x0048B980 */
 AI_tdstNodeInterpret *__cdecl AI_fn_p_stIsNotInCollisionWith(
     HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, long *p_lValue)
@@ -1675,19 +1541,19 @@ AI_tdstNodeInterpret *__cdecl AI_fn_p_stIsNotInCollisionWith(
 
     switch (eCondId)
     {
-    case eCond_IsNotInCollWithMap:
+    case eCond_NEstPasEnCollisionAvecMap:
         *p_lValue = (long)(unsigned char)fn_bCollSetGetCharacterNoCollisionWithMap(hCollSet);
         break;
-    case eCond_IsNotInCollWithProjectile:
+    case eCond_NEstPasEnCollisionAvecProjectile:
         *p_lValue = (long)(unsigned char)fn_bCollSetGetCharacterNoCollisionWithProjectile(hCollSet);
         break;
-    case eCond_IsNotInCollWithSecondCharacter:
+    case eCond_NEstPasEnCollisionAvecSecondCharact:
         *p_lValue = (long)(unsigned char)fn_bCollSetGetCharacterNoCollisionWithSecondaryCharacter(hCollSet);
         break;
-    case eCond_IsNotInCollWithMainCharacter:
+    case eCond_NEstPasEnCollisionAvecMainCharact:
         *p_lValue = (long)(unsigned char)fn_bCollSetGetCharacterNoCollisionWithMainCharacter(hCollSet);
         break;
-    case eCond_IsNotInCollWithOtherSectors:
+    case eCond_NEstPasEnCollisionAvecAutresSecteurs:
         *p_lValue = (long)(unsigned char)fn_bCollSetGetCharacterNoCollisionWithOtherSectors(hCollSet);
         break;
     default:
@@ -1697,9 +1563,6 @@ AI_tdstNodeInterpret *__cdecl AI_fn_p_stIsNotInCollisionWith(
 }
 
 #include "GAM/Actions/3dData.h"
-
-#define eCond_IsOfFamily  0x77
-#define eCond_IsOfModel   0x78
 
 /* 0x0048BA50 */
 AI_tdstNodeInterpret *__cdecl AI_fn_p_stIsOfFamilyOrModel(
@@ -1719,13 +1582,13 @@ AI_tdstNodeInterpret *__cdecl AI_fn_p_stIsOfFamilyOrModel(
 
     switch (eCondId)
     {
-    case eCond_IsOfFamily:
+    case eCond_IsInFamily:
     {
 
         *p_lValue = (long)((long)fn_h3dDataGetFamily(M_GetMSHandle(hNewSuperObjPerso,3dData)) == lRef);
         return p_stTree;
     }
-    case eCond_IsOfModel:
+    case eCond_IsInModel:
     {
         MS_tdxHandleToBrain h_Brain;
         h_Brain = M_GetMSHandle(hNewSuperObjPerso,Brain);

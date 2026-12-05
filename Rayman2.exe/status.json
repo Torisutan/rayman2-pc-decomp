@@ -20822,7 +20822,7 @@
 "name": "fn_p_stBooleanCondition",
 "src": "src/AI/Cond.c",
 "len": 320,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00489C80",
