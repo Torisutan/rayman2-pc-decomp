@@ -29,8 +29,6 @@ extern char              GAM_g_szSlotNameWork_storage[4];
 #define GAM_g_szDefaultSlotName  (GAM_g_szDefaultSlotName_storage)
 #define GAM_g_szSlotNameWork     (GAM_g_szSlotNameWork_storage)
 
-extern char *__cdecl FIL_PC_fn_szGetDirectoryOfSaveGame(void);
-
 extern unsigned char __cdecl GAM_PC_fn_ucSortSaveSlotsByDate(void);   /* 0x410A80 */
 
 #define GAM_RT_pvAllocZeroed(n) GLI_PC_fn_p_vAlloc(n)

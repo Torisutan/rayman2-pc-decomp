@@ -15,7 +15,7 @@
 #include "GAM/GAM_types.h"
 
 extern unsigned int __cdecl GLI_AddToProgressBar(int lIncrement);
-extern char        *__cdecl FIL_PC_fn_szGetDirectoryOfLevels(void);
+#include "FIL/File.h"
 extern void         __cdecl GLI_PC_fn_vFree(void **ppUser);   /* 0x45DCE0 */
 
 extern int          __cdecl Erm_fn_iMessageBox(char *_szText, char *_szTitle, unsigned int _uiStyle);  /* 0x004028F0 */

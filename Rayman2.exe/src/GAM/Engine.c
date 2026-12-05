@@ -33,7 +33,7 @@
 #include "GAM/A3d.h"
 
 #include "AGO/AGO_pub.h"
-extern char *__cdecl FIL_PC_fn_szGetDirectoryOfSaveGame(void);                 /* 0x00492700 */
+#include "FIL/File.h"
 #include "GAM/Always.h"
 #include "SND/sndtype.h"
 #include "SND/sndfile.h"
@@ -71,7 +71,6 @@ unsigned char __cdecl GAM_PC_fn_bDeleteSaveSlot(unsigned int uSlot);
 
 extern void __cdecl SNA_PC_vVerifyCdLevelsFile(void);   /* 0x44DE60 */
 extern char __cdecl FUN_00418960(void);
-extern char *__cdecl FIL_PC_fn_szGetDirectoryOfLevels(void);
 extern void __cdecl FUN_00421820(void);
 extern void __cdecl GLI_PC_fn_vSetTexArchiveFileName(const char *name);
 
@@ -159,8 +158,6 @@ void FUN_00403060(void)
     FON_fn_vDesInitFonts();
 }
 
-/* 0x00492700 */
-extern char *__cdecl FIL_PC_fn_szGetDirectoryOfSaveGame(void);
 unsigned char __cdecl fn_bPlayerSaveGameGeneral(char *szPath);   /* 0x004103f0 */
 unsigned char __cdecl fn_bLevelSaveGameItSelf(char *szPath);     /* 0x00410400 */
 
@@ -189,9 +186,6 @@ extern void __cdecl MGT_PC_fn_vDestroyMagnetModification(MGT_tdstMagnetModificat
 extern void __cdecl MGT_PC_fn_vReleaseActiveMagnetsClearMods(void);
 
 /* 0x0045EDA0 */
-extern void __cdecl FIL_fn_vCloseConcatFile(void **hConcatFile);
-extern void __cdecl FIL_fn_vFreeGlobalHandleToFileInConcatFile(void);
-
 void __cdecl GAM_PC_fn_vCreateEngineGameMaterial(void);
 
 /* 0x4046C0 */

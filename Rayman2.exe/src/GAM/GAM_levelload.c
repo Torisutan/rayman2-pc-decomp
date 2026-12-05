@@ -62,7 +62,7 @@ extern void __cdecl GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg);
 
 extern void   __cdecl GAM_PC_fn_vProcessExternalCtrlCmds(short);
 extern void __cdecl GAM_PC_fn_vCloseExternalCtrlFile(void);
-extern char *__cdecl FIL_PC_fn_szGetDirectoryOfLevels(void);
+#include "FIL/File.h"
 extern void __cdecl GLI_PC_fn_vSetTexArchiveFileName(const char *name);
 extern void __cdecl FUN_0044d420(void);
 extern char __cdecl FUN_00418960(void);

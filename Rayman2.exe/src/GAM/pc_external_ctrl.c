@@ -86,13 +86,9 @@ void __cdecl GLI_PC_fn_vInitGliBlock1(uint32_t ulSize);
 /* 0x0044f530 */
 static const char GAM_PC_szPleaseInsertCD[] = "Please insert the CD";
 
-extern char *__cdecl FIL_PC_fn_szGetDirectoryOfLevels(void);
 extern void __cdecl GLI_FatalExitOrSleep(void);
 
 extern long __cdecl GLI_fnl_InitDll(void);
-
-/* 0x00492690 */
-extern void __cdecl FIL_PC_fn_vSetDataDir(char *param_1);
 
 #  define GLILOAD_ERR_MSG    "Graphics Dll not found, run install"  /* 0x0049f3c8 */
 #  define GLILOAD_ERR_TITLE  "Setup problem"                        /* 0x0049f3ec */
@@ -160,22 +156,12 @@ extern void __cdecl FUN_0045ec20(void);
 
 #include "GAM/ObjType.h"
 
-extern char         *__cdecl FIL_PC_fn_szGetDirectoryOfSaveGame(void);
-extern char         *__cdecl FIL_PC_fn_szGetDirectoryOfLevels(void);
-extern unsigned char __cdecl FIL_fn_bDestroyFileOrDirectory(char *_szFileName);
-extern void         *__cdecl FIL_fn_hSearchFile(char *_szFileName, unsigned long ulAttrib);
-extern unsigned char __cdecl FIL_fn_bIsFileExist(char *_szFileName);   /* 0x004929c0 */
-extern void          __cdecl FIL_fn_vDestroyOnElementInFileNameList(
-                                 struct FIL_tdstFileNameListElement_ *hElem);  /* 0x00492930 */
-
 extern unsigned char __cdecl GAM_PC_fn_bBuildSaveSlotPath(char *p_szOut, long lSlot);
 
 void FUN_00403690(void);
-void FIL_fn_vFirstInit(void);
 void FUN_0044d410(void);
 unsigned char __cdecl FUN_0044f4f0(void);
 void __cdecl SNA_PC_fn_vSetLoadType(unsigned char ucValue);
-void FIL_PC_fn_vInitTempPath(void);
 void GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg);
 void __cdecl GAM_PC_fn_vLoadGliDll(void);
 void __cdecl GAM_PC_fn_vProcessExternalCtrlCmds(short nCount);
