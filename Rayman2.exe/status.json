@@ -1656,7 +1656,7 @@
 "name": "fn_vTreatDynamicHierarchyOfPlatForms",
 "src": "src/GAM/GameEng.c",
 "len": 379,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040AB90",
@@ -1670,7 +1670,7 @@
 "name": "fn_vSendBackGroundColor",
 "src": "src/GAM/GameEng.c",
 "len": 151,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040ADA0",
@@ -2111,7 +2111,7 @@
 "name": "fn_hMakeOneObjectFromManyOthers",
 "src": "src/GAM/ZdxStuff.c",
 "len": 353,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040DD40",
@@ -2307,7 +2307,7 @@
 "name": "PLA_fn_vSetCurrFrame",
 "src": "src/GAM/PlayAnim/PlayAnim.c",
 "len": 277,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040FE50",
@@ -9083,7 +9083,7 @@
 "name": "MEC_fn_bDetectStep",
 "src": "src/MEC/MECTools.c",
 "len": 519,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00436A30",
@@ -9202,7 +9202,7 @@
 "name": "MEC_fn_vDeleteBaseBackFace",
 "src": "src/MEC/MECTools.c",
 "len": 598,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00437780",
@@ -9216,7 +9216,7 @@
 "name": "MEC_fn_vDeleteHangingObstacle",
 "src": "src/MEC/MECTools.c",
 "len": 373,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00437970",
@@ -9433,7 +9433,7 @@
 "name": "MEC_fn_vAddTiltSpeed",
 "src": "src/MEC/MECOpt.c",
 "len": 431,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0043E250",
@@ -9545,7 +9545,7 @@
 "name": "MEC_fn_vEdgeAnalysis",
 "src": "src/MEC/MECCol.c",
 "len": 1707,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x004405D0",
@@ -10006,7 +10006,7 @@
 "addr": "0x004435E0",
 "name": "MOR_fn_xPrepareMorph",
 "src": "src/MOR/u_morph.c",
-"len": 637,
+"len": 645,
 "verdict": "MISMATCH"
 },
 {
@@ -15606,7 +15606,7 @@
 "addr": "0x0045C850",
 "name": "HIE_fn_hFindAllMirrorsInHierarchy",
 "src": "src/HIE/HieDraw.c",
-"len": 333,
+"len": 338,
 "verdict": "MISMATCH"
 },
 {
@@ -16012,7 +16012,7 @@
 "addr": "0x004600C0",
 "name": "AGO_vCreatePart",
 "src": "src/AGO/AGO.c",
-"len": 945,
+"len": 959,
 "verdict": "MISMATCH"
 },
 {
@@ -16089,7 +16089,7 @@
 "addr": "0x00461120",
 "name": "AGO_vProcessPart",
 "src": "src/AGO/AGO.c",
-"len": 2480,
+"len": 2476,
 "verdict": "MISMATCH"
 },
 {
@@ -16145,7 +16145,7 @@
 "addr": "0x004626B0",
 "name": "CreateType35AGO",
 "src": "src/AGO/AGO.c",
-"len": 395,
+"len": 393,
 "verdict": "MISMATCH"
 },
 {
@@ -20052,7 +20052,7 @@
 "name": "CAM_fn_vComputeSpeed",
 "src": "src/AI/CAM_Base.c",
 "len": 1580,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00485180",
