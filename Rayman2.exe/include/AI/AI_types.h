@@ -79,7 +79,7 @@ typedef struct AI_tdstIntelligence_
 /* 0x004A417C */
 extern unsigned char g_ucAIModuleId;
 
-#define C_ucMmgDefaultChannel ((unsigned char)0)
+#include "MMG/CpaMmg.h"
 
 #define AI_M_pfn_Mmg_fn_v_SetModeAlloc  Mmg_fn_v_SetModeAlloc   /* 0x00443360 */
 #define AI_M_pfn_Mmg_fn_p_vAlloc4Ch     fn_p_vGenAlloc          /* 0x00443120 */

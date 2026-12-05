@@ -285,16 +285,12 @@ static const unsigned long AI_SPO_x0_001565_bits = 0x3ACCCCCDu;
 #define AI_M_pfn_GLI_vSetLightNearFar GLI_vSetLightNearFar
 
 #define AI_M_pfn_GLI_xSetLightColor  GLI_xSetLightColor
-/* 0x00497260 */
+
+#include "ISI/ISI_Ext.h"
 extern int  __cdecl GLI_lGetVisualSetNumbertOfLOD(void *p);
 extern void __cdecl GLI_vGetVisualSetLOD(void *hVisualSet, long lNumberOfLodToGet,
                                          float *p_xThreshold, GEO_tdstGeometricObject **h_stObject);
 extern void __cdecl fn_vGetFieldTypeVector(void);          /* 0x00403290 */
-extern void *__cdecl ISI_PC_fn_hCreateRLI(short xNbLOD);
-extern void *__cdecl ISI_PC_fn_d_stCreateVertexColorsOfLOD(void *hRLI, short xLOD, long lNbVertices);
-extern void *__cdecl ISI_PC_fn_d_stGetVertexColorsOfLOD(void *hRLI, short xLOD);
-extern short __cdecl ISI_PC_fn_xGetNumberOfVerticesOfLOD(void *hRLI, short xLOD);
-extern void __cdecl ISI_PC_fn_vStoreScaledShortRecords(short *psDst, const float *pfSrc, long lCount);
 
 /* 0x004B9C78 */
 static float AI_PC_xLightSourceRecord[4];
@@ -405,7 +401,7 @@ char	TEXT_gc_ViewportFixed = 1;
 extern long GAM_gs_lNbSaveSlots;    /* 0x4A7064 */
 extern unsigned long GAM_gs_ulSaveSlotCount2;   /* 0x4A7068 */
 extern char GAM_g_szSlotNameWork_storage[4];    /* 0x49F8D0 */
-extern void *__cdecl GLI_PC_fn_p_vAlloc(unsigned long ulSize);   /* 0x45DC60 */
+#include "GLI/Memory.h"
 
 #define AI_M_pfn_POS_fn_vInvertMatrix          POS_fn_vInvertMatrix
 #define AI_M_pfn_POS_fn_vMulMatrixVertex       POS_fn_vMulMatrixVertex
@@ -7991,11 +7987,11 @@ void __cdecl AI_PC_fn_vLightWalkNode(HIE_tdstSuperObject *p_stNode)
     short          sCount;
     short          sIndex;
     long           lIndex;
-    void          *hRLI;
+    ACP_tdxHandleToRadiosity hRLI;
     float          xThreshold;
     GEO_tdstGeometricObject *hObject;
     HIE_tdstSuperObject *p_stChild;
-    void          *d_stVertexColor;
+    ISI_tdstColor *d_stVertexColor;
 
     HIE_fn_vPushMatrix(p_stNode);
     if ((p_stNode->ulTypeOfLinkedObject & (HIE_C_ulIPO | HIE_C_ulIPO_Mirror)) != 0)
@@ -8004,7 +8000,7 @@ void __cdecl AI_PC_fn_vLightWalkNode(HIE_tdstSuperObject *p_stNode)
         hPO = IPO_fn_hGetPhysicalObject((IPO_tdxHandleToInstanciatedPhysicalObject)hIPO);
         hVisualSet = PO_fn_hGetVisualSet(hPO);
         sCount = (short)GLI_lGetVisualSetNumbertOfLOD(hVisualSet);
-        hRLI = (void *)GMT_fn_hGetMechanicsMaterial((GMT_tdxHandleToGameMaterial)hIPO);
+        hRLI = (ACP_tdxHandleToRadiosity)GMT_fn_hGetMechanicsMaterial((GMT_tdxHandleToGameMaterial)hIPO);
         if (hRLI == NULL)
         {
             hRLI = ISI_PC_fn_hCreateRLI(sCount);

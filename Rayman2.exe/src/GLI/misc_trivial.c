@@ -22,8 +22,7 @@ unsigned long GLI_PC_g_ulListOfRLI;   /* 0x004A72B0 */
 
 void          __cdecl GLI_PC_fn_vLoadTexGlobalsTail(void);     /* 0x00423640 */
 void          __cdecl GLI_PC_fn_vLoadTexGlobalsFull(void);     /* 0x004237f0 */
-void          __cdecl ISI_PC_fn_vLoadScaledShortRecords(float *pfDst, const short *psSrc,
-                                                        long lCount); /* 0x00431400 */
+#include "ISI/ISI_Ext.h"
 void          __cdecl GLI_PC_fn_vResetTextureSlotTables(void); /* 0x0042c6b0 */
 int           __cdecl Erm_fn_iMessageBox(const char *_szText, const char *_szTitle, unsigned int _uiStyle); /* 0x004028f0 */
 void          __cdecl SNA_PC_vReloadGptTable(void);            /* 0x0044cf10 */
