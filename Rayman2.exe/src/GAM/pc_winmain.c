@@ -117,7 +117,6 @@ static int GAM_PC_g_bDesktopNot16Bpp;
 
 /* 0x401340 */
 static void fn_vEmptyFunction(void) { }
-void __cdecl GAM_fn_vEngine(void);
 #include "GAM/GameEng.h"
 void __cdecl fn_vEngineReadInput(void);
 
@@ -132,8 +131,6 @@ void (__cdecl *p_fn_vDisplayAll)(void)         = fn_vEmptyFunction;
 
 /* 0x004E0ED8 */
 static void *GAM_PC_g_a4_pfnEngineCallback[4];
-
-unsigned int fn_uiEngineMainLoop(void);
 
 /* 0x00401540 */
 DWORD WINAPI GAM_PC_fn_ulEngineThreadProc(LPVOID lpParameter)
@@ -227,15 +224,11 @@ void GAM_PC_fn_vClearAndFlipDevice(void)
     GLD_bFlipDeviceWithSynchro(*p_hDevice, 0xFF);
 }
 
-void GAM_PC_fn_vOpenEngineEvents(void);
-
 /* 0x00401080 */
 void FUN_00401080(void)
 {
     GAM_PC_fn_vOpenEngineEvents();
 }
-
-void GAM_PC_fn_vPostWindowCmd(unsigned short uwCmd);
 
 /* 0x00401090 */
 void GAM_PC_fn_vEngineThreadExit(void)
@@ -292,7 +285,6 @@ int GAM_PC_fn_bExitEventOrEndOfOneStep(void)
     return GAM_fn_bIsDesInitMode() & 0xFF;
 }
 
-HANDLE fn_hGetDrawSemaphore(void);
 void fn_vOneTrame(void);
 
 /* 0x00401310 */
@@ -497,8 +489,6 @@ void GAM_PC_fn_vCreateEngineThread(void)
     SetThreadPriority(hThread, 0x80);
 }
 
-void GAM_PC_fn_vEngineEventControl(unsigned short uwCmd);
-
 /* 0x00401550 */
 void GAM_PC_fn_vSignalEngineAndPostQuit(void)
 {
@@ -574,7 +564,6 @@ void GAM_PC_fn_vPostWindowCmd(unsigned short uwCmd)
     }
 }
 
-unsigned long GAM_PC_fn_vDispatchWmActivate(void);
 unsigned long __cdecl GAM_PC_fn_vEnterPauseOnDeactivate(int param_1)
 {
 
@@ -914,12 +903,6 @@ int GAM_PC_fn_vHandleWmPowerBroadcast(WPARAM wParam, LPARAM lParam,
     return 1;
 }
 
-#ifndef USE_SDL
-int GAM_PC_fn_lDispatchAppMessage(MSG *p_msg);
-#endif
-void GAM_PC_fn_vFreeMmgTableAndHelperDll(void);
-int GAM_fn_bCreateMainWindow(HINSTANCE hInstance, int iShowCmd);
-
 int __stdcall GAM_PC_fn_WinMain(HINSTANCE hInstance,
                       HINSTANCE hPrevInstance,
                       char     *p_szCmdLine,
@@ -1084,11 +1067,6 @@ int __stdcall GAM_PC_fn_WinMain(HINSTANCE hInstance,
 
     return -1;
 }
-
-#ifndef USE_SDL
-LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
-#endif
-int __cdecl fn_bCreateMainDisplayScreen(void);
 
 /* 0x00402150 */
 int GAM_fn_bCreateMainWindow(HINSTANCE hInstance, int iShowCmd)
