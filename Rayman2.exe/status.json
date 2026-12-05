@@ -1649,7 +1649,7 @@
 "name": "fn_vTreatDynamicHierarchy",
 "src": "src/GAM/GameEng.c",
 "len": 585,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040AA10",
@@ -2020,7 +2020,7 @@
 "name": "fn_bIsThisZdeInClashWithCharacterZdeOfTypes",
 "src": "src/GAM/ZdxStuff.c",
 "len": 743,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040D290",
@@ -2307,7 +2307,7 @@
 "name": "PLA_fn_vSetCurrFrame",
 "src": "src/GAM/PlayAnim/PlayAnim.c",
 "len": 277,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040FE50",
@@ -5211,7 +5211,7 @@
 "addr": "0x0041A610",
 "name": "fn_vUpdateFrameMatrix",
 "src": "src/GAM/PlayAnim/a3x_intn.c",
-"len": 503,
+"len": 485,
 "verdict": "MISMATCH"
 },
 {
@@ -11308,7 +11308,7 @@
 "addr": "0x0044F380",
 "name": "_SNA_PC_fn_dwSetFilePointer@16",
 "src": "src/MMG/SNA_reloc.c",
-"len": 281,
+"len": 325,
 "verdict": "MISMATCH"
 },
 {
@@ -15606,7 +15606,7 @@
 "addr": "0x0045C850",
 "name": "HIE_fn_hFindAllMirrorsInHierarchy",
 "src": "src/HIE/HieDraw.c",
-"len": 338,
+"len": 333,
 "verdict": "MISMATCH"
 },
 {
@@ -17658,14 +17658,14 @@
 "name": "CAM_fn_vComputeProjection",
 "src": "src/AI/CAM_Tool.c",
 "len": 154,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00473790",
 "name": "CAM_fn_xComputeRotation",
 "src": "src/AI/CAM_Tool.c",
 "len": 563,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x004739D0",
