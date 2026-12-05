@@ -12170,7 +12170,7 @@
 "name": "SND_fn_pGetBinEvent",
 "src": "src/SND/sndldbin.c",
 "len": 60,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00453F90",

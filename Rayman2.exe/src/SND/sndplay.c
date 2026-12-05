@@ -47,21 +47,9 @@ void __stdcall SND_fn_vStopCD(long voice_sxd);
 long __stdcall SND_fn_rGetPosCD    (long voice_sxd);
 int  __stdcall SND_fn_bTestIsPlayingCD(long voice_sxd);
 void __stdcall SND_pc_fn_vNopStd4(long a);
-long SND_CALL SND_fn_lPlayTransitionMidi(tduRefRes FirstRes, tduRefRes NextRes,
-                                          SND_td_pfn_vSoundCallback transition_callback,
-                                          long param_callback, struct SoundParam_ *par);
-long SND_CALL SND_fn_lPlayTransitionExSxd(tduRefRes FirstRes, tduRefRes NextRes,
-                                           SND_td_pfn_vSoundCallback transition_callback,
-                                           long param_callback, struct SoundParam_ *par);
-SndBool SND_CALL SND_fn_bSetNextTransitionMidi(long voice, tduRefRes new_res);
-SndBool SND_CALL SND_fn_bSetNextTransitionSxd(long voice, tduRefRes new_res);
-SndBool SND_CALL SND_fn_bDoTransitionWithFadeMidi(long voice, tduRefRes new_res);
-SndBool SND_CALL SND_fn_bDoTransitionWithFadeSxd(long voice, tduRefRes new_res);
 
 tduRefRes SND_RES_FANTOME = {0};
 
-long SND_CALL SND_fn_lPlaySxd(long a1, void *a2, long a3, void *a4, long a5);
-long SND_CALL SND_fn_lPlayMidi(long a1, void *a2, long a3, void *a4, long a5);
 long __stdcall SND_pc_fn_lPlayCD(long a1, void *a2, long a3, void *a4, long a5);
 
 typedef struct SND_tdstIndexedInstance_ *pSND_tdstIndexedInstance;
@@ -667,11 +655,11 @@ long SND_fn_lPlaySnd(tduRefRes res,struct SoundParam_* par,long prio,SND_td_pfn_
 	switch (res.pstPtr->eType)
 	{
 	case TYPE_SAMPLE:
-		voice_sxd = SND_fn_lPlaySxd((long)res.Id, (void *)par, prio, (void *)fn_callback, par_callback);
+		voice_sxd = SND_fn_lPlaySxd(res, par, prio, fn_callback, par_callback);
 		break;
 	case TYPE_MIDI:
 #ifndef DISABLE_MIDI
-		voice_sxd = SND_fn_lPlayMidi((long)res.Id, (void *)par, prio, (void *)fn_callback, par_callback);
+		voice_sxd = SND_fn_lPlayMidi(res, par, prio, fn_callback, par_callback);
 #else
 		voice_sxd = C_PLAY_FAILED;
 #endif
@@ -855,7 +843,6 @@ long __cdecl SND_fn_lCreateMicroSnd(MicroParam *par)
 }
 
 /* 0x00458200 */
-void SND_CALL SND_fn_vDestroyMicroSxd(long sxdId);
 void SND_fn_vDestroyMicroSnd(long sndId)
 {
 	SND_fn_vDestroyMicroSxd(sndId);
@@ -990,9 +977,6 @@ SndBool SND_fn_bDoTransitionWithFadeSnd(long voice,tduRefRes new_res)
 }
 
 /* 0x004583C0 */
-SndBool SND_CALL SND_fn_bDoTransitionWithFadeSxd2(long voice,tduRefRes new_res,SndReal rDuration);
-SndBool SND_CALL SND_fn_bDoTransitionWithFadeMidi2(long voice,tduRefRes new_res,SndReal rDuration);
-
 SndBool SND_fn_bDoTransitionWithFadeSnd2(long voice,tduRefRes new_res,SndReal rDuration)
 {
     SndBool ret;
