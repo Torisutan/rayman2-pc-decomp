@@ -101,8 +101,6 @@ void __cdecl Mmg_fn_cCheckAlignmentValidity(void)
 }
 
 /* 0x00404540 */
-extern void __cdecl Mmg_fn_vStopMmgModule(void);
-
 void __cdecl Mmg_fn_vWriteOverflowCheckKey(void *pDst)
 {
     char *p_cTarget = (char *)pDst;

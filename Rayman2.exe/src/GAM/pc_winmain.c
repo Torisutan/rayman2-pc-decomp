@@ -199,7 +199,7 @@ extern int   (__cdecl *_imp__fclose)(FILE *pFile);
 unsigned long GAM_PC_g_ulMainThreadId;   /* 0x004A6A94 */
 #define GAM_PC_g_ucErmChannelIdA g_ucErmModuleId
 #define GAM_PC_g_ucErmChannelIdB GAM_PC_gs_ucErmChannelIdB
-extern void __cdecl Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel);
+#include "MMG/CpaMmg.h"
 extern unsigned char g_ucErmModuleId;   /* 0x0049F14C */
 /* 0x0049F01C */
 static unsigned char GAM_PC_gs_ucErmChannelIdB = 0xFF;

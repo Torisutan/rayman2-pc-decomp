@@ -35,7 +35,8 @@ extern char *GAM_gs_pszHiddenSlot;
 /* 0x004A7064 */
 extern long GAM_gs_lNbSaveSlots;
 
-extern void __cdecl Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel);
+#include "MMG/CpaMmg.h"
+/* 0x0042daa0 */
 extern void __cdecl GMT_fn_vInitFor3DOS(void);
 /* 0x00403290 */
 extern void __cdecl SND_PrintUsedStaticMemory(void);

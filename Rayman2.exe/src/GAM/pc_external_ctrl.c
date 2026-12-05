@@ -42,7 +42,8 @@ extern unsigned char g_ucErmModuleId;   /* 0x0049F14C */
 #define GAM_PC_g_ucErmChannelIdA g_ucErmModuleId
 #define GAM_PC_g_ucErmChannelIdB GAM_PC_gs_ucErmChannelIdB
 
-extern void __cdecl Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel);
+#include "MMG/CpaMmg.h"
+/* 0x0042daa0 */
 extern void __cdecl GMT_fn_vInitFor3DOS(void);
 /* 0x0042DEC0 */
 void __cdecl IPT_PC_fn_vInitInputDevices(short sHistoricSize, HINSTANCE hInstance, HWND hWindow, long lParam);
