@@ -59,9 +59,6 @@ void __cdecl IPT_PC_fn_vInitInputDevices(short sHistoricSize, HINSTANCE hInstanc
 /* 0x004928d0 */
 extern unsigned char FIL_PC_g_ucInitMarker;
 
-/* 0x0041bc60 */
-extern void __cdecl FUN_00421860(unsigned char ucChannel);
-
 /* 0x00501420 */
 static char GAM_PC_szDirTail[16];
 #include "SND/sndtype.h"
@@ -119,7 +116,6 @@ void __cdecl GAM_PC_fn_vLoadExternalCtrlSoundBanks(void);
 
 #include "GLI/ui_state.h"
 #include "GLI/ui_reset_redraw.h"
-extern void __cdecl GLI_PC_fn_vResetAndLoadProgressUiImage(struct GLI_PC_stProgressUi *p_stUiObject, char *p_szName, int iFmt); /* 0x0045fbf0 */
 extern long __cdecl SND_pc_fn_lGetTwicePlus25(void);                           /* 0x00451440 */
 
 #include "SND/SND.h"
@@ -127,14 +123,9 @@ extern long __cdecl SND_pc_fn_lGetTwicePlus25(void);                           /
 #include "SND/sndevent.h"
 #include "SND/sndldbin.h"
 
-/* 0x004508a0 */
-extern void *__cdecl GAM_PC_fn_hGetAppInstance(void);
-
-extern void __cdecl FUN_0045ec20(void);
+#include "GAM/GAM_pc.h"
 
 #include "GAM/ObjType.h"
-
-extern unsigned char __cdecl GAM_PC_fn_bBuildSaveSlotPath(char *p_szOut, long lSlot);
 
 void GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg);
 void __cdecl GAM_PC_fn_vProcessExternalCtrlCmds(short nCount);
@@ -764,7 +755,7 @@ void __cdecl GAM_PC_fn_vProcessExternalCtrlCmds(short nCount)
 
             /* 0x450913 */
             IPT_PC_fn_vInitInputDevices((short)GAM_PC_fn_ulReadExternalCtrlDword(),
-                                        (HINSTANCE)GAM_PC_fn_hGetAppInstance(),
+                                        GAM_PC_fn_hGetAppInstance(),
                                         (HWND)GAM_fn_hGetWindowHandle(), 0);
             break;
         }

@@ -62,14 +62,13 @@ extern void __cdecl GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg);
 extern void   __cdecl GAM_PC_fn_vProcessExternalCtrlCmds(short);
 extern void __cdecl GAM_PC_fn_vCloseExternalCtrlFile(void);
 #include "FIL/File.h"
-extern void __cdecl GLI_PC_fn_vSetTexArchiveFileName(const char *name);
+#include "GLI/misc_trivial.h"
 #include "GAM/Actions/3dData.h"
 #include "DNM/DNM_types.h"
 extern void *__stdcall SND_fn_pGetBinEvent(unsigned long ulBinId);
-extern void __cdecl FUN_00421820(void);
 extern unsigned char fn_bLoadLevelSaveGameAfterLoadLevel(void);
 #include "GAM/Micros.h"
-extern void __cdecl GLI_PC_fn_vShowProgressUiIfOverlay(void);
+#include "GLI/ui_state.h"
 #include "AGO/AGO_pub.h"
 extern void __cdecl GLI_PC_fn_vReadIniString(const char *, const char *, unsigned long, char *);
 extern void __cdecl GLD_PC_fn_vRestartFrameTimer(void);

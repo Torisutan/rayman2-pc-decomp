@@ -57,15 +57,13 @@ static unsigned int gam_lcg_step(unsigned int seed)
 #include "GAM/a3x_mem.h"
 #include "IPT/IPT_Str.h"
 
-extern void __cdecl FUN_00421820(void);
-extern void __cdecl GLI_PC_fn_vSetTexArchiveFileName(const char *name);
+#include "GLI/misc_trivial.h"
 
 #define GAM_g_stMainCharacterPosition (GAM_g_stEngineStructure.stMainCharacterPosition)
 #define GAM_g_stMainCameraPosition    (GAM_g_stEngineStructure.stMainCameraPosition)
 
 #include "MTH/MTH_fopt.h"
-extern void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short, unsigned short, void *);
-extern void __cdecl GLI_PC_fn_vAllocOverlayBuffer(void);
+#include "GLI/ui_state.h"
 
 extern void __cdecl GAM_PC_fn_vProcessExternalCtrlCmds();
 #include "SND/sound3D.h"

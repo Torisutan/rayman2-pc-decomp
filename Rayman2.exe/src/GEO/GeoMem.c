@@ -28,7 +28,6 @@ void __cdecl GEO_xCreateMemoryChannel(unsigned char ucChannel, unsigned long ulS
     Mmg_fn_vInitSpecificBlock(ucChannel, g_ucGEOModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucGEOModuleId],
                               ulSize, 300000, 1, 0);
 }
-extern void __cdecl FUN_00421860(unsigned char ucChannel);
 
 void GEO_xSelectMemoryChannel(unsigned char ucChannel)
 {

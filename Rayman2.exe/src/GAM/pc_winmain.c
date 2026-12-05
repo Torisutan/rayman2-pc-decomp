@@ -17,8 +17,9 @@ void __cdecl MMG_fn_vInit(int bInitMMG);
 
 #include "GLI/Init_Gli.h"
 
-/* 0x00421630 */
-long __cdecl GLD_bReleaseViewportAndDevice(short hDev, short hVP);
+#include "GLI/GLD.h"
+
+#include "GLI/Init_Gli_helpers.h"
 
 #ifndef USE_SDL
 __declspec(dllimport) DWORD WINAPI timeGetTime(void);
@@ -101,12 +102,7 @@ extern long          __cdecl GLD_bSetFullScreenModeForDevice(short hDev,
                                                          DWORD ulHeight,
                                                          DWORD ulBpp,
                                                          HWND  hWnd);
-extern long          __cdecl GLD_bSwapDeviceMode(short hDev, int bRebuildMode);
-extern long          __cdecl GLD_bSwapToWindowedMode(short hDev, int bRebuildMode);
-extern void          __cdecl GLI_PC_fn_vShowProgressUiIfOverlay(void);
-extern unsigned long __cdecl GLI_fn_lDisplayModeWidth(void);
-extern unsigned long __cdecl GLI_fn_lDisplayModeHeight(void);
-extern long          __cdecl GLI_PC_fn_bApplyDeferredMode(void);   /* 0x00422300 */
+#include "GLI/ui_state.h"
 
 #include "SND/sound3D.h"
 
@@ -141,10 +137,6 @@ DWORD WINAPI GAM_PC_fn_ulEngineThreadProc(LPVOID lpParameter)
 /* 0x004E0EA4 */
 extern void __cdecl FUN_00404540(void);
 
-/* 0x00401D40 */
-extern long __cdecl GLD_bClearDevice(short hDev);
-extern long __cdecl GLD_bFlipDeviceWithSynchro(short hDev_unused, int eSynchro_unused);
-
 /* 0x004A6AAC */
 typedef struct GAM_PC_tdstMessageBoxRequest_
 {
@@ -157,22 +149,7 @@ typedef struct GAM_PC_tdstMessageBoxRequest_
 #include "IPT/IPT_Main.h"
 extern void __cdecl IPT_PC_fn_vDesactivateAllEntryElements(void);
 
-/* 0x4e0eb0 */
-long          __cdecl GLI_PC_bInitDisplayModes(void);
-long          __cdecl GLI_fn_lChooseDisplayMode(void);
-unsigned long __cdecl GLI_fn_lIsFullScreenMode(void);
-unsigned long __cdecl GLI_fn_lDisplayModeWidth(void);
-unsigned long __cdecl GLI_fn_lDisplayModeHeight(void);
 #include "GLD/Specif/DevVpt.h"
-long          __cdecl GLD_bCreateDevice(GLD_tdstDeviceAttributes *pstDevAttrib,
-                                        short *p_hDev);
-long          __cdecl GLD_bCreateViewport(short          hDev,
-                                          struct GLD_tdstViewportAttributes_ *pstViewAttrib,
-                                          short         *p_hVP);
-long          __cdecl GLD_bGiveSpecificAttributesToViewport(
-                                          short          hDev_unused,
-                                          short          hVpPacked,
-                                          void          *p_vAttribs);
 
 #include "GLD/GLD_Pub.h"
 #define GAM_M_stFixViewportAttr (*(struct GLD_tdstViewportAttributes_ *)GAM_g_stEngineStructure.stFixViewportAttr)

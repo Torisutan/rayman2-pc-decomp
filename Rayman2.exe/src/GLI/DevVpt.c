@@ -13,10 +13,7 @@
 #include "GLD/GLD_Pub.h"
 #include "GLD/Specif/DevVpt.h"
 #include "GAM/GAM_PC_DrawLock.h"
-
-extern unsigned long GLI_fn_lIsFullScreenMode(void);
-extern unsigned long GLI_fn_lDisplayModeWidth(void);
-extern unsigned long GLI_fn_lDisplayModeHeight(void);
+#include "GLI/Init_Gli_helpers.h"
 
 static GLD_tdpstDevice g_pstGLDDevices[ C_NB_MAX_DEVICES ];   /* 0x506B20 */
 
