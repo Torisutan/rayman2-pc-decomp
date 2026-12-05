@@ -152,7 +152,6 @@ extern void __cdecl FUN_0045ec20(void);
 
 extern unsigned char __cdecl GAM_PC_fn_bBuildSaveSlotPath(char *p_szOut, long lSlot);
 
-void FUN_0044d410(void);
 unsigned char __cdecl FUN_0044f4f0(void);
 void __cdecl SNA_PC_fn_vSetLoadType(unsigned char ucValue);
 void GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg);

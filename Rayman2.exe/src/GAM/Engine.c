@@ -82,7 +82,6 @@ extern void __cdecl GAM_PC_fn_vProcessExternalCtrlCmds();
 
 extern int __cdecl SND_fn_bInitDataLoadSnd(const char *_szFileTitle);
 extern void __cdecl GAM_PC_fn_vCloseExternalCtrlFile(void);
-extern void __cdecl FUN_0044d420(void);
 
 #include "GLI/GLI_Defn.h"
 
