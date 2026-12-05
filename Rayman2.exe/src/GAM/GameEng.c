@@ -27,12 +27,6 @@
 extern void *__cdecl fn_p_stGetAnimInState(void *hState);
 /* 0x00403290 */
 extern void __cdecl CAM_vDisplayInfo(void);
-/* 0x00419B90 */
-extern unsigned long __cdecl DNM_fn_eIdentityCardGetType(void *);
-
-/* 0x0040b060 */
-extern HIE_tdstSuperObject *__cdecl HIE_fn_hForceGetSuperObjectNextBrother(HIE_tdstSuperObject *);
-extern void __cdecl HIE_fn_vChangeFather(HIE_tdstSuperObject *, HIE_tdstSuperObject *, unsigned char);
 
 #define GAM_M_pc_hMainCharacterSO   GAM_PC_g_hMainCharacterSO
 
@@ -85,13 +79,9 @@ void fn_vInsertActorInDynamicHierarchy(HIE_tdstSuperObject *_hCharacter, ACP_tdx
     }
 }
 
-struct HIE_tdstSuperObject_ *__cdecl fn_h_SectInfoGetCurrentSector(struct tdstSectInfo_ *h_SectInfo);
-
 void fn_vClearDynamicHierarchy(HIE_tdstSuperObject *_hSOCurrentSector);
 
 void fn_vDesinitInactivePerso();
-
-void fn_vFillDynamicHierarchy(HIE_tdstSuperObject *_hSOCurrentSector, ACP_tdxBool _bInit);
 
 #define GAM_g_hMainCharacterSO   (GAM_g_stEngineStructure.g_hMainActor)
 
@@ -544,7 +534,6 @@ extern void __cdecl FUN_0044c440(void);   /* 0x5115D0 */
 extern void __cdecl GLI_PC_fn_vDisplayMagicMirror(void *pvParam);
 
 #include "GAM/ErrGame.h"
-void fn_vUpdateDynamicHierarchy(void);
 void GAM_fn_vEngine(void)
 {
 
