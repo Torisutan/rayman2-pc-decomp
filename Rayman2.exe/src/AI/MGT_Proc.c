@@ -136,7 +136,6 @@ AI_tdstNodeInterpret *__cdecl MGT_fn_p_stGetInfo(
     }
     return p_stNext;
 }
-unsigned char __cdecl fn_ucGetConditionUltraOperator(unsigned long eCondId);
 
 /* 0x00488480 */
 AI_tdstNodeInterpret *__cdecl fn_p_stMagnetActivated(

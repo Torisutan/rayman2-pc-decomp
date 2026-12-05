@@ -242,7 +242,6 @@ AI_tdstNodeInterpret *__cdecl fn_p_stButtonCondition(
 
 #define AI_g_ulCurrentTimerCount GAM_g_ulAccumulatedTime  /* 0x5003EC */
 
-unsigned char __cdecl fn_ucGetConditionUltraOperator(unsigned long eCondId);
 #define AI_M_pfn_fn_ucGetConditionUltraOperator  fn_ucGetConditionUltraOperator
 
 #define AI_M_GetEngineObject(p_stSO) \

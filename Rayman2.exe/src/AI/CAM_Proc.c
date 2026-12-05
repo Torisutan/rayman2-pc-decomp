@@ -887,16 +887,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stSetIAFlags(
     return p_stTree;
 }
 
-#define eProc_Cam_ResetDNMFlags                     0x1e1
-#define eProc_Cam_SetFlagNoLinearParsing            0x1e2
-#define eProc_Cam_SetFlagNoLinearInertia            0x1e3
-#define eProc_Cam_SetFlagNoAngularParsing           0x1e4
-#define eProc_Cam_SetFlagNoAngularInertia           0x1e5
-#define eProc_Cam_SetFlagNoTargetParsing            0x1e6
-#define eProc_Cam_SetFlagNoTargetInertia            0x1e7
-#define eProc_Cam_SetFlagFixedOrientation           0x1e8
-#define eProc_Cam_SetFlagNoObstacle                 0x1e9
-#define eProc_Cam_SetFlagNoCollisionWhenNotMoving   0x1ea
+#include "AI/EnumProc.h"
 AI_tdstNodeInterpret *__cdecl CAM_fn_p_stSetDNMFlags(HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
 {
 

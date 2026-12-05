@@ -927,11 +927,11 @@ AI_tdp_fn_p_stKeyWordFunctionPtr __cdecl fn_p_fn_pGetKeyWordFunctionPtr(unsigned
     return a_pfnKeyWordTable[eKeyWordId];
 }
 /* 0x00487D60 */
-unsigned char __cdecl fn_ucGetConditionUltraOperator(unsigned long eCondId)
+unsigned char __cdecl fn_ucGetConditionUltraOperator(enum tdeCondId_ eCondId)
 {
     return a_stConditionTable[eCondId].ucUltraOperator;
 }
-AI_tdp_fn_p_stConditionFunctionPtr __cdecl fn_p_fn_pGetConditionFunctionPtr(unsigned long eCondId)
+AI_tdp_fn_p_stConditionFunctionPtr __cdecl fn_p_fn_pGetConditionFunctionPtr(enum tdeCondId_ eCondId)
 {
     return a_stConditionTable[eCondId].p_fn_pCondition;
 }

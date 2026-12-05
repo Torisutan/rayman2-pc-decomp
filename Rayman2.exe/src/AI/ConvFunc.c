@@ -126,11 +126,11 @@ AI_tdstFunctionEntry a_stFunctionTable[eNbFunc] =   /* 0x004A5460 */
 typedef char AI_PC_ac_CheckNbFunc[(eNbFunc == 314) ? 1 : -1];
 
 /* 0x00487810 */
-unsigned char __cdecl fn_ucGetFunctionUltraOperator(unsigned long eFuncId)
+unsigned char __cdecl fn_ucGetFunctionUltraOperator(enum tdeFuncId_ eFuncId)
 {
     return a_stFunctionTable[eFuncId].bUltraFunctionFlag;
 }
-AI_tdp_fn_p_stFunctionFunctionPtr __cdecl fn_p_fn_pGetFunctionFunctionPtr(unsigned long eFuncId)
+AI_tdp_fn_p_stFunctionFunctionPtr __cdecl fn_p_fn_pGetFunctionFunctionPtr(enum tdeFuncId_ eFuncId)
 {
     return a_stFunctionTable[eFuncId].p_fn_p_stFunctionFunction;
 }
