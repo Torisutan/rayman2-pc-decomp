@@ -215,7 +215,7 @@ static __inline ACP_tdxBool HIE_fn_SO_bHasNoTransformationMatrix( struct HIE_tds
 
 static __inline void fn_v3dDataSetAnimMatrixHasChanged(MS_tdxHandleTo3dData h_3dData)
 {
-	h_3dData->ucAnimMatrixHasChanged = TRUE;
+	h_3dData->bAnimMatrixChanged = TRUE;
 }
 
 #include "AI/GSParam.h"

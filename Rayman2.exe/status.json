@@ -1656,7 +1656,7 @@
 "name": "fn_vTreatDynamicHierarchyOfPlatForms",
 "src": "src/GAM/GameEng.c",
 "len": 379,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040AB90",
@@ -2055,7 +2055,7 @@
 "name": "fn_bThisTypeFromOneVsThisTypeFromTwo",
 "src": "src/GAM/ZdxStuff.c",
 "len": 549,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040D7A0",
@@ -2069,7 +2069,7 @@
 "name": "fn_bIsCharacterTWODetectedByCharacterOne",
 "src": "src/GAM/ZdxStuff.c",
 "len": 352,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040D940",
@@ -2111,7 +2111,7 @@
 "name": "fn_hMakeOneObjectFromManyOthers",
 "src": "src/GAM/ZdxStuff.c",
 "len": 353,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040DD40",
@@ -11168,7 +11168,7 @@
 "addr": "0x0044D0B0",
 "name": "SNA_PC_vReadAndRelocateBlock",
 "src": "src/MMG/SNA_reloc.c",
-"len": 167,
+"len": 165,
 "verdict": "MISMATCH"
 },
 {
@@ -11197,7 +11197,7 @@
 "name": "SNA_PC_vReadAndRelocateSnd",
 "src": "src/MMG/SNA_reloc.c",
 "len": 171,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0044D3A0",
@@ -11238,7 +11238,7 @@
 "addr": "0x0044D4F0",
 "name": "SNA_PC_vLoadAndRelocate",
 "src": "src/MMG/SNA_reloc.c",
-"len": 1110,
+"len": 1111,
 "verdict": "MISMATCH"
 },
 {
@@ -11273,14 +11273,14 @@
 "addr": "0x0044DE60",
 "name": "SNA_PC_vVerifyCdLevelsFile",
 "src": "src/MMG/SNA_reloc.c",
-"len": 2108,
+"len": 2033,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0044E750",
 "name": "SNA_PC_fn_bReadFile",
 "src": "src/MMG/SNA_reloc.c",
-"len": 330,
+"len": 286,
 "verdict": "MISMATCH"
 },
 {
@@ -11301,14 +11301,14 @@
 "addr": "0x0044F220",
 "name": "_SNA_PC_fn_hCreateFileA@28",
 "src": "src/MMG/SNA_reloc.c",
-"len": 340,
+"len": 296,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0044F380",
 "name": "_SNA_PC_fn_dwSetFilePointer@16",
 "src": "src/MMG/SNA_reloc.c",
-"len": 325,
+"len": 281,
 "verdict": "MISMATCH"
 },
 {
@@ -15606,7 +15606,7 @@
 "addr": "0x0045C850",
 "name": "HIE_fn_hFindAllMirrorsInHierarchy",
 "src": "src/HIE/HieDraw.c",
-"len": 333,
+"len": 338,
 "verdict": "MISMATCH"
 },
 {
@@ -17658,14 +17658,14 @@
 "name": "CAM_fn_vComputeProjection",
 "src": "src/AI/CAM_Tool.c",
 "len": 154,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00473790",
 "name": "CAM_fn_xComputeRotation",
 "src": "src/AI/CAM_Tool.c",
 "len": 563,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004739D0",
@@ -17980,7 +17980,7 @@
 "name": "fn_p_stDotProduct",
 "src": "src/AI/FuncRay2.c",
 "len": 100,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00478560",
@@ -20052,7 +20052,7 @@
 "name": "CAM_fn_vComputeSpeed",
 "src": "src/AI/CAM_Base.c",
 "len": 1580,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00485180",
