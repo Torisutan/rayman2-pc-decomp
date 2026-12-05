@@ -64,9 +64,6 @@ extern void __cdecl GLI_PC_fn_vSetTexArchiveFileName(const char *name);
 #define GAM_g_stMainCharacterPosition (GAM_g_stEngineStructure.stMainCharacterPosition)
 #define GAM_g_stMainCameraPosition    (GAM_g_stEngineStructure.stMainCameraPosition)
 
-/* 0x4543c0 */
-extern unsigned char fn_bLoadCurrentGameOptions(void);
-
 #include "MTH/MTH_fopt.h"
 extern void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short, unsigned short, void *);
 extern void __cdecl GLI_PC_fn_vAllocOverlayBuffer(void);
@@ -116,7 +113,6 @@ extern void (__cdecl *p_fn_vEngine)(void);       /* 0x0049F37C */
 extern void (__cdecl *p_fn_vDisplayAll)(void);   /* 0x0049F380 */
 
 /* 0x500554 */
-extern void __cdecl fn_vRemoveAllMicros(void);
 extern void __cdecl GAM_PC_fn_vFreeLevelMemoryUseFix(void);
 
 extern void __cdecl GLI_PC_fn_vUnloadTexturesOfKey(unsigned char ucChannel);
