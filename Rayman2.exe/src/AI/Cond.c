@@ -1981,6 +1981,5 @@ ACP_tdxBool __cdecl fn_bIsTypeOfGMT(HIE_tdstSuperObject *p_SuperObjPerso, GMT_td
 
 /* 0x0048BBC0 */
 extern long __cdecl fn_lGetActionParamlValue(unsigned char ucN, HIE_tdstSuperObject *p_SuperObjPerso);
-extern void CAM_fn_vComputeProjection(MTH3D_tdstVector *_p_stDest, MTH3D_tdstVector *_p_stSrc, MTH3D_tdstVector *_p_stAxis);
-extern MTH_tdxReal CAM_fn_xComputeRotation(MTH3D_tdstVector *_p_stDest, MTH3D_tdstVector *_p_stSrc, MTH3D_tdstVector *_p_stAxis);
+#include "AI/CAM_Tool.h"
 extern MTH3D_tdstVector *MTH_p_stRotationMulVector(MTH_tdstRotation *_p_stRotation, MTH3D_tdstVector *_p_stSource, MTH3D_tdstVector *_p_stResult);
