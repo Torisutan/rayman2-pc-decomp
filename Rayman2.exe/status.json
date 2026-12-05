@@ -14263,7 +14263,7 @@
 "name": "SND_pc_fn_vCopyParamWithVolumeLines",
 "src": "src/SND/sndplay.c",
 "len": 159,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00457840",
@@ -17826,7 +17826,7 @@
 "name": "AI_fn_h_GetClosestPersoInSector",
 "src": "src/AI/FuncRay2.c",
 "len": 803,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00476630",
@@ -17931,7 +17931,7 @@
 "name": "fn_p_stVectorOperations",
 "src": "src/AI/FuncRay2.c",
 "len": 383,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00478180",
@@ -17980,7 +17980,7 @@
 "name": "fn_p_stDotProduct",
 "src": "src/AI/FuncRay2.c",
 "len": 100,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00478560",

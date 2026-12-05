@@ -26,11 +26,7 @@ extern void __cdecl GEO_vSetFaceOfIndexedTriangles(void *hObject, short hElement
 extern void __cdecl GEO_vSetIndexedUVOfFaceOfIndexedTriangles(void *hObject, short hElement,
                                                               short xFace, short xUV1, short xUV2,
                                                               short xUV3);
-extern unsigned char __cdecl INT_fn_bDetectIntersectSegmentWithBox(MTH3D_tdstVector *p_stVertex1,
-                                                         MTH3D_tdstVector *p_stVect12,
-                                                         MTH3D_tdstVector *p_stMinPoint,
-                                                         MTH3D_tdstVector *p_stMaxPoint,
-                                                         void *p_xNull);
+#include "INT/Inters.h"
 
 #include "GAM/PlayAnim.h"
 #include "SCT/SectExt.h"

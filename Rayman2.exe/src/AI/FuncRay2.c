@@ -104,16 +104,8 @@ extern void *__cdecl WPG_fn_hGetArcList(int *hSrcNode);
 
 #include "GAM/ia_dnm.h"
 
-extern ACP_tdxIndex __cdecl GEO_xGetCenterPointOfIndexedSphere(ACP_tdxHandleOfObject hObject,
-                                                               ACP_tdxHandleOfElement hElement,
-                                                               ACP_tdxIndex xNumberOfSphere);
-extern void __cdecl GEO_vGetPointOfObject(ACP_tdxHandleOfObject hObject,
-                                          MTH3D_tdstVector *p_stPoint, ACP_tdxIndex xIndexOfPoint);
-extern void __cdecl GEO_vGetMinMaxPointOfIndexedAlignedBox(ACP_tdxHandleOfObject hObject,
-                                                           ACP_tdxHandleOfElement hElement,
-                                                           ACP_tdxIndex xNumberOfAlignedBox,
-                                                           ACP_tdxIndex *p_xMinPoint,
-                                                           ACP_tdxIndex *p_xMaxPoint);
+#include "GEO/Element.h"
+#include "GEO/GeoObj.h"
 
 #include "GAM/ZdxStuff.h"
 

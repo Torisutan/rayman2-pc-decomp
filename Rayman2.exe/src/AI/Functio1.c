@@ -86,7 +86,7 @@ AI_fn_b_PersoIsRayTarget(HIE_tdstSuperObject *hCurrentPerso,
 
 #include "SCT/Sector.h"
 
-extern ACP_tdxBool INT_fn_bDetectIntersectSegmentWithBox(MTH3D_tdstVector *p_stVertex1, MTH3D_tdstVector *p_stVect12, MTH3D_tdstVector *p_stMinPoint, MTH3D_tdstVector *p_stMaxPoint, MTH_tdxReal *_p_xT);
+#include "INT/Inters.h"
 
 #define AI_DT_ulUsefulDeltaTime   GAM_g_ulUsefulDeltaTime  /* 0x500434 */
 
@@ -129,12 +129,8 @@ extern unsigned long MTH_g_a2048_fInvSquareRootTable[2048];   /* 0x0050BB60 */
         (xRes) = *(float *)&lRes_; \
     } while (0)
 
-extern void __cdecl GEO_vGetPointOfObject(void *hObject, MTH3D_tdstVector *p_stPoint, short xIndex);
-extern void __cdecl GEO_vGetMinMaxPointOfIndexedAlignedBox(void *hObject, short hElement,
-                                                           short xBoxIdx, short *p_xMin, short *p_xMax);
-
-/* 0x0040CC70 */
-extern float __cdecl GEO_xGetRadiusOfIndexedSphere(void *hObject, short hElement, short xSphereIdx);
+#include "GEO/GeoObj.h"
+#include "GEO/Element.h"
 
 #include "GAM/ZdxStuff.h"
 
