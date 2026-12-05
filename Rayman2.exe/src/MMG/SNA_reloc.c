@@ -765,7 +765,6 @@ void __cdecl SNA_PC_vFreeGptTable(SNA_PC_tdstGptTable *_p_stGpt)
     }
 }
 
-extern unsigned int __cdecl MMG_PC_fn_ulStepLcgState(void);
 extern long __stdcall MMG_PC_fn_bFlushInstructionCache(void *hProcess, const void *p_vBase, unsigned long ulSize);
 extern long __stdcall MMG_PC_fn_bCloseHandle(void *hObject);
 

@@ -84,7 +84,6 @@ AI_fn_b_PersoIsRayTarget(HIE_tdstSuperObject *hCurrentPerso,
     return 1;
 }
 
-extern HIE_tdstSuperObject *__cdecl SECT_fn_hResearchInWhatSectorIAm(HIE_tdstSuperObject *SECT_hFatherSector, MTH3D_tdstVector *p_stAbsolutePosition);
 extern char __cdecl SECT_fn_bIsThisSectorVirtual(void *_hSprObjSector);
 
 extern ACP_tdxBool INT_fn_bDetectIntersectSegmentWithBox(MTH3D_tdstVector *p_stVertex1, MTH3D_tdstVector *p_stVect12, MTH3D_tdstVector *p_stMinPoint, MTH3D_tdstVector *p_stMaxPoint, MTH_tdxReal *_p_xT);

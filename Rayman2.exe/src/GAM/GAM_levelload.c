@@ -68,7 +68,6 @@ extern char __cdecl FUN_00418960(void);
 #include "DNM/DNM_types.h"
 extern void *__stdcall SND_fn_pGetBinEvent(unsigned long ulBinId);
 extern void __cdecl FUN_00421820(void);
-extern void __cdecl SNA_PC_fn_vSetLoadType(unsigned char);
 extern unsigned char fn_bLoadLevelSaveGameAfterLoadLevel(void);
 #include "GAM/Micros.h"
 extern void __cdecl GLI_PC_fn_vShowProgressUiIfOverlay(void);

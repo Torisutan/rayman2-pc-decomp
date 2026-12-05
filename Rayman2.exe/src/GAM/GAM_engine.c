@@ -50,7 +50,6 @@ GMT_tdxHandleToGameMaterial GAM_PC_g_hEngineGameMaterial;
 #include "GAM/a3x_mem.h"
 #include "IPT/IPT_Str.h"
 
-extern void __cdecl SNA_PC_vVerifyCdLevelsFile(void);   /* 0x44DE60 */
 extern char __cdecl FUN_00418960(void);
 extern void __cdecl FUN_00421820(void);
 extern void __cdecl GLI_PC_fn_vSetTexArchiveFileName(const char *name);

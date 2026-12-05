@@ -72,6 +72,10 @@ void          __cdecl SNA_PC_vReadAndRelocateSnd(char *_szPath);      /* 0x0044D
 void          FUN_0044d410(void);                                       /* 0x0044D410 */
 void          __cdecl FUN_0044d420(void);                               /* 0x0044D420 */
 
+void          __cdecl SNA_PC_fn_vSetLoadType(unsigned char ucValue);   /* 0x0044F4D0 */
+
+void          __cdecl SNA_PC_vVerifyCdLevelsFile(void);                 /* 0x0044DE60 */
+
 #ifdef __cplusplus
 }
 #endif

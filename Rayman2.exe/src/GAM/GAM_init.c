@@ -133,7 +133,6 @@ extern unsigned char __cdecl GAM_PC_fn_bBuildSaveSlotPath(char *p_szOut, long lS
 
 void GLI_PC_fn_vFirstInitErrAndMemory(void);
 unsigned char __cdecl FUN_0044f4f0(void);
-void __cdecl SNA_PC_fn_vSetLoadType(unsigned char ucValue);
 void GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg);
 void FUN_00405a30(void);
 void __cdecl GAM_PC_fn_vProcessExternalCtrlCmds(short nCount);
