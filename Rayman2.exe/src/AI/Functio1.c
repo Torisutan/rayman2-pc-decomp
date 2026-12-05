@@ -385,7 +385,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stCode4VitessePadAnalogique(
 
     switch (eFuncId)
     {
-    case 0x41:
+    case eFunc_VitessePadAnalogique:
         {
             long                  lSpeedFromIA;
             MTH_tdxReal           xXvalue, xYvalue, xSpeedX, xSpeedY;
@@ -442,17 +442,17 @@ AI_tdstNodeInterpret *__cdecl fn_p_stCode4LitCentreZDx(
 
     switch( eFuncId )
     {
-    case 0xA9:
+    case eFunc_LitCentreZDM:
 
           hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex( C_ucTypeZdm, (unsigned short)(lZoneNumber-1), hPerso );
           break;
 
-    case 0xAA:
+    case eFunc_LitCentreZDE:
 
           hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex( C_ucTypeZde, (unsigned short)(lZoneNumber-1), hPerso );
           break;
 
-    case 0xAB:
+    case eFunc_LitCentreZDD:
 
           hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex( C_ucTypeZdd, (unsigned short)(lZoneNumber-1), hPerso );
           break;
@@ -532,17 +532,17 @@ AI_tdstNodeInterpret *__cdecl fn_p_stCode4LitDimensionZDx(
 
     switch( eFuncId )
     {
-    case 0xAF:
+    case eFunc_LitDimensionZDM:
 
           hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex( C_ucTypeZdm, (unsigned short)(lZoneNumber-1), hPerso );
           break;
 
-    case 0xB0:
+    case eFunc_LitDimensionZDE:
 
           hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex( C_ucTypeZde, (unsigned short)(lZoneNumber-1), hPerso );
           break;
 
-    case 0xB1:
+    case eFunc_LitDimensionZDD:
 
           hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex( C_ucTypeZdd, (unsigned short)(lZoneNumber-1), hPerso );
           break;
@@ -634,17 +634,17 @@ AI_tdstNodeInterpret *__cdecl fn_p_stCode4LitAxeZDx(
 
     switch( eFuncId )
     {
-    case 0xAC:
+    case eFunc_LitAxeZDM:
 
           hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex( C_ucTypeZdm, (unsigned short)(lZoneNumber-1), hPerso );
           break;
 
-    case 0xAD:
+    case eFunc_LitAxeZDE:
 
           hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex( C_ucTypeZde, (unsigned short)(lZoneNumber-1), hPerso );
           break;
 
-    case 0xAE:
+    case eFunc_LitAxeZDD:
 
           hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex( C_ucTypeZdd, (unsigned short)(lZoneNumber-1), hPerso );
           break;
@@ -744,7 +744,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stCode4VecteurPointAxe(
 
     switch( eFuncId )
     {
-    case 0xb3:
+    case eFunc_VecteurPointSegment:
         {
             MTH_tdxReal xNormOP, xNormV;
             MTH3D_tdstVector stPVector = *p_stuVector;
@@ -796,7 +796,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stCode4VecteurPointAxe(
         }
         break;
 
-    case 0xb2:
+    case eFunc_VecteurPointAxe:
         {
 
             MTH3D_M_vSubVector( &stOMVector, p_stMVector, p_stOVector );
@@ -859,17 +859,17 @@ AI_tdstNodeInterpret *__cdecl fn_p_stCode4LitPositionZDx(
 
     switch( eFuncId )
     {
-    case 0xA6:
+    case eFunc_LitPositionZDM:
 
           hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex( C_ucTypeZdm, (unsigned short)(lZoneNumber-1), hPerso );
           break;
 
-    case 0xA7:
+    case eFunc_LitPositionZDE:
 
           hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex( C_ucTypeZde, (unsigned short)(lZoneNumber-1), hPerso );
           break;
 
-    case 0xA8:
+    case eFunc_LitPositionZDD:
 
           hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex( C_ucTypeZdd, (unsigned short)(lZoneNumber-1), hPerso );
           break;
@@ -927,11 +927,11 @@ AI_tdstNodeInterpret *__cdecl fn_p_stCode4VitesseHorizontaleDuPerso(
 
     switch (eFuncId)
     {
-    case 0xa0:
+    case eFunc_VitesseHorizontaleDuPerso:
         M_Full_GetSetParam_Float(p_stValue, xValue);
         return p_stTree;
 
-    case 0xa1:
+    case eFunc_VitesseVerticaleDuPerso:
         M_Full_GetSetParam_Float(p_stValue, xValue);
         return p_stTree;
 
@@ -967,7 +967,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stGetNormalCollideVector(
 
     switch ( eFuncId )
     {
-    case 0xbe:
+    case eFunc_GetNormalCollideVector2:
         {
             long lWhichObstacle;
             M_EvalNextParameter(p_stValue);
@@ -1008,7 +1008,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stGetNormalCollideVector(
         return p_stTree;
         break;
 
-    case 0xbd:
+    case eFunc_GetNormalCollideVector:
         {
             unsigned long ulSurfState = DNM_M_ulReportGetSurfaceState(p_stDynamReport);
             if ( (ulSurfState & AI_C_WOT_ulMobile) == AI_C_WOT_ulMobile )
@@ -1072,13 +1072,13 @@ AI_tdstNodeInterpret *__cdecl fn_p_stCollideCommunicationFunc(
 
 	switch ( eFuncId )
 	{
-	case 0xcd:
+	case eFunc_GetColliderType:
 		if ( _hCollSet )
 			wIndex = fn_ucCollSetGetColliderType(_hCollSet);
 		M_Full_GetSetParam_Integer(p_stValue, wIndex);
 		break;
 
-	case 0xce:
+	case eFunc_GetColliderVector:
 		{
 
 			MTH3D_tdstVector *p_stDstVect = &M_GetSetParam_stVertexValue(p_stValue);
@@ -1094,7 +1094,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stCollideCommunicationFunc(
 		}
 		break;
 
-	case 0xcf:
+	case eFunc_GetColliderReal:
 		{
 			M_EvalNextParameter(p_stValue);
 			wIndex = M_GetSetParam_wValue(p_stValue);
@@ -1149,18 +1149,18 @@ AI_tdstNodeInterpret *__cdecl fn_p_st3DFunc(
 
 	switch ( eFuncId )
 	{
-	case 0xa2:
+	case eFunc_GetPersoZoomFactor:
 
 		lGlobalAxis = 0;
 		break;
 
-	case 0xd3:
-	case 0xd4:
+	case eFunc_GetModuleRelativePosition:
+	case eFunc_GetModuleZoomFactor:
 
 		lGlobalAxis = 0;
 
-	case 0xd2:
-	case 0xd5:
+	case eFunc_GetModuleAbsolutePosition:
+	case eFunc_GetModuleSighting:
 		{
 		  HIE_tdstSuperObject *hChannelSuperObject;
 
@@ -1182,7 +1182,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_st3DFunc(
 				hNewSuperObjPerso = hChannelSuperObject;
 			}
 
-			if ( eFuncId == 0xd5 )
+			if ( eFuncId == eFunc_GetModuleSighting )
 			{
 				M_EvalNextParameter(p_stValue);
 				lGlobalAxis = M_GetSetParam_lValue(p_stValue);
@@ -1190,8 +1190,8 @@ AI_tdstNodeInterpret *__cdecl fn_p_st3DFunc(
 
 		}
 
-	case 0xa5:
-	case 0xa4:
+	case eFunc_GetPersoBanking:
+	case eFunc_GetPersoHorizon:
 
 		break;
 
@@ -1205,7 +1205,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_st3DFunc(
 
   switch ( eFuncId )
   {
-	case 0xa5:
+	case eFunc_GetPersoBanking:
 		{
 			MTH3D_tdstVector stV1, stV2;
 
@@ -1227,7 +1227,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_st3DFunc(
 		}
 		break;
 
-	case 0xa4:
+	case eFunc_GetPersoHorizon:
 		{
 			MTH3D_tdstVector stV2, stV3;
 
@@ -1235,7 +1235,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_st3DFunc(
 		}
 		break;
 
-	case 0xd5:
+	case eFunc_GetModuleSighting:
 		{
 			MTH3D_tdstVector stV1, stV3;
 			POS_fn_vGetRotationMatrix(hObjectMatrix, &stV1, &stDstVector, &stV3);
@@ -1244,8 +1244,8 @@ AI_tdstNodeInterpret *__cdecl fn_p_st3DFunc(
 		}
 		break;
 
-	case 0xd4:
-	case 0xa2:
+	case eFunc_GetModuleZoomFactor:
+	case eFunc_GetPersoZoomFactor:
 		{
 			MTH3D_tdstVector stV1, stV2, stV3;
 
@@ -1255,8 +1255,8 @@ AI_tdstNodeInterpret *__cdecl fn_p_st3DFunc(
 		}
 		break;
 
-  case 0xd3:
-  case 0xd2:
+  case eFunc_GetModuleRelativePosition:
+  case eFunc_GetModuleAbsolutePosition:
 
     POS_fn_vGetTranslationVector(hObjectMatrix, &stDstVector);
 		break;
@@ -1439,7 +1439,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stGetCollidePoint(
 
     switch ( eFuncId )
     {
-    case 0xc4:
+    case eFunc_GetCollideMaterialType:
         {
             unsigned long ulSurfState = DNM_M_ulReportGetSurfaceState(p_stDynamReport);
             if ( (ulSurfState & C_WOT_ulMobile) == C_WOT_ulMobile )
@@ -1480,7 +1480,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stGetCollidePoint(
         return p_stTree;
         break;
 
-    case 0xc5:
+    case eFunc_GetCollideMaterialType2:
         {
             long lWhichObstacle;
             M_EvalNextParameter(p_stValue);
@@ -1521,7 +1521,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stGetCollidePoint(
         return p_stTree;
         break;
 
-    case 0xc0:
+    case eFunc_GetCollidePoint2:
         {
             MTH3D_tdstVector stNullVector = { MTH_C_ZERO, MTH_C_ZERO, MTH_C_ZERO };
             long lWhichObstacle;
@@ -1563,7 +1563,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stGetCollidePoint(
         return p_stTree;
         break;
 
-    case 0xc1:
+    case eFunc_GetHandsCollidePoint:
         {
             MTH3D_tdstVector *p_stCollidePoint = &M_GetSetParam_stVertexValue(p_stValue);
             DNM_tdstObstacle *p_stObstacle = DNM_M_p_stReportGetGround(p_stDynamReport);
@@ -1582,7 +1582,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stGetCollidePoint(
         return (p_stTree);
         break;
 
-    case 0xbf:
+    case eFunc_GetCollidePoint:
         {
             DNM_tdstObstacle *p_stObstacle = DNM_M_p_stReportGetObstacle(p_stDynamReport);
             M_Full_GetSetParam_p_stVertex(p_stValue, DNM_M_p_stObstacleGetContact(p_stObstacle));
@@ -1590,7 +1590,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stGetCollidePoint(
         return (p_stTree);
         break;
 
-    case 0xc3:
+    case eFunc_GetCollideRate2:
         {
             long lWhichObstacle;
             M_EvalNextParameter(p_stValue);
@@ -1632,7 +1632,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stGetCollidePoint(
         break;
 
 #ifndef _AI_EXCLUDE_NEVER_USED_
-    case 0xc2:
+    case eFunc_GetCollideRate:
         {
             DNM_tdstObstacle *p_stObstacle = DNM_M_p_stReportGetObstacle(p_stDynamReport);
             M_Full_GetSetParam_Float(p_stValue, MTH_C_ONE);
@@ -1659,7 +1659,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stGetLastCollisionActor(
     HIE_tdstSuperObject *p_SuperObjCollidedActor = NULL;
     AI_tdstGetSetParam   stParam;
 
-    if (eFuncId == 0xd0)
+    if (eFuncId == eFunc_GetLastCollisionActor)
     {
 
         M_EvalNextParameter(&stParam);
@@ -1720,15 +1720,15 @@ AI_tdstNodeInterpret *__cdecl fn_p_stGetCollision(
 
 	switch (eFuncId)
 	{
-		case 0xc6:
+		case eFunc_GetCollisionPoint:
 		M_Full_GetSetParam_p_stVertex(p_stValue,&AI_g_stCollideResultPoint);
 		break;
 
-		case 0xc7:
+		case eFunc_GetCollisionVector:
 		M_Full_GetSetParam_p_stVertex(p_stValue,&AI_g_stCollideResultVector);
 		break;
 
-		case 0xc8:
+		case eFunc_GetCollisionPerso:
 		M_Full_GetSetParam_Perso(p_stValue,AI_g_hSuperObjectHit);
 		break;
 
@@ -1862,7 +1862,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stVectorAndAngle(
 
     switch (eFuncId)
     {
-    case 0xBA:
+    case eFunc_VectorAngle:
         if (bASourceVectorIsNull)
         {
             p_stTree = (AI_tdstNodeInterpret *)AI_M_pfn_fn_p_stSkipThisArgument(p_stTree);
@@ -1886,7 +1886,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stVectorAndAngle(
         }
         break;
 
-    case 0xBB:
+    case eFunc_VectorCos:
         if (bASourceVectorIsNull)
         {
             xResult = 1.0f;
@@ -1900,7 +1900,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stVectorAndAngle(
         }
         break;
 
-    case 0xBC:
+    case eFunc_VectorSin:
         if (bASourceVectorIsNull)
         {
             xResult  = 0.0f;
@@ -1958,7 +1958,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetMechanicParameter(
 
     switch (eFuncId)
     {
-    case 0xdd :
+    case eFunc_GetMechanicGravityFactor:
         {
             MTH_tdxReal xGravity = DNM_M_xDynamicsGetGravityFactor (pstDynamic);
             M_Full_GetSetParam_Float ( p_stValue, xGravity );
@@ -1966,7 +1966,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetMechanicParameter(
         return (p_stTree);
         break;
 
-    case 0xde :
+    case eFunc_GetMechanicSlide:
         {
             MTH_tdxReal xSlide = DNM_M_xDynamicsGetSlide (pstDynamic);
             M_Full_GetSetParam_Float ( p_stValue, xSlide );
@@ -1974,7 +1974,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetMechanicParameter(
         return (p_stTree);
         break;
 
-    case 0xdf :
+    case eFunc_GetMechanicRebound:
         {
             MTH_tdxReal xRebound = DNM_M_xDynamicsGetRebound (pstDynamic);
             M_Full_GetSetParam_Float ( p_stValue, xRebound );
@@ -1982,7 +1982,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetMechanicParameter(
         return (p_stTree);
         break;
 
-    case 0xe0 :
+    case eFunc_GetMechanicSlopeLimit:
         {
             MTH_tdxReal xSlopeLimit = MTH_M_xTan (MTH_M_xDegToRad (DNM_M_xDynamicsGetSlopeLimit (pstDynamic)));
             M_Full_GetSetParam_Float ( p_stValue, xSlopeLimit );
@@ -1990,7 +1990,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetMechanicParameter(
         return (p_stTree);
         break;
 
-    case 0xe1 :
+    case eFunc_GetMechanicInertiaX:
         {
             MTH_tdxReal xInertiaX = DNM_M_xDynamicsGetInertiaFactorX (pstDynamic);
             M_Full_GetSetParam_Float ( p_stValue, xInertiaX );
@@ -1998,7 +1998,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetMechanicParameter(
         return (p_stTree);
         break;
 
-    case 0xe2 :
+    case eFunc_GetMechanicInertiaY:
         {
             MTH_tdxReal xInertiaY = DNM_M_xDynamicsGetInertiaFactorY (pstDynamic);
             M_Full_GetSetParam_Float ( p_stValue, xInertiaY );
@@ -2006,7 +2006,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetMechanicParameter(
         return (p_stTree);
         break;
 
-    case 0xe3 :
+    case eFunc_GetMechanicInertiaZ:
         {
             MTH_tdxReal xInertiaZ = DNM_M_xDynamicsGetInertiaFactorZ (pstDynamic);
             M_Full_GetSetParam_Float ( p_stValue, xInertiaZ );
@@ -2014,7 +2014,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetMechanicParameter(
         return (p_stTree);
         break;
 
-    case 0xe4 :
+    case eFunc_GetMechanicTiltIntensity:
         {
             MTH_tdxReal xTiltIntensity = DNM_M_xDynamicsGetTiltIntensity (pstDynamic);
             M_Full_GetSetParam_Float ( p_stValue, xTiltIntensity );
@@ -2022,7 +2022,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetMechanicParameter(
         return (p_stTree);
         break;
 
-    case 0xe5 :
+    case eFunc_GetMechanicTiltInertia:
         {
             MTH_tdxReal xTiltInertia = DNM_M_xDynamicsGetTiltInertia (pstDynamic);
             M_Full_GetSetParam_Float ( p_stValue, xTiltInertia );
@@ -2030,7 +2030,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetMechanicParameter(
         return (p_stTree);
         break;
 
-    case 0xe6 :
+    case eFunc_GetMechanicTiltOrigin:
         {
             MTH_tdxReal xTiltOrigin = DNM_M_xDynamicsGetTiltOrigin (pstDynamic);
             M_Full_GetSetParam_Float ( p_stValue, xTiltOrigin );
@@ -2038,7 +2038,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetMechanicParameter(
         return (p_stTree);
         break;
 
-    case 0xe7 :
+    case eFunc_GetMechanicMaxSpeed:
         {
             MTH3D_tdstVector stSpeedLimit;
             MTH3D_M_vCopyVector ( &stSpeedLimit, DNM_M_pDynamicsGetMaxSpeed (pstDynamic) );
@@ -2047,7 +2047,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetMechanicParameter(
         return (p_stTree);
         break;
 
-    case 0xe8 :
+    case eFunc_GetMechanicStreamPriority:
         {
             MTH_tdxReal xStreamPriority = DNM_M_xDynamicsGetStreamPriority (pstDynamic);
             M_Full_GetSetParam_Float ( p_stValue, xStreamPriority );
@@ -2055,7 +2055,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetMechanicParameter(
         return (p_stTree);
         break;
 
-    case 0xe9 :
+    case eFunc_GetMechanicStreamSpeed:
         {
             MTH3D_tdstVector stStreamSpeed;
             MTH3D_M_vCopyVector ( &stStreamSpeed, DNM_M_pDynamicsGetStreamSpeed (pstDynamic) );
@@ -2064,7 +2064,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetMechanicParameter(
         return (p_stTree);
         break;
 
-    case 0xea :
+    case eFunc_GetMechanicStreamFactor:
         {
             MTH_tdxReal xStreamFactor = DNM_M_xDynamicsGetStreamFactor (pstDynamic);
             M_Full_GetSetParam_Float ( p_stValue, xStreamFactor );
@@ -2072,7 +2072,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetMechanicParameter(
         return (p_stTree);
         break;
 
-    case 0xeb :
+    case eFunc_GetSlideFactorX:
         {
             MTH_tdxReal xSlideFactorX = DNM_M_xDynamicsGetSlideFactorX (pstDynamic);
             M_Full_GetSetParam_Float ( p_stValue, xSlideFactorX );
@@ -2080,7 +2080,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetMechanicParameter(
         return (p_stTree);
         break;
 
-    case 0xec :
+    case eFunc_GetSlideFactorY:
         {
             MTH_tdxReal xSlideFactorY = DNM_M_xDynamicsGetSlideFactorY (pstDynamic);
             M_Full_GetSetParam_Float ( p_stValue, xSlideFactorY );
@@ -2088,7 +2088,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetMechanicParameter(
         return (p_stTree);
         break;
 
-    case 0xed :
+    case eFunc_GetSlideFactorZ:
         {
             MTH_tdxReal xSlideFactorZ = DNM_M_xDynamicsGetSlideFactorZ (pstDynamic);
             M_Full_GetSetParam_Float ( p_stValue, xSlideFactorZ );
@@ -2096,7 +2096,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetMechanicParameter(
         return (p_stTree);
         break;
 
-    case 0xef :
+    case eFunc_GetSpeedAnim:
         M_Full_GetSetParam_p_stVertex (p_stValue,DNM_M_p_stDynamicsGetSpeedAnim (pstDynamic));
         return (p_stTree);
         break;
@@ -2132,7 +2132,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetHierarchyLink(
 
     switch (eFuncId)
     {
-    case 0xf0 :
+    case eFunc_HierGetFather:
 
         hFather = hNewSuperObjPerso;
         do
@@ -2175,22 +2175,22 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetPriviligedActivationZdx(
 
     switch (eFuncId)
     {
-    case 0xf1:
+    case eFunc_GetActivationZDD:
         ePrivilege = CS_fn_eGetPrivilegedActivationZone(C_ucTypeZdd, hCollSet, (unsigned short)lZoneNumber);
         M_Full_GetSetParam_Integer(p_stValue, (unsigned short)ePrivilege);
         break;
 
-    case 0xf2:
+    case eFunc_GetActivationZDM:
         ePrivilege = CS_fn_eGetPrivilegedActivationZone(C_ucTypeZdm, hCollSet, (unsigned short)lZoneNumber);
         M_Full_GetSetParam_Integer(p_stValue, (unsigned short)ePrivilege);
         break;
 
-    case 0xf3:
+    case eFunc_GetActivationZDE:
         ePrivilege = CS_fn_eGetPrivilegedActivationZone(C_ucTypeZde, hCollSet, (unsigned short)lZoneNumber);
         M_Full_GetSetParam_Integer(p_stValue, (unsigned short)ePrivilege);
         break;
 
-    case 0xf4:
+    case eFunc_GetActivationZDR:
         ePrivilege = CS_fn_eGetPrivilegedActivationZone(C_ucTypeZdr, hCollSet, (unsigned short)lZoneNumber);
         M_Full_GetSetParam_Integer(p_stValue, (unsigned short)ePrivilege);
         break;
@@ -2214,19 +2214,19 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetComputationFrequency(
 
     switch( eFuncId )
     {
-    case 0xf6:
+    case eFunc_GetBrainFrequency:
         ucFrequency = AI_F1_uc3dDataGetBrainComputationFrequency( M_GetMSHandle(hPerso,3dData) );
         M_GetSetParam_ucValue(p_stValue) = ucFrequency;
         M_GetSetParam_Type	 (p_stValue) = E_vt_0To255;
         break;
 
-    case 0xf5:
+    case eFunc_GetCollisionFrequency:
         ucFrequency = fn_ucCollSetGetCollComputeFrequency( M_GetMSHandle(hPerso,CollSet) );
         M_GetSetParam_ucValue(p_stValue) = ucFrequency;
         M_GetSetParam_Type	 (p_stValue) = E_vt_0To255;
         break;
 
-    case 0xf7:
+    case eFunc_GetLightFrequency:
         ucFrequency = AI_F1_uc3dDataGetLightComputationFrequency( M_GetMSHandle(hPerso,3dData) );
         M_GetSetParam_ucValue(p_stValue) = ucFrequency;
         M_GetSetParam_Type	 (p_stValue) = E_vt_0To255;
@@ -2356,7 +2356,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetBooleanInArray(
 
     switch (eFuncId)
     {
-    case 0xf8:
+    case eFunc_GetBooleanInArray:
         {
             if (AI_M_pfn_fn_ucGetDsgVar(ucArrayId, (unsigned char)ulIndexFirstLong, p_stMind, p_stValue)
                 == AI_GBA_C_VALID_GET)
@@ -2367,7 +2367,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_GetBooleanInArray(
             }
             break;
         }
-    case 0xf9:
+    case eFunc_GetNumberOfBooleanInArray:
         {
             unsigned long ulLastIndex;
             unsigned long ulIndexLastLong;
@@ -2487,11 +2487,11 @@ AI_tdstNodeInterpret *__cdecl fn_p_stOptionRecupererFunc(
 
     switch (eFuncId)
     {
-    case 0x100:
+    case eFunc_GetMusicVolume:
         lValue = SND_fn_lGetVolumeLineSound(AI_OPT_p_lSoundVolumeLineMusic);
         break;
 
-    case 0x101:
+    case eFunc_GetSfxVolume:
         lValue = SND_fn_lGetVolumeLineSound(AI_OPT_p_lSoundVolumeLineSound);
         break;
 
@@ -2620,11 +2620,11 @@ AI_tdstNodeInterpret *__cdecl fn_p_stGetMSSoundValues(
     {
         switch (eFuncId)
         {
-        case 0x10c:
+        case eFunc_GetSaturationDistance:
             xSndValue = fn_xMSSoundGetSaturationDistance(hMSSound);
             ulValue = M_RealToIntSnd(xSndValue);
             break;
-        case 0x10d:
+        case eFunc_GetBackgroundDistance:
             xSndValue = fn_xMSSoundGetBackGroundDistance(hMSSound);
             ulValue = M_RealToIntSnd(xSndValue);
             break;
@@ -2655,13 +2655,13 @@ AI_tdstNodeInterpret *__cdecl fn_p_stGetStdGameLimit(
     {
         switch (eFuncId)
         {
-        case 0x10e:
+        case eFunc_GetTooFarLimit:
             ulValue = fn_ucStandardGameGetTooFarLimit(hStdGame);
             break;
-        case 0x10f:
+        case eFunc_GetTransparencyZoneMin:
             ulValue = fn_ucStandardGameGetTransparencyZoneMin(hStdGame);
             break;
-        case 0x110:
+        case eFunc_GetTransparencyZoneMax:
             ulValue = fn_ucStandardGameGetTransparencyZoneMax(hStdGame);
             break;
         default:
