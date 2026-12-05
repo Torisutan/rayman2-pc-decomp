@@ -224,17 +224,17 @@
 
 	M_DEFINE_PROCEDURE(eProc_ReadAnalogJoystick                     ,"PAD_LitJoyAnalogiqueModeMario"			    ,"PAD_ReadAnalogJoystickMarioMode"          ,"PAD_ReadAnalogJoystickMarioMode"      ,fn_p_stReadAnalogJoystickMario, USE_4_REALS_PARAM USE_CONSTANT_PARAM USE_2_BOOLEANS_PARAM,  ULTRA_ABLE   )
 	M_DEFINE_PROCEDURE(eProc_SetAnalogJoystickAxes                  ,"PAD_JoyAnalogiqueFixeAxes"			        ,"PAD_InitAnalogJoystickAxes"               ,"PAD_InitAnalogJoystickAxes"           ,fn_p_stSetAnalogJoystickAxes, USE_BUTTON_PARAM USE_BUTTON_PARAM ,  NOT_ULTRA_ABLE   )
+
+#if 0
 	M_DEFINE_PROCEDURE(eProc_SetPadReadingDsgvars                   ,"PAD_FixeVariablesDeLecture"			        ,"PAD_SetPadReadingDsgvars"                 ,"Proc_SetPadReadingDsgvars"            ,fn_p_stSetAnalogJoystickAxes, USE_ADDR_VECTOR_PARAM USE_ADDR_LONG_PARAM USE_ADDR_LONG_PARAM USE_ADDR_REAL_PARAM USE_ADDR_REAL_PARAM USE_ADDR_REAL_PARAM USE_ADDR_LONG_PARAM,  NOT_ULTRA_ABLE   )
+#endif
 #if !defined(U64) && !defined(NITRO)
 	NU_M_DEFINE_PROCEDURE(eProc_CancelKeyboardInertia			        ,"PAD_AnnuleInertieClavier"						,"PAD_CancelKeyboardInertia"                 ,"Proc_CancelKeyboardInertia"			,fn_p_stSetAnalogJoystickAxes, USE_NO_PARAM	,  NOT_ULTRA_ABLE   )
 #else
 	NU_M_DEFINE_PROCEDURE(eProc_CancelKeyboardInertia			        ,"PAD_AnnuleInertieClavier"						,"PAD_CancelKeyboardInertia"                 ,"Proc_CancelKeyboardInertia"			,fn_p_stDummy, USE_NO_PARAM	,  NOT_ULTRA_ABLE   )
 #endif
 	NU_M_DEFINE_PROCEDURE(eProc_GetPadCalibration						,"PAD_LitCalibration"							,"PAD_GetPadCalibration"					,"Proc_GetPadCalibration"				,fn_p_stSetAnalogJoystickAxes, USE_ADDR_LONG_PARAM USE_ADDR_LONG_PARAM,  NOT_ULTRA_ABLE   )
-
-#if 0
 	M_DEFINE_PROCEDURE(eProc_SetPadCalibration						,"PAD_ChangeCalibration"						,"PAD_SetPadCalibration"					,"Proc_SetPadCalibration"				,fn_p_stSetAnalogJoystickAxes, USE_CONSTANT_PARAM USE_CONSTANT_PARAM,  NOT_ULTRA_ABLE   )
-#endif
 
 	M_DEFINE_PROCEDURE(eProc_SetBooleanInArray				        ,"ACT_FixeBooleenDansTableau"			        ,"ACT_SetBooleanInArray"                    ,"ACT_SetBooleanInArray"                ,fn_p_stSetBooleanInArray,	USE_ADDR_ARRAY_PARAM USE_CONSTANT_PARAM USE_BOOLEAN_PARAM	,  NOT_ULTRA_ABLE   )
 
