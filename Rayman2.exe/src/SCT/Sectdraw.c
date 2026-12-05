@@ -13,8 +13,6 @@
 
 #define GEO_C_lCullingOut_PC 0x00
 
-extern void __cdecl GLI_vAddLightToViewport(void *p_stVpt, void *p_stLight);     /* 0x00426B80 */
-
 /* 0x0044ADC0 */
 void SECT_fn_vSendDynamicLightsOfASector(
 	void	*_p_stVpt,
@@ -212,9 +210,7 @@ long SCT_fn_lSendSectorToViewportStatic(void *_p_stAbsolutePositionOfCamera, voi
 
 /* 0x0044B1B0 */
 extern unsigned char GAM_g_bInGameMenu;
-extern void __cdecl GLI_vResetTableOfActiveLightsForChar(char _cValue);
 extern void __cdecl GLI_vPopLightsInViewport(void *p_stVpt, long lNbLights);
-extern void __cdecl GLI_vClearListOfLightInViewport(void *p_stVpt);
 extern void __cdecl GEO_vSetZFar(float xZ);
 extern void __cdecl GEO_vSetZFarTransparencyZone(float xZ);
 extern float __cdecl fn_xGetSectorZFar(void *_hSprObjSector);

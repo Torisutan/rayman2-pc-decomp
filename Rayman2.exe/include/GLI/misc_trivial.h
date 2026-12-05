@@ -37,7 +37,5 @@ struct GLD_tdstViewportAttributes_;
 struct GLI_tdstLight_;
 extern struct GLI_tdstLight_ *GLI_gs_aDEF_p_CurrentListOfLight[C_lMaxLightInViewport];
 #define gs_CurrentNumberOfLightInViewport g_lActiveLightCount
-void __cdecl GLI_vAddLightToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt,
-                                     struct GLI_tdstLight_ *p_stLight);  /* 0x00426B80 */
-void __cdecl GLI_vResetTableOfActiveLightsForChar(char _cValue);          /* 0x00426A50 */
+
 void __cdecl GLI_vSetLightActivityForChar(int iNum, unsigned char ucState); /* 0x00426A70 */

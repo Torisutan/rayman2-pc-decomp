@@ -317,9 +317,6 @@ AI_tdstNodeInterpret *__cdecl fn_p_stVisualGameMaterialProcedure( HIE_tdstSuperO
 extern int  __cdecl GLI_lGetVisualSetNumbertOfLOD(void *p);
 extern void __cdecl GLI_vGetVisualSetLOD(void *hVisualSet, long lNumberOfLodToGet,
                                          float *p_xThreshold, GEO_tdstGeometricObject **h_stObject);
-extern void __cdecl GLI_vClearListOfLightInViewport(void *p_stVpt);
-extern void __cdecl GLI_vAddLightToViewport(void *p_stVpt, void *p_stLight);
-extern void __cdecl GLI_vResetTableOfActiveLightsForChar(char _cValue);
 extern void __cdecl fn_vGetFieldTypeVector(void);          /* 0x00403290 */
 extern void *__cdecl ISI_PC_fn_hCreateRLI(short xNbLOD);
 extern void *__cdecl ISI_PC_fn_d_stCreateVertexColorsOfLOD(void *hRLI, short xLOD, long lNbVertices);

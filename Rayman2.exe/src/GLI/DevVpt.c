@@ -594,22 +594,23 @@ long __cdecl GLD_bWriteToViewportFinished2D(GLD_tdhDevice hNotUsed,
     return TRUE;
 }
 
-void __cdecl GLD_vSetFrameSynchro(const char *szKey, const char *szValue, const char *szPercent)
+#include "GLD/GLD_Pu1.h"
+void GLD_vSetFrameSynchro(char * szOnOff,char * szNbTrame,char * szPctLowLimit)
 {
     int iValue;
 
-    if (_stricmp(szKey, "OFF") == 0) {
-        GLD_PC_g_ucOptionIndex = 0xFF;
+    if (_stricmp(szOnOff, "OFF") == 0) {
+        GLD_PC_g_ucOptionIndex = C_NoSynchro;
     }
     else {
-        if (_stricmp(szKey, "ON") == 0) {
-            iValue = atoi(szValue);
-            if (iValue >= 0 && iValue <= 7) {
+        if (_stricmp(szOnOff, "ON") == 0) {
+            iValue = atoi(szNbTrame);
+            if (iValue >= C_AutoSynchro && iValue <= C_MaxFrameSynchro) {
                 GLD_PC_g_ucOptionIndex = (unsigned char)iValue;
             }
         }
     }
-    iValue = atoi(szPercent);
+    iValue = atoi(szPctLowLimit);
     if (iValue >= 0 && iValue <= 0x64) {
         GLD_PC_g_ucOptionPercent = (unsigned char)iValue;
     }

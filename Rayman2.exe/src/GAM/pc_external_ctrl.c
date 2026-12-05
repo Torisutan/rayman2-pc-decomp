@@ -122,7 +122,7 @@ extern void __cdecl GLI_FatalExitOrSleep(void);   /* 0x004011C0 */
 void __cdecl GAM_PC_fn_vLoadExternalCtrlSoundBanks(void);
 
 #include "GAM/GamOpt.h"
-void __cdecl GLD_vSetFrameSynchro(const char *szKey, const char *szValue, const char *szPercent); /* 0x00420D20 */
+#include "GLD/GLD_Pu1.h"
 void __cdecl GLI_PC_fn_vOpenFileWithCdFallback(char *path);            /* 0x0045ECC0 */
 #include "GLI/Texture.h"
 void __cdecl IPT_PC_fn_vCreateMouseDevice(long _lParam);               /* 0x0042E040 */

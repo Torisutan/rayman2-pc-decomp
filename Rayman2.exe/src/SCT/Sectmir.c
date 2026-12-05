@@ -16,7 +16,6 @@ extern void  __cdecl SECT_fn_vSendFogToViewport(unsigned long ulVptUnused, char 
 extern void  __cdecl GLI_vSetTextureDontAcceptFog(void);
 extern void  __cdecl GLI_xClearViewingList(void);
 extern void  __cdecl GLI_xSendListToViewport(unsigned long arg);
-extern void  __cdecl GLI_vClearListOfLightInViewport(void *p_stVpt);
 extern void  __cdecl GLI_vCopyCamera(unsigned long *p_dst, unsigned long *p_src);
 extern void  __cdecl FUN_00423990(unsigned long arg1_unused, void *p_vec3, float xScalar);
 extern void  __cdecl FUN_004239c0(void);

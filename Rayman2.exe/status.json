@@ -1656,7 +1656,7 @@
 "name": "fn_vTreatDynamicHierarchyOfPlatForms",
 "src": "src/GAM/GameEng.c",
 "len": 379,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040AB90",
@@ -7641,7 +7641,7 @@
 "name": "GLI_PC_fn_vDrawSpriteQuadsOfElement",
 "src": "src/GLI/Object.c",
 "len": 70,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0042AA30",
