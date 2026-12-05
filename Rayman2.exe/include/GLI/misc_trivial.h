@@ -4,11 +4,10 @@
 void          __cdecl FUN_00421820(void);
 void          __cdecl GLI_PC_fn_vBeginScene(unsigned short hDevice); /* 0x420b00 */
 void          __cdecl GLI_PC_fn_vEndScene(unsigned short hDevice);   /* 0x420b10 */
-void          __cdecl FUN_00421860(unsigned int arg);
+void          __cdecl FUN_00421860(unsigned char ucChannel);
 int           __cdecl GLI_fn_cWindowedModeIsOptimized(void);   /* 0x422020 */
 void          __cdecl GLI_fn_vOptimizedWindowedMode(void);     /* 0x422030 */
 void          __cdecl GLI_fn_vNonOptimizedWindowedMode(void);  /* 0x422040 */
-void          __cdecl GLI_fn_vCloseBigFileTextures(void);
 void          __cdecl FUN_00428da0(int base, short *p, int idx, int arg4);
 void          __cdecl GLI_vSetLensFlareRef(void *p_vRef);      /* 0x00428DD0 */
 

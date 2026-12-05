@@ -102,8 +102,7 @@ extern void __cdecl GAM_fn_lSaveBlockEventSlotMemory(void *, unsigned long);
 #include "MOR/MOR.h"
 #include "MGT/MGTProto.h"
 
-/* 0x4077D0 */
-extern void __cdecl GEO_xSelectMemoryChannel(unsigned int uiMode);
+#include "GEO/GeoMem.h"
 
 /* 0x00509E74 */
 extern struct IPT_tdstInput_ IPT_g_hInputStructure;
@@ -157,10 +156,8 @@ void __cdecl GAM_fn_vEngine(void);
 extern void __cdecl fn_vRemoveAllMicros(void);
 extern void __cdecl GAM_PC_fn_vFreeLevelMemoryUseFix(void);
 
-extern void __cdecl GLI_PC_fn_vUnloadTexturesOfKey(unsigned long ulKey);
-extern void __cdecl GEO_xDeleteMemoryChannel(unsigned long ulChannel);
+extern void __cdecl GLI_PC_fn_vUnloadTexturesOfKey(unsigned char ucChannel);
 #include "MMG/CpaMmg.h"
-extern void __cdecl GEO_xSelectMemoryChannel(unsigned int uiMode);
 
 /* 0x00440AE0 */
 extern void __cdecl MGT_PC_fn_vDestroyModifiedObject(short sModuleIdx);

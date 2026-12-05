@@ -48,7 +48,7 @@ extern void __cdecl GLI_fnv_SetDriverName(const char *name);
 extern void __cdecl GLI_fnv_SetDeviceName(const char *name);
 extern void __cdecl GLI_fnv_SetModeByString(char *value);
 extern void __cdecl GLI_PC_fn_vParseTexturesMemIni(char *value);
-extern void __cdecl FUN_00424fe0(unsigned int arg);
+extern void __cdecl FUN_00424fe0(unsigned char ucChannel);
 
 #include "GEO/GeoMem.h"
 #include "IPT/IPT_Main.h"
@@ -60,7 +60,7 @@ extern void __cdecl FUN_00424fe0(unsigned int arg);
 extern unsigned char FIL_PC_g_ucInitMarker;
 
 /* 0x0041bc60 */
-extern void __cdecl FUN_00421860(unsigned int arg);
+extern void __cdecl FUN_00421860(unsigned char ucChannel);
 
 #include "SND/sndtype.h"
 #include "SND/sndfile.h"
@@ -113,8 +113,7 @@ void __cdecl GAM_PC_fn_vLoadExternalCtrlSoundBanks(void);
 #include "GAM/GamOpt.h"
 void __cdecl GLD_vSetFrameSynchro(const char *szKey, const char *szValue, const char *szPercent); /* 0x00420D20 */
 void __cdecl GLI_PC_fn_vOpenFileWithCdFallback(char *path);            /* 0x0045ECC0 */
-void __cdecl GLI_fn_vCloseBigFileTextures(void);                         /* 0x004251B0 */
-void __cdecl GLI_fn_vOpenBigFileTextures(char *p_szArchivePath);       /* 0x004250D0 */
+#include "GLI/Texture.h"
 void __cdecl IPT_PC_fn_vCreateMouseDevice(long _lParam);               /* 0x0042E040 */
 
 #include "INO/INO.h"
@@ -159,8 +158,6 @@ void FUN_00405a30(void);
 void __cdecl GAM_PC_fn_vProcessExternalCtrlCmds(short nCount);
 
 void __cdecl FUN_0044f500(unsigned char ucValue);
-
-void __cdecl GEO_xSelectMemoryChannel(unsigned int uiMode);
 
 void __cdecl FUN_00414e70(float xRate);
 

@@ -552,14 +552,11 @@ void __cdecl fn_vInitAllObjectTree(int eObjIniType, HIE_tdstSuperObject *p_stSup
     }
 }
 
-extern void __cdecl GLI_PC_fn_vUnloadTexturesOfKey(unsigned long ulKey);
+extern void __cdecl GLI_PC_fn_vUnloadTexturesOfKey(unsigned char ucChannel);
 #include "MMG/CpaMmg.h"
 #include "MMG/MMG_globals.h"
-extern void __cdecl GEO_xDeleteMemoryChannel(unsigned long ulChannel);
+#include "GEO/GeoMem.h"
 #include "AI/AI_Proto.h"
-
-/* 0x4077D0 */
-extern void __cdecl GEO_xSelectMemoryChannel(unsigned int uiMode);
 
 #include "GAM/ZeMem.h"
 
