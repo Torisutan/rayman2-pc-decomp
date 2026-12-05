@@ -13,8 +13,6 @@
 /* 0x004FF764 */
 HIE_tdstSuperObject *g_hCharacterLauchingSoundEvents;
 
-extern void *__cdecl fn_hMSLightGetLightNodeInSector(void *_hMSLight);
-
 extern unsigned char __cdecl fn_bMSLightGetLocalLight(void *h_MSLight);       /* 0x416220 */
 extern unsigned char __cdecl fn_bMSLightGetOnlyLocalLight(void *h_MSLight);   /* 0x416240 */
 
@@ -278,8 +276,7 @@ void __cdecl fn_vInsertLightInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstS
         return;
     }
     SECT_fn_vIsolateCharListNode(fn_hMSLightGetLightNodeInSector(hMSLight));
-    SECT_fn_vAddTailDNMLightsListNode(hSector,
-        (SECT_tdxHandleOfElementLstDNMLights)fn_hMSLightGetLightNodeInSector(hMSLight));
+    SECT_fn_vAddTailDNMLightsListNode(hSector, fn_hMSLightGetLightNodeInSector(hMSLight));
 }
 
 void __cdecl fn_vRemoveObjectInSectorList(HIE_tdstSuperObject *hCharacter)

@@ -74,13 +74,9 @@ AI_tdstNodeInterpret *__cdecl fn_p_stAddHitPointsMax( HIE_tdstSuperObject *p_Sup
 AI_tdstNodeInterpret *__cdecl fn_p_stSubHitPointsMax( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject);
 
 /* 0x00470210 */
-extern void __cdecl fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum, char *szMsg);
-
 __declspec(dllimport) void *__stdcall ShellExecuteA(void *hWnd, const char *lpOperation, const char *lpFile,
                                                     const char *lpParameters, const char *lpDirectory, int nShowCmd);
 
-/* 0x0042DE20 */
-extern void __cdecl GMT_fn_vResetEntireMask(unsigned short *_p_xMask);
 #define AI_M_pfn_GMT_fn_vResetEntireMask             GMT_fn_vResetEntireMask
 
 #include "AI/AI_Struc.h"
@@ -115,7 +111,6 @@ extern AI_tdstProcedureEntry a_stProcedureTable[];   /* 0x004A43E0 */
 #define AI_M_pfn_MSMagnetSetNear           fn_vMSMagnetSetNear
 #define AI_M_pfn_MSMagnetSetDuration       fn_vMSMagnetSetDuration
 
-extern void __cdecl fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum, char *szMsg);
 #define AI_M_pfn_M_AIFatalError(uwError) \
     fn_vOnAIErm_M_UpdateLastError((unsigned short)(uwError), (char *)0)
 
@@ -145,10 +140,6 @@ extern void *__cdecl fn_hMSPrtSrcGetFootPath(void *h_MSPrtSrc);
 
 #define AI_C_ACTION_CHANGE_COMPORT            8
 
-extern ACP_tdxBool __cdecl PLA_fn_bSetNewState(HIE_tdstSuperObject *p_stSuperObject,
-                                               tdxHandleToState h_WantedState, ACP_tdxBool _bForce,
-                                               ACP_tdxBool _bHandleSkippedEventsIfRelevant,
-                                               ACP_tdxBool _bPcSkipTransition);  /* 0x0040FAA0 */
 #include "GAM/PlayAnim/PlayAnim.h"
 #include "DNM/DNM_types.h"
 #define AI_C_ACTION_ENGINE_STOP_RULE        2
@@ -233,15 +224,6 @@ static __inline void fn_v3dDataSetAnimMatrixHasChanged(MS_tdxHandleTo3dData h_3d
 
 #include "AI/GSParam.h"
 
-extern void *__cdecl fn_hMSLightGetLightNodeInSector(void *_hMSLight);   /* 0x00415FE0 */
-extern void  __cdecl SECT_fn_vIsolateCharListNode(void *_hNode);         /* 0x0044C070 */
-
-#define AI_M_pfn_SECT_fn_vAddTailDNMLightsListNode SECT_fn_vAddTailDNMLightsListNode
-
-#define AI_M_pfn_fn_vMSLightSetLocalLight fn_vMSLightSetLocalLight
-extern void __cdecl fn_vMSLightSetOnlyLocalLight(void *h, unsigned char bOnlyLocalLight);
-#define AI_M_pfn_fn_vMSLightSetOnlyLocalLight fn_vMSLightSetOnlyLocalLight
-
 static long AI_PAD_lCheat1Enable_storage;   /* 0x4A708C */
 static long AI_PAD_lCheat2Enable_storage;   /* 0x4A7088 */
 
@@ -288,17 +270,12 @@ static const unsigned long AI_SPO_x0_001565_bits = 0x3ACCCCCDu;
 #define AI_M_pfn_GEO_vSetRadiusOfIndexedCone GEO_vSetRadiusOfIndexedCone
 #define AI_ZDX_xDegToRad   AI_xDegToRad   /* 0x0049CBF0 */
 
-AI_tdstNodeInterpret *__cdecl fn_p_stCustomBitsProc( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree);
-
 #include "AI/AI_Struc.h"
 #include "AI/DsgMem.h"
 #include "AI/List.h"
 #include "GAM/PlayAnim.h"
 #include "AI/CAM_Base.h"
 #include "HIE/HieSpObj.h"
-
-/* 0x00471020 */
-AI_tdstNodeInterpret *__cdecl fn_p_stVisualGameMaterialProcedure( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree);
 
 #define AI_M_pfn_GLI_xSetMaterialTextureDecalage GLI_xSetMaterialTextureDecalage
 
@@ -354,12 +331,7 @@ extern float MEC_g_xWalkCoeff;   /* 0x004B72C8 */
 
 #define AI_M_pfn_MEC_vForcePlatformLink MEC_fn_vForcePlatformLink
 
-AI_tdstNodeInterpret *__cdecl fn_p_PlatformLink( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree);
-
 #define AI_M_pfn_fn_hGetGeometricZdxOfTypeAtIndex fn_hGetGeometricZdxOfTypeAtIndex
-
-extern void __cdecl CS_fn_vSetPrivilegedActivationZone(
-    unsigned char ucZoneType, void *hCollSet, short wIndex, unsigned char ePrivilege);
 
 #define AI_M_pfn_fn_v3dDataSetBrainComputationFrequency fn_v3dDataSetBrainComputationFrequency
 #define AI_M_pfn_fn_v3dDataSetLightComputationFrequency fn_v3dDataSetLightComputationFrequency
@@ -377,9 +349,6 @@ extern void __cdecl GAM_fn_lSaveBlockEventSlotMemory(void *_p_stBlockEvent, unsi
 
 extern void __cdecl SND_pc_fn_vSetSoundFixedGlobal(double dValue);
 #define AI_M_pfn_PcSetSoundGlobal453850        SND_pc_fn_vSetSoundFixedGlobal
-
-/* 0x0046FE00 */
-extern long __cdecl GLI_fn_lRequestNewDisplayMode(long);
 
 #include "GLI/Brightness.h"
 
@@ -405,8 +374,6 @@ char  AI_PAD_cAnalogValueY_storage;         /* 0x4B9B60 */
 #define C_Pad_DefaultXMaxCalibration  50
 #define C_Pad_DefaultYMinCalibration  (-50)
 #define C_Pad_DefaultYMaxCalibration  50
-
-AI_tdstNodeInterpret *__cdecl AI_fn_p_stSetPcEngineFlags( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree);
 
 #define AI_PAD_lCheat1Enable     (AI_PAD_lCheat1Enable_storage)
 #define AI_PAD_lCheat2Enable     (AI_PAD_lCheat2Enable_storage)
@@ -5543,8 +5510,6 @@ AI_tdstNodeInterpret *__cdecl AI_fn_p_stPcSetSoundGlobal(
     AI_M_pfn_PcSetSoundGlobal453850((double)stParam.uParam.xValue);
     return p_stNext;
 }
-
-AI_tdstNodeInterpret *__cdecl MGT_fn_p_stActiveMagnet( HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree);
 
 /* 0x0046FF00 */
 AI_tdstNodeInterpret *__cdecl fn_p_stSetaturationAndBackgroundDistance(
