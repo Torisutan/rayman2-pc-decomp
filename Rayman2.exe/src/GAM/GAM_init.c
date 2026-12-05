@@ -131,10 +131,10 @@ extern long __cdecl SND_pc_fn_lGetTwicePlus25(void);                           /
 /* 0x00450480 */
 extern void __cdecl GAM_PC_fn_vCloseCdFallbackFile(void);
 
-/* 0x004507b0 */
-extern int __stdcall SND_fn_bStartLoadBanks(void);
-extern int __stdcall SND_fn_bInitBank(int _iBankNum);
-extern int __stdcall SND_fn_bEndLoadBanks(void);
+#include "SND/SND.h"
+#include "SND/sndres.h"
+#include "SND/sndevent.h"
+#include "SND/sndldbin.h"
 
 extern void *__cdecl GLI_PC_fn_p_vAlloc(unsigned long ulSize);                         /* 0x0045DC60 */
 

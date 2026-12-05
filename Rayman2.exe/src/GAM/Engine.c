@@ -79,7 +79,7 @@ extern void __cdecl GLI_PC_fn_vSetTexArchiveFileName(const char *name);
 /* 0x4543c0 */
 extern unsigned char fn_bLoadCurrentGameOptions(void);
 
-extern void __cdecl MTH_fn_vInit(void);
+#include "MTH/MTH_fopt.h"
 extern void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short, unsigned short, void *);
 extern void __cdecl GLI_PC_fn_vAllocOverlayBuffer(void);
 extern void __cdecl FUN_00407760(void);
