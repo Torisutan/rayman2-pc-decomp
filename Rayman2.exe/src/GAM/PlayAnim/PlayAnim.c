@@ -90,8 +90,7 @@ unsigned short *p_uwLastA3dGENERAL;
 /* 0x0040DF10 */
 extern unsigned long GAM_g_ulSkipStackAlloc;
 
-/* 0x00449C10 */
-extern long __cdecl RND_fn_lGetLongRandomValue(long _lIndexNumber, long _lMin, long _lMax);
+#include "RND/RND_Main.h"
 
 #pragma optimize("y", off)
 #pragma optimize("", on)

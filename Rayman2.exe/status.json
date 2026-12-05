@@ -2307,7 +2307,7 @@
 "name": "PLA_fn_vSetCurrFrame",
 "src": "src/GAM/PlayAnim/PlayAnim.c",
 "len": 277,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040FE50",
@@ -10364,7 +10364,7 @@
 "name": "PRT_fn_vGeneratePointParticle",
 "src": "src/PRT/PointPrt.c",
 "len": 670,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00446B80",
@@ -10377,7 +10377,7 @@
 "addr": "0x00446C40",
 "name": "PRT_fn_vGenerateSegmentParticle",
 "src": "src/PRT/SegmtPrt.c",
-"len": 803,
+"len": 816,
 "verdict": "MISMATCH"
 },
 {
@@ -10392,7 +10392,7 @@
 "name": "PRT_fn_vGenerateSpriteParticle",
 "src": "src/PRT/SprtPrt.c",
 "len": 771,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00447350",
@@ -18498,14 +18498,14 @@
 "name": "fn_lAddColor",
 "src": "src/AI/Function.c",
 "len": 200,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0047D6A0",
 "name": "fn_p_st_SPO_GetDrawFlag",
 "src": "src/AI/Function.c",
 "len": 106,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0047D710",

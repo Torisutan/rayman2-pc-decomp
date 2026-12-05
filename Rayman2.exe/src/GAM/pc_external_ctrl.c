@@ -61,22 +61,16 @@ extern void __cdecl FUN_00424fe0(unsigned int arg);
 
 extern void __cdecl GEO_xInitGEOError(void);         /* 0x0041BBE0 */
 #include "IPT/IPT_Main.h"
-extern void __cdecl RND_fn_vFirstInitRandom(void);   /* 0x00449A50 */
+#include "RND/RND_Main.h"
 extern void __cdecl fn_vFirstInitGameMemory(void);   /* 0x004077A0 */
 
-/* 0x00449f00 */
-extern void __cdecl SAI_fn_vFirstInit(void);
-extern void __cdecl SAI_fn_vSAIUseFixMemory(void);   /* 0x00449fe0 */
+#include "SAI/Sai_main.h"
 
 /* 0x004928d0 */
 extern unsigned char FIL_PC_g_ucInitMarker;
 
 /* 0x0041bc60 */
 extern void __cdecl FUN_00421860(unsigned int arg);
-
-/* 0x0044fa80 */
-extern void __cdecl RND_fn_vComputeRandomTable(void);
-extern void __cdecl RND_fn_vRemapRandomTable(void);
 
 /* 0x00501420 */
 static char GAM_PC_szDirTail[16];
@@ -89,9 +83,6 @@ unsigned char GAM_PC_g_ucLevelMemInitPasses = 2;
 void __cdecl GEO_xCreateMemoryChannel(unsigned char ucChannel, unsigned long ulSize);
 void __cdecl GLI_PC_fn_vInitGliBlock0(uint32_t ulSize);
 void __cdecl GLI_PC_fn_vInitGliBlock1(uint32_t ulSize);
-void __cdecl SAI_fn_vInitFixMemory(unsigned long _ulMemSize);
-void __cdecl SAI_fn_vInitLevelMemory(unsigned long _ulMemSize);
-void __cdecl SAI_fn_vSAIUseLevelMemory(void);
 void FON_fn_vFirstInitFONMemory(unsigned long _ulFontTextMemorySize);
 
 /* 0x0044f530 */

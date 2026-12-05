@@ -36,9 +36,6 @@ static const unsigned long TFMT_C_xEpsilon_bits  = 0x38D1B717u;
 /* 0x004FF940 */
 MTH_tdxReal TFMT_ga_fLetterSpacing[TFMT_MAX_WIDTHTABLEELMENT] ;
 
-/* 0x00449BE0 */
-extern void RDN_fn_vSetRandomSeed(unsigned long _lIndexNumber, long _lNewSeed);
-
 #define TFMT_RT_uwGetObjTableCount(h) ((short)fn_uwGetObjectTableNumberOfelements((void *)(h)))
 
 #define TFMT_RT_vCopyObjectBetweenTables(hTgt, hSrc, uwTgt, uwSrc) \
