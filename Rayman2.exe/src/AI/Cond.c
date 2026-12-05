@@ -635,10 +635,7 @@ extern unsigned short __cdecl fn_uwGetNbEngineFrameSinceLastMechEvent(HIE_tdstSu
 
 #define eCond_IsPersoActive  0x4c
 
-/* 0x410310 */
-extern long __cdecl PLA_fn_bTestIfEndOfAnim(HIE_tdstSuperObject *p_stSuperObject);
-extern long __cdecl PLA_fn_bTestCurrentAction(HIE_tdstSuperObject *p_stSuperObject,
-                                              void *h_FirstStateOfAction);
+#include "GAM/PlayAnim/PlayAnim.h"
 #define AI_M_pfn_PLA_fn_bTestIfEndOfAnim    PLA_fn_bTestIfEndOfAnim
 #define AI_M_pfn_PLA_fn_bTestCurrentAction  PLA_fn_bTestCurrentAction
 
