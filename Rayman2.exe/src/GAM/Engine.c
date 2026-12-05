@@ -37,7 +37,6 @@
 #include "GAM/Always.h"
 #include "SND/sndtype.h"
 #include "SND/sndfile.h"
-extern void __cdecl MOR_PC_fn_vCleanAllMorphTasks(void); /* 0x00443EF0 */
 #include "GAM/Clock.h"
 
 /* 0x0049F8D4 */
@@ -56,7 +55,6 @@ static unsigned int gam_lcg_step(unsigned int seed)
 #include "SND/SND.h"
 
 /* 0x004099d0 */
-void         GAM_PC_fn_vCheckMemoryCanary(void);
 void __cdecl FUN_004668e0(int iIgnored);
 unsigned char __cdecl GAM_PC_fn_bDeleteSaveSlot(unsigned int uSlot);
 
@@ -109,8 +107,6 @@ extern void __cdecl GAM_PC_fn_vCloseCdFallbackFile(void);
 #include "GAM/Family.h"
 #include "FON/FonPub.h"
 
-void GAM_PC_fn_vDeleteEngineFixViewport(void);
-void __cdecl GAM_PC_fn_vShutdownInputDevices(void);
 void FUN_00403060(void)
 {
 
@@ -142,15 +138,8 @@ extern void (__cdecl *p_fn_vEngine)(void);       /* 0x0049F37C */
 extern void (__cdecl *p_fn_vDisplayAll)(void);   /* 0x0049F380 */
 
 /* 0x500554 */
-extern void __cdecl GAM_PC_fn_vFreeLevelMemoryUseFix(void);
-
 extern void __cdecl GLI_PC_fn_vUnloadTexturesOfKey(unsigned char ucChannel);
 #include "MMG/CpaMmg.h"
-
-/* 0x00440AE0 */
-extern void __cdecl MGT_PC_fn_vDestroyModifiedObject(short sModuleIdx);
-extern void __cdecl MGT_PC_fn_vDestroyMagnetModification(MGT_tdstMagnetModification *p_stMod);
-extern void __cdecl MGT_PC_fn_vReleaseActiveMagnetsClearMods(void);
 
 /* 0x0045EDA0 */
 void __cdecl GAM_PC_fn_vCreateEngineGameMaterial(void);

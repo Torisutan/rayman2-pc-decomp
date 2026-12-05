@@ -153,5 +153,3 @@ void __cdecl FUN_0044f500(unsigned char ucValue);
 void __cdecl FUN_00414e70(float xRate);
 
 #include "GAM/a3x_mem.h"
-
-void __cdecl GAM_PC_fn_vSetParticuleRate(float xRate);

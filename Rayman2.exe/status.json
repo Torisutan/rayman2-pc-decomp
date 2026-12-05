@@ -1649,7 +1649,7 @@
 "name": "fn_vTreatDynamicHierarchy",
 "src": "src/GAM/GameEng.c",
 "len": 585,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040AA10",
@@ -2020,7 +2020,7 @@
 "name": "fn_bIsThisZdeInClashWithCharacterZdeOfTypes",
 "src": "src/GAM/ZdxStuff.c",
 "len": 743,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040D290",
@@ -2307,7 +2307,7 @@
 "name": "PLA_fn_vSetCurrFrame",
 "src": "src/GAM/PlayAnim/PlayAnim.c",
 "len": 277,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040FE50",
@@ -2601,21 +2601,21 @@
 "name": "RetMicroSonoreDNX",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00411800",
 "name": "RetMicroSonoreDNY",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00411890",
 "name": "RetMicroSonoreDNZ",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00411920",
@@ -7745,7 +7745,7 @@
 "addr": "0x0042B480",
 "name": "GLI_PC_fn_vBlendScanlineRGB",
 "src": "src/GLI/DevVpt.c",
-"len": 546,
+"len": 548,
 "verdict": "MISMATCH"
 },
 {
@@ -8894,7 +8894,7 @@
 "name": "CAM_lHaveITakeSThgIntoTheMug",
 "src": "src/MEC/DNMCame.c",
 "len": 397,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00434520",
@@ -8922,7 +8922,7 @@
 "name": "DNM_p_stObstacleCameraObstacle",
 "src": "src/MEC/DNMCame.c",
 "len": 4054,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00435640",
@@ -9545,7 +9545,7 @@
 "name": "MEC_fn_vEdgeAnalysis",
 "src": "src/MEC/MECCol.c",
 "len": 1707,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004405D0",
@@ -11197,7 +11197,7 @@
 "name": "SNA_PC_vReadAndRelocateSnd",
 "src": "src/MMG/SNA_reloc.c",
 "len": 171,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0044D3A0",
@@ -15606,7 +15606,7 @@
 "addr": "0x0045C850",
 "name": "HIE_fn_hFindAllMirrorsInHierarchy",
 "src": "src/HIE/HieDraw.c",
-"len": 338,
+"len": 333,
 "verdict": "MISMATCH"
 },
 {
@@ -16089,7 +16089,7 @@
 "addr": "0x00461120",
 "name": "AGO_vProcessPart",
 "src": "src/AGO/AGO.c",
-"len": 2476,
+"len": 2480,
 "verdict": "MISMATCH"
 },
 {
@@ -20052,7 +20052,7 @@
 "name": "CAM_fn_vComputeSpeed",
 "src": "src/AI/CAM_Base.c",
 "len": 1580,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00485180",

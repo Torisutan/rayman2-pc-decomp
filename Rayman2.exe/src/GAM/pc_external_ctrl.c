@@ -163,8 +163,6 @@ void __cdecl FUN_00414e70(float xRate);
 
 #include "GAM/a3x_mem.h"
 
-void __cdecl GAM_PC_fn_vSetParticuleRate(float xRate);
-
 /* 0x0044f4d0 */
 void __cdecl SNA_PC_fn_vSetLoadType(unsigned char ucValue)
 {
