@@ -16,6 +16,9 @@ typedef struct tdstSectInfo_
 
 typedef struct tdstSectInfo_ * MS_tdxHandleToSectInfo;
 
+/* 0x00419B90 */
+extern CPA_EXPORT HIE_tdstSuperObject * fn_h_SectInfoGetCurrentSector(MS_tdxHandleToSectInfo h_SectInfo);
+
 void __cdecl fn_vSectInfoSetCurrentSector(MS_tdxHandleToSectInfo h_SectInfo,HIE_tdstSuperObject *hCurrentSector);
 
 extern CPA_EXPORT HIE_tdstSuperObject * GAM_fn_hGetCurrentSector(HIE_tdstSuperObject * _hCharacter);

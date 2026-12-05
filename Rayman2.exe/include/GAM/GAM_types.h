@@ -314,5 +314,3 @@ long PLA_fn_bTestIfEndOfAction(HIE_tdstSuperObject *hSuperObj);
 void __cdecl TFMT_ucClearNumberOfCurrentTextAffiche(HIE_tdstSuperObject *p_SuperObjPersoTreated);
 /* 0x00412810 */
 void __cdecl fn_vRemoveObjectInSectorList(HIE_tdstSuperObject *hCharacter);
-/* 0x00419B90 */
-struct HIE_tdstSuperObject_ *__cdecl fn_h_SectInfoGetCurrentSector(struct tdstSectInfo_ *h_SectInfo);
