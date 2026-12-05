@@ -110,7 +110,6 @@ void __cdecl GAM_PC_fn_vLoadExternalCtrlSoundBanks(void);
 #include "GLD/GLD_Pu1.h"
 void __cdecl GLI_PC_fn_vOpenFileWithCdFallback(char *path);            /* 0x0045ECC0 */
 #include "GLI/Texture.h"
-void __cdecl IPT_PC_fn_vCreateMouseDevice(long _lParam);               /* 0x0042E040 */
 
 #include "INO/INO.h"
 

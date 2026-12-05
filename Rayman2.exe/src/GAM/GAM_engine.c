@@ -95,8 +95,7 @@ extern struct IPT_tdstInput_ IPT_g_hInputStructure;
 #define GAM_PC_a_hINODevice   (IPT_g_hInputStructure.a_hINODevice)
 #define GAM_PC_C_lNbINODevice IPT_E_NumberOfDeviceEvent
 
-extern short __cdecl INO_PC_wCheckInitReturnZero(void *_pvIgnored);
-extern void  __cdecl INO_PC_fn_vShutdown(void);
+#include "INO/INO.h"
 
 /* 0x403290 */
 extern void __cdecl GAM_PC_fn_vCloseCdFallbackFile(void);
