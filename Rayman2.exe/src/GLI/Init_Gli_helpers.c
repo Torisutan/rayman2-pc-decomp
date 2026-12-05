@@ -5,6 +5,7 @@
 #include "GLI/cpu_timer.h"
 #include "GLI/GLD.h"
 #include "GLD/GLD_Pub.h"
+#include "GLI/Camera.h"
 
 #include <ctype.h>
 #include <stdio.h>

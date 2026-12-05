@@ -553,9 +553,8 @@ void __cdecl fn_vInitAllObjectTree(int eObjIniType, HIE_tdstSuperObject *p_stSup
 }
 
 extern void __cdecl GLI_PC_fn_vUnloadTexturesOfKey(unsigned long ulKey);
-extern void __cdecl Mmg_fn_vFreeBlock(unsigned char ucBlockId, unsigned char ucModuleId, void *p_stMyBlocksInfo);
+#include "MMG/CpaMmg.h"
 #include "MMG/MMG_globals.h"
-extern void __cdecl Mmg_fn_vDeleteBlock(unsigned char ucBlockId, unsigned char ucModuleId, void *p_stMyBlocksInfo);
 extern void __cdecl GEO_xDeleteMemoryChannel(unsigned long ulChannel);
 #include "AI/AI_Proto.h"
 

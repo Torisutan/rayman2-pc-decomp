@@ -168,9 +168,6 @@ long          __cdecl GLI_fn_lChooseDisplayMode(void);
 unsigned long __cdecl GLI_fn_lIsFullScreenMode(void);
 unsigned long __cdecl GLI_fn_lDisplayModeWidth(void);
 unsigned long __cdecl GLI_fn_lDisplayModeHeight(void);
-struct GLI_tdstCamera_;
-void          GLI_xAdjustCameraToViewport(short hDevice,
-                                   short hViewport, struct GLI_tdstCamera_ *p_stCam);
 #include "GLD/Specif/DevVpt.h"
 long          __cdecl GLD_bCreateDevice(GLD_tdstDeviceAttributes *pstDevAttrib,
                                         short *p_hDev);

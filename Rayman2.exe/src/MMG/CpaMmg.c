@@ -9,19 +9,6 @@
 #include "ERM/CpaError.h"
 #include "MMG/PrivMmg.h"
 
-typedef struct Mmg_tdstBlockInfoPriv_PC {
-    char *p_cBeginBlock;
-    char *p_cEndBlock;
-    char *p_cFirstFree;
-    char *p_cMaxMem;
-} Mmg_tdstBlockInfoPriv_PC;
-
-typedef struct Mmg_tdstBlockHeaderWithoutFree {
-    unsigned char ucBoundededHeaderSize;
-    unsigned char ucAlignment;
-    unsigned char ucMode;
-} Mmg_tdstBlockHeaderWithoutFree;
-
 #define C_SizeOfOverflowCheckKey            4
 
 #include "MMG/ErrMmg.h"
@@ -140,8 +127,8 @@ void __cdecl Mmg_fn_vInitSpecificBlock(
     unsigned char  _ucAlignment,
     unsigned char  _ucMode)
 {
-    Mmg_tdstBlockInfoPriv_PC *p_stMyBlockInfo =
-        (Mmg_tdstBlockInfoPriv_PC *)_p_stMyBlocksInfo + _ucBlockId;
+    tdstBlockInfoPriv *p_stMyBlockInfo =
+        (tdstBlockInfoPriv *)_p_stMyBlocksInfo + _ucBlockId;
     char          *p_cBegin;
     unsigned long  ulI;
     Mmg_unitAlloc *p_uaPtr;
@@ -158,7 +145,7 @@ void __cdecl Mmg_fn_vInitSpecificBlock(
         ucAlignment = _ucAlignment;
 
         Mmg_M_BigBoundSize(_ulSize, ucAlignment);
-        _ulSize += sizeof(Mmg_tdstBlockHeaderWithoutFree);
+        _ulSize += sizeof(tdstInformationHeaderOfBolckWithoutFree);
     }
 
     Mmg_M_BigBoundSize(_ulSize, ucAlignment);
@@ -205,9 +192,9 @@ void __cdecl Mmg_fn_vInitSpecificBlock(
         {
 
             unsigned long lTemporaryValue;
-            Mmg_tdstBlockHeaderWithoutFree *p_stInfoBlockHeader;
+            tdstInformationHeaderOfBolckWithoutFree *p_stInfoBlockHeader;
 
-            p_stMyBlockInfo->p_cMaxMem = p_cBegin + sizeof(Mmg_tdstBlockHeaderWithoutFree);
+            p_stMyBlockInfo->p_cMaxMem = p_cBegin + sizeof(tdstInformationHeaderOfBolckWithoutFree);
             lTemporaryValue = (unsigned long)p_stMyBlockInfo->p_cMaxMem;
             Mmg_M_BigBoundSize(lTemporaryValue, ucAlignment);
             p_stMyBlockInfo->p_cMaxMem = (char *)lTemporaryValue;
@@ -223,9 +210,9 @@ void __cdecl Mmg_fn_vInitSpecificBlock(
             }
 
             p_stInfoBlockHeader =
-                (Mmg_tdstBlockHeaderWithoutFree *)p_stMyBlockInfo->p_cBeginBlock;
+                (tdstInformationHeaderOfBolckWithoutFree *)p_stMyBlockInfo->p_cBeginBlock;
 
-            ulI = sizeof(Mmg_tdstBlockHeaderWithoutFree);
+            ulI = sizeof(tdstInformationHeaderOfBolckWithoutFree);
             Mmg_M_BigBoundSize(ulI, ucAlignment);
             p_stInfoBlockHeader->ucBoundededHeaderSize = (unsigned char)ulI;
             p_stInfoBlockHeader->ucAlignment           = ucAlignment;
@@ -242,13 +229,9 @@ typedef int CpaMmg_Mmg_fn_vFreeBlock_knob0, CpaMmg_Mmg_fn_vFreeBlock_knob1;
 
 typedef int CpaMmg_Mmg_fn_vFreeBlock_knob0, CpaMmg_Mmg_fn_vFreeBlock_knob1,
 	CpaMmg_Mmg_fn_vFreeBlock_knob2, CpaMmg_Mmg_fn_vFreeBlock_knob3;
-void __cdecl Mmg_fn_vFreeBlock(
-    unsigned char ucBlockId,
-    unsigned char ucModuleId,
-    void         *p_stMyBlocksInfo)
+void Mmg_fn_vFreeBlock (unsigned char ucBlockId, unsigned char ucModuleId, struct tdstBlockInfoPriv_ *p_stMyBlocksInfo)
 {
-    Mmg_tdstBlockInfoPriv_PC *p_stMyBlockInfo =
-        (Mmg_tdstBlockInfoPriv_PC *)p_stMyBlocksInfo + ucBlockId;
+    struct tdstBlockInfoPriv_ *p_stMyBlockInfo = p_stMyBlocksInfo+ucBlockId;
     char          *p_cBegin = p_stMyBlockInfo->p_cBeginBlock;
     unsigned long *p_uaPtr;
 
@@ -267,8 +250,8 @@ void __cdecl Mmg_fn_vFreeBlock(
     else
     {
 
-        Mmg_tdstBlockHeaderWithoutFree *p_stInfoBlockHeader =
-            (Mmg_tdstBlockHeaderWithoutFree *)p_cBegin;
+        tdstInformationHeaderOfBolckWithoutFree *p_stInfoBlockHeader =
+            (tdstInformationHeaderOfBolckWithoutFree *)p_cBegin;
 
         p_stMyBlockInfo->p_cMaxMem =
             p_cBegin + p_stInfoBlockHeader->ucBoundededHeaderSize - 1;
@@ -289,13 +272,9 @@ void __cdecl Mmg_fn_vFreeBlock(
 }
 
 /* 0x00442650 */
-void __cdecl Mmg_fn_vDeleteBlock(
-    unsigned char ucBlockId,
-    unsigned char ucModuleId,
-    void         *p_stMyBlocksInfo)
+void Mmg_fn_vDeleteBlock (unsigned char ucBlockId, unsigned char ucModuleId, struct tdstBlockInfoPriv_ *p_stMyBlocksInfo)
 {
-    Mmg_tdstBlockInfoPriv_PC *p_stMyBlockInfo =
-        (Mmg_tdstBlockInfoPriv_PC *)p_stMyBlocksInfo + ucBlockId;
+    struct tdstBlockInfoPriv_ *p_stMyBlockInfo = p_stMyBlocksInfo+ucBlockId;
 
     (void)ucModuleId;
 
@@ -1117,7 +1096,7 @@ void __cdecl Mmg_fn_v_SetModeAlloc(uint8_t ucModuleId,
     (((tdstCurrentModeInfo *)g_p_d_stCurrentModeInfo)[ucChannel]).ucModuleId = ucModuleId;
     if (ucNewMode != 0xff) {
         (((tdstCurrentModeInfo *)g_p_d_stCurrentModeInfo)[ucChannel]).p_vTdstBlockInfoOrTdstDynInfo =
-            (void *)(((Mmg_tdstBlockInfoPriv_PC **)g_a_p_stMmgModuleBlocksInfo)[ucModuleId] + ucNewMode);
+            (void *)(g_a_p_stMmgModuleBlocksInfo[ucModuleId] + ucNewMode);
     }
 }
 
@@ -1175,7 +1154,7 @@ void __cdecl Mmg_fn_v_InitMmg(unsigned char ucModuleId,
     if (ucMaxBlocksNb > 0) {
         pulFill = (unsigned long *)CPA_MALLOC((unsigned long)ucMaxBlocksNb << 4);
         g_a_p_stMmgModuleBlocksInfo[ucModuleId] =
-            (struct tdstBlockInfoPriv *)pulFill;
+            (struct tdstBlockInfoPriv_ *)pulFill;
 
         for (ucI = 0; ucI < ucMaxBlocksNb; ucI++) {
             *pulFill = 0xffffffffu;
@@ -1193,8 +1172,7 @@ void __cdecl Mmg_fn_v_StopMmg(unsigned char ucModuleId)
     if (g_a_p_stMmgModuleBlocksInfo[ucModuleId] != NULL) {
 
         for (ucI = 0; ucI < g_a_ucBlocksNbInModule[ucModuleId]; ucI++) {
-
-            if (((Mmg_tdstBlockInfoPriv_PC *)g_a_p_stMmgModuleBlocksInfo[ucModuleId])[ucI].p_cBeginBlock != C_p_cBlockNotValidKey) {
+            if (g_a_p_stMmgModuleBlocksInfo[ucModuleId][ucI].p_cBeginBlock != C_p_cBlockNotValidKey) {
 
                 Mmg_fn_vDeleteBlock(ucI, ucModuleId, g_a_p_stMmgModuleBlocksInfo[ucModuleId]);
             }

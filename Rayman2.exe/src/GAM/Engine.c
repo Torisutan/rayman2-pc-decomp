@@ -54,15 +54,11 @@ static unsigned int gam_lcg_step(unsigned int seed)
     return next;
 }
 
-/* 0x00422720 */
-extern void GLI_xAdjustCameraToViewport(short, short, struct GLI_tdstCamera_ *);
-
 #include "SND/SND.h"
 
 /* 0x004099d0 */
 void         GAM_PC_fn_vCheckMemoryCanary(void);
 void __cdecl FUN_004668e0(int iIgnored);
-void         fn_v_UnclearPreviousLoadedAnims(void);
 unsigned char __cdecl GAM_PC_fn_bDeleteSaveSlot(unsigned int uSlot);
 
 #include "GAM/a3x_mem.h"
@@ -157,17 +153,13 @@ extern void (__cdecl *p_fn_vEngine)(void);       /* 0x0049F37C */
 extern void (__cdecl *p_fn_vDisplayAll)(void);   /* 0x0049F380 */
 void __cdecl GAM_fn_vEngine(void);
 
-/* 0x004044A0 */
-extern void __cdecl GLI_xSetViewportCamera(short hDevice, short hViewport, long lCam);
-
 /* 0x500554 */
 extern void __cdecl fn_vRemoveAllMicros(void);
 extern void __cdecl GAM_PC_fn_vFreeLevelMemoryUseFix(void);
 
 extern void __cdecl GLI_PC_fn_vUnloadTexturesOfKey(unsigned long ulKey);
 extern void __cdecl GEO_xDeleteMemoryChannel(unsigned long ulChannel);
-extern void __cdecl Mmg_fn_vFreeBlock(unsigned char ucBlockId, unsigned char ucModuleId, void *p_stMyBlocksInfo);
-extern void __cdecl Mmg_fn_vDeleteBlock(unsigned char ucBlockId, unsigned char ucModuleId, void *p_stMyBlocksInfo);
+#include "MMG/CpaMmg.h"
 extern void __cdecl GEO_xSelectMemoryChannel(unsigned int uiMode);
 
 /* 0x00440AE0 */

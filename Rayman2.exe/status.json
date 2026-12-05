@@ -2307,7 +2307,7 @@
 "name": "PLA_fn_vSetCurrFrame",
 "src": "src/GAM/PlayAnim/PlayAnim.c",
 "len": 277,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040FE50",
@@ -7745,7 +7745,7 @@
 "addr": "0x0042B480",
 "name": "GLI_PC_fn_vBlendScanlineRGB",
 "src": "src/GLI/DevVpt.c",
-"len": 548,
+"len": 546,
 "verdict": "MISMATCH"
 },
 {
@@ -9853,7 +9853,7 @@
 "name": "Mmg_fn_vFreeBlock",
 "src": "src/MMG/CpaMmg.c",
 "len": 128,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00442650",
@@ -15957,14 +15957,14 @@
 "name": "GLI_PC_fn_vLoadProgressUiImage",
 "src": "src/GLI/ui_reset_redraw.c",
 "len": 781,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0045FB90",
 "name": "GLI_PC_fn_szStristr",
 "src": "src/GLI/ui_reset_redraw.c",
 "len": 92,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0045FBF0",
