@@ -71,7 +71,6 @@ void HIE_fn_vIsolate(HIE_tdstSuperObject *_hSprObj);
 static __inline POS_tdstCompletePosition *fn_p_st3dDataGetMatrix(MS_tdxHandleTo3dData h_3dData)
     { return &(h_3dData->stGLIObjectMatrix); }
 
-void __cdecl fn_vInsertObjectInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstSuperObject *hCharacter);
 void __cdecl fn_vSectInfoInitForSingleCharacter(HIE_tdstSuperObject *hCharacter, MTH3D_tdstVector *hPosition);
 MS_tdxHandleToSectInfo __cdecl fn_h_SectInfoRealAlloc(void);
 #include "GAM/ZeMem.h"

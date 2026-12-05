@@ -909,7 +909,7 @@ extern unsigned char __cdecl fn_bMSLightGetGiroPhare(void *h_MSLight);
 /* 0x00482A00 */
 void __cdecl fn_vGetCenterOfBoundingVolume(HIE_tdstSuperObject *hPerso, MTH3D_tdstVector *p_stVertex);
 
-extern HIE_tdstSuperObject *__cdecl GAM_fn_hGetCurrentSector(HIE_tdstSuperObject *_hCharacter);
+#include "GAM/Actions/SectInfo.h"
 
 #include "SCT/SectExt.h"
 

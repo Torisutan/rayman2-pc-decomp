@@ -18,9 +18,6 @@
 
 #include "AI/AI_types.h"
 
-/* 0x00412850 */
-extern HIE_tdstSuperObject *__cdecl GAM_fn_hGetCurrentSector(HIE_tdstSuperObject *_hCharacter);
-
 /* 0x0044BE50 */
 extern HIE_tdstSuperObject *__cdecl SECT_fn_hResearchInWhatSectorIAm(HIE_tdstSuperObject *SECT_hFatherSector, MTH3D_tdstVector *p_stAbsolutePosition);
 /* 0x0042DB20 */

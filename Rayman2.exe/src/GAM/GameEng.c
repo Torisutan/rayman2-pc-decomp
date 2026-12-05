@@ -110,10 +110,7 @@ extern void __cdecl fn_vWaterStreakEffect(void *_p_stViewportAttr, void *_hChara
 /* 0x004149A0 */
 extern void __cdecl fn_vMSPrtSrcSourceGenerateParticles(HIE_tdstSuperObject *_hCharacter);
 
-/* 0x0042DB20 */
-extern void __cdecl fn_vSectInfoSetCurrentSector(struct tdstSectInfo_ *h_SectInfo, struct HIE_tdstSuperObject_ *hCurrentSector);
-/* 0x00412740 */
-extern void __cdecl fn_vInsertObjectInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstSuperObject *hCharacter);
+#include "GAM/Actions/SectInfo.h"
 /* 0x004128D0 */
 void GAM_fn_vSectInfoTestChangeSectorForCharacter(HIE_tdstSuperObject *_hCharacter);
 

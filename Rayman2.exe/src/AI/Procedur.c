@@ -167,14 +167,9 @@ AI_tdstNodeInterpret *AI_g_a_p_stLoopTree[50];
 
 #include "GAM/ObjsTbls.h"
 
-extern void __cdecl fn_vTakeControlOfChannel(struct tdstEngineObject_ *_hActor, unsigned short _uwChannel, ACP_tdxBool _bControlled);
-#define AI_M_pfn_fn_vTakeControlOfChannel fn_vTakeControlOfChannel
+#include "GAM/ChanList.h"
 
-extern void __cdecl fn_vChangeEngineMode(unsigned char ucMode);
 #define AI_C_EM_ModeStoppingProgram  2
-
-extern void __cdecl fn_vActivateChannel(HIE_tdstSuperObject *_hPerso, unsigned short _uwChannel, ACP_tdxBool _bActivate);
-#define AI_M_pfn_fn_vActivateChannel fn_vActivateChannel
 
 #define AI_g_lSoundObjectTypeMenu   GAM_g_lSoundObjectTypeMenu
 #define AI_SND_C_OBJET_FANTOME      (-1)
@@ -244,8 +239,6 @@ static __inline void fn_v3dDataSetAnimMatrixHasChanged(MS_tdxHandleTo3dData h_3d
 
 extern void *__cdecl fn_hMSLightGetLightNodeInSector(void *_hMSLight);   /* 0x00415FE0 */
 extern void  __cdecl SECT_fn_vIsolateCharListNode(void *_hNode);         /* 0x0044C070 */
-extern HIE_tdstSuperObject *__cdecl GAM_fn_hGetCurrentSector(HIE_tdstSuperObject *_hCharacter);
-#define AI_M_pfn_GAM_fn_hGetCurrentSector GAM_fn_hGetCurrentSector
 
 #define AI_M_pfn_SECT_fn_vAddTailDNMLightsListNode SECT_fn_vAddTailDNMLightsListNode
 
@@ -267,16 +260,10 @@ static long AI_PAD_lCheat2Enable_storage;   /* 0x4A7088 */
 
 #define AI_M_pfn_SND_fn_vKillAllObjectTypeSound SND_fn_vKillAllObjectTypeSound
 
-extern long  fn_lGetSubMapNumber(void);    /* 0x00404DB0 */
+#include "GAM/Basic.h"
 
 #define AI_M_pfn_HIE_SO_vSetSuperimposedFlag   HIE_fn_SO_vSetSuperimposedFlag
 #define AI_M_pfn_HIE_SO_vClearSuperimposedFlag HIE_fn_SO_vClearSuperimposedFlag
-/* 0x412810 */
-extern void __cdecl fn_vRemoveObjectInSectorList(HIE_tdstSuperObject *hCharacter);
-#define AI_M_pfn_fn_vRemoveObjectInSectorList  fn_vRemoveObjectInSectorList
-/* 0x00412740 */
-extern void __cdecl fn_vInsertObjectInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstSuperObject *hCharacter);
-#define AI_M_pfn_fn_vInsertObjectInSectorList  fn_vInsertObjectInSectorList
 
 #define AI_M_pfn_GLI_vGet3DVertexFromScreenPos GLI_vGet3DVertexFromScreenPos
 #define AI_M_pfn_HIE_SO_SwitchSuperImposedTab  HIE_fn_SO_SwitchSuperImposedTab
@@ -412,7 +399,7 @@ extern void __cdecl SND_pc_fn_vSetSoundFixedGlobal(double dValue);
 /* 0x0046FE00 */
 extern long __cdecl GLI_fn_lRequestNewDisplayMode(long);
 
-extern void __cdecl GLI_fn_vSetBrightness(long lValue);
+#include "GLI/Brightness.h"
 
 char AI_PAD_cAnalogMinX_storage = -50;  /* 0x4A40A4 */
 char AI_PAD_cAnalogMaxX_storage =  50;  /* 0x4A40A8 */
@@ -6375,7 +6362,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stSPOSuperimpoed(
 			M_GetMSHandle(hNewSuperObjPerso,SectInfo),
 			fn_h_SectInfoGetCurrentSector(M_GetMSHandle(AI_SPO_g_p_stMainActor,SectInfo))
 		);
-		AI_M_pfn_fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hNewSuperObjPerso,SectInfo)),hNewSuperObjPerso);
+		fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hNewSuperObjPerso,SectInfo)),hNewSuperObjPerso);
 		return p_stTree;
 		break;
 
@@ -6388,7 +6375,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stSPOSuperimpoed(
 			MS_tdxHandleToDynam h_Dynam = M_GetMSHandle(hNewSuperObjPerso,Dynam);
 			AI_M_pfn_HIE_SO_vSetSuperimposedFlag(hNewSuperObjPerso);
 
-			AI_M_pfn_fn_vRemoveObjectInSectorList(hNewSuperObjPerso);
+			fn_vRemoveObjectInSectorList(hNewSuperObjPerso);
 
 			hPersoGlobalMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso);
 
@@ -6427,7 +6414,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stSPOSuperimpoed(
 			MS_tdxHandleToDynam h_Dynam = M_GetMSHandle(hNewSuperObjPerso,Dynam);
 			AI_M_pfn_HIE_SO_vSetSuperimposedFlag(hNewSuperObjPerso);
 
-			AI_M_pfn_fn_vRemoveObjectInSectorList(hNewSuperObjPerso);
+			fn_vRemoveObjectInSectorList(hNewSuperObjPerso);
 
 			hPersoGlobalMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso);
 
@@ -6689,7 +6676,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stFixePositionFade(
     M_EvalNextParameter(&stParam);
     hSpo      = (HIE_tdstSuperObject *)M_GetSetParam_p_stEngineObjValue(&stParam);
     AI_M_pfn_HIE_SO_vSetSuperimposedFlag(hSpo);
-    AI_M_pfn_fn_vRemoveObjectInSectorList(hSpo);
+    fn_vRemoveObjectInSectorList(hSpo);
     p_stLocal = (POS_tdstCompletePosition *)hSpo->hLocalMatrix;
 
     M_EvalNextParameter(&stParam);
