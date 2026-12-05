@@ -10,15 +10,6 @@
 #include "MTH/MTH3D.h"
 #include "GLD/GLD_Pub.h"
 
-void POS_fn_vGetTransformMatrix(POS_tdstCompletePosition *_hMatrix,
-                                MTH3D_tdstVector *_p_stI,
-                                MTH3D_tdstVector *_p_stJ,
-                                MTH3D_tdstVector *_p_stK);
-void POS_fn_vGetTranslationVector(POS_tdstCompletePosition *_hMatrix,
-                                  MTH3D_tdstVector *_p_stTrs);
-
-void GLI_PC_vTransformPointsByObject(long lCount, float *p_xSrc, float *p_xDst, void *p_stObj);
-
 #include "GLI/Object.h"
 #include "GLI/GLI_globals.h"
 #include "GLI/mater_st.h"
