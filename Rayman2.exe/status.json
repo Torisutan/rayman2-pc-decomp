@@ -1649,7 +1649,7 @@
 "name": "fn_vTreatDynamicHierarchy",
 "src": "src/GAM/GameEng.c",
 "len": 585,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040AA10",
@@ -6597,7 +6597,7 @@
 "addr": "0x00423AB0",
 "name": "GLI_vInitWaterplaneModule",
 "src": "src/GLI/WatrPlan.c",
-"len": 298,
+"len": 310,
 "verdict": "MISMATCH"
 },
 {
