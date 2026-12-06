@@ -137,8 +137,6 @@ AI_tdstNodeInterpret *__cdecl fn_p_stSkipThisArgument(AI_tdstNodeInterpret *p_st
 /* 0x004829D0 */
 char *__cdecl fn_szGetStringFromTextOrStringParam(AI_tdstGetSetParam *p_stValue);
 
-#define AI_M_eKeyWordIdInterpret(p_Tree)   ((p_Tree)->uId.eKeyWordId)
-#define AI_M_eCondIdInterpret(p_Tree)      ((p_Tree)->uId.eCondId)
 #define AI_M_GetTypeInterpret(p_Tree)      ((p_Tree)->eType)
 
 typedef AI_tdstNodeInterpret *(__cdecl *AI_tdp_fn_p_stEvalTypePtr)(
@@ -173,10 +171,6 @@ AI_tdp_fn_p_stOperatorFunctionPtr  __cdecl fn_p_fn_pGetOperatorFunctionPtr(unsig
 #define AI_M_pfn_fn_p_fn_pGetFunctionFunctionPtr   fn_p_fn_pGetFunctionFunctionPtr
 #define AI_M_pfn_fn_p_fn_pGetOperatorFunctionPtr   fn_p_fn_pGetOperatorFunctionPtr
 #define AI_M_pfn_fn_p_fn_pGetProcedureFunctionPtr  fn_p_fn_pGetProcedureFunctionPtr
-
-#define AI_M_eFuncIdInterpret(p_Tree)       ((p_Tree)->uId.eFuncId)
-#define AI_M_eOperatorIdInterpret(p_Tree)   ((p_Tree)->uId.eOperatorId)
-#define AI_M_eProcedureIdInterpret(p_Tree)  ((p_Tree)->uId.eProcedureId)
 
 AI_tdstNodeInterpret *__cdecl fn_p_stEvalKeyWord(
     HIE_tdstSuperObject *p_SuperObjPerso,
@@ -269,7 +263,6 @@ AI_tdstNodeInterpret *__cdecl fn_p_stEvalMask(
 AI_tdstNodeInterpret *__cdecl fn_p_stEvalConstantVector(
     HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
 
-#define AI_M_eFieldIdInterpret(p_Tree)  ((p_Tree)->uId.eFieldId)
 #define AI_C_INVALID_GET                ((unsigned char)0)
 #define AI_E_uwAIFatalNotValidField     ((unsigned short)10)
 
@@ -1444,8 +1437,6 @@ void __cdecl fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum, char *s
   ucResultVarId = M_ucVarIdInterpret(p_stTree); \
   p_stTree ++; \
 }
-
-#define M_eProcedureIdInterpret(p_Tree)         ((p_Tree)->uId.eProcedureId)
 
 #define M_pstGetMindOfBrain(h_Brain)            fn_p_stBrainGetMind(h_Brain)
 

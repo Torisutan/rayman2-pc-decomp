@@ -142,7 +142,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetVectorParameter(
     MTH3D_tdstVector           *p_stCurrentValue = NULL;
     MTH3D_tdstVector           *p_stWorkValue = NULL;
     MTH3D_tdstVector           *p_stVisValue = NULL;
-    long                        eFuncId = AI_M_eFuncIdInterpret(p_stTree-1);
+    enum tdeFuncId_             eFuncId = M_eFuncIdInterpret(p_stTree-1);
 
     fn_vGetUltraOperatorPerso(AI_CAM_M_pfn_fn_ucGetFunctionUltraOperator(eFuncId),p_SuperObjPerso,&hCamera);
 
@@ -190,7 +190,6 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetVectorParameter(
 AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetRealParameter(
     HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    unsigned long        eFuncId;
     HIE_tdstSuperObject *hCamera;
     MS_tdxHandleToCineinfo hCineInfo;
     AI_tdstNodeInterpret *p_stNext;
@@ -199,8 +198,8 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetRealParameter(
     MTH_tdxReal         *p_xCurrentValue = NULL;
     MTH_tdxReal         *p_xWorkValue = NULL;
     MTH_tdxReal         *p_xVisValue = NULL;
+    enum tdeFuncId_      eFuncId = M_eFuncIdInterpret(p_stTree-1);
 
-    eFuncId = AI_M_eFuncIdInterpret(p_stTree-1);
     fn_vGetUltraOperatorPerso(
         AI_CAM_M_pfn_fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
 
@@ -345,7 +344,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetRealParameter(
 AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetTargetedSuperObject(
     HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    unsigned long        eFuncId = AI_M_eFuncIdInterpret(p_stTree-1);
+    enum tdeFuncId_      eFuncId = M_eFuncIdInterpret(p_stTree-1);
     HIE_tdstSuperObject *hCamera;
     MS_tdxHandleToCineinfo hCineInfo;
     HIE_tdstSuperObject *hSuperObjectTargeted;
@@ -389,7 +388,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetTargetedSuperObject(
 AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetTypeOfViewport(
     HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    unsigned long        eFuncId = AI_M_eFuncIdInterpret(p_stTree-1);
+    enum tdeFuncId_      eFuncId = M_eFuncIdInterpret(p_stTree-1);
     HIE_tdstSuperObject *hCamera;
     MS_tdxHandleToCineinfo hCineInfo;
     AI_tdstNodeInterpret *p_stNext;
@@ -431,7 +430,7 @@ extern char cNoDynChangeTheta;           /* 0x004E92FC */
 AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetSectorCameraType(
     HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    unsigned long        eFuncId = AI_M_eFuncIdInterpret(p_stTree-1);
+    enum tdeFuncId_      eFuncId = M_eFuncIdInterpret(p_stTree-1);
     HIE_tdstSuperObject *hCamera;
     MS_tdxHandleToSectInfo hCamCineinfo;
     HIE_tdstSuperObject *hCurrentSectorCamera;
@@ -453,7 +452,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetSectorCameraType(
 AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetCameraOfViewport(
     HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    unsigned long        eFuncId = M_eFuncIdInterpret(p_stTree-1);
+    enum tdeFuncId_      eFuncId = M_eFuncIdInterpret(p_stTree-1);
 
     p_SuperObjPerso =p_SuperObjPerso;
     switch(eFuncId)
@@ -479,7 +478,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetCameraOfViewport(
 AI_tdstNodeInterpret *__cdecl CAM_fn_p_stComputeTargetWithTgtPerso(
     HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    unsigned long        eFuncId = AI_M_eFuncIdInterpret(p_stTree-1);
+    enum tdeFuncId_      eFuncId = M_eFuncIdInterpret(p_stTree-1);
     HIE_tdstSuperObject *hCamera;
     MS_tdxHandleToCineinfo hCineInfo;
     CAM_tdstUpdateCamera stStruct;
@@ -523,7 +522,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stComputeCurrentTarget(
     MS_tdxHandleToCineinfo  hCineInfo;
     MS_tdxHandleToDynam     h_Dynam;
     DNM_tdstParsingDatas   *p_stParsingDatas;
-    unsigned long           eFuncId = M_eFuncIdInterpret(p_stTree-1);
+    enum tdeFuncId_         eFuncId = M_eFuncIdInterpret(p_stTree-1);
 
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
 
@@ -544,7 +543,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetBestPos(
 {
     HIE_tdstSuperObject    *hCamera;
     struct tdstCineinfo_   *hCineinfo;
-    long                    eFuncId = AI_M_eFuncIdInterpret(p_stTree-1);
+    enum tdeFuncId_         eFuncId = M_eFuncIdInterpret(p_stTree-1);
     MTH3D_tdstVector        stVec;
     CAM_tdstUpdateCamera    stStruct;
 

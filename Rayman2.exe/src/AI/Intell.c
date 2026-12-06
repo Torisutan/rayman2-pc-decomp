@@ -213,7 +213,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stEvalField(
     HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
 
-    if (fn_ucGetFieldValue(AI_M_eFieldIdInterpret(p_stTree), p_SuperObjPerso, p_stValue)
+    if (fn_ucGetFieldValue(M_eFieldIdInterpret(p_stTree), p_SuperObjPerso, p_stValue)
         == AI_C_INVALID_GET)
     {
         fn_vOnAIErm_M_UpdateLastError(AI_E_uwAIFatalNotValidField, (char *)0);
@@ -520,7 +520,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stEvalKeyWord(
     AI_tdstGetSetParam   *p_stValue)
 {
 
-    unsigned long eKeyWordId = M_eKeyWordIdInterpret(p_stTree++);
+    enum tdeKeyWordId_ eKeyWordId = M_eKeyWordIdInterpret(p_stTree++);
     AI_tdp_fn_p_stKeyWordFunctionPtr p_fn_p_stKeyWordFunctionPtr =
         AI_M_pfn_fn_p_fn_pGetKeyWordFunctionPtr(eKeyWordId);
 
@@ -550,7 +550,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stEvalFunction(
     AI_tdstGetSetParam   *p_stValue)
 {
 
-    unsigned long eFuncId = AI_M_eFuncIdInterpret(p_stTree++);
+    tdeFuncId eFuncId = M_eFuncIdInterpret(p_stTree++);
     AI_tdp_fn_p_stFunctionFunctionPtr p_fn_p_stFunctionFunctionPtr =
         AI_M_pfn_fn_p_fn_pGetFunctionFunctionPtr(eFuncId);
 
@@ -564,7 +564,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stEvalOperator(
     AI_tdstGetSetParam   *p_stValue)
 {
 
-    unsigned long eOperatorId = AI_M_eOperatorIdInterpret(p_stTree++);
+    tdeOperatorId eOperatorId = M_eOperatorIdInterpret(p_stTree++);
     AI_tdp_fn_p_stOperatorFunctionPtr p_fn_p_stOperatorFunctionPtr =
         AI_M_pfn_fn_p_fn_pGetOperatorFunctionPtr(eOperatorId);
 
@@ -587,7 +587,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stEvalProcedure(
     AI_tdstNodeInterpret *p_stTree,
     AI_tdstGetSetParam   *p_stValue)
 {
-    unsigned long eProcedureId = AI_M_eProcedureIdInterpret(p_stTree);
+    tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree);
     AI_tdp_fn_p_stProcedureFunctionPtr p_fn_p_stProcedureFunctionPtr;
 
     p_fn_p_stProcedureFunctionPtr = AI_M_pfn_fn_p_fn_pGetProcedureFunctionPtr(eProcedureId);

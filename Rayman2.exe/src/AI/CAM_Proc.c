@@ -4,6 +4,7 @@
 #include "MTH/MTH3D.h"
 #include "GAM/GAM_globals.h"
 #include "AI/AI_types.h"
+#include "AI/StrIntel.h"
 #include "AI/GSParam.h"
 #include "GAM/GAM_types.h"
 #include "AI/CAM_Base.h"
@@ -220,7 +221,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stChangeVectorParameter(
     MTH3D_tdstVector       *p_stCurrentValue;
     MTH3D_tdstVector       *p_stVisibilityValue;
     MTH3D_tdstVector       *p_stWorkValue;
-    long                    eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
+    enum tdeProcedureId_    eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hCamera);
 
@@ -285,7 +286,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stChangeRealParameter(
     MTH_tdxReal            *p_xCurrentValue=NULL;
     MTH_tdxReal            *p_xVisibilityValue=NULL;
     MTH_tdxReal            *p_xWorkValue=NULL;
-    long                    eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
+    enum tdeProcedureId_    eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hCamera);
 
@@ -474,7 +475,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stChangeTgtPerso(
     long                            lChangingMode;
     long                            lTypeOfChange;
     AI_tdstGetSetParam              stValue;
-    long                            eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    enum tdeProcedureId_            eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
 
@@ -539,7 +540,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stChangeSecondTgtPerso(
     long                            lChangingMode;
     long                            lTypeOfChange;
     AI_tdstGetSetParam              stValue;
-    long                            eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    enum tdeProcedureId_            eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
 
@@ -611,7 +612,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stChangeChannel(
     long                            lTypeOfChange;
     char                            cChannelNumber;
     AI_tdstGetSetParam              stValue;
-    long                            eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    enum tdeProcedureId_            eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
 
@@ -670,7 +671,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stActivate(
     ACP_tdxBool             bActive;
     long                    lTypeOfChange;
     long                    lValue;
-    long                    eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    enum tdeProcedureId_    eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
 
@@ -763,7 +764,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stSetIAFlags(
     long                    lTypeOfChange;
     AI_tdstGetSetParam      stValue;
     unsigned short          uwFlag = 0;
-    long                    eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    enum tdeProcedureId_    eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
 
@@ -897,7 +898,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stSetDNMFlags(HIE_tdstSuperObject *p_Supe
 	long							lTypeOfChange;
 	AI_tdstGetSetParam				stValue;
 	unsigned short					uwFlag = 0;
-    long							eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
+    enum tdeProcedureId_			eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 
 	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hCamera);
 
@@ -1042,7 +1043,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stShowInfo(
     HIE_tdstSuperObject    *hCamera;
     long                    lMode;
     AI_tdstGetSetParam      stValue;
-    long                    eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    enum tdeProcedureId_    eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
 
@@ -1070,7 +1071,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stChangeConstants(HIE_tdstSuperObject *p_
 	MTH_tdxReal					xVal;
 
 	AI_tdstGetSetParam			stValue;
-    long						eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    enum tdeProcedureId_		eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
     int iValue;
 
 	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hCamera);
@@ -1148,10 +1149,10 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stChangeConstants(HIE_tdstSuperObject *p_
 AI_tdstNodeInterpret *__cdecl CAM_fn_p_stConstants(
     HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
 {
-    unsigned long procId = (unsigned long)M_eProcedureIdInterpret(p_stTree-1);
+    enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
     (void)p_SuperObjPerso;
 
-    switch (procId)
+    switch (eProcedureId)
     {
     case eProc_Cam_SaveConstants:
         CAM_memcpy(&CAM_g_stCopyCameraConstants, &CAM_g_stCameraConstants, sizeof(CAM_tdstCameraConstants));
@@ -1176,7 +1177,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stSetForce(
     long                            lTypeOfChange;
     AI_tdstGetSetParam              stValue;
     unsigned short                  uwFlag = 0;
-    long                            eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    enum tdeProcedureId_            eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
     MTH3D_tdstVector                *p_stValue, stTempVector;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hCamera);
@@ -1252,7 +1253,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stReset(
 
     HIE_tdstSuperObject    *hCamera;
     MS_tdxHandleToCineinfo  hCineinfo;
-    long                    eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    enum tdeProcedureId_    eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
 
@@ -1272,7 +1273,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stForceBestPos(
     HIE_tdstSuperObject         *hCamera;
     MS_tdxHandleToCineinfo      hCineinfo;
     CAM_tdstUpdateCamera        stStruct;
-    long                        eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    enum tdeProcedureId_        eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hCamera);
 
@@ -1326,7 +1327,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stForceNormalState(
 
     HIE_tdstSuperObject    *hCamera;
     MS_tdxHandleToCineinfo  hCineinfo;
-    long                    eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    enum tdeProcedureId_    eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
 
@@ -1366,7 +1367,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject *
 	MTH_tdxReal					xDist1, xDist2, xDist3;
 	char						cCas = 0;
 	ACP_tdxBool					bWantedPositionIsAlreadyComputed = FALSE;
-	long						eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+	enum tdeProcedureId_		eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
 	static long					lSens = 1;   /* 0x004A410C */
 
