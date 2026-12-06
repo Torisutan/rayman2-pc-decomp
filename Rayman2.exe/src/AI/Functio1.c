@@ -102,32 +102,11 @@ AI_fn_b_PersoIsRayTarget(HIE_tdstSuperObject *hCurrentPerso,
 
 #define AI_M_pfn_fn_ucGetFunctionUltraOperator_fn1        fn_ucGetFunctionUltraOperator
 
-static const unsigned long AI_VAA_xEpsilon_bits = 0x3727C5ACu;
-#define AI_VAA_xEpsilon              (*(const float *)&AI_VAA_xEpsilon_bits)
-#define AI_VAA_xRadToDeg             AI_K_xRadToDeg   /* 0x0049CCE4 */
-
-extern unsigned long MTH_g_a2048_fInvSquareRootTable[2048];   /* 0x0050BB60 */
+#define C_ucPlanxOy 0
+#define C_ucPlanyOz 1
+#define C_ucPlanzOx 2
 
 #define AI_M_pfn_fn_p_stSkipThisArgument  fn_p_stSkipThisArgument
-
-#define AI_VAA_vQuickNormalize(px, py, pz)   \
-    do { \
-        float         xSq_    = *(pz) * *(pz) + *(py) * *(py) + *(px) * *(px); \
-        unsigned long ulBits_ = *(unsigned long *)&xSq_; \
-        int           lInv_   = (int)(((0xBD800000u - (ulBits_ & 0x7F800000u)) >> 1) & 0x7F800000u) \
-                              + (int)MTH_g_a2048_fInvSquareRootTable[(ulBits_ & 0xFFE000) >> 0xD]; \
-        float         xInv_   = *(float *)&lInv_; \
-        *(px) *= xInv_; *(py) *= xInv_; *(pz) *= xInv_; \
-    } while (0)
-
-#define AI_VAA_vQuickNorm(x, y, z, xRes) \
-    do { \
-        float         xSq_    = (z) * (z) + (y) * (y) + (x) * (x); \
-        unsigned long ulBits_ = *(unsigned long *)&xSq_; \
-        int           lRes_   = (int)((((ulBits_ & 0x7F800000u) + 0x3F800000u) >> 1) & 0x7F800000u) \
-                              + (int)MTH_g_a2048_fSquareRootTable[(ulBits_ & 0xFFE000) >> 0xD]; \
-        (xRes) = *(float *)&lRes_; \
-    } while (0)
 
 #include "GEO/GeoObj.h"
 #include "GEO/Element.h"
@@ -1831,108 +1810,147 @@ AI_tdstNodeInterpret *__cdecl fn_p_stComputeRebondVector(
 AI_tdstNodeInterpret *__cdecl fn_p_stVectorAndAngle(
     HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree - 1);
-    ACP_tdxBool    bASourceVectorIsNull = 0;
-    float          xEps = AI_VAA_xEpsilon;
-    unsigned char  ucPlan;
-    float          Ux, Uy, Uz;
-    float          Vx, Vy, Vz;
-    float          xCos, xSin, xAngle, xResult;
-    float          xCrossX, xCrossY, xCrossZ;
+	enum tdeFuncId_ eFuncId=M_eFuncIdInterpret(p_stTree-1);
+	unsigned char		ucPlan;
+	ACP_tdxBool bASourceVectorIsNull = FALSE;
 
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-    Ux = p_stValue->uParam.a_xVectorValue[0];
-    Uy = p_stValue->uParam.a_xVectorValue[1];
-    Uz = p_stValue->uParam.a_xVectorValue[2];
+	MTH3D_tdstVector	stVectorU, stVectorV;
+	MTH3D_tdstVector	stOrthVector;
+	MTH_tdxReal xSin;
+	MTH_tdxReal			xCos,xAngle,xTmp;
 
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-    Vx = p_stValue->uParam.a_xVectorValue[0];
-    Vy = p_stValue->uParam.a_xVectorValue[1];
-    Vz = p_stValue->uParam.a_xVectorValue[2];
+#define VectorNul(v) ( MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetXofVector(&v), 1.0e-5f) && MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetYofVector(&v), 1.0e-5f) && MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetZofVector(&v), 1.0e-5f) )
 
-    if (xEps <= MTH_M_xAbs(Ux) || xEps <= MTH_M_xAbs(Uy) || xEps <= MTH_M_xAbs(Uz))
-        AI_VAA_vQuickNormalize(&Ux, &Uy, &Uz);
-    else
-        bASourceVectorIsNull = 1;
+	M_EvalNextParameter(p_stValue);
+	stVectorU = M_GetSetParam_stVectorValue(p_stValue);
 
-    if (xEps <= MTH_M_xAbs(Vx) || xEps <= MTH_M_xAbs(Vy) || xEps <= MTH_M_xAbs(Vz))
-        AI_VAA_vQuickNormalize(&Vx, &Vy, &Vz);
-    else
-        bASourceVectorIsNull = 1;
+	M_EvalNextParameter(p_stValue);
+	stVectorV = M_GetSetParam_stVectorValue(p_stValue);
 
-    switch (eFuncId)
-    {
-    case eFunc_VectorAngle:
-        if (bASourceVectorIsNull)
-        {
-            p_stTree = (AI_tdstNodeInterpret *)AI_M_pfn_fn_p_stSkipThisArgument(p_stTree);
-            xResult  = 0.0f;
-        }
-        else
-        {
-            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-            ucPlan   = p_stValue->uParam.ucValue;
+	if (VectorNul(stVectorU))
+		bASourceVectorIsNull = TRUE;
+	else
+		MTH3D_M_vQuickNormalizeVector(&stVectorU, &stVectorU);
+	if (VectorNul(stVectorV))
+		bASourceVectorIsNull = TRUE;
+	else
+		MTH3D_M_vQuickNormalizeVector(&stVectorV, &stVectorV);
 
-            xCos = Ux * Vx + Uy * Vy + Uz * Vz;
-            if (xCos > 1.0f)       xCos = 1.0f;
-            else if (xCos < -1.0f) xCos = -1.0f;
-            xAngle = (float)acos((double)xCos);
+	switch (eFuncId)
+	{
+	case eFunc_VectorAngle :
+		if ( bASourceVectorIsNull )
+		{
 
-            if (ucPlan == 0)      { if (Ux * Vy - Uy * Vx < 0.0f) xAngle = -xAngle; }
-            else if (ucPlan == 1) { if (Uy * Vz - Uz * Vy < 0.0f) xAngle = -xAngle; }
-            else if (ucPlan == 2) { if (Uz * Vx - Ux * Vz < 0.0f) xAngle = -xAngle; }
+			p_stTree = fn_p_stSkipThisArgument(p_stTree);
 
-            xResult = xAngle * AI_VAA_xRadToDeg;
-        }
-        break;
+			xAngle = MTH_C_ZERO;
+		}
+		else
+		{
 
-    case eFunc_VectorCos:
-        if (bASourceVectorIsNull)
-        {
-            xResult = 1.0f;
-        }
-        else
-        {
-            xCos = Ux * Vx + Uy * Vy + Uz * Vz;
-            if (xCos > 1.0f)       xCos = 1.0f;
-            else if (xCos < -1.0f) xCos = -1.0f;
-            xResult = xCos;
-        }
-        break;
+			M_EvalNextParameter(p_stValue);
+			ucPlan = M_GetSetParam_ucValue(p_stValue);
 
-    case eFunc_VectorSin:
-        if (bASourceVectorIsNull)
-        {
-            xResult  = 0.0f;
-            p_stTree = (AI_tdstNodeInterpret *)AI_M_pfn_fn_p_stSkipThisArgument(p_stTree);
-        }
-        else
-        {
-            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-            ucPlan   = p_stValue->uParam.ucValue;
+			xCos = MTH3D_M_xDotProductVector(&stVectorU,&stVectorV);
+			if ( MTH_M_bGreater(xCos,MTH_C_ONE) )
+				xCos = MTH_C_ONE;
+			else if ( MTH_M_bLess(xCos,MTH_C_MinusONE) )
+				xCos = MTH_C_MinusONE;
+			xAngle = MTH_M_xACos(xCos);
 
-            xCrossX = Uy * Vz - Uz * Vy;
-            xCrossY = Uz * Vx - Ux * Vz;
-            xCrossZ = Ux * Vy - Uy * Vx;
-            AI_VAA_vQuickNorm(xCrossX, xCrossY, xCrossZ, xSin);
+			switch ( ucPlan )
+			{
+			case C_ucPlanxOy :
+				xTmp = MTH_M_xSub(MTH_M_xMul(stVectorU.xX,stVectorV.xY), MTH_M_xMul(stVectorU.xY,stVectorV.xX));
+				if ( MTH_M_bLessZero(xTmp) )
+					xAngle = MTH_M_xNeg(xAngle);
+				break;
 
-            if (ucPlan == 0)      { if (xCrossZ < 0.0f) xSin = -xSin; }
-            else if (ucPlan == 1) { if (xCrossX < 0.0f) xSin = -xSin; }
-            else if (ucPlan == 2) { if (xCrossY < 0.0f) xSin = -xSin; }
+			case C_ucPlanyOz :
+				xTmp = MTH_M_xSub(MTH_M_xMul(stVectorU.xY,stVectorV.xZ), MTH_M_xMul(stVectorU.xZ,stVectorV.xY)) ;
+				if ( MTH_M_bLessZero(xTmp) )
+					xAngle = MTH_M_xNeg(xAngle);
+				break;
 
-            if (xSin > 1.0f)       xSin = 1.0f;
-            else if (xSin < -1.0f) xSin = -1.0f;
-            xResult = xSin;
-        }
-        break;
+			case C_ucPlanzOx :
+				xTmp = MTH_M_xSub(MTH_M_xMul(stVectorU.xZ,stVectorV.xX), MTH_M_xMul(stVectorU.xX,stVectorV.xZ)) ;
+				if ( MTH_M_bLessZero(xTmp) )
+					xAngle = MTH_M_xNeg(xAngle);
+			}
+			xAngle = MTH_M_xRadToDeg(xAngle);
+		}
+		M_Full_GetSetParam_Float(p_stValue, xAngle);
+		break;
 
-    default:
-        return p_stTree;
-    }
+	case eFunc_VectorCos :
+		if ( bASourceVectorIsNull )
+		{
 
-    p_stValue->uParam.xValue = xResult;
-    p_stValue->eType         = 8;
-    return p_stTree;
+			xCos = MTH_C_ONE;
+		}
+		else
+		{
+
+			xCos = MTH3D_M_xDotProductVector(&stVectorU,&stVectorV);
+
+			if ( MTH_M_bGreater(xCos,MTH_C_ONE) )
+				xCos = MTH_C_ONE;
+			else if ( MTH_M_bLess(xCos,MTH_C_MinusONE) )
+				xCos = MTH_C_MinusONE;
+		}
+		M_Full_GetSetParam_Float(p_stValue,xCos);
+		break;
+
+	case eFunc_VectorSin :
+		if ( bASourceVectorIsNull )
+		{
+
+			p_stTree = fn_p_stSkipThisArgument(p_stTree);
+
+			xSin = MTH_C_ZERO;
+		}
+		else
+		{
+
+			M_EvalNextParameter(p_stValue);
+			ucPlan = M_GetSetParam_ucValue(p_stValue);
+
+			MTH3D_M_vCrossProductVectorWithoutBuffer(&stOrthVector,&stVectorU,&stVectorV);
+			xSin = MTH3D_M_xQuickNormVector(&stOrthVector);
+
+			switch (ucPlan)
+			{
+			case C_ucPlanxOy :
+				if ( MTH_M_bLessZero(MTH3D_M_xGetZofVector(&stOrthVector)) )
+					xSin = MTH_M_xNeg(xSin);
+				break;
+
+			case C_ucPlanyOz :
+				if ( MTH_M_bLessZero(MTH3D_M_xGetXofVector(&stOrthVector)) )
+					xSin = MTH_M_xNeg(xSin);
+				break;
+
+			case C_ucPlanzOx :
+				if ( MTH_M_bLessZero(MTH3D_M_xGetYofVector(&stOrthVector)) )
+					xSin = MTH_M_xNeg(xSin);
+
+			default :
+				break;
+			}
+
+			if ( MTH_M_bGreater(xSin,MTH_C_ONE) )
+				xSin = MTH_C_ONE;
+			else if ( MTH_M_bLess(xSin,MTH_C_MinusONE) )
+				xSin = MTH_C_MinusONE;
+		}
+		M_Full_GetSetParam_Float(p_stValue,xSin);
+
+	default :
+		break;
+	}
+	return p_stTree;
+	#undef VectorNul
 }
 
 /* 0x0047A150 */

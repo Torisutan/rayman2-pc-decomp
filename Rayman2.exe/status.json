@@ -18077,8 +18077,8 @@
 "addr": "0x00479BE0",
 "name": "fn_p_stVectorAndAngle",
 "src": "src/AI/Functio1.c",
-"len": 1345,
-"verdict": "MISMATCH"
+"len": 1389,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0047A150",
