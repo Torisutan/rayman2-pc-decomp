@@ -73,7 +73,7 @@ EXTERN unsigned char AI_g_ucDynamicAlloc;
 
 EXTERN long AI_g_iNumLoop;
 
-#define AI_g_p_stMainActor             (GAM_g_stEngineStructure.g_hNextMainActor)
+#define AI_g_p_stMainActor             (g_stEngineStructure.g_hNextMainActor)
 
 #undef EXTERN
 #if !defined(D_AI_VariableDefine)
@@ -97,4 +97,4 @@ EXTERN unsigned char g_ucNRule;
 extern long  AI_TEXT_gai_IntParameters[10];
 extern float AI_TEXT_gax_RealParameters[10];
 
-#define AI_OPT_p_stLanguageTable  ((char *)GAM_g_stEngineStructure.p_stLanguageTable)
+#define AI_OPT_p_stLanguageTable  ((char *)g_stEngineStructure.p_stLanguageTable)

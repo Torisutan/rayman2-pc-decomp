@@ -58,8 +58,8 @@ static unsigned int gam_lcg_step(unsigned int seed)
 
 #include "GLI/misc_trivial.h"
 
-#define GAM_g_stMainCharacterPosition (GAM_g_stEngineStructure.stMainCharacterPosition)
-#define GAM_g_stMainCameraPosition    (GAM_g_stEngineStructure.stMainCameraPosition)
+#define GAM_g_stMainCharacterPosition (g_stEngineStructure.stMainCharacterPosition)
+#define GAM_g_stMainCameraPosition    (g_stEngineStructure.stMainCameraPosition)
 
 #include "MTH/MTH_fopt.h"
 #include "GLI/ui_state.h"
@@ -74,7 +74,7 @@ extern void __cdecl GAM_PC_fn_vCloseExternalCtrlFile(void);
 
 #include "GAM/STRUCTUR/Engmode.h"
 
-#define GAM_g_h_StdCamCaracter (GAM_g_stEngineStructure.h_StdCamCaracter)
+#define GAM_g_h_StdCamCaracter (g_stEngineStructure.h_StdCamCaracter)
 
 #include "IPT/IPT_Main.h"
 #include "GAM/Micros.h"
@@ -135,7 +135,7 @@ unsigned char GAM_fn_bIsStoppingProgram(void)
 {
     unsigned char ucReturn = 0;
 
-    if (GAM_g_stEngineStructure.eEngineMode == E_EM_ModeStoppingProgram)
+    if (g_stEngineStructure.eEngineMode == E_EM_ModeStoppingProgram)
         ucReturn = 1;
 
     return ucReturn;
@@ -146,9 +146,9 @@ unsigned char GAM_fn_bIsDesInitMode(void)
 {
     unsigned char ucReturn = 0;
 
-    if (GAM_g_stEngineStructure.eEngineMode == E_EM_ModeStoppingProgram ||
-        GAM_g_stEngineStructure.eEngineMode == E_EM_ModeChangeLevel ||
-        GAM_g_stEngineStructure.eEngineMode == E_EM_ModePlayerDead ||
+    if (g_stEngineStructure.eEngineMode == E_EM_ModeStoppingProgram ||
+        g_stEngineStructure.eEngineMode == E_EM_ModeChangeLevel ||
+        g_stEngineStructure.eEngineMode == E_EM_ModePlayerDead ||
         SNA_PC_fn_ucGetLoadType() == 2)
         ucReturn = 1;
 
@@ -163,10 +163,10 @@ void GAM_fn_vChooseTheGoodInit(void)
     unsigned char *p_byte1   = &SNA_PC_g_ucNextRelocationTableKind;
     unsigned char *p_byte2   = &GAM_PC_g_ucAlwaysSpawnCounter;
     unsigned int  *p_ulLCG   = &MMG_g_ulLCGState;  /* 0x00510bf0 */
-    unsigned char  ucRNGCount = GAM_g_stEngineStructure.ucNumberOfLevels;
+    unsigned char  ucRNGCount = g_stEngineStructure.ucNumberOfLevels;
     unsigned int   uVar;
 
-    switch (GAM_g_stEngineStructure.eEngineMode)
+    switch (g_stEngineStructure.eEngineMode)
     {
     case E_EM_ModeStartingProgram:
         fn_vFirstInitEngine();          /* 0x00403430 */
@@ -231,7 +231,7 @@ void fn_vChooseTheGoodDesInit(void)
     /* 0x402710 */
     unsigned char *p_bSaveFlag = &GAM_PC_g_ucMode6SaveFlag;
 
-    switch (GAM_g_stEngineStructure.eEngineMode)
+    switch (g_stEngineStructure.eEngineMode)
     {
     case E_EM_ModeStoppingProgram:
         fn_vDesInitLevelLoop();         /* 0x004044a0 */
@@ -268,15 +268,15 @@ void fn_vChooseTheGoodDesInit(void)
 void fn_vOneTrame(void)
 {
 
-    GAM_g_stEngineStructure.hGLDDevice   = (short)fn_hGetGLDDevice(0);
-    GAM_g_stEngineStructure.hGLDViewport = (short)fn_hGetGLDViewport(0);
-    GAM_g_stEngineStructure.hDrawSem     = fn_hGetDrawSemaphore();
+    g_stEngineStructure.hGLDDevice   = (short)fn_hGetGLDDevice(0);
+    g_stEngineStructure.hGLDViewport = (short)fn_hGetGLDViewport(0);
+    g_stEngineStructure.hDrawSem     = fn_hGetDrawSemaphore();
 
     p_fn_vNetEngine();
     if (GAM_fn_bIsStoppingProgram())
         return;
     p_fn_vEngine();
-    if (GAM_g_stEngineStructure.eEngineMode == E_EM_ModeStoppingProgram)
+    if (g_stEngineStructure.eEngineMode == E_EM_ModeStoppingProgram)
         return;
     p_fn_vDisplayAll();
     p_fn_vReadInput();

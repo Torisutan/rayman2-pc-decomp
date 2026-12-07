@@ -43,7 +43,7 @@ void __cdecl fn_vAnalyse3DOSSpecialInputActions(void);
 
 void __cdecl fn_vEngineReadInput(void)
 {
-	if (GAM_g_stEngineStructure.eInputMode==IM_Normal)
+	if (g_stEngineStructure.eInputMode==IM_Normal)
 	{
 		IPT_fn_vReadInput();
 		fn_vAnalyse3DOSSpecialInputActions();

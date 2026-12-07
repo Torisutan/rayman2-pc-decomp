@@ -11,9 +11,7 @@
 #define INO_PC_M_wReadJoystick(pDevice)            INO_PC_wReadJoystickDI(pDevice)
 #endif
 
-/* 0x00509DE0 */
-INO_tdhDevice INO_PC_a_hDevices_storage[INO_C_wNbMaxDevice];
-#define INO_PC_a_hDevices  (INO_PC_a_hDevices_storage)
+INO_tdhDevice INO_PC_g_a_hDevices[INO_C_wNbMaxDevice];   /* 0x00509DE0 */
 
 #if defined(WIN32)
 extern long (__cdecl *_imp__time)(long *pTimer);
@@ -64,9 +62,8 @@ short __cdecl INO_PC_wReadJoystickDemo(INO_tdstDevice *pDevice);
 short __cdecl INO_PC_wReadJoystickDI(INO_tdstDevice *pDevice);
 
 #define INO_PC_C_wMaxActiveKey    0x80
-/* 0x00506C80 */
-unsigned short INO_PC_g_a_wActiveKey_storage[INO_PC_C_wMaxActiveKey];
-#define INO_PC_g_a_wActiveKey     (INO_PC_g_a_wActiveKey_storage)
+
+unsigned short INO_g_a_wActiveKey[INO_PC_C_wMaxActiveKey];   /* 0x00506C80 */
 
 #include "INO/Joystick.h"
 
@@ -133,7 +130,7 @@ short __cdecl INO_fn_wInit(HINSTANCE hInstance, HWND hWindow)
 
     if (INO_PC_g_bInited == 0) {
         for (i = 0; i < INO_C_wNbMaxDevice; i++) {
-            INO_PC_a_hDevices[i] = (INO_tdhDevice)0;
+            INO_PC_g_a_hDevices[i] = (INO_tdhDevice)0;
         }
         if (INO_PC_M_bInitInput(hInstance, hWindow) == 0) {
             return 0;
@@ -154,8 +151,8 @@ void __cdecl INO_PC_fn_vShutdown(void)
 
     if (INO_PC_g_bInited != 0) {
         for (i = 0; i < INO_C_wNbMaxDevice; i++) {
-            if (INO_PC_a_hDevices[i] != (INO_tdhDevice)0) {
-                INO_fn_wReleaseDevice(INO_PC_a_hDevices[i]);
+            if (INO_PC_g_a_hDevices[i] != (INO_tdhDevice)0) {
+                INO_fn_wReleaseDevice(INO_PC_g_a_hDevices[i]);
             }
         }
         INO_PC_M_vReleaseInput();
@@ -230,7 +227,7 @@ INO_tdhDevice __cdecl INO_fn_hCreateDevice(unsigned short uwType, short wHistori
         wSlot = INO_PC_pfn_SlotAssign(pDevice);
         if (wSlot != -1) {
             INO_PC_g_wDeviceCount++;
-            INO_PC_a_hDevices[wSlot] = pDevice;
+            INO_PC_g_a_hDevices[wSlot] = pDevice;
             if ((uwType & 0x0c) != 0) {
                 INO_PC_pfn_Activate(pDevice);
             }
@@ -252,11 +249,11 @@ short __cdecl INO_fn_wReleaseDevice(INO_tdhDevice hDevice)
         return 0;
     }
 
-    for (i = 0, pSlot = INO_PC_a_hDevices;
-         (long)pSlot < (long)(INO_PC_a_hDevices + INO_C_wNbMaxDevice);
+    for (i = 0, pSlot = INO_PC_g_a_hDevices;
+         (long)pSlot < (long)(INO_PC_g_a_hDevices + INO_C_wNbMaxDevice);
          i++, pSlot++) {
         if (*pSlot == hDevice) {
-            INO_PC_a_hDevices[i] = (INO_tdhDevice)0;
+            INO_PC_g_a_hDevices[i] = (INO_tdhDevice)0;
             break;
         }
     }
@@ -265,7 +262,7 @@ short __cdecl INO_fn_wReleaseDevice(INO_tdhDevice hDevice)
         return 0;
     }
     INO_PC_wReleaseDeviceSlot(hDevice);
-    INO_PC_a_hDevices[i] = (INO_tdhDevice)0;
+    INO_PC_g_a_hDevices[i] = (INO_tdhDevice)0;
     INO_PC_pfn_FreeClear(&hDevice->p_stState);
     INO_PC_pfn_FreeClear(&hDevice->p_stCaps);
     INO_PC_pfn_FreeClear(&hDevice->pvHistoric);
@@ -281,7 +278,7 @@ short __cdecl INO_fn_wIsHandleValid(INO_tdhDevice hDev)
 
     if (INO_PC_bIsInited() && hDev != (INO_tdhDevice)0) {
         for (i = 0; i < INO_C_wNbMaxDevice; i++) {
-            if (INO_PC_a_hDevices[i] == hDev) {
+            if (INO_PC_g_a_hDevices[i] == hDev) {
                 return 1;
             }
         }
@@ -309,7 +306,7 @@ short __cdecl INO_fn_wReadAllDevices(unsigned short uwType, short wMode)
     }
 
     for (i = 0; i < INO_C_wNbMaxDevice; i++) {
-        pDevice = INO_PC_a_hDevices[i];
+        pDevice = INO_PC_g_a_hDevices[i];
         if (pDevice != (INO_tdstDevice *)0 &&
             ((unsigned char)pDevice->uwType & (unsigned char)uwType) != 0 &&
             (pDevice->p_stState->ucStatus & INO_C_ucActivated) != 0) {
@@ -318,7 +315,7 @@ short __cdecl INO_fn_wReadAllDevices(unsigned short uwType, short wMode)
                 INO_PC_wRefreshDeviceCaps(pDevice);
                 break;
             }
-            pDevice = INO_PC_a_hDevices[i];
+            pDevice = INO_PC_g_a_hDevices[i];
             if ((pDevice->p_stState->ucStatus & INO_C_ucConnected) != 0) {
                 sResult = (short)(sResult & pDevice->pfnRead(pDevice));
             }
@@ -1071,12 +1068,12 @@ short __cdecl INO_fn_wAddActiveKey(short wKey)
     if (INO_PC_g_uwActiveKeyCount <= (INO_PC_C_wMaxActiveKey - 1)) {
         uCount = (int)INO_PC_g_uwActiveKeyCount;
         for (i = 0; i < uCount; i++) {
-            if ((unsigned int)INO_PC_g_a_wActiveKey[i] == (unsigned int)(int)wKey) {
+            if ((unsigned int)INO_g_a_wActiveKey[i] == (unsigned int)(int)wKey) {
                 return 0;
             }
         }
         INO_PC_g_uwActiveKeyCount = (unsigned short)(INO_PC_g_uwActiveKeyCount + 1);
-        INO_PC_g_a_wActiveKey[uCount] = (unsigned short)wKey;
+        INO_g_a_wActiveKey[uCount] = (unsigned short)wKey;
     }
     return 0;
 }
@@ -1103,7 +1100,7 @@ short __cdecl INO_PC_wSetupKeyboardDI(INO_tdstDevice *pDevice)
     }
 
     for (uiIndex = 0; uiIndex < INO_PC_C_wMaxActiveKey; uiIndex++) {
-        INO_PC_g_a_wActiveKey[uiIndex] = 0;
+        INO_g_a_wActiveKey[uiIndex] = 0;
     }
     INO_PC_g_uwActiveKeyCount = 0;
     GetKeyboardLayoutNameA((LPSTR)INO_PC_aucKeyboardLayoutName);
@@ -1308,7 +1305,7 @@ int __cdecl INO_PC_fn_iReadKeyboardFrame(INO_tdstDevice *pDevice)
     uwIndex = 0;
     if (INO_PC_g_uwActiveKeyCount != 0) {
         do {
-            uwKey = INO_PC_g_a_wActiveKey[uwIndex];
+            uwKey = INO_g_a_wActiveKey[uwIndex];
             if (pbCur[uwKey] != pbOther[uwKey]) {
                 sChanged = 1;
                 if (pbCur[uwKey] != 0) {

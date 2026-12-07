@@ -188,7 +188,7 @@ static const unsigned long AI_x0_001_bits    = 0x3A83126Fu;
 
 #include "GAM/GamOpt.h"
 
-#define AI_M_g_h_StdCamCaracter    (GAM_g_stEngineStructure.h_StdCamCaracter)
+#define AI_M_g_h_StdCamCaracter    (g_stEngineStructure.h_StdCamCaracter)
 
 #define AI_M_pfn_HIE_vComputeNewRelativeMatrix HIE_fn_vComputeNewRelativeMatrix
 #define AI_M_pfn_HIE_vRefreshHierarchy       HIE_fn_vRefreshHierarchy
@@ -214,8 +214,8 @@ static __inline void fn_v3dDataSetAnimMatrixHasChanged(MS_tdxHandleTo3dData h_3d
 
 #include "AI/GSParam.h"
 
-static long AI_PAD_lCheat1Enable_storage;   /* 0x4A708C */
-static long AI_PAD_lCheat2Enable_storage;   /* 0x4A7088 */
+static long AI_PC_s_lCheat1Enable;   /* 0x004A708C */
+static long AI_PC_s_lCheat2Enable;   /* 0x004A7088 */
 
 #define AI_M_pfn_fn_vSetCapabilities    fn_vSetCapabilities
 #define AI_M_pfn_fn_vAddCapabilities    fn_vAddCapabilities
@@ -342,8 +342,7 @@ signed char g_cJoystickXmax = C_Pad_DefaultXMaxCalibration;   /* 0x4A40A8 */
 signed char g_cJoystickYmin = C_Pad_DefaultYMinCalibration;   /* 0x4A40AC */
 signed char g_cJoystickYmax = C_Pad_DefaultYMaxCalibration;   /* 0x4A40B0 */
 
-#define AI_PAD_lCheat1Enable     (AI_PAD_lCheat1Enable_storage)
-#define AI_PAD_lCheat2Enable     (AI_PAD_lCheat2Enable_storage)
+/* 0x4A708C */
 extern void (__cdecl *AI_PC_g_a2_pfnPadCheat[2])(void);
 #define AI_PAD_pfnCheat          (AI_PC_g_a2_pfnPadCheat[1])
 
@@ -555,7 +554,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stMiscProcedure(HIE_tdstSuperObject *p_SuperO
             if ( M_ObjectIsAlreadyTreated(p_stObj) )
             {
 
-                ((MS_tdxHandleToStandardGame)p_stObj->h_StandardGame)->ulLastTrame = GAM_g_stEngineStructure.stEngineTimer.ulTrameNumber - 1;
+                ((MS_tdxHandleToStandardGame)p_stObj->h_StandardGame)->ulLastTrame = g_stEngineStructure.stEngineTimer.ulTrameNumber - 1;
 
                 HIE_fn_vInvalidateHierarchy(M_GetSuperObject(p_stObj));
             }
@@ -571,12 +570,12 @@ AI_tdstNodeInterpret *__cdecl fn_p_stMiscProcedure(HIE_tdstSuperObject *p_SuperO
             {
                 fn_vSaveEngineClock();
             }
-            else if ( GAM_g_stEngineStructure.bEngineFrozen )   /* 0x467A0D */
+            else if ( g_stEngineStructure.bEngineFrozen )   /* 0x467A0D */
             {
                 fn_vLoadEngineClock();
             }
 
-            GAM_g_stEngineStructure.bEngineFrozen = bFreeze;
+            g_stEngineStructure.bEngineFrozen = bFreeze;
         }
         return p_stTree;
         break;
@@ -1904,7 +1903,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stTurnProcedure(
 			{
 				case eProc_Turn:
 					xAngle=MTH_M_xDegToRad(xAngle);
-					xAngle =MTH_M_xMul(xAngle,MTH_M_xMul(MTH_M_xLongToReal(GAM_g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime),MTH_M_xConstFloatToReal(0.001f)));
+					xAngle =MTH_M_xMul(xAngle,MTH_M_xMul(MTH_M_xLongToReal(g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime),MTH_M_xConstFloatToReal(0.001f)));
 					MEC_vTurnAroundZAxis ( p_stDynamics,xAngle );
 				break;
 				case eProc_Turn2:
@@ -2006,7 +2005,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stStringProc(
         GAM_g_ucCurrentLanguage = stParam.uParam.ucValue;
         AI_M_pfn_fn_vWriteProfileString(
             "RAYMAN2", "Language",
-            ((tdstLanguageStructure *)GAM_g_stEngineStructure.p_stLanguageTable)[stParam.uParam.ucValue].szLanguageCode);
+            ((tdstLanguageStructure *)g_stEngineStructure.p_stLanguageTable)[stParam.uParam.ucValue].szLanguageCode);
 #ifdef RAYMAN2_LANGUAGE_ONCE
         GAM_fn_vLanguageChosen();
 #endif
@@ -3047,25 +3046,25 @@ AI_tdstNodeInterpret *__cdecl fn_p_stWorldMapProc(
         ucVarId  = (unsigned char)M_ucVarIdInterpret(p_stTree);
         p_stTree ++;
 
-        if (GAM_g_stEngineStructure.xDemoMode != 0)
+        if (g_stEngineStructure.xDemoMode != 0)
         {
-            GAM_g_stEngineStructure.ucPreviousLevel = 0;
-            M_Full_GetSetParam_Integer(&stParam, GAM_g_stEngineStructure.ucPreviousLevel);
+            g_stEngineStructure.ucPreviousLevel = 0;
+            M_Full_GetSetParam_Integer(&stParam, g_stEngineStructure.ucPreviousLevel);
         }
         else
-            M_Full_GetSetParam_Integer(&stParam, GAM_g_stEngineStructure.ucPreviousLevel);
+            M_Full_GetSetParam_Integer(&stParam, g_stEngineStructure.ucPreviousLevel);
 
         ucVarId = fn_ucSetDsgVar(ucVarId, 0, AI_M_p_stMindRaw(p_SuperObjPerso), &stParam);
 
         ucVarId  = (unsigned char)M_ucVarIdInterpret(p_stTree);
         p_stTree ++;
-        if (GAM_g_stEngineStructure.xDemoMode != 0)
+        if (g_stEngineStructure.xDemoMode != 0)
         {
-            GAM_g_stEngineStructure.ucExitIdToQuitPrevLevel = 0;
-            M_Full_GetSetParam_Integer(&stParam, GAM_g_stEngineStructure.ucExitIdToQuitPrevLevel);
+            g_stEngineStructure.ucExitIdToQuitPrevLevel = 0;
+            M_Full_GetSetParam_Integer(&stParam, g_stEngineStructure.ucExitIdToQuitPrevLevel);
         }
         else
-            M_Full_GetSetParam_Integer(&stParam, GAM_g_stEngineStructure.ucExitIdToQuitPrevLevel);
+            M_Full_GetSetParam_Integer(&stParam, g_stEngineStructure.ucExitIdToQuitPrevLevel);
 
         ucVarId = fn_ucSetDsgVar(ucVarId, 0, AI_M_p_stMindRaw(p_SuperObjPerso), &stParam);
         break;
@@ -3073,12 +3072,12 @@ AI_tdstNodeInterpret *__cdecl fn_p_stWorldMapProc(
 
     case eProc_SetUsedExitIdentifier:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        if (GAM_g_stEngineStructure.xDemoMode == 0)
-            GAM_g_stEngineStructure.ucPreviousLevel = stParam.uParam.ucValue;
+        if (g_stEngineStructure.xDemoMode == 0)
+            g_stEngineStructure.ucPreviousLevel = stParam.uParam.ucValue;
 
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        if (GAM_g_stEngineStructure.xDemoMode == 0)
-            GAM_g_stEngineStructure.ucExitIdToQuitPrevLevel = stParam.uParam.ucValue;
+        if (g_stEngineStructure.xDemoMode == 0)
+            g_stEngineStructure.ucExitIdToQuitPrevLevel = stParam.uParam.ucValue;
         break;
 
     default:
@@ -4763,12 +4762,12 @@ AI_tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
         goto fin;
     }
 
-    iDt = GAM_g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
+    iDt = g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
     iDeltaFrame = MTH_M_xRealToLong(
         MTH_M_xAdd(
             MTH_M_xDiv(
                 MTH_M_xLongToReal(iDt),
-                MTH_M_xMul(M_xGetFrameLength(GAM_g_stEngineStructure.stEngineTimer), MTH_M_xLongToReal(1000))
+                MTH_M_xMul(M_xGetFrameLength(g_stEngineStructure.stEngineTimer), MTH_M_xLongToReal(1000))
             ),
             MTH_C_Inv2
         )
@@ -4862,8 +4861,8 @@ AI_tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
         iXValue = iCalX;
         iYValue = iCalY;
 
-        if (AI_PAD_lCheat1Enable != 0) AI_PAD_pfnCheat();
-        if (AI_PAD_lCheat2Enable != 0) AI_PAD_pfnCheat();
+        if (AI_PC_s_lCheat1Enable != 0) AI_PAD_pfnCheat();
+        if (AI_PC_s_lCheat2Enable != 0) AI_PAD_pfnCheat();
         if (AI_PAD_lCurXValue != iXValue) iXValue = AI_PAD_lCurXValue;
         if (AI_PAD_lCurYValue != iYValue) iYValue = AI_PAD_lCurYValue;
 
@@ -6278,12 +6277,12 @@ AI_tdstNodeInterpret *__cdecl fn_p_stSPOSuperimpoed(
 			xY = MTH_M_xMul( MTH_M_xLongToReal(lY), AI_SPO_x0_001 ) ;
 			xZ = MTH_M_xMul( MTH_M_xLongToReal(lZ), AI_SPO_x0_001 ) ;
 
-			AI_M_pfn_GLI_vGet3DVertexFromScreenPos(&GAM_g_stEngineStructure.stFixViewportAttr, &stVertex, xX, xY, xZ);
+			AI_M_pfn_GLI_vGet3DVertexFromScreenPos(&g_stEngineStructure.stFixViewportAttr, &stVertex, xX, xY, xZ);
 			POS_fn_vSetTranslationVector(hPersoGlobalMatrix,&stVertex);
 
 			hPersoGlobalMatrix->ulType = 4;
 			hPersoGlobalMatrix->stTransformMatrix.stCol_2.xZ = hPersoGlobalMatrix->stTransformMatrix.stCol_0.xX =
-				MTH_M_xMul(MTH_M_xLongToReal(GAM_g_stEngineStructure.stFixViewportAttr.dwWidth), AI_SPO_x0_001565);
+				MTH_M_xMul(MTH_M_xLongToReal(g_stEngineStructure.stFixViewportAttr.dwWidth), AI_SPO_x0_001565);
 
 			if ( h_Dynam )
 			{
@@ -6508,7 +6507,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stTurnToPosition(
     xAngle = MTH_M_xACos(xAngle);
 
     if (eProcId == eProc_TurnToPositionSpeed)
-        xMaxAngle = MTH_M_xMul(xMaxAngle, MTH_M_xMul(MTH_M_xLongToReal(GAM_g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime), AI_C_xMilli));
+        xMaxAngle = MTH_M_xMul(xMaxAngle, MTH_M_xMul(MTH_M_xLongToReal(g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime), AI_C_xMilli));
 
     xAngle = MTH_M_xMin(xAngle, xMaxAngle);
 
@@ -6572,11 +6571,11 @@ AI_tdstNodeInterpret *__cdecl fn_p_stFixePositionFade(
     M_EvalNextParameter(&stParam);
     lZ = M_GetSetParam_lValue(&stParam);
 
-    AI_M_pfn_GLI_vGet3DVertexFromScreenPos(&GAM_g_stEngineStructure.stFixViewportAttr, &stVertex,
+    AI_M_pfn_GLI_vGet3DVertexFromScreenPos(&g_stEngineStructure.stFixViewportAttr, &stVertex,
         (float)lX * AI_SPO_x0_01, (float)lY * AI_SPO_x0_01, (float)lZ * AI_SPO_x0_001);
     POS_fn_vSetTranslationVector(p_stLocal, &stVertex);
     p_stLocal->ulType = 4;
-    fScale = (float)GAM_g_stEngineStructure.stFixViewportAttr.dwWidth * AI_SPO_x0_001565;
+    fScale = (float)g_stEngineStructure.stFixViewportAttr.dwWidth * AI_SPO_x0_001565;
     p_stLocal->stTransformMatrix.stCol_0.xX = fScale;
     p_stLocal->stTransformMatrix.stCol_2.xZ = fScale;
     return(p_stTree);
@@ -7549,14 +7548,14 @@ AI_tdstNodeInterpret *__cdecl fn_p_st_SPO_SetEngineDisplayModeFlag(
     {
         unsigned long ulMask = 1UL << lBit;
         if (lType == 2)
-            lType = ((ulMask & GAM_g_stEngineStructure.ulDisplayMode) == 0);
+            lType = ((ulMask & g_stEngineStructure.ulDisplayMode) == 0);
         switch (lType)
         {
         case 0:
-            GAM_g_stEngineStructure.ulDisplayMode &= ~ulMask;
+            g_stEngineStructure.ulDisplayMode &= ~ulMask;
             break;
         case 1:
-            GAM_g_stEngineStructure.ulDisplayMode |= ulMask;
+            g_stEngineStructure.ulDisplayMode |= ulMask;
             break;
         default:
             break;
@@ -7762,11 +7761,11 @@ AI_tdstNodeInterpret *__cdecl AI_fn_p_stSetPcEngineFlags(
         return p_stNext;
     case AI_PC_C_Unknown511:
         p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        AI_PAD_lCheat2Enable_storage = (stParam.uParam.lValue != 0);
+        AI_PC_s_lCheat2Enable = (stParam.uParam.lValue != 0);
         return p_stNext;
     case AI_PC_C_Unknown512:
         p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        AI_PAD_lCheat1Enable_storage = (stParam.uParam.lValue != 0);
+        AI_PC_s_lCheat1Enable = (stParam.uParam.lValue != 0);
         return p_stNext;
     case AI_PC_C_Unknown513:
         p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);

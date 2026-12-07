@@ -368,8 +368,8 @@ AI_tdstNodeInterpret *__cdecl fn_p_stCode4TextAffiche(
 
                     if(TEXT_gc_ViewportFixed)
                     {
-                        float xScaleW = (float)GAM_g_stEngineStructure.stFixViewportAttr.dwWidth  * AI_TA_xInv640;
-                        float xScaleH = (float)GAM_g_stEngineStructure.stFixViewportAttr.dwHeight * AI_TA_xInv480;
+                        float xScaleW = (float)g_stEngineStructure.stFixViewportAttr.dwWidth  * AI_TA_xInv640;
+                        float xScaleH = (float)g_stEngineStructure.stFixViewportAttr.dwHeight * AI_TA_xInv480;
 
                         AI_M_pfn_HIE_fn_SO_vSetSuperimposedFlag(p_SuperObjPersoGenerated);
                         xPosY = MTH_M_xDiv( lPosY, MTH_M_xConstFloatToReal(1000.0f)) ;
@@ -377,14 +377,14 @@ AI_tdstNodeInterpret *__cdecl fn_p_stCode4TextAffiche(
                         if ( stStatus.cJustificationMode == 'c' )
                         {
                             xPosX = MTH_M_xDiv( MTH_M_xConstFloatToReal(500.0f), MTH_M_xConstFloatToReal(1000.0f) );
-                            AI_M_pfn_GLI_vGet3DVertexFromScreenPos( &GAM_g_stEngineStructure.stFixViewportAttr, &stVertex, xPosX, xPosY, xPosZ);
+                            AI_M_pfn_GLI_vGet3DVertexFromScreenPos( &g_stEngineStructure.stFixViewportAttr, &stVertex, xPosX, xPosY, xPosZ);
 
                             stVertex.xX = (stVertex.xX - stStatus.xScreenWidth * AI_TA_xHalf) * xScaleW;
                         }
                         else
                         {
                             xPosX = MTH_M_xDiv( lPosX, MTH_M_xConstFloatToReal(1000.0f) ) ;
-                            AI_M_pfn_GLI_vGet3DVertexFromScreenPos( &GAM_g_stEngineStructure.stFixViewportAttr, &stVertex, xPosX, xPosY, xPosZ);
+                            AI_M_pfn_GLI_vGet3DVertexFromScreenPos( &g_stEngineStructure.stFixViewportAttr, &stVertex, xPosX, xPosY, xPosZ);
                         }
 
                         hPersoGlobalMatrix->ulType = 4;
