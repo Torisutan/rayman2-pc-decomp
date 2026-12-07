@@ -440,7 +440,7 @@ SndBool __stdcall SND_fn_bTestSnd_Win32(void)
     memset(&stVersion, 0, sizeof(stVersion));
     stVersion.dwOSVersionInfoSize = sizeof(stVersion);
     SND_pc_M_bGetOsVersion(&stVersion);
-    return stVersion.dwPlatformId != VER_PLATFORM_WIN32s;
+    return stVersion.dwPlatformId != SND_pc_C_ulPlatformWin32s;
 }
 
 /* 0x0045B600 */
@@ -451,7 +451,7 @@ SndBool __stdcall SND_fn_bTestSnd_WinNT(void)
     memset(&stVersion, 0, sizeof(stVersion));
     stVersion.dwOSVersionInfoSize = sizeof(stVersion);
     SND_pc_M_bGetOsVersion(&stVersion);
-    return stVersion.dwPlatformId == VER_PLATFORM_WIN32_NT;
+    return stVersion.dwPlatformId == SND_pc_C_ulPlatformWin32NT;
 }
 
 #if defined(_DLL_COMPILATION_MODE)

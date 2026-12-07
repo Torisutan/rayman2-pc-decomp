@@ -39,18 +39,13 @@
 #include "GAM/A3d.h"
 
 extern void __cdecl fn_vDestructAllFatherSonLinks(void);  /* 0x0040b0e0 */
-extern void __cdecl fn_vKillAllAlways(void);              /* 0x0040c200 */
 extern void __cdecl AGO_vInit(void);                     /* 0x0045ffa0 */
 extern char *__cdecl FIL_PC_fn_szGetDirectoryOfSaveGame(void);                 /* 0x00492700 */
-extern void __cdecl fn_vKillAllAlwaysModel(void);
 #include "GAM/Always.h"
 #include "SND/sndtype.h"
 #include "SND/sndfile.h"
 extern void __cdecl MOR_PC_fn_vCleanAllMorphTasks(void); /* 0x00443EF0 */
 extern void __cdecl SND_PrintUsedStaticMemory(void);   /* 0x00403290 */
-extern void __cdecl fn_vReinitEngineClock(void);
-extern void __cdecl fn_vInitAllObjectsWhenNewGameStart(void);
-extern void __cdecl fn_vTestUnusedComport(void);
 #include "ALW/ALW_globals.h"
 #include "GAM/a3x_mem.h"
 #include "GLD/GLD_Pub.h"
@@ -75,22 +70,12 @@ static unsigned int gam_lcg_step(unsigned int seed)
     return next;
 }
 
-/* 0x00422720 */
-extern void GLI_xAdjustCameraToViewport(short, short, struct GLI_tdstCamera_ *);
-
-/* 0x00408520 */
-extern void __cdecl SND_fn_vSetVolumeLineSound(void *pLine, long lNewVolume);
-
 /* 0x004099d0 */
 extern void __cdecl GAM_fn_vSetEngineInLevelMode(void);
 
-extern void __cdecl TFMT_vInitTextAfficheStructure(void);
-
 void         GAM_PC_fn_vCheckMemoryCanary(void);
 void __cdecl FUN_004668e0(int iIgnored);
-void         fn_vFirstInitObjectTypeStructure(void);
 void         GAM_fn_vCreateListOfLevel(void);
-void         fn_v_UnclearPreviousLoadedAnims(void);
 unsigned char __cdecl GAM_PC_fn_bDeleteSaveSlot(unsigned int uSlot);
 
 /* 0x00500588 */
@@ -111,10 +96,7 @@ static void gam_fix_rekey_reloc_table(void)
 #include "IPT/IPT_Str.h"
 #include "IPT/IPT.h"
 
-extern void __cdecl SNA_PC_vVerifyCdLevelsFile(void);   /* 0x44DE60 */
-extern char __cdecl FUN_00418960(void);
 extern char *__cdecl FIL_PC_fn_szGetDirectoryOfLevels(void);
-extern void __cdecl FUN_00421820(void);
 extern void __cdecl GLI_PC_fn_vSetTexArchiveFileName(const char *name);
 
 #define GAM_g_stMainCharacterPosition (GAM_g_stEngineStructure.stMainCharacterPosition)
@@ -126,13 +108,10 @@ extern unsigned char fn_bLoadCurrentGameOptions(void);
 extern char *__cdecl FIL_PC_fn_szGetDataDir(void);
 extern char *__cdecl FIL_PC_fn_szGetSoundDir(void);
 extern void __cdecl MTH_fn_vInit(void);
-extern void __cdecl GLI_xInitGli(void);
-extern void __cdecl fn_vInitFrameLenght(void);
 extern void __cdecl GAM_fn_vCreateGameDeviceAndViewPorts(void);
 extern void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short, unsigned short, void *);
 extern void __cdecl GLI_PC_fn_vAllocOverlayBuffer(void);
 extern void __cdecl FUN_00407760(void);
-extern unsigned char __cdecl FUN_0044f4f0(void);
 
 extern void __cdecl GAM_PC_fn_vProcessExternalCtrlCmds();
 #include "SND/sound3D.h"
@@ -140,7 +119,6 @@ extern void __cdecl SND_fn_vSetDopplerFactorSound(long factor);
 
 extern int __cdecl SND_fn_bInitDataLoadSnd(const char *_szFileTitle);
 extern void __cdecl GAM_PC_fn_vCloseExternalCtrlFile(void);
-extern void __cdecl FUN_0044d420(void);
 
 #include "GLI/GLI_Defn.h"
 
@@ -149,25 +127,16 @@ extern void __cdecl FUN_0044d420(void);
 #define GAM_g_h_StdCamCaracter (GAM_g_stEngineStructure.h_StdCamCaracter)
 
 /* 0x40b950 */
-extern void __cdecl fn_vStartEngineClock(void);
-extern void __cdecl fn_vInitAllObjectsWhenPlayerDead(void);
 extern void __cdecl IPT_fn_vActivateAllEntryElements(void);
 #include "GAM/Micros.h"
 
 /* 0x40b950 */
-extern long __cdecl GLD_bSetBackgroundColorForDevice(short, unsigned long);
-extern void __cdecl fn_vForceReinitAllObjects(void);
 extern void __cdecl MOR_fn_vRemoveAllMorphedObjects(void);
 extern void __cdecl MGT_fn_vLastDesInitMagnet(void);
-extern long __cdecl GLD_bClearViewportWithChoice(short, short, short);
-
-/* 0x004052A0 */
-long __cdecl GLD_bDeleteViewport(short hDev_unused, short hVpPacked);
 
 /* 0x4077D0 */
 extern void __cdecl GEO_xSelectMemoryChannel(unsigned int uiMode);
 extern void __cdecl GAM_fn_vSetGameMemoryInLevel(void);
-extern void __cdecl AI_fn_vAIUseLevelMemory(void);
 
 /* 0x00509E74 */
 extern struct IPT_tdstInput_ IPT_g_hInputStructure;
@@ -183,10 +152,6 @@ extern void __cdecl GAM_PC_fn_vCloseCdFallbackFile(void);
 extern void __cdecl fn_vLastDesinitFamilyStructure(void);
 extern void FON_fn_vDesInitFonts(void);
 
-unsigned char SNA_PC_fn_ucGetLoadType(void);
-void GAM_PC_fn_vDeleteEngineFixViewport(void);
-void __cdecl GAM_PC_fn_vShutdownInputDevices(void);
-
 /* 0x00492700 */
 extern char *__cdecl FIL_PC_fn_szGetDirectoryOfSaveGame(void);
 unsigned char __cdecl fn_bPlayerSaveGameGeneral(char *szPath);   /* 0x004103f0 */
@@ -194,25 +159,17 @@ unsigned char __cdecl fn_bLevelSaveGameItSelf(char *szPath);     /* 0x00410400 *
 
 extern void (__cdecl *p_fn_vEngine)(void);       /* 0x0049F37C */
 extern void (__cdecl *p_fn_vDisplayAll)(void);   /* 0x0049F380 */
-void __cdecl GAM_fn_vEngine(void);
-void __cdecl fn_vDisplayAll(void);
 
 /* 0x500554 */
 extern void __cdecl SND_fn_vKillAllObjectSound(void);
 
 extern void __cdecl fn_vDesinitFamilyStructureForPriority(unsigned char ucPriority);
-extern void __cdecl fn_vDestroyAllHierarchy(HIE_tdstSuperObject *p_stSuperObject);
 extern void __cdecl fn_vRemoveAllMicros(void);
-extern void __cdecl GAM_PC_fn_vFreeLevelMemoryUseFix(void);
 
 extern void __cdecl GLI_PC_fn_vUnloadTexturesOfKey(unsigned char ucChannel);
 extern void __cdecl GEO_xDeleteMemoryChannel(unsigned long ulChannel);
-extern void __cdecl fn_vFreeAILevelMemory(void);
-extern void __cdecl fn_vDeleteAILevelMemory(void);
 extern void __cdecl GEO_xSelectMemoryChannel(unsigned int uiMode);
 extern void __cdecl GAM_fn_vSetGameMemoryInFix(void);
-
-extern void __cdecl AI_fn_vAIUseFixMemory(void);   /* 0x00466840 */
 
 /* 0x00440AE0 */
 extern void __cdecl MGT_PC_fn_vDestroyModifiedObject(short sModuleIdx);
@@ -229,21 +186,21 @@ void __cdecl GAM_PC_fn_vLoadFixStreams(void)
     extern long HIE_g_lNbMatrixInStack;                     /* 0x4B98D4 */
     extern unsigned long g_hCollisionGeoObj;                /* 0x50036C */
     extern unsigned long g_hStaticCollisionGeoObj;          /* 0x501404 */
-    extern void *GAM_g_pAnimStack500288;
-    extern void *GAM_g_pAnimStack500298;
-    extern int *p_stFramesKF;                               /* 0x500274 */
-    extern short *p_stAngularSpeedQuats;                    /* 0x5002A0 */
     extern struct IPT_tdstInput_ IPT_g_hInputStructure;     /* 0x509E60 */
 
     char szFixSnaPath[0x218];
     char szFixGptPath[0x114];
     FIL_tdxHandleToFileNameList hSavedLevelNameList;
-    unsigned long ulSavedEventHistoric;      /* 0x50A578 */
+    struct IPT_tdstHistoricElement_ *hSavedEventHistoric;   /* 0x50A578 */
     unsigned long aulSavedTableA[19];        /* 0x509E74 */
     unsigned char aucSavedFlagsB[19];        /* 0x509E61 */
     unsigned char ucSavedOnePad;             /* 0x509E60 */
     unsigned char ucSavedAzerty;             /* 0x50A53E */
-    unsigned char aucFixBlock5002C0[0xAC];   /* 0x5002C0 */
+    struct
+    {
+        IPT_tdstEntryElement *hEngineMonitoredEntry;   /* 0x5002C0 */
+        unsigned char a_ucUnreferenced[0xA8];        /* 0x5002C4 */
+    } stFixIptBlock;                         /* 0x5002C0 */
     unsigned long *pulCur;
     unsigned long *pulEnd;
     unsigned long *pulTpl;
@@ -300,10 +257,10 @@ void __cdecl GAM_PC_fn_vLoadFixStreams(void)
     SNA_PC_vReadAndRelocateBlock((int *)&HIE_g_lNbMatrixInStack, 4);
     g_hCollisionGeoObj = SNA_PC_ulReadAndRelocateLong();
     g_hStaticCollisionGeoObj = SNA_PC_ulReadAndRelocateLong();
-    SNA_PC_vReadAndRelocateBlock((int *)aucFixBlock5002C0, 0xAC);
-    IPT_g_hEngineMonitoredEntry = *(void **)aucFixBlock5002C0;
+    SNA_PC_vReadAndRelocateBlock((int *)&stFixIptBlock, sizeof(stFixIptBlock));
+    IPT_g_hEngineMonitoredEntry = stFixIptBlock.hEngineMonitoredEntry;
 
-    ulSavedEventHistoric = (unsigned long)IPT_g_hInputStructure.hEventHistoric;
+    hSavedEventHistoric = IPT_g_hInputStructure.hEventHistoric;
     ucSavedAzerty = IPT_g_hInputStructure.ucKeyboardType;
     ucSavedOnePad = IPT_g_hInputStructure.ucOnePadActivate;
     memcpy(aucSavedFlagsB, IPT_g_hInputStructure.p_ucValideAndActiveDevice, sizeof(IPT_g_hInputStructure.p_ucValideAndActiveDevice));
@@ -313,7 +270,7 @@ void __cdecl GAM_PC_fn_vLoadFixStreams(void)
     SNA_PC_vReadAndRelocateBlock((int *)&IPT_g_hInputStructure, sizeof(IPT_g_hInputStructure));
 
     IPT_g_hInputStructure.d_stEntryElementArray = (struct IPT_tdstEntryElement_ *)SNA_PC_ulReadAndRelocateLong();
-    IPT_g_hInputStructure.hEventHistoric = (struct IPT_tdstHistoricElement_ *)ulSavedEventHistoric;
+    IPT_g_hInputStructure.hEventHistoric = hSavedEventHistoric;
     memcpy(IPT_g_hInputStructure.a_hINODevice, aulSavedTableA, sizeof(IPT_g_hInputStructure.a_hINODevice));
     memcpy(IPT_g_hInputStructure.p_ucValideAndActiveDevice, aucSavedFlagsB, sizeof(IPT_g_hInputStructure.p_ucValideAndActiveDevice));
     IPT_g_hInputStructure.ucOnePadActivate = ucSavedOnePad;
@@ -344,7 +301,7 @@ void __cdecl GAM_PC_fn_vLoadFixStreams(void)
     GLI_PC_fn_vSetTexArchiveFileName(szFixSnaPath);
     SNA_g_ucNextRelocationTableToLoad = 0xff;
     SNA_PC_g_ucNextRelocationTableKind = 3;
-    FUN_00421820();
+    GLI_vEndofGeometricLoad();
     GAM_g_stEngineStructure.hLevelNameList = hSavedLevelNameList;
     SNA_g_ucNextRelocationTableToLoad = 0xff;
     SNA_PC_g_ucNextRelocationTableKind = 2;
@@ -591,7 +548,6 @@ void fn_vFirstInitEngine(void)
 }
 void FIL_PC_fn_vInitTempPath(void);
 void FUN_00405a30(void);
-void __cdecl GAM_PC_fn_vLoadGliDll(void);
 extern void __cdecl GEO_xInitGEOError(void);         /* 0x0041BBE0 */
 extern void __cdecl IPT_fn_vFirstInitInput(void);    /* 0x0042DE50 */
 extern void __cdecl RND_fn_vFirstInitRandom(void);   /* 0x00449A50 */
@@ -599,11 +555,8 @@ extern void __cdecl RND_fn_vFirstInitRandom(void);   /* 0x00449A50 */
 void GLI_PC_fn_vFirstInitErrAndMemory(void);
 void FIL_fn_vFirstInit(void);
 extern void __cdecl FUN_0045ec20(void);
-extern void __cdecl fn_vFirstInitAIMemory(void);     /* 0x00466770 */
 extern void __cdecl fn_vFirstInitGameMemory(void);   /* 0x004077A0 */
-void FUN_0044d410(void);
 void GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg);
-void __cdecl SNA_PC_fn_vSetLoadType(unsigned char ucValue);
 
 void FUN_00403690(void)
 {
@@ -697,12 +650,10 @@ extern void *__stdcall SND_fn_pGetBinEvent(unsigned long ulBinId);
 extern void __cdecl SNA_PC_fn_vSetLoadType(unsigned char);
 void __cdecl GAM_PC_fn_vReseedLoadTables(void);
 extern unsigned char fn_bLoadLevelSaveGameAfterLoadLevel(void);
-extern void __cdecl fn_vInitAllObjectsWhenSavedGameJustLoaded(void);
 extern void __cdecl GLI_PC_fn_vShowProgressUiIfOverlay(void);
 #include "GLI/ui_reset_redraw.h"
 #include "GLI/GLI_globals.h"
 extern void __cdecl GLI_PC_fn_vReadIniString(const char *, const char *, unsigned long, char *);
-extern void __cdecl GLD_PC_fn_vRestartFrameTimer(void);
 
 void fn_vInitLevelLoop(void)
 {
@@ -721,6 +672,7 @@ void fn_vInitLevelLoop(void)
     char  szSaveNextName[260];
     unsigned char abSaveTimer[sizeof(GAM_tdstEngineTimerStructure)];  /* 0x5003e4 */
     int   iSaveBlock488;
+    MTH_tdxReal xSaveNear;
     void *pvSaveDrawSem;
     GLI_tdstCamera *p_stCam;
     char  cTableId;
@@ -929,15 +881,14 @@ void fn_vInitLevelLoop(void)
 
             strcpy(szSaveFirstName, GAM_g_stEngineStructure.szFirstLevelName);
             strcpy(szSaveNextName,  GAM_g_stEngineStructure.szNextLevelName);
-
-            iSaveBlock488 = *(int *)&((GLI_tdstSpecificAttributesFor3D *)GAM_g_stEngineStructure.stFixViewportAttr.p_vSpecificToXD)->xNear;
+            xSaveNear = ((GLI_tdstSpecificAttributesFor3D *)GAM_g_stEngineStructure.stFixViewportAttr.p_vSpecificToXD)->xNear;
             memcpy(abSaveTimer, &GAM_g_stEngineStructure.stEngineTimer, sizeof(GAM_g_stEngineStructure.stEngineTimer));
             pvSaveDrawSem = GAM_g_stEngineStructure.hDrawSem;
 
             SNA_PC_vReadAndRelocateBlock((void *)&GAM_g_stEngineStructure, sizeof(GAM_g_stEngineStructure));
 
             GAM_g_stEngineStructure.stFixAttributes3D.p_stCam = GAM_g_stEngineStructure.p_stFixCamera;
-            *(int *)&GAM_g_stEngineStructure.stFixAttributes3D.xNear = iSaveBlock488;
+            GAM_g_stEngineStructure.stFixAttributes3D.xNear = xSaveNear;
             GAM_g_stEngineStructure.stFixViewportAttr.p_vSpecificToXD = &GAM_g_stEngineStructure.stFixAttributes3D;
             strcpy(GAM_g_stEngineStructure.szFirstLevelName, szSaveFirstName);
             strcpy(GAM_g_stEngineStructure.szNextLevelName, szSaveNextName);
@@ -1021,7 +972,7 @@ void fn_vInitLevelLoop(void)
         SNA_g_ucNextRelocationTableToLoad = (unsigned char)cTableId;
         SNA_PC_g_ucNextRelocationTableKind = 3;
         GAM_fn_vActualizeAllGameViewportSize();
-        FUN_00421820();
+        GLI_vEndofGeometricLoad();
         GLI_AddToProgressBar(1);
         if (FUN_00418960() != 0)
             gam_drm_rekey_reloc_table();
@@ -1240,9 +1191,6 @@ void __cdecl GAM_PC_fn_vReseedLoadTables(void)
 
 void GAM_fn_vActualizeAllGameViewportSize(void);
 void fn_vValidateAllOption(void);
-
-unsigned char fn_bPlayerSaveGameAll(void);
-unsigned char fn_bLevelSaveGameAll(void);
 
 void fn_vDestroyFixViewPort(short _hDevice);
 

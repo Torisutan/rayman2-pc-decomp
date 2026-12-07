@@ -16,7 +16,6 @@
 #include "GLI/light_st.h"
 
 #include "GLI/misc_trivial.h"
-extern struct GLI_tdstLight_ *GLI_gs_aDEF_p_CurrentListOfLight[300];
 /* 0x0041DAC0 */
 ACP_tdxBool GEO_bIsLookAt(struct GEO_tdstGeometricObject_ *p_stObj);
 
@@ -1105,8 +1104,6 @@ typedef int Object_GLI_PC_fn_vSetSinusEffectVertexColors_knob0,
 	Object_GLI_PC_fn_vSetSinusEffectVertexColors_knob6,
 	Object_GLI_PC_fn_vSetSinusEffectVertexColors_knob7;
 
-/* 0x0050FBA0 */
-extern unsigned long MTH_g_a1024_fInverse[1024];
 #define GLI_g_aFastInverseZLUT_storage  MTH_g_a1024_fInverse
 
 typedef int Object_GLI_PC_fn_vTransformObjectVerticesClipped_knob0,
