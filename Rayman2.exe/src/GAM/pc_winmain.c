@@ -146,7 +146,6 @@ extern void __cdecl IPT_PC_fn_vDesactivateAllEntryElements(void);
 #include "GLD/Specif/DevVpt.h"
 
 #include "GLD/GLD_Pub.h"
-#define GAM_M_stFixViewportAttr (*(struct GLD_tdstViewportAttributes_ *)GAM_g_stEngineStructure.stFixViewportAttr)
 
 #if defined(WIN32)
 extern int   (__cdecl *_imp__access)(const char *pszPath, int iMode);

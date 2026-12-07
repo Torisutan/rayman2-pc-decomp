@@ -86,7 +86,7 @@ unsigned char __cdecl SNA_PC_bOpenEmbeddedSna(SNA_PC_tdstStream *_p_stFile);   /
 SNA_PC_tdstGptTable *SNA_g_pGptContext;   /* 0x004B7358 */
 /* 0x5121D6 */
 unsigned char  SNA_g_ucLoadListMode;
-unsigned char  SNA_PC_g_a_ucLoadKey[4];   /* 0x005116F0 */
+SNA_PC_tduLoadKey SNA_PC_g_uLoadKey;      /* 0x005116F0 */
 unsigned long  SNA_g_ulTableIndex;         /* 0x005117C4 */
 unsigned long  SNA_PC_g_a_ulTableState[SNA_C_lMaxLoadedTables];   /* 0x00511700 */
 unsigned long  SNA_PC_g_a_ulTableKey[SNA_C_lMaxLoadedTables];     /* 0x00511760 */
@@ -1057,11 +1057,11 @@ L_body:
     }
 
     SNA_PC_vInitStream(6, _p_stFile);
-    SNA_PC_g_a_ucLoadKey[3] = (unsigned char)~SNA_PC_g_a_ucLoadKey[2];
-    ulX   = *(unsigned long *)SNA_PC_g_a_ucLoadKey ^ 0x75bd924u;
+    SNA_PC_g_uLoadKey.a_ucByte[3] = (unsigned char)~SNA_PC_g_uLoadKey.a_ucByte[2];
+    ulX   = SNA_PC_g_uLoadKey.ulKey ^ 0x75bd924u;
     ulPos = ulX * 0x41a7u - 0x7fffffffu * (ulX / 0x1f31du);
     _p_stFile->uKey.ulState = ulPos;
-    SNA_PC_g_a_ulTableKey[SNA_g_ulTableIndex] = *(unsigned long *)SNA_PC_g_a_ucLoadKey;
+    SNA_PC_g_a_ulTableKey[SNA_g_ulTableIndex] = SNA_PC_g_uLoadKey.ulKey;
     _p_stFile->hFile = hFile;
     _p_stFile->ulValid = 1;
     SNA_fn_ulFRead(&ulWord, 4, 1, _p_stFile);
@@ -1069,7 +1069,7 @@ L_body:
     SNA_g_ulTableIndex++;
 
     MMG_PC_M_vStepLcg();
-    SNA_PC_g_a_ucLoadKey[2] = (unsigned char)(SNA_PC_g_a_ucLoadKey[2] + (int)MMG_g_ulLCGState % 5 + 1);
+    SNA_PC_g_uLoadKey.a_ucByte[2] = (unsigned char)(SNA_PC_g_uLoadKey.a_ucByte[2] + (int)MMG_g_ulLCGState % 5 + 1);
     ucOk = 1;
 L_epi:
     return ucOk;
@@ -1159,10 +1159,10 @@ L_body:
     }
 
     /* 0x0044F204 */
-    ulN = (unsigned long)SNA_PC_g_a_ucLoadKey[0] % SNA_PC_g_ulSelectorModulus;
-    ulKind = (unsigned long)SNA_PC_g_a_ucLoadKey[1] & 3;
-    SNA_PC_g_a_ucLoadKey[0] = (unsigned char)ulN;
-    SNA_PC_g_a_ucLoadKey[1] = (unsigned char)ulKind;
+    ulN = (unsigned long)SNA_PC_g_uLoadKey.a_ucByte[0] % SNA_PC_g_ulSelectorModulus;
+    ulKind = (unsigned long)SNA_PC_g_uLoadKey.a_ucByte[1] & 3;
+    SNA_PC_g_uLoadKey.a_ucByte[0] = (unsigned char)ulN;
+    SNA_PC_g_uLoadKey.a_ucByte[1] = (unsigned char)ulKind;
     ulCount = ulN * 4;
     switch (ulKind) {
     case 1:
@@ -1178,8 +1178,8 @@ L_body:
         break;
     }
 
-    ulN = (unsigned long)SNA_PC_g_a_ucLoadKey[2] % SNA_PC_g_ulCountModulus;
-    SNA_PC_g_a_ucLoadKey[2] = (unsigned char)ulN;
+    ulN = (unsigned long)SNA_PC_g_uLoadKey.a_ucByte[2] % SNA_PC_g_ulCountModulus;
+    SNA_PC_g_uLoadKey.a_ucByte[2] = (unsigned char)ulN;
     dAcc = 1.06913;
     if (ulN != 0) {
         i = 0;
