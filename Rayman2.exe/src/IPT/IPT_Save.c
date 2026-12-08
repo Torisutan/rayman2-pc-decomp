@@ -72,7 +72,7 @@ unsigned char __cdecl IPT_fn_bLoadOptionsFromFile(FILE *p_stFile)
     unsigned char          ucLength;
     char                   szName[256];
     IPT_tdstEntryElement  *hEntryElement;
-    unsigned int         (__cdecl *pfnFread)(void *, unsigned int, unsigned int, FILE *);
+    size_t               (__cdecl *pfnFread)(void *, size_t, size_t, FILE *);
 
     pfnFread = fread;
     pfnFread(&ucLength, 1, 1, p_stFile);
