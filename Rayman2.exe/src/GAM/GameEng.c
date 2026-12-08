@@ -531,11 +531,6 @@ extern void __cdecl GLI_PC_fn_vDisplayMagicMirror(void *pvParam);
 void GAM_fn_vEngine(void)
 {
 
-    /* 0x4465C0 */
-    extern void __cdecl SCT_fn_vSendSectorWhereIAmToViewportWithMirror(void *p_stAbsolutePositionOfCamera,
-        unsigned short hDevice, unsigned short hViewport, void *p_stVpt, void *hSprObjSector,
-        unsigned long lDrawMask);
-
     /* 0x00429F70 */
     int bEnabledWrite;
 

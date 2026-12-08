@@ -35,11 +35,11 @@ extern ACP_tdxBool	bViewingInMirror;
 #include "GEO/GeoObj.h"
 
 void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector *p_stAbsolutePositionOfCamera,
-                                                    unsigned short hDevice,
-                                                    unsigned short hViewport,
-                                                    void *p_stVpt,
-                                                    void *hSprObjSector,
-                                                    unsigned long lDrawMask)
+                                                    GLD_tdhDevice hDevice,
+                                                    GLD_tdhViewport hViewport,
+                                                    struct GLD_tdstViewportAttributes_ *p_stVpt,
+                                                    HIE_tdstSuperObject *hSprObjSector,
+                                                    long lDrawMask)
 {
     GLI_tdstCamera stCamCopy;
     unsigned long  aulDevAttr[24];
@@ -77,7 +77,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector *p_stAbsolu
     int            i;
     int            iIdx;
 
-    pstVptAttr = (struct GLD_tdstViewportAttributes_ *)p_stVpt;
+    pstVptAttr = p_stVpt;
 
     fZFar = fn_xGetSectorZFar(hSprObjSector);
     GEO_fn_vComputeCameraParametersForCulling(p_stVpt, fZFar);
@@ -190,7 +190,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector *p_stAbsolu
                     HIE_fn_vPushOnCameraMatrixStack(*ppvMirrorSO);
                     SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(p_stVpt, (char *)*ppvSectorElem);
                     SECT_fn_vSendFogToViewport((unsigned long)p_stVpt, (char *)*ppvSectorElem);
-                    HIE_fn_vSendSuperObjectToViewport(p_stVpt, *ppvMirrorSO, (long)lDrawMask);
+                    HIE_fn_vSendSuperObjectToViewport(p_stVpt, *ppvMirrorSO, lDrawMask);
                     GLI_vClearListOfLightInViewport(p_stVpt);
                     HIE_fn_vPopMatrix();
                     HIE_fn_vPopOnCameraMatrixStack();
@@ -202,6 +202,6 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector *p_stAbsolu
 
     fZFar = fn_xGetSectorZFar(hSprObjSector);
     GEO_fn_vComputeCameraParametersForCulling(p_stVpt, fZFar);
-    SCT_fn_vSendSectorWhereIAmToViewport(p_stAbsolutePositionOfCamera, p_stVpt, hSprObjSector, (long)lDrawMask);
+    SCT_fn_vSendSectorWhereIAmToViewport(p_stAbsolutePositionOfCamera, p_stVpt, hSprObjSector, lDrawMask);
     AGO_vProcessAllParts(p_stVpt);
 }

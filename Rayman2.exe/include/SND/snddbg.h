@@ -2,7 +2,27 @@
 #define SND_SNDDBG_H
 
 #include "SND/snddef.h"
+#include "SND/sndtype.h"
+#include "SND/sndres.h"
+
+void __stdcall SND_fn_vSetSupervisaterActive(void);
 
 void SND_CALL SND_fn_vLaunchSupervisater(SND_tdstInitStruct *pInitStruct);
+
+void __stdcall SND_fn_vKillSupervisater(void);
+
+void __stdcall SND_fn_vAddEventToObject(long indice, long type, void *asso, SND_tduRefEvt evt);
+void __stdcall SND_fn_vKillEventToObject(long indice, void *asso);
+void __stdcall SND_fn_vSetPosObject(long indice, void *param);
+
+void __stdcall SND_fn_vAddMicro(long indice);
+void __stdcall SND_fn_vKillMicro(long indice);
+void __stdcall SND_fn_vSetPosMicro(void *pMicro, MicroParam *par);
+
+void __stdcall SND_fn_vAddHistoric(SND_tduRefEvt evt, long indice, long type, void *asso, tdstBlockResourceMem *res);
+
+void __stdcall SND_fn_vKillVolumeLine(long indice);
+void __stdcall SND_fn_vAddVolumeLine(void *pLine);
+void __stdcall SND_fn_vSetVolumeLine(void *pLine, long lNewVolume);
 
 #endif

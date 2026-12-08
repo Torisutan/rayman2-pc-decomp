@@ -84,15 +84,6 @@ void SHW_fn_vInitShadow(GLD_tdhDevice _hGLDDevice)
 
 extern unsigned long  AI_g_ulSpoMask;
 extern float          SCT_PC_g_xMirrorHeightOffset;   /* 0x005040D4 */
-extern void __cdecl GEO_vSetPointOfObject(void *hObject, MTH3D_tdstVector *p_stPoint,
-                                          short xIndexOfPoint);
-extern void __cdecl GEO_vSetUVOfIndexedTriangles(void *hObject, short hElement, short xUVIdx,
-                                                 void *p_stUV);
-extern void __cdecl GEO_vSetFaceOfIndexedTriangles(void *hObject, short hElement, short xFace,
-                                                   short x1, short x2, short x3);
-extern void __cdecl GEO_vSetIndexedUVOfFaceOfIndexedTriangles(void *hObject, short hElement,
-                                                              short xFace, short xUV1, short xUV2,
-                                                              short xUV3);
 
 /* 0x0044C440 */
 void SHW_fn_vInitShadowCounter(void)

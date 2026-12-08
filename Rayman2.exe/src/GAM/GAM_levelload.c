@@ -37,11 +37,10 @@ extern HIE_tdstSuperObject *g_hCharacterLauchingSoundEvents;
 extern unsigned long GAM_PC_g_ulNbFixObject;
 extern unsigned long GAM_PC_g_a_ulFixObject[21];
 
-/* 0x004B72F0 */
-unsigned int *GAM_PC_g_p_ul4b72f0;
-int           GAM_PC_g_l4b72f4;
-int           GAM_PC_g_l4b72f8;
-int           GAM_PC_g_l4b72fc;
+unsigned int *GAM_PC_g_p_ulFixInfo;          /* 0x4B72F0 */
+int           GAM_PC_g_lFixInfoAnchor1;      /* 0x4B72F4 */
+int           GAM_PC_g_lFixInfoAnchor2;      /* 0x4B72F8 */
+int           GAM_PC_g_lFixInfoAnchor3;      /* 0x4B72FC */
 
 /* 0x004A1FB4 */
 static long GAM_PC_g_lLevelLoadFlag = 1;

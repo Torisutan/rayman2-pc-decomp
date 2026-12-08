@@ -28,12 +28,13 @@ void GLI_fnv_SetModeByString( char *);   /* 0x00421F10 */
 void          __cdecl GLI_xClearViewingList(void);                     /* 0x00504848 */
 void          __cdecl GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt); /* 0x00504870 */
 void          __cdecl GLI_ClearZBufferRegion(long lXStart,long lXEnd,long lYStart,long lYEnd); /* 0x0050485c */
-void          __cdecl FUN_00422000(int arg);
+void          __cdecl GLI_PC_fn_vSetAMirrorIsDetected(int bDetected); /* 0x00422000 */
 char          __cdecl GLI_cRegisterLensFlare(void *p_vRef);    /* 0x00428DE0 */
 void          __cdecl GLI_vUnregisterLensFlare(void *p_vRef);  /* 0x00428E60 */
 
 int           __cdecl GLI_lGetVisualSetNumbertOfLOD(void *p);   /* 0x0042AF60 */
-unsigned long __cdecl GLI_hGetRLI(void *p, unsigned int idx);   /* 0x0042B2B0 */
+struct ISI_tdstRLI_;
+struct ISI_tdstRLI_ *__cdecl GLI_hGetRLI(void *p, unsigned int idx);   /* 0x0042B2B0 */
 
 #define C_lMaxLightInViewport 300
 struct GLD_tdstViewportAttributes_;
