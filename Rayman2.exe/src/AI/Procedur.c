@@ -101,6 +101,7 @@ extern AI_tdstProcedureEntry a_stProcedureTable[];   /* 0x004A43E0 */
 
 #include "MGT/MGTProto.h"
 #include "AI/AI_Erm.h"
+#include "AI/AIMacros.h"
 
 /* 0x004825B0 */
 static HIE_tdstSuperObject *AI_p_stResolveUltraPerso(
@@ -376,7 +377,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stMiscNoProcedure(
             AI_M_GetCurrentSchedule((AI_tdstIntelligence *)p_stIntel) = AI_M_GetTreeComportSchedule((AI_tdstComport *)p_stComport);
         AI_g_iNumLoop = 0;
 
-        fn_vSetProcedureActionReturn(0xb);
+        fn_vSetProcedureActionReturn(C_ACTION_ENGINE_STOP | C_ACTION_ENGINE_STOP_RULE | C_ACTION_CHANGE_COMPORT);
         break;
     }
 
@@ -1223,7 +1224,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stModuleControlProcedure(
 	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 	long lModuleId;
 
-	if ( eProcedureId != 0xd8   )
+	if ( eProcedureId != eProc_ReleaseAllModulesControl )
 		M_EvalNextParameter(&stParam1);
 
 	switch(eProcedureId)
@@ -1910,7 +1911,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stStringProc(
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
 
-    if (eProcedureId != 0xf2)
+    if (eProcedureId != eProc_ChangeLanguage)
     {
         pszString = fn_szGetStringFromTextOrStringParam(&stParam);
         if (pszString != NULL)
@@ -4589,9 +4590,9 @@ AI_tdstNodeInterpret *__cdecl fn_p_stActivationZDR(
     p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
 
     if (stValue.uParam.lValue != 0)
-        HIE_fn_SO_vSetFlags(p_stNew, HIE_fn_SO_ulGetFlags(p_stNew) & 0xfffffffe);
+        HIE_fn_SO_vSetFlags(p_stNew, HIE_fn_SO_ulGetFlags(p_stNew) & (~HIE_C_Flag_NotPickable));
     else
-        HIE_fn_SO_vSetFlags(p_stNew, HIE_fn_SO_ulGetFlags(p_stNew) | 1);
+        HIE_fn_SO_vSetFlags(p_stNew, HIE_fn_SO_ulGetFlags(p_stNew) | HIE_C_Flag_NotPickable);
     return p_stNext;
 }
 
@@ -5292,7 +5293,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stSetBooleanInArray(
 
 	default:
 
-		M_AIFatalError(0x28  );
+		M_AIFatalError(E_uwAIFatalNotValidProcedure);
 		break;
 	}
 	return p_stTree;
@@ -5457,7 +5458,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stMiscProtectProcedure(
         *p_ucScrub = (unsigned char)((int)MMG_g_ulLCGState % 0xff);
     }
 
-    if (eProcedureId != 0x170)
+    if (eProcedureId != eProc_UpdateChecksum)
     {
         M_AIFatalError(E_uwAIFatalNotValidProcedure);
         return p_stTree;
@@ -5490,9 +5491,9 @@ AI_tdstNodeInterpret *__cdecl fn_p_stShellExecuteProcedure(
     AI_tdstNodeInterpret *p_stNext;
     char                 *szFile;
 
-    if (M_eProcedureIdInterpret(p_stTree-1) != 0x171)
+    if (M_eProcedureIdInterpret(p_stTree-1) != eProc_ShellExecute)
     {
-        fn_vOnAIErm_M_UpdateLastError(0x28, (char *)0);
+        fn_vOnAIErm_M_UpdateLastError(E_uwAIFatalNotValidProcedure, (char *)0);
         return p_stTree;
     }
     p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -5544,7 +5545,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stCode4ValideNomDuSlot(
         return p_stNext;
     }
 
-    if (eProcedureId != 0x1af)
+    if (eProcedureId != eProc_ValideNomDuSlot)
     {
         return p_stNext;
     }
@@ -5923,7 +5924,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stSetLight(
     AI_tdstNodeInterpret *p_stNext = p_stTree;
     void                 *hLight   = (void *)0;
 
-    if (eProcedureId != 0x187)
+    if (eProcedureId != eProc_CalculeLumiereEffet)
     {
         p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         hLight   = (void *)stParam.uParam.lValue;
@@ -6749,7 +6750,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stSetDopplerEffect(
     AI_tdstNodeInterpret *p_stNext;
 
     p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    SND_fn_vSetDopplerFactorSound((long)(stParam.uParam.xValue * 0x10000));
+    SND_fn_vSetDopplerFactorSound((long)M_DoubleToRealSnd(stParam.uParam.xValue));
     return p_stNext;
 }
 
@@ -7628,7 +7629,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stAGOProcedure(
     void                 *hVisualMaterial;
     float                 xValue;
 
-    if (eProcedureId != 0x1f7)
+    if (eProcedureId != eProc_LaunchAGO)
         return p_stTree;
 
     M_EvalNextParameter(&stParam);
@@ -7659,7 +7660,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stInGameMenuProcedure(
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
     AI_tdstGetSetParam    stParam;
 
-    if (eProcedureId != 0x1f8)
+    if (eProcedureId != eProc_SetInGameMenu)
         return p_stTree;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     if (stParam.uParam.ulValue) GAM_g_bInGameMenu = TRUE; else GAM_g_bInGameMenu = FALSE;
@@ -7788,10 +7789,8 @@ AI_tdstNodeInterpret *__cdecl fn_p_stPrepareMorph(
     if (MOR_fn_xPrepareMorph (p_SuperObjPerso, xStartIndexInObjectTable, xEndIndexInObjectTable,
                               iNbMillisecond, 0, iNbMillisecond, ucMorphType, xChannelIndex) == -1)
     {
-
-        ERM_fn_vUpdateLastError(0x42, g_ucAIModuleId, 0, 0x4c, -1, 0xff, 0,
-                                (char *)"Morphing requires two objects with the same number of points");
-        ERM_fn_vClearLastError(0);
+        M_AIWarningErrorAndNeverStopForDebug(E_uwAIWarningScriptError, C_ucErmOpenInfoWindow,
+                                             "Morphing requires two objects with the same number of points");
     }
 
     return (p_stTree);
@@ -7834,9 +7833,8 @@ AI_tdstNodeInterpret *__cdecl fn_p_stMorphing(
 
     if (MOR_fn_xMorphing(p_SuperObjPerso, (ACP_tdxIndex)(xStartIndexInObjectTable - 1),
                          (ACP_tdxIndex)(xEndIndexInObjectTable - 1), xRatio, xChannelIndex) == -1) {
-        ERM_fn_vUpdateLastError(0x42, g_ucAIModuleId, 0, 0x4c, -1, 0xff, 0,
-                                (char *)"Morphing requires two objects with the same number of points");
-        ERM_fn_vClearLastError(0);
+        M_AIWarningErrorAndNeverStopForDebug(E_uwAIWarningScriptError, C_ucErmOpenInfoWindow,
+                                             "Morphing requires two objects with the same number of points");
     }
     return p_stNode;
 }
