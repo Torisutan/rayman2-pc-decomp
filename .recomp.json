@@ -1,0 +1,21 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Rayman 2: The Great Escape",
+  "system": "PC (Windows)",
+  "type": "decomp",
+  "original": {
+    "sha1": "6d5d5da41e7e6f2d09a63cb7137a8d40b5cd5a12"
+  },
+  "project": "rayman2-pc-decomp",
+  "status": "in-progress",
+  "targets": ["Windows"],
+  "toolchain": "MSVC 5.0",
+  "approach": "Byte-matching C decompilation of Rayman2.exe and its renderer and sound DLLs, built with MSVC 5.0 SP3 and LINK 5.10",
+  "maintainers": [
+    { "name": "Torisutan", "link": "https://github.com/Torisutan" }
+  ],
+  "links": [
+    { "label": "SDL port", "url": "https://github.com/Torisutan/rayman2-pc-sdl" }
+  ],
+  "notes": "The whole program builds, links and runs from the C source. Each function is compared byte for byte with the retail Rayman2.exe; the full exe is not byte-identical yet. GliDX6vf.dll, WAVMWBVR.dll and APMmxBVR.dll are decompiled the same way."
+}
