@@ -46,6 +46,8 @@ The source holds 3272 C functions (`Rayman2.exe/status.json`): where the linker 
 
 **`APMmxBVR.dll`** (the ADPCM sound driver: decodes the `.APM` music and voices for the WAV driver): every one of its 161 C functions has source and the hand-written MMX block is reassembled from MASM; **156 are byte-exact** (90% of 16,634 C code bytes) and 5 are not yet (per-function list: `APMmxBVR.dll/status.json`). The DLL builds with the retail toolchain and plays the game's music.
 
+**`GliVd1vf.dll`** (the 3dfx Voodoo renderer, over Glide 2.x): every one of its 107 functions has C source; **77 are byte-exact** (38% of its 35,045 code bytes), 2 are recorded floors and 28 are not yet (per-function list: `GliVd1vf.dll/status.json`). The DLL builds with the retail toolchain and the Glide 2.x SDK, all functions in the original order.
+
 The full program builds, links and runs. It is not yet byte-identical to retail.
 
 ## How it works
@@ -140,6 +142,29 @@ back into the exe through `GetProcAddress`.
 `tools/build_apmmx.py` builds it with the retail toolchain (plus ML 6.11d); copy the result over
 `DLL/APMmxBVR.dll` (keep a backup) to run the game with it ([BUILDING.md](BUILDING.md)).
 
+## GliVd1vf.dll
+
+The 3dfx renderer: the same `GLI_DRV_*` interface as `GliDX6vf.dll`, drawn through Glide 2.x on a
+Voodoo board (`grDrawTriangle` on the staged vertices, Glide's fog table, the board's texture memory
+split in its 2 MB banks); windowed mode copies the Voodoo's back buffer into the window through
+DirectDraw. The engine-facing code the two renderers share is one source (`GliDX6vf.dll/src`); the
+headers are searched in `GliVd1vf.dll/include`, then `GliDX6vf.dll/include` and `Rayman2.exe/include`.
+`ubi.ini`: `GLI_DllFile=GliVd1`.
+
+| Source | Contents |
+|---|---|
+| `GliVd1vf.dll/src/driver/` | Init/close, display modes and resolutions, DLL info, texture memory |
+| `GliVd1vf.dll/src/device/` | Clear, flip, lock, windowed mode (the DirectDraw copy of the back buffer) |
+| `GliVd1vf.dll/src/texture/` | Mipmap build (the Glide texel formats), download into the TMU banks, LOD and aspect ratio |
+| `GliVd1vf.dll/src/render/` | Scene begin/end, cached Glide states (depth, alpha, colour combine, chroma key), fog table, black polygons |
+| `GliVd1vf.dll/src/clip/` | The clipping pipeline (near plane, water plane, screen edges), triangle/sprite/line submission, the sorted list |
+| `GliVd1vf.dll/src/core/` | Global state |
+
+`tools/build_glivd1.py` builds it with the retail toolchain and the Glide 2.x SDK headers (the 3dfx
+Glide source release, `--glide2x`); the import library of `glide2x.dll` is made from
+`GliVd1vf.dll/glide2x.def` with Visual C++ 6.0's `lib.exe` ([BUILDING.md](BUILDING.md)). The original
+was linked without identical-function folding (`/OPT:NOICF`).
+
 ## Layout
 
 | Path | Contents |
@@ -156,10 +181,12 @@ back into the exe through `GetProcAddress`.
 | `WAVMWBVR.dll/src/`, `include/` | The sound driver DLL the game loads (`DLL/WAVMWBVR.dll`) |
 | `WAVMWBVR.dll/tu.json`, `status.json` | Its link order, compiler/assembler/linker flags and libraries; each function's retail address, size, source file and verdict |
 | `APMmxBVR.dll/src/`, `include/`, `tu.json`, `status.json` | The ADPCM sound driver DLL (`DLL/APMmxBVR.dll`), the same way |
+| `GliVd1vf.dll/src/`, `include/`, `tu.json`, `status.json`, `glide2x.def` | The 3dfx renderer DLL (`DLL/GliVd1vf.dll`), the same way; the `.def` lists its Glide imports |
 | `tools/build.py` | Retail-toolchain build (`--crack` also writes a runnable cracked copy) |
 | `tools/build_glidx6.py` | Retail-toolchain build of `GliDX6vf.dll` (`--check` compares it with your DLL) |
 | `tools/build_wavmw.py` | Retail-toolchain build of `WAVMWBVR.dll` (`--check` compares it with your DLL) |
 | `tools/build_apmmx.py` | Retail-toolchain build of `APMmxBVR.dll` (`--check` compares it with your DLL) |
+| `tools/build_glivd1.py` | Retail-toolchain build of `GliVd1vf.dll` (`--check` compares it with your DLL) |
 | `tools/check.py`, `tools/byte_match.py` | Byte comparison against retail: whole exe, or one function with an asm diff |
 | `tools/crack.py` | Post-link crack step |
 
