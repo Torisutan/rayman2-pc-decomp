@@ -14,12 +14,12 @@ extern void  __cdecl GLI_vSetTextureDontAcceptFog(void);
 #include "GLI/GLD.h"
 #include "GLI/Camera.h"
 #include "GLI/AdjustCamera.h"
-extern unsigned short __cdecl GLI_PC_fn_usClipQuadToScreenRect(void *p_stObj, POS_tdstCompletePosition *p_stMatA,
+extern unsigned short __cdecl GLI_vAdjustCameraToMirror(void *p_stObj, POS_tdstCompletePosition *p_stMatA,
                                                                POS_tdstCompletePosition *p_stMatB, void *p_stCam,
                                                                void *p_stRect, unsigned long ulFlags);
 #include "POS/POS_types.h"
 #include "AGO/AGO.h"
-extern void  __cdecl HIE_fn_vSendSuperObjectToViewport(void *_hVpt, void *_hSprObj, long _lDrawMask);
+extern void  __cdecl fn_vSendOneModuleToViewPort(void *_hVpt, void *_hSprObj, long _lDrawMask);
 #include "SPO/HieMtStk.h"
 #include "SPO/HieExt.h"
 extern ACP_tdxBool	bViewingInMirror;
@@ -130,12 +130,12 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector *p_stAbsolu
                 GLI_xGetViewportCamera(hDevice, hViewport, &p_stCam);
                 GLI_vCopyCamera(&stCamCopy, p_stCam);
                 GLI_xGetCameraMatrix(&stCamCopy, &stMatrix);
-                SCT_PC_fn_vComputeMirrorMatrix(&stMatrix, &stMatrix, &stReflected,
+                SCT_fn_vGetSymMatrixOfCameraInMirror(&stMatrix, &stMatrix, &stReflected,
                                                &stNormal, &stWorldPoint);
                 GLI_xSetCameraMatrix(&stCamCopy, &stMatrix);
                 GLI_xSetViewportCamera(hDevice, hViewport, &stCamCopy);
 
-                usClip = GLI_PC_fn_usClipQuadToScreenRect(apvGeomMirror[iIdx], a_hMirrorMatrix[iIdx],
+                usClip = GLI_vAdjustCameraToMirror(apvGeomMirror[iIdx], a_hMirrorMatrix[iIdx],
                                                           &stMatrix, &stCamCopy, p_stVpt, lDrawMask);
                 if ((char)usClip == 0) {
                     *pucVisible = 0;
@@ -191,7 +191,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector *p_stAbsolu
                     HIE_fn_vPushOnCameraMatrixStack(*ppvMirrorSO);
                     SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(p_stVpt, (char *)*ppvSectorElem);
                     SECT_fn_vSendFogToViewport(p_stVpt, (HIE_tdstSuperObject *)*ppvSectorElem);
-                    HIE_fn_vSendSuperObjectToViewport(p_stVpt, *ppvMirrorSO, lDrawMask);
+                    fn_vSendOneModuleToViewPort(p_stVpt, *ppvMirrorSO, lDrawMask);
                     GLI_vClearListOfLightInViewport(p_stVpt);
                     HIE_fn_vPopMatrix();
                     HIE_fn_vPopOnCameraMatrixStack();

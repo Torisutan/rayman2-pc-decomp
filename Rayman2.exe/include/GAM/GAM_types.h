@@ -235,7 +235,7 @@ unsigned long       fn_ulDetermineUsefulDT(void);
 #include "GAM/Clock.h"
 #include "GAM/Initeng.h"
 
-void                GAM_fn_vChooseTheGoodInit(void);
+void                fn_vChooseTheGoodInit(void);
 void                fn_vChooseTheGoodDesInit(void);
 
 void                fn_lInitSoundForAnim(void);  /* 0x0040a3e0 */
@@ -300,8 +300,6 @@ void fn_vTreatDynamicHierarchy(HIE_tdstSuperObject *hSuperObj,
                                    HIE_tdstSuperObject *hMainChar,
                                    MTH3D_tdstVector *p_stMainCharTranslation);
 void fn_vTreatDynamicHierarchyOfPlatForms(HIE_tdstSuperObject *hSuperObj);
-
-void GAM_fn_vEngine(void);
 
 /* 0x00419A30 */
 void fn_vDisplayFix(void);

@@ -41,9 +41,9 @@ size_t __cdecl SNA_fn_ulFRead(void   *_p_vBuffer,
 unsigned char __cdecl SNA_PC_bGetFlagBit0(SNA_PC_tdstStream *_p_stFile);  /* 0x00450EB0 */
 unsigned char __cdecl SNA_PC_bGetFlagBit1(SNA_PC_tdstStream *_p_stFile);  /* 0x00450EC0 */
 unsigned char __cdecl SNA_PC_bGetFlagBit2(SNA_PC_tdstStream *_p_stFile);  /* 0x00450ED0 */
-void          __cdecl SNA_PC_vInitStream(unsigned char _ucFlags,
+void          __cdecl SNA_fn_vInitFile(unsigned char _ucFlags,
                                          void *_p_stFile);         /* 0x00450A00 */
-unsigned char __cdecl SNA_PC_bOpenFile(const char *_szPath, char _cMode,
+unsigned char __cdecl SNA_fn_bFOpen(const char *_szPath, char _cMode,
                                        unsigned char _ucFlags,
                                        void *_p_stFile);           /* 0x00450A80 */
 unsigned char __cdecl SNA_PC_bCloseFile(void *_p_stFile);         /* 0x00450C40 */

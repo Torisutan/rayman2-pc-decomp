@@ -21,10 +21,10 @@ long __cdecl GLD_PC_lFindFreeDeviceHandle(short *p_hDev);
 void __cdecl GLD_PC_fn_vRestartFrameTimer(void);
 
 long __cdecl GLD_PC_lComputeWaitFrameForSmoothSynchro(long lMode);
-void __cdecl GLD_PC_vSimulateFlipSynchroWithoutVSync(long lFrameCount);
+void __cdecl GLD_vSimulateFlipSynchroWithoutVSync(long lFrameCount);
 
 /* 0x00420360 */
-long __cdecl GLD_PC_bFirstTimeInit(void);
+long __cdecl GLD_fn_bInitGLD(void);
 
 void __cdecl GLD_vGetFrontBufferIn24BitsAA(short hGLDDevice,
                                             short hGLDViewport,

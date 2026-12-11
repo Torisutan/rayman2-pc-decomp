@@ -10,6 +10,8 @@ void GAM_fn_vSetGameMemoryInLevel(void);
 
 void __cdecl fn_vGameFreeInHLM(void *p_vPointer);
 
+void fn_vFreeLevelAllowedMemory(void);
+
 #define GAM_C_ActionMalloc  0
 #define GAM_C_ActionRealloc 1
 #define GAM_C_ActionFree    2

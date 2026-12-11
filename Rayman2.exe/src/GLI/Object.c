@@ -179,7 +179,7 @@ static const unsigned long GLI_OBJ_K_xMinusEps_bits = 0xB8D1B717UL;   /* 0x0049C
 static const unsigned long GLI_OBJ_K_xM0_9_bits     = 0xBF666666UL;   /* 0x0049C668 */
 extern long __cdecl _ftol(void);
 
-void __cdecl GLI_PC_fn_vComputeObjectClipFlags(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stG); /* 0x0042A720 */
+void __cdecl GLI_ComputeClippingMask(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stG); /* 0x0042A720 */
 void __cdecl GLI_PC_fn_vTransformObjectVerticesSinusClipped(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals); /* 0x0042CCF0 */
 void __cdecl GLI_PC_fn_vTransformObjectVerticesSinus(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals);       /* 0x0042D020 */
 void __cdecl GLI_PC_fn_vTransformObjectVerticesClipped(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals);     /* 0x0042CB30 */
@@ -250,7 +250,7 @@ void __cdecl GLI_xSendObjectToViewportWithLights(
         p_stGeo->xBoudingSphereRadius = p_stGeo->xBoudingSphereRadius
             - (((GLI_PC_stSinEffectAmp.xX + GLI_PC_stSinEffectAmp.xY) + GLI_PC_stSinEffectAmp.xZ)
                * (*(const float *)&GLI_OBJ_K_xMinus2_bits));
-        GLI_PC_fn_vComputeObjectClipFlags(GLI_BIG_GLOBALS);
+        GLI_ComputeClippingMask(GLI_BIG_GLOBALS);
         *(unsigned long *)&p_stGeo->xBoudingSphereRadius = ulSavedRadius;
         if ((GLI_BIG_GLOBALS->lClippingModeMask & 0x100) != 0)
         {
@@ -263,7 +263,7 @@ void __cdecl GLI_xSendObjectToViewportWithLights(
     }
     else
     {
-        GLI_PC_fn_vComputeObjectClipFlags(GLI_BIG_GLOBALS);
+        GLI_ComputeClippingMask(GLI_BIG_GLOBALS);
         if ((GLI_BIG_GLOBALS->lClippingModeMask & 0x100) != 0)
         {
             GLI_PC_fn_vTransformObjectVerticesClipped(GLI_BIG_GLOBALS);
@@ -408,7 +408,7 @@ void __cdecl GLI_vDraw2DSpriteWithPercent(
     }
 }
 
-unsigned char __cdecl GLI_PC_fn_bSubmitAngleQuad(void *hCamSector, void *hCamera, void *p_stVpt)
+unsigned char __cdecl fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt)
 {
     struct GLD_tdstViewportAttributes_ *p_stVptAttr;
     SECT_tdxHandleOfSectorObject hSectorObject;
@@ -640,7 +640,7 @@ static float GLI_PC_xSinusPhaseScale = 1.0f; /* 0x004A0700 */
 
 static const float GLI_PC_xNegOneConst = -1.0f;
 
-void __cdecl GLI_PC_fn_vComputeObjectClipFlags(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stG)
+void __cdecl GLI_ComputeClippingMask(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stG)
 {
     struct GEO_tdstGeometricObject_ *p_stObj;
     GLI_tdstCamera   *p_stCam;
@@ -712,7 +712,7 @@ typedef int Object_GLI_PC_vProjectVerticesToScreen_knob0,
 	Object_GLI_PC_vProjectVerticesToScreen_knob9, Object_GLI_PC_vProjectVerticesToScreen_knob10,
 	Object_GLI_PC_vProjectVerticesToScreen_knob11;
 
-unsigned short __cdecl GLI_PC_fn_usClipQuadToScreenRect(struct GEO_tdstGeometricObject_ *p_stObj,
+unsigned short __cdecl GLI_vAdjustCameraToMirror(struct GEO_tdstGeometricObject_ *p_stObj,
                                                         unsigned long *p_stMatA,
                                                         unsigned long *p_stMatB,
                                                         GLI_tdstCamera *p_stCam,
@@ -977,7 +977,7 @@ unsigned short __cdecl GLI_PC_fn_usClipQuadToScreenRect(struct GEO_tdstGeometric
     }
 }
 
-void __cdecl GLI_PC_fn_vAddWaterDepthColorToVertices(GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals,
+void __cdecl GLI_vFogWaterPlaneEffect(GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals,
                                                     long   lFirstVertex,
                                                     long   lNbVertices)
 {

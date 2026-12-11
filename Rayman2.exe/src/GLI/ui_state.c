@@ -24,7 +24,7 @@ void __cdecl GLI_PC_fn_vFirstInitUiState(void)
     }
 }
 
-void __cdecl GLI_PC_fn_vAllocOverlayBuffer(void)
+void __cdecl VIG_fn_vInitVignette(void)
 {
 
     GLD_tdstViewportAttributes stViewAttrib;
@@ -88,7 +88,7 @@ void __cdecl GLI_PC_fn_vOpenFileWithCdFallback(char *path)
         strcpy(path, szSaved);
     }
 }
-void __cdecl GAM_PC_fn_vCloseCdFallbackFile(void)
+void __cdecl VIG_fn_vCloseBigFileVignette(void)
 {
     FIL_fn_vCloseConcatFile((void **)&GLI_PC_g_hCdFallbackFile);
     FIL_fn_vFreeGlobalHandleToFileInConcatFile();

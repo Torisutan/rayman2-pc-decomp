@@ -103,10 +103,10 @@ typedef struct
     unsigned long  ulClrImportant;
 } FIL_tdstPcBmpInfoHeader;
 
-long __cdecl FIL_PC_fn_lFindRiffSection(FILE *pFile, const char *szSectionName, const char *szExtension);
+long __cdecl fn_lCheckForFileinAVI(FILE *pFile, const char *szSectionName, const char *szExtension);
 
 /* 0x00493170 */
-FILE * __cdecl FIL_OpenConcatFileAndLocateSection(char *szSectionAtPath, long *p_lOffset)
+FILE * __cdecl fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lOffset)
 {
     char *pcAt;
     char *pcDot;
@@ -149,7 +149,7 @@ FILE * __cdecl FIL_OpenConcatFileAndLocateSection(char *szSectionAtPath, long *p
 
     pFile = s_fopen(szFilePath, FIL_PC_C_szModeRb);
     if (pFile != NULL) {
-        lOffset = FIL_PC_fn_lFindRiffSection(pFile, szSection, szExtension);
+        lOffset = fn_lCheckForFileinAVI(pFile, szSection, szExtension);
         *p_lOffset = lOffset;
         if (lOffset == -1) {
 
@@ -173,7 +173,7 @@ void __cdecl FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename, void 
 void * __cdecl FIL_fn_hOpenFileInConcatFile( void *hConcatFile, char *p_szPath, char *p_szFilename);
 
 /* 0x00493a40 */
-void __cdecl FIL_LoadGFLikeImageToRecord(void       *hConcatFile,
+void __cdecl FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(void       *hConcatFile,
                                          char       *p_szPath,
                                          char       *p_szFilename,
                                          FIL_tdstGF *pGF)
@@ -328,7 +328,7 @@ void  __cdecl FIL_PC_fn_vSetDirectoryOfWorld(char *szDirectory) { strcpy(FIL_PAT
 
 /* 0x00492740 */
 void  __cdecl FIL_PC_fn_vSetDirectoryOfLevels(char *szDirectory) { strcpy(FIL_PATH_BUFFER(4), szDirectory); }
-char *__cdecl FIL_PC_fn_szGetDirectoryOfLevels(void)          { return FIL_PATH_BUFFER(4); }
+char *__cdecl fn_szGetLevelsDataPath(void)          { return FIL_PATH_BUFFER(4); }
 
 /* 0x00492780 */
 void  __cdecl FIL_PC_fn_vSetSecondDirectoryOfSound(char *szDirectory) { strcpy(FIL_PATH_BUFFER(5), szDirectory); }
@@ -688,7 +688,7 @@ void __cdecl FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename,
     }
 }
 
-long __cdecl FIL_PC_fn_lFindRiffSection(FILE *pFile,
+long __cdecl fn_lCheckForFileinAVI(FILE *pFile,
                               const char *szSectionName,
                               const char *szExtension)
 {
@@ -771,7 +771,7 @@ void *__cdecl FIL_fn_vOpenConcatFile(char *p_szFilename)
     long                lOffset;
     unsigned long       ulFileLength;
 
-    pFile = FIL_OpenConcatFileAndLocateSection(p_szFilename, &lSectionBase);
+    pFile = fn_p_stExtendedFopenForCNTinAVI(p_szFilename, &lSectionBase);
     if (pFile == NULL)
         return NULL;
 
@@ -805,8 +805,8 @@ void *__cdecl FIL_fn_vOpenConcatFile(char *p_szFilename)
     s_fread(&pConcat->ucPathCheckSum, 1, 1, pFile);
 
     if (pConcat->ucPathCheckSum != ucComputedCheckSum) {
-        ERM_fn_vClearLastError(0);
-        ERM_fn_vUpdateLastError(6, FIL_g_ucFILModuleId, 0, 4,
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(6, FIL_g_ucFILModuleId, 0, 4,
                                 (long)-1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, p_szFilename);
     }
 
@@ -1006,8 +1006,8 @@ void __cdecl FIL_fn_vCloseFileInConcatFile(FIL_tdstFileInConcatFile **hHandleToF
     if (((*hHandleToFile)->ulFileEndSeek == (*hHandleToFile)->ulFileActualSeek) &&
         ((*hHandleToFile)->ulFileCheckSum != 0) &&
         ((*hHandleToFile)->ulCacheCheckSum != (*hHandleToFile)->ulFileCheckSum)) {
-        ERM_fn_vClearLastError(0);
-        ERM_fn_vUpdateLastError(6, FIL_g_ucFILModuleId, 0, 5,
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(6, FIL_g_ucFILModuleId, 0, 5,
                                 (long)-1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
     }
 

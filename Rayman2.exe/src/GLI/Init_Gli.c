@@ -228,7 +228,7 @@ long __cdecl GLI_fnl_InitDll(void)
     pfn_SetCommonFct("CompressTex1555",                  (void *)&GLI_PC_fn_vCompressTex1555);
     pfn_SetCommonFct("DivideBitmapSurfaceBy2",           (void *)&GLI_DivideBitmapSurfaceBy2);
     pfn_SetCommonFct("DivideBitmapSurfaceBy2NonZero",    (void *)&GLI_DivideBitmapSurfaceBy2NonZero);
-    pfn_SetCommonFct("DivideBitmapSurfaceBy2Palette",    (void *)&GLI_DivideBitmapSurfaceBy2Palette);
+    pfn_SetCommonFct("DivideBitmapSurfaceBy2Palette",    (void *)&GLI_vDivideBitmapSurfaceBy2NonZero);
     pfn_SetCommonFct("VerifyTextureIsReallyAlpha",       (void *)&GLI_PC_ulVerifyTextureIsReallyAlpha);
     pfn_SetCommonFct("LoadTextureInTexelField",          (void *)&GLI_xLoadTextureInTexelField);
     pfn_SetCommonFct("ReloadTextures",                   (void *)&GLI_vReloadTextures);
@@ -237,7 +237,7 @@ long __cdecl GLI_fnl_InitDll(void)
     pfn_SetCommonFct("GetDefinedPixelFormat",            (void *)&GLD_fn_p_stGetDefinedPixelFormat);
     pfn_SetCommonFct("AddDefinedPixelFormat",            (void *)&GLD_fn_lAddDefinedPixelFormat);
     pfn_SetCommonFct("ComputeWaitFrameForSmoothSynchro", (void *)&GLD_PC_lComputeWaitFrameForSmoothSynchro);
-    pfn_SetCommonFct("SimulateFlipSynchroWithoutVSync",  (void *)&GLD_PC_vSimulateFlipSynchroWithoutVSync);
+    pfn_SetCommonFct("SimulateFlipSynchroWithoutVSync",  (void *)&GLD_vSimulateFlipSynchroWithoutVSync);
     pfn_SetCommonFct("ReadIniString",                    (void *)&GLI_PC_fn_vReadIniString);
     pfn_SetCommonFct("WriteIniString",                   (void *)&GLI_PC_fn_vWriteIniString);
     pfn_SetCommonFct("TimerGetCounter",                  (void *)&fn_vTimerGetCounter);

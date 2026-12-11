@@ -21,7 +21,7 @@ unsigned char __cdecl SNA_PC_bRawReadPlainStubbed(void *_p_vBuffer, size_t _ulBy
                                                   void *_p_stFile);
 
 /* 0x00450A00 */
-void __cdecl SNA_PC_vInitStream(unsigned char _ucFlags, void *_p_stFile)
+void __cdecl SNA_fn_vInitFile(unsigned char _ucFlags, void *_p_stFile)
 {
     SNA_PC_tdstStream *p_stStream = (SNA_PC_tdstStream *)_p_stFile;
 
@@ -47,7 +47,7 @@ void __cdecl SNA_PC_vInitStream(unsigned char _ucFlags, void *_p_stFile)
 }
 
 /* 0x00450A80 */
-unsigned char __cdecl SNA_PC_bOpenFile(const char *_szPath, char _cMode,
+unsigned char __cdecl SNA_fn_bFOpen(const char *_szPath, char _cMode,
                                        unsigned char _ucFlags, void *_p_stFile)
 {
     SNA_PC_tdstStream *p_stStream;
@@ -60,7 +60,7 @@ unsigned char __cdecl SNA_PC_bOpenFile(const char *_szPath, char _cMode,
     void  *hProcess;
 
     p_stStream = (SNA_PC_tdstStream *)_p_stFile;
-    SNA_PC_vInitStream(_ucFlags, _p_stFile);
+    SNA_fn_vInitFile(_ucFlags, _p_stFile);
 
     switch ((unsigned char)_cMode) {
     case 1:

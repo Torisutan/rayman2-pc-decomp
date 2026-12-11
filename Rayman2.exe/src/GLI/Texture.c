@@ -184,7 +184,7 @@ void __cdecl GLI_DivideBitmapSurfaceBy2NonZero(uint32_t *pSrc,
 }
 
 /* 0x00425d10 */
-void __cdecl GLI_DivideBitmapSurfaceBy2Palette(unsigned char *pIndexBuffer,
+void __cdecl GLI_vDivideBitmapSurfaceBy2NonZero(unsigned char *pIndexBuffer,
                                                unsigned char *pPalette,
                                                int            lStride,
                                                int            lHeight)
@@ -585,7 +585,7 @@ void __cdecl GLI_PC_fn_vAverageDwordPairsOfRows(unsigned long *p_ulSrc, long *p_
     }
 }
 
-void __cdecl GLI_PC_fn_vLoadTextureSourceA(void *p_stTexture, char *p_szFileName, uint32_t *pBuffer)
+void __cdecl GLI_xLoadTextureBMP(void *p_stTexture, char *p_szFileName, uint32_t *pBuffer)
 {
     GLI_tdstTexture *pTex = (GLI_tdstTexture *)p_stTexture;
     FIL_tdstGF     stGF;
@@ -605,7 +605,7 @@ void __cdecl GLI_PC_fn_vLoadTextureSourceA(void *p_stTexture, char *p_szFileName
     stGF.p_ucBitMap  = NULL;
     stGF.p_ucPalette = NULL;
 
-    FIL_LoadGFLikeImageToRecord(GLI_g_hConcatTexturesFile,
+    FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(GLI_g_hConcatTexturesFile,
                                 GLI_fn_szGetPathOfTexture(),
                                 szFile,
                                 &stGF);
@@ -706,7 +706,7 @@ void __cdecl GLI_PC_fn_vLoadTextureSourceA(void *p_stTexture, char *p_szFileName
         }
     } else {
 
-        ERM_fn_vUpdateLastError(4, g_ucGEOModuleId, C_ucErmDefaultChannel,
+        Erm_fn_v_UpdateLastError(4, g_ucGEOModuleId, C_ucErmDefaultChannel,
                                 6, C_lErmNoDebugData,
                                 C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, p_szFileName);
     }
@@ -731,7 +731,7 @@ void __cdecl GLI_PC_fn_vLoadTextureSourceB(void *p_stTexture, char *p_szFileName
 
     stGF.stFileHeader.lChromakeyIndex = 0;
 
-    FIL_LoadGFLikeImageToRecord(GLI_g_hConcatTexturesFile,
+    FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(GLI_g_hConcatTexturesFile,
                                 GLI_fn_szGetPathOfTexture(),
                                 szFile,
                                 &stGF);
@@ -792,7 +792,7 @@ void __cdecl GLI_PC_fn_vLoadTextureSourceB(void *p_stTexture, char *p_szFileName
                    (uint32_t)(pTex->uwHeight) * 8);
         } else {
 
-            ERM_fn_vUpdateLastError(4, g_ucGEOModuleId, C_ucErmDefaultChannel,
+            Erm_fn_v_UpdateLastError(4, g_ucGEOModuleId, C_ucErmDefaultChannel,
                                     6, C_lErmNoDebugData,
                                     C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, p_szFileName);
         }
@@ -828,7 +828,7 @@ void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
     ulCaps        = pTex->ulTextureCaps;
 
     if ((ulCaps & GLI_C_lTGATexture) != 0) {
-        GLI_PC_fn_vLoadTextureSourceA(p_stTexture, pTex->szFileName, pBuffer);
+        GLI_xLoadTextureBMP(p_stTexture, pTex->szFileName, pBuffer);
     } else if ((ulCaps & GLI_C_lBMPTexture) != 0) {
         GLI_PC_fn_vLoadTextureSourceB(p_stTexture, pTex->szFileName, pBuffer);
     } else {

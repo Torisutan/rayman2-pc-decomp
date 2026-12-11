@@ -449,7 +449,7 @@ void ISI_PC_fn_vLoadScaledShortRecords(float *pfDst, const short *psSrc, long lC
 }
 
 /* 0x00431490 */
-void ISI_PC_fn_vStoreScaledShortRecords(short *psDst, const float *pfSrc, long lCount)
+void ISI_ColGEOToISI(short *psDst, const float *pfSrc, long lCount)
 {
     long lX;
     long lY;
@@ -584,7 +584,8 @@ zero_blend:
     return psDst;
 }
 
-void HIE_fn_vSendSuperObjectToViewport(void *_hVpt,
+/* 0x0045CDD0 */
+void fn_vSendOneModuleToViewPort(void *_hVpt,
                                              HIE_tdstSuperObject *_hSprObj,
                                              long _lDrawMask)
 {
@@ -700,7 +701,7 @@ void HIE_fn_vSendStaticWorldToViewport(void *_hVpt,
         if (HIE_M_MustBeDisplayed(_DrawMask) && !HIE_fn_SO_bIsHidden( _hSprObj ))
         {
 
-            HIE_fn_vSendSuperObjectToViewport(_hVpt, _hSprObj, _DrawMask);
+            fn_vSendOneModuleToViewPort(_hVpt, _hSprObj, _DrawMask);
         }
     }
 
@@ -780,7 +781,7 @@ void HIE_fn_vSendCharacterModulesToViewPort(void *hVpt,
 
     DrawMask &= HIE_fn_lGetSuperObjectDrawMask(hSprObj);
     if (HIE_M_MustBeDisplayed(DrawMask) && !HIE_fn_SO_bIsHidden(hSprObj))
-        HIE_fn_vSendSuperObjectToViewport(hVpt, hSprObj, DrawMask);
+        fn_vSendOneModuleToViewPort(hVpt, hSprObj, DrawMask);
 
     for (hChild = hSprObj->hFirstElementDyn;
          hChild != NULL;
@@ -1125,7 +1126,7 @@ static void HIE_fn_vSendSPOToFixViewport
 
         _DrawMask &= HIE_fn_lGetSuperObjectDrawMask(_hSprObj);
         if ( HIE_M_MustBeDisplayed(_DrawMask) && !HIE_fn_SO_bIsHidden( _hSprObj ) )
-            HIE_fn_vSendSuperObjectToViewport(_hVpt ,_hSprObj, _DrawMask);
+            fn_vSendOneModuleToViewPort(_hVpt ,_hSprObj, _DrawMask);
 
         HIE_M_ForEachChildOf(_hSprObj, hChild, i)
         if ( HIE_fn_ulGetSuperObjectType(hChild) != HIE_C_ulActor )

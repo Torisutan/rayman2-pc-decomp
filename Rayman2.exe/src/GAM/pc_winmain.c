@@ -193,7 +193,7 @@ void GAM_PC_fn_vChooseTheGoodInit(void)
 
     GAM_PC_g_ulDebounce30s = timeGetTime();
 
-    GAM_fn_vChooseTheGoodInit();                     /* 0x00404700 */
+    fn_vChooseTheGoodInit();                     /* 0x00404700 */
 
     GAM_PC_g_ulPendingCompan = 0;
 }
