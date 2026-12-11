@@ -1063,7 +1063,7 @@ static const char SNA_PC_szCdromNotFound[] = "CDROM not found!";
         MMG_PC_M_vWriteStub(p_ucStub, MMG_PC_C_ImpCreateFileA, 0xFF, 0xE0);   \
         SNA_PC_M_vFlushA(); \
         hFile = ((HANDLE (__stdcall *)(const char *, DWORD, DWORD, LPSECURITY_ATTRIBUTES, DWORD, DWORD, HANDLE))p_ucStub)(   \
-            (lpPath), SNA_PC_C_ulAccessRead, 0, NULL, 3, SNA_PC_C_ulAttributeNormal, NULL); \
+            (lpPath), SNA_PC_C_ulAccessRead, 0, NULL, SNA_PC_C_ulOpenExisting, SNA_PC_C_ulAttributeNormal, NULL); \
         SNA_PC_M_vScrubStubCall(p_ucStub); \
     }
 
@@ -1090,8 +1090,8 @@ static const char SNA_PC_szCdromNotFound[] = "CDROM not found!";
 HANDLE __cdecl SNA_fn_hGetOffSetInBigFileWithSinusHeader(DWORD *p_ulOffset)
 {
     char           a_cPath[MAX_PATH];
-    unsigned char  a_ucBufA[0x200];
-    unsigned char  a_ucBufB[0x200];
+    unsigned char  a_ucBufA[SNA_PC_C_ulSinusReadSize];
+    unsigned char  a_ucBufB[SNA_PC_C_ulSinusReadSize];
     unsigned char *p_ucStub;
     unsigned char *p_ucEnd;
     HANDLE         hFile;
@@ -1125,7 +1125,7 @@ L_body:
     SNA_PC_M_vOpenStubA(a_cPath);
     if (hFile == INVALID_HANDLE_VALUE) {
         do {
-            if (SNA_p_iAskInsertCd(SNA_C_szInsertCd, SNA_PC_szCdromNotFound, 5) == 2) {
+            if (SNA_p_iAskInsertCd(SNA_C_szInsertCd, SNA_PC_szCdromNotFound, MB_RETRYCANCEL) == IDCANCEL) {
                 GLI_FatalExitOrSleep();
             }
             SNA_PC_M_vOpenStubA(a_cPath);
@@ -1175,7 +1175,7 @@ L_body:
     p_ucStub = SNA_PC_M_pStubSlot();
     MMG_PC_M_vWriteStub(p_ucStub, MMG_PC_C_ImpSetFilePointer, 0x50, 0xC3);
     SNA_PC_M_vFlushA();
-    ((DWORD (__stdcall *)(HANDLE, LONG, PLONG, DWORD))p_ucStub)(  hFile, lPos, NULL, 0);
+    ((DWORD (__stdcall *)(HANDLE, LONG, PLONG, DWORD))p_ucStub)(  hFile, lPos, NULL, SNA_PC_C_ulSeekBegin);
     SNA_PC_M_vScrubStubCall(p_ucStub);
 
     SNA_PC_M_vStubReadD(a_ulHdr, sizeof(a_ulHdr));
@@ -1189,7 +1189,7 @@ L_body:
         } while (ulN != 0);
     }
 
-    SNA_PC_M_vStubSeekD(ulCount * 4, 1);
+    SNA_PC_M_vStubSeekD(ulCount * 4, SNA_PC_C_ulSeekCurrent);
     SNA_PC_M_vStubReadD(&ulWord, 4);
 
     *p_ulOffset = (ulWord - a_ulHdr[0]) ^ a_ulHdr[1];
@@ -1202,23 +1202,23 @@ L_body:
         lRem = (int)MMG_PC_fn_ulStepLcgState() % (int)ulQuot;
     }
 
-    SNA_PC_fn_dwSetFilePointer(hFile, *p_ulOffset, NULL, 0);
+    SNA_PC_fn_dwSetFilePointer(hFile, *p_ulOffset, NULL, SNA_PC_C_ulSeekBegin);
     SNA_PC_fn_bReadFile(hFile, a_ucBufA, sizeof(a_ucBufA), &dwRead, NULL);
     *p_ulOffset -= (unsigned long)lRem * (ulUnit << 11);
     MMG_PC_fn_bCloseHandle(hFile);
 
     sprintf(a_cPath, SNA_PC_szFmtCdLevels, g_cCDROM, fn_szGetLevelsDataPath(),
             SNA_PC_a_pszLevelFile[lRem]);
-    hFile = SNA_PC_fn_hCreateFileA(a_cPath, SNA_PC_C_ulAccessRead, 0, NULL, 3, SNA_PC_C_ulAttributeNormal, NULL);
+    hFile = SNA_PC_fn_hCreateFileA(a_cPath, SNA_PC_C_ulAccessRead, 0, NULL, SNA_PC_C_ulOpenExisting, SNA_PC_C_ulAttributeNormal, NULL);
     if (hFile == INVALID_HANDLE_VALUE) {
         do {
-            if (SNA_p_iAskInsertCd(SNA_C_szInsertCd, SNA_PC_szCdromNotFound, 5) == 2) {
+            if (SNA_p_iAskInsertCd(SNA_C_szInsertCd, SNA_PC_szCdromNotFound, MB_RETRYCANCEL) == IDCANCEL) {
                 GLI_FatalExitOrSleep();
             }
-            hFile = SNA_PC_fn_hCreateFileA(a_cPath, SNA_PC_C_ulAccessRead, 0, NULL, 3, SNA_PC_C_ulAttributeNormal, NULL);
+            hFile = SNA_PC_fn_hCreateFileA(a_cPath, SNA_PC_C_ulAccessRead, 0, NULL, SNA_PC_C_ulOpenExisting, SNA_PC_C_ulAttributeNormal, NULL);
         } while (hFile == INVALID_HANDLE_VALUE);
     }
-    SNA_PC_fn_dwSetFilePointer(hFile, *p_ulOffset, NULL, 0);
+    SNA_PC_fn_dwSetFilePointer(hFile, *p_ulOffset, NULL, SNA_PC_C_ulSeekBegin);
     SNA_PC_fn_bReadFile(hFile, a_ucBufB, sizeof(a_ucBufB), &dwRead, NULL);
 
 L_epi:

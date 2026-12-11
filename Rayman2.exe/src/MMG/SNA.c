@@ -15,9 +15,9 @@
 
 #define SNA_g_ucErrorMode       SNA_g_lProtectionGate
 
-unsigned char __cdecl SNA_PC_bRawReadDecodeStubbed(void *_p_vBuffer, size_t _ulBytes,
+unsigned char __cdecl SNA_fn_bPTCReadAndDecryptFromFile(void *_p_vBuffer, size_t _ulBytes,
                                                    void *_p_stFile);
-unsigned char __cdecl SNA_PC_bRawReadPlainStubbed(void *_p_vBuffer, size_t _ulBytes,
+unsigned char __cdecl SNA_fn_bPTCReadFromFile(void *_p_vBuffer, size_t _ulBytes,
                                                   void *_p_stFile);
 
 /* 0x00450A00 */
@@ -29,20 +29,20 @@ void __cdecl SNA_fn_vInitFile(unsigned char _ucFlags, void *_p_stFile)
     p_stStream->ucCarryUsed       = 0;
     p_stStream->ucFlags           = _ucFlags;
     p_stStream->ulZeroedOnInit    = 0;
-    p_stStream->pfn_bRawReadPlain = SNA_PC_bRawReadPlain;
+    p_stStream->pfn_bRawReadPlain = SNA_fn_bReadFromFile;
 
-    if (SNA_PC_bGetFlagBit1(_p_stFile) != 0) {
+    if (SNA_fn_bFileUseEncryption(_p_stFile) != 0) {
         p_stStream->uKey.ulState  = SNA_PC_C_ulStreamSeed;
         p_stStream->ulZeroedWithKey = 0;
-        p_stStream->pfn_bRawRead  = SNA_PC_bGetFlagBit2(_p_stFile)
-                                    ? SNA_PC_bRawReadDecodeStubbed
-                                    : SNA_PC_bRawReadDecode;
+        p_stStream->pfn_bRawRead  = SNA_fn_bFileUseProtection(_p_stFile)
+                                    ? SNA_fn_bPTCReadAndDecryptFromFile
+                                    : SNA_fn_bReadAndDecryptFromFile;
     } else {
         p_stStream->uKey.ulState  = 0;
         p_stStream->ulZeroedWithKey = 0;
-        p_stStream->pfn_bRawRead  = SNA_PC_bGetFlagBit2(_p_stFile)
-                                    ? SNA_PC_bRawReadPlainStubbed
-                                    : SNA_PC_bRawReadPlain;
+        p_stStream->pfn_bRawRead  = SNA_fn_bFileUseProtection(_p_stFile)
+                                    ? SNA_fn_bPTCReadFromFile
+                                    : SNA_fn_bReadFromFile;
     }
 }
 
@@ -80,7 +80,7 @@ unsigned char __cdecl SNA_fn_bFOpen(const char *_szPath, char _cMode,
         break;
     }
 
-    if (SNA_PC_bGetFlagBit2(_p_stFile) != 0) {
+    if (SNA_fn_bFileUseProtection(_p_stFile) != 0) {
 
         MMG_PC_M_vStepLcg();
         p_ucStub = &MMG_PC_g_uLcgPool.a_ucCode[(int)MMG_g_ulLCGState % MMG_PC_C_PoolSlots];
@@ -113,7 +113,7 @@ unsigned char __cdecl SNA_PC_bCloseFile(void *_p_stFile)
     long bOk;
 
     p_stStream->ucCarryUsed = 0;
-    if (SNA_PC_bGetFlagBit2(_p_stFile) != 0) {
+    if (SNA_fn_bFileUseProtection(_p_stFile) != 0) {
 
         hFile = p_stStream->hFile;
         MMG_PC_M_vStepLcg();
@@ -163,7 +163,7 @@ L_body:
     }
 
     /* 0x450EB0 */
-    if (SNA_PC_bGetFlagBit0(p_stStream) != 0) {
+    if (SNA_fn_bFileUseChecksum(p_stStream) != 0) {
         unsigned char ucFill;
         unsigned char ucTrailingBytes;
         unsigned long ulRoom;
@@ -202,19 +202,19 @@ L_epi:;
 }
 
 /* 0x00450EB0 */
-unsigned char __cdecl SNA_PC_bGetFlagBit0(SNA_PC_tdstStream *_p_stFile)
+unsigned char __cdecl SNA_fn_bFileUseChecksum(SNA_PC_tdstStream *_p_stFile)
 {
     return _p_stFile->ucFlags & 1u;
 }
 
 /* 0x00450EC0 */
-unsigned char __cdecl SNA_PC_bGetFlagBit1(SNA_PC_tdstStream *_p_stFile)
+unsigned char __cdecl SNA_fn_bFileUseEncryption(SNA_PC_tdstStream *_p_stFile)
 {
     return (unsigned char)((_p_stFile->ucFlags >> 1) & 1u);
 }
 
 /* 0x00450ED0 */
-unsigned char __cdecl SNA_PC_bGetFlagBit2(SNA_PC_tdstStream *_p_stFile)
+unsigned char __cdecl SNA_fn_bFileUseProtection(SNA_PC_tdstStream *_p_stFile)
 {
     return (unsigned char)((_p_stFile->ucFlags & 4u) >> 2);
 }
@@ -231,7 +231,7 @@ unsigned long __cdecl SNA_PC_ulSeek(void *_p_stFile, long _lDistance, int _iOrig
     HANDLE         hFile;
     DWORD          dwResult;
 
-    if (_iOrigin == 1 && SNA_PC_bGetFlagBit1(_p_stFile) != 0) {
+    if (_iOrigin == 1 && SNA_fn_bFileUseEncryption(_p_stFile) != 0) {
         long lCount = abs(lDistance);
 
         if (lDistance > 0) {
@@ -252,7 +252,7 @@ unsigned long __cdecl SNA_PC_ulSeek(void *_p_stFile, long _lDistance, int _iOrig
     } else {
         ulOrigin = (_iOrigin == 2) ? SNA_PC_C_ulSeekEnd : SNA_PC_C_ulSeekCurrent;
     }
-    if (SNA_PC_bGetFlagBit2(_p_stFile) != 0) {
+    if (SNA_fn_bFileUseProtection(_p_stFile) != 0) {
 
         hFile = p_stStream->hFile;
         MMG_PC_M_vStepLcg();
@@ -271,7 +271,7 @@ unsigned long __cdecl SNA_PC_ulSeek(void *_p_stFile, long _lDistance, int _iOrig
 }
 
 /* 0x00451090 */
-unsigned char __cdecl SNA_PC_bRawReadDecode(void *_p_vBuffer, size_t _ulBytes,
+unsigned char __cdecl SNA_fn_bReadAndDecryptFromFile(void *_p_vBuffer, size_t _ulBytes,
                                             void *_p_stFile)
 {
     unsigned char *p_ucBuffer = (unsigned char *)_p_vBuffer;
@@ -298,7 +298,7 @@ unsigned char __cdecl SNA_PC_bRawReadDecode(void *_p_vBuffer, size_t _ulBytes,
 }
 
 /* 0x00451110 */
-unsigned char __cdecl SNA_PC_bRawReadDecodeStubbed(void *_p_vBuffer, size_t _ulBytes,
+unsigned char __cdecl SNA_fn_bPTCReadAndDecryptFromFile(void *_p_vBuffer, size_t _ulBytes,
                                                    void *_p_stFile)
 {
     unsigned char *p_ucBuffer = (unsigned char *)_p_vBuffer;
@@ -338,7 +338,7 @@ unsigned char __cdecl SNA_PC_bRawReadDecodeStubbed(void *_p_vBuffer, size_t _ulB
 }
 
 /* 0x004512C0 */
-unsigned char __cdecl SNA_PC_bRawReadPlain(void *_p_vBuffer, size_t _ulBytes,
+unsigned char __cdecl SNA_fn_bReadFromFile(void *_p_vBuffer, size_t _ulBytes,
                                            void *_p_stFile)
 {
     SNA_PC_tdstStream *p_stStream = (SNA_PC_tdstStream *)_p_stFile;
@@ -351,7 +351,7 @@ unsigned char __cdecl SNA_PC_bRawReadPlain(void *_p_vBuffer, size_t _ulBytes,
 }
 
 /* 0x00451300 */
-unsigned char __cdecl SNA_PC_bRawReadPlainStubbed(void *_p_vBuffer, size_t _ulBytes,
+unsigned char __cdecl SNA_fn_bPTCReadFromFile(void *_p_vBuffer, size_t _ulBytes,
                                                   void *_p_stFile)
 {
     SNA_PC_tdstStream *p_stStream = (SNA_PC_tdstStream *)_p_stFile;

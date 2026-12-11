@@ -19,8 +19,9 @@ extern unsigned short __cdecl GLI_vAdjustCameraToMirror(void *p_stObj, POS_tdstC
                                                                void *p_stRect, unsigned long ulFlags);
 #include "POS/POS_types.h"
 #include "AGO/AGO.h"
-extern void  __cdecl fn_vSendOneModuleToViewPort(void *_hVpt, void *_hSprObj, long _lDrawMask);
 #include "SPO/HieMtStk.h"
+
+void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,HIE_tdxHandleToSuperObject   _hSprObj,long _lDrawMask);
 #include "SPO/HieExt.h"
 extern ACP_tdxBool	bViewingInMirror;
 

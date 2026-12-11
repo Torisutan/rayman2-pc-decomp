@@ -11523,21 +11523,21 @@
 },
 {
 "addr": "0x00450EB0",
-"name": "SNA_PC_bGetFlagBit0",
+"name": "SNA_fn_bFileUseChecksum",
 "src": "src/MMG/SNA.c",
 "len": 11,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00450EC0",
-"name": "SNA_PC_bGetFlagBit1",
+"name": "SNA_fn_bFileUseEncryption",
 "src": "src/MMG/SNA.c",
 "len": 13,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00450ED0",
-"name": "SNA_PC_bGetFlagBit2",
+"name": "SNA_fn_bFileUseProtection",
 "src": "src/MMG/SNA.c",
 "len": 14,
 "verdict": "EXACT"
@@ -11551,28 +11551,28 @@
 },
 {
 "addr": "0x00451090",
-"name": "SNA_PC_bRawReadDecode",
+"name": "SNA_fn_bReadAndDecryptFromFile",
 "src": "src/MMG/SNA.c",
 "len": 128,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00451110",
-"name": "SNA_PC_bRawReadDecodeStubbed",
+"name": "SNA_fn_bPTCReadAndDecryptFromFile",
 "src": "src/MMG/SNA.c",
 "len": 411,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x004512C0",
-"name": "SNA_PC_bRawReadPlain",
+"name": "SNA_fn_bReadFromFile",
 "src": "src/MMG/SNA.c",
 "len": 49,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00451300",
-"name": "SNA_PC_bRawReadPlainStubbed",
+"name": "SNA_fn_bPTCReadFromFile",
 "src": "src/MMG/SNA.c",
 "len": 305,
 "verdict": "MISMATCH"
