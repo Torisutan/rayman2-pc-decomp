@@ -9,9 +9,6 @@
 #include "MEC/MECTools.h"
 #include "MEC/MECOpt.h"
 
-#define MEC_C_xFrameNominal   (MTH_C_ONE / 60.0f)   /* 0x0049C74C */
-#define MEC_C_xFrameEpsilon   1.0e-3f               /* 0x0049C740 */
-#define MEC_C_dDecayExp       60.0                  /* 0x0049C750 */
 #define MEC_C_xInertiaC0      0.0071428571f         /* 0x0049C7E0 */
 #define MEC_C_xInertiaSmall   1.0e-6f               /* 0x0049C7DC */
 #define MEC_C_xInertiaBig     1.0e-4f               /* 0x0049C7E8 */

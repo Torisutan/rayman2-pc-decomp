@@ -3,6 +3,10 @@
 
 #include "GAM/GAM_globals.h"
 
+#define ACP_TextMemoryChannel          0
+#define ACP_FixMemoryChannel           1
+#define ACP_LevelMemoryChannel         2
+
 void fn_vFirstInitGameMemory(void);
 
 void GAM_fn_vSetGameMemoryInFix(void);

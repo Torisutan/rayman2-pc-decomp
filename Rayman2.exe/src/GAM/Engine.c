@@ -104,8 +104,6 @@ extern void (__cdecl *p_fn_vNetEngine)(void);    /* 0x0049F378 */
 extern void (__cdecl *p_fn_vEngine)(void);       /* 0x0049F37C */
 extern void (*p_fn_vDisplayAll)();              /* 0x0049F380 */
 
-#include "MMG/CpaMmg.h"
-
 /* 0x0045EDA0 */
 void __cdecl GAM_PC_fn_vCreateEngineGameMaterial(void);
 

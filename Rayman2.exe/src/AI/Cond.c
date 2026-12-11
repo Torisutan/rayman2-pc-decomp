@@ -1490,36 +1490,40 @@ AI_tdstNodeInterpret *__cdecl fn_p_st_UserEvent_IsSet(
 AI_tdstNodeInterpret *__cdecl fn_p_stIsCollisionFlag(
     HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-    enum tdeCondId_      eCondId = M_eCondIdInterpret(p_stTree - 1);
-    HIE_tdstSuperObject *hNewSuperObjPerso;
-    void                *hCollSet;
+    HIE_tdxHandleToSuperObject	hNewSuperObjPerso;
+    enum tdeCondId_				eCondId = M_eCondIdInterpret(p_stTree-1);
+    MS_tdxHandleToCollSet hCollSet;
 
-    fn_vGetUltraOperatorPerso(
-        fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
+    fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId),p_SuperObjPerso,&hNewSuperObjPerso);
 
-    hCollSet = ((struct tdstEngineObject_ *)(HIE_fn_hGetSuperObjectObject(hNewSuperObjPerso)))->h_CollSet;
-
-    switch (eCondId)
+    hCollSet = M_GetMSHandle(hNewSuperObjPerso,CollSet);
+    switch( eCondId )
     {
     case eCond_NEstPasEnCollisionAvecMap:
-        *p_lValue = (long)(unsigned char)fn_bCollSetGetCharacterNoCollisionWithMap(hCollSet);
+        *p_lValue = fn_bCollSetGetCharacterNoCollisionWithMap( hCollSet );
         break;
+
     case eCond_NEstPasEnCollisionAvecProjectile:
-        *p_lValue = (long)(unsigned char)fn_bCollSetGetCharacterNoCollisionWithProjectile(hCollSet);
+        *p_lValue = fn_bCollSetGetCharacterNoCollisionWithProjectile( hCollSet );
         break;
+
     case eCond_NEstPasEnCollisionAvecSecondCharact:
-        *p_lValue = (long)(unsigned char)fn_bCollSetGetCharacterNoCollisionWithSecondaryCharacter(hCollSet);
+        *p_lValue = fn_bCollSetGetCharacterNoCollisionWithSecondaryCharacter( hCollSet );
         break;
+
     case eCond_NEstPasEnCollisionAvecMainCharact:
-        *p_lValue = (long)(unsigned char)fn_bCollSetGetCharacterNoCollisionWithMainCharacter(hCollSet);
+        *p_lValue = fn_bCollSetGetCharacterNoCollisionWithMainCharacter( hCollSet );
         break;
+
     case eCond_NEstPasEnCollisionAvecAutresSecteurs:
-        *p_lValue = (long)(unsigned char)fn_bCollSetGetCharacterNoCollisionWithOtherSectors(hCollSet);
+        *p_lValue = fn_bCollSetGetCharacterNoCollisionWithOtherSectors( hCollSet );
         break;
+
     default:
         break;
     }
-    return p_stTree;
+
+    return(p_stTree);
 }
 
 #include "GAM/Actions/3dData.h"

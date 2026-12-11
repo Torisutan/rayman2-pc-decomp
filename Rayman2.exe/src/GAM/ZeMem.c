@@ -60,16 +60,24 @@ void __cdecl fn_vGameFreeInHLM(void *p_vObject)
 #include "GEO/GeoMem.h"
 #include "AI/AI_Proto.h"
 #include "SAI/Sai_main.h"
+#include "GAM/Structur/MemGame.h"
+#include "GAM/ZeMem.h"
 
 /* 0x00407920 */
-void __cdecl fn_vFreeLevelAllowedMemory(void)
+void fn_vFreeLevelAllowedMemory(void)
 {
+unsigned char i;
+
     GLI_PC_fn_vUnloadTexturesOfKey(2);
     if (SNA_PC_fn_ucGetLoadType() == 0)
     {
-        Mmg_fn_vFreeBlock(1, g_ucGameModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucGameModuleId]);
-        Mmg_fn_vDeleteBlock(1, g_ucGameModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucGameModuleId]);
-        GEO_xDeleteMemoryChannel(2);
+        for (i = E_ucFirstLevelMemoryBlock ; i <= E_ucLastLevelMemoryBlock ; i++)
+        {
+            Mmg_M_FreeBlock(Game,i);
+            Mmg_M_DeleteBlock(Game,i);
+        }
+
+        GEO_xDeleteMemoryChannel(ACP_LevelMemoryChannel);
         fn_vFreeAILevelMemory();
         fn_vDeleteAILevelMemory();
         SAI_fn_vDeleteLevelMemory();
@@ -78,7 +86,7 @@ void __cdecl fn_vFreeLevelAllowedMemory(void)
     {
         SAI_fn_vFreeLevelMemory();
     }
-    GEO_xSelectMemoryChannel(1);
+    GEO_xSelectMemoryChannel(ACP_FixMemoryChannel);
     AI_fn_vAIUseFixMemory();
     GAM_fn_vSetGameMemoryInFix();
 }

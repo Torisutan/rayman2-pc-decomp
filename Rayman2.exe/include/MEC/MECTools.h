@@ -120,6 +120,10 @@ ACP_tdxBool __cdecl MEC_fn_bCanCrashActor (DNM_tdstMecObstacle *p_stCollideObsta
 /* 0x004370A0 */
 MTH_tdxReal MEC_fn_xConvertScale(MTH_tdxReal xValue, ACP_tdxBool _bFrameComp);
 
+#define MEC_C_xFrameNominal   (MTH_C_ONE / 60.0f)   /* 0x0049C74C */
+#define MEC_C_xFrameEpsilon   1.0e-3f               /* 0x0049C740 */
+#define MEC_C_dDecayExp       60.0                  /* 0x0049C750 */
+
 void __cdecl MEC_fn_vDeleteBaseBackFace (long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic); /* 0x00437520 */
 
 ACP_tdxBool __cdecl MEC_fn_bDynamicsNeedCollide (DNM_tdstDynamics *p_stDynamic);                     /* 0x00435F80 */

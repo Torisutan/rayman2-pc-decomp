@@ -166,11 +166,6 @@ extern void __cdecl SND_fn_vKillAllObjectSound(void);
 extern void __cdecl fn_vDesinitFamilyStructureForPriority(unsigned char ucPriority);
 extern void __cdecl fn_vRemoveAllMicros(void);
 
-extern void __cdecl GLI_PC_fn_vUnloadTexturesOfKey(unsigned char ucChannel);
-extern void __cdecl GEO_xDeleteMemoryChannel(unsigned long ulChannel);
-extern void __cdecl GEO_xSelectMemoryChannel(unsigned int uiMode);
-extern void __cdecl GAM_fn_vSetGameMemoryInFix(void);
-
 /* 0x00440AE0 */
 extern void __cdecl MGT_PC_fn_vDestroyModifiedObject(short sModuleIdx);
 extern void __cdecl MGT_PC_fn_vDestroyMagnetModification(MGT_tdstMagnetModification *p_stMod);
