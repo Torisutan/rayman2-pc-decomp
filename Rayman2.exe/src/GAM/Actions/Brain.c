@@ -15,7 +15,6 @@
 #include "GAM/Macros.h"
 #include "GAM/ZeMem.h"
 #include "GAM/InitEnum.h"
-#include "AI/Brain.h"
 
 extern ACP_tdxBool  fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
 

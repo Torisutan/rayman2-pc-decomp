@@ -7,7 +7,7 @@
 #include "GLI/watrplan.h"
 #include "GAM/GAM_types.h"
 #include "GAM/GAM_pc.h"
-#include "TMP/TmpMem.h"
+#include "TMP/Tmp_Ext.h"
 
 #include "GLI/Object.h"
 #include "GLI/Proj.h"
@@ -23,8 +23,7 @@
 #include <string.h>
 #include "GLI/GLI_pc.h"
 
-/* 0x00403290 */
-extern void __cdecl SND_PrintUsedStaticMemory(void);
+#include "SND/SND.h"
 
 /* 0x504840 */
 typedef void (__cdecl *pfn_GLI_DRV_xInitDriver_t)(HWND, DWORD, DWORD, DWORD, DWORD);
@@ -111,7 +110,7 @@ void __cdecl GLI_xInitGli(void)
     if (GLI_PC_s_bFirstInitPending != 0) {
         GLI_PC_s_bFirstInitPending = 0;
 
-        GLI_BIG_GLOBALS = (struct GLI_tdstInternalGlobalValuesFor3dEngine_ *)GLI_PC_fn_p_vAlloc(sizeof(struct GLI_tdstInternalGlobalValuesFor3dEngine_));   /* 0x0045dc60 */
+        GLI_BIG_GLOBALS = (struct GLI_tdstInternalGlobalValuesFor3dEngine_ *)TMP_fnp_vMalloc(sizeof(struct GLI_tdstInternalGlobalValuesFor3dEngine_));   /* 0x0045dc60 */
 
         GLI_BIG_GLOBALS->GLD_RenderingCounter   = -1;
         GLI_BIG_GLOBALS->p_stActiveFog          = 0;
@@ -220,7 +219,7 @@ long __cdecl GLI_fnl_InitDll(void)
     pfn_SetCommonFct("SerialProjection",                 (void *)&GLI_xSerialProjection);
     pfn_SetCommonFct("IsGliInit",                        (void *)&GLI_xIsGliInit);
     pfn_SetCommonFct("TmpMalloc",                        (void *)&GLI_PC_fn_p_vTmpMallocSlot);
-    pfn_SetCommonFct("TmpFree",                          (void *)&GLI_PC_v_vTmpFree);
+    pfn_SetCommonFct("TmpFree",                          (void *)&GLI_fn_vTmpFree);
     pfn_SetCommonFct("ErmPrintMessage",                  (void *)&Erm_fn_v_PrintErrMsg);
     pfn_SetCommonFct("ComputeTextureSize",               (void *)&GLI_PC_fn_lSumSizeOfLoadedTextures);
     pfn_SetCommonFct("CompressTex565",                   (void *)&GLI_PC_fn_vCompressTex565);
@@ -301,7 +300,7 @@ long __cdecl GLI_fnl_InitDll(void)
 
 void * __cdecl GLI_PC_fn_p_vTmpMallocSlot(uint32_t ulSize)
 {
-    return GLI_PC_fn_p_vAlloc(ulSize);
+    return TMP_fnp_vMalloc(ulSize);
 }
 
 void __cdecl GLI_fn_vSetBrightness(long lValue)

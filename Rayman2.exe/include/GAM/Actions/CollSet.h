@@ -8,9 +8,7 @@
 #define C_wCollsetNbCollisionVectors 2
 #define C_wCollsetNbCollisionReals	2
 
-typedef struct tdstCsaList_ *                ZDX_tdxHandleToCsaList;
-typedef struct tdstZdxList_ *                ZDX_tdxHandleToZdxList;
-typedef struct tdstZoneSetList_ *            ZDX_tdxHandleToZoneSetList;
+#include "GAM/GAMHandl.h"
 
 typedef struct tdstCollSet_
 {

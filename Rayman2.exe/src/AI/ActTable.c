@@ -32,7 +32,7 @@ unsigned char __cdecl fn_ucIsRuleInActionTable(AI_tdstIntelligence *p_stIntellig
 /* 0x004826E0 */
 unsigned char __cdecl fn_ucIsRuleAndNodeInActionTable(AI_tdstIntelligence *p_stIntelligence,
                                                       unsigned char ucNumRule,
-                                                      AI_tdstNodeInterpret *p_stNode)
+                                                      tdstNodeInterpret *p_stNode)
 {
     unsigned char ucNbEntries = AI_M_ActionTableNbEntries(p_stIntelligence);
 
@@ -77,7 +77,7 @@ unsigned char __cdecl fn_ucFindPlaceInActionTable(AI_tdstIntelligence *p_stIntel
 
 /* 0x00482760 */
 void __cdecl fn_vUseCurrentActionTableEntry(AI_tdstIntelligence *p_stIntelligence, unsigned char ucNRule,
-                                            AI_tdstNodeInterpret *p_stNode)
+                                            tdstNodeInterpret *p_stNode)
 {
     unsigned char ucCurrentEntry = AI_M_ActionTableCurrentEntry(p_stIntelligence);
     if (!AI_M_ActionTableUseFlag(p_stIntelligence, ucCurrentEntry))
@@ -89,7 +89,7 @@ void __cdecl fn_vUseCurrentActionTableEntry(AI_tdstIntelligence *p_stIntelligenc
 
 /* 0x004827B0 */
 void __cdecl fn_vInitActionTableEntry(AI_tdstIntelligence *p_stIntelligence, unsigned char ucNEntry,
-                                      unsigned char ucNumRule, AI_tdstNodeInterpret *p_stNode,
+                                      unsigned char ucNumRule, tdstNodeInterpret *p_stNode,
                                       unsigned char bfUsed)
 {
     AI_M_ActionTableUseActionReturn(p_stIntelligence, ucNEntry) = g_ucUseDefaultActionReturn;
@@ -181,10 +181,10 @@ void fn_vInitActionTable(AI_tdstIntelligence *p_stIntelligence)
 }
 
 /* 0x00482990 */
-AI_tdstNodeInterpret *__cdecl fn_p_stGetTableAction(AI_tdstIntelligence *p_stIntelligence,
+tdstNodeInterpret *__cdecl fn_p_stGetTableAction(AI_tdstIntelligence *p_stIntelligence,
                                                     unsigned char ucNEntry)
 {
     g_ucUseDefaultActionReturn = AI_M_ActionTableUseActionReturn(p_stIntelligence, ucNEntry);
     g_ucNewActionReturn        = AI_M_ActionTableNewActionReturn(p_stIntelligence, ucNEntry);
-    return (AI_tdstNodeInterpret *)AI_M_ActionTableNumNode(p_stIntelligence, ucNEntry);
+    return (tdstNodeInterpret *)AI_M_ActionTableNumNode(p_stIntelligence, ucNEntry);
 }

@@ -1,0 +1,68 @@
+#ifndef __GEO_MMGGEO_H__
+#define __GEO_MMGGEO_H__
+
+#include <string.h>
+#include "ERM/CpaError.h"
+#include "MMG/MMG_alloc.h"
+#include "MMG/CpaMmg.h"
+#include "GEO/ErrGEO.h"
+#include "GEO/GEO_globals.h"
+
+typedef enum e_ucGEOStaticBlocks_{
+	E_ucGEOBlock1,
+	E_ucGEOBlock2,
+	E_ucGEOBlock3,
+	E_ucGEOBlock4,
+
+	E_ucGEOBlock5,
+
+	E_ucGEOMaxBlocksNb
+} e_ucGEOStaticBlocks;
+
+#define GEO_C_ActionMalloc  0
+#define GEO_C_ActionRealloc 1
+#define GEO_C_ActionFree    2
+
+#define GEO_C_CanNotUseDynamic 0
+#define GEO_C_CanUseDynamic    1
+#define GEO_C_UseDynamic       2
+
+#define M_GEOInitMem() Mmg_M_SetModeAlloc4Ch( GEO , g_ucGEOMMemMallocMode ,C_ucMmgDefaultChannel)
+
+#if !defined(U64) && !defined(NITRO)
+
+#define GEO_M_CPAMalloc( Var, cast, ulSize, error) \
+{\
+  if ( (ulSize)!=0 )\
+  {\
+    if (GEO_g_bDynamicAllocation!=GEO_C_UseDynamic)\
+    {\
+     M_GEOInitMem();\
+     (Var) = (cast)Mmg_fn_p_vAlloc4Ch(ulSize,C_ucMmgDefaultChannel);\
+    }\
+    if (GEO_g_bDynamicAllocation==GEO_C_UseDynamic||(GEO_g_bDynamicAllocation==GEO_C_CanUseDynamic&&(Var)==NULL))\
+    {\
+     Erm_M_ClearLastError ( C_ucErmDefaultChannel );\
+     if (GEO_g_bDynamicAllocation==GEO_C_CanUseDynamic)\
+     {\
+      Erm_M_UpdateLastError( GEO, C_ucErmDefaultChannel,E_uwGEODebugDynamicAllocation, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);\
+      Erm_M_ClearLastError ( C_ucErmDefaultChannel );\
+      GEO_g_bDynamicAllocation=GEO_C_UseDynamic;\
+     }\
+     Mmg_M_SetModeAlloc4Ch( GEO , E_ucDynamic , C_ucMmgDefaultChannel);\
+     (Var) = (cast)Mmg_fn_p_vAlloc4Ch(ulSize,C_ucMmgDefaultChannel);\
+    }\
+    if ((Var) == NULL)\
+    {\
+      Erm_M_ClearLastError ( C_ucErmDefaultChannel );\
+      Erm_M_UpdateLastError( GEO, C_ucErmDefaultChannel, (error), C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);\
+    }\
+    memset((Var),0,ulSize);\
+  }\
+}
+
+#endif
+
+#define GEO_M_ucGetMemMallocMode() (g_ucGEOMMemMallocMode)
+
+#endif

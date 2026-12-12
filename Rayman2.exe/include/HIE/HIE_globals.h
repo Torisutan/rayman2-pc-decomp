@@ -32,4 +32,4 @@ EXTERN short HIE_g_xFixIndexSave;
 #endif
 
 EXTERN void * HIE_g_hCurrentMatrix;
-EXTERN void * HiePick_GeoHandle;
+EXTERN struct GEO_tdstGeometricObject_ * HiePick_GeoHandle;

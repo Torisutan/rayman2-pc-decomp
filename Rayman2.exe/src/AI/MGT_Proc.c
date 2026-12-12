@@ -3,11 +3,11 @@
 #include "GAM/MSMag.h"
 #include "GAM/GAM_types.h"
 
-extern void __cdecl MGT_fn_vAddObjectToMagnetList(HIE_tdstSuperObject *p_stObject);
+#include "MGT/MGTProto.h"
 
 /* 0x00488220 */
-AI_tdstNodeInterpret *__cdecl MGT_fn_p_stActiveMagnet(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl MGT_fn_p_stActiveMagnet(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
 
@@ -20,8 +20,8 @@ AI_tdstNodeInterpret *__cdecl MGT_fn_p_stActiveMagnet(
 #include "AI/AI_Erm.h"
 
 /* 0x00488260 */
-AI_tdstNodeInterpret *__cdecl MGT_fn_p_stDeactiveMagnet(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl MGT_fn_p_stDeactiveMagnet(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
     HIE_tdstSuperObject    *hNewSuperObjPerso;
@@ -41,8 +41,8 @@ AI_tdstNodeInterpret *__cdecl MGT_fn_p_stDeactiveMagnet(
 }
 
 /* 0x004882C0 */
-AI_tdstNodeInterpret *__cdecl MGT_fn_p_stSetParam(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl MGT_fn_p_stSetParam(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
     HIE_tdstSuperObject    *hNewSuperObjPerso;
@@ -87,14 +87,14 @@ AI_tdstNodeInterpret *__cdecl MGT_fn_p_stSetParam(
 }
 
 /* 0x004883B0 */
-AI_tdstNodeInterpret *__cdecl MGT_fn_p_stGetInfo(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+tdstNodeInterpret *__cdecl MGT_fn_p_stGetInfo(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
     enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree-1);
     HIE_tdstSuperObject  *hNewSuperObjPerso;
     MS_tdxHandleToMSMagnet hMagnet;
     AI_tdstGetSetParam    stValue;
-    AI_tdstNodeInterpret *p_stNext;
+    tdstNodeInterpret *p_stNext;
 
     fn_vGetUltraOperatorPerso(
         fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -130,8 +130,8 @@ AI_tdstNodeInterpret *__cdecl MGT_fn_p_stGetInfo(
 }
 
 /* 0x00488480 */
-AI_tdstNodeInterpret *__cdecl fn_p_stMagnetActivated(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, long *p_lValue)
+tdstNodeInterpret *__cdecl fn_p_stMagnetActivated(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
     HIE_tdstSuperObject *hNewSuperObjPerso;
     MS_tdxHandleToMSMagnet hMagnet;

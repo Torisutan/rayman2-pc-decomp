@@ -24,9 +24,7 @@
 #include "MEC/dnmdynam.h"
 #include "HIE/HieSpObj.h"
 
-/* 0x0040FF90 */
-MTH3D_tdstVector *__cdecl PLA_fn_stGetLinearSpeedVector(HIE_tdstSuperObject *p_stSuperObject, short sLastFrame);
-MTH3D_tdstMatrix *__cdecl PLA_fn_stGetAngularSpeedMatrix(HIE_tdstSuperObject *p_stSuperObject, short sLastFrame);
+#include "GAM/PlayAnim/PlayAnim.h"
 
 #include "GAM/ia_dnm.h"
 #include "MEC/MecBase.h"
@@ -115,7 +113,7 @@ void __cdecl fn_vGetScrollSpeedMatCollided(HIE_tdstSuperObject *p_stSuperObj, MT
 
         hVisualSet = PO_fn_hGetVisualSet(p_stPhysicalObject);
 
-        GLI_vGetVisualSetLOD(hVisualSet, 0, &xThreshold, (void **)&hObject);
+        GLI_vGetVisualSetLOD(hVisualSet, 0, &xThreshold, &hObject);
 
         {
             MTH3D_tdstVector vXYZSpeed, vGlobalSpeed;
@@ -211,7 +209,7 @@ HIE_tdstSuperObject *fn_hSuperObjectGetLastCollidedCharacter(HIE_tdstSuperObject
 }
 
 /* 0x00412020 */
-void InitArrayOfDynamicFunction(struct DNM_tdstDynamics_* (**p_fnDynamicFunction)(struct DNM_tdstDynamics_*,HIE_tdxHandleToSuperObject,struct DNM_stParsingDatas *,DNM_tdxHandleToMecIdentityCard,MTH_tdxReal) )
+void InitArrayOfDynamicFunction(struct DNM_stDynamics* (**p_fnDynamicFunction)(struct DNM_stDynamics*,HIE_tdxHandleToSuperObject,struct DNM_stParsingDatas *,DNM_tdxHandleToMecIdentityCard,MTH_tdxReal) )
 {
 	p_fnDynamicFunction[DNM_eCamera] = DNM_p_stDynamicsCameraMechanics;
 	p_fnDynamicFunction[DNM_eBase] = MEC_p_stDynamicsBaseMechanics;
@@ -265,7 +263,7 @@ void __cdecl fn_vMakeCharacterThink(HIE_tdstSuperObject *p_stSuperObj)
         return;
     if ((h_Brain = M_GetMSHandle(p_stSuperObj, Brain)) == NULL)
         return;
-    if ((p_stMind = AI_M_pstGetMindOfBrain(h_Brain)) == NULL)
+    if ((p_stMind = M_pstGetMindOfBrain(h_Brain)) == NULL)
         return;
 
     fn_v3dDataUpdateMainBrainCounter(M_GetMSHandle(p_stSuperObj, 3dData));
@@ -275,7 +273,7 @@ void __cdecl fn_vMakeCharacterThink(HIE_tdstSuperObject *p_stSuperObj)
     {
 
         if ((h_Brain = M_GetMSHandle(p_stSuperObj, Brain)) != NULL)
-            if ((p_stMind = AI_M_pstGetMindOfBrain(h_Brain)) != NULL)
+            if ((p_stMind = M_pstGetMindOfBrain(h_Brain)) != NULL)
                 fn_bDoIntelligencePerso(p_stSuperObj);
     }
 }

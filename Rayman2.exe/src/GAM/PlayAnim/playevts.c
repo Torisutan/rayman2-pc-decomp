@@ -4,7 +4,7 @@
 #include "GAM/Actions/StdGame.h"
 #include "GAM/GAM_globals.h"
 #include "GAM/ObjsTbls.h"
-#include "TMP/TmpMem.h"
+#include "TMP/Tmp_Ext.h"
 
 #define fn_p_GetEventsAddress(p_stAnim, ulFrame, hTable) \
     ((tdstEvent *(__cdecl *)(tdstAnim3d *, unsigned long, tdxHandleToObjectsTablesList)) \

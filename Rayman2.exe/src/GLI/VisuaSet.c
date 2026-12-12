@@ -1,11 +1,12 @@
+#include <stddef.h>
 #include "GLI/VisuSet.h"
-#include "TMP/TmpMem.h"
+#include "TMP/Tmp_Ext.h"
 
 #include "ACP/ACP_types.h"
 #include "GLI/VisuS_st.h"
 
 /* 0x0042AE70 */
-struct GEO_tdstVisualSet_ *GLI_p_stCreateTMPVisualSet(long lNbLOD)
+GEO_tdxHandleToVisualSet GLI_p_stCreateTMPVisualSet(long lNbLOD)
 {
     GEO_tdstVisualSet *p_stLocalVS;
     ACP_tdxIndex xLodCounter;
@@ -33,7 +34,7 @@ struct GEO_tdstVisualSet_ *GLI_p_stCreateTMPVisualSet(long lNbLOD)
 }
 
 void GLI_vGetVisualSetLOD(void *hVisualSet, long lNumberOfLodToGet,
-                          MTH_tdxReal *p_xThreshold, void **h_stObject)
+                          MTH_tdxReal *p_xThreshold, struct GEO_tdstGeometricObject_ **h_stObject)
 {
     GEO_tdstVisualSet *p_stVisualSet = (GEO_tdstVisualSet *)hVisualSet;
 

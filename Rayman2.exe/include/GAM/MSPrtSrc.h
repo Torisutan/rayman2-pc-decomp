@@ -23,4 +23,7 @@ extern CPA_EXPORT GAM_tdxHandleToFootPathEffect fn_hMSPrtSrcGetFootPath(MS_tdxHa
 /* 0x00414E70 */
 void __cdecl GAM_PC_fn_vMSPrtSrcSetParticuleRate(float xRate);
 
+/* 0x004149A0 */
+extern CPA_EXPORT void fn_vMSPrtSrcSourceGenerateParticles(struct HIE_tdstSuperObject_ * _hCharacter);
+
 #endif

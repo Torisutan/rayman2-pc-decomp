@@ -25,8 +25,7 @@ struct GLI_tdstCamera_;
 #include "GAM/ErrGame.h"
 #include "GAM/Macros.h"
 
-extern unsigned long __cdecl fn_ulTimerTickPerSecond(short sChannel);
-extern long __cdecl TMR_fn_wInitLibrary(void);
+#include "TMR/TimerPrv.h"
 
 void fn_vReinitEngineClock(void)
 {
@@ -35,20 +34,15 @@ void fn_vReinitEngineClock(void)
 /* 0x0049F9EC */
 void (*GAM_PC_g_pfn_ActualizeClockHook)(void) = GAM_PC_fn_vRewindEngineClock;
 
-extern short __stdcall TMR_fn_wStopTimer(short wTimerHandle);
-
 #include "GAM/PlayAnim.h"
 
-extern unsigned long AI_PC_g_ulReinitAIAtLevelChange;
+#include "AI/AI_globals.h"
 extern void __cdecl AI_PC_fn_vReinitAIInDynamicWorlds(void);
-extern HIE_tdstSuperObject *g_hCharacterLauchingSoundEvents;
 #define GAM_M_h_StdCamCaracter (g_stEngineStructure.h_StdCamCaracter)
 #include "GAM/Objinit.h"
 #include "MEC/MecBase.h"
 #include "GAM/cineinfo.h"
-
-extern void *__cdecl SAI_fn_p_vGetTableValuePointerOf(void *p_vValue, unsigned short eFlags);
-extern void __cdecl GAM_PC_fn_vStopMatchingSounds(long lKey, void *p_pObject);
+#include "SAI/SAI.h"
 #include "FIL/File.h"
 
 /* 0x45fe70 */
@@ -102,8 +96,7 @@ void GAM_fn_vCreateListOfLevel(void)
 
     g_stEngineStructure.lSubMapNumber = GAM_M_MakeSubMapNumber(0xFF,0xFF);
 }
-void __cdecl SNA_PC_fn_vSetLoadDscType(unsigned char ucValue);
-void __cdecl SNA_PC_fn_vSetLoadType(unsigned char ucValue);
+#include "MMG/SNA_reloc.h"
 
 /* 0x00404ba0 */
 void GAM_PC_fn_vInitDataDirAndLoadTypes(void)
@@ -591,8 +584,7 @@ void GAM_fn_vSetEngineInFixMode(void)
     SAI_fn_vSAIUseFixMemory();
 }
 
-#include "SAI/SAI.h"
-
+/* 0x4077D0 */
 void __cdecl GAM_fn_vSetEngineInLevelMode(void)
 {
 
@@ -608,11 +600,8 @@ void __cdecl GAM_fn_vSetEngineInLevelMode(void)
     __asm _emit 0x90 __asm _emit 0x90 __asm _emit 0x90 __asm _emit 0x90 \
     __asm _emit 0x90 __asm _emit 0x90 __asm _emit 0x90 __asm _emit 0x90
 void GAM_PC_fn_vInitDataDirAndLoadTypes(void);
-extern void __cdecl GLI_FatalExitOrSleep(void);
-extern long __cdecl GLI_fnl_InitDll(void);
-void __cdecl SNA_PC_fn_vSetLoadDscType(unsigned char ucValue);
-extern void *GAM_PC_g_pvGliLoadExit;
-extern void *GAM_PC_g_pvGliLoadResume;
+#include "GLI/Init_Gli.h"
+#include "GAM/Basic.h"
 
 static const char GAM_PC_c_szGliLoadErrMsg[]   = GLILOAD_ERR_MSG;     /* 0x0049F3C8 */
 
@@ -719,9 +708,7 @@ extern void __cdecl GLI_fnv_SetDllFileName(const char *szBaseName);
 extern void GLI_fnv_SetDriverName( char *);
 extern void GLI_fnv_SetDeviceName( char *);
 extern void GLI_fnv_SetModeByString( char *);
-void __cdecl GAM_PC_fn_vMSPrtSrcSetParticuleRate(float xRate);
-extern long GAM_PC_g_lSoundOnHD;
-extern long GAM_PC_g_lComplete;
+#include "GAM/MSPrtSrc.h"
 
 /* 0x00405a30 */
 void GAM_fn_vReadUbiIniFileForGame(void)

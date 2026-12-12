@@ -42,7 +42,7 @@ HIE_tdstSuperObject *__cdecl CAM_fn_hGetActiveCamera(long _lViewportNumber)
 }
 
 /* 0x0040B840 */
-void __cdecl CAM_fn_vAssignCameraToAViewport(long _lViewportNumber, void *_hCamera)
+void CAM_fn_vAssignCameraToAViewport(long _lViewportNumber, HIE_tdxHandleToSuperObject _hCamera)
 {
 	tdxHandleToViewportManagement	hViewport;
 

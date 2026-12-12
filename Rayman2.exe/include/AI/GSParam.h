@@ -101,7 +101,7 @@ typedef union AI_tduGetSetParamForNode_
   struct AI_tdstMacro_        *p_stMacro;
 } AI_tduGetSetParamForNode;
 
-typedef struct AI_tdstGetSetParam_
+typedef struct tdstGetSetParam_
 {
     AI_tduGetSetParam uParam;
     enum tdeVariableType_ eType;

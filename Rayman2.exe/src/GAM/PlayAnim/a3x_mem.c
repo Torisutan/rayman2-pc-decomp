@@ -1,5 +1,5 @@
 #include "GAM/GAM_types.h"
-#include "GAM/A3d.h"
+#include "GAM/PlayAnim/Interpol/a3x_mem.h"
 #include "MMG/MMG_alloc.h"
 #include "GEO/GEO_globals.h"
 #include "ERM/CpaError.h"
@@ -7,19 +7,17 @@
 #include <string.h>
 
 /* 0x00500274 */
-int   *p_stFramesKF;
-short *p_stAngularSpeedQuats;
-/* 0x500278 */
-tdstA3dGENERAL  *p_stA3dGeneral;
-tdstA3dChannel  *p_stChannels;
-tdstA3dFrame    *p_stFrames;
-tdstCouple      *p_stHierarchies;
+tdstFrameKF     *p_stFramesKF;
+tdxSShortQuater4 *p_a4_xQuaternions;
+tdstA3dGENERAL  *p_stA3dGENERAL;
+tdstChannel  *p_stChannels;
+tdstFrame    *p_stFrames;
+tdstHierarchy   *p_stHierarchies;
 tdstOnlyFrame   *p_stOnlyFrames;
-MTH3D_tdstVector *p_stSpeedVectors;
+tdxVector3      *p_a3_xVectors;
 tdstNTTO        *p_stNTTO;
 tdstKeyFrame    *p_stKeyFrames;
 
-#include "GAM/a3x_mem.h"
 tdstStackInfos	tdstStacks[eStackNbMax]=
 {
 	{	0,	0,	0, 0 },
@@ -104,15 +102,15 @@ void fn_v_InitInterpol(void)
         iRemaining--;
     } while (iRemaining != 0);
 
-    GEO_M_CPAMalloc(p_stA3dGeneral, tdstA3dGENERAL *, tdstStacks[eStackA3dGENERAL].ulMaxPos * sizeof(tdstA3dGENERAL), E_uwGEONotEnoughtMemory);
-    GEO_M_CPAMalloc(p_stSpeedVectors, MTH3D_tdstVector *, tdstStacks[eStackVertexes].ulMaxPos * sizeof(MTH3D_tdstVector), E_uwGEONotEnoughtMemory);
-    GEO_M_CPAMalloc(p_stAngularSpeedQuats, short *, tdstStacks[eStackQuaternions].ulMaxPos * 0x08, E_uwGEONotEnoughtMemory);
-    GEO_M_CPAMalloc(p_stHierarchies, tdstCouple *, tdstStacks[eStackHierarchies].ulMaxPos * sizeof(tdstCouple), E_uwGEONotEnoughtMemory);
+    GEO_M_CPAMalloc(p_stA3dGENERAL, tdstA3dGENERAL *, tdstStacks[eStackA3dGENERAL].ulMaxPos * sizeof(tdstA3dGENERAL), E_uwGEONotEnoughtMemory);
+    GEO_M_CPAMalloc(p_a3_xVectors, tdxVector3 *, tdstStacks[eStackVertexes].ulMaxPos * sizeof(tdxVector3), E_uwGEONotEnoughtMemory);
+    GEO_M_CPAMalloc(p_a4_xQuaternions, tdxSShortQuater4 *, tdstStacks[eStackQuaternions].ulMaxPos * sizeof(tdxSShortQuater4), E_uwGEONotEnoughtMemory);
+    GEO_M_CPAMalloc(p_stHierarchies, tdstHierarchy *, tdstStacks[eStackHierarchies].ulMaxPos * sizeof(tdstHierarchy), E_uwGEONotEnoughtMemory);
     GEO_M_CPAMalloc(p_stNTTO, tdstNTTO *, tdstStacks[eStackNTTO].ulMaxPos * sizeof(tdstNTTO), E_uwGEONotEnoughtMemory);
     GEO_M_CPAMalloc(p_stOnlyFrames, tdstOnlyFrame *, tdstStacks[eStackOnlyFrames].ulMaxPos * sizeof(tdstOnlyFrame), E_uwGEONotEnoughtMemory);
-    GEO_M_CPAMalloc(p_stChannels, tdstA3dChannel *, tdstStacks[eStackChannels].ulMaxPos * sizeof(tdstA3dChannel), E_uwGEONotEnoughtMemory);
-    GEO_M_CPAMalloc(p_stFrames, tdstA3dFrame *, tdstStacks[eStackFrames].ulMaxPos * sizeof(tdstA3dFrame), E_uwGEONotEnoughtMemory);
-    GEO_M_CPAMalloc(p_stFramesKF, int *, tdstStacks[eStackFramesKF].ulMaxPos * sizeof(int), E_uwGEONotEnoughtMemory);
+    GEO_M_CPAMalloc(p_stChannels, tdstChannel *, tdstStacks[eStackChannels].ulMaxPos * sizeof(tdstChannel), E_uwGEONotEnoughtMemory);
+    GEO_M_CPAMalloc(p_stFrames, tdstFrame *, tdstStacks[eStackFrames].ulMaxPos * sizeof(tdstFrame), E_uwGEONotEnoughtMemory);
+    GEO_M_CPAMalloc(p_stFramesKF, tdstFrameKF *, tdstStacks[eStackFramesKF].ulMaxPos * sizeof(tdstFrameKF), E_uwGEONotEnoughtMemory);
     GEO_M_CPAMalloc(p_stKeyFrames, tdstKeyFrame *, tdstStacks[eStackKeyFrames].ulMaxPos * sizeof(tdstKeyFrame), E_uwGEONotEnoughtMemory);
     GEO_M_CPAMalloc(p_stEvents, tdstEvent *, tdstStacks[eStackEvents].ulMaxPos * sizeof(tdstEvent), E_uwGEONotEnoughtMemory);
     GEO_M_CPAMalloc(p_stMorphData, tdstMorphData *, tdstStacks[eStackMorphData].ulMaxPos * sizeof(tdstMorphData), E_uwGEONotEnoughtMemory);

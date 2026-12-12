@@ -43,14 +43,8 @@ char CAM_fn_cCameraCantSee(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *
 
 #include "AI/CAM_Tool.h"
 
-void CAM_fn_vComputeRefAxis(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stRefAxis);
-
 /* 0x004E9280 */
 struct tdstInternalStructurCineinfo_		gst_Ideal;
-
-#undef MTH_M_xRealToLongRound
-#define MTH_M_xRealToLongRound(A)               \
- (long) ( (long)(A*2.0F)-(long)(A) )
 
 unsigned short		guw_NbVectorArrayCpt = 0;
 typedef struct
@@ -61,9 +55,6 @@ typedef struct
 tdst_PosPound gast_VectorArrayCpt[256];
 
 #include "MEC/DNMRepor.h"
-
-extern char cJustBetterPos;
-char CAM_fn_cFindNewGoodIdealPos(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stComputeVector, char _cMode);
 
 char CAM_fn_cIsSectorInCollisionList(HIE_tdxHandleToSuperObject	_hFirstSector, HIE_tdxHandleToSuperObject _hTestSector)
 {

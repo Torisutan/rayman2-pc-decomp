@@ -49,6 +49,8 @@ EXTERN struct tdstIndexMicrosList_ g_stIndexMicrosList;
 #include "cpa_expt.h"
 /* 0x00411B80 */
 extern CPA_EXPORT void fn_vRemoveAllMicros();
+/* 0x00411CD0 */
+extern CPA_EXPORT void GAM_fn_vChangeCharacterForMicro(struct HIE_tdstSuperObject_ *);
 /* 0x00411CC0 */
 extern CPA_EXPORT struct tdstEngineObject_ * fn_p_stGetFirstEngineObjectInMicroList(void);
 /* 0x00411450 */

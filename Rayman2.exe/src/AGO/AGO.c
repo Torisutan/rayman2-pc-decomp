@@ -61,7 +61,7 @@ void *AGO_g_LogoMaterials[6 * 3];   /* 0x004E1020 */
 
 extern unsigned char g_GLI_ForcedAAAColor[3];
 extern unsigned char g_GLI_bForceAAAColor;
-extern void *__cdecl GLI_pGetVisualMaterialForLetter(int c);
+#include "GLI/Material.h"
 
 void __cdecl JFFTXT_vGetStringExtents(AGO_JFFTXT *p, MTH3D_tdstVector *x1, MTH3D_tdstVector *x2);
 void __cdecl JFFTXT_vDrawString(GLD_tdstViewportAttributes *p_stVpt, AGO_JFFTXT *p);

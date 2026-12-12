@@ -1,0 +1,93 @@
+#ifndef	  _INO_MAIN_H
+#define   _INO_MAIN_H
+
+#if !defined(U64) && !defined(NITRO)
+#define  INO_C_wNbMaxDevice          20
+#define  INO_C_wNbMaxAxis            6
+#else
+#define  INO_C_wNbMaxDevice          4
+#define  INO_C_wNbMaxAxis            2
+#endif
+
+#define  INO_C_uwUnknown             0
+#define  INO_C_uwMouse		         (1 << 2)
+#define  INO_C_uwKeyboard	         (1 << 3)
+#define  INO_C_uwJoystick            (1 << 4)
+#define  INO_C_uwAnyType             0xFF
+
+#define  INO_C_ucConnected           1
+#define  INO_C_ucAcquired            (1 << 1)
+#define  INO_C_ucAccessError         (1 << 2)
+#define  INO_C_ucGLDLink             (1 << 3)
+#define  INO_C_ucActivated           (1 << 4)
+
+#define  INO_C_wAllDevices           1
+#define  INO_C_wConnectedDevices     2
+
+#define  INO_C_ucButtonDown          0x80
+#define  INO_C_ucKeyDown             INO_C_ucButtonDown
+#define  INO_C_ucKeyToggled          0x01
+
+typedef struct stDevCaps
+{
+    unsigned char  m_ucNbButtons;
+    unsigned long  m_ulCapsFlags;
+
+} INO_tdstDevCaps;
+
+typedef struct stDevState
+{
+    unsigned char   m_ucStatus;
+} INO_tdstDevState;
+
+typedef struct stAxisCaps
+{
+    long m_lCenter;
+    long m_lRange;
+    long m_lThreshold;
+
+} INO_tdstAxisCaps;
+
+#ifdef __cplusplus
+struct stDevice;
+typedef struct stDevice INO_tdstDevice, *INO_tdhDevice;
+#endif
+typedef short (*INO_fn_wMethod)(INO_tdstDevice);
+
+#ifndef __cplusplus
+typedef
+#endif
+struct stDevice
+{
+    unsigned short    m_uwType;
+    INO_tdstDevCaps  *m_p_stCaps;
+    INO_tdstDevState *m_p_stState;
+    unsigned long     m_ulLastTimeCount;
+
+    short             m_wHistoricSize;
+  	short		      m_wHistoricHead;
+	short             m_wRecordNumber;
+    void             *m_pvHistoric;
+
+    INO_fn_wMethod    m_pfnRead;
+
+}
+#ifdef __cplusplus
+;
+#else
+ INO_tdstDevice, *INO_tdhDevice;
+#endif
+
+#define INO_M_uwType(hDev)       ((hDev)->m_uwType & 0xFF)
+#define INO_M_uwSubType(hDev)    ((hDev)->m_uwType)
+#define INO_M_ucNbButtons(hDev)  ((hDev)->m_p_stCaps->m_ucNbButtons)
+#define INO_M_lNbKeys(hDev)      INO_M_lNbButtons(hDev)
+#define INO_M_ulAxes(hDev)       ((hDev)->m_p_stCaps->m_ulCapsFlags & C_ulAxesMask)
+
+#define INO_M_wReadDevice(hDev)  ((hDev)->m_pfnRead(hDev))
+#define INO_M_bIsConnected(hDev) (((hDev)->m_p_stState->m_ucStatus & INO_C_ucConnected) != 0)
+#define INO_M_bIsFocused(hDev)   (((hDev)->m_p_stState->m_ucStatus & INO_C_ucAcquired) != 0)
+#define INO_M_bDeviceReady(hDev) (((hDev)->m_p_stState->m_ucStatus & (INO_C_ucConnected | INO_C_ucAcquired)) \
+                                                                      == (INO_C_ucConnected | INO_C_ucAcquired) )
+
+#endif

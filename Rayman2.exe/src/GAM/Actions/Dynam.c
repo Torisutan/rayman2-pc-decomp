@@ -22,7 +22,7 @@
 
 #include "DNM/DNM_types.h"
 #include "GMT/GMT_types.h"
-#include "TMP/TmpMem.h"
+#include "TMP/Tmp_Ext.h"
 
 void __cdecl DNM_fn_vDynamicsCopyClone ( DNM_tdstDynamics *_p_stDst, DNM_tdstDynamics *_p_stSrc );
 
@@ -33,12 +33,12 @@ unsigned long __cdecl fn_ulDynamSizeOf(void)
 }
 
 /* 0x00419B90 */
-struct DNM_tdstDynamics_ *fn_p_stDynamGetDynamics(MS_tdxHandleToDynam h_Dynam)
+struct DNM_stDynamics *fn_p_stDynamGetDynamics(MS_tdxHandleToDynam h_Dynam)
 {
 	return(h_Dynam->p_stDynamics);
 }
 
-void fn_vDynamSetDynamics(MS_tdxHandleToDynam h_Dynam,struct DNM_tdstDynamics_ *p_stDynam)
+void fn_vDynamSetDynamics(MS_tdxHandleToDynam h_Dynam,struct DNM_stDynamics *p_stDynam)
 {
 	h_Dynam->p_stDynamics = p_stDynam;
 }

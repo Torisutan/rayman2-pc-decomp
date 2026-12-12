@@ -40,7 +40,7 @@ static unsigned char GLD_PC_s_ucPctLowLimit = 70;      /* 0x0049FC48 */
 
 static unsigned long GLD_PC_s_ulBackgroundColor;   /* 0x004A721C */
 
-extern void __cdecl SND_PrintUsedStaticMemory(void);
+#include "SND/SND.h"
 #define GLD_PC_fn_vDebugReport                                                     \
     ((void (__cdecl *)(const char *, const char *, const char *))SND_PrintUsedStaticMemory)
 

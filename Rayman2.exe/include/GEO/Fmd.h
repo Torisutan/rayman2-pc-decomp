@@ -1,7 +1,17 @@
 #pragma once
 
-#include "GEO/GEO_types.h"
+#include "ACP/ACP_types.h"
+#include "MTH/MTH_types.h"
 #include "GMT/GMT_types.h"
+
+typedef MTH_tdxReal GLI_tdxUVValue ;
+
+typedef struct ACP_tdst2DUVValues_
+{
+	GLI_tdxUVValue xU;
+	GLI_tdxUVValue xV;
+}
+ACP_tdst2DUVValues ;
 
 typedef struct GEO_tdstFaceMapDescriptor_
 {

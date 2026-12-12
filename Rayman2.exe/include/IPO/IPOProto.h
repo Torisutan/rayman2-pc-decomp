@@ -5,7 +5,6 @@ struct IPO_tdstInstanciatedPhysicalObject_;
 
 struct PO_tdstPhysicalObject_ *IPO_fn_hGetPhysicalObject(struct IPO_tdstInstanciatedPhysicalObject_ *_hInstanciatedPhysicalObject);
 
-struct ISI_tdstRLI_;
-struct ISI_tdstRLI_ *IPO_PC_fn_hGetReceivedLightIntensity(struct IPO_tdstInstanciatedPhysicalObject_ *_hInstanciatedPhysicalObject);
+void *IPO_fn_hGetRadiosity(struct IPO_tdstInstanciatedPhysicalObject_ *_hInstanciatedPhysicalObject);
 
 #endif

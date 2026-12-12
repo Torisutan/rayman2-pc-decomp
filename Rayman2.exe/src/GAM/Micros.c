@@ -73,8 +73,7 @@ long RetObjetSonoreSwitchMusic(long indice,long toto)
 #define GAM_C_WOT_ulWall      0x00000004UL
 #define GAM_C_WOT_ulCeiling   0x00000010UL
 
-/* 0x004194B0 */
-long __cdecl GMT_fn_hGetSoundMaterial(GMT_tdxHandleToGameMaterial _hGameMat);
+#include "GMT/GmtFunct.h"
 
 /* 0x00409F50 */
 long __cdecl RetObjetSonoreXAnim(long indice)

@@ -23,9 +23,7 @@
 #include "FIL/File.h"
 #include "IPT/IPT.h"
 #include "RND/RND_globals.h"
-#include "GLI/ErrGLI.h"
-#include "ALW/ALW_globals.h"
-#include "GAM/A3d.h"
+#include "TMP/ErmTmp.h"
 #if defined(RAYMAN2_USER_FOLDER)
 #include "GAM/GAM_userdir.h"
 #endif
@@ -110,9 +108,8 @@ extern long __cdecl SND_pc_fn_lGetTwicePlus25(void);                           /
 
 #include "GAM/ObjType.h"
 
-void GLI_PC_fn_vFirstInitErrAndMemory(void);
 void GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg);
-void GAM_fn_vReadUbiIniFileForGame(void);
+#include "GAM/Basic.h"
 void __cdecl SNA_fn_vReadSectionFromDscFile(short nCount);
 
-#include "GAM/a3x_mem.h"
+#include "GAM/PlayAnim/Interpol/a3x_mem.h"

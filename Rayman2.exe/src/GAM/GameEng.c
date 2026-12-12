@@ -1,6 +1,5 @@
 #include "GAM/GAM_types.h"
 #include "GAM/Actions/StdGame.h"
-#include "ALW/ALW_globals.h"
 #include "HIE/HIE_types.h"
 #include "HIE/HieSpObj.h"
 #include "POS/POS_types.h"
@@ -16,6 +15,7 @@
 #include "GLI/misc_trivial.h"
 #include "GLI/watrplan.h"
 #include "GLI/GLD.h"
+#include "GEO/Culling.h"
 #include "GLI/light.h"
 #include "AGO/AGO.h"
 #include "MOR/MOR.h"
@@ -23,8 +23,7 @@
 #include "SCT/SectExt.h"
 #include "GAM/AlwAct.h"
 #include "DNM/DNM_types.h"
-/* 0x00403290 */
-extern void __cdecl CAM_vDisplayInfo(void);
+#include "GAM/ToolCam.h"
 
 #define GAM_M_pc_hMainCharacterSO   GAM_PC_g_hMainCharacterSO
 
@@ -85,17 +84,12 @@ void fn_vDesinitInactivePerso();
 
 #include "MEC/dnmcame.h"
 
-/* 0x0040E800 */
-ACP_tdxBool __cdecl PLA_fn_bSkipCurrentFrame(HIE_tdstSuperObject *hSuperObj);
+#include "GAM/PlayAnim/PlayAnim.h"
 
-/* 0x0040C450 */
-extern void __cdecl fn_vWaterStreakEffect(void *_p_stViewportAttr, void *_hCharacter, long _lDrawMask);
-/* 0x004149A0 */
-extern void __cdecl fn_vMSPrtSrcSourceGenerateParticles(HIE_tdstSuperObject *_hCharacter);
+#include "GAM/effect.h"
+#include "GAM/MSPrtSrc.h"
 
 #include "GAM/Actions/SectInfo.h"
-/* 0x004128D0 */
-void GAM_fn_vSectInfoTestChangeSectorForCharacter(HIE_tdstSuperObject *_hCharacter);
 
 #include "DNM/DNM_types.h"
 #include "GAM/cineinfo.h"
@@ -175,7 +169,7 @@ void __cdecl fn_vTreatCharactersInSector(HIE_tdstSuperObject *hCharacter)
         {
 
             if (!(
-                    (hCharacter->ulFlags & HIE_C_Flag_Superimposed)
+                    (hCharacter->ulFlags & HIE_C_Flag_ulSuperimposed)
                     ||
                     (
                         CAM_fn_bSuperObjectIsACamera(hCharacter)
@@ -487,8 +481,7 @@ __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void *hHandle,
 #define GAM_PC_M_ulWaitDrawSemaphore(hSemaphore)   WaitForSingleObject((hSemaphore), 0xFFFFFFFF)
 #define GAM_PC_M_bReleaseDrawSemaphore(hSemaphore) ReleaseSemaphore((hSemaphore), 1, 0)
 
-/* 0x0044C440 */
-extern void SHW_fn_vInitShadowCounter(void);
+#include "SHW/ShwFunct.h"
 
 /* 0x0040AD00 */
 extern unsigned short __cdecl fn_hGetGLDDevice(int);

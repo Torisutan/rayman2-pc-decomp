@@ -6,9 +6,7 @@
 #include "SND/SND.h"
 #include "ERM/CpaError.h"
 #include "MMG/MMG_alloc.h"
-#include "ALW/ALW.h"
 #include "GLI/GLI_globals.h"
-#include "ALW/ALW_globals.h"
 #include "SAI/SAI.h"
 #include <string.h>
 #include "ERM/CpaError.h"
@@ -25,8 +23,7 @@ void fn_vInitAllObjectsWhenNewGameStart(void)
 {
 }
 
-/* 0x00406470 */
-extern void __cdecl CAM_fn_vReInitCameras(void);
+#include "GAM/ToolCam.h"
 
 #define HIE_C_ulMaskSuperObjOrNoAction  0x101
 

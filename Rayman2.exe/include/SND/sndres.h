@@ -1,12 +1,7 @@
 #ifndef SND_SNDRES_H
 #define SND_SNDRES_H
 
-#ifndef TRUE
-#define TRUE 1
-#endif
-#ifndef FALSE
-#define FALSE 0
-#endif
+#include "acp_base.h"
 
 #include "SND/sndtype.h"
 
@@ -39,37 +34,6 @@ typedef enum {
 } tdeTypeStorage;
 
 #include "SND/sndhard.h"
-
-typedef struct _tdstTypeSplitDisk      tdstTypeSplitDisk;
-typedef struct _tdstTypeSplitMem       tdstTypeSplitMem;
-typedef struct _tdstRangeSplitMem  tdstRangeSplitMem;
-typedef struct _tdstRangeSplitListMem tdstRangeSplitListMem;
-typedef union _tduRefRes tduRefRes;
-typedef struct _tdstBlockResourceMem tdstBlockResourceMem;
-typedef struct _tdstBlockResourceDisk tdstBlockResourceDisk;
-typedef union _tduResDisk tduResDisk;
-typedef union _tduResMem tduResMem;
-typedef struct _tdstRandomElement tdstRandomElement;
-typedef struct _tdstTypeRandomMem tdstTypeRandomMem;
-typedef struct _tdstTypeRandomDisk tdstTypeRandomDisk;
-typedef struct _tdstThemePart tdstThemePart;
-typedef struct _tdstThemePartOutro tdstThemePartOutro;
-typedef struct _tdstTypeThemeDisk tdstTypeThemeDisk;
-typedef struct _tdstTypeThemeMem tdstTypeThemeMem;
-typedef struct _tdstSwitchElement tdstSwitchElement;
-typedef struct _tdstTypeSwitchMem tdstTypeSwitchMem;
-typedef struct _tdstTypeSwitchDisk tdstTypeSwitchDisk;
-typedef struct _tdstInfoTrackMem tdstInfoTrackMem;
-typedef struct _tdstInfoTrackList tdstInfoTrackList;
-typedef struct _tdstTypeSequenceDisk tdstTypeSequenceDisk;
-typedef struct _tdstTypeSequenceMem tdstTypeSequenceMem;
-
-typedef long SND_tdxHandleToSoundInfo;
-
-union _tduRefRes {
-    tdxId Id;
-    tdstBlockResourceMem *pstPtr;
-};
 
 extern tduRefRes SND_RES_FANTOME;
 

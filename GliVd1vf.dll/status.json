@@ -193,7 +193,7 @@
 "name": "GLI_PL_CopyUVOffset",
 "src": "clip/clip_pipeline_labels.c",
 "len": 135,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10003670",
@@ -522,7 +522,7 @@
 "name": "GLI_lGetTextureMemory",
 "src": "driver/GLI_lGetTextureMemory.c",
 "len": 50,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x100085A0",

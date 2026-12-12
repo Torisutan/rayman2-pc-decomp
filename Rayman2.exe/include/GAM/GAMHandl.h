@@ -11,5 +11,18 @@ typedef struct tdstObjectsTablesList_  * tdxHandleToObjectsTablesList;
 
 typedef struct tdstNodeCamera_ *             tdxHandleToNodeCamera;
 typedef struct tdstAlwaysActiveCharacter_    *tdxHandleToAlwaysActiveCharacterNode;
+typedef struct tdstCsaList_ *                ZDX_tdxHandleToCsaList;
+
+typedef struct tdstZdxList_ *                ZDX_tdxHandleToZdxList;
+
+typedef struct tdstZoneSetList_ *            ZDX_tdxHandleToZoneSetList;
+
+typedef struct tdstAlwaysModelList_ * ALW_tdxHandleToModelList;
+
+typedef struct tdstAChannel_ *CHN_tdxHandleToChannel;
+
+typedef struct tdstMorphChannelList_ *CHN_tdxHandleToMorphElement;
 
 typedef struct tdstFootPath_ *GAM_tdxHandleToFootPathEffect;
+
+typedef struct tdstViewportManagement_	*tdxHandleToViewportManagement;

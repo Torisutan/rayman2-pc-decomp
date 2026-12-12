@@ -19,7 +19,7 @@ void __cdecl fn_vReinitActors(HIE_tdstSuperObject *p_stSO)
 
         if (p_stEngineObject->h_Brain != NULL)
         {
-            fn_vReinitAIWithFlags(AI_M_pstGetMindOfBrain(p_stEngineObject->h_Brain), 0);
+            fn_vReinitAIWithFlags(M_pstGetMindOfBrain(p_stEngineObject->h_Brain), 0);
             return;
         }
     }

@@ -17,11 +17,9 @@
 #include "GLI/light_st.h"
 
 #include "GLI/misc_trivial.h"
-/* 0x0041DAC0 */
-ACP_tdxBool GEO_bIsLookAt(struct GEO_tdstGeometricObject_ *p_stObj);
+#include "GEO/GeoObj.h"
 
 #include "GLI/light.h"
-void __cdecl GEO_vGetMaterialOfIndexedTriangles(void *hObject, short hElement, void **p_hMaterial);
 #include "GLI/sprite.h"
 void __cdecl GLI_PC_fn_vPackVertexColoursIdx(unsigned char *p_ucThis, short sCount, short *psIdx);
 void __cdecl GLI_PC_fn_vPackVertexColoursAll(unsigned char *p_ucThis, short sCount);
@@ -126,8 +124,7 @@ void __cdecl GLI_PC_fn_vSendTriangleElement(
     GEO_tdstElementIndexedTriangles *p_stElem;
 
     p_stSub = p_stGlobals->p_stObj;
-    GEO_vGetMaterialOfIndexedTriangles(p_stSub, sIndex,
-        (void **)&p_stGlobals->hCurrentMaterial);
+    GEO_vGetMaterialOfIndexedTriangles(p_stSub, sIndex, &p_stGlobals->hCurrentMaterial);
     GLI_vDoMaterialSelection(p_stGlobals);
 
     p_stSub  = p_stGlobals->p_stObj;
@@ -157,9 +154,9 @@ void __cdecl GLI_PC_fn_vSendTriangleElement(
         p_stGlobals);
 }
 
-extern float AGO_g_xZValueForSprite;   /* 0x4a07d4 */
+#include "AGO/AGO_pub.h"
 
-extern MTH_tdxReal GLI_g_xBrightness;         /* 0x4a0488 */
+#include "GLI/Brightness.h"
 static const float GLI_OBJ_K_xHalf = 0.5f;    /* 0x49c64c */
 
 static const float GLI_gs_xOnePercent = 0.01f;   /* 0x0049c618 */
@@ -629,11 +626,7 @@ void __cdecl GLI_vDoMaterialSelection(
     p_stGlobals->GLI_stColorsMul.xB = xTmp + p_stGlobals->GLI_stColorsMul.xB;
 }
 
-extern float       GLI_PC_g_xFloatToIntMagic;        /* 0x004A7244 */
-extern MTH_tdxReal GLI_PC_g_xWaterDepthColorRange;   /* 0x004A06F8 */
-
-void GEO_vGetPointOfObject(void *hObject, float *p_stPoint, short xIndexOfPoint);
-void GLI_PC_vTransformPointsByObject(long lCount, float *p_xSrc, float *p_xDst, void *p_stObj);
+#include "GLI/u_Draw.h"
 void __cdecl GLI_PC_fn_vOffsetPointBySinusEffect(float *p_xPoint);
 
 static float GLI_PC_xSinusPhaseScale = 1.0f; /* 0x004A0700 */
@@ -765,7 +758,7 @@ unsigned short __cdecl GLI_vAdjustCameraToMirror(struct GEO_tdstGeometricObject_
     iVar9 = 4;
     do {
         sIdx = (short)(sIdx - 1);
-        GEO_vGetPointOfObject(p_stObj, pfVar8, sIdx);
+        GEO_vGetPointOfObject(p_stObj, (MTH3D_tdstVector *)pfVar8, sIdx);
         pfVar8 += 3;
         iVar9--;
     } while (iVar9 != 0);

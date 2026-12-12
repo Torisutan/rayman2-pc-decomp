@@ -8,7 +8,7 @@ struct PO_tdstPhysicalObject_ *IPO_fn_hGetPhysicalObject(IPO_tdxHandleToInstanci
 }
 
 /* 0x0042DE30 */
-ACP_tdxHandleToRadiosity IPO_PC_fn_hGetReceivedLightIntensity(IPO_tdxHandleToInstanciatedPhysicalObject _hInstanciatedPhysicalObject)
+ACP_tdxHandleToRadiosity IPO_fn_hGetRadiosity(IPO_tdxHandleToInstanciatedPhysicalObject _hInstanciatedPhysicalObject)
 {
     return _hInstanciatedPhysicalObject->hReceivedLightIntensity;
 }

@@ -15,7 +15,7 @@ typedef char GAM_PC_ct_3dData_xSHWHeight[(offsetof(tdst3dData, xSHWHeight) == 0x
 typedef char GAM_PC_ct_3dData_sizeof[(sizeof(tdst3dData) == 0x118) ? 1 : -1];
 #endif
 #include <string.h>
-#include "TMP/TmpMem.h"
+#include "TMP/Tmp_Ext.h"
 #include "GAM/InitEnum.h"
 
 #include "ERM/CpaError.h"
@@ -61,8 +61,8 @@ void __cdecl fn_v3dDataSavedValueSAI(MS_tdxHandleTo3dData h_3dData)
 {
 }
 
-extern void __cdecl fn_vInitMorphList(CHN_tdxHandleToMorphList *p_hMorphList);
-extern long __cdecl PLA_fn_vInitNewState(HIE_tdstSuperObject *p_stSuperObject, tdxHandleToState h_State);
+#include "GAM/ChanList.h"
+#include "GAM/PlayAnim/PlayAnim.h"
 
 /* 0x004180F0 */
 void __cdecl fn_v3dDataAlloc(struct tdstEngineObject_ *p_stObject)

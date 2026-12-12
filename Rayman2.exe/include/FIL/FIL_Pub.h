@@ -65,6 +65,47 @@ typedef struct FIL_tdstFileInConcatFile_
     unsigned char *p_ucCache;
 } FIL_tdstFileInConcatFile;
 
+typedef struct FIL_tdstFileHeader_
+{
+    unsigned long	ulWidth;
+    unsigned long	ulHeight;
+    unsigned long	ulImageSize;
+    long			lChromakeyIndex;
+    unsigned short	uwNbColorInPalette;
+    unsigned char	ucBpcInPalette;
+    unsigned char	ucBpp;
+    unsigned char	ucRLECode;
+    unsigned char	ucRed;
+    unsigned char	ucGreen;
+    unsigned char	ucBlue;
+    unsigned char	ucFormat;
+    unsigned char	ucVersion;
+} FIL_tdstFileHeader;
+
+#if !defined(U64) && !defined(NITRO)
+	#pragma pack(push,1)
+#endif
+
+typedef struct FIL_tdstRealGFFileHeader_
+{
+    unsigned long ulFormat;
+    unsigned long ulWidth;
+    unsigned long ulHeight;
+    unsigned char ucBpp;
+    unsigned char ucRLECode;
+} FIL_tdstRealGFFileHeader;
+
+typedef struct FIL_tdstGF_
+{
+ struct FIL_tdstFileHeader_		stFileHeader;
+ unsigned char					*p_ucBitMap;
+ unsigned char					*p_ucPalette;
+} FIL_tdstGF;
+
+#if !defined(U64) && !defined(NITRO)
+	#pragma pack(pop)
+#endif
+
 /* 0x00492C30 */
 void FIL_fn_vSaveBMPInFile(char *p_szFileName,unsigned char *p_ucSource,unsigned long ulWidth,unsigned long ulHeight,unsigned char ucNumberOfBytesInFile,unsigned char ucNumberOfBytesInSource);
 

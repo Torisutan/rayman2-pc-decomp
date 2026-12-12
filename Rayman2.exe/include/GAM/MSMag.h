@@ -51,4 +51,13 @@ void          __cdecl fn_vMSMagnetFreeInitValueSAI(MS_tdxHandleToMSMagnet _h_MSM
 void          __cdecl fn_vMSMagnetSetNearFarModification(MS_tdxHandleToMSMagnet h_MSMagnet, unsigned char _bModified);  /* 0x00415320 */
 void          __cdecl fn_vMSMagnetSetStrengthModification(MS_tdxHandleToMSMagnet h_MSMagnet, unsigned char _bModified); /* 0x00415350 */
 
+#include "MGT/MGTStruc.h"
+extern MGT_tdxHandleToMagnetModification fn_hMSMagnetGetMagnetModification(MS_tdxHandleToMSMagnet h_MSMagnet, ACP_tdxIndex xIndex );  /* 0x004152C0 */
+extern struct MTH3D_tdstVector_ *fn_hMSMagnetGetPosition(MS_tdxHandleToMSMagnet h_MSMagnet);    /* 0x004152D0 */
+extern void fn_vMSMagnetSetPosition(MS_tdxHandleToMSMagnet h_MSMagnet,struct MTH3D_tdstVector_ *stPosition);  /* 0x004152E0 */
+extern ACP_tdxBool		fn_bMSMagnetIsNearFarModified(MS_tdxHandleToMSMagnet h_MSMagnet);         /* 0x00415340 */
+extern ACP_tdxBool		fn_bMSMagnetIsStrengthModified(MS_tdxHandleToMSMagnet h_MSMagnet);        /* 0x00415370 */
+extern void				fn_vMSMagnetSetPositionModification(MS_tdxHandleToMSMagnet h_MSMagnet,ACP_tdxBool _bModified);  /* 0x00415380 */
+extern ACP_tdxBool		fn_bMSMagnetIsPositionModified(MS_tdxHandleToMSMagnet h_MSMagnet);        /* 0x004153A0 */
+
 #endif

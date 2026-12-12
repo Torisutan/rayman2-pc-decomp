@@ -34,4 +34,6 @@ long __cdecl MSWay_fn_lChangeCapsForNextWayPointOfPath(MS_tdxHandleToMSWay hWay,
 /* 0x00417040 */
 CPA_EXPORT void MSWay_fn_vDesinitPath(MS_tdxHandleToMSWay hWay) ;
 
+CPA_EXPORT void MSWay_fn_vSetPath(MS_tdxHandleToMSWay hWay, struct WP_tdstGraph_ *hPath, char _bIsCircular);
+
 #endif

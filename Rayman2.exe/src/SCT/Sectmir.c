@@ -23,7 +23,7 @@ extern unsigned short __cdecl GLI_vAdjustCameraToMirror(void *p_stObj, POS_tdstC
 
 void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,HIE_tdxHandleToSuperObject   _hSprObj,long _lDrawMask);
 #include "SPO/HieExt.h"
-extern ACP_tdxBool	bViewingInMirror;
+#include "HIE/HIE_globals.h"
 
 #include "GLD/GLD_Pub.h"
 #include "HIE/HIE_types.h"
@@ -35,6 +35,7 @@ extern ACP_tdxBool	bViewingInMirror;
 #define SCT_C_xNbMaxOfMirrorsInVisibleSectors 6
 
 #include "GEO/GeoObj.h"
+#include "GEO/Culling.h"
 
 void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector *p_stAbsolutePositionOfCamera,
                                                     GLD_tdhDevice hDevice,

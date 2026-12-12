@@ -27,9 +27,6 @@
 #include "GAM/ErrGame.h"
 #include "GAM/Macros.h"
 
-/* 0x0040CB00 */
-extern void fn_vCorrectActivationList(ZDX_tdxHandleToCsaList hActivationList, long lNumberOfState);
-
 /* 0x00417450 */
 unsigned long __cdecl fn_ulCollSetSizeOf(void)
 {

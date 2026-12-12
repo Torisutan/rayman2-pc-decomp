@@ -1,5 +1,6 @@
 #define D_GAM_VariableDefine
 #include "MMG/SNA.h"
+#include "GAM/GameEng.h"
 #include "GAM/GAM_globals.h"
 #include "GAM/ObjType.h"
 #include "GAM/GAM_PC_session.h"
@@ -33,7 +34,6 @@ HIE_tdstSuperObject *SECT_hFatherSector;        /* 0x500FC0 */
 SND_tduRefEvt g_stBeginMapSoundEvent;           /* 0x005013CC */
 ACP_tdxBool g_bBeginMapSoundEventFlag = FALSE;  /* 0x004A6ACC */
 
-#include "ALW/ALW.h"
 void fn_v3dDataCopyClone(); void fn_ul3dDataSizeOf(); void fn_v3dDataAlloc(); void fn_v3dDataFree(); void fn_v3dDataInit(); void fn_v3dDataDesinit();
 void fn_vDynamCopyClone(); void fn_ulBrainSizeOf(); void fn_vDynamAlloc(); void fn_vDynamFree(); void fn_vDynamInit(); void fn_vDynamDesinit();
 void fn_vBrainCopyClone(); void fn_vBrainAlloc(); void fn_vBrainFree(); void fn_vBrainInit(); void fn_vBrainDesinit();

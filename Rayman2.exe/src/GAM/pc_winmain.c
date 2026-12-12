@@ -87,7 +87,7 @@ static int GAM_PC_g_bDesktopNot16Bpp;
 /* 0x401340 */
 static void fn_vEmptyFunction(void) { }
 #include "GAM/GameEng.h"
-void __cdecl fn_vEngineReadInput(void);
+#include "GAM/Input.h"
 
 /* 0x0049F374 */
 void (__cdecl *p_fn_vReadInput)(void)          = fn_vEngineReadInput;
@@ -228,7 +228,7 @@ int GAM_PC_fn_bExitEventOrEndOfOneStep(void)
     return GAM_fn_bIsDesInitMode() & 0xFF;
 }
 
-void fn_vOneTrame(void);
+#include "GAM/engine.h"
 
 /* 0x00401310 */
 void GAM_PC_fn_vOneTrameWithPauseHandshake(void)

@@ -8,7 +8,7 @@
 #include "HIE/HieSpObj.h"
 #include "AI/DsgMem.h"
 #include "AI/List.h"
-#include "FON/FON_types.h"
+#include "FON/FonPub.h"
 
 #include "AI/AITools.h"
 

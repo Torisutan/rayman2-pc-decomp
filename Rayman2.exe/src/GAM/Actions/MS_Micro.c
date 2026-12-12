@@ -22,11 +22,9 @@ long RetMicroSonoreFILTRE(long indice)
    return 0;
 }
 
-void __cdecl SND_fn_vDestroyMicroSound(long lMicro);
+#include "SND/sound3D.h"
 
 unsigned char __cdecl fn_bMicroGetActivationFlag(void *h_MS_Micro);
-
-long __cdecl SND_fn_lCreateMicroSound(void);
 
 #include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
@@ -39,8 +37,6 @@ MS_tdxHandleToMicro fn_h_MicroRealAlloc(void);
 #include "GAM/ZeMem.h"
 
 void __cdecl fn_vAddMicro(struct tdstEngineObject_ *hEngObj);
-
-void GAM_fn_vChangeCharacterForMicro(struct HIE_tdstSuperObject_ *_hCharacter);
 
 void fn_vMicroAlloc(struct tdstEngineObject_ *p_stObject)
 {

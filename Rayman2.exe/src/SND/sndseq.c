@@ -169,9 +169,7 @@ static void *SND_pc_g_hSeqCallbackThread;                     /* 0x00514D3C */
 static unsigned long SND_pc_g_dwSeqCallbackThreadId;          /* 0x00514D40 */
 static SND_pc_tdstSeqCallbackArg SND_pc_g_stSeqCallbackArg;   /* 0x00514D48 */
 
-void __stdcall SND_fn_vEnterCriticalSectionThreadSnd_(void);
-void __stdcall SND_fn_vQuitCriticalSectionThreadSnd(void);
-void __stdcall SND_fn_vMouchardThreadsnd(char *szFile, long lLine);
+#include "SND/SND.h"
 
 /* 0x0045AC90 */
 static unsigned long __stdcall SND_pc_fn_ulSeqCallbackThread(SND_pc_tdstSeqCallbackArg *pArg)

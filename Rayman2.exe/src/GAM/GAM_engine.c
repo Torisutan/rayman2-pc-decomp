@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include "GAM/GameEng.h"
 #include "AI/AI_globals.h"
 #include "MMG/SNA_reloc.h"
 #include "MMG/MMG_globals.h"
@@ -27,8 +28,7 @@
 #include "GLI/watrplan.h"
 #include "GLI/light.h"
 #include "GLI/Camera.h"
-#include "FON/FON_globals.h"
-#include "GAM/A3d.h"
+#include "FON/fonfont.h"
 
 #include "AGO/AGO_pub.h"
 #include "FIL/File.h"
@@ -46,7 +46,7 @@ char *GAM_PC_g_szHiddenSlot = (char *)GAM_ENG_szHiddenSlot;  /* 0x0049F8C0 */
 /* 0x004A71A4 */
 GMT_tdxHandleToGameMaterial GAM_PC_g_hEngineGameMaterial;
 
-#include "GAM/a3x_mem.h"
+#include "GAM/PlayAnim/Interpol/a3x_mem.h"
 #include "IPT/IPT_Str.h"
 
 #include "GLI/misc_trivial.h"
@@ -78,8 +78,7 @@ extern void __cdecl GAM_PC_fn_vCloseExternalCtrlFile(void);
 
 #include "GEO/GeoMem.h"
 
-/* 0x00509E74 */
-extern struct IPT_tdstInput_ IPT_g_hInputStructure;
+#include "IPT/IPT_globals.h"
 #define GAM_PC_a_hINODevice   (IPT_g_hInputStructure.a_hINODevice)
 #define GAM_PC_C_lNbINODevice IPT_E_NumberOfDeviceEvent
 

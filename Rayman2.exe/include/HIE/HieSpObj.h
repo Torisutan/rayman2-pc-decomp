@@ -1,7 +1,64 @@
 #ifndef RAYMAN2_HIE_HIESPOBJ_H
 #define RAYMAN2_HIE_HIESPOBJ_H
 
-#include "HIE/HIE_types.h"
+#include "cpa_expt.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
+#include "MTH/MTH_types.h"
+#include "POS/POS_types.h"
+#include "LST/LstDef2.h"
+#include "SPO/HieHand.h"
+#include "SPO/HieDef.h"
+#include "SPO/HieConst.h"
+
+typedef union HIE_tduLinkedObject_
+{
+	struct HIE_tdstSuperObject_					* p_stSuperObject;
+	struct GEO_tdstGeometricObject_				* p_stGeometricObject;
+	struct PO_tdstPhysicalObject_				* p_stPhysicalObject;
+	struct IPO_tdstInstanciatedPhysicalObject_	* p_stInstanciatedPhysicalObject;
+	struct SECT_tdstSector_						* p_stSector;
+	struct tdstEngineObject_					* p_stCharacter;
+	struct GLI_tdstLight_						* p_stLight;
+	void* p_Void;
+} HIE_tduLinkedObject;
+
+typedef struct HIE_tdstSuperObject_
+{
+
+	unsigned long 								ulTypeOfLinkedObject;
+
+	HIE_tduLinkedObject							hLinkedObject;
+	LST2_M_DynamicParentDeclaration(struct HIE_tdstSuperObject_*)
+	LST2_M_DynamicChildDeclaration(struct HIE_tdstSuperObject_*, struct HIE_tdstSuperObject_*)
+	GEO_tdxHandleToMatrix						hLocalMatrix;
+	GEO_tdxHandleToMatrix						hGlobalMatrix;
+	long										lLastComputeFrame;
+	long										lDrawModeMask;
+	unsigned long								ulFlags;
+
+	void *										hBoundingVolume;
+
+	MTH_tdxReal									fTransparenceLevel;
+
+#if !defined(U64) && !defined(NITRO)
+	MTH3D_tdstVector							stSemiLookAtVector ;
+#endif
+
+#ifdef ACTIVE_EDITOR
+	long										llastComputeFrameForModule;
+#endif
+
+} HIE_tdstSuperObject;
+
+#undef __HIE_EXTERN
+#ifdef __HIE_GLOBALS
+#define __HIE_EXTERN
+#else
+#define __HIE_EXTERN extern
+#endif
+
+__HIE_EXTERN long HIE_gs_lCurrentFrame ;
 
 static __inline struct HIE_tdstSuperObject_ *HIE_fn_hGetSuperObjectFather(struct HIE_tdstSuperObject_ *_hSprObj)
 {
@@ -35,12 +92,12 @@ static __inline unsigned long HIE_fn_ulGetSuperObjectType(struct HIE_tdstSuperOb
 
 static __inline ACP_tdxBool HIE_fn_SO_bIsSuperimposed(struct HIE_tdstSuperObject_ *_hSO)
 {
-    return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_Superimposed);
+    return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulSuperimposed);
 }
 
 static __inline ACP_tdxBool HIE_fn_SO_bIsNotPickable(struct HIE_tdstSuperObject_ *_hSO)
 {
-    return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_NotPickable);
+    return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulNotPickable);
 }
 
 static __inline ACP_tdxBool HIE_fn_SO_bIsHidden(struct HIE_tdstSuperObject_ *_hSO)
@@ -58,6 +115,8 @@ static __inline void * HIE_fn_hGetSuperObjectBoundingVolume(struct HIE_tdstSuper
 		return (HIE_M_xGetSuperObjectMember(_hSprObj, hBoundingVolume));
 }
 
-#define HIE_fn_SO_bHasZoomInsteadOfScale(_hSO) (HIE_M_xGetSuperObjectMember(_hSO, ulFlags) & HIE_C_Flag_ulZoomInsteadOfScale)
+#include "SPO/HieMacro.h"
 
 #endif
+
+#include "HIE/HIE_types.h"

@@ -678,7 +678,7 @@ void __cdecl GLI_xLoadTextureBMP(void *p_stTexture, char *p_szFileName, uint32_t
                 *pBuffer++ = p_ulPal[ucIndex];
             }
 
-            GLI_PC_fn_vFree(&p_vPalToFree);
+            TMP_fn_vFree(&p_vPalToFree);
         } else {
 
             unsigned char *p_ucPal = (unsigned char *)stGF.p_ucPalette;
@@ -784,7 +784,7 @@ void __cdecl GLI_PC_fn_vLoadTextureSourceB(void *p_stTexture, char *p_szFileName
             void *p_vPalette;
 
             pTex->ulTextureCaps |= GLI_C_lPaletteTexture;
-            p_vPalette = GLI_PC_fn_p_vAlloc(0x400);
+            p_vPalette = TMP_fnp_vMalloc(0x400);
             pTex->p_vColorTable = p_vPalette;
             memcpy(p_vPalette, stGF.p_ucBitMap, 0x400);
             memcpy(pBuffer, stGF.p_ucBitMap + 0x400,
@@ -848,7 +848,7 @@ void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
             if ((ucCyclingMode & 0x10) != 0) {
                 pTex->ucCyclingMode = ucCyclingMode & ~GLI_C_lMirrorU;
             }
-            pTex->ucCyclingMode |= GLI_C_lCyclingU;
+            pTex->ucCyclingMode |= GLI_C_lCylingU;
             GLI_PC_fn_vExpandPixelsBy2_32(pBuffer,
                              (int)pTex->uwRealWidth,
                              (int)pTex->uwRealHeight);

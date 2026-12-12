@@ -1,8 +1,8 @@
 #include "GLI/GLI_globals.h"
 #include "GLI/watrplan.h"
-#include "GLI/ErrGLI.h"
+#include "TMP/ErmTmp.h"
 
-unsigned char g_ucGliModuleId = 0xFF;
+unsigned char g_ucTMPModuleId = 0xFF;
 
 /* 0x004a7280 */
 void                                          *GLI_g_hConcatTexturesFile;

@@ -44,11 +44,16 @@ extern CPA_EXPORT void fn_vSetCurrentGameOptionsFileName(char *_szFileName);
 
 /* 0x00407DD0 */
 extern CPA_EXPORT unsigned char fn_bLoadCurrentGameOptions(void);
+extern CPA_EXPORT unsigned char fn_bLoadDefaultGameOptions(void);
+extern CPA_EXPORT unsigned char fn_bLoadGameOptions(char *_szFileName);
 
 extern CPA_EXPORT void fn_vValidateAllOption(void);
 extern CPA_EXPORT void fn_vChangeDetailsValue(unsigned long _ulValue);
 extern CPA_EXPORT void fn_vChangeMusicVolumeValue(unsigned long _ulValue);
 extern CPA_EXPORT void fn_vChangeFxVolumeValue(unsigned long _ulValue);
+
+/* 0x004083D0 */
+unsigned long __cdecl GAM_PC_fn_ulRemoveSaveSlotNode(long lSlotIndex);
 
 #if defined(__cplusplus)
 }

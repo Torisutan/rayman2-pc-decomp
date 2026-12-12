@@ -137,7 +137,7 @@ void __cdecl SAI_fn_vIsolateAllListEntryByMemoryLevel(
 SAI_tdeFlags __cdecl SAI_fn_eVerifyFlags(SAI_tdeFlags eFlags)
 {
 
-    eFlags &= SAI_C_UserFlags;
+    eFlags &= C_UserFlags;
 
     if ((eFlags & SAI_ePlayerSaveTableValue && eFlags & SAI_ePlayerSaveCurrentValue)
      || (eFlags & SAI_eLevelSaveTableValue  && eFlags & SAI_eLevelSaveCurrentValue))
@@ -176,7 +176,7 @@ SAI_tdxHandleToListEntry __cdecl fn_hSearchAnElementInList(
     while (hListEntry)
     {
         if (hListEntry->p_vDataPointer == p_vData &&
-            (hListEntry->eFlags & SAI_C_UserFlags) == eUserFlags)
+            (hListEntry->eFlags & C_UserFlags) == eUserFlags)
             return hListEntry;
 
         hListEntry = hListEntry->p_stNextEntry;
@@ -204,7 +204,7 @@ unsigned char __cdecl SAI_fn_bFreeAnElementFromList(
     while (p_stListEntry)
     {
         if (p_stListEntry->p_vDataPointer == p_stData &&
-            (p_stListEntry->eFlags & SAI_C_UserFlags) == eUserFlags)
+            (p_stListEntry->eFlags & C_UserFlags) == eUserFlags)
         {
             bFound = SAI_TRUE;
             break;
@@ -354,7 +354,7 @@ unsigned char __cdecl SAI_fn_bRestoreAnElementFromList(SAI_tdxHandleToListEntry 
     unsigned char bReturn = SAI_TRUE;
     void *p_vBeginBloc;
 
-    switch (hListEntry->eFlags & SAI_C_TypesFlags)
+    switch (hListEntry->eFlags & C_TypesFlags)
     {
      case SAI_eType8:
         *(char *)hListEntry->p_vDataPointer = hListEntry->uData.ucCharData;

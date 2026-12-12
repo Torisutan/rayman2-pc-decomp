@@ -1,7 +1,7 @@
 #ifndef A3X_CACH_H
 #define A3X_CACH_H
 
-#include "GAM/A3d.h"
+#include "GAM/PlayAnim/Interpol/a3x_glob.h"
 
 #ifndef	A3X_CACH_C
 /* 0x004192E0 */

@@ -55,15 +55,15 @@ static const char GLI_PC_C_szErrBodyCould[]   =
     "Display initialisation error : could not find any resolution."
     "\n\nDriver : %s\nDevice : %s\n\nPlease run install.";
 
-extern int __cdecl Erm_fn_iMessageBox(const char *, const char *, int);
+#include "ERM/CpaError.h"
 
 #include "GLI/Init_Gli.h"
-extern void __cdecl GLI_vComputeTextures(void);
+#include "GLI/texture_lifecycle.h"
 extern long __cdecl GLD_fn_bChangeDeviceDisplayMode(short hDev);
 
 /* 0x00422ab0 */
 struct GLI_tdstCamera_;
-void __cdecl GLI_xAdjustCameraToViewport2(void *p_stDev, void *p_stVpt, struct GLI_tdstCamera_ *p_stCam);
+#include "GLI/AdjustCamera.h"
 
 static struct GLI_tdstCamera_ *p_stCamAntiBug;   /* 0x004A723C */
 

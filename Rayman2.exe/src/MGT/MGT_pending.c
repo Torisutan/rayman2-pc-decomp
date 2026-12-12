@@ -32,15 +32,15 @@ void __cdecl MGT_PC_fn_vDestroyModifiedObject(short sModuleIdx)
     MGT_tdstModifiedObject *p_stObj = g_aModifiedObjects[sModuleIdx];
     GEO_tdstGeometricObject *p_stGeo = p_stObj->p_stMorphedObject;
 
-    GLI_PC_fn_vFree((void **)&p_stObj->d_cFieldBitsAlreadyInfluencedPoints);
+    TMP_fn_vFree((void **)&p_stObj->d_cFieldBitsAlreadyInfluencedPoints);
     memcpy(p_stGeo->d_stListOfPoints, p_stObj->d_stOriginalPosition, p_stGeo->xNbPoints * 12);
-    GLI_PC_fn_vFree((void **)&p_stObj->d_stOriginalPosition);
+    TMP_fn_vFree((void **)&p_stObj->d_stOriginalPosition);
     p_stGeo->p_stOctree = p_stObj->p_stOctree;
     GEO_vEndModifyObject2(p_stGeo);
     g_aModifiedObjects[sModuleIdx] = 0;
     if (sModuleIdx == g_lNbPendingMagnets - 1)
         g_lNbPendingMagnets--;
-    GLI_PC_fn_vFree((void **)&p_stObj);
+    TMP_fn_vFree((void **)&p_stObj);
 }
 
 #include "GAM/GAM_types.h"
@@ -112,7 +112,7 @@ MGT_tdstMagnetModification *__cdecl MGT_PC_fn_p_stAllocMagnetModification(short 
     MGT_tdstMagnetModification *p_stMod;
     uint32_t               *p_ulDur;
 
-    p_stMod = (MGT_tdstMagnetModification *)GLI_PC_fn_p_vAlloc(sizeof(MGT_tdstMagnetModification));
+    p_stMod = (MGT_tdstMagnetModification *)TMP_fnp_vMalloc(sizeof(MGT_tdstMagnetModification));
     p_stMod->xIndexOfActivatedMagnet = sActivatedMagnet;
     p_stMod->xIndexOfModifiedObject  = sModuleIdx;
     p_stMod->h_SuperObject = 0;
@@ -120,12 +120,12 @@ MGT_tdstMagnetModification *__cdecl MGT_PC_fn_p_stAllocMagnetModification(short 
     MGT_PC_fn_vLinkMagnetModification(p_stMod);
     fn_vMSMagnetAddMagnetModification(hMagnet, p_stMod);
     p_stMod->d_cFieldBitsInfluencedPoints =
-        (char *)GLI_PC_fn_p_vAlloc(MGT_M_uiBitmapByteCount(p_stMod->xNbPoints));
+        (char *)TMP_fnp_vMalloc(MGT_M_uiBitmapByteCount(p_stMod->xNbPoints));
     MGT_fn_vClearSubBitmapB(p_stMod);
     p_stMod->d_cFieldBitsModifiedPoints =
-        (char *)GLI_PC_fn_p_vAlloc(MGT_M_uiBitmapByteCount(p_stMod->xNbPoints));
+        (char *)TMP_fnp_vMalloc(MGT_M_uiBitmapByteCount(p_stMod->xNbPoints));
     MGT_fn_vClearSubBitmapA(p_stMod);
-    p_ulDur = (uint32_t *)GLI_PC_fn_p_vAlloc((unsigned int)((int)p_stMod->xNbPoints << 2));
+    p_ulDur = (uint32_t *)TMP_fnp_vMalloc((unsigned int)((int)p_stMod->xNbPoints << 2));
     p_stMod->d_ulCurrentDuration = (unsigned long *)p_ulDur;
     memset(p_ulDur, 0, (unsigned int)((int)p_stMod->xNbPoints << 2));
     return p_stMod;
@@ -152,9 +152,9 @@ void __cdecl MGT_fn_vClearSubBitmapB(void *p_stSub)
 /* 0x004422E0 */
 void __cdecl MGT_PC_fn_vDestroyMagnetModification(MGT_tdstMagnetModification *p_stMod)
 {
-    GLI_PC_fn_vFree((void **)&p_stMod->d_cFieldBitsInfluencedPoints);
-    GLI_PC_fn_vFree((void **)&p_stMod->d_cFieldBitsModifiedPoints);
-    GLI_PC_fn_vFree((void **)&p_stMod->d_ulCurrentDuration);
+    TMP_fn_vFree((void **)&p_stMod->d_cFieldBitsInfluencedPoints);
+    TMP_fn_vFree((void **)&p_stMod->d_cFieldBitsModifiedPoints);
+    TMP_fn_vFree((void **)&p_stMod->d_ulCurrentDuration);
     if (p_stMod->xIndexOfModifiedObject != -1)
         MGT_PC_fn_vUnlinkMagnetModification(p_stMod);
     if (p_stMod->xIndexOfActivatedMagnet != -1 &&
@@ -163,7 +163,7 @@ void __cdecl MGT_PC_fn_vDestroyMagnetModification(MGT_tdstMagnetModification *p_
         if (hMagnet != NULL)
             fn_vMSMagnetDeleteMagnetModification(hMagnet, p_stMod);
     }
-    GLI_PC_fn_vFree((void **)&p_stMod);
+    TMP_fn_vFree((void **)&p_stMod);
 }
 
 /* 0x00442370 */

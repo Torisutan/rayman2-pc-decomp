@@ -33,5 +33,11 @@ extern CPA_EXPORT void fn_vInsertObjectInSectorList(HIE_tdstSuperObject * hSecto
 extern CPA_EXPORT void fn_vRemoveObjectInSectorList(HIE_tdstSuperObject * hCharacter);
 /* 0x00412670 */
 extern CPA_EXPORT void fn_vSectInfoInitForSingleCharacter(HIE_tdstSuperObject * hCharacter,struct MTH3D_tdstVector_ * hPosition);
+/* 0x004128D0 */
+extern CPA_EXPORT void GAM_fn_vSectInfoTestChangeSectorForCharacter(HIE_tdstSuperObject * _hCharacter);
+
+extern HIE_tdstSuperObject * g_hCharacterLauchingSoundEvents;
+
+void __cdecl GAM_PC_fn_vStopMatchingSounds(long lKey, void *p_pObject);
 
 #endif

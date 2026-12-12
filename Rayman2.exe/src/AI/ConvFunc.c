@@ -4,7 +4,7 @@
 #include "GAM/Specif/DCScript.h"
 #endif
 
-AI_tdstNodeInterpret *__cdecl fn_p_ExecuteVariable();
+#include "AI/ProtFunc.h"
 
 #define AI_M_FN(f, u)  { (AI_tdp_fn_p_stFunctionFunctionPtr)(f), (u) }
 

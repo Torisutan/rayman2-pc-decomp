@@ -3,10 +3,9 @@
 
 #include "LST/LstDef2.h"
 #include "GMT/GMT_types.h"
+#include "cpa_expt.h"
 
-typedef struct tdstCsaList_ *                ZDX_tdxHandleToCsaList;
-typedef struct tdstZdxList_ *                ZDX_tdxHandleToZdxList;
-typedef struct tdstZoneSetList_ *            ZDX_tdxHandleToZoneSetList;
+#include "GAM/GAMHandl.h"
 
 typedef struct tdstGeometricZdxList_ *       ZDX_tdxHandleToGeoZdxList;
 typedef struct tdstZdxIndexList_ *           ZDX_tdxHandleToZdxIndexList;
@@ -69,6 +68,8 @@ unsigned short fn_uwGetIndexFromZdxIndexList(struct tdstZdxIndexList_ * p_stZdxI
 struct HIE_tdstSuperObject_;
 void fn_vGetAllCharactersInContactWithThisZde(struct HIE_tdstSuperObject_ * _hSuperObj,unsigned char _ucModuleOrCharacter,unsigned char _ucChannelNumber,struct HIE_tdstSuperObject_ * * _hSuperObjTable,unsigned short * _p_wNumber,GMT_tdxMask _wMaterialMask);
 
+struct GMT_tdstGameMaterial_ * fn_hIsTypeExistsInGeoObj(ACP_tdxHandleOfObject _hGeoObj,GMT_tdxMask _wMaterialMask);
+
 ACP_tdxBool fn_bThisZdeFromOneVsAllZdeFromTwo(
             struct HIE_tdstSuperObject_ * _hCharacterONE,
             unsigned char _ucModuleOrCharacter,
@@ -97,6 +98,16 @@ void fn_vThisTypeVsThisType(
             struct HIE_tdstSuperObject_ * * _p_hObjectTable,
             unsigned short * _p_uwNumber);
 
+/* 0x0040D7A0 */
+ACP_tdxBool fn_bIsCharacterTWODetectedByThisZddOfCharacterOne(
+            struct HIE_tdstSuperObject_ * _hCharacterONE,
+            unsigned char _ucModuleOrCharacter,
+            unsigned char _ucChannelNumber,
+            struct HIE_tdstSuperObject_ * _hCharacterTWO);
+ACP_tdxBool fn_bIsCharacterTWODetectedByCharacterOne(
+            struct HIE_tdstSuperObject_ * _hCharacterONE,
+            struct HIE_tdstSuperObject_ * _hCharacterTWO);
+
 /* 0x0040DB90 */
 ACP_tdxHandleOfObject fn_hMakeOneObjectFromManyZdx(
             unsigned char _ucZoneType,
@@ -104,6 +115,18 @@ ACP_tdxHandleOfObject fn_hMakeOneObjectFromManyZdx(
 
 /* 0x0040C9F0 */
 void fn_vUpdateCurrentActivationForCharacter(struct HIE_tdstSuperObject_ * _hCharacter);
+
+ACP_tdxHandleOfObject fn_hIsThisZoneActive(
+   struct HIE_tdstSuperObject_ * _hCharacter,
+   unsigned char _ucZoneType,
+   unsigned char _ucZoneNumber);
+
+/* 0x0050036C */
+extern ACP_tdxHandleOfObject g_hCollisionGeoObj;
+extern ACP_tdxHandleOfObject g_hStaticCollisionGeoObj;
+
+extern CPA_EXPORT void fn_vCorrectActivationList(
+   struct tdstCsaList_ * _p_stCsaList,long _lNumberOfState);
 
 #define ZDX_M_ForEachZdxIndexListOfTypeInZoneSet(_ZoneType,_hZoneSet,_hZdxIndexList,_i) \
 	LST2_M_StaticForEachElementOf(&_hZoneSet->hZdxIndexList, _hZdxIndexList, _i)

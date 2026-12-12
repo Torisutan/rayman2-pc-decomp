@@ -7,12 +7,6 @@
 #include "MTH/MTH_xNeg.h"
 #include "AI/CAM_Tool.h"
 
-/* 0x00414070 */
-unsigned char __cdecl CAM_fn_cCineInfoGetChannel(void *_hCineInfoWork);
-
-/* 0x004736B0 */
-HIE_tdstSuperObject *CAM_fn_hGetFather(HIE_tdstSuperObject *_h_SuperObjPerso);
-
 #define CAM_C_xEpsilonRefAxis  ((MTH_tdxReal)1.0e-4f)
 
 /* 0x4E92FD */
@@ -22,8 +16,6 @@ char cRefAxisIsAlreadyComputed;
 char cNoDynChangeTheta;
 
 /* 0x00473BB0 */
-void CAM_fn_vGetPersoSightAxis(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stAxis, MTH3D_tdstVector *_p_stAxisZ);
-
 void CAM_fn_vComputeRefAxis(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector	*_p_stRefAxis)
 {
 
@@ -194,7 +186,7 @@ void CAM_fn_vComputeTarget(CAM_tdstUpdateCamera *_p_stStruct)
 	}
 }
 
-extern struct tdstInternalStructurCineinfo_ gst_Ideal;
+#include "AI/CAM_Vis.h"
 
 #include "MEC/DNMRepor.h"
 #include "MEC/ParsData.h"
@@ -627,8 +619,6 @@ void CAM_fn_vComputeSpeed(CAM_tdstUpdateCamera *_p_stStruct)
 	}
 }
 
-void CAM_fn_vComputeCineinfoCurrentForAPosition(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stPosition);
-
 void CAM_fn_vConstraintMoveAfterVisFailure(CAM_tdstUpdateCamera *_p_stStruct)
 {
 
@@ -664,9 +654,6 @@ void CAM_fn_vConstraintMoveAfterVisFailure(CAM_tdstUpdateCamera *_p_stStruct)
 }
 
 char cJustBetterPos = 0;
-
-#include "AI/CAM_Vis.h"
-char CAM_fn_cIsWantedPosIncorrect(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stWantedPos, char _cMode);
 
 char CAM_fn_cConstraintMoveCutTestAngle(CAM_tdstUpdateCamera *_p_stStruct, MTH_tdxReal _xAngle)
 {
@@ -833,10 +820,9 @@ void CAM_fn_vTakeCareOfFather(CAM_tdstUpdateCamera *_p_stStruct)
 	hFather = CAM_fn_hGetFather(_p_stStruct->hCineinfoWork->hSuperObjectTargeted);
 }
 
-extern char AI_CAM_gs_cCanTestStatic;
+#include "AI/AI_globals.h"
 #define cCanTestStatic                          AI_CAM_gs_cCanTestStatic
-extern unsigned char GAM_g_ucIsEdInGhostMode;
-void CAM_fn_vCheckForABetterPos(CAM_tdstUpdateCamera *_p_stStruct);
+#include "GAM/GAM_globals.h"
 
 void CAM_fn_vUpdateGeneralCamera(CAM_tdstUpdateCamera *_p_stStruct)
 {

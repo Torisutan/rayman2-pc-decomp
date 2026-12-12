@@ -1,14 +1,7 @@
 #include "AI/AI_types.h"
 #include "AI/EnumProc.h"
 
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stShowInfo();
-AI_tdstNodeInterpret *__cdecl fn_p_stCode4RestoreNomDuSlot();
-AI_tdstNodeInterpret *__cdecl fn_p_stCode4ValideNomDuSlot();
-AI_tdstNodeInterpret *__cdecl fn_p_stMiscProtectProcedure();
-AI_tdstNodeInterpret *__cdecl fn_p_stPlayDemo();
-#if !(defined(LINUX) || defined(OSX) || defined(PSP) || defined(WIIU))
-AI_tdstNodeInterpret *__cdecl fn_p_stShellExecuteProcedure();
-#endif
+#include "AI/ProtProc.h"
 #if defined(RAYMAN2_ADVANCED_SETTINGS)
 #include "GAM/GAM_advset.h"
 #endif

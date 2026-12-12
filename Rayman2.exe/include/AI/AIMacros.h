@@ -5,6 +5,11 @@
 
 
 
+/* 0x00480FB0 */
+void fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum,char *szMsg);
+#define M_AIFatalErrorMsg(FatalErrorNum,szMsg) fn_vOnAIErm_M_UpdateLastError(FatalErrorNum,szMsg)
+#define M_AIFatalError(FatalErrorNum) M_AIFatalErrorMsg(FatalErrorNum,NULL)
+
 
 
 

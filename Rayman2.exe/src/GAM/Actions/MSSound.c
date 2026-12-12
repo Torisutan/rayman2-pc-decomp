@@ -30,8 +30,8 @@ SndReal fn_xMSSoundGetBackGroundDistance(MS_tdxHandleToMSSound h_MSSound)
 /* 0x00411190 */
 extern unsigned long __cdecl GAM_PC_fn_ulGetHolderSize8(void);
 
-extern unsigned char __cdecl SAI_fn_bInsertLongInTable(void *_p_vValue, unsigned short _eFlags);
-extern unsigned char __cdecl SAI_fn_bRemoveValueFromTable(void *_p_vValue, unsigned short _eFlags);
+#include "SAI/SAI_Enum.h"
+#include "SAI/SAI_Pub.h"
 
 #define C_Sound_SAIInitFlags ((unsigned short)0x0032)
 

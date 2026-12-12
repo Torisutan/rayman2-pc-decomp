@@ -91,6 +91,12 @@ extern CPA_EXPORT void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(
 	long _lDrawMask
 );
 
+extern CPA_EXPORT void SCT_fn_vTestChangeSectorWithHistory(
+                                                            MTH3D_tdstVector *_p_stBeforeAbsolutePosition,
+                                                            MTH3D_tdstVector *_p_stAfterAbsolutePosition,
+                                                            HIE_tdstSuperObject **_p_hSectorSOWhereIWas
+                                                          );
+
 /* 0x0044C2C0 */
 extern CPA_EXPORT ACP_tdxBool SECT_fn_bIsThisSectorVirtual (HIE_tdstSuperObject *_hSprObjSector);
 

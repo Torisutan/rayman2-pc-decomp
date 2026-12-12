@@ -42,8 +42,7 @@ void __cdecl fn_vTreatCharactersInSector(struct HIE_tdstSuperObject_ *hCharacter
 
 #include "GAM/Always.h"
 
-extern HIE_tdstSuperObject *gp_stDynamicWorld;
-extern HIE_tdstSuperObject *gp_stInactiveDynamicWorld;
+#include "GAM/GameEng.h"
 
 /* 0x0049F084 */
 extern void *GAM_PC_g_hEngineThread;
@@ -209,10 +208,6 @@ extern unsigned char g_ucGameModuleId;
 
 #define GAM_g_ulEngineTrameNumber   (g_stEngineStructure.stEngineTimer.ulTrameNumber) /* 0x5003e4 */
 
-#define GAM_g_ulMaxNumberOfAlways       (g_stAlways.ulMaxNumberOfAlways)
-#define GAM_g_p_stAlwaysSuperObject     (*(HIE_tdstSuperObject **)&g_stAlways.d_stAlwaysSuperObject)
-#define GAM_g_p_hAlwaysGenerator        (*(void **)&g_stAlways.d_hAlwaysGenerator)
-
 tdxHandleToAlwaysActiveCharacterNode fn_hGetFirstAlwaysActiveCharNode(void);
 HIE_tdstSuperObject *fn_hGetCharacterInAlwaysActiveCharacterNode(tdxHandleToAlwaysActiveCharacterNode hCharNode);
 tdxHandleToAlwaysActiveCharacterNode fn_hGetNextAlwaysActiveCharNode(tdxHandleToAlwaysActiveCharacterNode hCharNode);
@@ -235,8 +230,7 @@ unsigned long       fn_ulDetermineUsefulDT(void);
 #include "GAM/Clock.h"
 #include "GAM/Initeng.h"
 
-void                fn_vChooseTheGoodInit(void);
-void                fn_vChooseTheGoodDesInit(void);
+#include "GAM/engine.h"
 
 void                fn_lInitSoundForAnim(void);  /* 0x0040a3e0 */
 void                fn_vInitMicrosFunction(void); /* 0x00411c20 */
@@ -249,7 +243,6 @@ unsigned char       fn_bLoadPlayerSaveGameAfterLoadLevel(void);            /* 0x
 unsigned char       SNA_PC_fn_ucGetLoadType(void);
 void                GAM_PC_fn_vRewindEngineClock(void);
 void                GAM_PC_fn_vInitEngineModules(void);  /* 0x00403690 */
-void                fn_v_InitInterpol(void);  /* 0x00406820 */
 void                SHW_fn_vInitShadow(GLD_tdhDevice _hGLDDevice);
 
 void               *CS_fn_hGetZdxList(unsigned char ucZoneType, void *hSuperObject);
@@ -288,9 +281,6 @@ unsigned long       GAM_PC_fn_ulGetQuitFlag(void);
 void *GAM_fn_hGetWindowHandle(void);
 
 void fn_vInsertActorInDynamicHierarchy(HIE_tdstSuperObject *_hCharacter, ACP_tdxBool _bNewInsert);
-
-extern HIE_tdstSuperObject *g_hSOCurrentMainSector;
-extern HIE_tdstSuperObject *g_hSOPreviousMainSector;
 
 void fn_vFillDynamicHierarchy(HIE_tdstSuperObject *_hSOCurrentSector, ACP_tdxBool _bInit);
 

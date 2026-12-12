@@ -1,9 +1,8 @@
 #include "GAM/Always.h"
-#include "ALW/ALW_globals.h"
+#include "GAM/GameEng.h"
 
 #include "GAM/Macros.h"
 
-#include "ALW/ALW.h"
 #include "GAM/InitEnum.h"
 #include "MMG/MMG_globals.h"
 #include "GAM/PlayAnim.h"
@@ -375,12 +374,12 @@ unsigned long __cdecl fn_ulGetNumberOfAlwaysBelongingToMe(HIE_tdstSuperObject *_
 void fn_vKillAllAlwaysInNonActiveSectors(void)
 {
     struct tdstEngineObject_ *p_stAlwaysEngObj;
-    HIE_tdstSuperObject     **p_hGenerator, **p_hLastGenerator;
-    HIE_tdstSuperObject      *hAlwaysSuperObject;
+    HIE_tdxHandleToSuperObject *p_hGenerator, *p_hLastGenerator;
+    HIE_tdxHandleToSuperObject  hAlwaysSuperObject;
 
-    hAlwaysSuperObject = GAM_g_p_stAlwaysSuperObject;
-    p_hGenerator       = (HIE_tdstSuperObject **)GAM_g_p_hAlwaysGenerator;
-    p_hLastGenerator   = p_hGenerator + GAM_g_ulMaxNumberOfAlways;
+    hAlwaysSuperObject = g_stAlways.d_stAlwaysSuperObject;
+    p_hGenerator       = g_stAlways.d_hAlwaysGenerator;
+    p_hLastGenerator   = p_hGenerator + g_stAlways.ulMaxNumberOfAlways;
 
     for (; p_hGenerator < p_hLastGenerator; hAlwaysSuperObject++, p_hGenerator++)
     {

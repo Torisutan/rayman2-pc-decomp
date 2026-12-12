@@ -158,33 +158,6 @@ int  SND_CALL SND_fn_iGetNumberOfBanks(void);
 void __cdecl fn_vResetVolumeForObject(long indice, long type);
 void __cdecl fn_vChangeVolumeForObject(long indice, long type, long lNewVolume);
 
-typedef SndReal (*td_pfn_rRetSoundCoord)(long obj);
-typedef unsigned char (*td_pfn_ucRetSoundMidi)(long obj);
-typedef void (*td_pfn_vRetSoundExtraCoef)(long obj,SND_tduRefEvt evt,SndReal* pitch,SndReal* pan,SndReal* vol);
-typedef long (*td_pfn_lRetSoundLong)(long obj);
-typedef long   (*td_pfn_lRetSoundSwitch)(long obj,long type_switch);
-typedef SndBool (*td_pfn_bRetSoundLink)(long obj,long micro);
-typedef void (*td_pfn_vCopyString)(long obj,char* str,long size_str);
-typedef SndBool (*td_pfn_bRetRollOffFactor)(long obj,RollOffParam* rolloff);
-
-typedef void (*td_pc_pfn_vRetSoundAxis)(long obj,SndVector* axis);
-
-struct _tdstAllRetObjectSound{
-	td_pfn_rRetSoundCoord		X,Y,Z,VX,VY,VZ;
-	td_pfn_ucRetSoundMidi		REVERB;
-	td_pfn_vRetSoundExtraCoef	ExtraCoef;
-	td_pfn_lRetSoundSwitch		Switch;
-    td_pfn_bRetSoundLink        MicroLink;
-	td_pc_pfn_vRetSoundAxis		pc_AxisX,pc_AxisY,pc_AxisZ;
-};
-
-typedef struct _tdstAllRetMicroSound tdstAllRetMicroSound;
-struct _tdstAllRetMicroSound{
-	td_pfn_rRetSoundCoord		X,Y,Z,VX,VY,VZ;
-	td_pfn_rRetSoundCoord		DNX,DNY,DNZ,DTX,DTY,DTZ;
-	td_pfn_lRetSoundLong		Filtre;
-};
-
 void __cdecl SND_fn_vSetRollOffFunctionForTypeSound(long type,td_pfn_bRetRollOffFactor fct);
 /* 0x004535D0 */
 void __cdecl SND_fn_vSetInfoForTypeSound(long type,td_pfn_vCopyString fct);

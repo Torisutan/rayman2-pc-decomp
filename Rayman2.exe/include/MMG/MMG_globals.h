@@ -6,25 +6,9 @@ struct tdstBlockInfoPriv_;
 
 extern unsigned int *MMG_PC_g_p_ulMMGTable;   /* 0x00510BA4 */
 
-#define C_ucMmgInvalidGroup 0xff
-
-#define C_ucMmgDefaultGroup 0
-
-#define C_p_cBlockNotValidKey ((void *)(intptr_t)-1)
-
-/* 0x004A6AB4 */
-extern unsigned char g_ucErmNbOfModule;
-#define g_p_ucErmNbOfModule (&g_ucErmNbOfModule)
-
-typedef struct tdstBlockInfo_ {
-    void *p_cBeginBlock;
-    void *p_cEndBlock;
-    void *p_cFirstFree;
-    void *p_cMaxMem;
-} tdstBlockInfo;
-
 /* 0x00501530 */
-extern tdstBlockInfo MMG_g_stGmtPalBlockInfo;
+struct tdstBlockInfo_;
+extern struct tdstBlockInfo_ MMG_g_stGmtPalBlockInfo;
 #define MMG_g_p_GmtPalBlockInfo (&MMG_g_stGmtPalBlockInfo)
 
 #undef EXTERN

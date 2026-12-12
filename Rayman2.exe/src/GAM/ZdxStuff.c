@@ -24,16 +24,9 @@ ACP_tdxHandleOfObject g_hStaticCollisionGeoObj;  /* 0x00501404 */
 
 void *fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneType, void *hSuperObj);
 
-extern ACP_tdxIndex GEO_xGetElementType(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xElement);
-extern ACP_tdxIndex GEO_xGetGeometricObjectNumberOfElementsMax(ACP_tdxHandleOfObject hObject);
-extern ACP_tdxIndex GEO_lGetAlignedBoxNbBoxes(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement);
-extern ACP_tdxIndex GEO_lGetConeNbCones(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement);
-
 #include "PO/POProto.h"
 #include "PCS/PCS_Prt.h"
-/* 0x00444790 */
-extern ACP_tdxHandleOfObject PCS_fn_hGetGeoObjOfPhysicalCollSet(unsigned char ucZoneType,
-                                                                void *_hPhyCollSet);
+#include "PCS/PCS_Fct.h"
 
 /* 0x0040DBD0 */
 typedef int ZdxStuff_fn_hMakeOneObjectFromManyOthers_knob0,

@@ -1,5 +1,5 @@
 #include <string.h>
-#include "ALW/ALW.h"
+#include "GAM/GAM_types.h"
 #include "GAM/ObjsTbls.h"
 #include "GAM/PlayAnim.h"
 

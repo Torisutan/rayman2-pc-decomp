@@ -16,7 +16,7 @@
 #include "AI/StrIntel.h"
 #include "AI/WParc.h"
 #include "AI/WPgraphe.h"
-#include "TMP/TmpMem.h"
+#include "TMP/Tmp_Ext.h"
 
 #include <string.h>
 
@@ -672,8 +672,6 @@ long WPG_fn_lChangeArcCapabilities (WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hD
 	return (-1) ;
 }
 
-long WPARCLST_fn_lGetCapabilities (WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, unsigned long* p_ulCapability);
-
 /* 0x00480190 */
 
 long WPG_fn_lGetArcCapabilities (WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, unsigned long* p_ulCapability)
@@ -683,8 +681,6 @@ long WPG_fn_lGetArcCapabilities (WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstN
 	return (-1) ;
 }
 
-long WPARCLST_fn_lChangeWeight (WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, long lWeight);
-
 /* 0x004801C0 */
 long WPG_fn_lChangeArcWeight (WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, long lWeight)
 {
@@ -692,8 +688,6 @@ long WPG_fn_lChangeArcWeight (WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode
 		return (WPARCLST_fn_lChangeWeight ( hSrcNode->m_hListOfArc, hDstNode, lWeight ) ) ;
 	return (-1) ;
 }
-
-long WPARCLST_fn_lGetWeight (WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, long *p_lWeight);
 
 /* 0x004801F0 */
 long WPG_fn_lGetArcWeight (WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, long *p_lWeight)

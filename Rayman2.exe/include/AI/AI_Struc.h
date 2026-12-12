@@ -15,9 +15,9 @@ typedef struct AI_tdstAIModel_
 
 #ifndef D_THROW_CFAST_AI
 
-    struct AI_tdstNodeInterpret_ *CFast_dst_RefTreeArray;
+    struct tdstNodeInterpret_ *CFast_dst_RefTreeArray;
     unsigned short            uwNbNode;
-    struct AI_tdstNodeInterpret_ *CFast_dst_ParamArray;
+    struct tdstNodeInterpret_ *CFast_dst_ParamArray;
     unsigned short            uwNbParamNode ;
     int                       CFast_lFunction;
     ACP_tdxBool               CFast_bIsC;
@@ -41,6 +41,40 @@ typedef struct AI_tdstAIModel_
 
 #define AI_M_ucGetSecondPassDone(p_stModel)                         ((p_stModel)->ucSecondPassDone)
 #define AI_M_SetSecondPassDone(p_stModel, ucDone)                   (AI_M_ucGetSecondPassDone(p_stModel) = ucDone)
+
+typedef struct AI_tdstMind_
+{
+	struct AI_tdstAIModel_   *p_stAIModel;
+    struct AI_tdstIntelligence_ *p_stIntelligence;
+
+#if !defined(PRESS_DEMO)
+    struct AI_tdstIntelligence_ *p_stReflex;
+	struct AI_tdstDsgMem_       *p_stDsgMem;
+#else
+	struct AI_tdstDsgMem_       *p_stDsgMem;
+    struct AI_tdstIntelligence_ *p_stReflex;
+#endif
+
+#if defined(__DEBUG_AI__)
+    char                     *szPersoName;
+#endif
+	ACP_tdxBool              bDoingIntel;
+
+#if defined(ACTIVE_AIDEBUG)
+	struct AIDebug_tdstTrace_ *p_stTrace;
+    unsigned char            ucErrorFlag;
+#endif
+
+#ifndef D_THROW_CFAST_AI
+
+	long						CFast_lCmpMetaAction ;
+	long						CFast_lRfxMetaAction ;
+	long						CFast_lCmpMetaActionForMacro ;
+	long						CFast_lRfxMetaActionForMacro ;
+
+#endif
+
+} AI_tdstMind;
 
 #define AI_M_szGetSuperObjectName(p_stSupObj) (fn_szFindPersonalTypeNameOfPersonalType(M_ObjectGetPersonalType(AI_M_pc_GetEngineObject(p_stSupObj))))
 

@@ -57,7 +57,7 @@ void __cdecl fn_vGetCenterOfBoundingVolume(HIE_tdstSuperObject *hPerso, MTH3D_td
 }
 
 /* 0x00482AD0 */
-MTH_tdxReal __cdecl fn_xDistanceBetweenPersoAndWP(HIE_tdstSuperObject *p_SuperObjPerso, void *hWP)
+MTH_tdxReal __cdecl fn_xDistanceBetweenPersoAndWP(HIE_tdstSuperObject *p_SuperObjPerso, WP_tdhWayPoint hWP)
 {
     MTH3D_tdstVector stVertex1, stVertex2;
 
@@ -246,7 +246,7 @@ unsigned char __cdecl fn_ucAreThereFloatIfYesConvertThem(AI_tdstGetSetParam *p_s
 /* 0x00482F50 */
 unsigned char __cdecl fn_ucInternalTurn(HIE_tdstSuperObject *p_SuperObjPerso, MTH_tdxReal xAngle)
 {
-    DNM_tdstDynamics* pstDynamic;
+    struct DNM_stDynamics* pstDynamic;
     MS_tdxHandleToDynam h_Dynam;
 
     h_Dynam = M_GetMSHandle(p_SuperObjPerso,Dynam);
@@ -265,7 +265,7 @@ unsigned char __cdecl fn_ucInternalTurn(HIE_tdstSuperObject *p_SuperObjPerso, MT
 }
 
 /* 0x00482F80 */
-void fn_vConvertParamToColor(struct AI_tdstGetSetParam_ *p_stParam,struct GEO_tdstColor_ *p_stColor)
+void fn_vConvertParamToColor(struct tdstGetSetParam_ *p_stParam,struct GEO_tdstColor_ *p_stColor)
 {
 	MTH_tdxReal lValue, fValue, fFactor = MTH_M_xConstFloatToReal(0.01f);
 
@@ -307,7 +307,7 @@ void fn_vConvertParamToColor(struct AI_tdstGetSetParam_ *p_stParam,struct GEO_td
 }
 
 /* 0x004830C0 */
-void fn_vConvertColorToParam(struct GEO_tdstColor_ *p_stColor,struct AI_tdstGetSetParam_ *p_stParam)
+void fn_vConvertColorToParam(struct GEO_tdstColor_ *p_stColor,struct tdstGetSetParam_ *p_stParam)
 {
 	M_GetSetParam_RedValue(p_stParam)	=(unsigned char) (100*p_stColor->xR);
 	M_GetSetParam_GreenValue(p_stParam)	=(unsigned char) (100*p_stColor->xG);

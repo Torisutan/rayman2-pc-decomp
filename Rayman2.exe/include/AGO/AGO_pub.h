@@ -41,6 +41,8 @@ void AGO_vAddParticle(unsigned long PartType,
 					  MTH_tdxReal parameter);
 void AGO_vDisplayGAUGES(GLD_tdstViewportAttributes *p_stVpt);
 
+extern float AGO_g_xZValueForSprite;
+
 #ifdef __cplusplus
 }
 #endif

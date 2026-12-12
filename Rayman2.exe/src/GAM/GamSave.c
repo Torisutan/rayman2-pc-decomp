@@ -21,18 +21,12 @@ unsigned long GAM_PC_g_ulSaveSlotCount2;   /* 0x4A7068 */
 
 extern unsigned char __cdecl GAM_PC_fn_ucSortSaveSlotsByDate(void);   /* 0x410A80 */
 
-#define GAM_RT_pvAllocZeroed(n) GLI_PC_fn_p_vAlloc(n)
+#define GAM_RT_pvAllocZeroed(n) TMP_fnp_vMalloc(n)
 
 static unsigned long GAM_g_ulAllFilesSuffix = 0x2A2E2A5CUL; /* 0x0049F928 */
 static char GAM_g_cAllFilesSuffixNul = 0; /* 0x0049F92C */
 
 #define GAM_SS_pszEmptyPrefix  ("")
-
-extern unsigned char __cdecl IPT_fn_bLoadOptionsFromFile(FILE *p_stFile);
-
-unsigned char __cdecl fn_bLoadDefaultGameOptions(void);
-
-unsigned char __cdecl fn_bLoadGameOptions(char *pszFileName);
 
 static const char GAM_ENG_szGeneralSaveFmt[] = "%s\\%s\\General.sav";
 #include "GAM/GamSave.h"
@@ -253,7 +247,7 @@ unsigned char __cdecl GAM_PC_fn_ucUpdateSaveSlotList(void *unused, unsigned long
         p_stOldHead = GAM_PC_g_p_stSaveSlotHead;
         if (p_stOldHead != NULL)
         {
-            GAM_PC_g_p_stSaveSlotHead          = (GAM_tdstSaveSlot *)GLI_PC_fn_p_vAlloc(sizeof(GAM_tdstSaveSlot));
+            GAM_PC_g_p_stSaveSlotHead          = (GAM_tdstSaveSlot *)TMP_fnp_vMalloc(sizeof(GAM_tdstSaveSlot));
             GAM_PC_g_p_stSaveSlotHead->pNext   = p_stOldHead;
             GAM_PC_g_lNbSaveSlots              = GAM_PC_g_lNbSaveSlots + 1;
             GAM_PC_g_p_stSaveSlotHead->lSlotId = GAM_PC_g_lNbSaveSlots;

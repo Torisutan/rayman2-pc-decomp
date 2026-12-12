@@ -1,6 +1,5 @@
 #include "AI/ActParam.h"
 #include "GAM/GAM_types.h"
-#include "AI/Brain.h"
 #include "AI/AI_Struc.h"
 
 #define M_ActionParamN(p_stInt, ucN) \

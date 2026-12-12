@@ -30,9 +30,15 @@ typedef struct _SND_tdstInitStruct
 #define SND_CALL
 #endif
 
+typedef unsigned long tdxId;
+
 typedef void (SND_CALL *SND_td_pfn_vSoundCallback)(long par);
 
 #define SndBool_field_decl(x) SndBool x
+
+typedef int SndBool;
+
+#define SND_ENUM_ALIGNEMENT (long)0x13245678
 
 #define SND_pc_tdhLock					HANDLE
 #define SND_pc_tdhEvent					HANDLE

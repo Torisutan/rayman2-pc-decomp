@@ -30,8 +30,7 @@
 #include "GLI/watrplan.h"
 #include "GLI/light.h"
 #include "GLI/Camera.h"
-#include "FON/FON_globals.h"
-#include "GAM/A3d.h"
+#include "FON/fonfont.h"
 
 #include "AGO/AGO_pub.h"
 #include "FIL/File.h"
@@ -54,7 +53,7 @@ static unsigned int gam_lcg_step(unsigned int seed)
 
 #include "SND/SND.h"
 
-#include "GAM/a3x_mem.h"
+#include "GAM/PlayAnim/Interpol/a3x_mem.h"
 #include "IPT/IPT_Str.h"
 
 #include "GLI/misc_trivial.h"
@@ -86,8 +85,7 @@ extern void __cdecl GAM_PC_fn_vCloseExternalCtrlFile(void);
 
 #include "GEO/GeoMem.h"
 
-/* 0x00509E74 */
-extern struct IPT_tdstInput_ IPT_g_hInputStructure;
+#include "IPT/IPT_globals.h"
 #define GAM_PC_a_hINODevice   (IPT_g_hInputStructure.a_hINODevice)
 #define GAM_PC_C_lNbINODevice IPT_E_NumberOfDeviceEvent
 

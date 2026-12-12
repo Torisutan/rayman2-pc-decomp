@@ -32,11 +32,9 @@ void          __cdecl GLI_PC_fn_vSetAMirrorIsDetected(int bDetected); /* 0x00422
 char          __cdecl GLI_cRegisterLensFlare(void *p_vRef);    /* 0x00428DE0 */
 void          __cdecl GLI_vUnregisterLensFlare(void *p_vRef);  /* 0x00428E60 */
 
-int           __cdecl GLI_lGetVisualSetNumbertOfLOD(void *p);   /* 0x0042AF60 */
-struct ISI_tdstRLI_;
-struct ISI_tdstRLI_ *__cdecl GLI_hGetRLI(void *p, unsigned int idx);   /* 0x0042B2B0 */
+void *__cdecl GLI_hGetRLI(void *p, unsigned int idx);   /* 0x0042B2B0 */
 
-#define C_lMaxLightInViewport 300
+#include "GLI/GLI_Defn.h"
 struct GLD_tdstViewportAttributes_;
 struct GLI_tdstLight_;
 extern struct GLI_tdstLight_ *GLI_gs_aDEF_p_CurrentListOfLight[C_lMaxLightInViewport];

@@ -5,6 +5,7 @@
 #include "DNM/DNM.h"
 #include "HIE/HIE_types.h"
 #include "MTH/MTH_flt.h"
+#include "MTH/MTH_fx19.h"
 #include "MTH/MTH_xNeg.h"
 #include "MTH/MTH3D.h"
 #include "POS/POS_types.h"

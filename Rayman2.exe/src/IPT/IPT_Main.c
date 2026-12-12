@@ -124,13 +124,13 @@ IPT_tdfn_bIsKeyWordValid *IPT_p_fn_bIsKeyWordValid[38] =
 
 #include "IPT/IPT_Def.h"
 
-#define IPT_PC_M_pKbState()           ((INO_tdstKeyboardState *)((INO_tdstDevice *)IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent])->p_stState)
+#define IPT_PC_M_pKbState()           ((INO_tdstKeyboardState *)((INO_tdstDevice *)IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent])->m_p_stState)
 #define IPT_PC_M_bKeyJustPressed(swKey)                                                     \
     (IPT_PC_M_pKbState()->a_ucTabKey[IPT_PC_M_pKbState()->wCurrentTab][swKey]                \
      && !IPT_PC_M_pKbState()->a_ucTabKey[1 - IPT_PC_M_pKbState()->wCurrentTab][swKey])
 
 #define IPT_PC_M_bJoystickButtonJustPressed(hDevice, ulFlag)                                       \
-    ((((INO_PC_tdstJoyState *)(hDevice)->p_stState)->ulButtons & (ulFlag)) == (ulFlag)             \
+    ((((INO_PC_tdstJoyState *)(hDevice)->m_p_stState)->ulButtons & (ulFlag)) == (ulFlag)             \
      && (INO_PC_ulGetHistoricRecordFirstDword((hDevice), 1) & (ulFlag)) != (ulFlag))
 
 #define IPT_PC_ulMemSizeStash LST2_M_DynamicGetNumberOfElements(&IPT_g_hInputStructure.hEntryElement)
@@ -182,14 +182,14 @@ void __cdecl IPT_PC_fn_vInitInputDevices(short sHistoricSize, HINSTANCE hInstanc
 {
     void *pBuffer;
     INO_tdstDevice *pDevice;
-    struct INO_tdstDevice_ **pPadSlot;
+    struct stDevice **pPadSlot;
     short swNbPads;
     int iPad;
     unsigned long ulBufferSize;
 
     IPT_g_hInputStructure.sEventHistoricSize = sHistoricSize;
     ulBufferSize = (unsigned long)((int)sHistoricSize * 6);
-    pBuffer = GLI_PC_fn_p_vAlloc(ulBufferSize);
+    pBuffer = TMP_fnp_vMalloc(ulBufferSize);
     IPT_g_hInputStructure.hEventHistoric = (IPT_tdstHistoricElement *)pBuffer;
     memset(pBuffer, 0, ulBufferSize);
 
@@ -208,7 +208,7 @@ void __cdecl IPT_PC_fn_vInitInputDevices(short sHistoricSize, HINSTANCE hInstanc
         {
             IPT_g_hInputStructure.p_ucValideAndActiveDevice[IPT_E_KeyboardDeviceEvent] = IPT_C_ValideDevice;
             IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent] = pDevice;
-            IPT_g_hInputStructure.ucKeyboardType = (unsigned char)(2 - (((INO_tdstKeyboardCaps *)pDevice->p_stCaps)->wIsAzerty != 0));
+            IPT_g_hInputStructure.ucKeyboardType = (unsigned char)(2 - (((INO_tdstKeyboardCaps *)pDevice->m_p_stCaps)->wIsAzerty != 0));
         }
         IPT_g_hInputStructure.ucOnePadActivate = IPT_C_ValideDevice;
 
@@ -222,7 +222,7 @@ void __cdecl IPT_PC_fn_vInitInputDevices(short sHistoricSize, HINSTANCE hInstanc
                 pDevice = INO_fn_hCreateDevice(INO_C_uwJoystick, 2);
                 if (pDevice != NULL)
                 {
-                    if ((pDevice->p_stState->ucStatus & INO_C_ucConnected) == 0)
+                    if ((pDevice->m_p_stState->m_ucStatus & INO_C_ucConnected) == 0)
                     {
                         INO_fn_wReleaseDevice(pDevice);
                     }
@@ -245,7 +245,7 @@ void __cdecl IPT_PC_fn_vInitInputDevices(short sHistoricSize, HINSTANCE hInstanc
 
 void __cdecl GAM_PC_fn_vShutdownInputDevices(void)
 {
-    struct INO_tdstDevice_ **ppDevice;
+    struct stDevice **ppDevice;
 
     ppDevice = GAM_PC_a_hINODevice;
     do {
@@ -263,12 +263,12 @@ void __cdecl IPT_PC_fn_vCreateMouseDevice(long _lParam)
     if (IPT_PC_g_bMouseEnabled != 0 && IPT_g_hInputStructure.a_hINODevice[IPT_E_MouseDeviceEvent] == (void *)0)
     {
         hDevice = INO_PC_hCreateMouseDevice(2);
-        if (hDevice != (INO_tdhDevice)0 && (hDevice->p_stState->ucStatus & INO_C_ucConnected) != 0)
+        if (hDevice != (INO_tdhDevice)0 && (hDevice->m_p_stState->m_ucStatus & INO_C_ucConnected) != 0)
         {
             IPT_g_hInputStructure.a_hINODevice[IPT_E_MouseDeviceEvent] = hDevice;
             IPT_g_hInputStructure.p_ucValideAndActiveDevice[IPT_E_MouseDeviceEvent] = IPT_C_ValideDevice;
-            ((INO_PC_tdstMouseState *)hDevice->p_stState)->p_fnInitMouseState = INO_PC_wInitMouseState;
-            ((INO_PC_tdstMouseState *)hDevice->p_stState)->p_fnInitMouseState(hDevice, (short)_lParam);
+            ((INO_PC_tdstMouseState *)hDevice->m_p_stState)->p_fnInitMouseState = INO_PC_wInitMouseState;
+            ((INO_PC_tdstMouseState *)hDevice->m_p_stState)->p_fnInitMouseState(hDevice, (short)_lParam);
         }
     }
 }
@@ -588,7 +588,7 @@ unsigned char __cdecl IPT_fn_bAKeyJustPressed(void)
     hKeyList = IPT_g_hScriptKeyValue;
     if (hKeyList->swKeyValue == -1)
         return IPT_C_FALSE;
-    pState   = (INO_tdstKeyboardState *)((INO_tdstDevice *)IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent])->p_stState;
+    pState   = (INO_tdstKeyboardState *)((INO_tdstDevice *)IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent])->m_p_stState;
     swTab    = (short)pState->wCurrentTab;
     pTabDown = pState->a_ucTabKey[swTab];
     pTabUp   = pState->a_ucTabKey[1 - swTab];
@@ -629,7 +629,7 @@ unsigned char __cdecl IPT_fn_bAButtonPadJustPressed(void)
         lButton = IPT_E_PadFirstButton;
         do
         {
-            pState = (INO_PC_tdstJoyState *)pDevice->p_stState;
+            pState = (INO_PC_tdstJoyState *)pDevice->m_p_stState;
             if ((pState->ulButtons & IPT_g_ulPadAndJoyButtonFlag[ulId - IPT_E_PadFirstButton]) == IPT_g_ulPadAndJoyButtonFlag[ulId - IPT_E_PadFirstButton] &&
                 (INO_PC_ulGetHistoricRecordFirstDword(pDevice, 1) & IPT_g_ulPadAndJoyButtonFlag[ulId - IPT_E_PadFirstButton]) != IPT_g_ulPadAndJoyButtonFlag[ulId - IPT_E_PadFirstButton])
                 return IPT_C_TRUE;

@@ -2,9 +2,10 @@
 #include "POS/POS_types.h"
 #include "MTH/MTH3D.h"
 #include "MTH/MTH_flt.h"
-#include "GAM/A3d.h"
+#include "GAM/PlayAnim/Interpol/a3x_mem.h"
+#include "GAM/PlayAnim/Interpol/a3x_intn.h"
 #include "GAM/Actions/3dData.h"
-#include "TMP/TmpMem.h"
+#include "TMP/Tmp_Ext.h"
 #include "GEO/GeoMem.h"
 #include "GEO/GEO_types.h"
 #include "HIE/HIE_types.h"
@@ -16,8 +17,6 @@
     ((tdstEvent *(__cdecl *)(tdstAnim3d *, unsigned long, tdxHandleToObjectsTablesList)) \
         fn_hGetNextAlwaysActiveCharNode)((p_stAnim), (ulFrame), (hTable))
 
-void __cdecl fn_vPlayLastEventsBeforeRestart(HIE_tdstSuperObject *);
-void __cdecl fn_vDesInitAllEvents(HIE_tdstSuperObject *, tdxHandleToState, int);
 #include "GAM/ZdxStuff.h"
 #include "GAM/PlayAnim/PlayEvts.h"
 #include "GAM/ia_dnm.h"
@@ -30,7 +29,7 @@ tdstMorphData *__cdecl GAM_fn_p_stGetMorphData(tdstAnim3d *_p_stAnim, unsigned l
 void *__cdecl fn_hGetMorphedObjectInChannel(void *, unsigned short);
 
 /* 0x00419BD0 */
-void __cdecl fn_v_InterpolBetweenKeys(tdstKeyFrame *, tdstKeyFrame *, tdstA3dChannel *, void *, unsigned short, float);
+void __cdecl fn_v_InterpolBetweenKeys(tdstKeyFrame *, tdstKeyFrame *, tdstChannel *, void *, unsigned short, float);
 
 static const unsigned long A3X_xInterpParamScale_bits = 0x39000000u;
 #define A3X_xInterpParamScale (*(const float *)&A3X_xInterpParamScale_bits)
@@ -462,8 +461,6 @@ void __cdecl PLA_fn_vDoFrame(tdstAnim3d *p_stCurrentAnim, unsigned short uwCurre
     PLA_fn_vRefreshGlobalMatrixUnderCharacter(p_stSuperObject);
 }
 
-MTH3D_tdstVector *__cdecl fn_p_stGetLinearSpeedVector(tdstAnim3d *_p_stAnim3d, unsigned short _uwFrame);
-
 /* 0x0040E800 */
 ACP_tdxBool __cdecl PLA_fn_bSkipCurrentFrame(HIE_tdstSuperObject *p_stSuperObject)
 {
@@ -827,8 +824,7 @@ void __cdecl PLA_fn_vCreateMatrixHeap(void)
 /* 0x0040F090 */
 void __cdecl PLA_fn_vInitSupObjHeap(void)
 {
-
-    POS_tdstCompletePosition *p_stMatrix;
+    GEO_tdxHandleToMatrix p_stMatrix;
     HIE_tdstSuperObject       *p_stSO, *p_stSOStop;
 
     p_stMatrix = PLA_g_d_stMatrixHeap;
@@ -1576,8 +1572,6 @@ MTH3D_tdstVector *__cdecl PLA_fn_stGetLinearSpeedVector(HIE_tdstSuperObject *p_s
         return NULL;
 }
 
-MTH3D_tdstMatrix *__cdecl fn_p_stGetAngularSpeedMatrix(tdstAnim3d *_p_stAnim3d, unsigned short _uwFrame, MTH3D_tdstMatrix *p_stMatrix);
-
 /* 0x004100E0 */
 MTH3D_tdstMatrix *__cdecl PLA_fn_stGetAngularSpeedMatrix(HIE_tdstSuperObject *p_stSuperObject, short sLastFrame)
 {
@@ -1636,7 +1630,7 @@ BOOL PLA_fn_bTestIfEndOfAnim(HIE_tdxHandleToSuperObject p_stSuperObject)
 tdstA3dGENERAL *__cdecl fn_p_GetA3dGENERAL(unsigned short uwNumOfA3dGENERAL, unsigned long ulFrameNumber)
 {
     (void)ulFrameNumber;
-    return &p_stA3dGeneral[uwNumOfA3dGENERAL & 0xffff];
+    return &p_stA3dGENERAL[uwNumOfA3dGENERAL & 0xffff];
 }
 
 /* 0x0041A610 */

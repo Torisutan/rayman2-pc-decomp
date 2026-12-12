@@ -8,6 +8,8 @@
 #include "GEO/GeoMem.h"
 #include "GEO/GEO_globals.h"
 #include "GLD/GLD_Pub.h"
+#include "GEO/Culling.h"
+#include "GEO/GeoBdVol.h"
 #include "GLI/Vpt3D.h"
 #include "POS/PosProto.h"
 #include "HDL/HDL.h"
@@ -25,11 +27,9 @@ static MTH3D_tdstVector gs_stCameraPosInGlobal;
 
 #include "GEO/GeoSprit.h"
 
-void POS_fn_vGetRotationMatrixCol2(POS_tdstCompletePosition *_hMatrix, MTH3D_tdstVector *_p_stCol2);
-
 /* 0x0041B4F0 */
 void __cdecl GEO_fn_vAddObjectToBox(GEO_tdstGeometricObject *p_stObj, POS_tdstCompletePosition *p_stMatrix,
-                                                     float *p_xMax, float *p_xMin)
+                                                     MTH3D_tdstVector *p_stMax, MTH3D_tdstVector *p_stMin)
 {
     float  *pfPoint;
     float  *pfM;
@@ -52,23 +52,23 @@ void __cdecl GEO_fn_vAddObjectToBox(GEO_tdstGeometricObject *p_stObj, POS_tdstCo
         pfM = (float *)&p_stMatrix->stTransformMatrix;
         do {
             MTH3D_M_vMulMatrixVector(&stPt, (MTH3D_tdstMatrix *)pfM, (MTH3D_tdstVector *)pfPoint);
-            if (stPt.xX < p_xMin[0]) {
-                p_xMin[0] = stPt.xX;
+            if (stPt.xX < p_stMin->xX) {
+                p_stMin->xX = stPt.xX;
             }
-            if (p_xMax[0] < stPt.xX) {
-                p_xMax[0] = stPt.xX;
+            if (p_stMax->xX < stPt.xX) {
+                p_stMax->xX = stPt.xX;
             }
-            if (stPt.xY < p_xMin[1]) {
-                p_xMin[1] = stPt.xY;
+            if (stPt.xY < p_stMin->xY) {
+                p_stMin->xY = stPt.xY;
             }
-            if (p_xMax[1] < stPt.xY) {
-                p_xMax[1] = stPt.xY;
+            if (p_stMax->xY < stPt.xY) {
+                p_stMax->xY = stPt.xY;
             }
-            if (stPt.xZ < p_xMin[2]) {
-                p_xMin[2] = stPt.xZ;
+            if (stPt.xZ < p_stMin->xZ) {
+                p_stMin->xZ = stPt.xZ;
             }
-            if (p_xMax[2] < stPt.xZ) {
-                p_xMax[2] = stPt.xZ;
+            if (p_stMax->xZ < stPt.xZ) {
+                p_stMax->xZ = stPt.xZ;
             }
             iPoint = iPoint + 1;
             pfPoint = pfPoint + 3;
@@ -103,35 +103,35 @@ void __cdecl GEO_fn_vAddObjectToBox(GEO_tdstGeometricObject *p_stObj, POS_tdstCo
                             tY = stSp.xY;
                             tZ = stSp.xZ;
                             lo = tX - fRadius;
-                            if (p_xMin[0] < lo) {
-                                lo = p_xMin[0];
+                            if (p_stMin->xX < lo) {
+                                lo = p_stMin->xX;
                             }
-                            p_xMin[0] = lo;
+                            p_stMin->xX = lo;
                             lo = tY - fRadius;
-                            if (p_xMin[1] < lo) {
-                                lo = p_xMin[1];
+                            if (p_stMin->xY < lo) {
+                                lo = p_stMin->xY;
                             }
-                            p_xMin[1] = lo;
+                            p_stMin->xY = lo;
                             lo = tZ - fRadius;
-                            if (p_xMin[2] < lo) {
-                                lo = p_xMin[2];
+                            if (p_stMin->xZ < lo) {
+                                lo = p_stMin->xZ;
                             }
-                            p_xMin[2] = lo;
+                            p_stMin->xZ = lo;
                             hi = tX + fRadius;
-                            if (hi < p_xMax[0]) {
-                                hi = p_xMax[0];
+                            if (hi < p_stMax->xX) {
+                                hi = p_stMax->xX;
                             }
-                            p_xMax[0] = hi;
+                            p_stMax->xX = hi;
                             hi = tY + fRadius;
-                            if (hi < p_xMax[1]) {
-                                hi = p_xMax[1];
+                            if (hi < p_stMax->xY) {
+                                hi = p_stMax->xY;
                             }
-                            p_xMax[1] = hi;
+                            p_stMax->xY = hi;
                             hi = tZ + fRadius;
-                            if (hi < p_xMax[2]) {
-                                hi = p_xMax[2];
+                            if (hi < p_stMax->xZ) {
+                                hi = p_stMax->xZ;
                             }
-                            p_xMax[2] = hi;
+                            p_stMax->xZ = hi;
                         }
                         iOffset = iOffset + 0x2c;
                         iSprite = iSprite + 1;
@@ -458,14 +458,13 @@ long GEO_lMainCullingSphere
 	return _lCullingResult;
 }
 
-void GEO_fn_vComputeCameraParametersForCulling(void *p_stVpt, MTH_tdxReal _xZFar)
+void GEO_fn_vComputeCameraParametersForCulling(GLD_tdstViewportAttributes *p_stVpt, MTH_tdxReal _xZFar)
 {
-    struct GLD_tdstViewportAttributes_ *p_stVptAttrib = p_stVpt;
     POS_tdstCompletePosition stMatrixInverse;
     GLI_tdxHandleToCamera   hCamera;
     MTH3D_tdstMatrix        *p_stMatrix;
 
-    hCamera = ((GLI_tdstSpecificAttributesFor3D *) p_stVptAttrib->p_vSpecificToXD)->p_stCam;
+    hCamera = ((GLI_tdstSpecificAttributesFor3D *) p_stVpt->p_vSpecificToXD)->p_stCam;
 
     POS_fn_vInvertIsoMatrix(&stMatrixInverse, &hCamera->stMatrix);
     p_stMatrix = &stMatrixInverse.stTransformMatrix;
@@ -487,17 +486,16 @@ void GEO_fn_vComputeCameraParametersForCulling(void *p_stVpt, MTH_tdxReal _xZFar
 }
 
 long GEO_lCullingSphere(
-    void                    *p_stVpt,
+    GLD_tdstViewportAttributes *p_stVpt,
     MTH3D_tdstVector        *p_stSphereCenter,
     MTH_tdxReal              xRadius,
     POS_tdstCompletePosition *p_stMatrix,
     long                     _lCullingresult)
 {
-    struct GLD_tdstViewportAttributes_ *p_stVptAttrib = p_stVpt;
     POS_tdstCompletePosition stCombined;
     POS_fn_vMulMatrixMatrix(
         &stCombined,
-        &((GLI_tdstSpecificAttributesFor3D *) p_stVptAttrib->p_vSpecificToXD)->p_stCam->stMatrix,
+        &((GLI_tdstSpecificAttributesFor3D *) p_stVpt->p_vSpecificToXD)->p_stCam->stMatrix,
         p_stMatrix);
     return GEO_lMainCullingSphere(
         p_stVpt, p_stSphereCenter, xRadius,
@@ -505,7 +503,7 @@ long GEO_lCullingSphere(
 }
 
 long GEO_lCullingSphereNoMMM(
-    void                    *p_stVpt,
+    GLD_tdstViewportAttributes *p_stVpt,
     MTH3D_tdstVector        *p_stShereCenter,
     MTH_tdxReal              xRadius,
     POS_tdstCompletePosition *p_stMatrix,
@@ -517,7 +515,7 @@ long GEO_lCullingSphereNoMMM(
 }
 
 long GEO_lCullingBox(
-	void								*p_stVpt,
+	GLD_tdstViewportAttributes	*p_stVpt,
 	MTH3D_tdstVector			*p_stMin,
 	MTH3D_tdstVector			*p_stMax,
 	long						_lCullingResult)
@@ -525,11 +523,10 @@ long GEO_lCullingBox(
 
 	MTH3D_tdstVector				stMinWithCamera, stMaxWithCamera;
 	MTH_tdxReal						xCompute, xValue0, xValue1, xValue2, xValue3, xValue4, xValue5;
-	struct GLD_tdstViewportAttributes_	*p_stVptAttrib = p_stVpt;
 	GLI_tdxHandleToCamera			hCamera;
 	ACP_tdxBool						bComputed = FALSE;
 
-	hCamera = ((GLI_tdstSpecificAttributesFor3D *) p_stVptAttrib->p_vSpecificToXD)->p_stCam;
+	hCamera = ((GLI_tdstSpecificAttributesFor3D *) p_stVpt->p_vSpecificToXD)->p_stCam;
 
 	MTH3D_M_vSubVector( &stMinWithCamera, p_stMin, &gs_stCameraPosInGlobal );
 	MTH3D_M_vSubVector( &stMaxWithCamera, p_stMax, &gs_stCameraPosInGlobal );

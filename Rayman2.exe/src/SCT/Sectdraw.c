@@ -1,5 +1,6 @@
 #include <malloc.h>
 #include "GLI/light.h"
+#include "GEO/Culling.h"
 #include "MTH/MTH3D.h"
 #include "GAM/GAM_types.h"
 #include "GAM/Actions/StdGame.h"
@@ -211,8 +212,8 @@ long SCT_fn_lSendSectorToViewportStatic(void *_p_stAbsolutePositionOfCamera, voi
 /* 0x0044B1B0 */
 extern unsigned char GAM_g_bInGameMenu;
 #include "GLI/light.h"
-extern void __cdecl GEO_vSetZFar(float xZ);
-extern void __cdecl GEO_vSetZFarTransparencyZone(float xZ);                        extern void __cdecl SHW_fn_vDrawShadow(void *p_stVpt, void *p_stSuperObject,
+#include "GEO/Culling.h"
+extern void __cdecl SHW_fn_vDrawShadow(void *p_stVpt, void *p_stSuperObject,
                                                        void *p_stSectorSuperObject,
                                                        unsigned long ulDrawMask);
 

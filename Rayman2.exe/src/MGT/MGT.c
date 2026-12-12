@@ -12,8 +12,7 @@
 #include "INT/Inters.h"
 #include "GAM/GAM_types.h"
 
-/* 0x00500FC0 */
-extern struct HIE_tdstSuperObject_ *SECT_hFatherSector;
+#include "GAM/GameEng.h"
 
 void __cdecl MGT_PC_fn_vResetPendingBitmapsAndUsed(void);                    /* 0x00441010 */
 void __cdecl MGT_PC_fn_vDestroyUnusedPendingModifs(void);                    /* 0x00441060 */
@@ -31,24 +30,11 @@ void __cdecl MGT_PC_fn_vBlendPointDisplacementByRatio(MGT_tdstMagnetModification
                                                      char *p_cBitmap, unsigned int uCount,
                                                      int iCount2, MTH3D_tdstVector *p_stPosA,
                                                      MTH3D_tdstVector *p_stOut);             /* 0x00441CD0 */
-ACP_tdxBool fn_bMSMagnetIsStrengthModified(MS_tdxHandleToMSMagnet h_MSMagnet);  /* 0x00415370 */
-ACP_tdxBool fn_bMSMagnetIsPositionModified(MS_tdxHandleToMSMagnet h_MSMagnet);  /* 0x004153A0 */
 
 #include "GAM/Actions/SectInfo.h"
 #include "SCT/SectExt.h"
 
-void __cdecl GEO_fn_vAddObjectToBox(GEO_tdstGeometricObject *p_stObj, struct POS_tdstCompletePosition_ *p_stMatrix,
-                                                     float *p_xMax, float *p_xMin);
-
-MGT_tdstMagnetModification *fn_hMSMagnetGetMagnetModification(MS_tdxHandleToMSMagnet h_MSMagnet, ACP_tdxIndex xIndex );
-
-MTH3D_tdstVector * fn_hMSMagnetGetPosition(MS_tdxHandleToMSMagnet h_MSMagnet);
-
-void fn_vMSMagnetSetPosition(MS_tdxHandleToMSMagnet h_MSMagnet,MTH3D_tdstVector *stPosition);
-
-ACP_tdxBool fn_bMSMagnetIsNearFarModified(MS_tdxHandleToMSMagnet h_MSMagnet);
-
-void fn_vMSMagnetSetPositionModification(MS_tdxHandleToMSMagnet h_MSMagnet,ACP_tdxBool _bModified);
+#include "GEO/GeoBdVol.h"
 
 void __cdecl MGT_fn_vComputeInfluence(struct HIE_tdstSuperObject_ *hMagnetSO, MS_tdxHandleToMSMagnet p_stTarget, int iSlot);
 void __cdecl MGT_fn_vLastDesInitMagnet(void)
@@ -615,7 +601,7 @@ void __cdecl MGT_fn_vRecurUpdateBoundingVolumeInHierarchy(struct HIE_tdstSuperOb
                                                           (MTH3D_tdstMatrix *)pfM,
                                                           (MTH3D_tdstVector *)aVecB);
                     GEO_fn_vAddObjectToBox(p_stGeo, p_uMat,
-                                                             pfOut + 3, pfOut);
+                                           (MTH3D_tdstVector *)(pfOut + 3), (MTH3D_tdstVector *)pfOut);
                 }
             }
         }
@@ -932,7 +918,7 @@ short __cdecl MGT_PC_fn_sAllocModifiedObject(void *p_stGeo)
 
 #define MGT_PC_M_xNbPointsOfGeo(pbGeo) ((pbGeo)->xNbPoints)
     pbGeo = (GEO_tdstGeometricObject *)p_stGeo;
-    pObj = (MGT_tdstModifiedObject *)GLI_PC_fn_p_vAlloc(sizeof(MGT_tdstModifiedObject));
+    pObj = (MGT_tdstModifiedObject *)TMP_fnp_vMalloc(sizeof(MGT_tdstModifiedObject));
     pObj->p_stMorphedObject = (struct GEO_tdstGeometricObject_ *)p_stGeo;
     pObj->aDEF_hMagnet[0] = (MGT_tdstMagnetModification *)0;
     pObj->aDEF_hMagnet[1] = (MGT_tdstMagnetModification *)0;
@@ -940,12 +926,12 @@ short __cdecl MGT_PC_fn_sAllocModifiedObject(void *p_stGeo)
     pObj->aDEF_hMagnet[3] = (MGT_tdstMagnetModification *)0;
     pObj->aDEF_hMagnet[4] = (MGT_tdstMagnetModification *)0;
 
-    pObj->d_cFieldBitsAlreadyInfluencedPoints = (char *)GLI_PC_fn_p_vAlloc(
+    pObj->d_cFieldBitsAlreadyInfluencedPoints = (char *)TMP_fnp_vMalloc(
         (unsigned int)((int)MGT_PC_M_xNbPointsOfGeo(pbGeo) >> 3) +
         (unsigned int)(((unsigned short)MGT_PC_M_xNbPointsOfGeo(pbGeo) & 7) != 0));
     MGT_PC_fn_vClearModifiedObjectBitmap(pObj);
 
-    pObj->d_stOriginalPosition = (struct MTH3D_tdstVector_ *)GLI_PC_fn_p_vAlloc(
+    pObj->d_stOriginalPosition = (struct MTH3D_tdstVector_ *)TMP_fnp_vMalloc(
         MGT_PC_M_xNbPointsOfGeo(pbGeo) * 0x0C);
     memcpy(pObj->d_stOriginalPosition, pbGeo->d_stListOfPoints, MGT_PC_M_xNbPointsOfGeo(pbGeo) * 0x0C);
 #undef MGT_PC_M_xNbPointsOfGeo

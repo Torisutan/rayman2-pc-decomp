@@ -13,12 +13,10 @@
 #include "GAM/MSWay.h"
 #include "MEC/MecBase.h"
 #include "GAM/STRUCTUR/Engmode.h"
-extern void __cdecl CAM_fn_vUpdateGeneralCamera(struct CAM_tdstUpdateCamera_ *_p_stStruct);
-extern void __cdecl CAM_fn_vSendParametersToParsing(void *_p_stStruct);
 
 /* 0x0047DA40 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stUpdatePosition(
-    HIE_tdstSuperObject *_hSuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl CAM_fn_p_stUpdatePosition(
+    HIE_tdstSuperObject *_hSuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
     MS_tdxHandleToCineinfo      hCineinfo;
@@ -208,8 +206,8 @@ void CAM_fn_vChangeAVectorParameter
 }
 
 /* 0x0047DDE0 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stChangeVectorParameter(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl CAM_fn_p_stChangeVectorParameter(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     MS_tdxHandleToCineinfo  hCineInfo;
     HIE_tdstSuperObject    *hCamera;
@@ -273,8 +271,8 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stChangeVectorParameter(
 }
 
 /* 0x0047DEB0 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stChangeRealParameter(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl CAM_fn_p_stChangeRealParameter(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     MS_tdxHandleToCineinfo  hCineInfo;
     HIE_tdstSuperObject    *hCamera;
@@ -463,8 +461,8 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stChangeRealParameter(
 }
 
 /* 0x0047E200 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stChangeTgtPerso(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl CAM_fn_p_stChangeTgtPerso(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
     MS_tdxHandleToCineinfo          hCineInfo;
@@ -528,8 +526,8 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stChangeTgtPerso(
 }
 
 /* 0x0047E2E0 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stChangeSecondTgtPerso(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl CAM_fn_p_stChangeSecondTgtPerso(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
     MS_tdxHandleToCineinfo          hCineInfo;
@@ -601,8 +599,8 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stChangeSecondTgtPerso(
 }
 
 /* 0x0047E400 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stChangeChannel(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl CAM_fn_p_stChangeChannel(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
     HIE_tdstSuperObject            *hCamera;
@@ -661,8 +659,8 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stChangeChannel(
 }
 
 /* 0x0047E4C0 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stActivate(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl CAM_fn_p_stActivate(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
     MS_tdxHandleToCineinfo  hCineInfo;
@@ -692,12 +690,11 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stActivate(
     return p_stTree;
 }
 #include "GAM/ToolCam.h"
-extern void __cdecl CAM_fn_vAssignCameraToAViewport(long _lViewportNumber, void *_hCamera);
-extern void __cdecl GAM_fn_vChangeCharacterForMicro(void *_hCharacter);
+#include "GAM/MS_Micro.h"
 
 /* 0x0047E540 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stAssociateViewport(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl CAM_fn_p_stAssociateViewport(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
     MS_tdxHandleToCineinfo  hNewCineInfo = NULL;
@@ -754,8 +751,8 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stAssociateViewport(
 }
 
 /* 0x0047E670 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stSetIAFlags(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl CAM_fn_p_stSetIAFlags(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
     MS_tdxHandleToCineinfo  hCineInfo;
@@ -889,7 +886,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stSetIAFlags(
 }
 
 #include "AI/EnumProc.h"
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stSetDNMFlags(HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl CAM_fn_p_stSetDNMFlags(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
     MS_tdxHandleToCineinfo			hCineInfo;
@@ -1035,8 +1032,8 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stSetDNMFlags(HIE_tdstSuperObject *p_Supe
 }
 
 /* 0x0047EA00 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stShowInfo(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl CAM_fn_p_stShowInfo(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
     MS_tdxHandleToCineinfo  hCineInfo;
@@ -1062,7 +1059,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stShowInfo(
 }
 
 /* 0x0047EA70 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stChangeConstants(HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl CAM_fn_p_stChangeConstants(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
     MS_tdxHandleToCineinfo		hCineInfo;
@@ -1146,8 +1143,8 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stChangeConstants(HIE_tdstSuperObject *p_
 }
 
 /* 0x0047EBD0 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stConstants(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl CAM_fn_p_stConstants(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
     (void)p_SuperObjPerso;
@@ -1167,8 +1164,8 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stConstants(
 }
 
 /* 0x0047EC20 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stSetForce(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl CAM_fn_p_stSetForce(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
     MS_tdxHandleToCineinfo          hCineInfo;
@@ -1247,8 +1244,8 @@ extern char	cRefAxisIsAlreadyComputed;
 extern char	cNoDynChangeTheta;
 
 /* 0x0047ED90 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stReset(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl CAM_fn_p_stReset(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
     HIE_tdstSuperObject    *hCamera;
@@ -1266,8 +1263,8 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stReset(
 #include "AI/CAM_Vis.h"
 
 /* 0x0047EDD0 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stForceBestPos(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl CAM_fn_p_stForceBestPos(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
     HIE_tdstSuperObject         *hCamera;
@@ -1321,8 +1318,8 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stForceBestPos(
 }
 
 /* 0x0047EF20 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stForceNormalState(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl CAM_fn_p_stForceNormalState(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
     HIE_tdstSuperObject    *hCamera;
@@ -1343,7 +1340,7 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stForceNormalState(
 }
 
 /* 0x0047EF80 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
 	HIE_tdstSuperObject			*hCamera;
@@ -1568,8 +1565,8 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject *
 }
 
 /* 0x0047F560 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stCameraMode(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl CAM_fn_p_stCameraMode(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     AI_tdstGetSetParam stValue;
 

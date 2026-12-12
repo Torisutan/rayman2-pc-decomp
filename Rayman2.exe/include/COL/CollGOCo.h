@@ -9,7 +9,7 @@
 
 #define COL_C_xMaxStaticPoints  500
 #define COL_C_xMaxStaticEdges   500
-#define COL_C_xNbVerticesPerBox 8
+#include "COL/Box.h"
 
 #define COL_C_ulDynamicEltWithStaticPts 0x000000F0
 #define COL_C_ulDynamicEdgWithStaticEdg 0x00000100

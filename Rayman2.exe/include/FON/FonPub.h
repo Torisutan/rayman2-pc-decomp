@@ -3,6 +3,9 @@
 
 #include "cpa_expt.h"
 
+typedef long FON_tdxHandleOfText;
+#define FON_C_xInvalidTextHandle ((FON_tdxHandleOfText) (-1))
+
 extern CPA_EXPORT void FON_fn_vInitFonts(void);
 
 extern CPA_EXPORT void FON_fn_vDesInitFonts(void);

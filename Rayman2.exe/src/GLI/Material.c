@@ -16,9 +16,7 @@ typedef void (__cdecl *pfn_FinalizeMaterial_t)(int);
 
 #define GLI_fn_vFinalizeMaterial(h)    GLI_vUnLockAnimatedTexture(h)
 
-/* 0x00426F50 */
-void __cdecl GLI_xSetLightState(void *p_stLight, long b_lOnOff);
-void __cdecl GLI_xGetLightState(void *p_stLight, long *pb_lOnOff);
+#include "GLI/light.h"
 
 /* 0x00503D5C */
 static float gs_fCoefOfMultiplicationForScolledTextures;

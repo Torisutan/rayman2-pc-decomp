@@ -105,7 +105,7 @@ static short fn_xIntersectSegmentWithRepositioningSuperObject(
 
     ulSpoFlags = _hSprObj->ulFlags;
 
-    if (ulSpoFlags & HIE_C_Flag_NotPickable)
+    if (ulSpoFlags & HIE_C_Flag_ulNotPickable)
         return *p_xNbPickInfo;
 
     lType = HIE_fn_ulGetSuperObjectType(_hSprObj);

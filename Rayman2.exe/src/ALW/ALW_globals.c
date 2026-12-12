@@ -1,2 +1,3 @@
-#define D_ALW_VariableDefine
-#include "ALW/ALW_globals.h"
+#include "GAM/Always.h"
+
+tdstAlways g_stAlways;

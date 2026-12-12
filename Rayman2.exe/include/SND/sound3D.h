@@ -46,6 +46,9 @@ extern CPA_EXPORT void SND_fn_vSetStereoSound(SndBool active);
 extern CPA_EXPORT SndBool SND_fn_bGetStereoSound(void);
 extern CPA_EXPORT SndBool SND_fn_bIsMusicPlayingSound(void);
 
+/* 0x00451790 */
+extern CPA_EXPORT SND_tdstBlockEvent* SND_fn_pstGetLastEventForObjectTypeSound(long type);
+
 #define SND_C_OBJET_FANTOME -1
 
 #define SND_C_LINE_FANTOME ((long)NULL)

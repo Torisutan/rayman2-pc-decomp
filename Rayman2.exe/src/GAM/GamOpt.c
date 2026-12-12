@@ -24,11 +24,11 @@ GAM_tdstSaveSlot *GAM_PC_g_p_stSaveSlotHead;     /* 0x4A706C */
 static const char GAM_PC_C_szDefaultSlotName[] = "007";   /* 0x0049F77C */
 char              GAM_g_szSlotNameWork[4] = "\\";
 
-extern char *__cdecl FIL_PC_fn_szGetDirectoryOfSaveGame(void);
+#include "FIL/File.h"
 
 extern unsigned char __cdecl GAM_PC_fn_ucSortSaveSlotsByDate(void);   /* 0x410A80 */
 
-#define GAM_RT_pvAllocZeroed(n) GLI_PC_fn_p_vAlloc(n)
+#define GAM_RT_pvAllocZeroed(n) TMP_fnp_vMalloc(n)
 
 /* 0x0049F780 */
 static const char GAM_g_szSlotScoreTail_storage[] = "\\";
@@ -43,13 +43,11 @@ extern signed char g_cJoystickYmin;
 extern signed char g_cJoystickYmax;
 extern signed char IPT_g_cJoystickXcenter;
 extern signed char IPT_g_cJoystickYcenter;
-extern char *__cdecl FIL_PC_fn_szGetDirectoryOfOptions(void);
 
 /* 0x49F734 */
 static char GAM_SS_szOptionsVersion[] = "V1";
 
 extern void fn_vValidateAllOption(void);
-extern unsigned char __cdecl IPT_fn_bLoadOptionsFromFile(FILE *p_stFile);
 
 unsigned char __cdecl fn_bLoadDefaultGameOptions(void);
 
@@ -399,13 +397,13 @@ unsigned long __cdecl GAM_PC_fn_ulRemoveSaveSlotNode(long lSlotIndex)
         }
 
         p_stPrev->pNext = p_stCursor->pNext;
-        GLI_PC_fn_vFree((void **)&p_stCursor);
+        TMP_fn_vFree((void **)&p_stCursor);
         GAM_PC_g_lNbSaveSlots = GAM_PC_g_lNbSaveSlots - 1;
         return 1;
     }
 
     p_stHead = GAM_PC_g_p_stSaveSlotHead;
-    GLI_PC_fn_vFree((void **)&GAM_PC_g_p_stSaveSlotHead);
+    TMP_fn_vFree((void **)&GAM_PC_g_p_stSaveSlotHead);
     GAM_PC_g_lNbSaveSlots = GAM_PC_g_lNbSaveSlots - 1;
     GAM_PC_g_p_stSaveSlotHead = p_stHead->pNext;
     return 1;

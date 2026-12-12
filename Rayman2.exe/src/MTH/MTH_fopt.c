@@ -1,5 +1,5 @@
 #include <math.h>
-#include "MTH/MTH_fopt.h"
+#include "MTH/MTH_flt.h"
 #include "MTH/MTH_globals.h"
 
 unsigned long MTH_g_a2048_fInvSquareRootTable[2048];   /* 0x0050BB60 */

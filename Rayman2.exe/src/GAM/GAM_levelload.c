@@ -1,14 +1,13 @@
 #include <stdio.h>
 #include <string.h>
+#include "GAM/GameEng.h"
 #include "GAM/GAM_types.h"
 
 #include "GAM/GAM_pc.h"
-#include "GAM/A3d.h"
 #include "COL/COL_types.h"
 #include "AI/AI_globals.h"
 #include "GAM/GAM_globals.h"
 #include "GAM/GAM_PC_session.h"
-#include "ALW/ALW_globals.h"
 #include "MMG/MMG_globals.h"
 #include "AI/AI_types.h"
 #include "GAM/PlayAnim.h"
@@ -31,7 +30,7 @@ void *g_AlphabetCharacterPointer;
 extern void __cdecl MMG_PC_fn_vInstallTableDsgVars(AI_tdstMind *p_stMind);
 extern void __cdecl MMG_PC_fn_vRunTamperCodeBlock(AI_tdstMind *volatile p_stMind);
 
-extern HIE_tdstSuperObject *g_hCharacterLauchingSoundEvents;
+#include "GAM/Actions/SectInfo.h"
 
 /* 0x004B7300 */
 extern unsigned long GAM_PC_g_ulNbFixObject;
@@ -45,7 +44,7 @@ int           GAM_PC_g_lFixInfoAnchor3;      /* 0x4B72FC */
 /* 0x004A1FB4 */
 static long GAM_PC_g_lLevelLoadFlag = 1;
 
-#include "GAM/a3x_mem.h"
+#include "GAM/PlayAnim/Interpol/a3x_mem.h"
 #include "GLD/GLD_Pub.h"
 #include "GLI/Vpt3D.h"
 #include "GAM/Family.h"
@@ -60,12 +59,10 @@ extern void __cdecl GAM_PC_fn_vCloseExternalCtrlFile(void);
 #include "GLI/misc_trivial.h"
 #include "GAM/Actions/3dData.h"
 #include "DNM/DNM_types.h"
-extern void *__stdcall SND_fn_pGetBinEvent(unsigned long ulBinId);
-extern unsigned char fn_bLoadLevelSaveGameAfterLoadLevel(void);
 #include "GAM/Micros.h"
 #include "GLI/ui_state.h"
 #include "AGO/AGO_pub.h"
-extern void __cdecl GLI_PC_fn_vReadIniString(const char *, const char *, unsigned long, char *);
+#include "GLI/Init_Gli_helpers.h"
 
 void __cdecl GAM_PC_fn_vReseedLoadTables(void);
 unsigned char __cdecl GAM_PC_fn_ucFindLevelNameIndex(char *szName);

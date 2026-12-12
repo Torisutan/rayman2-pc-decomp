@@ -1,22 +1,16 @@
 #ifndef MTH_FOPT_H
 #define MTH_FOPT_H
 
+#include "acp_base.h"
+
 #if defined(__cplusplus)
     extern "C"
     {
 #endif
 
-#ifndef CPA_EXPORT
-#define CPA_EXPORT
-#endif
-#ifndef INLINE
-#define INLINE __inline
-#endif
+#include "cpa_expt.h"
 #ifndef MTH_CALL
 #define MTH_CALL
-#endif
-#ifndef MTH_M_vCHK
-#define MTH_M_vCHK(X) {}
 #endif
 
 #define MTH_M_xQuickDiv MTH_M_xDivLow

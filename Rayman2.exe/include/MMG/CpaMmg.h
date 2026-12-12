@@ -3,6 +3,8 @@
 
 #define C_ucMmgDefaultChannel (0)
 
+#define C_ucMmgDefaultGroup (0)
+
 #define C_ulDefaultMaxNbStaticMalloc (100000)
 
 #define C_ucTrue (0xFF)
@@ -12,6 +14,8 @@
 #define C_uwShiftAllocSize (2)
 
 #define unitAlloc unsigned long
+
+#define C_p_cBlockNotValidKey ((char *)(0XFFFFFFFF))
 
 #define Mmg_M_BigBoundSize(ulSize, ucAlignment) \
  \
@@ -63,7 +67,6 @@
 #define Mmg_M_ucIsStaticMode(ucChannel) ((g_d_stCurrentModeInfo[ucChannel]).ucMode!= E_ucDynamic)
 
 #include "cpa_expt.h"
-struct tdstBlockInfo_;
 struct tdstBlockInfoPriv_;
 
 typedef struct tdstChannelInfo_{
@@ -76,6 +79,19 @@ typedef struct tdstGeneralChannelsInfo_{
 	unsigned char ucMAxNbChannel;
 	tdstChannelInfo * d_stTabChannelInfo;
 }tdstGeneralChannelInfo;
+
+typedef struct tdstCurrentModeInfo_{
+        unsigned char ucModuleId;
+        unsigned char ucMode;
+        void *p_vTdstBlockInfoOrTdstDynInfo;
+}tdstCurrentModeInfo;
+
+typedef struct tdstBlockInfo_{
+	char * p_cBeginBlock;
+	char * p_cEndBlock;
+	char * p_cFirstFree;
+	char * p_cMaxMem;
+}tdstBlockInfo;
 
 #include "ERM/CpaError.h"
 extern CPA_EXPORT  struct tdstBlockInfoPriv_ *g_a_p_stMmgModuleBlocksInfo[C_ucNbOfMaxModule];

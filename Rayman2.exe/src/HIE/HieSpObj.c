@@ -66,7 +66,7 @@ void SPO_ReinitSuperimposedArray(void)
 
     for (xIndex = 0; xIndex < HIE_g_xFixIndex; xIndex++)
     {
-        HIE_gd_hFixSPO[xIndex]->ulFlags &= ~(HIE_C_Flag_Superimposed | HIE_C_Flag_NotPickable);
+        HIE_gd_hFixSPO[xIndex]->ulFlags &= ~(HIE_C_Flag_ulSuperimposed | HIE_C_Flag_ulNotPickable);
     }
 
     HIE_g_xFixIndex = 0;
@@ -86,12 +86,12 @@ HIE_tdstSuperObject * HIE_fn_hGetElementFormFixViewport(short xIndex)
 
 void HIE_fn_SO_vSetSuperimposedFlag(HIE_tdstSuperObject *_hSO)
 {
-    if ((_hSO->ulFlags & HIE_C_Flag_Superimposed) == HIE_C_Flag_Superimposed)
+    if ((_hSO->ulFlags & HIE_C_Flag_ulSuperimposed) == HIE_C_Flag_ulSuperimposed)
     {
         return;
     }
 
-    _hSO->ulFlags |= (HIE_C_Flag_Superimposed | HIE_C_Flag_NotPickable);
+    _hSO->ulFlags |= (HIE_C_Flag_ulSuperimposed | HIE_C_Flag_ulNotPickable);
 
     if (HIE_g_xFixIndex < HIE_C_MaxNumberOfSPOInTheFix)
     {
@@ -104,12 +104,12 @@ void HIE_fn_SO_vClearSuperimposedFlag(HIE_tdstSuperObject *_hSO)
 {
     short xIndex;
 
-    if ((_hSO->ulFlags & HIE_C_Flag_Superimposed) != HIE_C_Flag_Superimposed)
+    if ((_hSO->ulFlags & HIE_C_Flag_ulSuperimposed) != HIE_C_Flag_ulSuperimposed)
     {
         return;
     }
 
-    _hSO->ulFlags &= ~(HIE_C_Flag_Superimposed | HIE_C_Flag_NotPickable);
+    _hSO->ulFlags &= ~(HIE_C_Flag_ulSuperimposed | HIE_C_Flag_ulNotPickable);
 
     if (HIE_g_xFixIndex == 0)
     {
@@ -224,12 +224,12 @@ void HIE_fn_vDestroySuperObject(HIE_tdstSuperObject *hOldSuperObject)
 {
     GEO_fn_vDestroyMatrix(hOldSuperObject->hGlobalMatrix);
 
-    Mmg_fn_v_SetModeAlloc(g_ucGEOModuleId, GEO_g_ucMmgMode, 0);
+    M_GEOInitMem();
     if (GEO_g_bDynamicAllocation != '\0') {
         /* 0x501530 */
-        Mmg_fn_vGiveInformationBlock(g_ucGEOModuleId, GEO_g_ucMmgMode, (void *)MMG_g_p_GmtPalBlockInfo);
-        if ((void *)hOldSuperObject < HIE_g_p_MmgPoolRangeLo ||
-            (void *)hOldSuperObject > HIE_g_p_MmgPoolRangeHi) {
+        Mmg_fn_vGiveInformationBlock(g_ucGEOModuleId, g_ucGEOMMemMallocMode, (void *)MMG_g_p_GmtPalBlockInfo);
+        if ((char *)hOldSuperObject < HIE_g_p_MmgPoolRangeLo ||
+            (char *)hOldSuperObject > HIE_g_p_MmgPoolRangeHi) {
             Mmg_fn_v_SetModeAlloc(g_ucGEOModuleId, 0xff, 0);
         }
     }

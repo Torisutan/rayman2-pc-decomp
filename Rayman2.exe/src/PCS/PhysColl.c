@@ -1,4 +1,5 @@
-#include "PCS/PCSStruc.h"
+#define PCS_MAIN
+#include "PCS/PCS_Str.h"
 #include "PCS/PCS_Hdl.h"
 #include "PCS/PCS_Mcr.h"
 #include "PCS/PCS_Prt.h"

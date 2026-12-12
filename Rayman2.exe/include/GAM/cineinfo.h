@@ -193,12 +193,6 @@ typedef struct tdstCineinfo_ *MS_tdxHandleToCineinfo;
 		)\
 )
 
-typedef struct tdstNodeCamera_
-{
-	struct HIE_tdstSuperObject_ *p_stSuperObjectCamera;
-	LST2_M_DynamicElementDeclaration(tdxHandleToNodeCamera)
-} tdstNodeCamera;
-
 void __cdecl CAM_fn_vInitCompleteCineinfo(struct tdstCineinfo_ *hCineinfo);       /* 0x00413DB0 */
 void __cdecl CAM_fn_vUpdateTargetPosition(struct tdstCineinfo_ *hCineinfo);       /* 0x00413E30 */
 void __cdecl CAM_fn_vSetCineinfoWorkFromCurrent(struct tdstCineinfo_ *hCineinfo); /* 0x004140A0 */
@@ -211,9 +205,14 @@ void fn_vInitAveragePositionDatasIfNecessary(struct tdstCineinfo_ * _hCineinfo);
 #define CPA_EXPORT
 #endif
 extern CPA_EXPORT void							CAM_fn_vSetCineinfoVisibilityFromCurrent(MS_tdxHandleToCineinfo _hCineinfo);
+/* 0x00414260 */
+extern CPA_EXPORT void                              fn_vGetPersoSightAxisSystem(MS_tdxHandleToCineinfo _hCineinfo,MTH3D_tdstVector *_p_stSightAxis,MTH3D_tdstVector *_p_stFirstComplementaryAxis,MTH3D_tdstVector *_p_stSecondComplementaryAxis);
 void __cdecl CAM_fn_vRemindSpeed(struct tdstCineinfo_ *hCineinfo, MTH_tdstMove *p_Speed); /* 0x00414370 */
 void __cdecl CAM_fn_vRemindPos  (struct tdstCineinfo_ *hCineinfo, MTH_tdstMove *p_Pos);   /* 0x004143B0 */
 void __cdecl CAM_fn_vRemindTime (struct tdstCineinfo_ *hCineinfo, MTH_tdxReal _dt);       /* 0x004143F0 */
+
+/* 0x00414420 */
+extern CPA_EXPORT void CAM_fn_vAverageSpeed     (MS_tdxHandleToCineinfo _hCineinfo,MTH_tdxReal xTimeWindow,MTH3D_tdstVector *p_result);
 
 /* 0x00414550 */
 void __cdecl CAM_fn_vAveragePosition(struct tdstCineinfo_ *_hCineinfo, MTH_tdxReal xTimeWindow,
@@ -223,6 +222,9 @@ void __cdecl CAM_fn_vSetCineinfoCurrentFromInit(struct tdstCineinfo_ *hCineinfo)
 void __cdecl fn_vCineinfoSetSightAxis(struct tdstCineinfo_ *hCineinfo, MTH3D_tdstVector *p_stVector);              /* 0x004141B0 */
 void __cdecl fn_vCineinfoSetFirstComplementaryAxis(struct tdstCineinfo_ *hCineinfo, MTH3D_tdstVector *p_stVector); /* 0x004141F0 */
 void __cdecl fn_vCineinfoSetSecondComplementaryAxis(struct tdstCineinfo_ *hCineinfo, MTH3D_tdstVector *p_stVector);/* 0x00414230 */
+
+/* 0x00414070 */
+unsigned char __cdecl CAM_fn_cCineInfoGetChannel(MS_tdxHandleToInternalCineinfo _hIntCineinfo);
 
 struct HIE_tdstSuperObject_ *__cdecl CAM_fn_hCineInfoGetSuperObjectTargeted(
     struct tdstInternalStructurCineinfo_ *_hIntCineinfo);                                         /* 0x00414060 */

@@ -1,6 +1,8 @@
 #ifndef __MMG_PrivMmg_h__
 #define __MMG_PrivMmg_h__
 
+#define C_ucMmgInvalidGroup	(0xFF)
+
 #define C_ucFreeHeaderSize (2)
 
 #define C_ucMallocHeaderSize (1)
@@ -26,14 +28,5 @@ typedef struct tdstBlockInfoPriv_{
         char * p_cFirstFree;
         char * p_cMaxMem;
 }tdstBlockInfoPriv;
-
-typedef struct tdstCurrentModeInfo_{
-        unsigned char ucModuleId;
-        unsigned char ucMode;
-        void *p_vTdstBlockInfoOrTdstDynInfo;
-}tdstCurrentModeInfo;
-
-#define CPA_MALLOC(size)	GlobalAlloc(GMEM_FIXED,size)
-#define CPA_FREE(ptr)		GlobalFree(ptr)
 
 #endif

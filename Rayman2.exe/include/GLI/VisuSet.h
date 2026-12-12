@@ -8,8 +8,14 @@
 
 #include "cpa_expt.h"
 
-void GLI_vGetVisualSetLOD(void *hVisualSet, long lNumberOfLodToGet,
-                          MTH_tdxReal *p_xThreshold, void **h_stObject);
+/* 0x0042AE70 */
+GEO_tdxHandleToVisualSet GLI_p_stCreateTMPVisualSet ( long lNbLOD);
+
+/* 0x0042AEF0 */
+extern CPA_EXPORT void   GLI_vGetVisualSetLOD ( void *p_stVisualSet, long lNumberOfLodToGet, MTH_tdxReal *p_xThreshold, struct GEO_tdstGeometricObject_ **h_stObject );
+
+/* 0x0042AF60 */
+extern CPA_EXPORT long   GLI_lGetVisualSetNumbertOfLOD ( GEO_tdxHandleToVisualSet p_stVisualSet );
 
 /* 0x0042B2D0 */
 extern CPA_EXPORT ACP_tdxHandleToRadiosity GLI_hComputeBlendRLI (GEO_tdxHandleToVisualSet hVisualSet, unsigned char ucIndex1, unsigned char ucIndex2, void *xNumISILOD,MTH_tdxReal xPercent) ;

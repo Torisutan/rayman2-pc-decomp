@@ -15,25 +15,7 @@ extern "C" {
 
 #define MOR_C_NbMorphTasks 0x32
 
-typedef struct MOR_tdstMorphStruct_
-{
-    unsigned char        bInUse;
-    unsigned char        _pad01[3];
-    HIE_tdstSuperObject *hActorSuperObject;
-    short                xStartIndexInObjectTable;
-    short                xEndIndexInObjectTable;
-    unsigned char        ucMorphType;
-    unsigned char        _pad0d[3];
-    long                 iNbMillisecond;
-    long                 iStart;
-    long                 iEnd;
-    long                 iStep;
-    long                 iCurrent;
-    unsigned short       xChannelIndex;
-    unsigned char        _pad26[2];
-    void                *hOriginalPhysicalObject;
-    void                *p_stMorphPO;
-} MOR_tdstMorphStruct;
+#include "MOR/Specif/morph.h"
 
 /* 0x004435E0 */
 ACP_tdxIndex MOR_fn_xPrepareMorph (HIE_tdxHandleToSuperObject _hActorSuperObject ,

@@ -53,7 +53,7 @@ void __cdecl IPT_fn_vActualizeHistoric(void)
     IPT_tdstHistoricElement stElement;
     long                    i;
 
-    pKb         = (INO_tdstKeyboardState *)IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent]->p_stState;
+    pKb         = (INO_tdstKeyboardState *)IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent]->m_p_stState;
     wCurrentTab = (short)pKb->wCurrentTab;
 
     hKeyList = IPT_g_hScriptKeyValue;
@@ -90,7 +90,7 @@ void __cdecl IPT_fn_vActualizeHistoric(void)
     if (!ucFound && IPT_g_hInputStructure.ucOnePadActivate == IPT_C_ActivateDevice)
     {
         int            iType   = IPT_E_Pad00DeviceEvent;
-        struct INO_tdstDevice_ **ppDev = &IPT_g_hInputStructure.a_hINODevice[IPT_E_Pad00DeviceEvent];
+        struct stDevice **ppDev = &IPT_g_hInputStructure.a_hINODevice[IPT_E_Pad00DeviceEvent];
 
         do {
             /* 0x00509EC0 */
@@ -99,7 +99,7 @@ void __cdecl IPT_fn_vActualizeHistoric(void)
                 IPT_g_hInputStructure.p_ucValideAndActiveDevice[iType] == IPT_C_ActivatePadDevice)
             {
                 INO_tdstDevice      *hDev     = *ppDev;
-                INO_PC_tdstJoyState *pState   = (INO_PC_tdstJoyState *)hDev->p_stState;
+                INO_PC_tdstJoyState *pState   = (INO_PC_tdstJoyState *)hDev->m_p_stState;
                 unsigned short       uwStored = pState->uwDirection;
                 unsigned short       uwPress  = (unsigned short)(IPT_PC_pfnJoyReadDirs(hDev, 1) & (unsigned short)~uwStored);
                 unsigned short       uwRel    = (unsigned short)(~(unsigned short)IPT_PC_pfnJoyReadDirs(hDev, 1) & uwStored);
@@ -170,7 +170,7 @@ void __cdecl IPT_fn_vActualizeHistoric(void)
 
         if (ucType == IPT_E_KeyboardDeviceEvent && pEl->bf2State == IPT_E_InProgress)
         {
-            INO_tdstKeyboardState *pKbState = (INO_tdstKeyboardState *)IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent]->p_stState;
+            INO_tdstKeyboardState *pKbState = (INO_tdstKeyboardState *)IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent]->m_p_stState;
             short                  wTab      = (short)pKbState->wCurrentTab;
             if (pKbState->a_ucTabKey[wTab][pEl->swDeviceValue] != 0)
                 bActive = 1;
@@ -178,7 +178,7 @@ void __cdecl IPT_fn_vActualizeHistoric(void)
         else if (ucType >= IPT_E_Pad00DeviceEvent && ucType <= IPT_E_Pad15DeviceEvent &&
                  pEl->bf2State == IPT_E_InProgress)
         {
-            INO_PC_tdstJoyState *pDevSt = (INO_PC_tdstJoyState *)IPT_g_hInputStructure.a_hINODevice[ucType]->p_stState;
+            INO_PC_tdstJoyState *pDevSt = (INO_PC_tdstJoyState *)IPT_g_hInputStructure.a_hINODevice[ucType]->m_p_stState;
             short                swAct  = pEl->swDeviceValue;
             if      (swAct == IPT_E_PadUp    && (pDevSt->uwDirection & C_ulJoyUp))    bActive = 1;
             else if (swAct == IPT_E_PadDown  && (pDevSt->uwDirection & C_ulJoyDown))  bActive = 1;

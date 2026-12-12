@@ -11,7 +11,7 @@
 #define CPA_EXPORT
 #endif
 struct tdstEngineObject_;
-struct DNM_tdstDynamics_;
+struct DNM_stDynamics;
 struct DNM_stParsingDatas;
 struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
@@ -38,7 +38,7 @@ extern "C"
 struct tdstDynam_
 {
 
-	struct DNM_tdstDynamics_ *p_stDynamics;
+	struct DNM_stDynamics *p_stDynamics;
 
 	struct DNM_stParsingDatas *p_stParsingDatas;
 
@@ -78,7 +78,7 @@ extern CPA_EXPORT void fn_vDynamCopyClone(struct tdstEngineObject_ * _p_stObject
 extern CPA_EXPORT void fn_v_DynamicAlloc ( MS_tdxHandleToDynam h_Dynam, eDynamicSize eSize, ACP_tdxBool bCollision, ACP_tdxBool bAlways );
 extern CPA_EXPORT void fn_v_DynamicFree  ( MS_tdxHandleToDynam h_Dynam );
 
-extern CPA_EXPORT struct DNM_tdstDynamics_ *fn_p_stDynamGetDynamics(MS_tdxHandleToDynam h_Dynam);            /* 0x00419B90 */
+extern CPA_EXPORT struct DNM_stDynamics *fn_p_stDynamGetDynamics(MS_tdxHandleToDynam h_Dynam);            /* 0x00419B90 */
 extern CPA_EXPORT struct DNM_stParsingDatas *fn_p_stDynamGetParsingDatas(MS_tdxHandleToDynam h_Dynam);       /* 0x0042DE30 */
 extern CPA_EXPORT DNM_tdeMechanicsID fn_eDynamGetUsedMechanics(MS_tdxHandleToDynam h_Dynam);
 
@@ -87,7 +87,7 @@ extern CPA_EXPORT ACP_tdxBool fn_b_DynamGetIfIsAMobile(MS_tdxHandleToDynam h_Dyn
 extern CPA_EXPORT unsigned char fn_uc_DynamGetObjectType(MS_tdxHandleToDynam h_Dynam);
 extern CPA_EXPORT unsigned long fn_ulDynamGetMecEngDesc(MS_tdxHandleToDynam h_Dynam);
 
-extern CPA_EXPORT void fn_vDynamSetDynamics(MS_tdxHandleToDynam h_Dynam,struct DNM_tdstDynamics_ *p_stDynam);     /* 0x0042DB20 */
+extern CPA_EXPORT void fn_vDynamSetDynamics(MS_tdxHandleToDynam h_Dynam,struct DNM_stDynamics *p_stDynam);     /* 0x0042DB20 */
 extern CPA_EXPORT void fn_vDynamSetParsingDatas(MS_tdxHandleToDynam h_Dynam,struct DNM_stParsingDatas *p_stParsingDatas);
 extern CPA_EXPORT void fn_vDynamSetUsedMechanics(MS_tdxHandleToDynam h_Dynam,DNM_tdeMechanicsID eUsedMechanics);
 
@@ -114,7 +114,7 @@ extern CPA_EXPORT unsigned long Dynam_fn_ulWriteBinaryBloc(unsigned long _ulStru
 extern CPA_EXPORT void Dynam_fn_vReadBinaryBloc(unsigned long _ulStructAddress);
 #endif
 
-extern CPA_EXPORT struct DNM_tdstDynamics_* fn_p_stDynamGetDynamicsSO (struct HIE_tdstSuperObject_ *hSupObj);   /* 0x00413110 */
+extern CPA_EXPORT struct DNM_stDynamics* fn_p_stDynamGetDynamicsSO (struct HIE_tdstSuperObject_ *hSupObj);   /* 0x00413110 */
 ACP_tdxBool fn_bSetPositionWithoutCollideTest(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct MTH3D_tdstVector_ *p_stVertex);
 
 #if defined(__cplusplus)

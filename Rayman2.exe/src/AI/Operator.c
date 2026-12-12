@@ -1,7 +1,6 @@
 #include "AI/AI_types.h"
 #include "AI/EnumType.h"
 #include "GAM/GAM_types.h"
-#include "AI/Brain.h"
 #include "AI/AI_Struc.h"
 #include "AI/DsgMem.h"
 #include "AI/DsgVarTable.h"
@@ -16,9 +15,8 @@ static const unsigned long AI_OPER_xOne_bits        = 0x3F800000u;
 #define AI_OPER_xDivEpsilon  (*(const float *)&AI_OPER_xDivEpsilon_bits)
 #define AI_OPER_xOne         (*(const float *)&AI_OPER_xOne_bits)
 
-/* 0x00482F10 */
-unsigned char __cdecl fn_ucAreThereFloatIfYesConvertThem(AI_tdstGetSetParam *p_stParam1,
-                                                         AI_tdstGetSetParam *p_stParam2);
+#include "AI/AITools.h"
+#include "AI/StrIntel.h"
 
 /* 0x00481CB0 */
 extern void __cdecl fn_vOperatorGetDsgVar(unsigned char ucVarId, unsigned char ucIndex,
@@ -27,8 +25,6 @@ extern void __cdecl fn_vOperatorGetDsgVar(unsigned char ucVarId, unsigned char u
 /* 0x00481D70 */
 extern void __cdecl fn_vOperatorGetField(tdeFieldId eFieldId, HIE_tdstSuperObject *hSuperObjPerso, AI_tdstGetSetParam *p_stValue);
 
-/* 0x004810C0 */
-extern unsigned char __cdecl fn_ucGetTreeNbParam(AI_tdstNodeInterpret *p_stTree);
 /* 0x00482450 */
 extern void __cdecl fn_vGetFieldOrDsgVarForAffectOperator(HIE_tdstSuperObject *hSuperObjPerso,
         tdeTypeInterpret eTypeInterpret, unsigned char ucVarId, unsigned char ucIndex, tdeFieldId eFieldId,
@@ -121,11 +117,10 @@ void fn_vGetFieldOrDsgVarForAffectOperator(HIE_tdstSuperObject *hSuperObjPerso,t
 void fn_vSetFieldOrDsgVarForAffectOperator(HIE_tdstSuperObject *hSuperObjPerso,tdeTypeInterpret eTypeInterpret,unsigned char ucVarId,unsigned char ucIndex,tdeFieldId eFieldId,AI_tdstGetSetParam *p_stValue);
 void fn_vSetVectorComponentForAffectOperator(unsigned char ucXYZflag,MTH3D_tdstVector *p_stVector,MTH_tdxReal xReal);
 void fn_vBuildVectorForAffectOperator(unsigned char ucXYZflag,AI_tdstGetSetParam *p_stParam,MTH_tdxReal xReal);
-unsigned char fn_ucGetTreeNbParam(AI_tdstNodeInterpret *p_stTree);
-unsigned char fn_ucAreThereFloatIfYesConvertThem(AI_tdstGetSetParam *p_stParam1,AI_tdstGetSetParam *p_stParam2);void __cdecl fn_vOperatorSetField(unsigned long ulFieldId, void *p_stContext, void *p_stGetSetParam);
+void __cdecl fn_vOperatorSetField(unsigned long ulFieldId, void *p_stContext, void *p_stGetSetParam);
 
-AI_tdstNodeInterpret *__cdecl fn_p_stScalarOperator(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+tdstNodeInterpret *__cdecl fn_p_stScalarOperator(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
     AI_tdstGetSetParam    stParam2;
     tdeOperatorId         eOperatorId = M_eOperatorIdInterpret(p_stTree-1);
@@ -190,8 +185,8 @@ AI_tdstNodeInterpret *__cdecl fn_p_stScalarOperator(
 }
 
 /* 0x00481A60 */
-AI_tdstNodeInterpret *__cdecl fn_p_stVectorOperator(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+tdstNodeInterpret *__cdecl fn_p_stVectorOperator(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
     AI_tdstGetSetParam    stParam1, stParam2;
     tdeOperatorId         eOperatorId = M_eOperatorIdInterpret(p_stTree-1);
@@ -249,8 +244,8 @@ AI_tdstNodeInterpret *__cdecl fn_p_stVectorOperator(
 }
 
 /* 0x00481C10 */
-AI_tdstNodeInterpret *__cdecl fn_p_stOperatorGetPerso(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree,
+tdstNodeInterpret *__cdecl fn_p_stOperatorGetPerso(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree,
     HIE_tdstSuperObject **hSuperObjPersoFound)
 {
   HIE_tdstSuperObject *hSuperObjPerso;
@@ -264,7 +259,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stOperatorGetPerso(
 }
 
 /* 0x00481C50 */
-AI_tdstNodeInterpret *__cdecl fn_p_stArrayOperator(HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+tdstNodeInterpret *__cdecl fn_p_stArrayOperator(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
 	unsigned char ucVarId=0;
 	unsigned char ucIndex=0;
@@ -298,8 +293,8 @@ void __cdecl fn_vOperatorGetDsgVar(unsigned char ucVarId, unsigned char ucIndex,
 }
 
 /* 0x00481CE0 */
-AI_tdstNodeInterpret *__cdecl fn_p_stDotOperator(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, long *p_lValue)
+tdstNodeInterpret *__cdecl fn_p_stDotOperator(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
 
     HIE_tdstSuperObject *hSuperObjPerso;
@@ -339,7 +334,7 @@ void __cdecl fn_vOperatorGetField(tdeFieldId eFieldId, HIE_tdstSuperObject *hSup
 }
 
 /* 0x00481DA0 */
-AI_tdstNodeInterpret *__cdecl fn_p_stVectorDotOperator(HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+tdstNodeInterpret *__cdecl fn_p_stVectorDotOperator(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
     tdeOperatorId eOperatorId=M_eOperatorIdInterpret(p_stTree-1);
 
@@ -368,7 +363,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stVectorDotOperator(HIE_tdstSuperObject *p_Su
     return(p_stTree);
 }
 
-AI_tdstNodeInterpret *fn_p_stAffectOperator(HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+tdstNodeInterpret *fn_p_stAffectOperator(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
   AI_tdstGetSetParam stParam1, stParam2;
   tdeFieldId eFieldId=eNbField;
@@ -796,7 +791,7 @@ void __cdecl fn_vGetUltraOperatorPerso(
 }
 
 /* 0x004825E0 */
-AI_tdstNodeInterpret *__cdecl fn_p_stUltraOperator(HIE_tdstSuperObject *hCurrentSuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+tdstNodeInterpret *__cdecl fn_p_stUltraOperator(HIE_tdstSuperObject *hCurrentSuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
 	HIE_tdstSuperObject *hNewCurrentSuperObjPerso;
 
@@ -808,7 +803,7 @@ AI_tdstNodeInterpret *__cdecl fn_p_stUltraOperator(HIE_tdstSuperObject *hCurrent
 }
 
 /* 0x00482620 */
-AI_tdstNodeInterpret *__cdecl fn_p_stModelCastOperator(HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+tdstNodeInterpret *__cdecl fn_p_stModelCastOperator(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
 	HIE_tdstSuperObject *hSuperObjPersoToCast;
 	struct AI_tdstAIModel_ *p_stCastedModel;

@@ -70,7 +70,7 @@ SND_pc_tdstBankDescElt;
 static int SND_pc_g_iBankLoadProgress;
 static int SND_pc_g_iBankLoadCount = 1;
 
-unsigned int __cdecl GLI_AddToProgressBar(int lIncrement);
+#include "GLI/Texture.h"
 
 static int SND_pc_g_iBankEndFlag = 1;   /* 0x004A2528 */
 

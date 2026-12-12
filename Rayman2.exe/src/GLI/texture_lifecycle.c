@@ -112,7 +112,7 @@ void __cdecl GLI_PC_fn_vAllocConvertBufferMipMapping(void)
 {
     GLI_PC_g_ulSizeOfConvertBufferMipMapping = GLI_PC_fn_vTrackMaxTextureBytes();
     if (GLI_PC_g_ulSizeOfConvertBufferMipMapping != 0) {
-        GLI_gs_p_ConvertBufferMipMapping = GLI_PC_fn_p_vAlloc(GLI_PC_g_ulSizeOfConvertBufferMipMapping);
+        GLI_gs_p_ConvertBufferMipMapping = TMP_fnp_vMalloc(GLI_PC_g_ulSizeOfConvertBufferMipMapping);
         (*GLI_g_pfn_SetCommonData)("ConvertBufferMipMapping", GLI_gs_p_ConvertBufferMipMapping);
     }
 }
@@ -120,7 +120,7 @@ void __cdecl GLI_PC_fn_vAllocConvertBufferMipMapping(void)
 void __cdecl GLI_PC_fn_vFreeConvertBufferAndConcatFile(void)
 {
     if (GLI_PC_g_ulSizeOfConvertBufferMipMapping != 0)
-        GLI_PC_fn_vFree(&GLI_gs_p_ConvertBufferMipMapping);
+        TMP_fn_vFree(&GLI_gs_p_ConvertBufferMipMapping);
     FIL_fn_vFreeGlobalHandleToFileInConcatFile();
 }
 

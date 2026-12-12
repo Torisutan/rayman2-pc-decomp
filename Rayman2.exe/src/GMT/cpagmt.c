@@ -37,8 +37,7 @@ extern void __cdecl GLI_xDuplicateMaterial(void **p_hDest, void *hSource);
 /* 0x004A0CBC */
 unsigned char g_ucGmtModuleId = 0xFF;
 
-/* 0x0042DBB0 */
-extern void __cdecl DNM_fn_vInvalidateMatCharacteristics(DNM_tdxHandleToMecMatCharacteristics *_p_hMatCharacteristics);
+#include "MEC/hMecMatC.h"
 
 /* 0x0042DAA0 */
 void __cdecl GMT_fn_vInitFor3DOS(void)

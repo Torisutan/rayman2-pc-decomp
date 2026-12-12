@@ -5,7 +5,7 @@
 #include "GEO/GEO_types.h"
 #include "GEO/GeoObj.h"
 #include "MTH/MTH_types.h"
-#include "TMP/TmpMem.h"
+#include "TMP/Tmp_Ext.h"
 #include "GAM/GAM_types.h"
 #include "GAM/ChanList.h"
 
@@ -17,10 +17,7 @@ int MOR_g_MaxMorphTask = -1;                                /* 0x004a11d4 */
 #include "PO/POStruc.h"
 #include "GLI/VisuS_st.h"
 
-/* 0x0042af60 */
-extern int __cdecl GLI_lGetVisualSetNumbertOfLOD(void *p);
-/* 0x0042ae70 */
-struct GEO_tdstVisualSet_ *GLI_p_stCreateTMPVisualSet(long lNbLOD);
+#include "GLI/VisuSet.h"
 
 static __inline void MOR_PC_vSetSuperObjectObjectAndType(HIE_tdstSuperObject *_hSprObj, void *_hObj, unsigned long _ulType)
 {
@@ -516,7 +513,7 @@ void *__cdecl MOR_fn_xCopyGeometricObjectForMorph(GEO_tdstGeometricObject *_pGeo
            (size_t)xNbElements * sizeof(ACP_tdxIndex));
 
 #define MOR_M_CopyElement(_type) \
-        pNew->d_stListOfElements[i] = GLI_PC_fn_p_vAlloc(sizeof(_type)); \
+        pNew->d_stListOfElements[i] = TMP_fnp_vMalloc(sizeof(_type)); \
         if (pNew->d_stListOfElements[i] == NULL) \
             return NULL; \
         pNew->d_xListOfElementsTypes[i] = _pGeometricObjectToCopy->d_xListOfElementsTypes[i]; \
@@ -573,13 +570,13 @@ void __cdecl MOR_fn_vDeleteGeometricObject(void *_ppGeometricObject)
         short xType = (short)pGeo->d_xListOfElementsTypes[i];
 
         if (xType >= 1 && xType <= 9)
-            TMP_fn_vFree(&pGeo->d_stListOfElements[i]);
+            TMP_M_Free(pGeo->d_stListOfElements[i]);
     }
 
-    TMP_fn_vFree(&pGeo->d_stListOfPoints);
-    TMP_fn_vFree(&pGeo->d_stListOfPointsNormals);
-    TMP_fn_vFree(&pGeo->d_xListOfElementsTypes);
-    TMP_fn_vFree(&pGeo->d_stListOfElements);
+    TMP_M_Free(pGeo->d_stListOfPoints);
+    TMP_M_Free(pGeo->d_stListOfPointsNormals);
+    TMP_M_Free(pGeo->d_xListOfElementsTypes);
+    TMP_M_Free(pGeo->d_stListOfElements);
     TMP_fn_vFree(ppGeo);
 }
 
@@ -590,8 +587,8 @@ void __cdecl MOR_fn_vDeletePhysicalObject(struct PO_tdstPhysicalObject_ *_pPhysi
     for (i = 0; i < _pPhysicalObject->_hVisualSet->xNbLodDefinitions; i++)
         MOR_fn_vDeleteGeometricObject(&_pPhysicalObject->_hVisualSet->d_p_stLodDefinitions[i]);
 
-    TMP_fn_vFree(&_pPhysicalObject->_hVisualSet->d_xThresholdsTable);
-    TMP_fn_vFree(&_pPhysicalObject->_hVisualSet->d_p_stLodDefinitions);
-    TMP_fn_vFree(&_pPhysicalObject->_hVisualSet);
-    TMP_fn_vFree(&_pPhysicalObject);
+    TMP_M_Free(_pPhysicalObject->_hVisualSet->d_xThresholdsTable);
+    TMP_M_Free(_pPhysicalObject->_hVisualSet->d_p_stLodDefinitions);
+    TMP_M_Free(_pPhysicalObject->_hVisualSet);
+    TMP_M_Free(_pPhysicalObject);
 }

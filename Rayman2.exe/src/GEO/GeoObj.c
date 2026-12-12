@@ -2,7 +2,7 @@
 #include "GEO/GeoObj.h"
 #include "GEO/Element.h"
 #include "GEO/GeoMem.h"
-#include "TMP/TmpMem.h"
+#include "TMP/Tmp_Ext.h"
 #include "MTH/MTH3D.h"
 #include "GMT/GmtFunct.h"
 #include <string.h>

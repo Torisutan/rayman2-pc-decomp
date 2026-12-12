@@ -21,7 +21,6 @@
 #include <string.h>
 
 #include "AI/AI_types.h"
-#include "AI/Brain.h"
 #include "AI/AI_Struc.h"
 #include "AI/AI_Mmg.h"
 #include "AI/AIMacros.h"

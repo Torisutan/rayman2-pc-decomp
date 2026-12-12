@@ -102,8 +102,8 @@ void fnv_TurnAWithB
 }
 
 /* 0x0048BEE0 */
-AI_tdstNodeInterpret *__cdecl fn_p_stCamCineInit(HIE_tdstSuperObject *p_SuperObjPerso,
-                                                 AI_tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *__cdecl fn_p_stCamCineInit(HIE_tdstSuperObject *p_SuperObjPerso,
+                                                 tdstNodeInterpret *p_stTree)
 {
     MS_tdxHandleToCineinfo  hCineinfo;
     MTH3D_tdstVector        stTempVector;

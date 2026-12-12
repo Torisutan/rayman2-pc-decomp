@@ -22,10 +22,10 @@
 #include "FIL/FIL_pc.h"
 #include "FIL/File.h"
 #include "IPT/IPT.h"
+#define D_RND_Input_StructureDefine
 #include "RND/RND_globals.h"
-#include "GLI/ErrGLI.h"
-#include "ALW/ALW_globals.h"
-#include "GAM/A3d.h"
+#undef D_RND_Input_StructureDefine
+#include "TMP/ErmTmp.h"
 #if defined(RAYMAN2_USER_FOLDER)
 #include "GAM/GAM_userdir.h"
 #endif
@@ -120,7 +120,7 @@ extern long __cdecl SND_pc_fn_lGetTwicePlus25(void);                           /
 void GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg);
 void __cdecl SNA_fn_vReadSectionFromDscFile(short nCount);
 
-#include "GAM/a3x_mem.h"
+#include "GAM/PlayAnim/Interpol/a3x_mem.h"
 
 /* 0x0044f4d0 */
 void __cdecl SNA_PC_fn_vSetLoadType(unsigned char ucValue)
@@ -434,10 +434,10 @@ void __cdecl SNA_fn_vReadMemoryDescFromFile(void)
             AI_fn_vAIUseFixMemory();
             break;
         case 5:
-            GLI_PC_fn_vInitGliBlock0(GAM_PC_fn_ulReadExternalCtrlDword());
+            TMP_fn_vCreateFixMemory(GAM_PC_fn_ulReadExternalCtrlDword());
             break;
         case 15:
-            GLI_PC_fn_vInitGliBlock1(GAM_PC_fn_ulReadExternalCtrlDword());
+            TMP_fn_vCreateLevelMemory(GAM_PC_fn_ulReadExternalCtrlDword());
             break;
         case 7:
             SAI_fn_vInitFixMemory(GAM_PC_fn_ulReadExternalCtrlDword());
@@ -723,7 +723,7 @@ void __cdecl GAM_PC_fn_vReadExternalCtrlAlwaysMaxAndBanks(void)
         switch (uCmd)
         {
         case 0x5b:
-            GAM_g_ulMaxNumberOfAlways = GAM_PC_fn_ulReadExternalCtrlDword();
+            g_stAlways.ulMaxNumberOfAlways = GAM_PC_fn_ulReadExternalCtrlDword();
             break;
         case 0x5c:
             SNA_fn_vReadLevelDescLevelSoundBanks();

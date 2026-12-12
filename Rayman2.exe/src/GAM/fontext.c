@@ -1,4 +1,4 @@
-#include "FON/FON_globals.h"
+#include "FON/fonfont.h"
 #include "GAM/GAM_types.h"
 #include "FON/fontext.h"
 #include "RND/RND.h"

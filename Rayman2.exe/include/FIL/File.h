@@ -18,39 +18,6 @@
 #define FIL_PC_M_ulGetCurrentDirectory(ulSize, szOut) GetCurrentDirectoryA((ulSize), (szOut))
 #define FIL_PC_M_bSetCurrentDirectory(szPath)       SetCurrentDirectoryA(szPath)
 
-typedef struct FIL_tdstFileHeader_ {
-    unsigned long  ulWidth;
-    unsigned long  ulHeight;
-    unsigned long  ulImageSize;
-    long           lChromakeyIndex;
-    unsigned short uwNbColorInPalette;
-    unsigned char  ucBpcInPalette;
-    unsigned char  ucBpp;
-    unsigned char  ucRLECode;
-    unsigned char  ucRed;
-    unsigned char  ucGreen;
-    unsigned char  ucBlue;
-    unsigned char  ucFormat;
-    unsigned char  ucVersion;
-
-} FIL_tdstFileHeader;
-
-typedef struct FIL_tdstGF_ {
-    FIL_tdstFileHeader  stFileHeader;
-    unsigned char      *p_ucBitMap;
-    unsigned char      *p_ucPalette;
-} FIL_tdstGF;
-
-#pragma pack(push, 1)
-typedef struct FIL_tdstRealGFFileHeader_ {
-    unsigned long  ulFormat;
-    unsigned long  ulWidth;
-    unsigned long  ulHeight;
-    unsigned char  ucBpp;
-    unsigned char  ucRLECode;
-} FIL_tdstRealGFFileHeader;
-#pragma pack(pop)
-
 /* 0x00492bf0 */
 unsigned long __cdecl FIL_fn_ulGetFileSize(char *szFileName);
 

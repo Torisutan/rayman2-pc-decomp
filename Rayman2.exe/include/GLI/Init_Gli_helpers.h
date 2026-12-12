@@ -30,3 +30,9 @@ long          __cdecl GLI_fn_lRequestNewDisplayMode(long lSlot);
 long          __cdecl GLI_fn_lChooseDisplayMode(void);
 
 long          __cdecl GLI_PC_bInitDisplayModes(void);
+
+long          __cdecl pc_GLI_lIsResolutionAvailable(long lSlot);                     /* 0x004221D0 */
+long          __cdecl pc_GLI_lGetNbResolutions(void);                                /* 0x004221F0 */
+long          __cdecl pc_GLI_lGetCurrentResolution(void);                            /* 0x00422200 */
+long          __cdecl GLI_fn_lGetDisplayModeDescription(long lMode, char *szName);   /* 0x00422270 */
+long          __cdecl GLI_fn_iSaveCurrentDisplayMode(void);                          /* 0x00422360 */

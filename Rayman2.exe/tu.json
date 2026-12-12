@@ -737,7 +737,12 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/GLI/Memory.c",
+   "src": "src/TMP/TmpMain.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
+   "src": "src/TMP/TmpMem.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },

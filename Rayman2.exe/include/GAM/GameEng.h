@@ -33,6 +33,13 @@ extern CPA_EXPORT void fn_vTreatCameraHierarchy(HIE_tdxHandleToSuperObject hSupe
 extern CPA_EXPORT long GAM_fn_lGetNbPersoActive();
 extern CPA_EXPORT unsigned char GAM_fn_bIsCharacterActive(HIE_tdxHandleToSuperObject hSuperObj);
 
+extern HIE_tdxHandleToSuperObject gp_stDynamicWorld;           /* 0x00500FD0 */
+extern HIE_tdxHandleToSuperObject SECT_hFatherSector;          /* 0x00500FC0 */
+extern HIE_tdxHandleToSuperObject gp_stInactiveDynamicWorld;   /* 0x00500FC4 */
+
+extern HIE_tdxHandleToSuperObject g_hSOCurrentMainSector;      /* 0x00500FB0 */
+extern HIE_tdxHandleToSuperObject g_hSOPreviousMainSector;     /* 0x00500FC8 */
+
 #if defined(USE_PROFILER)
 extern void GAM_fn_vShowRasters();
 #endif

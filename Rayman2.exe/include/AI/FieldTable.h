@@ -3,7 +3,7 @@
 
 #include "AI/AI_types.h"
 
-typedef unsigned char (__cdecl *tdp_fn_ucGetSetField)(void *p_stContext,
+typedef unsigned char (__cdecl *tdp_fn_ucGetSetField)(struct HIE_tdstSuperObject_ *hSuperObjPerso,
                                                       AI_tdstGetSetParam *p_stValue);
 typedef void          (__cdecl *tdp_fn_vFieldPostProc)(AI_tdstGetSetParam *p_stValue);
 

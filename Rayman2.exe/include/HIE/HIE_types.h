@@ -8,79 +8,20 @@
 #include "HIE/HIE_globals.h"
 #include "LST/LstDef2.h"
 
-typedef struct HIE_tdstSuperObject_ HIE_tdstSuperObject;
-#include "SPO/HieHand.h"
-typedef union HIE_tduLinkedObject HIE_tduLinkedObject;
-
-union HIE_tduLinkedObject
-{
-    HIE_tdstSuperObject *p_stSuperObject;
-	struct tdstEngineObject_					* p_stCharacter;
-    void *p_Void;
-};
-
-struct HIE_tdstSuperObject_
-{
-    unsigned long ulTypeOfLinkedObject;
-    HIE_tduLinkedObject hLinkedObject;
-
-    LST2_M_DynamicParentDeclaration(struct HIE_tdstSuperObject_*)
-    LST2_M_DynamicChildDeclaration(struct HIE_tdstSuperObject_*, struct HIE_tdstSuperObject_*)
-
-    void *hLocalMatrix;
-    void *hGlobalMatrix;
-    long lLastComputeFrame;
-    long lDrawModeMask;
-    unsigned long ulFlags;
-    void *hBoundingVolume;
-    float fTransparenceLevel;
-    MTH3D_tdstVector stSemiLookAtVector;
-};
-
-#include "SPO/HieDef.h"
-
-/* 0x00514ea0 */
-extern long HIE_gs_lCurrentFrame;
+#include "HIE/HieSpObj.h"
 
 #define HIE_g_p_stCurrentInCamCoordsMatrix g_p_stCurrentInCamCoordsMatrix
 
-#define HIE_C_lMaxMatrixInStack 0x32
+#include "SPO/HieMtStk.h"
+#include "SPO/HieConst.h"
 
 extern POS_tdstCompletePosition HIE_g_a_stCameraMatrixStack[HIE_C_lMaxMatrixInStack + 1];
 
 extern void *HIE_g_a_hMatrixStack_backing[1 + HIE_C_lMaxMatrixInStack];
-#define HIE_C_MaxNumberOfSPOInTheFix 0x20
 
 extern HIE_tdstSuperObject *HIE_gd_hFixSPO[HIE_C_MaxNumberOfSPOInTheFix];
 extern HIE_tdstSuperObject *HIE_gd_hFixSPOSave[HIE_C_MaxNumberOfSPOInTheFix];
 extern unsigned char HIE_gd_ucContextOfSPOSave[HIE_C_MaxNumberOfSPOInTheFix];
-
-#define HIE_C_Flag_NotPickable              0x00000001UL
-#define HIE_C_Flag_ulHidden                 0x00000002UL
-#define HIE_C_Flag_ulNoTransformationMatrix 0x00000004UL
-#define HIE_C_Flag_ulZoomInsteadOfScale     0x00000008UL
-#define HIE_C_Flag_ulTypeOfBoundingVolume   0x00000010UL
-#define HIE_C_Flag_Superimposed             0x00000020UL
-#define HIE_C_Flag_ulNotHitByRayTrace       0x00000040UL
-#define HIE_C_Flag_ulNoShadowOnMe           0x00000080UL
-#define HIE_C_Flag_ulSemiLookAt             0x00000100UL
-#define HIE_C_Flag_ulCheckChildren          0x00000200UL
-#define HIE_C_Flag_ulRenderOnNearPlane      0x00000400UL
-#define HIE_C_Flag_MagnetModification       0x00008000UL
-#define HIE_C_Flag_ModuleTransparency       0x00010000UL
-#define HIE_C_Flag_ExcluLight               0x00020000UL
-
-#define HIE_C_ulSuperObject    0x00000001UL
-#define HIE_C_ulActor          0x00000002UL
-#define HIE_C_ulSector         0x00000004UL
-#define HIE_C_ulPO             0x00000008UL
-#define HIE_C_ulPO_Mirror      0x00000010UL
-#define HIE_C_ulIPO            0x00000020UL
-#define HIE_C_ulIPO_Mirror     0x00000040UL
-#define HIE_C_ulSpecialEffect  0x00000080UL
-#define HIE_C_ulNoAction       0x00000100UL
-#define HIE_C_ulMirror         0x00000200UL
-#define HIE_C_ulEDT_Geometric  0x00000400UL
 
 static __inline void *HIE_fn_hGetSuperObjectObject(HIE_tdstSuperObject *_hSprObj)
 {
@@ -191,17 +132,4 @@ void HIE_fn_vDestroySuperObject(HIE_tdstSuperObject *hOldSuperObject);
 void *GEO_fn_hCreateMatrix(void);
 void HIE_fn_vCreateMatrixStack(void);
 
-#define HIE_C_DepthPickingObjects 3
-
-typedef struct {
-    HIE_tdstSuperObject  *hSprObject;
-    void                 *hGeoObject;
-    GLI_tdstPickedObject  stPickedObject;
-} HIE_tdstPickInfo;
-
-typedef HIE_tdstPickInfo HIE_aDEF_stTabOfPickInfo[HIE_C_DepthPickingObjects];
-
-short HIE_bIntersectSegmentWithSuperObject(MTH3D_tdstVector *p_stVertexA, MTH3D_tdstVector *p_stVectAB, HIE_tdstSuperObject *hSprObj, HIE_tdstPickInfo *p_stPickInfo);
-ACP_tdxBool HIE_bIntersectSegmentWithFirstSuperObject(MTH3D_tdstVector *_p_stVertexA, MTH3D_tdstVector *_p_stVectAB, HIE_tdstSuperObject *hSprObj, MTH3D_tdstVector *_p_stHit, MTH3D_tdstVector *_p_stNormal, HIE_tdstSuperObject **_p_hSprObjHit);
-ACP_tdxBool HIE_bDetectIntersectSegmentWithSuperObject(MTH3D_tdstVector *p_stVertexA, MTH3D_tdstVector *p_stVectAB, HIE_tdstSuperObject *_hSprObj);
-ACP_tdxBool fn_bDetectIntersectSegmentWithBoundingSphere(POS_tdstCompletePosition *_p_stCurrentMatrix, MTH3D_tdstVector *_p_stVertexA, MTH3D_tdstVector *_p_stVectAB, GEO_tdxHandleToBoundingSphere _hBoundingSphere);
+#include "SPO/HiePick.h"

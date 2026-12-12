@@ -13,11 +13,8 @@
 /* 0x004FF764 */
 HIE_tdstSuperObject *g_hCharacterLauchingSoundEvents;
 
-extern unsigned char __cdecl fn_bMSLightGetLocalLight(void *h_MSLight);       /* 0x416220 */
-extern unsigned char __cdecl fn_bMSLightGetOnlyLocalLight(void *h_MSLight);   /* 0x416240 */
-
-extern HIE_tdstSuperObject *SECT_hFatherSector;
-HIE_tdstSuperObject *HIE_fn_hGetChildNumber(HIE_tdstSuperObject *_hParent, long _lNumber);
+#include "GAM/GameEng.h"
+#include "SPO/HieExt.h"
 void *fn_p_stMSLightGetLight(void *h_MSLight);
 ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
 
@@ -50,12 +47,8 @@ void __cdecl fn_vSectInfoCopyClone(struct tdstEngineObject_ *_p_stObjectDest, st
 
 #define C_xCorrectionVector MTH_C_Inv5
 
-void __cdecl GAM_PC_fn_vStopMatchingSounds(long lKey, void *p_pObject);
 /* 0x419BA0 */
 unsigned int GAM_PC_fn_ulStdGameAlwaysActiveViaTwoHops(void *p_stObjectChain);
-void __cdecl SCT_fn_vTestChangeSectorWithHistory(void *_p_stBeforeAbsolutePosition,
-                                                 void *_p_stAfterAbsolutePosition,
-                                                 void **_p_hSectorSOWhereIWas);
 #include "SCT/SectExt.h"
 
 #include "GAM/PlayAnim.h"
@@ -335,7 +328,7 @@ void GAM_fn_vSectInfoTestChangeSectorForCharacter(HIE_tdstSuperObject *_hCharact
 	SCT_fn_vTestChangeSectorWithHistory(
 		&stPreviousRaisedPosition,
 		&stCurrentRaisedPosition,
-		(void **)&hSector);
+		&hSector);
 	if( hSector!=p_stSectInfo->hCurrentSector )
 	{
 		ACP_tdxBool bOnInactivedSector;

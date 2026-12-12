@@ -4,7 +4,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+#define D_RND_Input_StructureDefine
 #include "RND/RND.h"
+#undef D_RND_Input_StructureDefine
 #include "ERM/CpaError.h"
 #include "MTH/MTH_flt.h"
 #include "MMG/MMG_alloc.h"

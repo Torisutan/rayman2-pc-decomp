@@ -1,4 +1,5 @@
 #include "GLI/misc_trivial.h"
+#include "GLI/VisuSet.h"
 #include "GLI/watrplan.h"
 #include "GLI/Camera.h"
 #include "GLI/Texture.h"
@@ -25,7 +26,7 @@ ISI_tdstColor *GLI_PC_g_p_stListOfRLI;   /* 0x004A72B0 */
 void          __cdecl GLI_PC_fn_vLoadTexGlobalsTail(void);     /* 0x00423640 */
 void          __cdecl GLI_PC_fn_vLoadTexGlobalsFull(void);     /* 0x004237f0 */
 #include "ISI/ISI_Ext.h"
-void          __cdecl GLI_PC_fn_vResetTextureSlotTables(void); /* 0x0042c6b0 */
+#include "GLI/Cache.h"
 int           __cdecl Erm_fn_iMessageBox(const char *_szText, const char *_szTitle, unsigned int _uiStyle); /* 0x004028f0 */
 void          __cdecl SNA_PC_vReloadGptTable(void);            /* 0x0044cf10 */
 void          __cdecl SNA_PC_vReleaseGptTable(void);           /* 0x0044cf60 */
@@ -358,7 +359,7 @@ void __cdecl GLI_fn_vCloseBigFileTextures(void)
 void __cdecl GLI_PC_fn_vLoadColorsRLID(GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals,
                                        ISI_tdstColor *d_stColor, long lIndex, long lCount)
 {
-    ISI_PC_fn_vLoadScaledShortRecords((float *)&p_stGlobals->GLI_aDEF_stColorsRLID[lIndex],
+    ISI_ColISIToGEO((float *)&p_stGlobals->GLI_aDEF_stColorsRLID[lIndex],
                                       (short *)d_stColor, lCount);
 }
 
@@ -675,10 +676,9 @@ void GLI_vDrawIndexedSprite(struct GLD_tdstViewportAttributes_ *p_stVpt,
 }
 
 /* 0x0042af60 */
-int __cdecl GLI_lGetVisualSetNumbertOfLOD(void *p)
+long GLI_lGetVisualSetNumbertOfLOD(GEO_tdxHandleToVisualSet hVisualSet)
 {
-    GEO_tdstVisualSet *hVisualSet = p;
-    return (int)hVisualSet->xNbLodDefinitions;
+    return (long)hVisualSet->xNbLodDefinitions;
 }
 
 /* 0x0042b2b0 */

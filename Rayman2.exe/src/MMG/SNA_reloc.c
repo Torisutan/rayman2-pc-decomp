@@ -14,16 +14,16 @@
 #include "MMG/MMG_globals.h"
 #include "GAM/GAM_types.h"
 
-extern unsigned int __cdecl GLI_AddToProgressBar(int lIncrement);
+#include "GLI/Texture.h"
 #include "FIL/File.h"
 
 #include "GLI/Init_Gli.h"
 
-extern unsigned char g_ucGEOModuleId;    /* 0x0049FBBC */
+#include "GEO/GEO_globals.h"
 extern unsigned char g_ucAIModuleId;     /* 0x004A417C */
 extern unsigned char g_ucIPTModuleId;    /* 0x004A0CFC */
-extern unsigned char g_ucGliModuleId;    /* 0x004A3FD4 */
-extern unsigned char g_ucSndModuleId;    /* 0x004A22DC */
+#include "TMP/ErmTmp.h"
+#include "SND/SND_globals.h"
 unsigned char g_ucFONModuleId = 0xFF;   /* 0x0049F6AC */
 static SNA_tdstLoadListEntry SNA_gs_aLoadList[10] = {
     { &g_ucGameModuleId,          1 },  /* 0x4A2028 */
@@ -34,14 +34,14 @@ static SNA_tdstLoadListEntry SNA_gs_aLoadList[10] = {
     { &g_ucIPTModuleId,           0 },
     { &g_ucAIModuleId,            0 },
     { &g_ucFONModuleId,           0 },
-    { &g_ucGliModuleId,           0 },  /* 0x4A2068 */
+    { &g_ucTMPModuleId,           0 },  /* 0x4A2068 */
     { &g_ucSndModuleId,           0 },
 };
 #define SNA_C_pLoadList0        (&SNA_gs_aLoadList[0])
 #define SNA_C_pLoadList1        (&SNA_gs_aLoadList[3])
 #define SNA_C_pLoadList2        (&SNA_gs_aLoadList[8])
 
-#define SNA_p_vFreeAndNull(p)   GLI_PC_fn_vFree((void **)(p))
+#define SNA_p_vFreeAndNull(p)   TMP_fn_vFree((void **)(p))
 
 #include "GLI/Memory.h"
 
@@ -77,13 +77,13 @@ unsigned long  SNA_PC_g_a_ulTableKey[SNA_C_lMaxLoadedTables];     /* 0x00511760 
 unsigned char SNA_PC_g_a_ucRelocFlag[SNA_C_lRelocTableSize];    /* 0x005117E0 */
 int           SNA_PC_g_a_lRelocDelta[SNA_C_lRelocTableSize];    /* 0x005121E0 */
 
-#include "GLI/ErrGLI.h"
-
 SNA_PC_tdhFile SNA_g_hGptFile;   /* 0x005149BC */
 
 static const char SNA_C_szModeRb[] = "rb";   /* 0x0049F75C */
 
-extern void *__stdcall SND_fn_pGetBinEvent(unsigned long ulBinId);
+#include "SND/sndtype.h"
+#include "SND/snddef.h"
+#include "SND/sndldbin.h"
 
 /* 0x0044CD60 */
 void __cdecl SNA_PC_vOpenGptFile(char *_szPath)
@@ -289,7 +289,7 @@ int __cdecl SNA_fn_bReadAllMemoryBlocks(char *_szFile)
                                                      (int)p_stSlot->ulValue);
                                 }
 
-                                if (ucTargetModule == g_ucGliModuleId) {
+                                if (ucTargetModule == g_ucTMPModuleId) {
                                     *p_iPtr = 0;
                                 } else if (ucTargetModule != 0xFF) {
                                     *p_iPtr += SNA_PC_g_a_lRelocDelta[
@@ -676,9 +676,9 @@ L_body:
 
     SNA_fn_ulFRead(&ucCount, 1, 1, &stStream);
 
-    p_stHead              = (SNA_PC_tdstGptTable *)GLI_PC_fn_p_vAlloc(sizeof(SNA_PC_tdstGptTable));
+    p_stHead              = (SNA_PC_tdstGptTable *)TMP_fnp_vMalloc(sizeof(SNA_PC_tdstGptTable));
     p_stHead->ucNbRecords = ucCount;
-    d_stRecords = (SNA_PC_tdstGptRecord *)GLI_PC_fn_p_vAlloc((ucCount & 0xFFu) * sizeof(SNA_PC_tdstGptRecord));
+    d_stRecords = (SNA_PC_tdstGptRecord *)TMP_fnp_vMalloc((ucCount & 0xFFu) * sizeof(SNA_PC_tdstGptRecord));
     p_stHead->d_stRecord  = d_stRecords;
 
     SNA_fn_ulFRead(&SNA_g_ulGptHeaderScratch, 4, 1, &stStream);
@@ -699,7 +699,7 @@ L_body:
             if (ulPtrCount == 0) {
                 d_stSlots = NULL;
             } else {
-                d_stSlots = (SNA_PC_tdstRelocSlot *)GLI_PC_fn_p_vAlloc(ulPtrCount * sizeof(SNA_PC_tdstRelocSlot));
+                d_stSlots = (SNA_PC_tdstRelocSlot *)TMP_fnp_vMalloc(ulPtrCount * sizeof(SNA_PC_tdstRelocSlot));
                 SNA_fn_ulFRead(d_stSlots, ulPtrCount * sizeof(SNA_PC_tdstRelocSlot), 1, &stStream);
             }
             p_stRec   = &d_stRecords[ucIndex];

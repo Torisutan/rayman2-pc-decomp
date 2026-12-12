@@ -27,6 +27,8 @@ extern CPA_EXPORT unsigned char fn_bIsNextLevelNameValid(void);
 
 extern CPA_EXPORT long fn_lGetSubMapNumber(void);
 
+unsigned char GAM_fn_bIsSlotValid(short _wSlotdId);
+
 extern CPA_EXPORT void fn_vChangeViewPortPercent
 (
 	unsigned long	_ulMode,
@@ -73,6 +75,11 @@ extern CPA_EXPORT unsigned char fn_bIsEngineInPause(void);
 void GAM_PC_fn_vDeleteEngineFixViewport(void);
 /* 0x00405850 */
 void __cdecl GAM_PC_fn_vLoadGliDll(void);
+
+extern void *GAM_PC_g_pvGliLoadResume;   /* 0x00511414 */
+extern void *GAM_PC_g_pvGliLoadExit;     /* 0x00511334 */
+extern long GAM_PC_g_lSoundOnHD;         /* 0x004A6ADC */
+extern long GAM_PC_g_lComplete;          /* 0x004A6AE0 */
 
 #if defined(__cplusplus)
 }

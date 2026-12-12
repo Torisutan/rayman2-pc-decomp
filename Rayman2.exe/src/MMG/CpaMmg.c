@@ -9,6 +9,14 @@
 #include "ERM/CpaError.h"
 #include "MMG/PrivMmg.h"
 
+#if !defined(U64) && !defined(NITRO)
+
+#include <crtdbg.h>
+#define CPA_MALLOC(size)	GlobalAlloc(GMEM_FIXED,size)
+#define CPA_FREE(ptr)		GlobalFree(ptr)
+
+#endif
+
 #define C_SizeOfOverflowCheckKey            4
 
 #include "MMG/ErrMmg.h"
@@ -24,8 +32,8 @@
 #include "MMG/CpaMmg.h"
 #include "MMG/PrivMmg.h"
 
-/* 0x516148 */
-uint8_t MMG_g_ucActiveMode;
+#include "TMP/TmpMem.h"
+unsigned char TMP_g_ucMemoryBlock;
 uint8_t MMG_g_bAllocDisabled;
 CRITICAL_SECTION g_csMmg;   /* 0x50B0C0 */
 
@@ -35,7 +43,7 @@ CRITICAL_SECTION g_csMmg;   /* 0x50B0C0 */
 
 #define MMG_g_pHeapRouteTable (g_p_d_stCurrentModeInfo)
 
-/* 0x516148 */
+/* 0x004a3fd4 */
 typedef struct MMG_tdstPoolMeta {
     uintptr_t ulConfig;
     uintptr_t ulEnd;
@@ -64,7 +72,6 @@ typedef struct MMG_tdstPoolMeta {
 #include "MMG/MMG_alloc.h"
 #include "ERM/CpaError.h"
 #include "MMG/CpaMmg.h"
-#include "MMG/PrivMmg.h"
 
 void __cdecl Mmg_fn_vTestMallocIntegrityAt(void *p_vMemBlock)
 {
@@ -253,7 +260,7 @@ void Mmg_fn_vDeleteBlock (unsigned char ucBlockId, unsigned char ucModuleId, str
     (void)ucModuleId;
 
     CPA_FREE(p_stMyBlockInfo->p_cBeginBlock);
-    p_stMyBlockInfo->p_cBeginBlock = (char *)C_p_cBlockNotValidKey;
+    p_stMyBlockInfo->p_cBeginBlock = C_p_cBlockNotValidKey;
 }
 
 void *__cdecl fn_p_vDynAlloc(uint32_t ulSize, unsigned char ucChannel)

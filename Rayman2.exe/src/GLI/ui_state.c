@@ -1,7 +1,7 @@
 #include "GLI/ui_state.h"
 #include "GLI/GLI_globals.h"
 #include "GAM/GAM_PC_DrawLock.h"
-#include "TMP/TmpMem.h"
+#include "TMP/Tmp_Ext.h"
 #include "ERM/CpaError.h"
 #include "FIL/File.h"
 #include "GLD/GLD_Pub.h"

@@ -16,7 +16,7 @@
 #include "GEO/Element.h"
 #include "GLI/Material.h"
 
-extern void __cdecl fn_vGameFreeInHLM(void *p_vObject);
+#include "GAM/ZeMem.h"
 
 #define D_MSLight_StructureDefine
 #include "GAM/MSlight.h"
@@ -323,18 +323,28 @@ void __cdecl fn_vMSLightSetLight(void *h_MSLight, void *p_stLight)
 void fn_vMSLightSetLocalLight(MS_tdxHandleToMSLight h_MSLight,unsigned char bLocalLight) {
  h_MSLight->bLocalLight=bLocalLight;
 }
-unsigned char __cdecl fn_bMSLightGetLocalLight(void *h)                { return M_MSL(h)->bLocalLight; }      /* 0x00416220 */
+/* 0x00416220 */
+unsigned char fn_bMSLightGetLocalLight(MS_tdxHandleToMSLight h_MSLight) {
+ return(h_MSLight->bLocalLight);
+}
 /* 0x00416230 */
 void fn_vMSLightSetOnlyLocalLight(MS_tdxHandleToMSLight h_MSLight,unsigned char bOnlyLocalLight) {
  h_MSLight->bOnlyLocalLight=bOnlyLocalLight;
 }
-unsigned char __cdecl fn_bMSLightGetOnlyLocalLight(void *h)            { return M_MSL(h)->bOnlyLocalLight; }   /* 0x00416240 */
+/* 0x00416240 */
+unsigned char fn_bMSLightGetOnlyLocalLight(MS_tdxHandleToMSLight h_MSLight) {
+ return(h_MSLight->bOnlyLocalLight);
+}
 void __cdecl fn_vMSLightSetGiroPhare(void *h, unsigned char bOnOff, MTH_tdxReal xStep) /* 0x00416250 */
 {
     M_MSL(h)->bGiroPhare = bOnOff;
     M_MSL(h)->xStepGiro  = xStep;
 }
-unsigned char __cdecl fn_bMSLightGetGiroPhare(void *h)                 { return M_MSL(h)->bGiroPhare; }        /* 0x00416270 */
+/* 0x00416270 */
+unsigned char fn_bMSLightGetGiroPhare(MS_tdxHandleToMSLight h_MSLight)
+{
+ return(h_MSLight->bGiroPhare);
+}
 MTH_tdxReal   __cdecl fn_xMSLightGetGiroStep(void *h)                  { return M_MSL(h)->xStepGiro; }         /* 0x00416280 */
 void          __cdecl fn_vMSLightSetGiroAngle(void *h, MTH_tdxReal v)  { M_MSL(h)->xGiroAngle = v; }           /* 0x00416290 */
 MTH_tdxReal   __cdecl fn_xMSLightGetGiroAngle(void *h)                 { return M_MSL(h)->xGiroAngle; }        /* 0x004162A0 */
@@ -344,7 +354,11 @@ void __cdecl fn_vMSLightSetPulse(void *h, unsigned char bOnOff, MTH_tdxReal xSte
     M_MSL(h)->xStepPulse     = xStep;
     M_MSL(h)->xMaxRangePulse = xMaxRange;
 }
-unsigned char __cdecl fn_bMSLightGetPulse(void *h)                     { return M_MSL(h)->bPulsing; }          /* 0x004162D0 */
+/* 0x004162D0 */
+unsigned char fn_bMSLightGetPulse(MS_tdxHandleToMSLight h_MSLight)
+{
+ return(h_MSLight->bPulsing);
+}
 MTH_tdxReal   __cdecl fn_xMSLightGetPulseStep(void *h)                 { return M_MSL(h)->xStepPulse; }        /* 0x004162E0 */
 void          __cdecl fn_xMSLightSetPulseStep(void *h, MTH_tdxReal v)  { M_MSL(h)->xStepPulse = v; }           /* 0x004162F0 */
 MTH_tdxReal   __cdecl fn_xMSLightGetPulseMaxRange(void *h)             { return M_MSL(h)->xMaxRangePulse; }    /* 0x00416300 */

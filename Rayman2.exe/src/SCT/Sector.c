@@ -1,4 +1,5 @@
 #include "SCT/Sector.h"
+#include "GAM/GameEng.h"
 #include "GLI/watrplan.h"
 #include "POS/POS_types.h"
 #include "MTH/MTH3D.h"

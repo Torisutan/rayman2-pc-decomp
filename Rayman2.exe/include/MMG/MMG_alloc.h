@@ -6,7 +6,7 @@ extern "C" {
 
 #include <stdint.h>
 
-extern uint8_t MMG_g_ucActiveMode;
+/* 0x516148 */
 extern uint8_t MMG_g_bAllocDisabled;
 
 #ifdef WIN32
@@ -26,9 +26,6 @@ void  __cdecl Mmg_fn_v_SetModeAlloc(uint8_t ucModuleId, uint8_t ucNewMode, unsig
 
 void  __cdecl Mmg_fn_vWriteOverflowCheckKey(void *pDst);
 char  __cdecl Mmg_fn_b_cIsItEqualToOverflowCheckKey(const void *pGuard);
-
-#define Mmg_fn_p_vAlloc(ulSize)        fn_p_vGenAlloc((ulSize), 0)
-#define Mmg_fn_vFree(p_vMmgBlock)      fn_vGenFree((p_vMmgBlock), 0)
 
 void  __cdecl Mmg_fn_v_InitMmg(unsigned char ucModuleId,
                                unsigned char ucMaxBlocksNb,

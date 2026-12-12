@@ -58,7 +58,7 @@ unsigned char __cdecl fn_ucChangeComportIntell(
 }
 
 /* 0x004810C0 */
-unsigned char __cdecl fn_ucGetTreeNbParam(AI_tdstNodeInterpret *p_stTree)
+unsigned char __cdecl fn_ucGetTreeNbParam(tdstNodeInterpret *p_stTree)
 {
     unsigned char ucNbParam = 0;
     unsigned char ucDepth   = M_DepthInterpret(p_stTree - 1);

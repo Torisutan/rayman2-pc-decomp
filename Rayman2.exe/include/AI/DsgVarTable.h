@@ -4,8 +4,8 @@
 #include "AI/AI_types.h"
 #include "AI/EnumVar.h"
 
-typedef unsigned char (*tdp_fn_ucGetDsgVarFunctionPtr)(void *,unsigned char,struct AI_tdstGetSetParam_ *);
-typedef unsigned char (*tdp_fn_ucSetDsgVarFunctionPtr)(void *,unsigned char,struct AI_tdstGetSetParam_ *);
+typedef unsigned char (*tdp_fn_ucGetDsgVarFunctionPtr)(void *,unsigned char,struct tdstGetSetParam_ *);
+typedef unsigned char (*tdp_fn_ucSetDsgVarFunctionPtr)(void *,unsigned char,struct tdstGetSetParam_ *);
 
 typedef struct tdstDsgVarTypeTableEntry_
 {

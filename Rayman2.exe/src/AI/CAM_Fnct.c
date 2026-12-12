@@ -96,8 +96,8 @@ MTH3D_tdstVector *__cdecl CAM_fn_p_stGetAVectorParameter
 }
 
 /* 0x00488590 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetVectorParameter(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+tdstNodeInterpret *__cdecl CAM_fn_p_stGetVectorParameter(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
     HIE_tdstSuperObject        *hCamera;
     MS_tdxHandleToCineinfo      hCineInfo;
@@ -151,12 +151,12 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetVectorParameter(
 }
 
 /* 0x004886A0 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetRealParameter(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+tdstNodeInterpret *__cdecl CAM_fn_p_stGetRealParameter(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
     HIE_tdstSuperObject *hCamera;
     MS_tdxHandleToCineinfo hCineInfo;
-    AI_tdstNodeInterpret *p_stNext;
+    tdstNodeInterpret *p_stNext;
     long                 lCurrentValue;
     MTH_tdxReal         *p_xInitialValue = NULL;
     MTH_tdxReal         *p_xCurrentValue = NULL;
@@ -305,14 +305,14 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetRealParameter(
 }
 
 /* 0x004889C0 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetTargetedSuperObject(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+tdstNodeInterpret *__cdecl CAM_fn_p_stGetTargetedSuperObject(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
     enum tdeFuncId_      eFuncId = M_eFuncIdInterpret(p_stTree-1);
     HIE_tdstSuperObject *hCamera;
     MS_tdxHandleToCineinfo hCineInfo;
     HIE_tdstSuperObject *hSuperObjectTargeted;
-    AI_tdstNodeInterpret *p_stNext;
+    tdstNodeInterpret *p_stNext;
     long                 lCurrentValue;
 
     fn_vGetUltraOperatorPerso(
@@ -349,13 +349,13 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetTargetedSuperObject(
 }
 
 /* 0x00488A80 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetTypeOfViewport(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+tdstNodeInterpret *__cdecl CAM_fn_p_stGetTypeOfViewport(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
     enum tdeFuncId_      eFuncId = M_eFuncIdInterpret(p_stTree-1);
     HIE_tdstSuperObject *hCamera;
     MS_tdxHandleToCineinfo hCineInfo;
-    AI_tdstNodeInterpret *p_stNext;
+    tdstNodeInterpret *p_stNext;
     long                 lTypeOfViewport;
     long                 lCurrentValue;
 
@@ -391,8 +391,8 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetTypeOfViewport(
 extern char cNoDynChangeTheta;           /* 0x004E92FC */
 
 /* 0x00488B50 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetSectorCameraType(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+tdstNodeInterpret *__cdecl CAM_fn_p_stGetSectorCameraType(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
     enum tdeFuncId_      eFuncId = M_eFuncIdInterpret(p_stTree-1);
     HIE_tdstSuperObject *hCamera;
@@ -413,8 +413,8 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetSectorCameraType(
 }
 
 /* 0x00488BB0 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetCameraOfViewport(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+tdstNodeInterpret *__cdecl CAM_fn_p_stGetCameraOfViewport(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
     enum tdeFuncId_      eFuncId = M_eFuncIdInterpret(p_stTree-1);
 
@@ -439,8 +439,8 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetCameraOfViewport(
 }
 
 /* 0x00488CB0 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stComputeTargetWithTgtPerso(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+tdstNodeInterpret *__cdecl CAM_fn_p_stComputeTargetWithTgtPerso(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
     enum tdeFuncId_      eFuncId = M_eFuncIdInterpret(p_stTree-1);
     HIE_tdstSuperObject *hCamera;
@@ -479,8 +479,8 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stComputeTargetWithTgtPerso(
 #define AI_CAM_c_NoDynChangeTheta         cNoDynChangeTheta
 
 /* 0x00488DC0 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stComputeCurrentTarget(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+tdstNodeInterpret *__cdecl CAM_fn_p_stComputeCurrentTarget(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
     HIE_tdstSuperObject    *hCamera;
     MS_tdxHandleToCineinfo  hCineInfo;
@@ -502,8 +502,8 @@ AI_tdstNodeInterpret *__cdecl CAM_fn_p_stComputeCurrentTarget(
 }
 
 /* 0x00488E20 */
-AI_tdstNodeInterpret *__cdecl CAM_fn_p_stGetBestPos(
-    HIE_tdstSuperObject *p_SuperObjPerso, AI_tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+tdstNodeInterpret *__cdecl CAM_fn_p_stGetBestPos(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
     HIE_tdstSuperObject    *hCamera;
     struct tdstCineinfo_   *hCineinfo;

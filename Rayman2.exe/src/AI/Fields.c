@@ -28,33 +28,7 @@ void __cdecl fn_vSetFieldTypeComport(AI_tdstGetSetParam *p_stValue)
 
 #include "MTH/MTH3D.h"
 
-extern unsigned char __cdecl IPT_PC_fn_ucGetFieldPadGlobalVector(void *, AI_tdstGetSetParam *);    /* 0x0048D110 */
-extern unsigned char __cdecl IPT_PC_fn_ucSetFieldPadGlobalVector(void *, AI_tdstGetSetParam *);    /* 0x0048D140 */
-extern unsigned char __cdecl IPT_PC_fn_ucGetFieldPadHorizontalAxis(void *, AI_tdstGetSetParam *);  /* 0x0048D160 */
-extern unsigned char __cdecl IPT_PC_fn_ucSetFieldPadHorizontalAxis(void *, AI_tdstGetSetParam *);  /* 0x0048D180 */
-extern unsigned char __cdecl IPT_PC_fn_ucGetFieldPadVerticalAxis(void *, AI_tdstGetSetParam *);    /* 0x0048D1A0 */
-extern unsigned char __cdecl IPT_PC_fn_ucSetFieldPadVerticalAxis(void *, AI_tdstGetSetParam *);    /* 0x0048D1C0 */
-extern unsigned char __cdecl IPT_PC_fn_ucGetFieldPadAnalogForce(void *, AI_tdstGetSetParam *);     /* 0x0048D1E0 */
-extern unsigned char __cdecl IPT_PC_fn_ucSetFieldPadAnalogForce(void *, AI_tdstGetSetParam *);     /* 0x0048D200 */
-extern unsigned char __cdecl IPT_PC_fn_ucGetFieldPadTrueAnalogForce(void *, AI_tdstGetSetParam *); /* 0x0048D210 */
-extern unsigned char __cdecl IPT_PC_fn_ucSetFieldPadTrueAnalogForce(void *, AI_tdstGetSetParam *); /* 0x0048D230 */
-extern unsigned char __cdecl IPT_PC_fn_ucGetFieldPadRotationAngle(void *, AI_tdstGetSetParam *);   /* 0x0048D240 */
-extern unsigned char __cdecl IPT_PC_fn_ucSetFieldPadRotationAngle(void *, AI_tdstGetSetParam *);   /* 0x0048D260 */
-extern unsigned char __cdecl IPT_PC_fn_ucGetFieldPadSector(void *, AI_tdstGetSetParam *);          /* 0x0048D270 */
-extern unsigned char __cdecl IPT_PC_fn_ucSetFieldPadSector(void *, AI_tdstGetSetParam *);          /* 0x0048D290 */
-
-unsigned char __cdecl fn_ucGetFieldPosition(HIE_tdstSuperObject *hSuperObjPerso, AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char __cdecl fn_ucGetFieldAbsoluteAxisX(HIE_tdstSuperObject *hSuperObjPerso, AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char __cdecl fn_ucSetFieldDefaultFunction(void *p_stContext, AI_tdstGetSetParam *p_stValue);
-unsigned char __cdecl fn_ucSetFieldShadowScaleX(HIE_tdstSuperObject *hSuperObjPerso, AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char __cdecl fn_ucSetFieldShadowScaleY(HIE_tdstSuperObject *hSuperObjPerso, AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char __cdecl fn_ucGetFieldSpeed(HIE_tdstSuperObject *hSuperObjPerso, AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char __cdecl fn_ucGetFieldNormSpeed(HIE_tdstSuperObject *hSuperObjPerso, AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char __cdecl fn_ucGetFieldOrientation(HIE_tdstSuperObject *hSuperObjPerso, AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char __cdecl fn_ucGetFieldPrevComportIntell(void *p_stContext, AI_tdstGetSetParam *p_stValue);
-unsigned char __cdecl fn_ucGetFieldPrevComportReflex(void *p_stContext, AI_tdstGetSetParam *p_stValue);
-unsigned char __cdecl fn_ucGetFieldShadowScaleX(HIE_tdstSuperObject *hSuperObjPerso, AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char __cdecl fn_ucGetFieldShadowScaleY(HIE_tdstSuperObject *hSuperObjPerso, AI_tdstGetSetParam *p_stGetSetParam);
+#include "AI/ProtFild.h"
 
 /* 0x004A6598 */
 tdstFieldTableEntryA a_stFieldTableA[18] =
@@ -79,11 +53,6 @@ tdstFieldTableEntryA a_stFieldTableA[18] =
     { 0, IPT_PC_fn_ucGetFieldPadSector,          IPT_PC_fn_ucSetFieldPadSector },
 };
 
-void __cdecl fn_vGetFieldTypeFloat(AI_tdstGetSetParam *p_stValue);
-void __cdecl fn_vGetFieldTypeInteger(AI_tdstGetSetParam *p_stValue);
-void __cdecl fn_vSetFieldTypeInteger(AI_tdstGetSetParam *p_stValue);
-void __cdecl fn_vGetFieldTypeVector(AI_tdstGetSetParam *p_stValue);
-
 /* 0x004A6670 */
 tdstFieldTableEntryB a_stFieldTypeTable[5] =
 {
@@ -100,8 +69,8 @@ void __cdecl fn_vGetFieldTypeVector(AI_tdstGetSetParam *p_stValue)
 }
 
 /* 0x00455060 */
-unsigned char __cdecl fn_ucSetFieldDefaultFunction(void *p_stContext,
-                                                   AI_tdstGetSetParam *p_stValue)
+unsigned char __cdecl fn_ucSetFieldDefaultFunction(HIE_tdxHandleToSuperObject hSuperObjPerso,
+                                                   AI_tdstGetSetParam *p_stGetSetParam)
 {
     return 0;
 }
@@ -113,7 +82,7 @@ void __cdecl fn_vSetFieldTypeInteger(AI_tdstGetSetParam *p_stValue)
 }
 
 /* 0x00487C70 */
-unsigned char fn_ucSetFieldValue(enum tdeFieldId_ eFieldId, HIE_tdstSuperObject *hSuperObjPerso, struct AI_tdstGetSetParam_ *p_stGetSetParam)
+unsigned char fn_ucSetFieldValue(enum tdeFieldId_ eFieldId, HIE_tdstSuperObject *hSuperObjPerso, struct tdstGetSetParam_ *p_stGetSetParam)
 {
     unsigned long         eFieldType                 = fn_eGetFieldTypeIndex(eFieldId);
     tdp_fn_ucGetSetField  p_fn_cSetFieldFunction     = fn_p_fn_ucGetFieldSetFunctionPtr(eFieldId);
@@ -143,7 +112,7 @@ void __cdecl fn_vGetFieldTypeInteger(AI_tdstGetSetParam *p_stGetSetParam)
 }
 
 /* 0x00487CF0 */
-unsigned char fn_ucGetFieldValue(enum tdeFieldId_ eFieldId, HIE_tdstSuperObject *hSuperObjPerso, struct AI_tdstGetSetParam_ *p_stGetSetParam)
+unsigned char fn_ucGetFieldValue(enum tdeFieldId_ eFieldId, HIE_tdstSuperObject *hSuperObjPerso, struct tdstGetSetParam_ *p_stGetSetParam)
 {
     unsigned long         eFieldType                 = fn_eGetFieldTypeIndex(eFieldId);
     tdp_fn_ucGetSetField  p_fn_cGetFieldFunction     = fn_p_fn_ucGetFieldGetFunctionPtr(eFieldId);
@@ -193,23 +162,23 @@ tdp_fn_ucGetSetField __cdecl fn_p_fn_ucGetFieldSetFunctionPtr(unsigned long ulFi
 }
 
 /* 0x0048CE20 */
-unsigned char __cdecl fn_ucGetFieldPrevComportIntell(void *p_stContext,
+unsigned char __cdecl fn_ucGetFieldPrevComportIntell(HIE_tdxHandleToSuperObject hSuperObjPerso,
                                                      AI_tdstGetSetParam *p_stGetSetParam)
 {
     AI_tdstComport *p_stComport;
 
-    p_stComport = AI_M_GetPrevComport(AI_M_p_stGetIntelligence(AI_M_pstGetMindOfBrain(M_GetMSHandle((HIE_tdstSuperObject *)p_stContext, Brain))));
+    p_stComport = AI_M_GetPrevComport(AI_M_p_stGetIntelligence(M_pstGetMindOfBrain(M_GetMSHandle(hSuperObjPerso, Brain))));
     M_Full_GetSetParam_pComport(p_stGetSetParam, p_stComport);
     return(C_VALID_GET);
 }
 
 /* 0x0048CE50 */
-unsigned char __cdecl fn_ucGetFieldPrevComportReflex(void *p_stContext,
+unsigned char __cdecl fn_ucGetFieldPrevComportReflex(HIE_tdxHandleToSuperObject hSuperObjPerso,
                                                      AI_tdstGetSetParam *p_stGetSetParam)
 {
     AI_tdstComport *p_stComport;
 
-    p_stComport = AI_M_GetPrevComport(AI_M_p_stGetReflex(AI_M_pstGetMindOfBrain(M_GetMSHandle((HIE_tdstSuperObject *)p_stContext, Brain))));
+    p_stComport = AI_M_GetPrevComport(AI_M_p_stGetReflex(M_pstGetMindOfBrain(M_GetMSHandle(hSuperObjPerso, Brain))));
     M_Full_GetSetParam_pComport(p_stGetSetParam, p_stComport);
     return(C_VALID_GET);
 }

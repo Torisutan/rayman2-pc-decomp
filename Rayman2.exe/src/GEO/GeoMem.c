@@ -4,9 +4,6 @@
 #include "MMG/MMG_alloc.h"
 #include "MMG/CpaMmg.h"
 
-#define E_ucGEOMaxBlocksNb          5
-#define E_uwGEOUnAvailableChannel   2
-
 #include "GLI/Init_Gli.h"
 #include "GLI/misc_trivial.h"
 
