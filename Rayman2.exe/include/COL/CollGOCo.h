@@ -34,8 +34,6 @@
 #define COL_C_xNoEntity         99
 #endif
 
-typedef MTH3D_tdstVector COL_tda8st8VerticesBox[COL_C_xNbVerticesPerBox];
-
 typedef struct COL_tdstCollisionCase_
 {
     MTH_tdxReal      xCollisionTime;

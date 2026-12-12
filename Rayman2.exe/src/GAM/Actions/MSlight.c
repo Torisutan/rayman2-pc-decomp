@@ -634,7 +634,7 @@ void __cdecl fn_vMSLightSetRLIParameter(void *hMSLight, long lNbRLI, long lIndex
 }
 
 /* 0x00416DB0 */
-void *__cdecl HIE_fn_hGetSuperObjectLight(HIE_tdstSuperObject *_hSprObj)
+struct GLI_tdstLight_ *HIE_fn_hGetSuperObjectLight(HIE_tdstSuperObject *_hSprObj)
 {
     if (_hSprObj->ulTypeOfLinkedObject == HIE_C_ulActor)
     {

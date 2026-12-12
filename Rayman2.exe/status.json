@@ -9202,7 +9202,7 @@
 "name": "MEC_fn_vDeleteOnGroundBackFace",
 "src": "src/MEC/MECTools.c",
 "len": 430,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x004372F0",
@@ -9370,7 +9370,7 @@
 "name": "MEC_fn_vGroundGuess",
 "src": "src/MEC/MECBhv.c",
 "len": 401,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0043D440",
@@ -9566,7 +9566,7 @@
 "name": "MEC_fn_vEdgeAnalysis",
 "src": "src/MEC/MECCol.c",
 "len": 1707,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004405D0",
@@ -10826,7 +10826,7 @@
 "name": "SAI_fn_bInsertAnElementInList",
 "src": "src/SAI/SAI_Priv.c",
 "len": 696,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0044A500",
@@ -21654,7 +21654,7 @@
 "addr": "0x0048EE70",
 "name": "INT_fn_bDetectIntersectSegmentWithFaceOfGeometricObject",
 "src": "src/INT/IntersGO.c",
-"len": 1344,
+"len": 1343,
 "verdict": "MISMATCH"
 },
 {
@@ -21788,7 +21788,7 @@
 "name": "INT_fn_bIntersectSegmentWithTriangle2",
 "src": "src/INT/Inters.c",
 "len": 327,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004914D0",

@@ -778,10 +778,7 @@ ACP_tdxBool INT_fn_bGetInclusionPointInGeometricObject ( MTH3D_tdstVector *p_stP
   return FALSE;
 }
 
-void COL_fn_vMinMaxBox2VerticesBox ( COL_tda8st8VerticesBox a8_stBoxDest,
-                                     MTH3D_tdstVector *p_stMinPoint,
-                                     MTH3D_tdstVector *p_stMaxPoint );
-
+/* 0x00492430 */
 ACP_tdxBool INT_fn_bDetectIntersectGeomObjWithGeomObj ( GEO_tdstGeometricObject *p_stGeomObj1,
                                                         POS_tdstCompletePosition *_p_stMatrix1,
                                                         GEO_tdstGeometricObject *p_stGeomObj2,

@@ -677,8 +677,7 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
     GLI_vSetGlobalAlpha( fGlobalAlphaTemp );
 }
 
-/* 0x00416DB0 */
-extern void *__cdecl HIE_fn_hGetSuperObjectLight(HIE_tdstSuperObject *_hSprObj);
+#include "GAM/MSlight.h"
 #include "GLI/light.h"
 
 #pragma optimize("y", off)

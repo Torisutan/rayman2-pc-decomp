@@ -53,8 +53,7 @@
 
 
 
-/* 0x00403290 */
-void __cdecl AI_fn_vMemoryLogFile(void *p_vPointer, unsigned char ucAction, char *szFile, unsigned long ulLine);
+#include "AI/AI_Proto.h"
 
 
 /* 0x0044a000 */

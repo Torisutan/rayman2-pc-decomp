@@ -1,6 +1,7 @@
 #pragma once
 
 #include "GEO/GEO_types.h"
+#include "cpa_expt.h"
 
 #define COL_C_xXMinYMinZMin 0
 #define COL_C_xXMinYMinZMax 1
@@ -54,6 +55,12 @@
 
 #define COL_C_xNbEdgesPerBox 12
 
+typedef MTH3D_tdstVector COL_tda8st8VerticesBox[COL_C_xNbVerticesPerBox];
+
 extern MTH3D_tdstVector COL_g_a6_stBoxSidesNormal[COL_C_xNbSidesPerBox];
+
+extern CPA_EXPORT void COL_fn_vMinMaxBox2VerticesBox ( COL_tda8st8VerticesBox a8_stBoxDest,
+                                     MTH3D_tdstVector *p_stMinPoint,
+                                     MTH3D_tdstVector *p_stMaxPoint );
 
 extern GEO_tdstDoubledIndex COL_g_a12_stBoxEdges[COL_C_xNbEdgesPerBox]; /* 0x004A6880 */

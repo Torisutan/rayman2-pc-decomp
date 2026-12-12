@@ -48,5 +48,8 @@ extern CPA_EXPORT unsigned char fn_bMSLightGetLocalLight(MS_tdxHandleToMSLight h
 extern CPA_EXPORT void fn_vMSLightSetLocalLight(MS_tdxHandleToMSLight h_MSLight,unsigned char ucLocalLight);
 extern CPA_EXPORT unsigned char fn_bMSLightGetOnlyLocalLight(MS_tdxHandleToMSLight h_MSLight);
 extern CPA_EXPORT void fn_vMSLightSetOnlyLocalLight(MS_tdxHandleToMSLight h_MSLight,unsigned char ucOnlyLocalLight);
+/* 0x00416DB0 */
+struct HIE_tdstSuperObject_;
+extern CPA_EXPORT struct GLI_tdstLight_ *HIE_fn_hGetSuperObjectLight(struct HIE_tdstSuperObject_ *p_SuperObjPerso);
 
 #endif
