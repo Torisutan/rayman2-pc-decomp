@@ -49,9 +49,7 @@ unsigned long __cdecl fn_ulLightSizeOf(void);
 
 #include "SCT/SectExt.h"
 
-/* 0x00426FC0 */
-extern void __cdecl GLI_xSendObjectToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt, void *p_stObj,
-                                              void *p_stLight, long lDrawModeMask); /* 0x0042A8C0 */
+#include "GLI/Object.h"
 
 static unsigned char g_bShowLight;   /* 0x004A7090 */
 

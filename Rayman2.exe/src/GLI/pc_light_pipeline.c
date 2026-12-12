@@ -755,10 +755,7 @@ void __cdecl GLI_vSendObjectToParallelLightOtherType(struct GLI_tdstLight_ *p_st
 
 /* 0x00503C20 */
 extern unsigned char GLI_PC_g_aucActiveLightForChar[300];
-/* 0x004239F0 */
-extern void __cdecl GLI_vFogWaterPlaneEffect(GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals,
-                                                            long lFirstVertex,
-                                                            long lNbVertices);
+#include "GLI/watrplan.h"
 
 void __cdecl GLI_vSendObjectToLights(struct GLI_tdstLight_ **p_pstLights, GEO_tdstGeometricObject *p_stVtxBlk,
                                      float *p_xOut, void *p_vUnused,

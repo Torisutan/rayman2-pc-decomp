@@ -33,8 +33,8 @@ void __cdecl GLI_PC_fn_vSendTriangleElement(
 /* 0x0042A8C0 */
 void __cdecl GLI_xSendObjectToViewport(
     GLD_tdstViewportAttributes        *p_stVpt,
-    void                              *p_stObj,
-    void                              *p_stLight,
+    struct GEO_tdstGeometricObject_   *p_stObj,
+    struct GLI_tdstLight_             *p_stLight,
     long                               lDrawModeMask)
 {
     struct GLI_tdstLight_ stAmbientLight;
@@ -706,8 +706,8 @@ typedef int Object_GLI_PC_vProjectVerticesToScreen_knob0,
 	Object_GLI_PC_vProjectVerticesToScreen_knob11;
 
 unsigned short __cdecl GLI_vAdjustCameraToMirror(struct GEO_tdstGeometricObject_ *p_stObj,
-                                                        unsigned long *p_stMatA,
-                                                        unsigned long *p_stMatB,
+                                                        POS_tdstCompletePosition *p_stMatA,
+                                                        POS_tdstCompletePosition *p_stMatB,
                                                         GLI_tdstCamera *p_stCam,
                                                         GLD_tdstViewportAttributes *p_stRect,
                                                         unsigned long ulFlags)
@@ -764,8 +764,8 @@ unsigned short __cdecl GLI_vAdjustCameraToMirror(struct GEO_tdstGeometricObject_
     } while (iVar9 != 0);
     POS_fn_vSetIdentityMatrix((POS_tdstCompletePosition *)aulMat);
     POS_fn_vMulMatrixMatrix((POS_tdstCompletePosition *)aulMat,
-                            (POS_tdstCompletePosition *)p_stMatB,
-                            (POS_tdstCompletePosition *)p_stMatA);
+                            p_stMatB,
+                            p_stMatA);
     GLI_PC_vTransformPointsByObject(4, afPtCam, afPtXf, aulMat);
 
     fZMin = p_stCam->xFar;

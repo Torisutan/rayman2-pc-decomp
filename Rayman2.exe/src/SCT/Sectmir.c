@@ -14,9 +14,7 @@ extern void  __cdecl GLI_vSetTextureDontAcceptFog(void);
 #include "GLI/GLD.h"
 #include "GLI/Camera.h"
 #include "GLI/AdjustCamera.h"
-extern unsigned short __cdecl GLI_vAdjustCameraToMirror(void *p_stObj, POS_tdstCompletePosition *p_stMatA,
-                                                               POS_tdstCompletePosition *p_stMatB, void *p_stCam,
-                                                               void *p_stRect, unsigned long ulFlags);
+#include "GLI/Object.h"
 #include "POS/POS_types.h"
 #include "AGO/AGO.h"
 #include "SPO/HieMtStk.h"

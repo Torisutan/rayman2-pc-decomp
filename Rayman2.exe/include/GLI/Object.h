@@ -7,6 +7,23 @@
 #include "GLI/GLI_Defn.h"
 #include "GEO/GEO_types.h"
 
+/* 0x0042A8C0 */
+struct GLI_tdstLight_;
+void __cdecl
+GLI_xSendObjectToViewport ( struct GLD_tdstViewportAttributes_ *p_stVpt ,
+                            struct GEO_tdstGeometricObject_ *p_stObj ,
+                            struct GLI_tdstLight_ *p_stLight ,
+                            long lDrawModeMask);
+
+struct GLI_tdstCamera_;
+unsigned short __cdecl GLI_vAdjustCameraToMirror(
+                            struct GEO_tdstGeometricObject_ *hHandleOfGometricMirror,
+                            POS_tdstCompletePosition *hGlobalMatrixOfMirror,
+                            POS_tdstCompletePosition *hGlobalMatrixOfCamera,
+                            struct GLI_tdstCamera_ *pstCamera,
+                            GLD_tdstViewportAttributes *p_stVpt,
+                            unsigned long lDrawModeMask);
+
 /* 0x0042A980 */
 void
     GLI_xSetRLIForNextObjectToDraw ( ISI_tdstColor *p_ListOfRLI,GEO_tdstGeometricObject *p_stObj);
