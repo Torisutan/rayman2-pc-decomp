@@ -1656,7 +1656,7 @@
 "name": "fn_vTreatDynamicHierarchy",
 "src": "src/GAM/GameEng.c",
 "len": 585,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040AA10",
@@ -2027,7 +2027,7 @@
 "name": "fn_bIsThisZdeInClashWithCharacterZdeOfTypes",
 "src": "src/GAM/ZdxStuff.c",
 "len": 743,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040D290",
@@ -2076,7 +2076,7 @@
 "name": "fn_bIsCharacterTWODetectedByCharacterOne",
 "src": "src/GAM/ZdxStuff.c",
 "len": 352,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040D940",
@@ -2314,7 +2314,7 @@
 "name": "PLA_fn_vSetCurrFrame",
 "src": "src/GAM/PlayAnim/PlayAnim.c",
 "len": 277,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040FE50",
@@ -7759,7 +7759,7 @@
 "addr": "0x0042B480",
 "name": "GLI_PC_fn_vBlendScanlineRGB",
 "src": "src/GLI/DevVpt.c",
-"len": 546,
+"len": 548,
 "verdict": "MISMATCH"
 },
 {
@@ -8894,7 +8894,7 @@
 "name": "DNM_fn_vDynamicsCameraPositionParsing",
 "src": "src/MEC/DNMCame.c",
 "len": 451,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00433CD0",
@@ -9202,7 +9202,7 @@
 "name": "MEC_fn_vDeleteOnGroundBackFace",
 "src": "src/MEC/MECTools.c",
 "len": 430,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004372F0",
@@ -9454,7 +9454,7 @@
 "name": "MEC_fn_vAddTiltSpeed",
 "src": "src/MEC/MECOpt.c",
 "len": 431,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0043E250",
@@ -9566,7 +9566,7 @@
 "name": "MEC_fn_vEdgeAnalysis",
 "src": "src/MEC/MECCol.c",
 "len": 1707,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004405D0",
@@ -9601,7 +9601,7 @@
 "name": "MTH_p_stRotationMulVector",
 "src": "src/MEC/DNMCame.c",
 "len": 331,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00440AE0",
@@ -10944,7 +10944,7 @@
 "addr": "0x0044AF30",
 "name": "SCT_fn_lSendSectorToViewportStatic",
 "src": "src/SCT/Sectdraw.c",
-"len": 640,
+"len": 638,
 "verdict": "MISMATCH"
 },
 {
@@ -14284,7 +14284,7 @@
 "name": "SND_pc_fn_vCopyParamWithVolumeLines",
 "src": "src/SND/sndplay.c",
 "len": 159,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00457840",
@@ -15054,7 +15054,7 @@
 "name": "SND_fn_bSetParamSwitch",
 "src": "src/SND/sndswtch.c",
 "len": 312,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045A830",
@@ -16033,7 +16033,7 @@
 "addr": "0x004600C0",
 "name": "AGO_vCreatePart",
 "src": "src/AGO/AGO.c",
-"len": 959,
+"len": 945,
 "verdict": "MISMATCH"
 },
 {
@@ -20073,7 +20073,7 @@
 "name": "CAM_fn_vComputeSpeed",
 "src": "src/AI/CAM_Base.c",
 "len": 1580,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00485180",

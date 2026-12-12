@@ -3,7 +3,7 @@
 #include "SND/sndres.h"
 #include "SND/sndparam_pc.h"
 
-long __cdecl SND_fn_lGetSwitchIndice(long objecttype, long objectid, tduRefRes uRes);
+#include "SND/sndswtch.h"
 
 SndBool SND_fn_bIsResourceSwitch(tduRefRes res);
 

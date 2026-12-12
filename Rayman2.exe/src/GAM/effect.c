@@ -7,9 +7,6 @@
 #include "GAM/MSPrtSrc.h"
 #include "GAM/Actions/SectInfo.h"
 
-/* 0x0042DE30 */
-extern void *__cdecl fn_hMSPrtSrcGetWaterStreakGenerator(void *h_MSPrtSrc);
-
 extern ACP_tdxBool __cdecl fn_bIsCharacterCrossingASurfaceOfWater(HIE_tdstSuperObject *_hCharacter, MTH3D_tdstVector *_p_stVector);
 /* 0x0040C3F0 */
 void __cdecl fn_vGenerateFoamInStreak(tdstWaterStreakEffect *_hWaterStreak, long _lElapsedTime, MTH3D_tdstVector *_p_stPosition);

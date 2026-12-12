@@ -23,6 +23,9 @@ typedef struct tdstAChannel_ *CHN_tdxHandleToChannel;
 
 typedef struct tdstMorphChannelList_ *CHN_tdxHandleToMorphElement;
 
+typedef struct tdstWaterStreakEffect_ * GAM_tdxHandleToWaterStreakEffect;
+typedef struct tdstBubbleEffect_ * GAM_tdxHandleToBubbleEffect;
+
 typedef struct tdstFootPath_ *GAM_tdxHandleToFootPathEffect;
 
 typedef struct tdstViewportManagement_	*tdxHandleToViewportManagement;

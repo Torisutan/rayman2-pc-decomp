@@ -18,5 +18,7 @@ SndBool SND_fn_bLoadResBinarySwitchOld(tdstBlockResourceDisk *disk,tdstBlockReso
 SndReal SND_CALL SND_fn_rGetPosSwitch(long voice);
 
 tduRefRes SND_fn_tduGetLowestResourceSwitch(tduRefRes uHighRes,SoundParam* par,SndBool eval);
+/* 0x004537E0 */
+long SND_fn_lGetSwitchIndice(long objecttype,long objectid,tduRefRes uRes);
 
 #endif

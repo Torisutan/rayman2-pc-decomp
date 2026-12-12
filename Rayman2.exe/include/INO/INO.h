@@ -81,13 +81,6 @@ typedef struct INO_PC_tdstMouseState_
     float           fAxis;
 } INO_PC_tdstMouseState;
 
-short __cdecl INO_fn_wInit(HINSTANCE hInstance, HWND hWindow);            /* 0x00494CF0 */
-INO_tdhDevice __cdecl INO_fn_hCreateDevice(unsigned short uwType, short wHistoricSize); /* 0x00494D90 */
-short __cdecl INO_fn_wReleaseDevice(INO_tdhDevice hDevice);              /* 0x00494F90 */
-short __cdecl INO_fn_wIsHandleValid(INO_tdhDevice hDev);                 /* 0x00495030 */
-short __cdecl INO_fn_wReadAllDevices(unsigned short uwType, short wMode);/* 0x00495080 */
-short __cdecl INO_fn_wActivateDevice(INO_tdhDevice hDev);               /* 0x004950F0 */
-short __cdecl INO_fn_wGetNbDevices(unsigned short uwType);              /* 0x004955B0 */
 short __cdecl INO_fn_wReadKeyboard(INO_tdstDevice *hDevice);            /* 0x00496590 */
 
 short __cdecl INO_PC_bInitDirectInput(HINSTANCE hInstance, HWND hWindow);
