@@ -3,6 +3,7 @@
 #include "PRT/PointPrt.h"
 #include "PRT/SegmtPrt.h"
 #include "PRT/SprtPrt.h"
+#include "PRT/PrtMeca.h"
 
 void PRT_fn_vSourceGenerateParticle
 	(

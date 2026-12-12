@@ -32,6 +32,11 @@ void __cdecl fn_vMSLightSetRLIParameter(void *hMSLight, long lNbRLI, long lIndex
 
 #include "cpa_expt.h"
 #include "SCT/Sector.h"
+/* 0x00416020 */
+extern CPA_EXPORT unsigned char fn_ucMSLightGetOnOff(MS_tdxHandleToMSLight h_MSLight);
+/* 0x00407AA0 */
+struct GLI_tdstLight_;
+extern CPA_EXPORT struct GLI_tdstLight_ *fn_p_stMSLightGetLight(MS_tdxHandleToMSLight h_MSLight);
 /* 0x00416270 */
 extern CPA_EXPORT unsigned char fn_bMSLightGetGiroPhare(MS_tdxHandleToMSLight h_MSLight);
 extern CPA_EXPORT unsigned char fn_bMSLightGetPulse(MS_tdxHandleToMSLight h_MSLight);

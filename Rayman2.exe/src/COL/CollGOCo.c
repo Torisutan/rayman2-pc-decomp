@@ -14,10 +14,6 @@
 #define COL_M_hGetMechanicsMaterial(_hGameMat) \
     GMT_fn_hGetMechanicsMaterial((GMT_tdxHandleToGameMaterial)(_hGameMat))
 
-extern void __cdecl COL_fn_vNewStaticCollisionForCharacter(void *_hCharacter, void *_hSector,
-                                                           POS_tdstCompletePosition *_p_stStartMatrix,
-                                                           POS_tdstCompletePosition *_p_stEndMatrix);
-
 #define COL_PC_C_ucTypeZdm        1u
 #define COL_PC_C_wMobileObject    1
 

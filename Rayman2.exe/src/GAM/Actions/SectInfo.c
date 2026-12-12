@@ -15,7 +15,6 @@ HIE_tdstSuperObject *g_hCharacterLauchingSoundEvents;
 
 #include "GAM/GameEng.h"
 #include "SPO/HieExt.h"
-void *fn_p_stMSLightGetLight(void *h_MSLight);
 ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
 
 void __cdecl SECT_fn_vSetCharacterPointerInCharacterList(

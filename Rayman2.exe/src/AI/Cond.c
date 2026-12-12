@@ -769,7 +769,6 @@ tdstNodeInterpret *__cdecl fn_p_stMiscCondition(
 }
 
 #include "GAM/MSlight.h"
-extern unsigned char __cdecl fn_ucMSLightGetOnOff(void *h_MSLight);
 
 #include "GAM/Actions/SectInfo.h"
 

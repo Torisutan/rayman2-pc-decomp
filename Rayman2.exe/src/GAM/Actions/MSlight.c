@@ -54,9 +54,9 @@ unsigned long __cdecl fn_ulLightSizeOf(void);
 static unsigned char g_bShowLight;   /* 0x004A7090 */
 
 /* 0x00407AA0 */
-void *__cdecl fn_p_stMSLightGetLight(void *h_MSLight)
+struct GLI_tdstLight_ *fn_p_stMSLightGetLight(MS_tdxHandleToMSLight h_MSLight)
 {
-    return M_MSL(h_MSLight)->p_stLight;
+    return(h_MSLight->p_stLight);
 }
 
 /* 0x004159A0 */
@@ -252,7 +252,7 @@ void fn_vMSLightSetLightNodeInSector(MS_tdxHandleToMSLight _hMSLight,SECT_tdxHan
    _hMSLight->hLightInSector = _hLightNode;
 }
 void __cdecl fn_vMSLightSetTypeOfLight(void *h, long lTypeOfLight)     { GLI_vSetLightType(fn_p_stMSLightGetLight(h), lTypeOfLight); }  /* 0x00416000 */
-unsigned char __cdecl fn_ucMSLightGetOnOff(void *h)                                                                                /* 0x00416020 */
+unsigned char fn_ucMSLightGetOnOff(MS_tdxHandleToMSLight h)                                                                         /* 0x00416020 */
 {
     /* 0x416020 */
     GLI_xGetLightState(fn_p_stMSLightGetLight(h), (long *)(void *)&h);

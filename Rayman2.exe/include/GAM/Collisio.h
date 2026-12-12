@@ -20,6 +20,11 @@ extern CPA_EXPORT long COL_lHaveITakeSThgIntoTheMug (DNM_tdstMecObstacle        
 	                                                 POS_tdstCompletePosition * _p_stStartPosition,
 	                                                 POS_tdstCompletePosition * _p_stEndPosition);
 
+extern CPA_EXPORT void COL_fn_vNewStaticCollisionForCharacter (HIE_tdxHandleToSuperObject _hCharacter,
+                                                               HIE_tdxHandleToSuperObject _hSector,
+                                                               POS_tdstCompletePosition * _p_stStartMatrix,
+                                                               POS_tdstCompletePosition * _p_stEndMatrix);
+
 #if defined(__cplusplus)
 }
 #endif

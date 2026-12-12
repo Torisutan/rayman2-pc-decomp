@@ -51,9 +51,7 @@ unsigned char __cdecl fn_bIsGeneratorPointInCorrectEnvironment(void *hActiveSect
     return 0;
 }
 
-/* 0x004467E0 */
-extern void __cdecl PRT_fn_vSourceGenerateParticle(void *_p_stParticlesSystem, void *_p_stParticlesSource,
-                                                   POS_tdstCompletePosition *_p_stSourceMatrix, MTH_tdxReal _xTimeT);
+#include "PRT/PrtMeca.h"
 void __cdecl fn_vMSPrtSrcUpdateLinkedEnvironment(HIE_tdstSuperObject *hCharacter, MS_tdxHandleToMSPrtSrc h_MSPrtSrc);
 
 /* 0x00414680 */
