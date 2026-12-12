@@ -1677,7 +1677,7 @@
 "name": "fn_vSendBackGroundColor",
 "src": "src/GAM/GameEng.c",
 "len": 151,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040ADA0",
@@ -5225,7 +5225,7 @@
 "addr": "0x0041A610",
 "name": "fn_vUpdateFrameMatrix",
 "src": "src/GAM/PlayAnim/a3x_intn.c",
-"len": 485,
+"len": 503,
 "verdict": "MISMATCH"
 },
 {
@@ -10027,7 +10027,7 @@
 "addr": "0x004435E0",
 "name": "MOR_fn_xPrepareMorph",
 "src": "src/MOR/u_morph.c",
-"len": 645,
+"len": 637,
 "verdict": "MISMATCH"
 },
 {
@@ -17679,14 +17679,14 @@
 "name": "CAM_fn_vComputeProjection",
 "src": "src/AI/CAM_Tool.c",
 "len": 154,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00473790",
 "name": "CAM_fn_xComputeRotation",
 "src": "src/AI/CAM_Tool.c",
 "len": 563,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x004739D0",

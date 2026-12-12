@@ -60,6 +60,8 @@ void __cdecl fn_vPutMorphElementInChannel(CHN_tdxHandleToMorphList hMorphList, u
 void __cdecl fn_vRemoveChannelFromMorphList(CHN_tdxHandleToMorphList hMorphList, unsigned short uwChannel);
 /* 0x00419690 */
 void __cdecl fn_vFreeMorphList(CHN_tdxHandleToMorphList *p_hMorphList);
+/* 0x00419940 */
+void *fn_hGetMorphedObjectInChannel (CHN_tdxHandleToMorphList hMorphList,unsigned short uwChannel);
 
 #ifdef __cplusplus
 }

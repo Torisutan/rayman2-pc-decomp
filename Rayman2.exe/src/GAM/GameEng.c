@@ -483,8 +483,7 @@ __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void *hHandle,
 
 #include "SHW/ShwFunct.h"
 
-/* 0x0040AD00 */
-extern unsigned short __cdecl fn_hGetGLDDevice(int);
+#include "GAM/GAM_pc.h"
 void __cdecl fn_vSendBackGroundColor(HIE_tdstSuperObject *hSprObjSector)
 {
 	ACP_tdxIndex							xI;
@@ -515,8 +514,7 @@ void __cdecl fn_vSendBackGroundColor(HIE_tdstSuperObject *hSprObjSector)
 	}
 }
 
-/* 0x00429F70 */
-unsigned char __cdecl fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt);
+#include "GLI/Object.h"
 
 extern void __cdecl GLI_fn_vDisplayMenuBackground(void *pvParam);
 

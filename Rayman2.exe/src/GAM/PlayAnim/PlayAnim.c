@@ -26,8 +26,6 @@
 /* 0x0040DFB0 */
 tdstMorphData *__cdecl GAM_fn_p_stGetMorphData(tdstAnim3d *_p_stAnim, unsigned long _ulChannelNumber, unsigned short _uwFrameNumber);
 
-void *__cdecl fn_hGetMorphedObjectInChannel(void *, unsigned short);
-
 /* 0x00419BD0 */
 void __cdecl fn_v_InterpolBetweenKeys(tdstKeyFrame *, tdstKeyFrame *, tdstChannel *, void *, unsigned short, float);
 

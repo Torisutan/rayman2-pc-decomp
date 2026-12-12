@@ -24,6 +24,9 @@ unsigned short __cdecl GLI_vAdjustCameraToMirror(
                             GLD_tdstViewportAttributes *p_stVpt,
                             unsigned long lDrawModeMask);
 
+/* 0x00429F70 */
+unsigned char __cdecl fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt);
+
 /* 0x0042A980 */
 void
     GLI_xSetRLIForNextObjectToDraw ( ISI_tdstColor *p_ListOfRLI,GEO_tdstGeometricObject *p_stObj);

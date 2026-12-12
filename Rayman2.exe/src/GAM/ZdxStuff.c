@@ -302,8 +302,6 @@ ACP_tdxHandleOfObject fn_hGetGeometricZdxOfTypeAtIndex(
    LST2_M_StaticGetElementNumber(&p_stZdxList->hGeoZdxList,p_stGeoZdxList,uwIndex,uwI);
    return(p_stGeoZdxList->hGeoObj);
 }
-/* 0x004194C0 */
-extern ACP_tdxBool __cdecl fn_bObjectTableHasZde(tdxHandleToObjectsTablesList _hObjectTableList);
 
 typedef int ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob0,
 	ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob1,
