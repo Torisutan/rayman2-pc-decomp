@@ -6,6 +6,7 @@
 #include "GLI/GLI_globals.h"
 
 #include "INT/IntersGO.h"
+#include "PIC/Picking.h"
 
 typedef int BOOL;
 

@@ -5,8 +5,6 @@
 
 #include "GAM/PlayAnim/Interpol/a3x_int.h"
 
-void fn_v_RotDiaInvRot(tdxMatrix33 p_fDst, tdxMatrix33 p_fMat, tdxVector3 p_fVect);
-
 extern short GAM_PC_a_wSinTable[8192];
 
 static const unsigned long A3X_xInterpParamScale_bits = 0x39000000u;

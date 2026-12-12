@@ -679,7 +679,6 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
 
 /* 0x00416DB0 */
 extern void *__cdecl HIE_fn_hGetSuperObjectLight(HIE_tdstSuperObject *_hSprObj);
-extern void __cdecl GLI_xSetViewportLightsOnOff(unsigned char bOnOff);
 #include "GLI/light.h"
 
 #pragma optimize("y", off)
@@ -813,10 +812,6 @@ void HIE_vSetCharactereRLI ( unsigned char ucNbRLI, unsigned char ucIndex1, unsi
     HIE_g_ucMirrorIdx  = (unsigned char)(ucIndex2 - 1);
     HIE_g_xMirrorBlend = xPercent;
 }
-
-/* 0x00426A80 */
-extern unsigned char __cdecl GLI_bDoesLightAffectBV(struct GLI_tdstLight_ *p_stLight,
-                                                    MTH3D_tdstVector *p_stCenter, float xRadius);
 
 #pragma optimize("y", off)
 

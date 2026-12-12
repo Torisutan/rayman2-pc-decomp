@@ -47,11 +47,7 @@ unsigned long __cdecl fn_ulLightSizeOf(void);
 
 #include "GEO/color.h"
 
-extern void __cdecl GLI_xCreateLight(struct GLI_tdstLight_ **p_hLight, long lTypeOfLight);   /* 0x426C00 */
-
 #include "SCT/SectExt.h"
-
-extern void __cdecl GLI_vCopyLight(void *p_stLightDst, void *p_stLightSrc);   /* 0x426D80 */
 
 /* 0x00426FC0 */
 extern void __cdecl GLI_xSendObjectToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt, void *p_stObj,

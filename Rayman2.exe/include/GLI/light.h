@@ -80,5 +80,12 @@ extern CPA_EXPORT void GLI_vAddLightToViewport(struct GLD_tdstViewportAttributes
 /* 0x00426BA0 */
 extern CPA_EXPORT void GLI_vPopLightsInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt , unsigned long lNbLightsToPop);
 extern CPA_EXPORT void GLI_vClearListOfLightInViewport (struct GLD_tdstViewportAttributes_ *p_stVpt);
+/* 0x00426A80 */
+ACP_tdxBool GLI_bDoesLightAffectBV( struct GLI_tdstLight_ * p_stLight, MTH3D_tdstVector * p_stCenter, MTH_tdxReal xRadius );
+
+extern CPA_EXPORT void GLI_xSetViewportLightsOnOff(unsigned char bOnOff);
+/* 0x00426C00 */
+extern CPA_EXPORT void GLI_xCreateLight ( struct GLI_tdstLight_ **h_stLight , long lTypeOfThis ) ;
+extern CPA_EXPORT void GLI_vCopyLight(struct GLI_tdstLight_ *p_stLightDst,struct GLI_tdstLight_ *p_stLightSrc);
 
 #endif

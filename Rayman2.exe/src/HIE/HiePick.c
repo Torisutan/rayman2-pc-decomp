@@ -41,9 +41,7 @@ static __inline void HiePick_vCopyTranslationVector(MTH3D_tdstVector *_p_stTrs, 
 
 #include "SPO/HieExt.h"
 
-/* 0x00497160 */
-int PIC_bIntersectSegmentWithGeometricObject(MTH3D_tdstVector *p_stCameraPos, MTH3D_tdstVector *p_stVertex12,
-                                             GEO_tdstGeometricObject *p_stObject, GLI_tdstPickedObject *p_stPickedObject);
+#include "PIC/Picking.h"
 
 #include "GEO/GeoObj.h"
 

@@ -50,8 +50,7 @@ unsigned long GAM_g_ulSkipStackAlloc;
 static const char GAM_AS_szStackSizeErr[] =
     "To Load Animation All stacks must be sized, correct Game.dsc for stack %d";
 
-/* 0x00418AB0 */
-extern void __cdecl fn_v_InitSinTab(void);
+#include "GAM/PlayAnim/Interpol/a3x_int.h"
 
 void fn_v_UnclearPreviousLoadedAnims( void )
 {
