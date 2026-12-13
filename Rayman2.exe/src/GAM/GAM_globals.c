@@ -38,12 +38,12 @@ ACP_tdxBool g_bBeginMapSoundEventFlag = FALSE;  /* 0x004A6ACC */
 #include "GAM/Actions/Dynam.h"
 #include "GAM/Actions/Brain.h"
 void CAM_fn_vCineinfoCopyClone(); void CAM_fn_ulCineinfoSizeOf(); void CAM_fn_vCineinfoAlloc(); void CAM_fn_vCineinfoFree(); void CAM_fn_vCineinfoInit(); void CAM_fn_vCineinfoDesinit();
-void fn_vCollSetCopyClone(); void fn_ulCollSetSizeOf(); void fn_vCollSetAlloc(); void fn_vCollSetFree(); void fn_vCollSetInit(); void fn_vCollSetDesinit();
+#include "GAM/Actions/CollSet.h"
 void fn_vMSWayCopyClone(); void fn_vMSWayAlloc(); void fn_vMSWayFree(); void fn_vMSWayInit(); void fn_vMSWayDesinit();
 void fn_vLightCopyClone(); void fn_ulLightSizeOf(); void fn_vLightAlloc(); void fn_vLightFree(); void fn_vLightInit(); void fn_vLightDesinit();
-void fn_vSectInfoCopyClone(); void fn_ulSectInfoSizeOf(); void fn_vSectInfoAlloc(); void fn_vSectInfoFree(); void fn_vSectInfoInit(); void fn_vSectInfoDesinit();
+#include "GAM/Actions/SectInfo.h"
 void fn_vMicroCopyClone(); void GAM_PC_fn_ulGetHolderSize8(); void fn_vMicroAlloc(); void fn_vMicroFree(); void fn_vMicroInit(); void fn_vMicroDesinit();
-void fn_vMSPrtSrcCopyClone(); void fn_ulMSPrtSrcSizeOf(); void fn_vMSPrtSrcAlloc(); void fn_vMSPrtSrcFree(); void fn_vMSPrtSrcInit(); void fn_vMSPrtSrcDesinit();
+#include "GAM/MSPrtSrc.h"
 void fn_vMSSoundCopyClone(); void fn_vMSSoundAlloc(); void fn_vMSSoundFree(); void fn_vMSSoundInit(); void fn_vMSSoundDesinit();
 void fn_vAnimEffectCopyClone(); void fn_ulAnimEffectSizeOf(); void fn_vAnimEffectAlloc(); void fn_vAnimEffectFree(); void fn_vAnimEffectDesinit();
 void fn_vMSMagnetCopyClone(); void fn_ulMSMagnetSizeOf(); void fn_vMSMagnetAlloc(); void fn_vMSMagnetFree(); void fn_vMSMagnetInit(); void fn_vMSMagnetDesinit();

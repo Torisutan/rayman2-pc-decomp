@@ -60,7 +60,6 @@ unsigned long __cdecl fn_ulMSPrtSrcSizeOf(void)
     return sizeof(struct tdstMSPrtSrc_);
 }
 
-void *__cdecl fn_h_MSPrtSrcRealAlloc(void);
 void __cdecl fn_vMSPrtSrcInitValueSAI(MS_tdxHandleToMSPrtSrc h_MSPrtSrc);
 
 /* 0x00414690 */
@@ -77,10 +76,10 @@ void __cdecl fn_vMSPrtSrcAlloc(struct tdstEngineObject_ *p_stObject)
 }
 
 /* 0x00414710 */
-void *__cdecl fn_h_MSPrtSrcRealAlloc(void)
+MS_tdxHandleToMSPrtSrc __cdecl fn_h_MSPrtSrcRealAlloc(void)
 {
-    void *h_MSPrtSrc;
-    h_MSPrtSrc = (void *)M_p_GameMallocInHLM(fn_ulMSPrtSrcSizeOf());
+    MS_tdxHandleToMSPrtSrc h_MSPrtSrc;
+    h_MSPrtSrc = (MS_tdxHandleToMSPrtSrc)M_p_GameMallocInHLM(fn_ulMSPrtSrcSizeOf());
     return(h_MSPrtSrc);
 }
 
@@ -103,7 +102,7 @@ void __cdecl fn_vMSPrtSrcInitMinMaxPoints(MS_tdxHandleToMSPrtSrc h_MSPrtSrc);
 void __cdecl fn_vMSPrtSrcSavedValueSAI(void *h_MSPrtSrc);
 
 /* 0x004147B0 */
-void __cdecl fn_vMSPrtSrcInit(struct tdstEngineObject_ *p_stObject, int eObjectInit)
+void __cdecl fn_vMSPrtSrcInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     if (p_stObject==NULL)
         M_GameFatalError(E_uwGameMiniStructObjectNull);
@@ -142,7 +141,7 @@ void __cdecl fn_vMSPrtSrcInit(struct tdstEngineObject_ *p_stObject, int eObjectI
 }
 
 /* 0x004148A0 */
-void __cdecl fn_vMSPrtSrcDesinit(struct tdstEngineObject_ *p_stObject, int eObjectInit)
+void __cdecl fn_vMSPrtSrcDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     if (p_stObject==NULL)
         M_GameFatalError(E_uwGameMiniStructObjectNull);
