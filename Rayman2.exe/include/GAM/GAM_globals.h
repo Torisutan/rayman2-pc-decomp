@@ -93,13 +93,10 @@ EXTERN unsigned char GAM_g_bInGameMenu;
 EXTERN char GAM_g_aszCmdLine[260];
 #define GAM_g_szCmdLine (GAM_g_aszCmdLine)
 
-#undef EXTERN
-#if !defined(D_GAM_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
+#include "acp_opfi.h"
+#if defined(D_GAM_VariableDefine)
+char g_cCDROM;
 #endif
-EXTERN char g_cCDROM;
 
 #undef EXTERN
 #if !defined(D_GAM_VariableDefine)
@@ -172,8 +169,5 @@ struct POS_tdstCompletePosition_ *__cdecl GAM_PC_fn_p_stFindMapLinkPos(long lSub
 #define EXTERN
 #endif
 EXTERN unsigned char GAM_g_ucHLMMemoryBlock;
-
-/* 0x004077E0 */
-void *__cdecl fnp_vGameMallocInHLM(unsigned int ulSize);
 
 EXTERN struct SNA_PC_tdstStream_ GAM_PC_g_stExternalCtrlFile;   /* 0x005116C0 */

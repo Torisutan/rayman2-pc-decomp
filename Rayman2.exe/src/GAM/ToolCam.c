@@ -14,6 +14,7 @@
 
 #include "GAM/ToolCam.h"
 
+#include "GAM/ZeMem.h"
 #define CAM_p_pGameMallocInHLM(sz)   fnp_vGameMallocInHLM((unsigned int)(sz))
 
 void CAM_fn_vLoadCameraConstants(void);

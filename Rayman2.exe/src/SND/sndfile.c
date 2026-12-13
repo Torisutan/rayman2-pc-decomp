@@ -10,7 +10,7 @@ static char SND_pc_szSoftDirectory[0x100] = ".";   /* 0x004A2538 */
 static char SND_pc_szDataDirectory[0x10][0x100];   /* 0x004B7500 */
 static int  SND_pc_iDataDirectoryCount;            /* 0x004B8500 */
 
-extern char g_cCDROM;
+#include "acp_opfi.h"
 
 void SND_CALL SND_fn_vSetSoftDirectory(char *czDir)
 {

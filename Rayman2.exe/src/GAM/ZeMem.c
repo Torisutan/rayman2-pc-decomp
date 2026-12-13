@@ -27,7 +27,7 @@ void __cdecl GAM_fn_vSetGameMemoryInLevel(void)
 #include "GAM/Macros.h"
 
 /* 0x004077E0 */
-void *__cdecl fnp_vGameMallocInHLM(unsigned int ulSize)
+void *fnp_vGameMallocInHLM(unsigned long ulSize)
 {
     void *pMem;
 

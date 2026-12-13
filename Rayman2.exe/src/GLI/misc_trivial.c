@@ -27,7 +27,7 @@ void          __cdecl GLI_PC_fn_vLoadTexGlobalsTail(void);     /* 0x00423640 */
 void          __cdecl GLI_PC_fn_vLoadTexGlobalsFull(void);     /* 0x004237f0 */
 #include "ISI/ISI_Ext.h"
 #include "GLI/Cache.h"
-int           __cdecl Erm_fn_iMessageBox(const char *_szText, const char *_szTitle, unsigned int _uiStyle); /* 0x004028f0 */
+#include "ERM/CpaError.h"
 void          __cdecl SNA_PC_vReloadGptTable(void);            /* 0x0044cf10 */
 void          __cdecl SNA_PC_vReleaseGptTable(void);           /* 0x0044cf60 */
 void          __cdecl SNA_PC_vRelocateGptSlot(unsigned long *_p_ulSlot); /* 0x0044d040 */
@@ -210,7 +210,7 @@ void __cdecl GLI_PC_fn_vLoadTexGlobalsTail(void)
         pFile = fopen(GLI_PC_g_aszTexArchiveFileName, "rb");
         while (pFile == NULL)
         {
-            iDialog = Erm_fn_iMessageBox(GLI_CD_szInsertMsg, GLI_CD_szInsertMsg, 0x40035);
+            iDialog = Erm_fn_iMessageBox((char *)GLI_CD_szInsertMsg, (char *)GLI_CD_szInsertMsg, 0x40035);
             if (iDialog == 2)
             {
                 GLI_FatalExitOrSleep();
@@ -261,7 +261,7 @@ void __cdecl GLI_PC_fn_vLoadTexGlobalsFull(void)
         pFile = fopen(GLI_PC_g_aszTexArchiveFileName, "rb");
         while (pFile == NULL)
         {
-            iDialog = Erm_fn_iMessageBox(GLI_CD_szInsertMsg, GLI_CD_szInsertMsg, 0x40035);
+            iDialog = Erm_fn_iMessageBox((char *)GLI_CD_szInsertMsg, (char *)GLI_CD_szInsertMsg, 0x40035);
             if (iDialog == 2)
             {
                 GLI_FatalExitOrSleep();

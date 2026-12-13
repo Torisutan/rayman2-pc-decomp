@@ -36,7 +36,7 @@ typedef int ZdxStuff_fn_hMakeOneObjectFromManyOthers_knob0,
 	ZdxStuff_fn_hMakeOneObjectFromManyOthers_knob7, ZdxStuff_fn_hMakeOneObjectFromManyOthers_knob8,
 	ZdxStuff_fn_hMakeOneObjectFromManyOthers_knob9, ZdxStuff_fn_hMakeOneObjectFromManyOthers_knob10;
 
-extern void *__cdecl fnp_vGameMallocInHLM(unsigned int ulSize);  /* 0x004077E0 */
+#include "GAM/ZeMem.h"
 
 ZDX_tdxHandleToZoneSetEncapsulation fn_p_stCreateZoneSetEncapsulation(void);
 
