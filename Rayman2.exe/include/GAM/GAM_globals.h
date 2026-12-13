@@ -10,12 +10,7 @@
 extern HANDLE g_hWnd_storage;
 #define g_hWnd (&g_hWnd_storage)
 
-#undef EXTERN
-#if !defined(D_GAM_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
+#include "GAM/Header.h"
 
 EXTERN unsigned char GAM_g_ucRefreshUi;
 /* 0x005010E8 */
@@ -28,130 +23,60 @@ EXTERN unsigned long g_Randomhandle;
 EXTERN unsigned long PLA_g_ulMaxOccupationOfChannels;
 EXTERN float TFMT_g_xFallbackScale;
 
-#undef EXTERN
-#if !defined(D_GAM_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
+#include "GAM/Header.h"
 
 EXTERN long GAM_g_lSoundVolumeLineSound;
 EXTERN long GAM_g_lSoundVolumeLineMusic;
 EXTERN void * CAM_g_hOldTargetedPerso;
 
-#undef EXTERN
-#if !defined(D_GAM_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
+#include "GAM/Header.h"
 
 EXTERN unsigned char GAM_g_ucIsEdInGhostMode;
 
-#undef EXTERN
-#if !defined(D_GAM_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
+#include "GAM/Header.h"
 
 EXTERN void *gp_stLight;
 
-#undef EXTERN
-#if !defined(D_GAM_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
+#include "GAM/Header.h"
 
 #include "GAM/ia_dnm.h"
 
-#undef EXTERN
-#if !defined(D_GAM_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
+#include "GAM/Header.h"
 
 EXTERN long GAM_g_lSoundObjectTypeMusic;
 EXTERN long GAM_g_lSoundObjectTypeAnim;
 
-#undef EXTERN
-#if !defined(D_GAM_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
+#include "GAM/Header.h"
 EXTERN unsigned char GAM_g_bInGameMenu;
 
-#undef EXTERN
-#if !defined(D_GAM_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
+#include "GAM/Header.h"
 EXTERN char GAM_g_aszCmdLine[260];
 #define GAM_g_szCmdLine (GAM_g_aszCmdLine)
 
 #include "acp_opfi.h"
-#if defined(D_GAM_VariableDefine)
+#if defined(D_GameGlobals)
 char g_cCDROM;
 #endif
 
-#undef EXTERN
-#if !defined(D_GAM_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
+#include "GAM/Header.h"
 EXTERN float GAM_PC_g_xParticuleRate;
 
-#undef EXTERN
-#if !defined(D_GAM_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
+#include "GAM/Header.h"
 EXTERN char g_cIsLevelOk;   /* 0x00500371 */
 EXTERN unsigned char SNA_PC_g_ucMemDescSnapshot;
 
-#undef EXTERN
-#if !defined(D_GAM_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
+#include "GAM/Header.h"
 EXTERN unsigned long SNA_PC_g_eFileCurrentlyOpened;
 
-#undef EXTERN
-#if !defined(D_GAM_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
+#include "GAM/Header.h"
 EXTERN HIE_tdxHandleToSuperObject gp_stActualWorld;
 
-#undef EXTERN
-#if !defined(D_GAM_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
+#include "GAM/Header.h"
 EXTERN HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot;
 
-#undef EXTERN
-#if !defined(D_GAM_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
+#include "GAM/Header.h"
 
-#undef EXTERN
-#if !defined(D_GAM_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
+#include "GAM/Header.h"
 typedef struct GAM_PC_tdstMapLinkPos_
 {
     long                                 lSubMapNumber;
@@ -162,12 +87,7 @@ EXTERN GAM_PC_tdstMapLinkPos *GAM_PC_g_p_stMapLinkPosList;
 /* 0x00412BA0 */
 struct POS_stCompletePosition *__cdecl GAM_PC_fn_p_stFindMapLinkPos(long lSubMap, long lEntry);
 
-#undef EXTERN
-#if !defined(D_GAM_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
+#include "GAM/Header.h"
 EXTERN unsigned char GAM_g_ucHLMMemoryBlock;
 
 EXTERN struct SNA_PC_tdstStream_ GAM_PC_g_stExternalCtrlFile;   /* 0x005116C0 */

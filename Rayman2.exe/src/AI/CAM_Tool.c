@@ -1,5 +1,5 @@
 #include "AI/CAM_Tool.h"
-#include "GAM/cineinfo.h"
+#include "GAM/Actions/cineinfo.h"
 #include "GAM/ChanList.h"
 #include "GAM/GAM_types.h"
 #include "HIE/HIE_types.h"
@@ -28,7 +28,6 @@ typedef int CAM_tdxCtxKnob0, CAM_tdxCtxKnob1, CAM_tdxCtxKnob2;
 #include "MEC/DNMSurSt.h"
 
 #include "GAM/PlayAnim.h"
-#include "GAM/cineinfo.h"
 
 extern char cRefAxisIsAlreadyComputed;
 extern char cNoDynChangeTheta;

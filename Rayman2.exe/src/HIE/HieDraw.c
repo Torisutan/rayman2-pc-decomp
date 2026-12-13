@@ -680,7 +680,7 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
     GLI_vSetGlobalAlpha( fGlobalAlphaTemp );
 }
 
-#include "GAM/MSlight.h"
+#include "GAM/Actions/MSlight.h"
 #include "GLI/light.h"
 
 #pragma optimize("y", off)

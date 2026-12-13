@@ -1,5 +1,5 @@
 #define D_MSMagnet_StructureDefine
-#include "GAM/MSMag.h"
+#include "GAM/Actions/MSMag.h"
 #include "SAI/SAI.h"
 #include "GAM/GAM_types.h"
 #include "GAM/GAM_globals.h"

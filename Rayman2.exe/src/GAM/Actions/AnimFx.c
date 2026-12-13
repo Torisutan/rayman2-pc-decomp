@@ -6,7 +6,7 @@
 #include "GAM/ErrGame.h"
 #include "GAM/Macros.h"
 #include "GAM/ZeMem.h"
-#include "GAM/AnimFx.h"
+#include "GAM/Actions/AnimFx.h"
 
 /* 0x00415430 */
 unsigned long __cdecl fn_ulAnimEffectSizeOf(void)

@@ -6,7 +6,7 @@
 #include "AI/AI_globals.h"
 #include "GAM/GAM_types.h"
 #include "GAM/Actions/CollSet.h"
-#include "GAM/cineinfo.h"
+#include "GAM/Actions/cineinfo.h"
 #include "GAM/Caps.h"
 #include "GMT/GMT_types.h"
 #include "AI/List.h"
@@ -15,7 +15,7 @@
 #include "GAM/STRUCTUR/State.h"
 #include "MOR/MOR.h"
 #include "IPT/IPT.h"
-#include "GAM/MSMag.h"
+#include "GAM/Actions/MSMag.h"
 #include "MEC/MECTools.h"
 
 #include "AI/EnumCond.h"
@@ -769,7 +769,7 @@ tdstNodeInterpret *__cdecl fn_p_stMiscCondition(
     return p_stTree;
 }
 
-#include "GAM/MSlight.h"
+#include "GAM/Actions/MSlight.h"
 
 #include "GAM/Actions/SectInfo.h"
 

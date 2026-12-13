@@ -1,7 +1,7 @@
 #include <string.h>
 #include "AI/WPgraphe.h"
 #define D_MSWay_StructureDefine
-#include "GAM/MSWay.h"
+#include "GAM/Actions/MSWay.h"
 #include "GAM/GAM_globals.h"
 #include "ERM/CpaError.h"
 #include "GAM/GAM_types.h"

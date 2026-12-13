@@ -1,4 +1,4 @@
-#include "GAM/cineinfo.h"
+#include "GAM/Actions/cineinfo.h"
 
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH3D.h"
@@ -10,7 +10,7 @@
 #include "AI/CAM_Base.h"
 #include "AI/CAM_Tool.h"
 #include "AI/WPWayPt.h"
-#include "GAM/MSWay.h"
+#include "GAM/Actions/MSWay.h"
 #include "MEC/MecBase.h"
 #include "GAM/STRUCTUR/Engmode.h"
 
@@ -690,7 +690,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stActivate(
     return p_stTree;
 }
 #include "GAM/ToolCam.h"
-#include "GAM/MS_Micro.h"
+#include "GAM/Actions/MS_Micro.h"
 
 /* 0x0047E540 */
 tdstNodeInterpret *__cdecl CAM_fn_p_stAssociateViewport(

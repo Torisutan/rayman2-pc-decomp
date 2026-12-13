@@ -4,7 +4,7 @@
 #include "MTH/MTH3D.h"
 #include "GAM/effect.h"
 
-#include "GAM/MSPrtSrc.h"
+#include "GAM/Actions/MSPrtSrc.h"
 #include "GAM/Actions/SectInfo.h"
 
 extern ACP_tdxBool __cdecl fn_bIsCharacterCrossingASurfaceOfWater(HIE_tdstSuperObject *_hCharacter, MTH3D_tdstVector *_p_stVector);

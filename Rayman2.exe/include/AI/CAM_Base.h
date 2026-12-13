@@ -5,7 +5,7 @@
 #include "MTH/MTH3D.h"
 #include "HIE/HIE_types.h"
 #include "DNM/DNM_types.h"
-#include "GAM/cineinfo.h"
+#include "GAM/Actions/cineinfo.h"
 
 extern char cJustBetterPos;
 

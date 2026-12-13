@@ -1,5 +1,5 @@
 #include "GAM/GAM_types.h"
-#include "GAM/cineinfo.h"
+#include "GAM/Actions/cineinfo.h"
 #include "GAM/ToolCam.h"
 #include "HIE/HIE_types.h"
 #include "POS/POS_types.h"

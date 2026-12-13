@@ -15,12 +15,7 @@ struct DNM_stParsingDatas;
 #define CPA_EXPORT
 #endif
 
-#undef EXTERN
-#if !defined(D_GAM_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
+#include "GAM/Header.h"
 
 typedef
 	struct DNM_stDynamics *(* tdpfnDynamicFunction)

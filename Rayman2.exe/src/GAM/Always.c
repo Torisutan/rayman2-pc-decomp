@@ -32,7 +32,7 @@
 #include "GAM/Actions/StdGame.h"
 #include "HIE/HieSpObj.h"
 #include "SPO/HieExt.h"
-#include "GAM/MSMag.h"
+#include "GAM/Actions/MSMag.h"
 
 #include "GAM/Actions/SectInfo.h"
 #include "SCT/SectExt.h"

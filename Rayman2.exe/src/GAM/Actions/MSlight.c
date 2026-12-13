@@ -1,3 +1,4 @@
+#define D_MSLight_StructureDefine
 #include <string.h>
 #include "GAM/GAM_types.h"
 #include "GAM/GAM_globals.h"
@@ -18,8 +19,7 @@
 
 #include "GAM/ZeMem.h"
 
-#define D_MSLight_StructureDefine
-#include "GAM/MSlight.h"
+#include "GAM/Actions/MSlight.h"
 
 #define M_MSL(_h) ((MS_tdxHandleToMSLight)(_h))
 

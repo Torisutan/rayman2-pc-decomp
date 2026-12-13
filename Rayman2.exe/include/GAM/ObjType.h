@@ -27,12 +27,7 @@ void fn_vFirstInitObjectTypeStructure();
 /* 0x00407B00 */
 char *fn_szFindPersonalTypeNameOfPersonalType(tdObjectType otPersonalType);
 
-#undef EXTERN
-#if !defined(D_GAM_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
+#include "GAM/Header.h"
 
 EXTERN tdstObjectType g_stObjectTypes; /* 0x005013E0 */
 

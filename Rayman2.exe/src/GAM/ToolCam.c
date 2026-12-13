@@ -1,7 +1,7 @@
 #include "GAM/GAM_types.h"
 #include <string.h>
 #include "GAM/GAM_pc.h"
-#include "GAM/cineinfo.h"
+#include "GAM/Actions/cineinfo.h"
 
 #include "HIE/HIE_types.h"
 #include "POS/POS_types.h"

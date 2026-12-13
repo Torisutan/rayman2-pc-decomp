@@ -87,12 +87,12 @@ void fn_vDesinitInactivePerso();
 #include "GAM/PlayAnim/PlayAnim.h"
 
 #include "GAM/effect.h"
-#include "GAM/MSPrtSrc.h"
+#include "GAM/Actions/MSPrtSrc.h"
 
 #include "GAM/Actions/SectInfo.h"
 
 #include "DNM/DNM_types.h"
-#include "GAM/cineinfo.h"
+#include "GAM/Actions/cineinfo.h"
 
 void __cdecl fn_vTreatCharactersInSector(HIE_tdstSuperObject *hCharacter)
 {

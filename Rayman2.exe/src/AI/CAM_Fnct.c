@@ -7,7 +7,7 @@
 #include "AI/AI_globals.h"
 #include "AI/CAM_Base.h"
 #include "GAM/GAM_types.h"
-#include "GAM/cineinfo.h"
+#include "GAM/Actions/cineinfo.h"
 #include "GAM/TYPECAM.H"
 #include "GAM/Actions/SectInfo.h"
 #include "AI/StrIntel.h"

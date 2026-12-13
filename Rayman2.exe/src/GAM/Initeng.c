@@ -61,7 +61,7 @@
 #include "GAM/Actions/Dynam.h"
 #include "MOR/MOR.h"
 #include "GAM/ZdxStuff.h"
-#include "GAM/MS_Micro.h"
+#include "GAM/Actions/MS_Micro.h"
 #include "MGT/MGTProto.h"
 #include "GLI/Object.h"
 

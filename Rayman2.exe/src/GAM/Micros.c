@@ -8,22 +8,20 @@
 #include "DNM/DNM.h"
 
 #include "GAM/Always.h"
-#include "GAM/MSSound.h"
+#include "GAM/Actions/MSSound.h"
 #include "SCT/Sector.h"
 #include "GAM/Actions/SectInfo.h"
 
 #include "GAM/Micros.h"
 
 void *GAM_ga_pstBlockEventSlotMemory[GAM_C_NBLOCKEVENTSLOTNUMBER];
-/* 0x00455060 */
-extern unsigned char __cdecl fn_ucSetFieldDefaultFunction();
 /* 0x0040A180 */
 long __cdecl RetObjetSonoreSwitchAnim(long indice, long toto);
 
 #define GAM_g_hMainCharacterSO_ML   GAM_PC_g_hMainCharacterSO
 
 #include "SCT/SectExt.h"
-#include "GAM/MS_Micro.h"
+#include "GAM/Actions/MS_Micro.h"
 #include "MTH/MTH_Real.h"
 #include "SND/sndreal.h"
 
@@ -59,6 +57,12 @@ long RetObjetSonoreVYMusic(long indice)
 long RetObjetSonoreVZMusic(long indice)
 {
 	return 0;
+}
+
+/* 0x00455060 */
+unsigned char RetObjetSonoreREVERBMusic(long indice)
+{
+        return 0;
 }
 
 long RetObjetSonoreSwitchMusic(long indice,long toto)
@@ -140,6 +144,12 @@ long __cdecl RetObjetSonoreVZAnim(long indice)
 
 	return (long)M_Fixed1616ToRealSnd(MTH_M_xRealToFixed16_16(stVertex.xZ));
 }
+
+unsigned char RetObjetSonoreREVERBAnim(long indice)
+{
+        return 0;
+}
+
 /* 0x0040A0A0 */
 void __cdecl RetObjetSonoreExtraCoefAnim(long indice, SND_tduRefEvt evt, long *pitch, long *pan, long *vol)
 {
@@ -370,7 +380,7 @@ void __cdecl fn_lInitSoundForAnim(void)
     st_pfnRetObjectSound.VX = RetObjetSonoreVXAnim;
     st_pfnRetObjectSound.VY = RetObjetSonoreVYAnim;
     st_pfnRetObjectSound.VZ = RetObjetSonoreVZAnim;
-    st_pfnRetObjectSound.REVERB = (td_pfn_ucRetSoundMidi)fn_ucSetFieldDefaultFunction;
+    st_pfnRetObjectSound.REVERB = RetObjetSonoreREVERBAnim;
     st_pfnRetObjectSound.ExtraCoef = RetObjetSonoreExtraCoefAnim;
     st_pfnRetObjectSound.Switch = RetObjetSonoreSwitchAnim;
     st_pfnRetObjectSound.MicroLink = RetObjetSonoreLinkAnim;
@@ -387,7 +397,7 @@ void __cdecl fn_lInitSoundForAnim(void)
     st_pfnRetObjectSound.VX = RetObjetSonoreVXMusic;
     st_pfnRetObjectSound.VY = RetObjetSonoreVYMusic;
     st_pfnRetObjectSound.VZ = RetObjetSonoreVZMusic;
-    st_pfnRetObjectSound.REVERB = (td_pfn_ucRetSoundMidi)fn_ucSetFieldDefaultFunction;
+    st_pfnRetObjectSound.REVERB = RetObjetSonoreREVERBMusic;
     st_pfnRetObjectSound.ExtraCoef = RetObjetSonoreExtraCoefMusic;
     st_pfnRetObjectSound.Switch = RetObjetSonoreSwitchMusic;
     st_pfnRetObjectSound.MicroLink = (td_pfn_bRetSoundLink)SND_fn_bCanSetOptions;
@@ -404,7 +414,7 @@ void __cdecl fn_lInitSoundForAnim(void)
     st_pfnRetObjectSound.VX = RetObjetSonoreVXMusic;
     st_pfnRetObjectSound.VY = RetObjetSonoreVYMusic;
     st_pfnRetObjectSound.VZ = RetObjetSonoreVZMusic;
-    st_pfnRetObjectSound.REVERB = (td_pfn_ucRetSoundMidi)fn_ucSetFieldDefaultFunction;
+    st_pfnRetObjectSound.REVERB = RetObjetSonoreREVERBMusic;
     st_pfnRetObjectSound.ExtraCoef = RetObjetSonoreExtraCoefMusic;
     st_pfnRetObjectSound.Switch = RetObjetSonoreSwitchMusic;
     st_pfnRetObjectSound.MicroLink = (td_pfn_bRetSoundLink)SND_fn_bCanSetOptions;

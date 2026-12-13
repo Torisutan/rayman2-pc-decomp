@@ -1,4 +1,4 @@
-#define D_GAM_VariableDefine
+#define D_GameGlobals
 #include "MMG/SNA.h"
 #include "GAM/GameEng.h"
 #include "GAM/GAM_globals.h"
@@ -37,16 +37,16 @@ ACP_tdxBool g_bBeginMapSoundEventFlag = FALSE;  /* 0x004A6ACC */
 #include "GAM/Actions/3dData.h"
 #include "GAM/Actions/Dynam.h"
 #include "GAM/Actions/Brain.h"
-#include "GAM/cineinfo.h"
+#include "GAM/Actions/cineinfo.h"
 #include "GAM/Actions/CollSet.h"
-#include "GAM/MSWay.h"
-#include "GAM/MSlight.h"
+#include "GAM/Actions/MSWay.h"
+#include "GAM/Actions/MSlight.h"
 #include "GAM/Actions/SectInfo.h"
-#include "GAM/MS_Micro.h"
-#include "GAM/MSPrtSrc.h"
-#include "GAM/MSSound.h"
-#include "GAM/AnimFx.h"
-#include "GAM/MSMag.h"
+#include "GAM/Actions/MS_Micro.h"
+#include "GAM/Actions/MSPrtSrc.h"
+#include "GAM/Actions/MSSound.h"
+#include "GAM/Actions/AnimFx.h"
+#include "GAM/Actions/MSMag.h"
 
 #define GAM_M_SHF(a, b, c, d, e, f) { \
     (tdfn_vCopyCloneMSFunction *)(a), \

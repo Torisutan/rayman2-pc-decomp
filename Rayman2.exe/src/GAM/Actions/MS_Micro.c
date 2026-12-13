@@ -13,7 +13,7 @@
 #include "MEC/DNMRepor.h"
 #include "SND/sndreal.h"
 
-#include "GAM/MS_Micro.h"
+#include "GAM/Actions/MS_Micro.h"
 #include "GAM/InitEnum.h"
 
 long RetMicroSonoreFILTRE(long indice)

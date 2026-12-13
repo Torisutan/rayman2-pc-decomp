@@ -8,7 +8,7 @@
 #include "AI/AI_types.h"
 #include "POS/POS_types.h"
 #include "GLI/Proj.h"
-#include "GAM/MSWay.h"
+#include "GAM/Actions/MSWay.h"
 #include "AI/AI_globals.h"
 #include "GEO/GEO_types.h"
 #include "GAM/PlayAnim.h"

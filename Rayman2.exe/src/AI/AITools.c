@@ -16,7 +16,7 @@
 #include "AI/WPWayPt.h"
 #undef _WP_D_WAYPOINT_FRIEND_
 
-#include "GAM/cineinfo.h"
+#include "GAM/Actions/cineinfo.h"
 
 char *__cdecl fn_szGetStringFromTextOrStringParam(AI_tdstGetSetParam *p_stValue)
 {

@@ -29,3 +29,5 @@ typedef struct tdstBubbleEffect_ * GAM_tdxHandleToBubbleEffect;
 typedef struct tdstFootPath_ *GAM_tdxHandleToFootPathEffect;
 
 typedef struct tdstViewportManagement_	*tdxHandleToViewportManagement;
+
+typedef struct tdstParticleGenerator_ * tdxHandleToParticleGenerator;

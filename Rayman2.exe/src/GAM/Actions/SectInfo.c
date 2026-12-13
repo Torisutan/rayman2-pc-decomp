@@ -1,3 +1,4 @@
+#define D_SectInfo_StructureDefine
 #include "GAM/GAM_types.h"
 #include "SCT/Sector.h"
 #include "MTH/MTH3D.h"
@@ -5,9 +6,8 @@
 #include "GAM/Always.h"
 #include "GAM/InitEnum.h"
 #include "ERM/CpaError.h"
-#include "GAM/MSlight.h"
+#include "GAM/Actions/MSlight.h"
 
-#define D_SectInfo_StructureDefine
 #include "GAM/Actions/SectInfo.h"
 
 /* 0x004FF764 */

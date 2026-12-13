@@ -1,4 +1,3 @@
-#include "GAM/MSPrtSrc.h"
 #include "SAI/SAI.h"
 #include "GAM/GAM_types.h"
 #include "ERM/CpaError.h"
@@ -19,9 +18,9 @@ extern ACP_tdxBool  fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
 #define C_PrtSrc_SAIInitFlags (SAI_eInitWhenPlayerDead|SAI_eInitWhenReinitTheMap|SAI_eInitWhenMapLoaded)
 
 /* 0x0042DB20 */
-void __cdecl fn_p_stMSPrtSrcSetGenerator(MS_tdxHandleToMSPrtSrc h_MSPrtSrc, void *p_stPrtGenerator)
+void __cdecl fn_p_stMSPrtSrcSetGenerator(MS_tdxHandleToMSPrtSrc h_MSPrtSrc, tdxHandleToParticleGenerator _hPrtGenerator)
 {
-    h_MSPrtSrc->p_stParticleGenerator = (tdstParticleGenerator *)p_stPrtGenerator;
+    h_MSPrtSrc->p_stParticleGenerator = _hPrtGenerator;
 }
 
 /* 0x0042DB30 */
@@ -52,7 +51,6 @@ unsigned char __cdecl fn_bIsGeneratorPointInCorrectEnvironment(void *hActiveSect
 }
 
 #include "PRT/PrtMeca.h"
-void __cdecl fn_vMSPrtSrcUpdateLinkedEnvironment(HIE_tdstSuperObject *hCharacter, MS_tdxHandleToMSPrtSrc h_MSPrtSrc);
 
 /* 0x00414680 */
 unsigned long __cdecl fn_ulMSPrtSrcSizeOf(void)
@@ -98,7 +96,6 @@ void __cdecl fn_vMSPrtSrcFree(struct tdstEngineObject_ *p_stObject)
     M_GameFreeInHLM(p_stObject->h_MSPrtSrc);
 }
 
-void __cdecl fn_vMSPrtSrcInitMinMaxPoints(MS_tdxHandleToMSPrtSrc h_MSPrtSrc);
 void __cdecl fn_vMSPrtSrcSavedValueSAI(void *h_MSPrtSrc);
 
 /* 0x004147B0 */

@@ -6,7 +6,7 @@
 #include "MGT/MGT_globals.h"
 #include "MTH/MTH3D.h"
 #define D_MSMagnet_StructureDefine
-#include "GAM/MSMag.h"
+#include "GAM/Actions/MSMag.h"
 #include "IPO/IPOProto.h"
 #include "GLI/Memory.h"
 #include "COL/Inters.h"

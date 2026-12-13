@@ -10,7 +10,7 @@
 #include "DNM/DNM_types.h"
 #include "GAM/PlayAnim.h"
 #include "GAM/Actions/CollSet.h"
-#include "GAM/MSSound.h"
+#include "GAM/Actions/MSSound.h"
 #include "MTH/MTH_types.h"
 #include "HIE/HIE_types.h"
 #include "HIE/HieSpObj.h"

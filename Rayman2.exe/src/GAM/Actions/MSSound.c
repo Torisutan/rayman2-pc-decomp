@@ -1,9 +1,8 @@
+#define D_MSSound_StructureDefine
 #include "GAM/GAM_types.h"
 #include "SND/SND.h"
 #include "SND/sound3D.h"
-
-#define D_MSSound_StructureDefine
-#include "GAM/MSSound.h"
+#include "GAM/Actions/MSSound.h"
 
 /* 0x0042DB20 */
 void fn_vMSSoundSetSaturationDistance(MS_tdxHandleToMSSound h_MSSound,SndReal _xSaturationDistance)
@@ -27,7 +26,7 @@ SndReal fn_xMSSoundGetBackGroundDistance(MS_tdxHandleToMSSound h_MSSound)
     return h_MSSound->stRollOff.rDistBackGround;
 }
 
-#include "GAM/MS_Micro.h"
+#include "GAM/Actions/MS_Micro.h"
 
 #include "SAI/SAI_Enum.h"
 #include "SAI/SAI_Pub.h"

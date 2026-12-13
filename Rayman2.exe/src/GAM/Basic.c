@@ -1,9 +1,7 @@
+#define D_SectInfo_StructureDefine
 #include "GAM/GAM_types.h"
 #include "SCT/Sector.h"
-
-#define D_SectInfo_StructureDefine
 #include "GAM/Actions/SectInfo.h"
-#undef D_SectInfo_StructureDefine
 #include "HIE/HIE_types.h"
 #include "HIE/HieSpObj.h"
 #include "GAM/GAM_globals.h"
@@ -41,7 +39,7 @@ void (*GAM_PC_g_pfn_ActualizeClockHook)(void) = GAM_PC_fn_vRewindEngineClock;
 #define GAM_M_h_StdCamCaracter (g_stEngineStructure.h_StdCamCaracter)
 #include "GAM/Objinit.h"
 #include "MEC/MecBase.h"
-#include "GAM/cineinfo.h"
+#include "GAM/Actions/cineinfo.h"
 #include "SAI/SAI.h"
 #include "FIL/File.h"
 
@@ -707,7 +705,7 @@ extern void __cdecl GLI_fnv_SetDllFileName(const char *szBaseName);
 extern void GLI_fnv_SetDriverName( char *);
 extern void GLI_fnv_SetDeviceName( char *);
 extern void GLI_fnv_SetModeByString( char *);
-#include "GAM/MSPrtSrc.h"
+#include "GAM/Actions/MSPrtSrc.h"
 
 /* 0x00405a30 */
 void GAM_fn_vReadUbiIniFileForGame(void)

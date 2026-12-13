@@ -9,7 +9,7 @@ unsigned char TEX_ucGetTextureQualityLevel(struct GLI_tdstTexture_ *p_stTexture)
    return( (unsigned char)p_stTexture->lTextureQuality );
 }
 
-#include "GAM/MS_Micro.h"
+#include "GAM/Actions/MS_Micro.h"
 ACP_tdxBool fn_bMicroGetActivationFlag(MS_tdxHandleToMicro h_MS_Micro)
 {
    return( h_MS_Micro->bIsActive );

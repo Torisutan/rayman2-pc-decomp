@@ -6,7 +6,7 @@
 
 #include "GLI/Memory.h"
 #include "GEO/GeoObj.h"
-#include "GAM/MSMag.h"
+#include "GAM/Actions/MSMag.h"
 
 #define MGT_M_uiBitmapByteCount(xNbPoints) \
     ((unsigned int)(((unsigned short)(xNbPoints) & 7) != 0) + \

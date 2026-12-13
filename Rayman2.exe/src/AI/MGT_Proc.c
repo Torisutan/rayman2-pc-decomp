@@ -1,6 +1,6 @@
 #include "AI/AI_types.h"
 #include "AI/StrIntel.h"
-#include "GAM/MSMag.h"
+#include "GAM/Actions/MSMag.h"
 #include "GAM/GAM_types.h"
 
 #include "MGT/MGTProto.h"
