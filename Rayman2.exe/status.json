@@ -1656,14 +1656,14 @@
 "name": "fn_vTreatDynamicHierarchy",
 "src": "src/GAM/GameEng.c",
 "len": 585,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040AA10",
 "name": "fn_vTreatDynamicHierarchyOfPlatForms",
 "src": "src/GAM/GameEng.c",
 "len": 379,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040AB90",
@@ -2027,7 +2027,7 @@
 "name": "fn_bIsThisZdeInClashWithCharacterZdeOfTypes",
 "src": "src/GAM/ZdxStuff.c",
 "len": 743,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040D290",
@@ -2076,7 +2076,7 @@
 "name": "fn_bIsCharacterTWODetectedByCharacterOne",
 "src": "src/GAM/ZdxStuff.c",
 "len": 352,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040D940",
@@ -2314,7 +2314,7 @@
 "name": "PLA_fn_vSetCurrFrame",
 "src": "src/GAM/PlayAnim/PlayAnim.c",
 "len": 277,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040FE50",
@@ -7003,7 +7003,7 @@
 "addr": "0x00425240",
 "name": "GLI_PC_fn_vColorKeyNeighborhoodPassB",
 "src": "src/GLI/Texture.c",
-"len": 679,
+"len": 665,
 "verdict": "MISMATCH"
 },
 {
@@ -7759,7 +7759,7 @@
 "addr": "0x0042B480",
 "name": "GLI_PC_fn_vBlendScanlineRGB",
 "src": "src/GLI/DevVpt.c",
-"len": 546,
+"len": 548,
 "verdict": "MISMATCH"
 },
 {
@@ -7815,7 +7815,7 @@
 "addr": "0x0042B930",
 "name": "GLD_vBitmapConvert24bTo16bPixelFormat",
 "src": "src/GLI/cluster3_texture_table.c",
-"len": 113,
+"len": 114,
 "verdict": "MISMATCH"
 },
 {
@@ -7851,7 +7851,7 @@
 "name": "GLI_PC_ulVerifyTextureIsReallyAlpha",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 42,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0042C280",
@@ -7974,7 +7974,7 @@
 },
 {
 "addr": "0x0042D1A0",
-"name": "fn_bMicroGetActivationFlag",
+"name": "TEX_ucGetTextureQualityLevel",
 "src": "src/GLI/texture_mipmap.c",
 "len": 8,
 "verdict": "EXACT"
@@ -9174,7 +9174,7 @@
 "name": "MEC_fn_vAdjustSpeed",
 "src": "src/MEC/MECTools.c",
 "len": 352,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00437040",
@@ -9320,7 +9320,7 @@
 "addr": "0x00437E60",
 "name": "MEC_fn_vCollideBaseMechanic",
 "src": "src/MEC/MECBhv.c",
-"len": 4630,
+"len": 4629,
 "verdict": "MISMATCH"
 },
 {
@@ -9594,14 +9594,14 @@
 "name": "MTH_p_stRotationComputeRotationWith2Vectors",
 "src": "src/MEC/DNMCame.c",
 "len": 495,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00440990",
 "name": "MTH_p_stRotationMulVector",
 "src": "src/MEC/DNMCame.c",
 "len": 331,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00440AE0",
@@ -10385,7 +10385,7 @@
 "name": "PRT_fn_vGeneratePointParticle",
 "src": "src/PRT/PointPrt.c",
 "len": 670,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00446B80",
@@ -10398,7 +10398,7 @@
 "addr": "0x00446C40",
 "name": "PRT_fn_vGenerateSegmentParticle",
 "src": "src/PRT/SegmtPrt.c",
-"len": 814,
+"len": 803,
 "verdict": "MISMATCH"
 },
 {
@@ -10412,7 +10412,7 @@
 "addr": "0x00447040",
 "name": "PRT_fn_vGenerateSpriteParticle",
 "src": "src/PRT/SprtPrt.c",
-"len": 769,
+"len": 758,
 "verdict": "MISMATCH"
 },
 {
@@ -15662,7 +15662,7 @@
 "addr": "0x0045CDD0",
 "name": "fn_vSendOneModuleToViewPort",
 "src": "src/HIE/HieDraw.c",
-"len": 902,
+"len": 901,
 "verdict": "MISMATCH"
 },
 {
@@ -15698,7 +15698,7 @@
 "name": "HIE_bIntersectSegmentWithFirstSuperObject",
 "src": "src/HIE/HiePick.c",
 "len": 428,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045D8F0",
@@ -15949,7 +15949,7 @@
 "addr": "0x0045F030",
 "name": "GLI_BlendPixelIntoUiSurface",
 "src": "src/GLI/Texture.c",
-"len": 891,
+"len": 871,
 "verdict": "MISMATCH"
 },
 {
@@ -16110,7 +16110,7 @@
 "addr": "0x00461120",
 "name": "AGO_vProcessPart",
 "src": "src/AGO/AGO.c",
-"len": 2480,
+"len": 2476,
 "verdict": "MISMATCH"
 },
 {
@@ -16166,7 +16166,7 @@
 "addr": "0x004626B0",
 "name": "CreateType35AGO",
 "src": "src/AGO/AGO.c",
-"len": 395,
+"len": 393,
 "verdict": "MISMATCH"
 },
 {
@@ -18519,7 +18519,7 @@
 "name": "fn_lAddColor",
 "src": "src/AI/Function.c",
 "len": 200,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0047D6A0",
@@ -21655,14 +21655,14 @@
 "name": "INT_fn_bDetectIntersectSegmentWithFaceOfGeometricObject",
 "src": "src/INT/IntersGO.c",
 "len": 1344,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0048F3B0",
 "name": "INT_fn_bGetInclusionPointInGeometricObject",
 "src": "src/INT/IntersGO.c",
 "len": 596,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0048F610",
@@ -22704,7 +22704,7 @@
 "addr": "0x00497260",
 "name": "RAY_vComputeAllIPOInSector",
 "src": "src/AI/Procedur.c",
-"len": 291,
+"len": 304,
 "verdict": "MISMATCH"
 },
 {
@@ -22788,8 +22788,8 @@
 "addr": "0x00498DD0",
 "name": "COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj",
 "src": "src/COL/CollGO.c",
-"len": 440,
-"verdict": "MISMATCH"
+"len": 419,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00498F80",
@@ -22901,6 +22901,6 @@
 "name": "COL_fn_vCollideStaticSphereWithStaticEdge",
 "src": "src/COL/CsEltEdg.c",
 "len": 1910,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 }
 ]

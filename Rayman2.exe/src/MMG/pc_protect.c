@@ -8,12 +8,7 @@
 #include "GAM/Actions/StdGame.h"
 #include "GAM/GAM_globals.h"
 
-unsigned char __cdecl fn_ucGetDsgVarInteger(long *p_lMemory, unsigned long ulIndex,
-                                            AI_tdstGetSetParam *p_stValue);
-unsigned char __cdecl fn_ucSetDsgVarInteger(long *pMyVarAddr, unsigned long ulIndex,
-                                            AI_tdstGetSetParam *p_stValue);
-unsigned char __cdecl fn_ucSetDsgVarArray(long *pMyVarAddr, unsigned long ulIndex,
-                                          AI_tdstGetSetParam *p_stValue);
+#include "AI/ProtVar.h"
 
 /* 0x004A13D0 */
 MMG_PC_tdstImport MMG_PC_g_a_stImport[MMG_PC_C_NbImport + 1] = {

@@ -57,6 +57,8 @@ extern CPA_EXPORT void fn_vMicroFree(struct tdstEngineObject_ *p_stObject);
 extern CPA_EXPORT void fn_vMicroInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);
 extern CPA_EXPORT void fn_vMicroDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);
 extern CPA_EXPORT void fn_vMicroCopyClone(struct tdstEngineObject_ * _p_stObjectDest,struct tdstEngineObject_ * _p_stObjectSrc);
+
+extern CPA_EXPORT ACP_tdxBool fn_bMicroGetActivationFlag(MS_tdxHandleToMicro);
 /* 0x00411B80 */
 extern CPA_EXPORT void fn_vRemoveAllMicros();
 /* 0x00411CD0 */

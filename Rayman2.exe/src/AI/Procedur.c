@@ -222,10 +222,10 @@ static const unsigned long AI_SPO_x0_001565_bits = 0x3ACCCCCDu;
 
 #include "ISI/ISI_Ext.h"
 #include "GLI/VisuSet.h"
-extern void __cdecl fn_vGetFieldTypeVector(void);          /* 0x00403290 */
+#include "GLI/Object.h"
 
 /* 0x004B9C78 */
-static float AI_PC_xLightSourceRecord[4];
+static GEO_tdstColor AI_PC_s_a_stTabColor[10000];
 
 void __cdecl RAY_vComputeAllSectorRec(HIE_tdstSuperObject *p_stSuperObj);
 void __cdecl RAY_vComputeAllSector(HIE_tdstSuperObject *p_stSuperObj);
@@ -7869,10 +7869,10 @@ void __cdecl RAY_vComputeAllIPOInSector(HIE_tdstSuperObject *p_stNode)
             do
             {
                 GLI_vGetVisualSetLOD(hVisualSet, lIndex, &xThreshold, &hObject);
-                fn_vGetFieldTypeVector();
+                GLI_xComputeLightForObject(hObject, AI_PC_s_a_stTabColor);
                 sIndex = ISI_fn_xGetNbVertexRLILOD(hRLI, (short)lIndex);
                 d_stVertexColor = ISI_fn_dGetVertexRLILOD(hRLI, (short)lIndex);
-                ISI_ColGEOToISI((short *)d_stVertexColor, AI_PC_xLightSourceRecord, (long)sIndex);
+                ISI_ColGEOToISI((short *)d_stVertexColor, &AI_PC_s_a_stTabColor[0].xR, (long)sIndex);
                 lIndex++;
             } while (lIndex < (long)sCount);
         }

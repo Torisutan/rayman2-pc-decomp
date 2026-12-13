@@ -4,6 +4,7 @@
 #include "POS/PosProto.h"
 #include "MTH/MTH_flt.h"
 #include "GEO/GEO_types.h"
+#include "GEO/GeoBdVol.h"
 #include "GLI/light.h"
 #include "GLI/misc_trivial.h"
 #include "GLI/sprite.h"

@@ -44,6 +44,7 @@ static __inline void HiePick_vCopyTranslationVector(MTH3D_tdstVector *_p_stTrs, 
 #include "PIC/Picking.h"
 
 #include "GEO/GeoObj.h"
+#include "GEO/GeoBdVol.h"
 
 ACP_tdxBool fn_bDetectIntersectSegmentWithBoundingSphere(
     POS_tdstCompletePosition    *_p_stCurrentMatrix,

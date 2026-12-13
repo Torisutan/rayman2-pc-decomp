@@ -225,7 +225,7 @@ long __cdecl GLI_PC_fn_lReduceTexturesToVramBudget(void)
                         if (lBudget <= lLimit)
                             break;
                         if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != 0xc0de0005 &&
-                            fn_bMicroGetActivationFlag(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) == '\n') {
+                            TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) == TEX_C_QLOW) {
                             lCredit = lCredit + 1;
                             lDelta = GLI_PC_fn_lHalveTextureMipBoth(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
                             lBudget -= lDelta;
@@ -242,8 +242,8 @@ long __cdecl GLI_PC_fn_lReduceTexturesToVramBudget(void)
                     if (lBudget <= lLimit)
                         break;
                     if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != 0xc0de0005 &&
-                        fn_bMicroGetActivationFlag(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) != '\n' &&
-                        fn_bMicroGetActivationFlag(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) != '\x1e') {
+                        TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) != TEX_C_QLOW &&
+                        TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) != TEX_C_QHIGH) {
                         lDelta = GLI_PC_fn_lHalveTextureMipBoth(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
                         lBudget -= lDelta;
                     }
@@ -254,7 +254,7 @@ long __cdecl GLI_PC_fn_lReduceTexturesToVramBudget(void)
                     if (lBudget <= lLimit)
                         return 0;
                     if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != 0xc0de0005 &&
-                        fn_bMicroGetActivationFlag(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) == '\x1e') {
+                        TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) == TEX_C_QHIGH) {
                         lDelta = GLI_PC_fn_lHalveTextureMipBoth(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
                         lBudget -= lDelta;
                     }

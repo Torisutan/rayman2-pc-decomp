@@ -3,11 +3,16 @@
 #include "GLI/GLI_globals.h"
 #include "GLI/GLI_types.h"
 
-#include "GAM/MS_Micro.h"
-
-unsigned char __cdecl fn_bMicroGetActivationFlag(void *h_MS_Micro)
+/* 0x0042d1a0 */
+unsigned char TEX_ucGetTextureQualityLevel(struct GLI_tdstTexture_ *p_stTexture)
 {
-   return( ((MS_tdxHandleToMicro)h_MS_Micro)->bIsActive );
+   return( (unsigned char)p_stTexture->lTextureQuality );
+}
+
+#include "GAM/MS_Micro.h"
+ACP_tdxBool fn_bMicroGetActivationFlag(MS_tdxHandleToMicro h_MS_Micro)
+{
+   return( h_MS_Micro->bIsActive );
 }
 
 /* 0x00501540 */

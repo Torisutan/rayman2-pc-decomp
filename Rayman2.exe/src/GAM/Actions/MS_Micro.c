@@ -24,8 +24,6 @@ long RetMicroSonoreFILTRE(long indice)
 
 #include "SND/sound3D.h"
 
-unsigned char __cdecl fn_bMicroGetActivationFlag(void *h_MS_Micro);
-
 #include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
 #include "GAM/Macros.h"

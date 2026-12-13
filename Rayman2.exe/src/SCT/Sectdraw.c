@@ -1,6 +1,7 @@
 #include <malloc.h>
 #include "GLI/light.h"
 #include "GEO/Culling.h"
+#include "GEO/GeoBdVol.h"
 #include "MTH/MTH3D.h"
 #include "GAM/GAM_types.h"
 #include "GAM/Actions/StdGame.h"

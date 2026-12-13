@@ -4,6 +4,7 @@
 #include "COL/CsSphElt.h"
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH3D.h"
+#include "GEO/GeoBdVol.h"
 #include "COL/Box.h"
 
 #ifdef ACP_PC_RETAIL_LAYOUT

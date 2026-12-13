@@ -757,8 +757,8 @@ void __cdecl GLI_vSendObjectToParallelLightOtherType(struct GLI_tdstLight_ *p_st
 #include "GLI/watrplan.h"
 
 void __cdecl GLI_vSendObjectToLights(struct GLI_tdstLight_ **p_pstLights, GEO_tdstGeometricObject *p_stVtxBlk,
-                                     float *p_xOut, void *p_vUnused,
-                                     GEO_tdstColor *p_stColorRLIA, int lCount, GLI_tdstInternalGlobalValuesFor3dEngine *p_stEngine)
+                                     GEO_tdstColor *p_stColorRLID, GEO_tdstColor *p_stColorRLIS,
+                                     GEO_tdstColor *p_stColorRLIA, long lCount, GLI_tdstInternalGlobalValuesFor3dEngine *p_stEngine)
 {
     int lLight;
 
@@ -784,14 +784,14 @@ void __cdecl GLI_vSendObjectToLights(struct GLI_tdstLight_ **p_pstLights, GEO_td
         if (lType == 4) {
             GLI_PC_fn_vAccumulateLightColor(p_stLight, p_stVtxBlk, &p_stColorRLIA->xR);
         } else if (lType == 2) {
-            GLI_PC_fn_vDispatchLightAccumulation(p_stLight, p_stVtxBlk, p_xOut, p_stEngine);
+            GLI_PC_fn_vDispatchLightAccumulation(p_stLight, p_stVtxBlk, &p_stColorRLID->xR, p_stEngine);
         } else if (lType == 1) {
-            GLI_PC_fn_vOffsetVerticesByLightProjection(p_stLight, p_stVtxBlk, p_xOut, p_stEngine);
+            GLI_PC_fn_vOffsetVerticesByLightProjection(p_stLight, p_stVtxBlk, &p_stColorRLID->xR, p_stEngine);
         } else if (lType == 5) {
-            GLI_vSendObjectToParallelLightOtherType(p_stLight, p_stVtxBlk, p_xOut, p_stEngine);
+            GLI_vSendObjectToParallelLightOtherType(p_stLight, p_stVtxBlk, &p_stColorRLID->xR, p_stEngine);
         } else if (lType == 3) {
             if (GLI_PC_fn_ulTestLightRangeVsSphere(p_stLight, p_stEngine) != 0) {
-                GLI_vSendObjectToHotSpotLight(p_stLight, p_stVtxBlk, p_xOut, p_stEngine);
+                GLI_vSendObjectToHotSpotLight(p_stLight, p_stVtxBlk, &p_stColorRLID->xR, p_stEngine);
             }
         }
     }

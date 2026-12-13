@@ -179,7 +179,6 @@ void __cdecl GLI_PC_fn_vTransformObjectVerticesClipped(struct GLI_tdstInternalGl
 void __cdecl GLI_PC_fn_vTransformObjectVertices(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals); /* 0x0042CEC0 */
 void __cdecl GLI_PC_fn_vSetSinusEffectVertexColors(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals,
                                                   long lFirstVertex, long lNbVertices); /* 0x00423D00 */
-void __cdecl GLI_vSendObjectToLights();                       /* 0x00428CB0 */
 /* 0x00503D4C */
 extern POS_tdstCompletePosition *g_p_stCurrentInCamCoordsMatrix;
 /* 0x0042AAE0 */
@@ -291,8 +290,8 @@ void __cdecl GLI_xSendObjectToViewportWithLights(
 
     GLI_vSendObjectToLights(GLI_gs_aDEF_p_CurrentListOfLight,
                             p_stGeo,
-                            &GLI_BIG_GLOBALS->GLI_aDEF_stColorsRLID,
-                            &GLI_BIG_GLOBALS->GLI_aDEF_stColorsRLIS,
+                            GLI_BIG_GLOBALS->GLI_aDEF_stColorsRLID,
+                            GLI_BIG_GLOBALS->GLI_aDEF_stColorsRLIS,
                             &GLI_BIG_GLOBALS->GLI_aDEF_stColorsRLIA,
                             g_lActiveLightCount,
                             GLI_BIG_GLOBALS);
@@ -1282,4 +1281,10 @@ void __cdecl GLI_PC_fn_vTransformObjectVerticesSinus(struct GLI_tdstInternalGlob
             p_stSrc++;
         } while (p_stPoint < p_stLast);
     }
+}
+
+void GLI_xComputeLightForObject(GEO_tdstGeometricObject *p_stObj, GEO_tdstColor *Tab_stColor)
+{
+    p_stObj = p_stObj;
+    Tab_stColor = Tab_stColor;
 }

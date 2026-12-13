@@ -74,6 +74,9 @@ void
                        MTH_tdxReal  xYPointB,
                        ACP_tdxHandleOfMaterial hMaterial);
 
+extern CPA_EXPORT void GLI_xComputeLightForObject(GEO_tdstGeometricObject *p_stObj,
+                                GEO_tdstColor *Tab_stColor);
+
 /* 0x00429670 */
 void __cdecl GLI_vDraw2DSpriteWithPercent(
     GLD_tdstViewportAttributes        *p_stViewport,
