@@ -56,11 +56,8 @@ GMT_tdxHandleToGameMaterial GAM_PC_g_hEngineGameMaterial;
 
 #include "MTH/MTH_fopt.h"
 #include "GLI/ui_state.h"
-
-extern void __cdecl SNA_fn_vReadSectionFromDscFile();
 #include "SND/sound3D.h"
 #include "SND/sndldbin.h"
-extern void __cdecl GAM_PC_fn_vCloseExternalCtrlFile(void);
 
 #include "GLI/GLI_Defn.h"
 
@@ -88,12 +85,6 @@ extern void __cdecl GAM_PC_fn_vCloseExternalCtrlFile(void);
 #include "FON/FonPub.h"
 
 #include "GAM/GamSave.h"
-
-extern void (__cdecl *p_fn_vEngine)(void);       /* 0x0049F37C */
-extern void (*p_fn_vDisplayAll)();              /* 0x0049F380 */
-
-/* 0x0045EDA0 */
-void __cdecl GAM_PC_fn_vCreateEngineGameMaterial(void);
 
 /* 0x00403430 */
 void __cdecl GAM_PC_fn_vCreateEngineGameMaterial(void)

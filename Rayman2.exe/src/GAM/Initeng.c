@@ -108,7 +108,6 @@ static void gam_fix_rekey_reloc_table(void)
 extern void __cdecl SNA_fn_vReadSectionFromDscFile();
 #include "SND/sound3D.h"
 #include "SND/sndldbin.h"
-extern void __cdecl GAM_PC_fn_vCloseExternalCtrlFile(void);
 
 #include "GLI/GLI_Defn.h"
 
@@ -130,9 +129,6 @@ extern void __cdecl MOR_fn_vRemoveAllMorphedObjects(void);
 
 /* 0x00492700 */
 extern char *__cdecl FIL_PC_fn_szGetDirectoryOfSaveGame(void);
-
-extern void (__cdecl *p_fn_vEngine)(void);       /* 0x0049F37C */
-extern void (*p_fn_vDisplayAll)();              /* 0x0049F380 */
 
 /* 0x0045EDA0 */
 void __cdecl fn_vLoadFix(void)
@@ -448,7 +444,6 @@ void GAM_PC_fn_vCheckMemoryCanary(void)
     }
 }
 
-void __cdecl GAM_PC_fn_vCreateEngineGameMaterial(void);
 void fn_vFirstInitEngine(void)
 {
 
@@ -523,7 +518,6 @@ void fn_vFirstInitEngine(void)
     TFMT_vSetDefaultValuesCharacter(1.0f, 2.0f, 0.0f);   /* 0x00408590 */
 }
 #include "SAI/SAI_Codec.h"
-void GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg);
 
 void GAM_PC_fn_vInitEngineModules(void)
 {
@@ -600,7 +594,6 @@ static void gam_drm_rekey_reloc_table(void)
 }
 void __cdecl GAM_PC_fn_vSetLevelLoadFlag(void);
 extern void *g_AlphabetCharacterPointer;
-extern void __cdecl GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg);
 unsigned char __cdecl GAM_PC_fn_ucFindLevelNameIndex(char *szName);
 extern unsigned long GAM_PC_g_ulNbFixObject;
 extern unsigned long GAM_PC_g_a_ulFixObject[21];

@@ -32,6 +32,7 @@ extern CPA_EXPORT void SND_fn_vResumeSound(void);
 void SND_pc_fn_vFreeObjectTypeTable(void);                       /* 0x00452950 */
 void SND_pc_fn_vFreeVolumeLines(void);                           /* 0x00452960 */
 void __cdecl SND_pc_fn_vCopyTypeSubTableDefault(long lTypeId);   /* 0x004534A0 */
+long __cdecl SND_pc_fn_lGetTwicePlus25(void);                    /* 0x00451440 */
 
 extern CPA_EXPORT long SND_fn_lCreateMicroSound(void);
 extern CPA_EXPORT void SND_fn_vDestroyMicroSound(long indice);

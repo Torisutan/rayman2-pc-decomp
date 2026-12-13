@@ -27,14 +27,7 @@ void                            *GLI_PC_g_hMenuBackgroundObject;               /
 /* 0x004A727C */
 void *g_AlphabetCharacterPointer;
 
-extern void __cdecl MMG_PC_fn_vInstallTableDsgVars(AI_tdstMind *p_stMind);
-extern void __cdecl MMG_PC_fn_vRunTamperCodeBlock(AI_tdstMind *volatile p_stMind);
-
 #include "GAM/Actions/SectInfo.h"
-
-/* 0x004B7300 */
-extern unsigned long GAM_PC_g_ulNbFixObject;
-extern unsigned long GAM_PC_g_a_ulFixObject[21];
 
 unsigned int *GAM_PC_g_p_ulFixInfo;          /* 0x4B72F0 */
 int           GAM_PC_g_lFixInfoAnchor1;      /* 0x4B72F4 */
@@ -51,10 +44,6 @@ static long GAM_PC_g_lLevelLoadFlag = 1;
 #include "GAM/ObjType.h"
 #include "GAM/STRUCTUR/Engmode.h"
 
-extern void __cdecl GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg);
-
-extern void   __cdecl SNA_fn_vReadSectionFromDscFile(short);
-extern void __cdecl GAM_PC_fn_vCloseExternalCtrlFile(void);
 #include "FIL/File.h"
 #include "GLI/misc_trivial.h"
 #include "GAM/Actions/3dData.h"
@@ -64,11 +53,7 @@ extern void __cdecl GAM_PC_fn_vCloseExternalCtrlFile(void);
 #include "AGO/AGO_pub.h"
 #include "GLI/Init_Gli_helpers.h"
 
-void __cdecl GAM_PC_fn_vReseedLoadTables(void);
-unsigned char __cdecl GAM_PC_fn_ucFindLevelNameIndex(char *szName);
 void __cdecl GAM_PC_fn_vSetLevelLoadFlag(void);
-
-void __cdecl GAM_PC_fn_vProtectFlaggedObjects(int _bSkipTamper);
 
 /* 0x00412BA0 */
 POS_tdstCompletePosition *__cdecl GAM_PC_fn_p_stFindMapLinkPos(long lSubMap, long lEntry)

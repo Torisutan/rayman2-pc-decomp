@@ -46,9 +46,6 @@ void __cdecl IPT_PC_fn_vInitInputDevices(short sHistoricSize, HINSTANCE hInstanc
 
 #include "SAI/Sai_main.h"
 
-/* 0x004928d0 */
-extern unsigned char FIL_PC_g_ucInitMarker;
-
 /* 0x00501420 */
 static char GAM_PC_szDirTail[16];
 #include "SND/sndtype.h"
@@ -106,7 +103,7 @@ void __cdecl SNA_fn_vReadLevelDescLevelSoundBanks(void);
 
 #include "GLI/ui_state.h"
 #include "GLI/ui_reset_redraw.h"
-extern long __cdecl SND_pc_fn_lGetTwicePlus25(void);                           /* 0x00451440 */
+#include "SND/sound3D.h"
 
 #include "SND/SND.h"
 #include "SND/sndres.h"
@@ -117,7 +114,6 @@ extern long __cdecl SND_pc_fn_lGetTwicePlus25(void);                           /
 
 #include "GAM/ObjType.h"
 
-void GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg);
 void __cdecl SNA_fn_vReadSectionFromDscFile(short nCount);
 
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"

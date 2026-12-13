@@ -26,8 +26,6 @@ char              GAM_g_szSlotNameWork[4] = "\\";
 
 #include "FIL/File.h"
 
-extern unsigned char __cdecl GAM_PC_fn_ucSortSaveSlotsByDate(void);   /* 0x410A80 */
-
 #define GAM_RT_pvAllocZeroed(n) TMP_fnp_vMalloc(n)
 
 /* 0x0049F780 */
@@ -468,7 +466,3 @@ void __cdecl fn_vChangeFxVolumeValue(unsigned long ulValue)
     g_stGameOptions.ulFxVolume = ulValue;
     SND_fn_vSetVolumeLineSound(GAM_g_lSoundVolumeLineSound, ulValue);
 }
-
-unsigned char __cdecl GAM_PC_fn_ucUpdateSaveSlotList(void *unused, unsigned long lSlotId);
-
-long __cdecl GAM_PC_fn_lCompareSaveSlotDates(char *pszDirA, char *pszDirB);

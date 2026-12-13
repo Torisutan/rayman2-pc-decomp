@@ -40,9 +40,6 @@
 
 #include "SAI/Sai_main.h"
 
-/* 0x004928d0 */
-extern unsigned char FIL_PC_g_ucInitMarker;
-
 #include "SND/sndtype.h"
 #include "SND/sndfile.h"
 
@@ -84,8 +81,6 @@ void *GAM_PC_g_pvGliLoadExit;     /* 0x00511334 */
 long GAM_PC_g_lSoundOnHD;    /* 0x004A6ADC */
 long GAM_PC_g_lComplete;     /* 0x004A6AE0 */
 
-void __cdecl SNA_fn_vReadLevelDescLevelSoundBanks(void);
-
 #include "GAM/GamOpt.h"
 #include "GLD/GLD_Pu1.h"
 #include "GLI/CdFileLoader.h"
@@ -97,7 +92,6 @@ void __cdecl SNA_fn_vReadLevelDescLevelSoundBanks(void);
 
 #include "GLI/ui_state.h"
 #include "GLI/ui_reset_redraw.h"
-extern long __cdecl SND_pc_fn_lGetTwicePlus25(void);                           /* 0x00451440 */
 
 #include "SND/SND.h"
 #include "SND/sndres.h"
@@ -108,8 +102,6 @@ extern long __cdecl SND_pc_fn_lGetTwicePlus25(void);                           /
 
 #include "GAM/ObjType.h"
 
-void GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg);
 #include "GAM/Basic.h"
-void __cdecl SNA_fn_vReadSectionFromDscFile(short nCount);
 
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"

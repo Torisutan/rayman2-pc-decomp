@@ -249,7 +249,7 @@ void __cdecl RAY_vComputeAllSector(HIE_tdstSuperObject *p_stSuperObj);
 
 #include "GAM/Micros.h"
 
-extern void __cdecl SND_pc_fn_vSetSoundFixedGlobal(double dValue);
+#include "SND/sndldbin.h"
 
 #include "GLI/Brightness.h"
 
@@ -271,14 +271,6 @@ signed char g_cJoystickYmax = C_Pad_DefaultYMaxCalibration;   /* 0x4A40B0 */
 /* 0x4A708C */
 extern void (__cdecl *AI_PC_g_a2_pfnPadCheat[2])(void);
 #define AI_PAD_pfnCheat          (AI_PC_g_a2_pfnPadCheat[1])
-
-extern MTH3D_tdstVector IPT_g_FieldPadGlobalVector;     /* 0x004B9B68 */
-extern short IPT_g_FieldPadHorizontalAxis;              /* 0x004B9B74 */
-extern short IPT_g_FieldPadVerticalAxis;                /* 0x004B9B76 */
-extern float IPT_g_FieldPadAnalogForce;                 /* 0x004B9B78 */
-extern float IPT_g_FieldPadTrueAnalogForce;             /* 0x004B9B7C */
-extern float IPT_g_FieldPadRotationAngle;               /* 0x004B9B80 */
-extern int   IPT_g_FieldPadSector;                      /* 0x004B9B84 */
 
 #include "MTH/MTH_Real.h"
 

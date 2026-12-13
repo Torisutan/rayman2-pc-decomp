@@ -25,4 +25,7 @@ SndBool SND_fn_bInitDataLoadSnd(const char *_szFileTitle);
 /* 0x00454370 */
 int  __stdcall SND_fn_bCanSetOptions(void);
 
+/* 0x00453850 */
+void __cdecl SND_pc_fn_vSetSoundFixedGlobal(double dValue);
+
 #endif

@@ -241,8 +241,11 @@ unsigned char       fn_bLoadPlayerSaveGameAfterLoadLevel(void);            /* 0x
 
 /* 0x0044f4e0 */
 unsigned char       SNA_PC_fn_ucGetLoadType(void);
+void __cdecl        GAM_PC_fn_vCloseExternalCtrlFile(void);                   /* 0x0044F510 */
+void                GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg); /* 0x0044F870 */
 void                GAM_PC_fn_vRewindEngineClock(void);
 void                GAM_PC_fn_vInitEngineModules(void);  /* 0x00403690 */
+void __cdecl        GAM_PC_fn_vCreateEngineGameMaterial(void);  /* 0x0041B4E0 */
 void                SHW_fn_vInitShadow(GLD_tdhDevice _hGLDDevice);
 
 void               *CS_fn_hGetZdxList(unsigned char ucZoneType, void *hSuperObject);

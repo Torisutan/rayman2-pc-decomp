@@ -7,6 +7,7 @@
 
 #include "acp_base.h"
 #include "IPT/IPT_Hdl.h"
+#include "MTH/MTH3D.h"
 
 #if !defined(CPA_EXPORT)
 #if defined(CPA_WANTS_IMPORT)
@@ -89,6 +90,14 @@ ACP_tdxBool IPT_fn_bAButtonPadJustPressed();  /* 0x0042E690 */
 
 void *IPT_fn_p_vAlloc(unsigned long lSize);
 void IPT_fn_vFree(void **p_vPointer);
+
+extern MTH3D_tdstVector IPT_g_FieldPadGlobalVector;     /* 0x004B9B68 */
+extern short IPT_g_FieldPadHorizontalAxis;              /* 0x004B9B74 */
+extern short IPT_g_FieldPadVerticalAxis;                /* 0x004B9B76 */
+extern float IPT_g_FieldPadAnalogForce;                 /* 0x004B9B78 */
+extern float IPT_g_FieldPadTrueAnalogForce;             /* 0x004B9B7C */
+extern float IPT_g_FieldPadRotationAngle;               /* 0x004B9B80 */
+extern int   IPT_g_FieldPadSector;                      /* 0x004B9B84 */
 
 #if defined (__cplusplus)
 }

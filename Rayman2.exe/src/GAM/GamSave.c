@@ -19,8 +19,6 @@
 
 unsigned long GAM_PC_g_ulSaveSlotCount2;   /* 0x4A7068 */
 
-extern unsigned char __cdecl GAM_PC_fn_ucSortSaveSlotsByDate(void);   /* 0x410A80 */
-
 #define GAM_RT_pvAllocZeroed(n) TMP_fnp_vMalloc(n)
 
 static unsigned long GAM_g_ulAllFilesSuffix = 0x2A2E2A5CUL; /* 0x0049F928 */
