@@ -18,8 +18,6 @@ unsigned long GLI_PC_g_ulSizeOfConvertBufferMipMapping;
 
 #include "GLI/GLI_globals.h"
 
-extern long (__cdecl *GLI_g_pfn_SetCommonData)(char const *, void *);
-
 #include "GLI/devinfo.h"
 #include "GLI/texture_mipmap.h"
 

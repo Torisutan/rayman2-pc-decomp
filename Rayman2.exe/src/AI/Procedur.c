@@ -7846,7 +7846,7 @@ void __cdecl RAY_vComputeAllIPOInSector(HIE_tdstSuperObject *p_stNode)
         hPO = IPO_fn_hGetPhysicalObject((IPO_tdxHandleToInstanciatedPhysicalObject)hIPO);
         hVisualSet = PO_fn_hGetVisualSet(hPO);
         sCount = (short)GLI_lGetVisualSetNumbertOfLOD(hVisualSet);
-        hRLI = (ACP_tdxHandleToRadiosity)GMT_fn_hGetMechanicsMaterial((GMT_tdxHandleToGameMaterial)hIPO);
+        hRLI = IPO_fn_hGetRadiosity((IPO_tdxHandleToInstanciatedPhysicalObject)hIPO);
         if (hRLI == NULL)
         {
             hRLI = ISI_fn_hCreateISI(sCount);
@@ -7860,7 +7860,7 @@ void __cdecl RAY_vComputeAllIPOInSector(HIE_tdstSuperObject *p_stNode)
                     sIndex++;
                 } while ((int)sIndex < (int)sCount);
             }
-            GMT_fn_vSetMechanicsMaterial((GMT_tdxHandleToGameMaterial)hIPO, (void *)hRLI);
+            IPO_fn_vSetRadiosity((IPO_tdxHandleToInstanciatedPhysicalObject)hIPO, hRLI);
         }
 
         if (0 < (int)sCount)

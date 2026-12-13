@@ -28,9 +28,6 @@ void          __cdecl GLI_PC_fn_vLoadTexGlobalsFull(void);     /* 0x004237f0 */
 #include "ISI/ISI_Ext.h"
 #include "GLI/Cache.h"
 #include "ERM/CpaError.h"
-void          __cdecl SNA_PC_vReloadGptTable(void);            /* 0x0044cf10 */
-void          __cdecl SNA_PC_vReleaseGptTable(void);           /* 0x0044cf60 */
-void          __cdecl SNA_PC_vRelocateGptSlot(unsigned long *_p_ulSlot); /* 0x0044d040 */
 
 static const char GLI_CD_szInsertMsg[] = "Please insert the CD";
 

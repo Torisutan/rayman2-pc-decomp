@@ -754,8 +754,6 @@ void __cdecl GLI_vSendObjectToParallelLightOtherType(struct GLI_tdstLight_ *p_st
     }
 }
 
-/* 0x00503C20 */
-extern unsigned char GLI_PC_g_aucActiveLightForChar[300];
 #include "GLI/watrplan.h"
 
 void __cdecl GLI_vSendObjectToLights(struct GLI_tdstLight_ **p_pstLights, GEO_tdstGeometricObject *p_stVtxBlk,

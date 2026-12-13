@@ -21,7 +21,7 @@
 
 #include "GEO/GEO_globals.h"
 #include "AI/AI_Erm.h"
-extern unsigned char g_ucIPTModuleId;    /* 0x004A0CFC */
+#include "IPT/IPT.h"
 #include "TMP/ErmTmp.h"
 #include "SND/SND_globals.h"
 unsigned char g_ucFONModuleId = 0xFF;   /* 0x0049F6AC */

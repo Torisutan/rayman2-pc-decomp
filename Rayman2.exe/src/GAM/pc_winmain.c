@@ -353,7 +353,7 @@ void __cdecl GAM_PC_fn_vSetDisplayFullScreen(unsigned long bFullScreen)
 }
 
 /* 0x004013c0 */
-void GAM_PC_fn_vGetAppContext(unsigned long *p_aContext)
+void fn_vInitSoundStruct(unsigned long *p_aContext)
 {
     p_aContext[0] = (unsigned long)(GAM_PC_g_hInstance);
     p_aContext[1] = (unsigned long)(*g_hWnd);

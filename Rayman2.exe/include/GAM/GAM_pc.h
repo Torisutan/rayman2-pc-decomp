@@ -14,7 +14,7 @@ extern HANDLE GAM_PC_g_hEngineEventIsDead;    /* 0x004e0ed0 */
 extern HANDLE GAM_PC_g_hEngineEventIsPaused;  /* 0x004e0ed4 */
 
 /* 0x004013c0 */
-void GAM_PC_fn_vGetAppContext(unsigned long *p_aContext);
+void fn_vInitSoundStruct(unsigned long *p_aContext);
 
 /* 0x004013f0 */
 HINSTANCE GAM_PC_fn_hGetAppInstance(void);

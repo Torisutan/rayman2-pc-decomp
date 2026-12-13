@@ -34,8 +34,6 @@ static const char GAM_INIT_szRbMode[]      = "rb";
 
 #include "MMG/CpaMmg.h"
 #include "GMT/GMT_types.h"
-/* 0x0042DEC0 */
-void __cdecl IPT_PC_fn_vInitInputDevices(short sHistoricSize, HINSTANCE hInstance, HWND hWindow, long lParam);
 
 #include "GLI/Init_Gli_helpers.h"
 #include "GLI/misc_trivial.h"

@@ -15,6 +15,8 @@
 #define GLI_C_LightMap		0x01
 #define GLI_C_LightPerso	0x02
 
+#define GLI_C_lMaxFog			16
+
 typedef struct tdstFogParams_
 {
 	MTH_tdxReal		xDepthStart;
@@ -38,6 +40,10 @@ extern GEO_tdstColor	GLI_stFogColor;   /* 0x00504000 */
 extern ACP_tdxBool	GLI_g_bSaveFog;   /* 0x00503D68 */
 
 extern tdstFogParams	GLI_g_stSaveFog;   /* 0x00503D80 */
+
+extern tdstFogParams GLI_ga_stFogTable[ GLI_C_lMaxFog ];   /* 0x00503DC0 */
+extern tdstFogParams *GLI_gp_stCurrentFog;   /* 0x004A0714 */
+extern tdstFogParams *GLI_gp_stLastFog;      /* 0x004A0718 */
 
 struct GLI_tdstLight_;
 void			GLI_xSetLightState ( struct GLI_tdstLight_ *p_stLight , long b_lOnOff ) ;		/* 0x00426F40 */
@@ -97,5 +103,7 @@ void GLI_PC_fn_vPackVertexColoursIdx(struct GLI_tdstInternalGlobalValuesFor3dEng
 void GLI_PC_fn_vPackVertexColoursAll(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stThis, short sCount);                     /* 0x0042D680 */
 void GLI_PC_fn_vPackVertexColoursIdxRaw(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stThis, short sCount, short *psIdx);    /* 0x0042D7D0 */
 void GLI_PC_fn_vPackVertexColoursAllRaw(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stThis, short sCount);                  /* 0x0042D940 */
+/* 0x00503C20 */
+extern unsigned char GLI_PC_g_aucActiveLightForChar[];
 
 #endif

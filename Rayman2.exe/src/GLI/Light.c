@@ -49,16 +49,16 @@ long __cdecl GLI_lGetLightType(struct GLI_tdstLight_ *p_stLight)
 
 #include "GLI/GLI_BigGlobals.h"
 
-struct tdstFogParams_ GLI_PC_a_ucFogRing[16];
-struct tdstFogParams_ *GLI_PC_p_cFogRingCursor = GLI_PC_a_ucFogRing;
-struct tdstFogParams_ *GLI_PC_p_cFogRingEnd    = GLI_PC_a_ucFogRing + 16;
+tdstFogParams GLI_ga_stFogTable[ GLI_C_lMaxFog ];   /* 0x00503DC0 */
+tdstFogParams *GLI_gp_stCurrentFog = GLI_ga_stFogTable;   /* 0x004A0714 */
+tdstFogParams *GLI_gp_stLastFog    = GLI_ga_stFogTable + GLI_C_lMaxFog;   /* 0x004A0718 */
 
 void __cdecl GLI_vSetFog2(MTH_tdxReal xBlendStart, MTH_tdxReal xDepthStart, MTH_tdxReal xBlendEnd,
                           MTH_tdxReal xDepthEnd, MTH_tdxReal xInfinite, GEO_tdstColor *p_stFogColor)
 {
     struct tdstFogParams_ *p_stSlot;
 
-#define p_stEntry GLI_PC_p_cFogRingCursor
+#define p_stEntry GLI_gp_stCurrentFog
 
     if (xDepthEnd < xDepthStart) {
         p_stEntry->xDepthStart = xDepthEnd;
@@ -88,7 +88,7 @@ void __cdecl GLI_vSetFog2(MTH_tdxReal xBlendStart, MTH_tdxReal xDepthStart, MTH_
 
     p_stEntry->stColor = *p_stFogColor;
 
-    for (p_stSlot = GLI_PC_a_ucFogRing; p_stSlot < p_stEntry; p_stSlot++) {
+    for (p_stSlot = GLI_ga_stFogTable; p_stSlot < p_stEntry; p_stSlot++) {
         if (memcmp(p_stEntry, p_stSlot, sizeof(struct tdstFogParams_)) == 0) {
             GLI_BIG_GLOBALS->p_stActiveFog = p_stSlot;
             return;
@@ -96,9 +96,9 @@ void __cdecl GLI_vSetFog2(MTH_tdxReal xBlendStart, MTH_tdxReal xDepthStart, MTH_
     }
 
     GLI_BIG_GLOBALS->p_stActiveFog = p_stEntry;
-    GLI_PC_p_cFogRingCursor = p_stEntry + 1;
-    if (GLI_PC_p_cFogRingCursor == GLI_PC_p_cFogRingEnd) {
-        GLI_PC_p_cFogRingCursor = GLI_PC_a_ucFogRing;
+    GLI_gp_stCurrentFog = p_stEntry + 1;
+    if (GLI_gp_stCurrentFog == GLI_gp_stLastFog) {
+        GLI_gp_stCurrentFog = GLI_ga_stFogTable;
     }
 #undef p_stEntry
 }

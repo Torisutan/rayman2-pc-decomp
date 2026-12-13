@@ -155,7 +155,7 @@
 },
 {
 "addr": "0x004013C0",
-"name": "GAM_PC_fn_vGetAppContext",
+"name": "fn_vInitSoundStruct",
 "src": "src/GAM/pc_winmain.c",
 "len": 29,
 "verdict": "EXACT"
@@ -1656,14 +1656,14 @@
 "name": "fn_vTreatDynamicHierarchy",
 "src": "src/GAM/GameEng.c",
 "len": 585,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040AA10",
 "name": "fn_vTreatDynamicHierarchyOfPlatForms",
 "src": "src/GAM/GameEng.c",
 "len": 379,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040AB90",
@@ -11189,7 +11189,7 @@
 "addr": "0x0044D0B0",
 "name": "SNA_PC_vReadAndRelocateBlock",
 "src": "src/MMG/SNA_reloc.c",
-"len": 167,
+"len": 165,
 "verdict": "MISMATCH"
 },
 {
@@ -11218,7 +11218,7 @@
 "name": "SNA_PC_vReadAndRelocateSnd",
 "src": "src/MMG/SNA_reloc.c",
 "len": 171,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0044D3A0",
@@ -11259,7 +11259,7 @@
 "addr": "0x0044D4F0",
 "name": "SNA_fn_bReadAllMemoryBlocks",
 "src": "src/MMG/SNA_reloc.c",
-"len": 1111,
+"len": 1110,
 "verdict": "MISMATCH"
 },
 {
@@ -20073,7 +20073,7 @@
 "name": "CAM_fn_vComputeSpeed",
 "src": "src/AI/CAM_Base.c",
 "len": 1580,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00485180",
@@ -22417,7 +22417,7 @@
 "addr": "0x00494D90",
 "name": "INO_fn_hCreateDevice",
 "src": "src/INO/INO.c",
-"len": 470,
+"len": 472,
 "verdict": "MISMATCH"
 },
 {

@@ -37,7 +37,7 @@ void (*GAM_PC_g_pfn_ActualizeClockHook)(void) = GAM_PC_fn_vRewindEngineClock;
 #include "GAM/PlayAnim.h"
 
 #include "AI/AI_globals.h"
-extern void __cdecl AI_PC_fn_vReinitAIInDynamicWorlds(void);
+#include "AI/AI_Proto.h"
 #define GAM_M_h_StdCamCaracter (g_stEngineStructure.h_StdCamCaracter)
 #include "GAM/Objinit.h"
 #include "MEC/MecBase.h"
@@ -572,7 +572,6 @@ LAB_SetNextLevel:
 }
 #include "GEO/GeoMem.h"
 #include "GAM/ZeMem.h"
-#include "AI/AI_Proto.h"
 #include "SAI/Sai_main.h"
 
 /* 0x00405810 */

@@ -143,15 +143,6 @@ float IPT_g_FieldPadTrueAnalogForce;
 float IPT_g_FieldPadRotationAngle;
 int   IPT_g_FieldPadSector;
 
-typedef union IPT_PC_tduGetSetParam_
-{
-    long           lValue;
-    short          wValue;
-    float          xValue;
-    MTH3D_tdstVector  stVectorValue;
-    long              alVectorValue[3];
-} IPT_PC_tduGetSetParam;
-
 /* 0x0042DE50 */
 void __cdecl IPT_fn_vFirstInitInput(void)
 {
@@ -330,12 +321,6 @@ void __cdecl IPT_fn_vDesactivateEntryElement(IPT_tdstEntryElement *_hEntryElemen
         _hEntryElement->lState      = -2;
     }
 }
-
-typedef struct IPT_PC_tdstGetSetParam_
-{
-    IPT_PC_tduGetSetParam uParam;
-    int                   eType;
-} IPT_PC_tdstGetSetParam;
 
 /* 0x0042E1C0 */
 unsigned char __cdecl IPT_fn_bAJoypadConnected(void)
@@ -632,109 +617,103 @@ unsigned char __cdecl IPT_fn_bAButtonPadJustPressed(void)
     return IPT_C_FALSE;
 }
 
+#include "AI/GSParam.h"
+#include "AI/ProtFild.h"
+
 /* 0x0048D110 */
-unsigned char IPT_PC_fn_ucGetFieldPadGlobalVector(void *hSuperObject, IPT_PC_tdstGetSetParam *p_stValue)
+unsigned char IPT_PC_fn_ucGetFieldPadGlobalVector(HIE_tdxHandleToSuperObject hSuperObject, struct tdstGetSetParam_ *p_stValue)
 {
-    p_stValue->uParam.alVectorValue[0] = *(long *)&IPT_g_FieldPadGlobalVector.xX;
-    p_stValue->uParam.alVectorValue[1] = *(long *)&IPT_g_FieldPadGlobalVector.xY;
-    p_stValue->uParam.alVectorValue[2] = *(long *)&IPT_g_FieldPadGlobalVector.xZ;
-    p_stValue->eType = 0x15;
-    return 1;
+    M_Full_GetSetParam_p_stVertex(p_stValue, &IPT_g_FieldPadGlobalVector);
+    return C_VALID_GET;
 }
 
 /* 0x0048D140 */
-unsigned char IPT_PC_fn_ucSetFieldPadGlobalVector(void *hSuperObject, IPT_PC_tdstGetSetParam *p_stValue)
+unsigned char IPT_PC_fn_ucSetFieldPadGlobalVector(HIE_tdxHandleToSuperObject hSuperObject, struct tdstGetSetParam_ *p_stValue)
 {
-    IPT_g_FieldPadGlobalVector = p_stValue->uParam.stVectorValue;
-    return 1;
+    IPT_g_FieldPadGlobalVector = M_GetSetParam_stVectorValue(p_stValue);
+    return C_VALID_SET;
 }
 
 /* 0x0048D160 */
-unsigned char IPT_PC_fn_ucGetFieldPadHorizontalAxis(void *hSuperObject, IPT_PC_tdstGetSetParam *p_stValue)
+unsigned char IPT_PC_fn_ucGetFieldPadHorizontalAxis(HIE_tdxHandleToSuperObject hSuperObject, struct tdstGetSetParam_ *p_stValue)
 {
-    p_stValue->uParam.lValue = IPT_g_FieldPadHorizontalAxis;
-    p_stValue->eType = 6;
-    return 1;
+    M_Full_GetSetParam_Integer(p_stValue, IPT_g_FieldPadHorizontalAxis);
+    return C_VALID_GET;
 }
 
 /* 0x0048D180 */
-unsigned char IPT_PC_fn_ucSetFieldPadHorizontalAxis(void *hSuperObject, IPT_PC_tdstGetSetParam *p_stValue)
+unsigned char IPT_PC_fn_ucSetFieldPadHorizontalAxis(HIE_tdxHandleToSuperObject hSuperObject, struct tdstGetSetParam_ *p_stValue)
 {
-    IPT_g_FieldPadHorizontalAxis = p_stValue->uParam.wValue;
-    return 1;
+    IPT_g_FieldPadHorizontalAxis = M_GetSetParam_wValue(p_stValue);
+    return C_VALID_SET;
 }
 
 /* 0x0048D1A0 */
-unsigned char IPT_PC_fn_ucGetFieldPadVerticalAxis(void *hSuperObject, IPT_PC_tdstGetSetParam *p_stValue)
+unsigned char IPT_PC_fn_ucGetFieldPadVerticalAxis(HIE_tdxHandleToSuperObject hSuperObject, struct tdstGetSetParam_ *p_stValue)
 {
-    p_stValue->uParam.lValue = IPT_g_FieldPadVerticalAxis;
-    p_stValue->eType = 6;
-    return 1;
+    M_Full_GetSetParam_Integer(p_stValue, IPT_g_FieldPadVerticalAxis);
+    return C_VALID_GET;
 }
 
 /* 0x0048D1C0 */
-unsigned char IPT_PC_fn_ucSetFieldPadVerticalAxis(void *hSuperObject, IPT_PC_tdstGetSetParam *p_stValue)
+unsigned char IPT_PC_fn_ucSetFieldPadVerticalAxis(HIE_tdxHandleToSuperObject hSuperObject, struct tdstGetSetParam_ *p_stValue)
 {
-    IPT_g_FieldPadVerticalAxis = p_stValue->uParam.wValue;
-    return 1;
+    IPT_g_FieldPadVerticalAxis = M_GetSetParam_wValue(p_stValue);
+    return C_VALID_SET;
 }
 
 /* 0x0048D1E0 */
-unsigned char IPT_PC_fn_ucGetFieldPadAnalogForce(void *hSuperObject, IPT_PC_tdstGetSetParam *p_stValue)
+unsigned char IPT_PC_fn_ucGetFieldPadAnalogForce(HIE_tdxHandleToSuperObject hSuperObject, struct tdstGetSetParam_ *p_stValue)
 {
-    p_stValue->uParam.xValue = IPT_g_FieldPadAnalogForce;
-    p_stValue->eType = 8;
-    return 1;
+    M_Full_GetSetParam_Float(p_stValue, IPT_g_FieldPadAnalogForce);
+    return C_VALID_GET;
 }
 
 /* 0x0048D200 */
-unsigned char IPT_PC_fn_ucSetFieldPadAnalogForce(void *hSuperObject, IPT_PC_tdstGetSetParam *p_stValue)
+unsigned char IPT_PC_fn_ucSetFieldPadAnalogForce(HIE_tdxHandleToSuperObject hSuperObject, struct tdstGetSetParam_ *p_stValue)
 {
-    IPT_g_FieldPadAnalogForce = p_stValue->uParam.xValue;
-    return 1;
+    IPT_g_FieldPadAnalogForce = M_GetSetParam_xValue(p_stValue);
+    return C_VALID_SET;
 }
 
 /* 0x0048D210 */
-unsigned char IPT_PC_fn_ucGetFieldPadTrueAnalogForce(void *hSuperObject, IPT_PC_tdstGetSetParam *p_stValue)
+unsigned char IPT_PC_fn_ucGetFieldPadTrueAnalogForce(HIE_tdxHandleToSuperObject hSuperObject, struct tdstGetSetParam_ *p_stValue)
 {
-    p_stValue->uParam.xValue = IPT_g_FieldPadTrueAnalogForce;
-    p_stValue->eType = 8;
-    return 1;
+    M_Full_GetSetParam_Float(p_stValue, IPT_g_FieldPadTrueAnalogForce);
+    return C_VALID_GET;
 }
 
 /* 0x0048D230 */
-unsigned char IPT_PC_fn_ucSetFieldPadTrueAnalogForce(void *hSuperObject, IPT_PC_tdstGetSetParam *p_stValue)
+unsigned char IPT_PC_fn_ucSetFieldPadTrueAnalogForce(HIE_tdxHandleToSuperObject hSuperObject, struct tdstGetSetParam_ *p_stValue)
 {
-    IPT_g_FieldPadTrueAnalogForce = p_stValue->uParam.xValue;
-    return 1;
+    IPT_g_FieldPadTrueAnalogForce = M_GetSetParam_xValue(p_stValue);
+    return C_VALID_SET;
 }
 
 /* 0x0048D240 */
-unsigned char IPT_PC_fn_ucGetFieldPadRotationAngle(void *hSuperObject, IPT_PC_tdstGetSetParam *p_stValue)
+unsigned char IPT_PC_fn_ucGetFieldPadRotationAngle(HIE_tdxHandleToSuperObject hSuperObject, struct tdstGetSetParam_ *p_stValue)
 {
-    p_stValue->uParam.xValue = IPT_g_FieldPadRotationAngle;
-    p_stValue->eType = 8;
-    return 1;
+    M_Full_GetSetParam_Float(p_stValue, IPT_g_FieldPadRotationAngle);
+    return C_VALID_GET;
 }
 
 /* 0x0048D260 */
-unsigned char IPT_PC_fn_ucSetFieldPadRotationAngle(void *hSuperObject, IPT_PC_tdstGetSetParam *p_stValue)
+unsigned char IPT_PC_fn_ucSetFieldPadRotationAngle(HIE_tdxHandleToSuperObject hSuperObject, struct tdstGetSetParam_ *p_stValue)
 {
-    IPT_g_FieldPadRotationAngle = p_stValue->uParam.xValue;
-    return 1;
+    IPT_g_FieldPadRotationAngle = M_GetSetParam_xValue(p_stValue);
+    return C_VALID_SET;
 }
 
 /* 0x0048D270 */
-unsigned char IPT_PC_fn_ucGetFieldPadSector(void *hSuperObject, IPT_PC_tdstGetSetParam *p_stValue)
+unsigned char IPT_PC_fn_ucGetFieldPadSector(HIE_tdxHandleToSuperObject hSuperObject, struct tdstGetSetParam_ *p_stValue)
 {
-    p_stValue->uParam.lValue = IPT_g_FieldPadSector;
-    p_stValue->eType = 6;
-    return 1;
+    M_Full_GetSetParam_Integer(p_stValue, IPT_g_FieldPadSector);
+    return C_VALID_GET;
 }
 
 /* 0x0048D290 */
-unsigned char IPT_PC_fn_ucSetFieldPadSector(void *hSuperObject, IPT_PC_tdstGetSetParam *p_stValue)
+unsigned char IPT_PC_fn_ucSetFieldPadSector(HIE_tdxHandleToSuperObject hSuperObject, struct tdstGetSetParam_ *p_stValue)
 {
-    IPT_g_FieldPadSector = p_stValue->uParam.lValue;
-    return 1;
+    IPT_g_FieldPadSector = M_GetSetParam_lValue(p_stValue);
+    return C_VALID_SET;
 }

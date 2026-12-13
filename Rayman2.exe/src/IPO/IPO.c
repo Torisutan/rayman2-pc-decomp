@@ -12,3 +12,9 @@ ACP_tdxHandleToRadiosity IPO_fn_hGetRadiosity(IPO_tdxHandleToInstanciatedPhysica
 {
     return _hInstanciatedPhysicalObject->hReceivedLightIntensity;
 }
+
+/* 0x0042DE40 */
+void IPO_fn_vSetRadiosity(IPO_tdxHandleToInstanciatedPhysicalObject _hInstanciatedPhysicalObject, ACP_tdxHandleToRadiosity _hRadiosity)
+{
+    _hInstanciatedPhysicalObject->hReceivedLightIntensity = _hRadiosity;
+}

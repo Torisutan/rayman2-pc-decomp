@@ -481,7 +481,7 @@ void fn_vFirstInitEngine(void)
     if (SNA_PC_fn_ucGetLoadType() != 1)
         fn_vInitAI(FALSE);
     SND_fn_vSetSoftDirectory(FIL_PC_fn_szGetSoundDir());
-    GAM_PC_fn_vGetAppContext((void*)&SndInit);
+    fn_vInitSoundStruct((void*)&SndInit);
     SND_fn_iInitSound(&SndInit);
     SND_fn_vSetDopplerFactorSound(0);   /* 0x452a90 */
     SND_fn_bInitDataLoadSnd((char *)GAM_ENG_szGameName);

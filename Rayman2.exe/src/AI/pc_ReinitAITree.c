@@ -2,6 +2,7 @@
 #include "HIE/HIE_types.h"
 #include "GAM/GAM_types.h"
 #include "AI/AI_globals.h"
+#include "AI/AI_Proto.h"
 
 void __cdecl fn_vReinitActors(HIE_tdstSuperObject *p_stSO);
 

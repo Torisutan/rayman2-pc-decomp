@@ -39,6 +39,8 @@ extern CPA_EXPORT void IPT_fn_vInitMemory(unsigned long _ulMemSize);
 extern CPA_EXPORT void IPT_fn_vInitInputWhenLoadSnapshot( HINSTANCE hInstance, HWND hWindow );
 extern CPA_EXPORT void IPT_fn_vDesinitInputWhenLoadSnapshot();
 
+/* 0x0042DEC0 */
+void __cdecl IPT_PC_fn_vInitInputDevices(short sHistoricSize, HINSTANCE hInstance, HWND hWindow, long lParam);
 #endif
 
 extern CPA_EXPORT void IPT_fn_vInitInput(short sHistoricSize);

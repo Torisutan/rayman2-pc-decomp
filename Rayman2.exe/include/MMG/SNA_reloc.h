@@ -93,6 +93,10 @@ void __cdecl MMG_PC_fn_vInstallTableDsgVars(struct AI_tdstMind_ *p_stMind);     
 void __cdecl MMG_PC_fn_vRunTamperCodeBlock(struct AI_tdstMind_ *volatile p_stMind);   /* 0x00467350 */
 void __cdecl MMG_PC_fn_vFillTamperApiTable(unsigned long *_p_ulTable);   /* 0x00467130 */
 
+void __cdecl SNA_PC_vReloadGptTable(void);                        /* 0x0044CF10 */
+void __cdecl SNA_PC_vReleaseGptTable(void);                       /* 0x0044CF60 */
+void __cdecl SNA_PC_vRelocateGptSlot(unsigned long *_p_ulSlot);   /* 0x0044D040 */
+
 #ifdef __cplusplus
 }
 #endif

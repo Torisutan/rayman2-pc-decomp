@@ -86,7 +86,7 @@ static unsigned char INO_PC_ucCapsOn;
 
 int __cdecl INO_PC_lGetStoredValue(void);
 
-extern int IPT_PC_g_bMouseEnabled;
+#include "IPT/IPT.h"
 
 /* 0x004B9C58 */
 int INO_PC_g_lStoredValue;
