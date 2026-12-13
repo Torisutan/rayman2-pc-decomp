@@ -85,6 +85,8 @@ extern CPA_EXPORT BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev,enum Synchr
 extern    CPA_EXPORT BOOL GLD_bDeleteDevice( GLD_tdhDevice );
 extern    CPA_EXPORT BOOL GLD_bSwapDeviceMode( GLD_tdhDevice, BOOL );
 extern    CPA_EXPORT BOOL GLD_bSwapToWindowedMode( GLD_tdhDevice, BOOL );
+
+extern    CPA_EXPORT BOOL GLD_fn_bChangeDeviceDisplayMode( GLD_tdhDevice );
 extern    CPA_EXPORT BOOL GLD_bClearDevice( GLD_tdhDevice );
 extern    CPA_EXPORT BOOL GLD_bClearDeviceWithChoice( GLD_tdhDevice, short );
 extern    CPA_EXPORT BOOL GLD_bSetFullScreenModeForDevice( GLD_tdhDevice, DWORD, DWORD, DWORD, HWND );   /* 0x004204E0 */

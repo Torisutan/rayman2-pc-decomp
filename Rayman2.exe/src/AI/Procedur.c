@@ -239,8 +239,6 @@ void __cdecl RAY_vComputeAllSector(HIE_tdstSuperObject *p_stSuperObj);
 
 #include "GAM/STRUCTUR/Engmode.h"
 
-extern float MEC_g_xBaseCoeff;   /* 0x004B72C4 */
-extern float MEC_g_xWalkCoeff;   /* 0x004B72C8 */
 #define AI_DAT_xGlobalMecReal0  MEC_g_xBaseCoeff
 #define AI_DAT_xGlobalMecReal1  MEC_g_xWalkCoeff
 

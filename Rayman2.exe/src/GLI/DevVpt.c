@@ -879,7 +879,7 @@ BOOL GLD_bSwapToWindowedMode(short hDev, int bRebuildMode)
 }
 
 /* 0x00421420 */
-long __cdecl GLD_fn_bChangeDeviceDisplayMode(GLD_tdhDevice hDev)
+BOOL __cdecl GLD_fn_bChangeDeviceDisplayMode(GLD_tdhDevice hDev)
 {
     GLD_tdstDeviceAttributes stDevAttrib;
     GLD_tdpstViewport        a_pstViewports[ C_NB_MAX_VPT_IN_DEV ];

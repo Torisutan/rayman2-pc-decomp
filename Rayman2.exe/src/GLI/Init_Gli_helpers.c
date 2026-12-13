@@ -59,7 +59,7 @@ static const char GLI_PC_C_szErrBodyCould[]   =
 
 #include "GLI/Init_Gli.h"
 #include "GLI/texture_lifecycle.h"
-extern long __cdecl GLD_fn_bChangeDeviceDisplayMode(short hDev);
+#include "GLD/GLD_Pub.h"
 
 /* 0x00422ab0 */
 struct GLI_tdstCamera_;

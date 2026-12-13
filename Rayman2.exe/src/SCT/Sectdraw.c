@@ -209,8 +209,7 @@ long SCT_fn_lSendSectorToViewportStatic(void *_p_stAbsolutePositionOfCamera, voi
 	return lCullingResult;
 }
 
-/* 0x0044B1B0 */
-extern unsigned char GAM_g_bInGameMenu;
+#include "GAM/GAM_globals.h"
 #include "GLI/light.h"
 #include "GEO/Culling.h"
 extern void __cdecl SHW_fn_vDrawShadow(void *p_stVpt, void *p_stSuperObject,

@@ -158,8 +158,7 @@ static tdpfnResNameCallback SND_pc_g_pfnResNameCallback;
 extern void *__cdecl SND_pc_fn_pstFindBankItemById(long lKey);                 /* 0x00454380 */
 extern int   __cdecl SND_pc_fn_iSetResourceVolumeByType(tdstBlockResourceMem *pRes, long lVolume); /* 0x004585B0 */
 
-/* 0x00454EE0 */
-extern long __stdcall SND_fn_rGetDopplerFactor(void);
+#include "SND/sndspace.h"
 
 void __stdcall SND_fn_vWaitForValueThreadSnd(unsigned long *p_ulValue,
                                              unsigned long ulExpected)

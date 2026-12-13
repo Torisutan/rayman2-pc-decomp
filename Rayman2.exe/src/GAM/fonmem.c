@@ -6,8 +6,7 @@
 #include "FON/fonmem.h"
 #include "FON/FonPub.h"
 
-/* 0x0049F6AC */
-extern unsigned char g_ucFONModuleId;
+#include "FON/fonerm.h"
 static unsigned long gs_ulFontTextMemorySize;  /* 0x004A7108 */
 
 /* 0x00419300 */

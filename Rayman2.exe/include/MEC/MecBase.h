@@ -13,6 +13,9 @@ struct HIE_tdstSuperObject_;
 
 extern MTH_tdxReal MEC_g_xClimbSpeedLimit;   /* 0x004A10D4 */
 
+extern MTH_tdxReal MEC_g_xBaseCoeff;   /* 0x004B72C4 */
+extern MTH_tdxReal MEC_g_xWalkCoeff;   /* 0x004B72C8 */
+
 struct DNM_stDynamics *MEC_p_stDynamicsBaseMechanics   /* 0x00431AD0 */
 (
 	struct DNM_stDynamics *p_stDynamic,
