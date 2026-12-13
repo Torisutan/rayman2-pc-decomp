@@ -32,8 +32,7 @@ static __inline void MOR_PC_vSetSuperObjectObjectAndType(HIE_tdstSuperObject *_h
 
 typedef struct { GEO_tdstElementCones stCones; long lPcTail; } MOR_PC_tdstElementCones12;
 
-/* 0x0042af20 */
-extern GEO_tdstGeometricObject *GLI_hGetVisualSetGeometricForADistance(GEO_tdstVisualSet *p_stVSE, MTH_tdxReal xThreshold);
+#include "GLI/VisuSet.h"
 
 /* 0x004435E0 */
 ACP_tdxIndex __cdecl MOR_fn_xPrepareMorph(HIE_tdstSuperObject *_hActorSuperObject,

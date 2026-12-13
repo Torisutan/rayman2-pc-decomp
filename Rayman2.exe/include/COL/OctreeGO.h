@@ -55,4 +55,11 @@ void __cdecl COL_fn_vExploreOctreeWithBox(COL_tdpstOctree      p_stOctree,
                                           COL_tdpstOctreeNode *d_pstSelectedNode,
                                           ACP_tdxIndex        *p_xNumberOfSelectedNodes);
 
+void COL_fn_vExploreOctreeWithSegment ( COL_tdpstOctree p_stOctree,
+                                        MTH3D_tdstVector *p_stVertexA,
+                                        MTH3D_tdstVector *p_stVectAB,
+                                        COL_tdpstOctreeNode *d_pstSelectedNode,
+                                        MTH_tdxReal *d_xSelectedT,
+                                        ACP_tdxIndex *p_xNumberOfSelectedNodes );
+
 #endif

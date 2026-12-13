@@ -20,12 +20,7 @@ ACP_tdxBool INT_fn_bIntersectSegmentWithTriangle(MTH3D_tdstVector *p_stVertexA, 
 ACP_tdxBool INT_fn_bGetInclusionPointInCone(MTH3D_tdstVector *p_stPoint, MTH3D_tdstVector *p_stTopPoint,
                                             MTH3D_tdstVector *p_stBasePoint, MTH_tdxReal xBaseRadius);  /* 0x00492250 */
 
-void COL_fn_vExploreOctreeWithSegment(COL_tdpstOctree      p_stOctree,
-                                      MTH3D_tdstVector    *p_stVertexA,
-                                      MTH3D_tdstVector    *p_stVectAB,
-                                      COL_tdpstOctreeNode *d_pstSelectedNode,
-                                      MTH_tdxReal         *d_xSelectedT,
-                                      ACP_tdxIndex        *p_xNumberOfSelectedNodes);
+#include "COL/OctreeGO.h"
 
 ACP_tdxBool INT_fn_bIntersectSegmentWithBox(MTH3D_tdstVector *p_stVertex1,
                                             MTH3D_tdstVector *p_stVertex2,

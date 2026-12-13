@@ -36,9 +36,6 @@ MTH_tdxReal __cdecl fn_xMSLightGetOffsetZ(void *h)
 
 #include "GLI/light_st.h"
 
-extern void __cdecl GLI_vStoreLightForInit(void *p_stLight, SAI_tdeFlags eUserFlags);     /* 0x426DA0 */
-extern void __cdecl GLI_vRemoveLightForInit(void *p_stLight, SAI_tdeFlags eUserFlags);    /* 0x426E70 */
-
 void __cdecl fn_vLightSavedValueSAI(MS_tdxHandleToMSLight _h_MSLight)
 {
 }

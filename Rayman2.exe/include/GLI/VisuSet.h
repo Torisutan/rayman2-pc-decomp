@@ -11,6 +11,9 @@
 /* 0x0042AE70 */
 GEO_tdxHandleToVisualSet GLI_p_stCreateTMPVisualSet ( long lNbLOD);
 
+/* 0x0042AF20 */
+struct GEO_tdstGeometricObject_  *GLI_hGetVisualSetGeometricForADistance( GEO_tdxHandleToVisualSet p_stVSE, MTH_tdxReal xThreshold );
+
 /* 0x0042AEF0 */
 extern CPA_EXPORT void   GLI_vGetVisualSetLOD ( void *p_stVisualSet, long lNumberOfLodToGet, MTH_tdxReal *p_xThreshold, struct GEO_tdstGeometricObject_ **h_stObject );
 

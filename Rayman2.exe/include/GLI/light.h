@@ -3,6 +3,7 @@
 
 #include "GEO/color.h"
 #include "POS/POS_types.h"
+#include "SAI/SAI_Enum.h"
 
 #define GLI_C_lParallelLight				1
 #define GLI_C_lSphericalLight				2
@@ -87,5 +88,8 @@ extern CPA_EXPORT void GLI_xSetViewportLightsOnOff(unsigned char bOnOff);
 /* 0x00426C00 */
 extern CPA_EXPORT void GLI_xCreateLight ( struct GLI_tdstLight_ **h_stLight , long lTypeOfThis ) ;
 extern CPA_EXPORT void GLI_vCopyLight(struct GLI_tdstLight_ *p_stLightDst,struct GLI_tdstLight_ *p_stLightSrc);
+/* 0x00426DA0 */
+extern CPA_EXPORT void GLI_vStoreLightForInit(struct GLI_tdstLight_ *p_stLight,SAI_tdeFlags eUserFlags);
+extern CPA_EXPORT void GLI_vRemoveLightForInit(struct GLI_tdstLight_ *p_stLight,SAI_tdeFlags eUserFlags);
 
 #endif
