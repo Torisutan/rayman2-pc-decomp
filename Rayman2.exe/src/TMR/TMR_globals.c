@@ -1,5 +1,6 @@
 #define D_TMR_VariableDefine
 #include "TMR/TMR_globals.h"
 
-/* 0x004A3FE4 */
-unsigned char g_ucTmrModuleId = 0xff;
+#define __DeclareGlobalVariableErrTmr_h__
+#include "TMR/errTmr.h"
+#undef __DeclareGlobalVariableErrTmr_h__

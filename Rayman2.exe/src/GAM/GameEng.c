@@ -105,7 +105,7 @@ void __cdecl fn_vTreatCharactersInSector(HIE_tdstSuperObject *hCharacter)
     M_GetMSHandle(hCharacter, StandardGame)->ulLastTrame = ulTrameNow;
     POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hCharacter), &stOldV);
 
-    if ((hCharacter != GAM_g_hMainCharacterSO) || !GAM_g_ucIsEdInGhostMode)
+    if ((hCharacter != GAM_g_hMainCharacterSO) || !g_ucIsEdInGhostMode)
     {
         MS_tdxHandleTo3dData h_Current3dData = M_GetMSHandle(hCharacter, 3dData);
 
@@ -157,7 +157,7 @@ void __cdecl fn_vTreatCharactersInSector(HIE_tdstSuperObject *hCharacter)
 
         fn_vUpdateLight(hCharacter);
 
-        if (GAM_g_ucIsEdInGhostMode && CAM_fn_bSuperObjectIsACamera(hCharacter))
+        if (g_ucIsEdInGhostMode && CAM_fn_bSuperObjectIsACamera(hCharacter))
         {
             fn_vSectInfoSetCurrentSector(
                 ((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(hCharacter))->h_SectInfo,

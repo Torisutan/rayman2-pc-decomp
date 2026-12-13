@@ -161,7 +161,7 @@ long __cdecl COL_lHaveITakeSThgIntoTheMug(DNM_tdstMecObstacle *_a_stResultObstac
     long lResult = 0;
     long lParameter2 = 0;
 
-    if (GAM_g_ucIsEdInGhostMode && CAM_fn_bSuperObjectIsACamera(_p_stSupObj))
+    if (g_ucIsEdInGhostMode && CAM_fn_bSuperObjectIsACamera(_p_stSupObj))
     {
         DNM_M_eObstacleSetType(&_a_stResultObstacle[0], 0);
         return 0;

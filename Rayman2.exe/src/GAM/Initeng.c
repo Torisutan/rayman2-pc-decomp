@@ -33,6 +33,7 @@
 #include "GAM/PlayAnim.h"
 #include "SAI/SAI.h"
 #include "GLI/Init_Gli.h"
+#include "SHW/ShwFunct.h"
 #include "GLI/watrplan.h"
 #include "GLI/light.h"
 #include "GLI/Camera.h"
@@ -465,7 +466,7 @@ void fn_vFirstInitEngine(void)
     g_stEngineStructure.ucExitIdToQuitPrevLevel = 0;
     GAM_g_ucLevelGlobalCounter = 0;
     MTH_fn_vInit();
-    GAM_g_ucIsEdInGhostMode = 0;
+    g_ucIsEdInGhostMode = 0;
     fn_vFirstInitEngineClock();
     GAM_PC_fn_vCheckMemoryCanary();
     GLI_xInitGli();
@@ -865,7 +866,7 @@ void fn_vInitLevelLoop(void)
             }
         }
 
-        gp_stLight = (void *)SNA_ulReadAndRelocateLong();
+        gp_stLight = (struct GLI_tdstLight_ *)SNA_ulReadAndRelocateLong();
         GAM_PC_g_hMainCharacterSO = (struct HIE_tdstSuperObject_ *)SNA_ulReadAndRelocateLong();
         AI_g_p_stMainActor = NULL;
         g_hCharacterLauchingSoundEvents = (HIE_tdstSuperObject *)SNA_ulReadAndRelocateLong();

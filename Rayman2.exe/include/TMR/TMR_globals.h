@@ -1,6 +1,6 @@
 #pragma once
 
-#include "TMR/TMR_types.h"
+#include "TMR/Timer.h"
 
 extern unsigned long a3_ulTimerFrequency[3];
 extern unsigned long a3_ulEventFrequency[3];
@@ -20,7 +20,5 @@ EXTERN unsigned long  TMR_PC_g_ulTimerPeriod;
 EXTERN unsigned short TMR_PC_g_bTimerPeriodSet;
 
 /* 0x004A3FE4 */
-extern unsigned char g_ucTmrModuleId;
-
 EXTERN unsigned char TMR_PC_g_aucCpuVendor[16];
 EXTERN unsigned long TMR_PC_g_ulCpuSignature;

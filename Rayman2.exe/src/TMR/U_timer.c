@@ -5,6 +5,7 @@
 
 #include <string.h>
 #include "ERM/CpaError.h"
+#include "TMR/errTmr.h"
 
 __declspec(dllimport) DWORD __stdcall timeGetTime(void);
 

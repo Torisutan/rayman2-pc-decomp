@@ -25,12 +25,6 @@ unsigned long GAM_PC_g_ulActualizeClockHookGate; /* 0x004A7084 */
 #include "GAM/GAM_types.h"
 GAM_tdstEngineStructure g_stEngineStructure;
 
-HIE_tdstSuperObject *g_hSOCurrentMainSector;    /* 0x500FB0 */
-HIE_tdstSuperObject *g_hSOPreviousMainSector;   /* 0x500FC8 */
-HIE_tdstSuperObject *gp_stInactiveDynamicWorld; /* 0x500FC4 */
-HIE_tdstSuperObject *gp_stDynamicWorld;         /* 0x500FD0 */
-HIE_tdstSuperObject *SECT_hFatherSector;        /* 0x500FC0 */
-
 SND_tduRefEvt g_stBeginMapSoundEvent;           /* 0x005013CC */
 ACP_tdxBool g_bBeginMapSoundEventFlag = FALSE;  /* 0x004A6ACC */
 

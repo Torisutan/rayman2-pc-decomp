@@ -1,4 +1,5 @@
 #include "GAM/GAM_types.h"
+#include "SHW/ShwFunct.h"
 #include "GLI/Material.h"
 #include "GEO/color.h"
 #include "GEO/Culling.h"
@@ -67,8 +68,6 @@ void SHW_fn_vInitShadow(GLD_tdhDevice _hGLDDevice)
 
 	g_hShadowPolygonGameMaterialInit = g_hShadowPolygonGameMaterial;
 }
-
-#include "SHW/ShwFunct.h"
 
 #include "SCT/Sector.h"
 #include "SCT/SectExt.h"

@@ -31,14 +31,6 @@ EXTERN void * CAM_g_hOldTargetedPerso;
 
 #include "GAM/Header.h"
 
-EXTERN unsigned char GAM_g_ucIsEdInGhostMode;
-
-#include "GAM/Header.h"
-
-EXTERN void *gp_stLight;
-
-#include "GAM/Header.h"
-
 #include "GAM/ia_dnm.h"
 
 #include "GAM/Header.h"
@@ -67,9 +59,6 @@ EXTERN unsigned char SNA_PC_g_ucMemDescSnapshot;
 
 #include "GAM/Header.h"
 EXTERN unsigned long SNA_PC_g_eFileCurrentlyOpened;
-
-#include "GAM/Header.h"
-EXTERN HIE_tdxHandleToSuperObject gp_stActualWorld;
 
 #include "GAM/Header.h"
 EXTERN HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot;

@@ -850,7 +850,7 @@ recom:
 		_p_stStruct->hCineinfo->xCounter4 = MTH_C_ZERO;
 	}
 
-	if (GAM_g_ucIsEdInGhostMode)
+	if (g_ucIsEdInGhostMode)
 	{
 		CAM_fn_vInitCompleteCineinfo(_p_stStruct->hCineinfo);
 		*_p_stStruct->hCineinfo->hWork = *_p_stStruct->hCineinfo->hCurrent;

@@ -246,7 +246,6 @@ void                GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg); /*
 void                GAM_PC_fn_vRewindEngineClock(void);
 void                GAM_PC_fn_vInitEngineModules(void);  /* 0x00403690 */
 void __cdecl        GAM_PC_fn_vCreateEngineGameMaterial(void);  /* 0x0041B4E0 */
-void                SHW_fn_vInitShadow(GLD_tdhDevice _hGLDDevice);
 
 void               *CS_fn_hGetZdxList(unsigned char ucZoneType, void *hSuperObject);
 void               *CS_fn_hGetActivationList(unsigned char ucZoneType, void *hSuperObject);

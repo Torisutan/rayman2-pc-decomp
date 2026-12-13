@@ -6,7 +6,7 @@
 #include "acp_base.h"
 
 #ifdef ACP_PC_RETAIL_LAYOUT
-typedef int _tmr_size_check[(sizeof(TMR_tdstTimer) == 0x24) ? 1 : -1];
+typedef int _tmr_size_check[(sizeof(tdstTimer) == 0x24) ? 1 : -1];
 #endif
 
 typedef void  (__cdecl *TMR_PC_tdfn_vTimerGetCounter)(short wType, void *out);   /* 0x45E930 */
