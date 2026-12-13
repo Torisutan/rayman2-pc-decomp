@@ -32,6 +32,16 @@ void __cdecl fn_vMSLightSetRLIParameter(void *hMSLight, long lNbRLI, long lIndex
 
 #include "cpa_expt.h"
 #include "SCT/Sector.h"
+#include "GAM/InitEnum.h"
+struct tdstEngineObject_;
+
+extern CPA_EXPORT unsigned long fn_ulLightSizeOf();
+extern CPA_EXPORT void fn_vLightAlloc(struct tdstEngineObject_ *p_stObject);
+extern CPA_EXPORT MS_tdxHandleToMSLight fn_h_LightRealAlloc();
+extern CPA_EXPORT void fn_vLightFree(struct tdstEngineObject_ *p_stObject);
+extern CPA_EXPORT void fn_vLightInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);
+extern CPA_EXPORT void fn_vLightDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);
+extern CPA_EXPORT void fn_vLightCopyClone(struct tdstEngineObject_ * _p_stObjectDest,struct tdstEngineObject_ * _p_stObjectSrc);
 /* 0x00416020 */
 extern CPA_EXPORT unsigned char fn_ucMSLightGetOnOff(MS_tdxHandleToMSLight h_MSLight);
 /* 0x00407AA0 */

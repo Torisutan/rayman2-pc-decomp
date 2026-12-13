@@ -34,6 +34,18 @@ struct tdstMSMagnet_
 
 typedef struct tdstMSMagnet_ * MS_tdxHandleToMSMagnet;
 
+#include "cpa_expt.h"
+#include "GAM/InitEnum.h"
+struct tdstEngineObject_;
+/* 0x00414E80 */
+extern CPA_EXPORT unsigned long fn_ulMSMagnetSizeOf();
+extern CPA_EXPORT void fn_vMSMagnetAlloc(struct tdstEngineObject_ *p_stObject);
+extern CPA_EXPORT MS_tdxHandleToMSMagnet fn_h_MSMagnetRealAlloc();
+extern CPA_EXPORT void fn_vMSMagnetFree(struct tdstEngineObject_ *p_stObject);
+extern CPA_EXPORT void fn_vMSMagnetInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);
+extern CPA_EXPORT void fn_vMSMagnetDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);
+extern CPA_EXPORT void fn_vMSMagnetCopyClone(struct tdstEngineObject_ * _p_stObjectDest,struct tdstEngineObject_ * _p_stObjectSrc);
+
 float         __cdecl fn_xMSMagnetGetFar(MS_tdxHandleToMSMagnet h_MSMagnet);                    /* 0x00415160 */
 void          __cdecl fn_vMSMagnetSetFar(MS_tdxHandleToMSMagnet h_MSMagnet, float xValue);      /* 0x00415180 */
 float         __cdecl fn_xMSMagnetGetNear(MS_tdxHandleToMSMagnet h_MSMagnet);                   /* 0x004151A0 */

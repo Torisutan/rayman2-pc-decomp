@@ -17847,7 +17847,7 @@
 "name": "fn_hGetClosestPersoInSector",
 "src": "src/AI/FuncRay2.c",
 "len": 803,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00476630",

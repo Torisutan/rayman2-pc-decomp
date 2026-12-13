@@ -31,6 +31,17 @@ long __cdecl MSWay_fn_lChangeWeightForNextWayPointOfPath(MS_tdxHandleToMSWay hWa
 long __cdecl MSWay_fn_lChangeCapsForNextWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex, unsigned long ulNewCaps, long lValue); /* 0x004172E0 */
 
 #include "cpa_expt.h"
+#include "GAM/InitEnum.h"
+struct tdstEngineObject_;
+/* 0x00412BD0 */
+extern CPA_EXPORT unsigned long fn_ulMSWaySizeOf();
+extern CPA_EXPORT void fn_vMSWayAlloc(struct tdstEngineObject_ *p_stObject);
+extern CPA_EXPORT MS_tdxHandleToMSWay fn_h_MSWayRealAlloc();
+extern CPA_EXPORT void fn_vMSWayFree(struct tdstEngineObject_ *p_stObject);
+extern CPA_EXPORT void fn_vMSWayInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);
+extern CPA_EXPORT void fn_vMSWayDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);
+extern CPA_EXPORT void fn_vMSWayCopyClone(struct tdstEngineObject_ * _p_stObjectDest,struct tdstEngineObject_ * _p_stObjectSrc);
+
 /* 0x00417040 */
 CPA_EXPORT void MSWay_fn_vDesinitPath(MS_tdxHandleToMSWay hWay) ;
 

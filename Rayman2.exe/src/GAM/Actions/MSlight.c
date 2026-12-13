@@ -40,8 +40,6 @@ void __cdecl fn_vLightSavedValueSAI(MS_tdxHandleToMSLight _h_MSLight)
 {
 }
 
-unsigned long __cdecl fn_ulLightSizeOf(void);
-
 #include "GEO/color.h"
 
 #include "SCT/SectExt.h"
@@ -63,7 +61,6 @@ unsigned long __cdecl fn_ulLightSizeOf(void)
 }
 
 void __cdecl fn_vLightInitValueSAI(MS_tdxHandleToMSLight _h_MSLight);
-void *__cdecl fn_h_LightRealAlloc(void);
 
 /* 0x004159B0 */
 void __cdecl fn_vLightAlloc(struct tdstEngineObject_ *p_stObject)
@@ -83,9 +80,9 @@ void __cdecl fn_vLightAlloc(struct tdstEngineObject_ *p_stObject)
 void __cdecl fn_vMSLightSetGiroAngle(void *h, MTH_tdxReal v);
 void __cdecl fn_vMSLightSetOffset(void *h, MTH_tdxReal xX, MTH_tdxReal xY, MTH_tdxReal xZ);
 void __cdecl fn_vMSCreateLightWithType(void *h_MSLight, long lTypeOfLight);
-void *__cdecl fn_h_LightRealAlloc(void)
+MS_tdxHandleToMSLight __cdecl fn_h_LightRealAlloc(void)
 {
-    void *h_MSLight;
+    MS_tdxHandleToMSLight h_MSLight;
 
     h_MSLight = fnp_vGameMallocInHLM(fn_ulLightSizeOf());
     fn_vMSLightSetGiroAngle(h_MSLight, 0.0f);
@@ -118,7 +115,7 @@ GEO_tdstGeometricObject *__cdecl fn_pCreateSphere(float x, float y, float z, flo
 GEO_tdstGeometricObject *__cdecl fn_pCreateCone(float xS, float yS, float zS, float xRadius);
 
 /* 0x00415B10 */
-void __cdecl fn_vLightInit(struct tdstEngineObject_ *p_stObject, int eObjectInit)
+void __cdecl fn_vLightInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     POS_tdstCompletePosition *p_stMatrix, stMatrix2;
     HIE_tdstSuperObject *hSuperObjFather;
@@ -208,7 +205,7 @@ void __cdecl fn_vLightFreeInitValueSAI(MS_tdxHandleToMSLight _h_MSLight)
 }
 
 /* 0x00415EE0 */
-void __cdecl fn_vLightDesinit(struct tdstEngineObject_ *p_stObject, int eObjectInit)
+void __cdecl fn_vLightDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     if (p_stObject == NULL)
     {
