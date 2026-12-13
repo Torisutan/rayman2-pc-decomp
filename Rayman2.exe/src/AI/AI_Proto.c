@@ -33,7 +33,6 @@
 #include "MMG/MMG_alloc.h"
 #include "GAM/GAM_types.h"
 #include "ERM/CpaError.h"
-#include "MMG/MMG_module.h"
 #include "MMG/CpaMmg.h"
 
 /* 0x004E9728 */

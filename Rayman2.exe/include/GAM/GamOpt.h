@@ -39,8 +39,14 @@ char szCurrentFileName[CPA_MAX_PATH];
 
 extern tdstGameOptions g_stGameOptions;
 
+/* 0x00408290 */
+extern CPA_EXPORT long fn_lGetNbAvailableSlots();
+
 extern CPA_EXPORT void fn_vSetDefaultGameOptionsFileName(char *_szFileName);
 extern CPA_EXPORT void fn_vSetCurrentGameOptionsFileName(char *_szFileName);
+
+/* 0x00407B80 */
+extern CPA_EXPORT unsigned char fn_bSaveCurrentGameOptions(void);
 
 /* 0x00407DD0 */
 extern CPA_EXPORT unsigned char fn_bLoadCurrentGameOptions(void);

@@ -99,8 +99,7 @@ unsigned short __cdecl fn_hGetGLDDevice(int);
 unsigned short __cdecl fn_hGetGLDViewport(int);
 void           __cdecl GAM_PC_fn_vWaitForEitherEngineEvent(void);
 
-/* 0x00401210 */
-unsigned int fn_uiEngineMainLoop(void);
+#include "GAM/engine.h"
 
 /* 0x004010B0 */
 void GAM_PC_fn_vChooseTheGoodInit(void);
@@ -157,8 +156,7 @@ int   __cdecl GAM_PC_fn_lEnsureDefaultSaveSlot(void);
 /* 0x00410DB0 */
 char *__cdecl GAM_PC_fn_szFormatSaveSlotDate(long lSlotId);
 
-/* 0x00407B80 */
-unsigned char __cdecl fn_bSaveCurrentGameOptions(void);
+#include "GAM/GamOpt.h"
 
 /* 0x00410980 */
 unsigned char __cdecl GAM_PC_fn_bBuildSaveSlotPath(char *pszOut, long lSlotId);
@@ -168,9 +166,6 @@ long  __cdecl GAM_PC_fn_lCountSaveSlotDirs(char *pszPath);
 
 /* 0x00408460 */
 unsigned char __cdecl GAM_PC_fn_ucGrowSaveSlotList(long lCount);
-
-/* 0x00408290 */
-long  __cdecl fn_lGetNbAvailableSlots(void);
 
 typedef struct GAM_tdstSaveSlot_ {
     long                       lSlotId;

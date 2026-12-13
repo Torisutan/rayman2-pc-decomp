@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 #include "MMG/MMG_globals.h"
-#include "MMG/MMG_module.h"
+#include "MMG/CpaMmg.h"
 #include "MMG/MMG_alloc.h"
 #include "ERM/CpaError.h"
 #include "MMG/PrivMmg.h"
@@ -67,7 +67,6 @@ typedef struct MMG_tdstPoolMeta {
 #include <string.h>
 
 #include "MMG/MMG_globals.h"
-#include "MMG/MMG_module.h"
 #include "MMG/MMG_pubaccess.h"
 #include "MMG/MMG_alloc.h"
 #include "ERM/CpaError.h"
@@ -512,8 +511,8 @@ void *__cdecl fn_p_vStaAlloc (unsigned long ulSize, unsigned char ucChannel){
 }
 
 /* 0x00442A70 */
-void __cdecl fn_vStaFree (void *p_vMemBlock, uint32_t ulChannel){
-        tdstBlockInfoPriv * p_stMyBlockInfo = (tdstBlockInfoPriv *) ((tdstCurrentModeInfo *) g_p_d_stCurrentModeInfo)[(unsigned char)ulChannel].p_vTdstBlockInfoOrTdstDynInfo;
+void __cdecl fn_vStaFree (void *p_vMemBlock, unsigned char ucChannel){
+        tdstBlockInfoPriv * p_stMyBlockInfo = (tdstBlockInfoPriv *) ((tdstCurrentModeInfo *) g_p_d_stCurrentModeInfo)[ucChannel].p_vTdstBlockInfoOrTdstDynInfo;
         unitAlloc * p_uaNextFree;
         unitAlloc * p_uaSizeMalloc;
         unitAlloc *p_uaAfterFreeSpace;

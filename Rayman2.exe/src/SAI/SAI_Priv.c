@@ -36,8 +36,6 @@
 #include "SAI/ErmSai.h"
 #include "MMG/MMG_alloc.h"
 #include "MMG/MMG_pubaccess.h"
-#include "MMG/MMG_module.h"
-
 #include "MMG/MMG_globals.h"
 #include "MMG/CpaMmg.h"
 #include "SAI/MmgSai.h"

@@ -101,6 +101,8 @@ extern CPA_EXPORT tdstGeneralChannelInfo g_stGeneralChannelInfo;
 
 /* 0x00403290 */
 extern CPA_EXPORT void Mmg_fn_cCheckAlignmentValidity (void);
+/* 0x00403290 */
+extern CPA_EXPORT void Mmg_fn_vTestMallocIntegrityAt(void *p_vMemBlock);
 
 extern CPA_EXPORT void Mmg_fn_vInitSpecificBlock (unsigned char ucBlockId, unsigned char ucModuleId, struct tdstBlockInfoPriv_ *p_stMyBlocksInfo, unsigned long ulSize, unsigned long ulMaxNbStaticMalloc, unsigned char ucAlignment, unsigned char ucMode);
 
@@ -108,13 +110,30 @@ extern CPA_EXPORT void Mmg_fn_vFreeBlock (unsigned char ucBlockId, unsigned char
 
 extern CPA_EXPORT void Mmg_fn_vDeleteBlock (unsigned char ucBlockId, unsigned char ucModuleId, struct tdstBlockInfoPriv_ *p_stMyBlocksInfo);
 
+extern CPA_EXPORT void * fn_p_vStaAlloc (unsigned long ulSize, unsigned char ucChannel);
+extern CPA_EXPORT void fn_vStaFree (void *p_vMmgBlock, unsigned char ucChannel);
+extern CPA_EXPORT void * fn_p_vStaRealloc (void *p_vMmgBlock, unsigned long ulSize, unsigned char ucChannel);
+extern CPA_EXPORT void * fn_p_vGenAlloc (unsigned long ulSize, unsigned char ucChannel);
+extern CPA_EXPORT void fn_vGenFree (void *p_vMmgBlock, unsigned char ucChannel);
+extern CPA_EXPORT void * fn_p_vGenRealloc (void *p_vMmgBlock, unsigned long ulSize, unsigned char ucChannel);
+
 extern CPA_EXPORT void Mmg_fn_vWhereIs (void * p_vPtr, unsigned short *p_uwModuleBlockId, void ** pp_vBeginAdr);
 
+extern CPA_EXPORT void * Mmg_fn_p_vGiveTheBeginingAddress (unsigned short uwModuleBlockId);
+
 extern CPA_EXPORT unsigned char Mmg_fn_ucGiveChannelId(unsigned long ulThreadId, unsigned char ucGroupId);
+/* 0x00443340 */
+extern CPA_EXPORT void Mmg_fn_vReleaseChannelId(unsigned char ucChannelId);
 
 extern CPA_EXPORT void Mmg_fn_vFirstInitMmgModule (unsigned char ucMAxNbChannel);
+/* 0x00443490 */
+extern CPA_EXPORT void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb, unsigned long ulMaxNbDynamicMalloc);
 
 extern CPA_EXPORT void Mmg_fn_vStopMmgModule();
+
+extern CPA_EXPORT void Mmg_fn_v_SetModeAlloc(unsigned char ucModuleId, unsigned char ucNewMode, unsigned char ucChannel);
+/* 0x004434E0 */
+extern CPA_EXPORT void Mmg_fn_v_StopMmg(unsigned char ucModuleId);
 
 extern CPA_EXPORT void Mmg_fn_vGiveInformationBlock(unsigned char ucModuleId, unsigned char ucBlockId, struct tdstBlockInfo_ *p_stMyBlockInfo);
 

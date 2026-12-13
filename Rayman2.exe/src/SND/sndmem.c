@@ -256,7 +256,6 @@ typedef void (__stdcall *t_SND_fn_vAddVolumeLine)(void *pLine);
 #include "MMG/MMG_alloc.h"
 #include "MMG/CpaMmg.h"
 #include "MMG/MMG_pubaccess.h"
-#include "MMG/MMG_module.h"
 #include "MMG/MMG_globals.h"
 
 #define SNDERR_MAX_DISPLAYED_ERROR  0x10
