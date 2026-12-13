@@ -13,8 +13,7 @@ GMT_tdfn_hVirtualCreate GMT_p_fn_hVirtualCreate; /* 0x004B72B8 */
 GMT_tdfn_vVirtualDestroy GMT_p_fn_vVirtualDestroy; /* 0x004B72BC */
 GMT_tdfn_vVirtualCopy GMT_p_fn_vVirtualCopy; /* 0x004B72C0 */
 
-/* 0x00424770 */
-extern void __cdecl GLI_xDuplicateMaterial(void **p_hDest, void *hSource);
+#include "GLI/Material.h"
 
 #include "MMG/MMG_alloc.h"
 #include "MMG/MMG_pubaccess.h"
@@ -138,7 +137,7 @@ void __cdecl GMT_fn_vCopyFor3DOS(GMT_tdxHandleToGameMaterial _hDst,
     ACP_tdxHandleOfMaterial hCopyOfVisual;
 
     hVisual = GMT_fn_hGetVisualMaterial(_hSrc);
-    GLI_xDuplicateMaterial((void **)&hCopyOfVisual, (void *)hVisual);
+    GLI_xDuplicateMaterial (&hCopyOfVisual,hVisual);
     GMT_M_vSetVisualMaterial(_hDst, hCopyOfVisual);
     GMT_M_vSetSoundMaterial(_hDst, GMT_M_hGetSoundMaterial(_hSrc));
     GMT_M_vSetCollideMaterial(_hDst, GMT_M_hGetCollideMaterial(_hSrc));

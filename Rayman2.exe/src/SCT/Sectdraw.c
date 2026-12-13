@@ -37,8 +37,8 @@ void SECT_fn_vSendDynamicLightsOfASector(
 }
 
 /* 0x0044ADF0 */
-void __cdecl SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(
-	void	*_p_stVpt,
+void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(
+	struct GLD_tdstViewportAttributes_ *_p_stVpt,
 	HIE_tdstSuperObject *_hSprObjSector)
 {
 	SECT_tdxHandleOfSectorObject					hSectorObject;
@@ -212,9 +212,7 @@ long SCT_fn_lSendSectorToViewportStatic(void *_p_stAbsolutePositionOfCamera, voi
 #include "GAM/GAM_globals.h"
 #include "GLI/light.h"
 #include "GEO/Culling.h"
-extern void __cdecl SHW_fn_vDrawShadow(void *p_stVpt, void *p_stSuperObject,
-                                                       void *p_stSectorSuperObject,
-                                                       unsigned long ulDrawMask);
+#include "SHW/ShwFunct.h"
 
 #include "GLI/GLI_Defn.h"
 
@@ -276,8 +274,12 @@ void __cdecl SCT_fn_vSendSectorToViewportDynamic(void *_p_stAbsolutePositionOfCa
 }
 
 /* 0x0044B2E0 */
-void SCT_fn_vSendSectorWhereIAmToViewport(void *_p_stAbsolutePositionOfCamera, void *_p_stVpt,
-                                          void *_hSprObjSector, long _lDrawMask)
+void SCT_fn_vSendSectorWhereIAmToViewport(
+	MTH3D_tdstVector *_p_stAbsolutePositionOfCamera,
+  struct GLD_tdstViewportAttributes_ *_p_stVpt,
+  HIE_tdstSuperObject *   _hSprObjSector ,
+  long _lDrawMask
+)
 {
 	ACP_tdxIndex									xI;
 	SECT_tdxHandleOfSectorObject					hSectorObject;

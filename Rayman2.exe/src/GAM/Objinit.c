@@ -542,9 +542,3 @@ void __cdecl fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, HIE_tdst
 #include "MMG/MMG_globals.h"
 #include "GEO/GeoMem.h"
 #include "AI/AI_Proto.h"
-
-/* 0x00412410 */
-unsigned long __cdecl GAM_PC_fn_ulGetHolderSize8(void)
-{
-    return 8;
-}

@@ -81,6 +81,13 @@ __inline SECT_tdxHandleOfElementLstActivityInteraction SECT_fn_hGetNextActivityN
 
 extern CPA_EXPORT BOOL SECT_fn_bIsInBorderBox (MTH3D_tdstVector *_p_stPosition, SECT_tdxHandleOfSectorObject _hSector);
 
+extern CPA_EXPORT void SCT_fn_vSendSectorWhereIAmToViewport(
+	MTH3D_tdstVector *_p_stAbsolutePositionOfCamera,
+  struct GLD_tdstViewportAttributes_ *_p_stVpt,
+  HIE_tdstSuperObject *   _hSprObjSector ,
+  long _lDrawMask
+);
+
 /* 0x0044B740 */
 extern CPA_EXPORT void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(
 	MTH3D_tdstVector *_p_stAbsolutePositionOfCamera,
@@ -89,6 +96,11 @@ extern CPA_EXPORT void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(
 	struct GLD_tdstViewportAttributes_ *_p_stVpt,
 	HIE_tdstSuperObject *_hSprObjSector ,
 	long _lDrawMask
+);
+
+extern void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(
+	struct GLD_tdstViewportAttributes_ *_p_stVpt,
+	HIE_tdstSuperObject *_hSprObjSector
 );
 
 extern CPA_EXPORT void SCT_fn_vTestChangeSectorWithHistory(

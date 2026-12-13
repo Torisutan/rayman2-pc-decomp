@@ -1663,7 +1663,7 @@
 "name": "fn_vTreatDynamicHierarchyOfPlatForms",
 "src": "src/GAM/GameEng.c",
 "len": 379,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040AB90",
@@ -2076,7 +2076,7 @@
 "name": "fn_bIsCharacterTWODetectedByCharacterOne",
 "src": "src/GAM/ZdxStuff.c",
 "len": 352,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040D940",
@@ -2118,7 +2118,7 @@
 "name": "fn_hMakeOneObjectFromManyOthers",
 "src": "src/GAM/ZdxStuff.c",
 "len": 353,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040DD40",
@@ -2507,8 +2507,8 @@
 },
 {
 "addr": "0x00411190",
-"name": "GAM_PC_fn_ulGetHolderSize8",
-"src": "src/GAM/Objinit.c",
+"name": "fn_ulMicroSizeOf",
+"src": "src/GAM/Actions/MS_Micro.c",
 "len": 6,
 "verdict": "EXACT"
 },
@@ -8166,7 +8166,7 @@
 "name": "GMT_fn_xMultipleTestCollideIdentifier",
 "src": "src/GMT/cpagmt.c",
 "len": 30,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0042DE20",
@@ -17679,14 +17679,14 @@
 "name": "CAM_fn_vComputeProjection",
 "src": "src/AI/CAM_Tool.c",
 "len": 154,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00473790",
 "name": "CAM_fn_xComputeRotation",
 "src": "src/AI/CAM_Tool.c",
 "len": 563,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x004739D0",
@@ -22229,7 +22229,7 @@
 "name": "COL_fn_vNewStaticCollisionForCharacter",
 "src": "src/GAM/Collisio.c",
 "len": 649,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004948A0",

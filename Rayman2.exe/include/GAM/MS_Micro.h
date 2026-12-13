@@ -49,7 +49,7 @@ EXTERN struct tdstIndexMicrosList_ g_stIndexMicrosList;
 #include "cpa_expt.h"
 #include "GAM/InitEnum.h"
 struct tdstEngineObject_;
-
+/* 0x00411190 */
 extern CPA_EXPORT unsigned long fn_ulMicroSizeOf();
 extern CPA_EXPORT void fn_vMicroAlloc(struct tdstEngineObject_ *p_stObject);
 extern CPA_EXPORT MS_tdxHandleToMicro fn_h_MicroRealAlloc();

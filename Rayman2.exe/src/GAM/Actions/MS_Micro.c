@@ -30,12 +30,15 @@ unsigned char __cdecl fn_bMicroGetActivationFlag(void *h_MS_Micro);
 #include "GAM/ErrGame.h"
 #include "GAM/Macros.h"
 
-/* 0x00411190 */
-unsigned long __cdecl GAM_PC_fn_ulGetHolderSize8(void);
-#define fn_ulMicroSizeOf GAM_PC_fn_ulGetHolderSize8
 #include "GAM/ZeMem.h"
 
 void __cdecl fn_vAddMicro(struct tdstEngineObject_ *hEngObj);
+
+/* 0x00412410 */
+unsigned long fn_ulMicroSizeOf()
+{
+   return(sizeof(struct tdstMicro_));
+}
 
 void fn_vMicroAlloc(struct tdstEngineObject_ *p_stObject)
 {

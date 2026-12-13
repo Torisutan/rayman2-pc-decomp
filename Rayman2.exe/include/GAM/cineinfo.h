@@ -204,6 +204,18 @@ void fn_vInitAveragePositionDatasIfNecessary(struct tdstCineinfo_ * _hCineinfo);
 #if !defined(CPA_EXPORT)
 #define CPA_EXPORT
 #endif
+#include "GAM/InitEnum.h"
+struct tdstEngineObject_;
+
+extern CPA_EXPORT unsigned long						CAM_fn_ulCineinfoSizeOf( void );
+extern CPA_EXPORT unsigned long						CAM_fn_ulCineinfoInternalSizeOf( void );
+extern CPA_EXPORT void								CAM_fn_vCineinfoAlloc(struct tdstEngineObject_ *_p_stObject);
+extern CPA_EXPORT MS_tdxHandleToCineinfo			CAM_fn_hCineinfoRealAlloc( void );
+extern CPA_EXPORT MS_tdxHandleToInternalCineinfo	CAM_fn_hCineinfoInternalRealAlloc( void );
+extern CPA_EXPORT void								CAM_fn_vCineinfoFree(struct tdstEngineObject_ *_p_stObject);
+extern CPA_EXPORT void								CAM_fn_vCineinfoInit(struct tdstEngineObject_ *_p_stObject,enum tdeObjectTreeInit_ _eObjectInit);
+extern CPA_EXPORT void								CAM_fn_vCineinfoDesinit(struct tdstEngineObject_ *_p_stObject,enum tdeObjectTreeInit_ _eObjectInit);
+extern CPA_EXPORT void								CAM_fn_vCineinfoCopyClone(struct tdstEngineObject_ *_p_stObjectDest,struct tdstEngineObject_ *_p_stObjectSrc);
 extern CPA_EXPORT void							CAM_fn_vSetCineinfoVisibilityFromCurrent(MS_tdxHandleToCineinfo _hCineinfo);
 /* 0x00414260 */
 extern CPA_EXPORT void                              fn_vGetPersoSightAxisSystem(MS_tdxHandleToCineinfo _hCineinfo,MTH3D_tdstVector *_p_stSightAxis,MTH3D_tdstVector *_p_stFirstComplementaryAxis,MTH3D_tdstVector *_p_stSecondComplementaryAxis);

@@ -170,8 +170,11 @@ MTH_tdxReal SHW_fn_vComputeZofShadowPoint (MTH3D_tdstVector	*_p_stPickedPoint,
 }
 
 /* 0x0044C570 */
-void __cdecl SHW_fn_vDrawShadow(void *p_stVpt, void *p_stSuperObject,
-                                                void *p_stSectorSuperObject, unsigned long ulDrawMask)
+void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
+            HIE_tdxHandleToSuperObject hHandleOfCharacter,
+            HIE_tdxHandleToSuperObject _hSprObjSector,
+            long SectorDrawmask
+            )
 {
     HIE_tdstSuperObject *p_ucSO;
     HIE_tdstSuperObject *p_ucSectorSO;
@@ -210,13 +213,13 @@ void __cdecl SHW_fn_vDrawShadow(void *p_stVpt, void *p_stSuperObject,
     MTH3D_tdstVector    stVertex;
     MTH3D_tdstVector    stDouble;
 
-    p_ucSO       = p_stSuperObject;
-    p_ucSectorSO = p_stSectorSuperObject;
+    p_ucSO       = hHandleOfCharacter;
+    p_ucSectorSO = _hSprObjSector;
 
     if (M_GetMSHandle(p_ucSO, 3dData)->p_stShadowMaterial != 0
         && (p_ucSO->ulFlags & 0x20UL) == 0
         && (M_GetMSHandle(p_ucSO, StandardGame)->ucMiscFlags & 4) != 0
-        && ((((ulCustomBits = fn_ulStandardGameGetCustomBitsSO(p_stSuperObject)) & 0x200000UL) == 0)
+        && ((((ulCustomBits = fn_ulStandardGameGetCustomBitsSO(hHandleOfCharacter)) & 0x200000UL) == 0)
             || GEO_xGetZFarTransparencyLevel() != 0.0f)
         && M_GetMSHandle(p_ucSO, 3dData)->xShadowQuality != 0
         && g_xIndexOfShadow < SHW_C_xNbMaxOfShadows)
@@ -394,8 +397,8 @@ void __cdecl SHW_fn_vDrawShadow(void *p_stVpt, void *p_stSuperObject,
 
             p_ucElem->xNbPoints = 4;
             ((GEO_tdstElementIndexedTriangles *)p_ucElem->d_stListOfElements[0])->xNbFaces = 2;
-            SHW_fn_vSentToViewPort(p_stVpt, p_stSuperObject,
-                                                   p_stSectorSuperObject, ulDrawMask,
+            SHW_fn_vSentToViewPort(p_stVpt, hHandleOfCharacter,
+                                                   _hSprObjSector, SectorDrawmask,
                                                    p_ucElem);
             g_xIndexOfShadow++;
         }

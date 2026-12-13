@@ -62,7 +62,7 @@
 #include "MOR/MOR.h"
 #include "GAM/ZdxStuff.h"
 #include "GAM/MS_Micro.h"
-extern void __cdecl MGT_fn_vLastDesInitMagnet(void);
+#include "MGT/MGTProto.h"
 extern struct GEO_tdstGeometricObject_ *GLI_PC_g_p_stMenuBackgroundGeometricObject;   /* 0x004A724C */
 extern void                            *GLI_PC_g_hMenuBackgroundObject;               /* 0x004A7250 */
 

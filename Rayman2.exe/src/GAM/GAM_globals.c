@@ -37,13 +37,12 @@ ACP_tdxBool g_bBeginMapSoundEventFlag = FALSE;  /* 0x004A6ACC */
 #include "GAM/Actions/3dData.h"
 #include "GAM/Actions/Dynam.h"
 #include "GAM/Actions/Brain.h"
-void CAM_fn_vCineinfoCopyClone(); void CAM_fn_ulCineinfoSizeOf(); void CAM_fn_vCineinfoAlloc(); void CAM_fn_vCineinfoFree(); void CAM_fn_vCineinfoInit(); void CAM_fn_vCineinfoDesinit();
+#include "GAM/cineinfo.h"
 #include "GAM/Actions/CollSet.h"
 #include "GAM/MSWay.h"
 #include "GAM/MSlight.h"
 #include "GAM/Actions/SectInfo.h"
 #include "GAM/MS_Micro.h"
-void GAM_PC_fn_ulGetHolderSize8();   /* 0x00411190 */
 #include "GAM/MSPrtSrc.h"
 #include "GAM/MSSound.h"
 #include "GAM/AnimFx.h"
@@ -71,11 +70,10 @@ tdstStructureHandleFunction g_a_stStructureHandleFunction[15] =   /* 0x0049F4C8 
             GAM_M_SHF(fn_vLightCopyClone, fn_ulLightSizeOf, fn_vLightAlloc, fn_vLightFree, fn_vLightInit, fn_vLightDesinit),
     /* 0x00403290 */
                         GAM_M_SHF(fn_vSectInfoCopyClone, fn_ulSectInfoSizeOf, fn_vSectInfoAlloc, fn_vSectInfoFree, fn_vSectInfoInit, fn_vSectInfoDesinit),
-
-                        GAM_M_SHF(fn_vMicroCopyClone, GAM_PC_fn_ulGetHolderSize8, fn_vMicroAlloc, fn_vMicroFree, fn_vMicroInit, fn_vMicroDesinit),
+            GAM_M_SHF(fn_vMicroCopyClone, fn_ulMicroSizeOf, fn_vMicroAlloc, fn_vMicroFree, fn_vMicroInit, fn_vMicroDesinit),
          GAM_M_SHF(fn_vMSPrtSrcCopyClone, fn_ulMSPrtSrcSizeOf, fn_vMSPrtSrcAlloc, fn_vMSPrtSrcFree, fn_vMSPrtSrcInit, fn_vMSPrtSrcDesinit),
 
-                        GAM_M_SHF(fn_vMSSoundCopyClone, GAM_PC_fn_ulGetHolderSize8, fn_vMSSoundAlloc, fn_vMSSoundFree, fn_vMSSoundInit, fn_vMSSoundDesinit),
+                        GAM_M_SHF(fn_vMSSoundCopyClone, fn_ulMicroSizeOf, fn_vMSSoundAlloc, fn_vMSSoundFree, fn_vMSSoundInit, fn_vMSSoundDesinit),
 
                         GAM_M_SHF(fn_vAnimEffectCopyClone, fn_ulAnimEffectSizeOf, fn_vAnimEffectAlloc, fn_vAnimEffectFree, fn_vAnimEffectDesinit, fn_vAnimEffectDesinit),
          GAM_M_SHF(fn_vMSMagnetCopyClone, fn_ulMSMagnetSizeOf, fn_vMSMagnetAlloc, fn_vMSMagnetFree, fn_vMSMagnetInit, fn_vMSMagnetDesinit),

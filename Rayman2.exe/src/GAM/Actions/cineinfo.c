@@ -25,9 +25,6 @@ unsigned long CAM_fn_ulCineinfoInternalSizeOf( void )
 	return(sizeof(struct tdstInternalStructurCineinfo_));
 }
 
-MS_tdxHandleToCineinfo CAM_fn_hCineinfoRealAlloc( void );
-MS_tdxHandleToInternalCineinfo CAM_fn_hCineinfoInternalRealAlloc();
-
 void CAM_fn_vCineinfoAlloc(struct tdstEngineObject_ *_p_stObject)
 {
 	if (_p_stObject==NULL)
@@ -182,7 +179,7 @@ void __cdecl CAM_fn_vUpdateTargetPosition(struct tdstCineinfo_ *hCineinfo)
     }
 }
 
-void CAM_fn_vCineinfoDesinit(struct tdstEngineObject_ *_p_stObject, int _eObjectInit)
+void CAM_fn_vCineinfoDesinit(struct tdstEngineObject_ *_p_stObject, enum tdeObjectTreeInit_ _eObjectInit)
 {
 	if (_p_stObject==NULL)
 		M_GameFatalError(E_uwGameMiniStructObjectNull);
@@ -468,7 +465,7 @@ void CAM_fn_vSetCameraInList(struct HIE_tdstSuperObject_ *_hSupObjectCamera)
 	LST2_M_DynamicAddTail(&g_stEngineStructure.hCameraList,p_stTempNodeCamera);
 }
 
-void CAM_fn_vCineinfoInit(struct tdstEngineObject_ *_p_stObject, int _eObjectInit)
+void CAM_fn_vCineinfoInit(struct tdstEngineObject_ *_p_stObject, enum tdeObjectTreeInit_ _eObjectInit)
 {
 	MS_tdxHandleToCineinfo	hCineinfo;
 	struct HIE_tdstSuperObject_ *hTarget;
