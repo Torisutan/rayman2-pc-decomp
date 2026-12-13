@@ -27,8 +27,6 @@
 tdstMorphData *__cdecl GAM_fn_p_stGetMorphData(tdstAnim3d *_p_stAnim, unsigned long _ulChannelNumber, unsigned short _uwFrameNumber);
 
 /* 0x00419BD0 */
-void __cdecl fn_v_InterpolBetweenKeys(tdstKeyFrame *, tdstKeyFrame *, tdstChannel *, void *, unsigned short, float);
-
 static const unsigned long A3X_xInterpParamScale_bits = 0x39000000u;
 #define A3X_xInterpParamScale (*(const float *)&A3X_xInterpParamScale_bits)
 #define A3X_xInterpParamOne   (-1.0f)
@@ -51,9 +49,6 @@ static POS_tdxHandleToPosition  PLA_g_d_stMatrixHeap;
 
 /* 0x004FB65C */
 unsigned short *p_uwLastA3dGENERAL;
-
-/* 0x0040DF10 */
-extern unsigned long GAM_g_ulSkipStackAlloc;
 
 #include "RND/RND_Main.h"
 

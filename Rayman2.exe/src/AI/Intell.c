@@ -94,9 +94,6 @@ static AI_tdstConditionEntry a_stConditionTable[eNbCond] =
 #endif
 };
 typedef char AI_PC_ac_CheckNbCond[(eNbCond == 149) ? 1 : -1];
-extern AI_tdstFunctionEntry  a_stFunctionTable[];    /* 0x004A5460 */
-extern AI_tdstProcedureEntry a_stProcedureTable[];   /* 0x004A43E0 */
-extern AI_tdstTypeTable      a_stTypeTable[];        /* 0x004A4180 */
 
 #include "AI/Action.h"
 
@@ -404,7 +401,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalEndOfTree(
 #define AI_M_TY(f)  { (AI_tdp_fn_p_stEvalTypePtr)(f) }
 
 tdstNodeInterpret *__cdecl fn_p_stEvalNULL( HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-AI_tdstTypeTable a_stTypeTable[41] =
+tdstTypeEntry a_stTypeTable[41] =
 {
       AI_M_TY(fn_p_stEvalKeyWord), AI_M_TY(fn_p_stEvalCondition), AI_M_TY(fn_p_stEvalOperator), AI_M_TY(fn_p_stEvalFunction),
       AI_M_TY(fn_p_stEvalProcedure), AI_M_TY(fn_p_stEvalMetaAction), AI_M_TY(fn_p_stEvalBeginMacro), AI_M_TY(fn_p_stEvalBeginMacro),

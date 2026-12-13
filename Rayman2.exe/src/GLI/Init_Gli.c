@@ -203,10 +203,7 @@ long __cdecl GLI_fnl_InitDll(void)
     /* 0x00503d50 */
     GLI_g_pfn_SetCommonData("ConvertBufferMipMapping", GLI_gs_p_ConvertBufferMipMapping);
     /* 0x004a7208 */
-    {
-        extern unsigned long GLD_PC_g_lRenderingCounter;
-        GLI_g_pfn_SetCommonData("RenderingCounterPointer", (void *)&GLD_PC_g_lRenderingCounter);
-    }
+    GLI_g_pfn_SetCommonData("RenderingCounterPointer", (void *)&GLD_PC_g_lRenderingCounter);
 
     GLI_g_pfn_SetCommonData("DrawSem",                 (void *)fn_hGetDrawSemaphore());
 

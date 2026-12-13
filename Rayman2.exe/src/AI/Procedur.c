@@ -90,7 +90,7 @@ float AI_TEXT_gax_RealParameters[10];  /* 0x004E9500 */
 
 #define AI_PROC_xReadReal(v)  ((v)->eType == 8 ? (v)->uParam.xValue : (float)(v)->uParam.lValue)
 
-extern AI_tdstProcedureEntry a_stProcedureTable[];   /* 0x004A43E0 */
+#include "AI/CFast.h"
 #define AI_M_ucGetProcedureUltra(eProcedureId)   (a_stProcedureTable[eProcedureId].bUltraProcedureFlag)
 
 #define AI_g_p_stUltraOperatorPerso  g_hCurrentSuperObjPerso

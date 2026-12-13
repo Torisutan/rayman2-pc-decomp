@@ -8,6 +8,9 @@ struct GLD_stViewport;
 /* 0x420430 */
 struct GLD_stViewport * __cdecl GLD_pGetViewport(GLD_tdhDevice hDev, GLD_tdhViewport hOldVP);
 
+/* 0x004A7208 */
+extern unsigned long GLD_PC_g_lRenderingCounter;
+
 /* 0x420450 */
 struct GLD_stDevice * __cdecl GLD_PC_pGetDevice(GLD_tdhDevice hDev);
 

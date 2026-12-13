@@ -86,6 +86,13 @@ unsigned char __cdecl SNA_PC_fn_bProtectionGate(void);
 
 void          __cdecl SNA_PC_vVerifyCdLevelsFile(void);                 /* 0x0044DE60 */
 
+unsigned char __cdecl GAM_PC_fn_ucFindLevelNameIndex(char *szName);              /* 0x0044DBE0 */
+
+struct AI_tdstMind_;
+void __cdecl MMG_PC_fn_vInstallTableDsgVars(struct AI_tdstMind_ *p_stMind);      /* 0x00467210 */
+void __cdecl MMG_PC_fn_vRunTamperCodeBlock(struct AI_tdstMind_ *volatile p_stMind);   /* 0x00467350 */
+void __cdecl MMG_PC_fn_vFillTamperApiTable(unsigned long *_p_ulTable);   /* 0x00467130 */
+
 #ifdef __cplusplus
 }
 #endif

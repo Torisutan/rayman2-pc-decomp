@@ -97,11 +97,6 @@ char *__cdecl fn_szGetStringFromTextOrStringParam(AI_tdstGetSetParam *p_stValue)
 typedef tdstNodeInterpret *(__cdecl *AI_tdp_fn_p_stEvalTypePtr)(
     HIE_tdstSuperObject *, tdstNodeInterpret *, AI_tdstGetSetParam *);
 
-typedef struct AI_tdstTypeTable_
-{
-    AI_tdp_fn_p_stEvalTypePtr p_fn_p_stEvalTypePtr;
-} AI_tdstTypeTable;
-
 /* 0x004A4180 */
 typedef tdstNodeInterpret *(__cdecl *AI_tdp_fn_p_stKeyWordFunctionPtr)(
     HIE_tdstSuperObject *, tdstNodeInterpret *, AI_tdstGetSetParam *);
@@ -1219,20 +1214,6 @@ typedef tdstNodeInterpret *(__cdecl *AI_tdp_fn_p_stProcedureFunctionPtr)(
     HIE_tdstSuperObject *, tdstNodeInterpret *);
 
 AI_tdp_fn_p_stProcedureFunctionPtr __cdecl fn_p_fn_pGetProcedureFunctionPtr(enum tdeProcedureId_ eProcedureId);
-
-typedef struct AI_tdstProcedureEntry_
-{
-    AI_tdp_fn_p_stProcedureFunctionPtr p_fn_p_stProcedureFunction;
-    unsigned char                       bUltraProcedureFlag;
-    unsigned char                       _a_ucPad[3];
-} AI_tdstProcedureEntry;
-
-/* 0x004A43E0 */
-typedef struct AI_tdstFunctionEntry_
-{
-    AI_tdp_fn_p_stFunctionFunctionPtr p_fn_p_stFunctionFunction;
-    unsigned char                     bUltraFunctionFlag;
-} AI_tdstFunctionEntry;
 
 extern HIE_tdstSuperObject *g_hCurrentSuperObjPerso;
 

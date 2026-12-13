@@ -1,4 +1,5 @@
 #include "AI/AI_types.h"
+#include "AI/CFast.h"
 #include "AI/EnumFunc.h"
 #if defined(RAYMAN2_DREAMCAST_LEVELS)
 #include "GAM/Specif/DCScript.h"
@@ -9,9 +10,9 @@
 #define AI_M_FN(f, u)  { (AI_tdp_fn_p_stFunctionFunctionPtr)(f), (u) }
 
 #if defined(RAYMAN2_DREAMCAST_LEVELS)
-AI_tdstFunctionEntry a_stFunctionTable[eNbFunc + 1] =
+tdstFunctionEntry a_stFunctionTable[eNbFunc + 1] =
 #else
-AI_tdstFunctionEntry a_stFunctionTable[eNbFunc] =   /* 0x004A5460 */
+tdstFunctionEntry a_stFunctionTable[eNbFunc] =   /* 0x004A5460 */
 #endif
 {
       AI_M_FN(fn_p_stGetPersoAbsolutePosition, 1), AI_M_FN(fn_p_stGetMyAbsolutePosition, 0), AI_M_FN(fn_p_stDistanceFunction, 1),

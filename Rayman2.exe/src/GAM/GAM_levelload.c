@@ -22,6 +22,7 @@
 #include "SND/SND.h"
 #include "IPT/IPT.h"
 
+#include "GLI/Object.h"
 struct GEO_tdstGeometricObject_ *GLI_PC_g_p_stMenuBackgroundGeometricObject;   /* 0x004A724C */
 void                            *GLI_PC_g_hMenuBackgroundObject;               /* 0x004A7250 */
 /* 0x004A727C */
@@ -52,8 +53,7 @@ static long GAM_PC_g_lLevelLoadFlag = 1;
 #include "GLI/ui_state.h"
 #include "AGO/AGO_pub.h"
 #include "GLI/Init_Gli_helpers.h"
-
-void __cdecl GAM_PC_fn_vSetLevelLoadFlag(void);
+#include "GAM/Initeng.h"
 
 /* 0x00412BA0 */
 POS_tdstCompletePosition *__cdecl GAM_PC_fn_p_stFindMapLinkPos(long lSubMap, long lEntry)

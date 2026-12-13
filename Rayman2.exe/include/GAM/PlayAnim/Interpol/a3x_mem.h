@@ -49,6 +49,9 @@ extern void fn_v_ClearLoadedAnims(unsigned char ucClearAll);	/* 0x004067F0 */
 
 extern void fn_v_InitInterpol( void );	/* 0x00406820 */
 
+/* 0x004A7104 */
+extern unsigned long GAM_g_ulSkipStackAlloc;
+
 #endif
 
 #endif

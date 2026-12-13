@@ -1581,7 +1581,7 @@ typedef unsigned long (__cdecl *AI_tdpfnPcExecVar)(unsigned char *p_ucData, unsi
 unsigned long AI_PC_g_pvExecVarResume;   /* 0x00510E18 */
 unsigned long AI_PC_g_pvExecVarExit;     /* 0x00510C58 */
 
-void __cdecl MMG_PC_fn_vFillTamperApiTable(unsigned long *_p_ulTable);
+#include "MMG/SNA_reloc.h"
 
 #pragma optimize("", off)
 

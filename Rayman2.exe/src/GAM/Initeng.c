@@ -63,8 +63,7 @@
 #include "GAM/ZdxStuff.h"
 #include "GAM/MS_Micro.h"
 #include "MGT/MGTProto.h"
-extern struct GEO_tdstGeometricObject_ *GLI_PC_g_p_stMenuBackgroundGeometricObject;   /* 0x004A724C */
-extern void                            *GLI_PC_g_hMenuBackgroundObject;               /* 0x004A7250 */
+#include "GLI/Object.h"
 
 static const char GAM_ENG_szGameName[]       = "Rayman2";
 static const char GAM_ENG_szFixPtxPath[]     = "\\world\\levels\\fix.ptx";
@@ -127,13 +126,9 @@ extern void __cdecl MOR_fn_vRemoveAllMorphedObjects(void);
 #include "GAM/Basic.h"
 #include "IPT/IPT_Main.h"
 
-/* 0x00492700 */
-extern char *__cdecl FIL_PC_fn_szGetDirectoryOfSaveGame(void);
-
 /* 0x0045EDA0 */
 void __cdecl fn_vLoadFix(void)
 {
-    extern unsigned int *GAM_PC_g_p_ulFixInfo;               /* 0x4B72F0 */
     extern POS_tdstCompletePosition *POS_g_p_stIdentityMatrix; /* 0x510BA0 */
     extern long HIE_g_lNbMatrixInStack;                     /* 0x4B98D4 */
 
@@ -592,15 +587,9 @@ static void gam_drm_rekey_reloc_table(void)
     SNA_g_pGptContext = NULL;
     SNA_g_pGptContext = SNA_fn_pLoadRelocationTable();
 }
-void __cdecl GAM_PC_fn_vSetLevelLoadFlag(void);
 extern void *g_AlphabetCharacterPointer;
-unsigned char __cdecl GAM_PC_fn_ucFindLevelNameIndex(char *szName);
-extern unsigned long GAM_PC_g_ulNbFixObject;
-extern unsigned long GAM_PC_g_a_ulFixObject[21];
-extern unsigned int *GAM_PC_g_p_ulFixInfo;
-extern int           GAM_PC_g_lFixInfoAnchor1;
-extern int           GAM_PC_g_lFixInfoAnchor2;
-extern int           GAM_PC_g_lFixInfoAnchor3;
+#include "GAM/Objinit.h"
+#include "GAM/Initeng.h"
 #include "GAM/Actions/SectInfo.h"
 #include "SHW/ShwConst.h"
 
@@ -1064,8 +1053,6 @@ void fn_vDesinitEngineWhenLeaveApplication(void)
 {
     Mmg_fn_vStopMmgModule();
 }
-extern void __cdecl MMG_PC_fn_vInstallTableDsgVars(AI_tdstMind *p_stMind);
-extern void __cdecl MMG_PC_fn_vRunTamperCodeBlock(AI_tdstMind *volatile p_stMind);
 
 void __cdecl GAM_PC_fn_vProtectFlaggedObjects(int _bSkipTamper)
 {

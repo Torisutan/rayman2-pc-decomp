@@ -24,5 +24,7 @@ ISI_tdstColor *ISI_fn_dGetVertexRLILOD(ACP_tdxHandleToRadiosity hRLI, ACP_tdxInd
 ACP_tdxIndex __cdecl ISI_fn_xGetNbVertexRLILOD(ACP_tdxHandleToRadiosity hRLI, ACP_tdxIndex xLOD);
 void ISI_ColISIToGEO(float *pfDst, const short *psSrc, long lCount);   /* 0x00431400 */
 void ISI_ColGEOToISI(short *psDst, const float *pfSrc, long lCount);
+/* 0x004315F0 */
+ACP_tdxHandleToRadiosity ISI_hComputeBlendRLI(ACP_tdxHandleToRadiosity psSrcA, ACP_tdxHandleToRadiosity psSrcB, void *p_vIndex, float xBlend);
 
 #endif

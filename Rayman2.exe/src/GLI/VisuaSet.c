@@ -45,8 +45,7 @@ void GLI_vGetVisualSetLOD(void *hVisualSet, long lNumberOfLodToGet,
     }
 }
 
-/* 0x004315F0 */
-ACP_tdxHandleToRadiosity ISI_hComputeBlendRLI(ACP_tdxHandleToRadiosity psSrcA, ACP_tdxHandleToRadiosity psSrcB, void *p_vIndex, float xBlend);
+#include "ISI/ISI_Ext.h"
 
 /* 0x0042B2D0 */
 ACP_tdxHandleToRadiosity GLI_hComputeBlendRLI (GEO_tdxHandleToVisualSet hVisualSet,

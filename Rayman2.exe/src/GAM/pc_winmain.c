@@ -119,7 +119,6 @@ typedef struct GAM_PC_tdstMessageBoxRequest_
 } GAM_PC_tdstMessageBoxRequest;
 
 #include "IPT/IPT_Main.h"
-extern void __cdecl IPT_PC_fn_vDesactivateAllEntryElements(void);
 
 #include "GLD/Specif/DevVpt.h"
 

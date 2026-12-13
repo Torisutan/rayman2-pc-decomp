@@ -59,6 +59,8 @@ extern CPA_EXPORT unsigned long IPT_fn_ulNumberOfEntryAction(void);
 extern CPA_EXPORT char *IPT_fn_szEntryActionNumber(unsigned long _ulEntryAction);
 
 extern CPA_EXPORT void IPT_fn_vActivateAllEntryElements ( void ) ;
+
+void __cdecl IPT_PC_fn_vDesactivateAllEntryElements(void);   /* 0x0042E150 */
 extern CPA_EXPORT void IPT_fn_vActivateEntryElement(IPT_tdxHandleToEntryElement _hEntryElement);     /* 0x0042E180 */
 extern CPA_EXPORT void IPT_fn_vDesactivateEntryElement(IPT_tdxHandleToEntryElement _hEntryElement);  /* 0x0042E1A0 */
 extern CPA_EXPORT unsigned char IPT_fn_bGetActivationFlagOfEntryElement(IPT_tdxHandleToEntryElement _hEntryElement);

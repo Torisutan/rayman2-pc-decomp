@@ -1,4 +1,5 @@
 #include "AI/AI_types.h"
+#include "AI/CFast.h"
 #include "AI/EnumProc.h"
 
 #include "AI/ProtProc.h"
@@ -12,9 +13,9 @@
 #define AI_M_PR(f, u)  { (AI_tdp_fn_p_stProcedureFunctionPtr)(f), (u) }
 
 #if defined(RAYMAN2_DREAMCAST_LEVELS)
-AI_tdstProcedureEntry a_stProcedureTable[eNbProcedure + 1] =
+tdstProcedureEntry a_stProcedureTable[eNbProcedure + 1] =
 #else
-AI_tdstProcedureEntry a_stProcedureTable[eNbProcedure] =   /* 0x004A43E0 */
+tdstProcedureEntry a_stProcedureTable[eNbProcedure] =   /* 0x004A43E0 */
 #endif
 {
       AI_M_PR(fn_p_stHitPointsProcedure, 0), AI_M_PR(fn_p_stHitPointsProcedure, 0), AI_M_PR(fn_p_stHitPointsProcedure, 0),

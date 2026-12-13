@@ -516,8 +516,6 @@ void __cdecl fn_vSendBackGroundColor(HIE_tdstSuperObject *hSprObjSector)
 
 #include "GLI/Object.h"
 
-extern void __cdecl GLI_fn_vDisplayMenuBackground(void *pvParam);
-
 #include "GAM/ErrGame.h"
 void fn_vEngine(void)
 {

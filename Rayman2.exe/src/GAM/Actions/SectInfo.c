@@ -46,8 +46,7 @@ void __cdecl fn_vSectInfoCopyClone(struct tdstEngineObject_ *_p_stObjectDest, st
 
 #define C_xCorrectionVector MTH_C_Inv5
 
-/* 0x419BA0 */
-unsigned int GAM_PC_fn_ulStdGameAlwaysActiveViaTwoHops(void *p_stObjectChain);
+#include "GAM/Actions/StdGame.h"
 #include "SCT/SectExt.h"
 
 #include "GAM/PlayAnim.h"
@@ -58,8 +57,7 @@ unsigned int GAM_PC_fn_ulStdGameAlwaysActiveViaTwoHops(void *p_stObjectChain);
 static __inline POS_tdstCompletePosition *fn_p_st3dDataGetMatrix(MS_tdxHandleTo3dData h_3dData)
     { return &(h_3dData->stGLIObjectMatrix); }
 #include "GAM/ZeMem.h"
-extern unsigned long GAM_PC_g_ulNbFixObject;
-extern unsigned long GAM_PC_g_a_ulFixObject[21];
+#include "GAM/Objinit.h"
 
 void __cdecl fn_vInsertLightInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstSuperObject *hCharacter);
 

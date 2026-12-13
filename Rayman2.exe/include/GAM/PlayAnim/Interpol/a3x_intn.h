@@ -25,4 +25,9 @@ extern MTH3D_tdstMatrix *  fn_p_stGetAngularSpeedMatrix(tdstAnim3d * _p_stAnim3d
 														unsigned short _uwFrame,
 														MTH3D_tdstMatrix * p_stMatrix);
 
+#include "GAM/PlayAnim/Interpol/a3x_glob.h"
+void __cdecl fn_v_InterpolBetweenKeys(tdstKeyFrame *_p_stKey1, tdstKeyFrame *_p_stKey2,
+                                      tdstChannel *_p_stChannel, void *_p_stCompletePosition,
+                                      unsigned short _uwInterpolated, SEB_xReal _xT);
+
 #endif

@@ -5,8 +5,6 @@
 
 #include "GAM/PlayAnim/Interpol/a3x_int.h"
 
-extern short GAM_PC_a_wSinTable[8192];
-
 static const unsigned long A3X_xInterpParamScale_bits = 0x39000000u;
 #define A3X_xInterpParamScale (*(const float *)&A3X_xInterpParamScale_bits)
 
