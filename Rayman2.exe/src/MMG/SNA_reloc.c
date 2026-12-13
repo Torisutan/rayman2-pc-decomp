@@ -20,7 +20,7 @@
 #include "GLI/Init_Gli.h"
 
 #include "GEO/GEO_globals.h"
-extern unsigned char g_ucAIModuleId;     /* 0x004A417C */
+#include "AI/AI_Erm.h"
 extern unsigned char g_ucIPTModuleId;    /* 0x004A0CFC */
 #include "TMP/ErmTmp.h"
 #include "SND/SND_globals.h"

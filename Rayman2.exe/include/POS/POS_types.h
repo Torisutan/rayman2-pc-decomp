@@ -3,10 +3,7 @@
 
 #include "MTH/MTH3D.h"
 
-#define POS_C_ulIdentityMatrixFlag    1
-#define POS_C_ulTranslationMatrixFlag 2
-#define POS_C_ulRotationMatrixFlag    3
-#define POS_C_ulCompleteMatrixFlag    4
+#include "POS/PosPubSt.h"
 
 typedef struct POS_tdstCompletePosition_ {
     unsigned long ulType;

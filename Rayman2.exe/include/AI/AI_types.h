@@ -69,8 +69,7 @@ typedef struct AI_tdstIntelligence_
     unsigned long     ulNoComportInit;
 } AI_tdstIntelligence;
 
-/* 0x004A417C */
-extern unsigned char g_ucAIModuleId;
+#include "AI/AI_Erm.h"
 
 #include "MMG/CpaMmg.h"
 

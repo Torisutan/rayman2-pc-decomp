@@ -31,8 +31,7 @@
 
 #include "GLI/Material.h"
 #include "INT/IntersGO.h"
-extern void GEO_vGetFaceSurfaceSpeed(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xElement,
-                                     ACP_tdxIndex xFace, MTH3D_tdstVector *p_vSpeed);
+#include "GEO/GeoObj.h"
 
 /* 0x00411CF0 */
 void __cdecl fn_vGetScrollSpeedMatCollided(HIE_tdstSuperObject *p_stSuperObj, MTH3D_tdstVector *p_stVector,
