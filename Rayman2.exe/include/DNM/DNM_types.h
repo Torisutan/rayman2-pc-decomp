@@ -13,8 +13,8 @@
 #include "MEC/ParsData.h"
 
 #include "MEC/dnmmecid.h"
-/* 0x419b90 */
-extern DNM_tdeMechanicsID __cdecl DNM_fn_eIdentityCardGetType(void *);
+
+#include "MEC/hIdCard.h"
 
 #include "GAM/Actions/Dynam.h"
 

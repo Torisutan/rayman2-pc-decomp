@@ -4,7 +4,7 @@
 #include "COL/CsSphElt.h"
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH3D.h"
-#include "GLI/geometric_helpers.h"
+#include "COL/Box.h"
 
 #ifdef ACP_PC_RETAIL_LAYOUT
 #define COL_CT_ASSERT(tag, cond) typedef char tag[(cond) ? 1 : -1]

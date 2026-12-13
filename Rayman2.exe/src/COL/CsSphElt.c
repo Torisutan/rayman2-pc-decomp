@@ -6,7 +6,7 @@
 #include "COL/Inters.h"
 #include "POS/POS_types.h"
 #include "GEO/GEO_types.h"
-#include "GLI/geometric_helpers.h"
+#include "COL/Box.h"
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH_xNeg.h"
 #include "MTH/MTH3D.h"

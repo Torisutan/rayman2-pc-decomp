@@ -1,4 +1,5 @@
 #include "GLI/texture_mipmap.h"
+#include "GLI/load.h"
 #include "GLI/GLI_globals.h"
 #include "GLI/GLI_types.h"
 

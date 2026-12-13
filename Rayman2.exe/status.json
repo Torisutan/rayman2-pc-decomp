@@ -1656,7 +1656,7 @@
 "name": "fn_vTreatDynamicHierarchy",
 "src": "src/GAM/GameEng.c",
 "len": 585,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040AA10",
@@ -8866,7 +8866,7 @@
 "name": "MEC_fn_vUpdateSpeed",
 "src": "src/MEC/DNMCame.c",
 "len": 380,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00433390",
@@ -8915,7 +8915,7 @@
 "name": "CAM_lHaveITakeSThgIntoTheMug",
 "src": "src/MEC/DNMCame.c",
 "len": 397,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00434520",
@@ -8943,7 +8943,7 @@
 "name": "DNM_p_stObstacleCameraObstacle",
 "src": "src/MEC/DNMCame.c",
 "len": 4054,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00435640",
@@ -9566,7 +9566,7 @@
 "name": "MEC_fn_vEdgeAnalysis",
 "src": "src/MEC/MECCol.c",
 "len": 1707,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004405D0",
@@ -9594,7 +9594,7 @@
 "name": "MTH_p_stRotationComputeRotationWith2Vectors",
 "src": "src/MEC/DNMCame.c",
 "len": 495,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00440990",
@@ -17686,7 +17686,7 @@
 "name": "CAM_fn_xComputeRotation",
 "src": "src/AI/CAM_Tool.c",
 "len": 563,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004739D0",
@@ -20073,7 +20073,7 @@
 "name": "CAM_fn_vComputeSpeed",
 "src": "src/AI/CAM_Base.c",
 "len": 1580,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00485180",
@@ -21648,7 +21648,7 @@
 "name": "INT_fn_bIntersectSegmentWithFaceOfGeometricObject",
 "src": "src/INT/IntersGO.c",
 "len": 1613,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0048EE70",
@@ -21823,7 +21823,7 @@
 "name": "INT_fn_bDetectIntersectSegmentWithSphere",
 "src": "src/INT/Inters.c",
 "len": 754,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00491D50",
@@ -22901,6 +22901,6 @@
 "name": "COL_fn_vCollideStaticSphereWithStaticEdge",
 "src": "src/COL/CsEltEdg.c",
 "len": 1910,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 }
 ]

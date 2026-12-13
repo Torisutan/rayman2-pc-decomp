@@ -1,6 +1,6 @@
 #include "GLI/Texture.h"
 #include "GLI/Memory.h"
-#include "GLI/Path.h"
+#include "GLI/load.h"
 #include "GLI/GLI_globals.h"
 #include "GLI/GLD.h"
 #include "GEO/GEO_globals.h"

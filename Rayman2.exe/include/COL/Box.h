@@ -63,4 +63,21 @@ extern CPA_EXPORT void COL_fn_vMinMaxBox2VerticesBox ( COL_tda8st8VerticesBox a8
                                      MTH3D_tdstVector *p_stMinPoint,
                                      MTH3D_tdstVector *p_stMaxPoint );
 
+extern CPA_EXPORT void COL_fn_vComputeBoundingBoxOfSphere ( MTH3D_tdstVector *p_stMinBounding,
+                                          MTH3D_tdstVector *p_stMaxBounding,
+                                          MTH3D_tdstVector *p_stSphereCenter,
+                                          MTH_tdxReal xSphereRadius );
+
+extern CPA_EXPORT void COL_fn_vComputeBoundingBoxOfSphereAndBox ( MTH3D_tdstVector *p_stMinBounding,
+                                                MTH3D_tdstVector *p_stMaxBounding,
+                                                MTH3D_tdstVector *p_stSphereCenter,
+                                                MTH_tdxReal xSphereRadius,
+                                                MTH3D_tdstVector *p_stMinPoint,
+                                                MTH3D_tdstVector *p_stMaxPoint );
+
+extern CPA_EXPORT ACP_tdxBool COL_fn_bDetectCollisionBetweenTwoParallelBoxes(MTH3D_tdstVector * _p_stFirstBoxMaxPoint,
+														   MTH3D_tdstVector * _p_stFirstBoxMinPoint,
+														   MTH3D_tdstVector * _p_stSecondBoxMaxPoint,
+														   MTH3D_tdstVector * _p_stSecondBoxMinPoint);
+
 extern GEO_tdstDoubledIndex COL_g_a12_stBoxEdges[COL_C_xNbEdgesPerBox]; /* 0x004A6880 */

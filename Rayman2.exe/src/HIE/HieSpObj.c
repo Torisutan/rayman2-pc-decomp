@@ -24,7 +24,7 @@ void *HIE_g_a_hMatrixStack_backing[1 + HIE_C_lMaxMatrixInStack];
 /* 0x00413790 */
 unsigned char __cdecl fn_ucStdGameCheckValidity(struct HIE_tdstSuperObject_ *_h_SprObj);
 
-#include "SPO/SPO_types.h"
+#include "SPO/Specif/HieFunc.h"
 #include "HIE/HIE_types.h"
 
 #include "HIE/HIE_types.h"

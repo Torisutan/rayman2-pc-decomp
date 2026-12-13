@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include "GLI/GLI_types.h"
 #include "GEO/GEO_types.h"
-#include "SPO/SPO_types.h"
+#include "SPO/Specif/HieFunc.h"
 #include "POS/POS_types.h"
 #include "HIE/HIE_globals.h"
 #include "LST/LstDef2.h"
@@ -126,7 +126,6 @@ void HIE_fn_hFindAllMirrorsInHierarchy(void *hVpt, HIE_tdstSuperObject *hSprObj,
 
 void *HIE_fn_p_stGetGeometricObjectFromSuperObject(HIE_tdstSuperObject *h_SuperObject);
 
-void SPO_ReinitSuperimposedArray(void);
 HIE_tdstSuperObject *HIE_fn_hCreateSuperObject(void);
 void HIE_fn_vDestroySuperObject(HIE_tdstSuperObject *hOldSuperObject);
 void *GEO_fn_hCreateMatrix(void);

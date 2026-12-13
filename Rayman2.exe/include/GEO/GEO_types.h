@@ -18,8 +18,3 @@ static inline MTH3D_tdstVector *GEO_fn_pGetMinPointOfParallelBox(GEO_tdxHandleTo
     { return &_h->stMinPoint; }
 static inline MTH3D_tdstVector *GEO_fn_pGetMaxPointOfParallelBox(GEO_tdxHandleToParallelBox _h)
     { return &_h->stMaxPoint; }
-
-void GEO_vTurnLookAt(
-    GEO_tdstGeometricObject  *p_stObj,
-    void                     *hVpt,
-    POS_tdstCompletePosition *p_stCurrentMatrix);
