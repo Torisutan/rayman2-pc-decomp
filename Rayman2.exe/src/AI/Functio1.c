@@ -86,7 +86,7 @@ AI_fn_b_PersoIsRayTarget(HIE_tdstSuperObject *hCurrentPerso,
 
 #include "SCT/Sector.h"
 
-#include "INT/Inters.h"
+#include "COL/Inters.h"
 
 #define AI_DT_ulUsefulDeltaTime   GAM_g_ulUsefulDeltaTime  /* 0x500434 */
 

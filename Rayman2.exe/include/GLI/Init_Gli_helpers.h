@@ -1,6 +1,5 @@
 #pragma once
 
-void          __cdecl GLI_vInitLensFlare(void);   /* 0x00428F00 */
 unsigned long __cdecl GLI_fn_lIsFullScreenMode(void);
 unsigned long __cdecl GLI_fn_lDisplayModeWidth(void);
 unsigned long __cdecl GLI_fn_lDisplayModeHeight(void);

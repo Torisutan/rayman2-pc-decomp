@@ -60,6 +60,15 @@ void __cdecl GLI_xSendObjectToViewportWithLights(
 void __cdecl GLI_vDoMaterialSelection(
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals);
 
+/* 0x004294F0 */
+void
+    GLI_vDraw2DSprite ( GLD_tdstViewportAttributes *p_stVpt ,
+                       MTH_tdxReal  xXPointA,
+                       MTH_tdxReal  xXPointB,
+                       MTH_tdxReal  xYPointA,
+                       MTH_tdxReal  xYPointB,
+                       ACP_tdxHandleOfMaterial hMaterial);
+
 /* 0x00429670 */
 void __cdecl GLI_vDraw2DSpriteWithPercent(
     GLD_tdstViewportAttributes        *p_stViewport,

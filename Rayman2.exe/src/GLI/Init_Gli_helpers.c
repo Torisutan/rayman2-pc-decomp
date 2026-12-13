@@ -61,10 +61,6 @@ static const char GLI_PC_C_szErrBodyCould[]   =
 #include "GLI/texture_lifecycle.h"
 #include "GLD/GLD_Pub.h"
 
-/* 0x00422ab0 */
-struct GLI_tdstCamera_;
-#include "GLI/AdjustCamera.h"
-
 static struct GLI_tdstCamera_ *p_stCamAntiBug;   /* 0x004A723C */
 
 void __cdecl GLI_fnv_SetDllFileName(const char *szBaseName)

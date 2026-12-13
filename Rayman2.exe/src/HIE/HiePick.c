@@ -2,7 +2,7 @@
 #include "MTH/MTH_flt.h"
 #include "HIE/HIE_globals.h"
 #include "AI/AI_types.h"
-#include "INT/Inters.h"
+#include "COL/Inters.h"
 #include "INT/IntersGO.h"
 #include "PO/POProto.h"
 #include "IPO/IPOProto.h"

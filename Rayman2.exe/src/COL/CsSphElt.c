@@ -3,7 +3,7 @@
 #include "COL/CsEltEdg.h"
 #include "COL/OctreeGO.h"
 #include "GEO/GeoObj.h"
-#include "INT/Inters.h"
+#include "COL/Inters.h"
 #include "POS/POS_types.h"
 #include "GEO/GEO_types.h"
 #include "GLI/geometric_helpers.h"

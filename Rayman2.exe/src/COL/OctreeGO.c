@@ -1,6 +1,6 @@
 #include "COL/OctreeGO.h"
 #include "COL/Box.h"
-#include "INT/Inters.h"
+#include "COL/Inters.h"
 #include "MTH/MTH3D.h"
 
 static ACP_tdxIndex COL_g_xDepth;          /* 0x004FAAB8 */

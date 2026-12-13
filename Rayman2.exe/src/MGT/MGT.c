@@ -9,7 +9,7 @@
 #include "GAM/MSMag.h"
 #include "IPO/IPOProto.h"
 #include "GLI/Memory.h"
-#include "INT/Inters.h"
+#include "COL/Inters.h"
 #include "GAM/GAM_types.h"
 
 #include "GAM/GameEng.h"

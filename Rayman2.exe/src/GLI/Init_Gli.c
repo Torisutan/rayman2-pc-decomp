@@ -2,6 +2,7 @@
 #include "GLI/GLI_globals.h"
 #include "GLI/Init_Gli.h"
 #include "GLI/Init_Gli_helpers.h"
+#include "GLI/sprite.h"
 #include "GLI/Material.h"
 #include "GLI/MatrixStack.h"
 #include "GLI/watrplan.h"

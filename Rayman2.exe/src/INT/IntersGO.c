@@ -4,7 +4,7 @@
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH_xNeg.h"
 #include "MTH/MTH3D.h"
-#include "INT/Inters.h"
+#include "COL/Inters.h"
 #include "COL/Box.h"
 #include "COL/CollGOCo.h"
 #include "POS/POS_types.h"
@@ -12,24 +12,7 @@
 #include "GEO/Element.h"
 #include <string.h>
 
-ACP_tdxBool INT_fn_bIntersectSegmentWithTriangle(MTH3D_tdstVector *p_stVertexA, MTH3D_tdstVector *p_stVectAB,
-                                                 MTH3D_tdstVector *p_stVertex1, MTH3D_tdstVector *p_stVertex2,
-                                                 MTH3D_tdstVector *p_stVertex3, MTH3D_tdstVector *p_stNormal,
-                                                 MTH_tdxReal xDPlan, MTH_tdxReal *p_xT,
-                                                 MTH3D_tdstVector *p_stHit);                  /* 0x00491250 */
-ACP_tdxBool INT_fn_bGetInclusionPointInCone(MTH3D_tdstVector *p_stPoint, MTH3D_tdstVector *p_stTopPoint,
-                                            MTH3D_tdstVector *p_stBasePoint, MTH_tdxReal xBaseRadius);  /* 0x00492250 */
-
 #include "COL/OctreeGO.h"
-
-ACP_tdxBool INT_fn_bIntersectSegmentWithBox(MTH3D_tdstVector *p_stVertex1,
-                                            MTH3D_tdstVector *p_stVertex2,
-                                            MTH3D_tdstVector *p_stVect12,
-                                            MTH3D_tdstVector *p_stMinPoint,
-                                            MTH3D_tdstVector *p_stMaxPoint,
-                                            MTH_tdxReal      *p_xT,
-                                            MTH3D_tdstVector *p_stHit,
-                                            MTH3D_tdstVector *p_stNormal);
 
 /* 0x004B9C44 */
 unsigned long g_xMask = 0;

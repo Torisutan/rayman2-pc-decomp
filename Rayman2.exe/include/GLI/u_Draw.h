@@ -10,13 +10,6 @@ void GLI_PC_vTransformPointsByObject(long lCount, float *p_xSrc, float *p_xDst, 
 
 struct MTH3D_tdstVector_;
 
-void GLI_vDraw2DSprite(struct GLD_tdstViewportAttributes_ *p_stVpt,
-                       MTH_tdxReal xXPointA,
-                       MTH_tdxReal xXPointB,
-                       MTH_tdxReal xYPointA,
-                       MTH_tdxReal xYPointB,
-                       ACP_tdxHandleOfMaterial hMaterial);
-
 int GLI_vDrawWorldPlanarSprite(struct MTH3D_tdstVector_ *pPosition,
                                void *pVisualMaterial,
                                float fscaleX,

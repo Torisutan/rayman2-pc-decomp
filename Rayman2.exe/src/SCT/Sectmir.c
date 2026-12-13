@@ -10,7 +10,6 @@ extern void  __cdecl GLI_vSetTextureDontAcceptFog(void);
 #include "GLI/watrplan.h"
 #include "GLI/GLD.h"
 #include "GLI/Camera.h"
-#include "GLI/AdjustCamera.h"
 #include "GLI/Object.h"
 #include "POS/POS_types.h"
 #include "AGO/AGO.h"

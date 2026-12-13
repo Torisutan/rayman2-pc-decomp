@@ -50,6 +50,12 @@ void __cdecl GLI_xCreateCamera(GLI_tdstCamera **h_stCam, long lCameraMode);
 void __cdecl GLI_xSetViewportCamera ( GLD_tdhDevice, GLD_tdhViewport,
                          struct GLI_tdstCamera_ * ) ;
 
+/* 0x00422AB0 */
+extern CPA_EXPORT void
+GLI_xAdjustCameraToViewport2 ( GLD_tdstDeviceAttributes *p_stDev,
+                               GLD_tdstViewportAttributes *p_stVpt,
+                               struct GLI_tdstCamera_ *p_stCam ) ;
+
 /* 0x004225d0 */
 void __cdecl GLI_vCopyCamera ( struct GLI_tdstCamera_ *p_stCamDest ,struct GLI_tdstCamera_ *p_stCamSource );
 

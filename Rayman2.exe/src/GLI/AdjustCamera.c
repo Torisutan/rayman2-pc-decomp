@@ -1,21 +1,17 @@
-#include "GLI/AdjustCamera.h"
 #include "GLD/GLD_Pub.h"
 #include "POS/POS_types.h"
 #include "MTH/MTH_flt.h"
 
 #include "GLI/Camera.h"
 
-void __cdecl GLI_xAdjustCameraToViewport2(void *_p_stDev, void *_p_stVpt, struct GLI_tdstCamera_ *p_stCam)
+void GLI_xAdjustCameraToViewport2 ( GLD_tdstDeviceAttributes *p_stDev,
+                               GLD_tdstViewportAttributes *p_stVpt,
+                               struct GLI_tdstCamera_ *p_stCam )
 {
-    struct GLD_tdstDeviceAttributes_   *p_stDev;
-    struct GLD_tdstViewportAttributes_ *p_stVpt;
     MTH_tdxReal xWidth, xHeight, xWidthScaled, xHeightScaled;
     MTH_tdxReal xScaleX, xScaleY, xTanX, xTanY, xHalf, xAlpha;
     MTH_tdxReal xD, xE, xE2, xI, xInv, xSin, xCos;
     unsigned long ulHalf;
-
-    p_stDev = (struct GLD_tdstDeviceAttributes_ *)_p_stDev;
-    p_stVpt = (struct GLD_tdstViewportAttributes_ *)_p_stVpt;
 
     xWidth        = MTH_M_xLongToReal(p_stVpt->dwWidth);
     xWidthScaled  = p_stDev->xInvPixelDimensionX * xWidth;

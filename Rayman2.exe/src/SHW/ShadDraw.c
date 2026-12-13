@@ -81,7 +81,7 @@ void SHW_fn_vInitShadow(GLD_tdhDevice _hGLDDevice)
 #include "GLI/GLI_Defn.h"
 #include "GAM/PlayAnim.h"
 #include "SPO/HieExt.h"
-#include "INT/Inters.h"
+#include "COL/Inters.h"
 
 #define SCT_PC_ABS_F(x)        MTH_M_xAbs(x)
 
