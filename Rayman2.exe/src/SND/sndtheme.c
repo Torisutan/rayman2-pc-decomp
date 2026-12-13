@@ -1,7 +1,6 @@
 #include <stddef.h>
 #include <string.h>
 #include "SND/sndres.h"
-#include "SND/sndparam_pc.h"
 #include "SND/sndtheme.h"
 
 typedef struct active_theme_ active_theme;
@@ -32,7 +31,7 @@ struct active_theme_{
 	long		lParCallback;
 	SndBool		*pbValid;
 
-	struct SoundParam_	*pstParam;
+	struct _SoundParam	*pstParam;
 	long		lSizeParam;
 };
 
@@ -44,7 +43,7 @@ static SndBool		g_bWorkingTheme=FALSE;
 static active_theme	g_stTheme;
 
 #include "SND/sndplay.h"
-void raj_soundparam_theme(active_theme* theme, struct SoundParam_* par);
+void raj_soundparam_theme(active_theme* theme, struct _SoundParam* par);
 extern long SND_pc_g_lSoundFixedValue;		/* 0x004B74A4 */
 extern unsigned long SND_PC_g_ulSoundFixedValueUsed;		/* 0x004A2438 */
 
@@ -368,7 +367,7 @@ SndBool SND_fn_bLoadResBinaryTheme(tdstBlockResourceDisk *_pBRDisk,tdstBlockReso
     return TRUE;
 }
 
-void raj_soundparam_theme(active_theme* theme,struct SoundParam_* par)
+void raj_soundparam_theme(active_theme* theme,struct _SoundParam* par)
 {
 	int size;
 
@@ -401,12 +400,12 @@ void raj_soundparam_theme(active_theme* theme,struct SoundParam_* par)
 }
 
 /* 0x00459950 */
-long SND_fn_lPlayTheme(long canal,tduRefRes theme_res,struct SoundParam_* par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback,SndBool* valid)
+long SND_fn_lPlayTheme(long canal,tduRefRes theme_res,struct _SoundParam* par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback,SndBool* valid)
 {
-	struct SoundParam_	*pstSoundPar;
+	struct _SoundParam	*pstSoundPar;
 	active_theme		*theme=&g_stTheme;
 	tduRefRes		FirstRes,NextRes;
-	struct SoundParam_	stSoundPar;
+	struct _SoundParam	stSoundPar;
 
 	raj_soundparam_theme(theme,par);
 
@@ -479,11 +478,11 @@ L_return_theme:
 	return C_PLAY_FAILED;
 }
 
-SndBool SND_CALL SND_fn_bSetParamTheme(long canal,struct SoundParam_* par)
+SndBool SND_CALL SND_fn_bSetParamTheme(long canal,struct _SoundParam* par)
 {
-	struct SoundParam_ *pstSoundPar;
+	struct _SoundParam *pstSoundPar;
 	active_theme *pTheme;
-	struct SoundParam_ stSoundPar;
+	struct _SoundParam stSoundPar;
 
 	pTheme=(active_theme*)canal;
 

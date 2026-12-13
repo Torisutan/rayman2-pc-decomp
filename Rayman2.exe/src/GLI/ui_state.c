@@ -90,7 +90,7 @@ void __cdecl GLI_PC_fn_vOpenFileWithCdFallback(char *path)
 }
 void __cdecl VIG_fn_vCloseBigFileVignette(void)
 {
-    FIL_fn_vCloseConcatFile((void **)&GLI_PC_g_hCdFallbackFile);
+    FIL_fn_vCloseConcatFile(&GLI_PC_g_hCdFallbackFile);
     FIL_fn_vFreeGlobalHandleToFileInConcatFile();
 }
 

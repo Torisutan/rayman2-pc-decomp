@@ -18,81 +18,13 @@
 #define FIL_PC_M_ulGetCurrentDirectory(ulSize, szOut) GetCurrentDirectoryA((ulSize), (szOut))
 #define FIL_PC_M_bSetCurrentDirectory(szPath)       SetCurrentDirectoryA(szPath)
 
-/* 0x00492bf0 */
-unsigned long __cdecl FIL_fn_ulGetFileSize(char *szFileName);
-
-/* 0x00492da0 */
-void *__cdecl FIL_fn_hCreateConcatFileHandle(unsigned long ulNumberOfPath,
-                                             unsigned long ulNumberOfFiles);
-
-/* 0x00492df0 */
-struct FIL_tdstConcatFile_;
-void __cdecl fn_vDestroyConcatFileHandle(struct FIL_tdstConcatFile_ *hConcatFile);
-
 /* 0x00492fc0 */
 long __cdecl fn_lCheckForFileinAVI(FILE *pFile,
                               const char *szSectionName,
                               const char *szExtension);
 
-/* 0x004929c0 */
-unsigned char __cdecl FIL_fn_bIsFileExist(char *_szFileName);
-
-/* 0x00492f60 */
-void __cdecl FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename,
-                                                  void *hConcatFile,
-                                                  unsigned long ulIndex);
-
-/* 0x004938d0 */
-struct FIL_tdstFileInConcatFile_;
-void __cdecl FIL_fn_vCloseFileInConcatFile(struct FIL_tdstFileInConcatFile_ **hHandleToFile);
-
-/* 0x00493c20 */
-void __cdecl FIL_fn_vInitGlobalHandleToFileInConcatFile(void);
-
-/* 0x00493c80 */
-void __cdecl FIL_fn_vFreeGlobalHandleToFileInConcatFile(void);
-
-/* 0x004929f0 */
-unsigned char __cdecl FIL_fn_bIsValidPath(char *_szFileName);
-
 /* 0x00493820 */
 void __cdecl FIL_vFillCacheFromFile(struct FIL_tdstFileInConcatFile_ *hHandleToFile);
-
-/* 0x00492930 */
-void __cdecl FIL_fn_vDestroyOnElementInFileNameList(FIL_tdxHandleToFileNameListElement hFileNameListElement);
-
-/* 0x00493960 */
-long __cdecl FIL_fn_lReadFileInConcatFile(void *p_vBuffer, long lSize, long lNumber,
-                                          struct FIL_tdstFileInConcatFile_ *hHandleToFile);
-
-/* 0x00492a10 */
-unsigned char __cdecl FIL_fn_bValidatePath(char *_p_szStartPath, char *_p_szFileName);
-
-/* 0x00492e80 */
-unsigned char __cdecl FIL_fn_bSetConcatPathElement(FIL_tdxHandleToConcatFile hConcatFile,
-                                                    unsigned long ulPathNumber,
-                                                    char *p_szPathName);
-
-/* 0x00492ef0 */
-unsigned char __cdecl FIL_fn_bSetConcatFileElement(void *hConcatFile,
-                                                    unsigned long ulFileNumber,
-                                                    char *p_szFileName);
-
-/* 0x00493590 */
-void __cdecl FIL_fn_vCloseConcatFile(void **hConcatFile);
-
-/* 0x004935c0 */
-void *__cdecl FIL_fn_hOpenFileInConcatFile(
-    void *hConcatFile, char *p_szPath, char *p_szFilename);
-
-/* 0x00493300 */
-void *__cdecl FIL_fn_vOpenConcatFile(char *p_szFilename);
-
-/* 0x004928f0 */
-unsigned char __cdecl FIL_fn_bDestroyFileOrDirectory(char *_szFileName);
-
-/* 0x00492900 */
-FIL_tdxHandleToFileNameList __cdecl FIL_fn_hSearchFile(char *_szFileName, unsigned long ulAttrib);
 
 #define FIL_PATH_BUFFER_SIZE  0x104
 #define FIL_PATH_BUFFER_COUNT 11
@@ -101,9 +33,6 @@ extern char FIL_g_aaszPathRegistry[FIL_PATH_BUFFER_COUNT][FIL_PATH_BUFFER_SIZE];
 
 /* 0x004A68EC */
 extern unsigned char FIL_g_ucFILModuleId;
-
-/* 0x004928d0 */
-void FIL_fn_vFirstInit(void);
 
 /* 0x00492860 */
 void FIL_PC_fn_vInitTempPath(void);

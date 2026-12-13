@@ -36,14 +36,13 @@ typedef void (__stdcall *t_SND_fn_vDisplayError)(unsigned short, const char *);
 #include "SND/sndhard.h"
 #include "SND/sound3D.h"
 
-#include "SND/sndparam_pc.h"
 #include "SND/sndreal.h"
 
 typedef void    (__cdecl   *t_SND_DriverFn)(void);
 typedef void    (__stdcall *t_SND_TransitionFn)(long);
 typedef void    (__stdcall *t_SND_PerTypeFn)(long);
 typedef SndBool (__stdcall *t_SND_PerTypeBoolFn)(long);
-typedef SndBool (__stdcall *t_SND_PerTypeSetParamFn)(long, struct SoundParam_ *);
+typedef SndBool (__stdcall *t_SND_PerTypeSetParamFn)(long, struct _SoundParam *);
 typedef SndReal (__stdcall *t_SND_PerTypeRealFn)(long);
 
 #include "SND/sndplay_pc.h"
@@ -74,7 +73,7 @@ typedef void      (__stdcall *t_SND_UnLoadResFn)(tdstBlockResourceMem *);
 typedef SndBool   (__stdcall *t_SND_LoadResFn)(tdstBlockResourceDisk *, tdstBlockResourceMem *, char *);
 typedef SndBool   (__stdcall *t_SND_LongLongBoolFn)(long, long);
 typedef SndBool   (__stdcall *t_SND_LongLongRealBoolFn)(long, long, SndReal);
-typedef long      (__stdcall *t_SND_PlayTransitionFn)(tduRefRes, tduRefRes, SND_td_pfn_vSoundCallback, long, struct SoundParam_ *);
+typedef long      (__stdcall *t_SND_PlayTransitionFn)(tduRefRes, tduRefRes, SND_td_pfn_vSoundCallback, long, struct _SoundParam *);
 typedef void      (__stdcall *t_SND_RollOffFn)(RollOffParam *);
 
 #include "SND/snddbg.h"
@@ -1766,7 +1765,7 @@ void __cdecl SND_fn_vChangeVolumeSound(long indice, long type, long lNewVolume)
 }
 
 #if defined(_DLL_COMPILATION_MODE)
-typedef long (__stdcall *t_SND_PlayDriverFn)(tduRefRes, struct SoundParam_ *, long, SND_td_pfn_vSoundCallback, long);
+typedef long (__stdcall *t_SND_PlayDriverFn)(tduRefRes, struct _SoundParam *, long, SND_td_pfn_vSoundCallback, long);
 #define SND_M_g_pfnPlaySxd   (SND_g_pfnPlaySxdDriver)
 #define SND_M_g_pfnPlayMidi  (SND_g_pfnPlayMidiDriver)
 #define SND_M_g_pfnPlayCD    (SND_g_pfnPlayCDDriver)

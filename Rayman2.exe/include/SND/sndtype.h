@@ -14,7 +14,7 @@ typedef long SndRealTwin;
 typedef struct _SND_tdstBlockEvent SND_tdstBlockEvent;
 typedef struct _SndVector SndVector;
 typedef struct _MicroLink MicroLink;
-
+typedef struct _SoundParam SoundParam;
 typedef struct _ExtraSoundParam ExtraSoundParam;
 typedef struct _RollOffParam RollOffParam;
 typedef struct _SwitchParam SwitchParam;
@@ -96,6 +96,12 @@ struct _MicroLink{
     SndBool bLinked;
 };
 
+#ifdef NB_MICRO_MAX
+#define NB_LINK NB_MICRO_MAX
+#else
+#define NB_LINK 8
+#endif
+
 #define C_SOUNDPARAM_NO_POSITION 1
 #define C_SOUNDPARAM_NO_DOPPLER 2
 #define C_SOUNDPARAM_COEF_VOL 4
@@ -118,8 +124,27 @@ struct _ExtraSoundParam {
 	SwitchParam		stSwitch;
 };
 
+struct _SoundParam{
+	SndReal     Freq;
+	unsigned char ucVol;
+	unsigned char ucPan;
+	unsigned char ucSpace;
+	unsigned char ucReverb;
+	SndVector   Pos;
+	SndVector   Vit;
+	int         iFlags ;
+	int         iNbLinks;
+	MicroLink   astMicro[NB_LINK];
+	ExtraSoundParam	xExtra;
+} ;
+
 #define C_ROLLOFFPARAM_INFINITE 0x7FFFFFFF
 #define C_ROLLOFFPARAM_DEFAULT 0x7FFFFFFE
+
+#define SND_M_GetExtraParamFromSoundParam(pstSoundParam)	(ExtraSoundParam*)((char*)pstSoundParam+sizeof(SoundParam)-sizeof(ExtraSoundParam)+(pstSoundParam->iNbLinks-NB_LINK)*sizeof(MicroLink))
+
+#define SND_M_lGetSizeOfSoundParamFromNbLink(nb) (sizeof(SoundParam)+(nb-NB_LINK)*sizeof(MicroLink))
+#define SND_M_lGetSizeOfSoundParam( _pObj) (SND_M_lGetSizeOfSoundParamFromNbLink(_pObj->iNbLinks))
 
 struct _MicroParam{
 	SndVector	pos;

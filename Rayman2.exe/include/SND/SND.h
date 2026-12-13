@@ -57,10 +57,10 @@ int  SND_CALL SND_fn_bTestIsPlayingSxd(long voice_sxd);
 int  SND_CALL SND_fn_bTestIsPlayingMidi(long voice_sxd);
 int  __stdcall SND_fn_bTestIsPlayingCD(long voice_sxd);
 
-struct SoundParam_;
-int  SND_CALL SND_fn_bSetParamSxd (long voice_sxd, struct SoundParam_ *par);
-int  SND_CALL SND_fn_bSetParamMidi(long voice_sxd, struct SoundParam_ *par);
-int  __stdcall SND_fn_bSetParamCD  (long voice_sxd, struct SoundParam_ *par);
+struct _SoundParam;
+int  SND_CALL SND_fn_bSetParamSxd (long voice_sxd, struct _SoundParam *par);
+int  SND_CALL SND_fn_bSetParamMidi(long voice_sxd, struct _SoundParam *par);
+int  __stdcall SND_fn_bSetParamCD  (long voice_sxd, struct _SoundParam *par);
 long SND_CALL SND_fn_rGetPosSxd   (long voice_sxd);
 long SND_CALL SND_fn_rGetPosMidi  (long voice_sxd);
 long __stdcall SND_fn_rGetPosCD    (long voice_sxd);
@@ -75,8 +75,8 @@ void SND_CALL SND_fn_vResumeTheme(long canal);
 void SND_CALL SND_fn_vPauseSeq(long voice);
 void SND_CALL SND_fn_vResumeSeq(long voice);
 
-struct SoundParam_;
-int  SND_CALL SND_fn_bSetParamSnd(long voie, struct SoundParam_ *par);
+struct _SoundParam;
+int  SND_CALL SND_fn_bSetParamSnd(long voie, struct _SoundParam *par);
 int  __cdecl   SND_fn_bTestIsPlayingSnd(long voie);
 void SND_CALL SND_fn_vStopSnd(long voie);
 long SND_CALL SND_fn_rGetPosSnd(long voie);
@@ -92,16 +92,16 @@ long SND_CALL SND_fn_rGetPosRandom(long voice);
 
 int  SND_CALL SND_fn_bTestIsPlayingTheme(long canal);
 
-struct SoundParam_;
-int  SND_CALL SND_fn_bSetParamSwitch(long voice, struct SoundParam_ *par);
+struct _SoundParam;
+int  SND_CALL SND_fn_bSetParamSwitch(long voice, struct _SoundParam *par);
 
-void __cdecl SND_fn_vCopySoundParam(struct SoundParam_ *pDest,
-                                    struct SoundParam_ *pSrc);
+void __cdecl SND_fn_vCopySoundParam(struct _SoundParam *pDest,
+                                    struct _SoundParam *pSrc);
 
 long __cdecl fn_lGetVolumeForType(long type);
 long __cdecl fn_lGetVolumeForObject(long indice, long type);
 void __cdecl set_SwitchParam(long indice, long type,
-                             struct SoundParam_ *pstSoundParam);
+                             struct _SoundParam *pstSoundParam);
 
 /* 0x00451FB0 */
 long __cdecl SND_pc_fn_lCallTypeSubTableSlot6(long objectid, long lTypeSwitch, long objecttype);
@@ -110,18 +110,18 @@ long __cdecl SND_pc_fn_lCallTypeSubTableSlot6(long objectid, long lTypeSwitch, l
 void __cdecl SND_fn_vSetMicroParamSnd(long sndId, MicroParam *par);
 
 /* 0x00452510 */
-void __cdecl get_param_objet2(long indice,long type,SND_tduRefEvt evt,struct SoundParam_* param,SndReal deTune,struct SoundParam_* pstPreFilledParam);
+void __cdecl get_param_objet2(long indice,long type,SND_tduRefEvt evt,struct _SoundParam* param,SndReal deTune,struct _SoundParam* pstPreFilledParam);
 
 /* 0x004520A0 */
-void __cdecl fill_pre_filled_param(long key,long indice,long type,struct SoundParam_* pstPreFilledParam);
+void __cdecl fill_pre_filled_param(long key,long indice,long type,struct _SoundParam* pstPreFilledParam);
 
 /* 0x00452780 */
-void __cdecl get_param_objet(long key,long indice,long type,SND_tduRefEvt evt,struct SoundParam_* param,SndReal deTune);
+void __cdecl get_param_objet(long key,long indice,long type,SND_tduRefEvt evt,struct _SoundParam* param,SndReal deTune);
 
 SndVector __cdecl SND_pc_fn_stAddAxisCombinationToBase(SndVector stBase, SndVector stCoef,
     SndVector stAxisX, SndVector stAxisY, SndVector stAxisZ);
 void __cdecl get_RollOff(long indice, long type,
-                         struct SoundParam_ *pstSoundParam);
+                         struct _SoundParam *pstSoundParam);
 void __cdecl GetMicroParam(long id,MicroParam *par);
 
 #include "SND/sndreal.h"

@@ -106,7 +106,39 @@ typedef struct FIL_tdstGF_
 	#pragma pack(pop)
 #endif
 
+/* 0x004928D0 */
+void FIL_fn_vFirstInit(void);
+
+/* 0x00492BF0 */
+unsigned long FIL_fn_ulGetFileSize(char *_szFileName);
+unsigned char FIL_fn_bDestroyFileOrDirectory(char *_szFileName);
+FIL_tdxHandleToFileNameList FIL_fn_hSearchFile(char *_szFileName,unsigned long ulAttrib);
+/* 0x00492930 */
+void FIL_fn_vDestroyOnElementInFileNameList(FIL_tdxHandleToFileNameListElement hFileNameListElement);
+/* 0x004929C0 */
+unsigned char FIL_fn_bIsFileExist(char *_szFileName);
+unsigned char FIL_fn_bValidatePath(char *_p_szStartPath, char *_p_szFileName);
+
+/* 0x00492DA0 */
+FIL_tdxHandleToConcatFile FIL_fn_hCreateConcatFileHandle(unsigned long ulNumberOfPath,unsigned long ulNumberOfFiles);
+void fn_vDestroyConcatFileHandle(FIL_tdxHandleToConcatFile hConcatFile);
+unsigned char FIL_fn_bSetConcatPathElement(FIL_tdxHandleToConcatFile hConcatFile,unsigned long ulPathNumber,char *p_szPathName);
+unsigned char FIL_fn_bSetConcatFileElement(FIL_tdxHandleToConcatFile hConcatFile,unsigned long ulFileNumber,char *p_szFileName);
+void FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename,FIL_tdxHandleToConcatFile hConcatFile,unsigned long ulIndex);
+FIL_tdxHandleToConcatFile FIL_fn_vOpenConcatFile(char *p_szFilename);
+void FIL_fn_vCloseConcatFile(FIL_tdxHandleToConcatFile *hConcatFile);
+FIL_tdxHandleToFileInConcatFile FIL_fn_hOpenFileInConcatFile(FIL_tdxHandleToConcatFile hConcatFile,char *p_szPath,char *p_szFilename);
+void FIL_fn_vCloseFileInConcatFile(FIL_tdxHandleToFileInConcatFile *hHandleToFile);
+long FIL_fn_lReadFileInConcatFile(void *p_vBuffer,long lSize,long lNumber,FIL_tdxHandleToFileInConcatFile hHandleToFile);
+
 /* 0x00492C30 */
 void FIL_fn_vSaveBMPInFile(char *p_szFileName,unsigned char *p_ucSource,unsigned long ulWidth,unsigned long ulHeight,unsigned char ucNumberOfBytesInFile,unsigned char ucNumberOfBytesInSource);
+
+/* 0x00493C20 */
+void FIL_fn_vInitGlobalHandleToFileInConcatFile(void);
+void FIL_fn_vFreeGlobalHandleToFileInConcatFile(void);
+
+/* 0x004929F0 */
+unsigned char FIL_fn_bIsValidPath(char *_szFileName);
 
 #endif

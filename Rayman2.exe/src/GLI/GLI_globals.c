@@ -5,7 +5,7 @@
 unsigned char g_ucTMPModuleId = 0xFF;
 
 /* 0x004a7280 */
-void                                          *GLI_g_hConcatTexturesFile;
+struct FIL_tdstConcatFile_                    *GLI_g_hConcatTexturesFile;
 
 void                 *GLI_gs_p_ConvertBufferMipMapping;
 unsigned long         GLI_g_ulNumberOfLoadedTexture;
@@ -137,7 +137,7 @@ unsigned short GLI_PC_g_uwOverlayViewport;   /* 0x004B9AB0 */
 void          *GLI_PC_g_hOverlaySemaphore;
 GLI_PC_tdstProgressUi GLI_PC_g_stProgressUi;   /* 0x005163E0 */
 unsigned char *GLI_PC_g_p_ucLoadingScreenBitmap;
-void          *GLI_PC_g_hCdFallbackFile;
+struct FIL_tdstConcatFile_ *GLI_PC_g_hCdFallbackFile;
 
 /* 0x0050409C */
 char g_cSinusEffectState;

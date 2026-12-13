@@ -111,6 +111,9 @@ struct AI_tdstDsgVar_
 struct AI_tdstMind_;
 struct tdstGetSetParam_;
 
+/* 0x00481260 */
+unsigned long fn_ulSizeOfDsgVar(enum tdeDsgVarTypeId_ eDsgVarTypeId, unsigned char ucNbElt);
+
 /* 0x00481630 */
 unsigned char fn_ucGetDsgVarValue(void *pMyVarAddr,unsigned char ucIndex,enum tdeDsgVarTypeId_ eDsgVarTypeId,struct tdstGetSetParam_ *p_stGetSetParam);
 /* 0x004815F0 */

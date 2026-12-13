@@ -4,7 +4,6 @@
 #include "SND/SND.h"
 #include "SND/sound3D.h"
 #include "SND/sndres.h"
-#include "SND/sndparam_pc.h"
 #include "ERM/CpaError.h"
 
 #include "SND/snderr.h"
@@ -211,7 +210,7 @@ void __stdcall dbgSND_fn_vGetInfoForObjectSound(long id, long type, char *str, l
 }
 
 /* 0x00454E60 */
-long __stdcall dbgSND_fn_lGetSizeOfSoundParam(struct SoundParam_ *pObj)
+long __stdcall dbgSND_fn_lGetSizeOfSoundParam(struct _SoundParam *pObj)
 {
     return SND_M_lGetSizeOfSoundParam(pObj);
 }

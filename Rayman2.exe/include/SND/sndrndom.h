@@ -2,7 +2,6 @@
 #define SND_SNDRNDOM_H
 
 #include "SND/sndres.h"
-#include "SND/sndparam_pc.h"
 
 long SND_fn_lPlayRandom(tduRefRes num_res,SoundParam* par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback);
 SndBool SND_CALL SND_fn_bSetParamRandom(long voice,SoundParam* par);

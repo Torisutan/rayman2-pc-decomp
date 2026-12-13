@@ -32,14 +32,13 @@ typedef void (__stdcall *t_SND_fn_vDisplayError)(unsigned short, const char *);
 #include "SND/sndevent.h"
 #include "SND/sndhard.h"
 
-#include "SND/sndparam_pc.h"
 #include "SND/sndreal.h"
 
 typedef void    (__cdecl   *t_SND_DriverFn)(void);
 typedef void    (__stdcall *t_SND_TransitionFn)(long);
 typedef void    (__stdcall *t_SND_PerTypeFn)(long);
 typedef SndBool (__stdcall *t_SND_PerTypeBoolFn)(long);
-typedef SndBool (__stdcall *t_SND_PerTypeSetParamFn)(long, struct SoundParam_ *);
+typedef SndBool (__stdcall *t_SND_PerTypeSetParamFn)(long, struct _SoundParam *);
 typedef SndReal (__stdcall *t_SND_PerTypeRealFn)(long);
 
 #if defined(_DLL_COMPILATION_MODE)
@@ -223,7 +222,7 @@ typedef SndBool   (__stdcall *t_SND_LoadResFn)(tdstBlockResourceDisk *, tdstBloc
 typedef SndBool   (__stdcall *t_SND_LongLongBoolFn)(long, long);
 typedef SndBool   (__stdcall *t_SND_NextTransitionFn)(long, tduRefRes);
 typedef SndBool   (__stdcall *t_SND_FadeTransition2Fn)(long, tduRefRes, SndReal);
-typedef long      (__stdcall *t_SND_PlayTransitionFn)(tduRefRes, tduRefRes, SND_td_pfn_vSoundCallback, long, struct SoundParam_ *);
+typedef long      (__stdcall *t_SND_PlayTransitionFn)(tduRefRes, tduRefRes, SND_td_pfn_vSoundCallback, long, struct _SoundParam *);
 typedef void      (__stdcall *t_SND_RollOffFn)(RollOffParam *);
 
 static t_SND_GetBoolFn g_pfn_SND_CanFreeDataMPEG_s;   /* 0x004B864C */
@@ -343,19 +342,19 @@ SndBool __stdcall SND_fn_bTestIsPlayingCD(long voice_sxd)
     return g_pfn_SND_TestIsPlayingCD(voice_sxd);
 }
 
-SndBool SND_CALL SND_fn_bSetParamSxd(long voice_sxd, struct SoundParam_ *par)
+SndBool SND_CALL SND_fn_bSetParamSxd(long voice_sxd, struct _SoundParam *par)
 {
     if (g_pfn_SND_SetParamSxd == NULL) DebugBreak();
     return g_pfn_SND_SetParamSxd(voice_sxd, par);
 }
 
-SndBool SND_CALL SND_fn_bSetParamMidi(long voice_sxd, struct SoundParam_ *par)
+SndBool SND_CALL SND_fn_bSetParamMidi(long voice_sxd, struct _SoundParam *par)
 {
     if (g_pfn_SND_SetParamMidi == NULL) DebugBreak();
     return g_pfn_SND_SetParamMidi(voice_sxd, par);
 }
 
-SndBool __stdcall SND_fn_bSetParamCD(long voice_sxd, struct SoundParam_ *par)
+SndBool __stdcall SND_fn_bSetParamCD(long voice_sxd, struct _SoundParam *par)
 {
     if (g_pfn_SND_SetParamCD == NULL) DebugBreak();
     return g_pfn_SND_SetParamCD(voice_sxd, par);
@@ -414,12 +413,12 @@ void SND_CALL SND_fn_vUnLoadResSxd(tdstBlockResourceMem *mem)
     g_pfn_SND_UnLoadResSxd_s(mem);
 }
 long SND_CALL SND_fn_lPlayTransitionExSxd(tduRefRes FirstRes, tduRefRes NextRes, SND_td_pfn_vSoundCallback transition_callback,
-                                           long param_callback, struct SoundParam_ *par)
+                                           long param_callback, struct _SoundParam *par)
 {
     if (g_pfn_SND_PlayTransitionExSxd_s == NULL) DebugBreak();
     return g_pfn_SND_PlayTransitionExSxd_s(FirstRes, NextRes, transition_callback, param_callback, par);
 }
-SndBool SND_CALL SND_fn_bSetParamTransitionSxd(long voice, struct SoundParam_ *par)
+SndBool SND_CALL SND_fn_bSetParamTransitionSxd(long voice, struct _SoundParam *par)
 {
     if (g_pfn_SND_SetParamTransitionSxd_s == NULL) DebugBreak();
     return g_pfn_SND_SetParamTransitionSxd_s(voice, par);
@@ -490,12 +489,12 @@ void SND_CALL SND_fn_vUnLoadResMidi(tdstBlockResourceMem *mem)
     g_pfn_SND_UnLoadResMidi_s(mem);
 }
 long SND_CALL SND_fn_lPlayTransitionMidi(tduRefRes FirstRes, tduRefRes NextRes, SND_td_pfn_vSoundCallback transition_callback,
-                                          long param_callback, struct SoundParam_ *par)
+                                          long param_callback, struct _SoundParam *par)
 {
     if (g_pfn_SND_PlayTransitionMidi_s == NULL) DebugBreak();
     return g_pfn_SND_PlayTransitionMidi_s(FirstRes, NextRes, transition_callback, param_callback, par);
 }
-SndBool SND_CALL SND_fn_bSetParamTransitionMidi(long voice, struct SoundParam_ *par)
+SndBool SND_CALL SND_fn_bSetParamTransitionMidi(long voice, struct _SoundParam *par)
 {
     if (g_pfn_SND_SetParamTransitionMidi_s == NULL) DebugBreak();
     return g_pfn_SND_SetParamTransitionMidi_s(voice, par);
@@ -850,7 +849,7 @@ void __stdcall SND_fn_vAddVolumeLine(void *pLine)
 
 #if defined(_DLL_COMPILATION_MODE)
 
-typedef long (__stdcall *t_SND_PlayDriverFn)(tduRefRes, struct SoundParam_ *, long, SND_td_pfn_vSoundCallback, long);
+typedef long (__stdcall *t_SND_PlayDriverFn)(tduRefRes, struct _SoundParam *, long, SND_td_pfn_vSoundCallback, long);
 
 t_SND_PlayDriverFn SND_g_pfnPlaySxdDriver;
 t_SND_PlayDriverFn SND_g_pfnPlayMidiDriver;
@@ -860,21 +859,21 @@ t_SND_PlayDriverFn SND_g_pfnPlayCDDriver;
 #define SND_M_g_pfnPlayCD    (SND_g_pfnPlayCDDriver)
 
 /* 0x00454F40 */
-long SND_CALL SND_fn_lPlaySxd(tduRefRes res,struct SoundParam_ *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback)
+long SND_CALL SND_fn_lPlaySxd(tduRefRes res,struct _SoundParam *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback)
 {
     if (SND_M_g_pfnPlaySxd == NULL) DebugBreak();
     return SND_M_g_pfnPlaySxd(res, par, prio, fn_callback, par_callback);
 }
 
 /* 0x00455580 */
-long SND_CALL SND_fn_lPlayMidi(tduRefRes res,struct SoundParam_ *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback)
+long SND_CALL SND_fn_lPlayMidi(tduRefRes res,struct _SoundParam *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback)
 {
     if (SND_M_g_pfnPlayMidi == NULL) DebugBreak();
     return SND_M_g_pfnPlayMidi(res, par, prio, fn_callback, par_callback);
 }
 
 /* 0x00455940 */
-long __stdcall SND_pc_fn_lPlayCD(tduRefRes res,struct SoundParam_ *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback)
+long __stdcall SND_pc_fn_lPlayCD(tduRefRes res,struct _SoundParam *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback)
 {
     if (SND_M_g_pfnPlayCD == NULL) DebugBreak();
     return SND_M_g_pfnPlayCD(res, par, prio, fn_callback, par_callback);

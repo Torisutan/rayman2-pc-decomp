@@ -1,5 +1,4 @@
 #include "SND/sndres.h"
-#include "SND/sndparam_pc.h"
 #include <string.h>
 
 #define C_NEVER_CHOOSEN -2
@@ -115,7 +114,7 @@ struct random_voice_{
 #include "SND/sndmem.h"
 #include "SND/sndplay.h"
 
-long SND_fn_lPlayRandom(tduRefRes num_res,struct SoundParam_ *par,long prio,void *fn_callback,long par_callback)
+long SND_fn_lPlayRandom(tduRefRes num_res,struct _SoundParam *par,long prio,void *fn_callback,long par_callback)
 {
 	tduRefRes	low_res;
 	random_voice *pstRandomVoice;
@@ -145,7 +144,7 @@ long SND_fn_lPlayRandom(tduRefRes num_res,struct SoundParam_ *par,long prio,void
 	return C_PLAY_FAILED;
 }
 
-SndBool SND_CALL SND_fn_bSetParamRandom(long voice,struct SoundParam_ *par)
+SndBool SND_CALL SND_fn_bSetParamRandom(long voice,struct _SoundParam *par)
 {
 	random_voice *pstRandomVoice = (random_voice *)voice;
 	SoundParam	stSoundParam;
@@ -260,7 +259,7 @@ SndBool SND_fn_bLoadResBinaryRandom(tdstBlockResourceDisk *_pBRDisk,tdstBlockRes
 	return TRUE;
 }
 
-tduRefRes SND_fn_tduGetLowestResourceRandom(tduRefRes uHighRes, struct SoundParam_ *par, SndBool eval)
+tduRefRes SND_fn_tduGetLowestResourceRandom(tduRefRes uHighRes, struct _SoundParam *par, SndBool eval)
 {
 	tduRefRes uResRandom;
 

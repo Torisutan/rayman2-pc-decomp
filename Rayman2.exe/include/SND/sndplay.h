@@ -1,7 +1,7 @@
 #ifndef SND_SNDPLAY_H
 #define SND_SNDPLAY_H
 
-#include "SND/sndparam_pc.h"
+#include "SND/sndres.h"
 
 long SND_fn_lPlaySnd(tduRefRes num_res,SoundParam* par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback,SndBool* active);
 SndBool SND_CALL SND_fn_bSetParamSnd(long voie,SoundParam* par);

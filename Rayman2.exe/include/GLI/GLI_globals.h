@@ -12,7 +12,8 @@ struct GEO_tdstColor;
 struct POS_tdstCompletePosition_;
 
 /* 0x004a7280 */
-extern void *GLI_g_hConcatTexturesFile;
+struct FIL_tdstConcatFile_;
+extern struct FIL_tdstConcatFile_ *GLI_g_hConcatTexturesFile;
 
 /* 0x00503d50 */
 extern void *GLI_gs_p_ConvertBufferMipMapping;
@@ -251,7 +252,7 @@ typedef struct GLI_PC_stProgressUi
 extern GLI_PC_tdstProgressUi GLI_PC_g_stProgressUi;   /* 0x005163E0 */
 
 extern unsigned char *GLI_PC_g_p_ucLoadingScreenBitmap;    /* 0x004B9AB8 */
-extern void          *GLI_PC_g_hCdFallbackFile;            /* 0x004B9ABC */
+extern struct FIL_tdstConcatFile_ *GLI_PC_g_hCdFallbackFile; /* 0x004B9ABC */
 #define GLI_AA_uwOverlayWidth     OFFSET GLI_PC_g_uwOverlayDevice
 #define GLI_AA_uwOverlayHeight    OFFSET GLI_PC_g_uwOverlayViewport
 #define GLI_AA_hOverlaySemaphore  OFFSET GLI_PC_g_hOverlaySemaphore

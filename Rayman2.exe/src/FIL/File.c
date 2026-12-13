@@ -70,10 +70,6 @@ static void __cdecl FIL_vSearchOneDirectory(FIL_tdxHandleToFileNameList hFileNam
 
 void __cdecl FIL_vFillCacheFromFile(FIL_tdstFileInConcatFile *hHandleToFile);
 
-void __cdecl FIL_fn_vCloseFileInConcatFile(FIL_tdstFileInConcatFile **hHandleToFile);
-
-long __cdecl FIL_fn_lReadFileInConcatFile(void *p_vBuffer, long lSize, long lNumber, FIL_tdstFileInConcatFile *hHandleToFile);
-
 #define FIL_g_szSearchPathPrefix ("")
 
 void __cdecl FIL_vAddMatchToFileNameList(FIL_tdxHandleToFileNameList hFileNameList, char *szBase, FIL_tdstFindData32 *p_stFindData, unsigned long ulAttribMask);
@@ -159,18 +155,6 @@ FILE * __cdecl fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lO
     }
     return pFile;
 }
-
-unsigned char __cdecl FIL_fn_bSetConcatFileElement(void *hConcatFile, unsigned long ulFileNumber, char *p_szFileName);
-
-void *__cdecl FIL_fn_hCreateConcatFileHandle(unsigned long ulNumberOfPath, unsigned long ulNumberOfFiles);
-
-void __cdecl fn_vDestroyConcatFileHandle(struct FIL_tdstConcatFile_ *hConcatFile);
-
-unsigned long __cdecl FIL_fn_ulGetFileSize(char *szFileName);
-
-void __cdecl FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename, void *hConcatFile, unsigned long ulIndex);
-
-void * __cdecl FIL_fn_hOpenFileInConcatFile( void *hConcatFile, char *p_szPath, char *p_szFilename);
 
 /* 0x00493a40 */
 void __cdecl FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(void       *hConcatFile,
@@ -588,7 +572,7 @@ void __cdecl GLI_PC_fn_vFreeIfNotNull(void **ppUser)
     *ppUser = NULL;
 }
 
-void *__cdecl FIL_fn_hCreateConcatFileHandle(unsigned long ulNumberOfPath,
+FIL_tdxHandleToConcatFile __cdecl FIL_fn_hCreateConcatFileHandle(unsigned long ulNumberOfPath,
                                              unsigned long ulNumberOfFiles)
 {
     FIL_tdstConcatFile *hConcatFile;
@@ -611,7 +595,7 @@ void *__cdecl FIL_fn_hCreateConcatFileHandle(unsigned long ulNumberOfPath,
     return hConcatFile;
 }
 
-void __cdecl fn_vDestroyConcatFileHandle(struct FIL_tdstConcatFile_ *hConcatFile)
+void __cdecl fn_vDestroyConcatFileHandle(FIL_tdxHandleToConcatFile hConcatFile)
 {
     unsigned long i;
 
@@ -649,7 +633,7 @@ unsigned char __cdecl FIL_fn_bSetConcatPathElement(FIL_tdxHandleToConcatFile hCo
 }
 
 /* 0x00492ef0 */
-unsigned char __cdecl FIL_fn_bSetConcatFileElement(void *hConcatFile,
+unsigned char __cdecl FIL_fn_bSetConcatFileElement(FIL_tdxHandleToConcatFile hConcatFile,
                                                     unsigned long ulFileNumber,
                                                     char *p_szFileName)
 {
@@ -673,7 +657,7 @@ unsigned char __cdecl FIL_fn_bSetConcatFileElement(void *hConcatFile,
 
 /* 0x00492f60 */
 void __cdecl FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename,
-                                                  void *hConcatFile,
+                                                  FIL_tdxHandleToConcatFile hConcatFile,
                                                   unsigned long ulIndex)
 {
     FIL_tdstConcatFile *pConcatFile = (FIL_tdstConcatFile *)hConcatFile;
@@ -753,13 +737,13 @@ long __cdecl fn_lCheckForFileinAVI(FILE *pFile,
 }
 
 /* 0x00493300 */
-void *__cdecl FIL_fn_vOpenConcatFile(char *p_szFilename)
+FIL_tdxHandleToConcatFile __cdecl FIL_fn_vOpenConcatFile(char *p_szFilename)
 {
     FILE               *pFile;
     long                lSectionBase;
     unsigned long       ulNumberOfPath;
     unsigned long       ulNumberOfFile;
-    void               *hConcatFile;
+    FIL_tdxHandleToConcatFile hConcatFile;
     FIL_tdstConcatFile *pConcat;
     unsigned char       ucComputedCheckSum;
     unsigned long       i;
@@ -843,7 +827,7 @@ void *__cdecl FIL_fn_vOpenConcatFile(char *p_szFilename)
 }
 
 /* 0x00493590 */
-void __cdecl FIL_fn_vCloseConcatFile(void **hConcatFile)
+void __cdecl FIL_fn_vCloseConcatFile(FIL_tdxHandleToConcatFile *hConcatFile)
 {
     if (*hConcatFile != NULL) {
         fclose(((FIL_tdstConcatFile *)*hConcatFile)->p_stFile);
@@ -853,8 +837,8 @@ void __cdecl FIL_fn_vCloseConcatFile(void **hConcatFile)
 }
 
 /* 0x004935c0 */
-void * __cdecl FIL_fn_hOpenFileInConcatFile(
-    void *hConcatFile,
+FIL_tdxHandleToFileInConcatFile __cdecl FIL_fn_hOpenFileInConcatFile(
+    FIL_tdxHandleToConcatFile hConcatFile,
     char *p_szPath,
     char *p_szFilename)
 {
@@ -1000,7 +984,7 @@ void __cdecl FIL_vFillCacheFromFile(FIL_tdstFileInConcatFile *hHandleToFile)
 }
 
 /* 0x004938d0 */
-void __cdecl FIL_fn_vCloseFileInConcatFile(FIL_tdstFileInConcatFile **hHandleToFile)
+void __cdecl FIL_fn_vCloseFileInConcatFile(FIL_tdxHandleToFileInConcatFile *hHandleToFile)
 {
 
     if (((*hHandleToFile)->ulFileEndSeek == (*hHandleToFile)->ulFileActualSeek) &&
@@ -1026,7 +1010,7 @@ void __cdecl FIL_fn_vCloseFileInConcatFile(FIL_tdstFileInConcatFile **hHandleToF
 
 /* 0x00493960 */
 long __cdecl FIL_fn_lReadFileInConcatFile(void *p_vBuffer, long lSize, long lNumber,
-                                          FIL_tdstFileInConcatFile *hHandleToFile)
+                                          FIL_tdxHandleToFileInConcatFile hHandleToFile)
 {
     unsigned long ulBytesNeeded;
     unsigned long ulAvailable;

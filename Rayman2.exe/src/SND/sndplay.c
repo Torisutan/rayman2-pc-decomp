@@ -4,7 +4,6 @@
 #include "SND/snddef.h"
 #include "SND/sndxd.h"
 #include "SND/sndmidi.h"
-#include "SND/sndparam_pc.h"
 
 #include "SND/snderr.h"
 
@@ -15,7 +14,7 @@
 #include "SND/sndplay.h"
 
 #include "SND/sndldbin.h"
-struct SoundParam_;
+struct _SoundParam;
 long __cdecl pre_associe_snd(void);
 void SND_CALL SND_fn_vReleaseDriverCD(void);
 void SND_CALL SND_fn_vRestoreDriverCD(void);
@@ -40,7 +39,7 @@ int __cdecl SND_pc_fn_iSetSwitchNodeByte(tdstBlockResourceMem *pRes, unsigned ch
 int __cdecl SND_pc_fn_iSetThemeNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume);
 void __stdcall SND_fn_vPauseCD(long voice_sxd);
 void __stdcall SND_fn_vResumeCD(long voice_sxd);
-int  __stdcall SND_fn_bSetParamCD  (long voice_sxd, struct SoundParam_ *par);
+int  __stdcall SND_fn_bSetParamCD  (long voice_sxd, struct _SoundParam *par);
 void __stdcall SND_fn_vStopCD(long voice_sxd);
 long __stdcall SND_fn_rGetPosCD    (long voice_sxd);
 int  __stdcall SND_fn_bTestIsPlayingCD(long voice_sxd);
@@ -48,7 +47,7 @@ void __stdcall SND_pc_fn_vNopStd4(long a);
 
 tduRefRes SND_RES_FANTOME = {0};
 
-long __stdcall SND_pc_fn_lPlayCD(tduRefRes res,struct SoundParam_ *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback);
+long __stdcall SND_pc_fn_lPlayCD(tduRefRes res,struct _SoundParam *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback);
 
 typedef struct SND_tdstIndexedInstance_ *pSND_tdstIndexedInstance;
 
@@ -110,8 +109,8 @@ static SndBool g_iInitCD;
 
 #define SND_C_NB_ZONE_MAX		10
 
-void __cdecl SND_fn_vCopySoundParam(struct SoundParam_ *pDest,
-                                    struct SoundParam_ *pSrc)
+void __cdecl SND_fn_vCopySoundParam(struct _SoundParam *pDest,
+                                    struct _SoundParam *pSrc)
 {
     memcpy(pDest, pSrc, SND_M_lGetSizeOfSoundParam(pSrc));
 }
@@ -310,12 +309,12 @@ int __cdecl SND_pc_fn_iCountChain(SND_tdstIndexedRequest *pReq)
 }
 
 /* 0x00457860 */
-int __cdecl SND_pc_fn_lMatchIndexedZones(SND_tdstIndexedRequest *pReq, struct SoundParam_ *par)
+int __cdecl SND_pc_fn_lMatchIndexedZones(SND_tdstIndexedRequest *pReq, struct _SoundParam *par)
 {
 	tdstRangeSplitMem	*pZone;
 	tdstRangeSplitMem	*aZone[SND_C_NB_ZONE_MAX];
 	SND_tdstIndexedInstance	*aInst[SND_C_NB_ZONE_MAX];
-	struct SoundParam_	stSoundParam;
+	struct _SoundParam	stSoundParam;
 	SND_tdstIndexedInstance	*pCur;
 	SND_tdstIndexedInstance	*pNext;
 	SND_tdstIndexedInstance	*pNew;
@@ -497,7 +496,7 @@ void __cdecl SND_pc_fn_vComputeResRatios(tdstRangeSplitMem *pRange)
 }
 
 /* 0x00457BF0 */
-void *__cdecl SND_pc_fn_lPlaySplit(tduRefRes res,struct SoundParam_ *par,long prio,void *fn_callback,long par_callback,SndBool *valid)
+void *__cdecl SND_pc_fn_lPlaySplit(tduRefRes res,struct _SoundParam *par,long prio,void *fn_callback,long par_callback,SndBool *valid)
 {
 	SND_tdstIndexedRequest	*pReq;
 	int		iNbMatch;
@@ -514,7 +513,7 @@ void *__cdecl SND_pc_fn_lPlaySplit(tduRefRes res,struct SoundParam_ *par,long pr
 }
 
 /* 0x00457C40 */
-SndBool __stdcall SND_pc_fn_bSetParamSplit(long voie, struct SoundParam_ *par)
+SndBool __stdcall SND_pc_fn_bSetParamSplit(long voie, struct _SoundParam *par)
 {
 	SND_tdstIndexedRequest	*pReq=(SND_tdstIndexedRequest *)voie;
 
@@ -640,7 +639,7 @@ void SND_fn_vSetDopplerFactorSnd(SndReal factor)
     SND_fn_vSetDopplerFactorSxd(factor);
 }
 
-long SND_fn_lPlaySnd(tduRefRes res,struct SoundParam_* par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback,SndBool* valid)
+long SND_fn_lPlaySnd(tduRefRes res,struct _SoundParam* par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback,SndBool* valid)
 {
 	long voice_sxd;
 	long pre_voice_snd;
@@ -696,7 +695,7 @@ long SND_fn_lPlaySnd(tduRefRes res,struct SoundParam_* par,long prio,SND_td_pfn_
 	return associe_snd(pre_voice_snd, voice_sxd, res, prio, valid, FALSE);
 }
 
-SndBool SND_CALL SND_fn_bSetParamSnd(long voie, struct SoundParam_ *par)
+SndBool SND_CALL SND_fn_bSetParamSnd(long voie, struct _SoundParam *par)
 {
     voice_description *p = (voice_description *)voie;
     SndBool ret;
@@ -851,7 +850,7 @@ void __cdecl SND_fn_vSetMicroParamSnd(long sndId, MicroParam *par)
     SND_fn_vSetMicroParamSxd(sndId, par);
 }
 
-long SND_fn_lPlayTransitionSnd(tduRefRes FirstRes,tduRefRes NextRes,SND_td_pfn_vSoundCallback transition_callback,long param_callback,struct SoundParam_* par)
+long SND_fn_lPlayTransitionSnd(tduRefRes FirstRes,tduRefRes NextRes,SND_td_pfn_vSoundCallback transition_callback,long param_callback,struct _SoundParam* par)
 {
     long voice_sxd;
     long pre_voice_snd;
@@ -883,7 +882,7 @@ long SND_fn_lPlayTransitionSnd(tduRefRes FirstRes,tduRefRes NextRes,SND_td_pfn_v
     return associe_snd(pre_voice_snd,voice_sxd,FirstRes,0,NULL,TRUE);
 }
 
-SndBool SND_fn_bSetParamTransitionSnd(long voice,struct SoundParam_ *par)
+SndBool SND_fn_bSetParamTransitionSnd(long voice,struct _SoundParam *par)
 {
     SndBool ret;
 
@@ -1107,7 +1106,7 @@ void __cdecl SND_fn_vSynchroSnd(void)
 #endif
 }
 
-tduRefRes SND_fn_tduGetLowestResourceSnd(tduRefRes uHighRes, struct SoundParam_ *par, SndBool eval)
+tduRefRes SND_fn_tduGetLowestResourceSnd(tduRefRes uHighRes, struct _SoundParam *par, SndBool eval)
 {
 	if (uHighRes.pstPtr==SND_C_RES_FANTOME_PTR) return uHighRes;
 

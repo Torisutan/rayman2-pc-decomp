@@ -3,8 +3,6 @@
 
 #include "SND/sndmem.h"
 
-#include "SND/sndparam_pc.h"
-
 typedef struct _tdstActiveSequence tdstActiveSequence;
 struct _tdstActiveSequence {
 	SndBool		bActive;
@@ -198,7 +196,7 @@ void test_next_element(long voice,SoundParam* par,SndBool bSetParam)
 	if (stActiveSequence[voice].bValid)
 	{
 		if (bSetParam)
-			bRet=SND_fn_bSetParamSnd(stActiveSequence[voice].lCurrentTrackVoice ,(struct SoundParam_ *)par);
+			bRet=SND_fn_bSetParamSnd(stActiveSequence[voice].lCurrentTrackVoice ,(struct _SoundParam *)par);
 		else
 			bRet=SND_fn_bTestIsPlayingSnd(stActiveSequence[voice].lCurrentTrackVoice);
 	}
@@ -241,7 +239,7 @@ long SND_fn_lPlaySeq(tduRefRes res,SoundParam *par,long prio,SND_td_pfn_vSoundCa
 			pstFirstRes=SNDLST2_M_StaticGetFirstElement(&(res.pstPtr->uRes.stSequence.stResList));
 			stActiveSequence[voice].pstRefCurrentRes=pstFirstRes;
 
-			result=SND_fn_lPlaySnd(pstFirstRes->uRes,(struct SoundParam_ *)par,prio,NULL,0,&(stActiveSequence[voice].bValid));
+			result=SND_fn_lPlaySnd(pstFirstRes->uRes,(struct _SoundParam *)par,prio,NULL,0,&(stActiveSequence[voice].bValid));
 
 			if (result!=C_PLAY_FAILED)
 			{
@@ -351,7 +349,7 @@ void SND_CALL SND_fn_vNextElement(long voice)
                         if (!sequence_is_finished)
                         {
 
-                          result=SND_fn_lPlaySnd(pstNextRes->uRes,(struct SoundParam_ *)stActiveSequence[voice].pstSoundParam,stActiveSequence[voice].lPrio,NULL,0,&(stActiveSequence[voice].bValid));
+                          result=SND_fn_lPlaySnd(pstNextRes->uRes,(struct _SoundParam *)stActiveSequence[voice].pstSoundParam,stActiveSequence[voice].lPrio,NULL,0,&(stActiveSequence[voice].bValid));
 
 													if (result != C_PLAY_FAILED)
 													{
