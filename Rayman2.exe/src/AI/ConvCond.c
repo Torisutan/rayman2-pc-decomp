@@ -9,7 +9,7 @@
 typedef struct tdstConditionEntry_
 {
 
-    AI_tdp_fn_p_stConditionFunctionPtr p_fn_p_stConditionFunction;
+    tdp_fn_p_stConditionFunctionPtr p_fn_p_stConditionFunction;
 	unsigned char bUltraCondtionFlag;
 } tdstConditionEntry;
 
@@ -38,7 +38,7 @@ unsigned char fn_ucGetConditionUltraOperator(enum tdeCondId_ eCondId)
 }
 
 /* 0x00487D70 */
-AI_tdp_fn_p_stConditionFunctionPtr fn_p_fn_pGetConditionFunctionPtr(enum tdeCondId_ eCondId)
+tdp_fn_p_stConditionFunctionPtr fn_p_fn_pGetConditionFunctionPtr(enum tdeCondId_ eCondId)
 {
   return(a_stConditionTable[eCondId].p_fn_p_stConditionFunction);
 }

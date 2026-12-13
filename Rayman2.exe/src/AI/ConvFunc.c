@@ -7,7 +7,7 @@
 
 #include "AI/ProtFunc.h"
 
-#define AI_M_FN(f, u)  { (AI_tdp_fn_p_stFunctionFunctionPtr)(f), (u) }
+#define AI_M_FN(f, u)  { (tdp_fn_p_stFunctionFunctionPtr)(f), (u) }
 
 #if defined(RAYMAN2_DREAMCAST_LEVELS)
 tdstFunctionEntry a_stFunctionTable[eNbFunc + 1] =
@@ -131,7 +131,7 @@ unsigned char __cdecl fn_ucGetFunctionUltraOperator(enum tdeFuncId_ eFuncId)
 {
     return a_stFunctionTable[eFuncId].bUltraFunctionFlag;
 }
-AI_tdp_fn_p_stFunctionFunctionPtr __cdecl fn_p_fn_pGetFunctionFunctionPtr(enum tdeFuncId_ eFuncId)
+tdp_fn_p_stFunctionFunctionPtr __cdecl fn_p_fn_pGetFunctionFunctionPtr(enum tdeFuncId_ eFuncId)
 {
     return a_stFunctionTable[eFuncId].p_fn_p_stFunctionFunction;
 }

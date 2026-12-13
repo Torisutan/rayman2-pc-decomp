@@ -5,7 +5,7 @@
 typedef struct tdstKeyWordEntry_
 {
 
-    AI_tdp_fn_p_stKeyWordFunctionPtr p_fn_p_stKeyWordFunction;
+    tdp_fn_p_stKeyWordFunctionPtr p_fn_p_stKeyWordFunction;
 } tdstKeyWordEntry;
 
 tdstKeyWordEntry a_stKeyWordTable[eNbKeyWord]
@@ -18,7 +18,7 @@ tdstKeyWordEntry a_stKeyWordTable[eNbKeyWord]
 }
 ;
 
-AI_tdp_fn_p_stKeyWordFunctionPtr fn_p_fn_pGetKeyWordFunctionPtr(enum tdeKeyWordId_ eKeyWordId)
+tdp_fn_p_stKeyWordFunctionPtr fn_p_fn_pGetKeyWordFunctionPtr(enum tdeKeyWordId_ eKeyWordId)
 {
   return(a_stKeyWordTable[eKeyWordId].p_fn_p_stKeyWordFunction);
 }

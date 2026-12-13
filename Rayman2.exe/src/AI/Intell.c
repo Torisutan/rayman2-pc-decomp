@@ -316,7 +316,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalEndOfTree(
     return p_stTree;
 }
 
-#define AI_M_TY(f)  { (AI_tdp_fn_p_stEvalTypePtr)(f) }
+#define AI_M_TY(f)  { (tdp_fn_p_stEvalTypePtr)(f) }
 
 tdstNodeInterpret *__cdecl fn_p_stEvalNULL( HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
 tdstTypeEntry a_stTypeTable[41] =
@@ -424,7 +424,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalKeyWord(
 {
 
     enum tdeKeyWordId_ eKeyWordId = M_eKeyWordIdInterpret(p_stTree++);
-    AI_tdp_fn_p_stKeyWordFunctionPtr p_fn_p_stKeyWordFunctionPtr =
+    tdp_fn_p_stKeyWordFunctionPtr p_fn_p_stKeyWordFunctionPtr =
         fn_p_fn_pGetKeyWordFunctionPtr(eKeyWordId);
 
     return p_fn_p_stKeyWordFunctionPtr(p_SuperObjPerso, p_stTree, p_stValue);
@@ -437,7 +437,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalCondition(
 {
   long lValue=(long) FALSE;
   enum tdeCondId_ eCondId=M_eCondIdInterpret(p_stTree++);
-   AI_tdp_fn_p_stConditionFunctionPtr p_fn_p_stConditionFunctionPtr=fn_p_fn_pGetConditionFunctionPtr(eCondId);
+   tdp_fn_p_stConditionFunctionPtr p_fn_p_stConditionFunctionPtr=fn_p_fn_pGetConditionFunctionPtr(eCondId);
 
   p_stTree = p_fn_p_stConditionFunctionPtr(p_SuperObjPerso,p_stTree,&lValue);
 
@@ -454,7 +454,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalFunction(
 {
 
     tdeFuncId eFuncId = M_eFuncIdInterpret(p_stTree++);
-    AI_tdp_fn_p_stFunctionFunctionPtr p_fn_p_stFunctionFunctionPtr =
+    tdp_fn_p_stFunctionFunctionPtr p_fn_p_stFunctionFunctionPtr =
         fn_p_fn_pGetFunctionFunctionPtr(eFuncId);
 
     return p_fn_p_stFunctionFunctionPtr(p_SuperObjPerso, p_stTree, p_stValue);
@@ -468,7 +468,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalOperator(
 {
 
     tdeOperatorId eOperatorId = M_eOperatorIdInterpret(p_stTree++);
-    AI_tdp_fn_p_stOperatorFunctionPtr p_fn_p_stOperatorFunctionPtr =
+    tdp_fn_p_stOperatorFunctionPtr p_fn_p_stOperatorFunctionPtr =
         fn_p_fn_pGetOperatorFunctionPtr(eOperatorId);
 
     return p_fn_p_stOperatorFunctionPtr(p_SuperObjPerso, p_stTree, p_stValue);
@@ -491,7 +491,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalProcedure(
     AI_tdstGetSetParam   *p_stValue)
 {
     tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree);
-    AI_tdp_fn_p_stProcedureFunctionPtr p_fn_p_stProcedureFunctionPtr;
+    tdp_fn_p_stProcedureFunctionPtr p_fn_p_stProcedureFunctionPtr;
 
     p_fn_p_stProcedureFunctionPtr = fn_p_fn_pGetProcedureFunctionPtr(eProcedureId);
 

@@ -18519,7 +18519,7 @@
 "name": "fn_lAddColor",
 "src": "src/AI/Function.c",
 "len": 200,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0047D6A0",
@@ -20400,35 +20400,35 @@
 {
 "addr": "0x00487C60",
 "name": "fn_vSetFieldTypeInteger",
-"src": "src/AI/Fields.c",
+"src": "src/AI/Getset.c",
 "len": 14,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00487C70",
 "name": "fn_ucSetFieldValue",
-"src": "src/AI/Fields.c",
+"src": "src/AI/Getset.c",
 "len": 61,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00487CB0",
 "name": "fn_vGetFieldTypeFloat",
-"src": "src/AI/Fields.c",
+"src": "src/AI/Getset.c",
 "len": 22,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00487CD0",
 "name": "fn_vGetFieldTypeInteger",
-"src": "src/AI/Fields.c",
+"src": "src/AI/Getset.c",
 "len": 29,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00487CF0",
 "name": "fn_ucGetFieldValue",
-"src": "src/AI/Fields.c",
+"src": "src/AI/Getset.c",
 "len": 89,
 "verdict": "EXACT"
 },
@@ -20665,36 +20665,36 @@
 },
 {
 "addr": "0x00488FA0",
-"name": "fn_p_fn_vGetFieldPostProcFunctionPtr",
-"src": "src/AI/Fields.c",
+"name": "fn_p_fn_pGetFieldTypeGetFunctionPtr",
+"src": "src/AI/ConvFild.c",
 "len": 15,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00488FB0",
-"name": "fn_p_fn_vSetFieldPostProcFunctionPtr",
-"src": "src/AI/Fields.c",
+"name": "fn_p_fn_pGetFieldTypeSetFunctionPtr",
+"src": "src/AI/ConvFild.c",
 "len": 15,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00488FC0",
-"name": "fn_eGetFieldTypeIndex",
-"src": "src/AI/Fields.c",
+"name": "fn_eGetEngineFieldType",
+"src": "src/AI/ConvFild.c",
 "len": 15,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00488FD0",
-"name": "fn_p_fn_ucGetFieldGetFunctionPtr",
-"src": "src/AI/Fields.c",
+"name": "fn_p_fn_pGetFieldGetFunctionPtr",
+"src": "src/AI/ConvFild.c",
 "len": 15,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00488FE0",
-"name": "fn_p_fn_ucGetFieldSetFunctionPtr",
-"src": "src/AI/Fields.c",
+"name": "fn_p_fn_pGetFieldSetFunctionPtr",
+"src": "src/AI/ConvFild.c",
 "len": 15,
 "verdict": "EXACT"
 },

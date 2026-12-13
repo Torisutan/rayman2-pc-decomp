@@ -5,7 +5,7 @@
 typedef struct tdstOperatorEntry_
 {
 
-    AI_tdp_fn_p_stOperatorFunctionPtr p_fn_p_stOperatorFunction;
+    tdp_fn_p_stOperatorFunctionPtr p_fn_p_stOperatorFunction;
 } tdstOperatorEntry;
 
 tdstOperatorEntry a_stOperatorTable[eNbOperator]
@@ -18,7 +18,7 @@ tdstOperatorEntry a_stOperatorTable[eNbOperator]
 }
 ;
 
-AI_tdp_fn_p_stOperatorFunctionPtr fn_p_fn_pGetOperatorFunctionPtr(enum tdeOperatorId_ eOperatorId)
+tdp_fn_p_stOperatorFunctionPtr fn_p_fn_pGetOperatorFunctionPtr(enum tdeOperatorId_ eOperatorId)
 {
   return(a_stOperatorTable[eOperatorId].p_fn_p_stOperatorFunction);
 }

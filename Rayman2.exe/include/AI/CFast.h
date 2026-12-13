@@ -26,7 +26,7 @@ typedef struct tdstFunctionEntry_
 #endif
 #if defined(_AI_LIB_)
 
-    AI_tdp_fn_p_stFunctionFunctionPtr p_fn_p_stFunctionFunction;
+    tdp_fn_p_stFunctionFunctionPtr p_fn_p_stFunctionFunction;
 #endif
 #if defined (AI_USE_SCRIPT) || defined (U64_AIDEBUG)
 
@@ -89,7 +89,7 @@ typedef struct tdstProcedureEntry_
 #endif
 #if defined(_AI_LIB_)
 
-    AI_tdp_fn_p_stProcedureFunctionPtr p_fn_p_stProcedureFunction;
+    tdp_fn_p_stProcedureFunctionPtr p_fn_p_stProcedureFunction;
 #endif
 #if defined (AI_USE_SCRIPT) || defined (U64_AIDEBUG)
 
@@ -108,7 +108,7 @@ extern tdstProcedureEntry a_stProcedureTable[] ;
 
 typedef struct tdstTypeEntry_
 {
-  AI_tdp_fn_p_stEvalTypePtr p_fn_p_stEvalTypePtr;
+  tdp_fn_p_stEvalTypePtr p_fn_p_stEvalTypePtr;
 } tdstTypeEntry;
 
 extern tdstTypeEntry a_stTypeTable[] ;

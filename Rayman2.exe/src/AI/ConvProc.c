@@ -10,7 +10,7 @@
 #include "GAM/Specif/DCScript.h"
 #endif
 
-#define AI_M_PR(f, u)  { (AI_tdp_fn_p_stProcedureFunctionPtr)(f), (u) }
+#define AI_M_PR(f, u)  { (tdp_fn_p_stProcedureFunctionPtr)(f), (u) }
 
 #if defined(RAYMAN2_DREAMCAST_LEVELS)
 tdstProcedureEntry a_stProcedureTable[eNbProcedure + 1] =
@@ -211,7 +211,7 @@ unsigned char __cdecl fn_ucGetProcedureUltraOperator(enum tdeProcedureId_ eProcI
 {
     return (a_stProcedureTable[eProcId].bUltraProcedureFlag);
 }
-AI_tdp_fn_p_stProcedureFunctionPtr __cdecl fn_p_fn_pGetProcedureFunctionPtr(enum tdeProcedureId_ eProcedureId)
+tdp_fn_p_stProcedureFunctionPtr __cdecl fn_p_fn_pGetProcedureFunctionPtr(enum tdeProcedureId_ eProcedureId)
 {
     return a_stProcedureTable[eProcedureId].p_fn_p_stProcedureFunction;
 }

@@ -892,6 +892,11 @@
    "toolchain": "vc5sp3"
   },
   {
+   "src": "src/AI/Getset.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
    "src": "src/AI/ConvKey.c",
    "flags": [],
    "toolchain": "vc5sp3"
@@ -927,7 +932,7 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/AI/Fields.c",
+   "src": "src/AI/ConvFild.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },
@@ -953,6 +958,11 @@
   },
   {
    "src": "src/AI/ActMain.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
+   "src": "src/AI/Fields.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },

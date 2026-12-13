@@ -94,28 +94,13 @@ tdstNodeInterpret *__cdecl fn_p_stSkipThisArgument(tdstNodeInterpret *p_stTree);
 /* 0x004829D0 */
 char *__cdecl fn_szGetStringFromTextOrStringParam(AI_tdstGetSetParam *p_stValue);
 
-typedef tdstNodeInterpret *(__cdecl *AI_tdp_fn_p_stEvalTypePtr)(
-    HIE_tdstSuperObject *, tdstNodeInterpret *, AI_tdstGetSetParam *);
+#include "AI/TypePtr.h"
 
-/* 0x004A4180 */
-typedef tdstNodeInterpret *(__cdecl *AI_tdp_fn_p_stKeyWordFunctionPtr)(
-    HIE_tdstSuperObject *, tdstNodeInterpret *, AI_tdstGetSetParam *);
+#include "AI/ConvKey.h"
+#include "AI/ConvCond.h"
 
-typedef tdstNodeInterpret *(__cdecl *AI_tdp_fn_p_stConditionFunctionPtr)(
-    HIE_tdstSuperObject *, tdstNodeInterpret *, long *);
-
-AI_tdp_fn_p_stKeyWordFunctionPtr   __cdecl fn_p_fn_pGetKeyWordFunctionPtr(enum tdeKeyWordId_ eKeyWordId);
-
-unsigned char __cdecl fn_ucGetConditionUltraOperator(enum tdeCondId_ eCondId);
-AI_tdp_fn_p_stConditionFunctionPtr __cdecl fn_p_fn_pGetConditionFunctionPtr(enum tdeCondId_ eCondId);
-
-typedef tdstNodeInterpret *(__cdecl *AI_tdp_fn_p_stFunctionFunctionPtr)(
-    HIE_tdstSuperObject *, tdstNodeInterpret *, AI_tdstGetSetParam *);
-typedef tdstNodeInterpret *(__cdecl *AI_tdp_fn_p_stOperatorFunctionPtr)(
-    HIE_tdstSuperObject *, tdstNodeInterpret *, AI_tdstGetSetParam *);
-
-AI_tdp_fn_p_stFunctionFunctionPtr  __cdecl fn_p_fn_pGetFunctionFunctionPtr(enum tdeFuncId_ eFuncId);
-AI_tdp_fn_p_stOperatorFunctionPtr  __cdecl fn_p_fn_pGetOperatorFunctionPtr(enum tdeOperatorId_ eOperatorId);
+#include "AI/ConvFunc.h"
+#include "AI/ConvOper.h"
 
 tdstNodeInterpret *__cdecl fn_p_stEvalKeyWord(
     HIE_tdstSuperObject *p_SuperObjPerso,
@@ -1068,10 +1053,7 @@ tdstNodeInterpret *__cdecl fn_p_stIntelligenceEvalTreeEngine(
 unsigned char __cdecl fn_ucGetActionReturn(AI_tdstGetSetParam *p_stValue, tdstNodeInterpret *p_stTree, unsigned char ucDepth);
 unsigned char __cdecl fn_ucIsThereAnotherCommand(tdstNodeInterpret *p_stTree, unsigned char ucDepth);
 
-typedef tdstNodeInterpret *(__cdecl *AI_tdp_fn_p_stProcedureFunctionPtr)(
-    HIE_tdstSuperObject *, tdstNodeInterpret *);
-
-AI_tdp_fn_p_stProcedureFunctionPtr __cdecl fn_p_fn_pGetProcedureFunctionPtr(enum tdeProcedureId_ eProcedureId);
+#include "AI/ConvProc.h"
 
 extern HIE_tdstSuperObject *g_hCurrentSuperObjPerso;
 
@@ -1079,8 +1061,6 @@ void __cdecl fn_vGetUltraOperatorPerso(
     unsigned char        bYouHaveRightToUseThisFunction,
     HIE_tdstSuperObject *hCurrentSuperObjPerso,
     HIE_tdstSuperObject **hNewSuperObjPerso);
-
-unsigned char __cdecl fn_ucGetProcedureUltraOperator(enum tdeProcedureId_ eProcId);
 
 unsigned char __cdecl fn_ucChangeComportIntell(
     AI_tdstIntelligence *p_stIntelligence,
@@ -1090,9 +1070,6 @@ unsigned char __cdecl fn_ucChangeComportIntell(
 
 ACP_tdxBool __cdecl fn_bIntelligenceEngine(HIE_tdstSuperObject *p_SuperObjPerso,
                                            AI_tdstIntelligence *p_stIntelligence);
-
-/* 0x00487810 */
-unsigned char __cdecl fn_ucGetFunctionUltraOperator(enum tdeFuncId_ eFuncId);
 
 /* 0x481C10 */
 struct tdstNodeInterpret_ *__cdecl fn_p_stOperatorGetPerso(
