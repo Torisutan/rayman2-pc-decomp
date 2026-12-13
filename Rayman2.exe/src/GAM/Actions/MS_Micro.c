@@ -33,7 +33,6 @@ unsigned char __cdecl fn_bMicroGetActivationFlag(void *h_MS_Micro);
 /* 0x00411190 */
 unsigned long __cdecl GAM_PC_fn_ulGetHolderSize8(void);
 #define fn_ulMicroSizeOf GAM_PC_fn_ulGetHolderSize8
-MS_tdxHandleToMicro fn_h_MicroRealAlloc(void);
 #include "GAM/ZeMem.h"
 
 void __cdecl fn_vAddMicro(struct tdstEngineObject_ *hEngObj);

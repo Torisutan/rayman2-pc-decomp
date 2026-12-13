@@ -14,7 +14,6 @@ unsigned long __cdecl fn_ulAnimEffectSizeOf(void)
     return sizeof(struct tdstAnimEffect_);
 }
 
-MS_tdxHandleToAnimEffect __cdecl fn_h_AnimEffectRealAlloc(void);
 void __cdecl fn_vAnimEffectInitValueSAI(MS_tdxHandleToAnimEffect h_AnimEffect);
 
 /* 0x00415440 */

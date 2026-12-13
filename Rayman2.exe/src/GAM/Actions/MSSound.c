@@ -40,7 +40,6 @@ extern unsigned long __cdecl GAM_PC_fn_ulGetHolderSize8(void);
 #include "GAM/Macros.h"
 #include "GAM/ZeMem.h"
 
-void *__cdecl fn_h_MSSoundRealAlloc(void);
 void __cdecl fn_vMSSoundInitValueSAI(MS_tdxHandleToMSSound h_MSSound);
 
 /* 0x004156E0 */
@@ -57,11 +56,11 @@ void __cdecl fn_vMSSoundAlloc(struct tdstEngineObject_ *p_stObject)
 }
 
 /* 0x00415760 */
-void *__cdecl fn_h_MSSoundRealAlloc(void)
+MS_tdxHandleToMSSound __cdecl fn_h_MSSoundRealAlloc(void)
 {
-    void *h_MSSound;
+    MS_tdxHandleToMSSound h_MSSound;
 
-    h_MSSound = M_p_GameMallocInHLM((unsigned int)GAM_PC_fn_ulGetHolderSize8());
+    h_MSSound = (MS_tdxHandleToMSSound)M_p_GameMallocInHLM((unsigned int)GAM_PC_fn_ulGetHolderSize8());
 
     return(h_MSSound);
 }
@@ -91,7 +90,7 @@ void __cdecl fn_vMSSoundFree(struct tdstEngineObject_ *p_stObject)
 void __cdecl fn_vMSSoundSavedValueSAI(void *h_MSSound);
 
 /* 0x00415800 */
-void __cdecl fn_vMSSoundInit(struct tdstEngineObject_ *p_stObject, int eObjectInit)
+void __cdecl fn_vMSSoundInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     if (p_stObject == NULL)
         M_GameFatalError(E_uwGameMiniStructObjectNull);
@@ -119,7 +118,7 @@ void __cdecl fn_vMSSoundInit(struct tdstEngineObject_ *p_stObject, int eObjectIn
 }
 
 /* 0x00415890 */
-void __cdecl fn_vMSSoundDesinit(struct tdstEngineObject_ *p_stObject, int eObjectInit)
+void __cdecl fn_vMSSoundDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     (void)eObjectInit;
     if (p_stObject == NULL)

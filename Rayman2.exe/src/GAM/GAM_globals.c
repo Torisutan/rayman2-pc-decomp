@@ -42,10 +42,11 @@ void CAM_fn_vCineinfoCopyClone(); void CAM_fn_ulCineinfoSizeOf(); void CAM_fn_vC
 #include "GAM/MSWay.h"
 #include "GAM/MSlight.h"
 #include "GAM/Actions/SectInfo.h"
-void fn_vMicroCopyClone(); void GAM_PC_fn_ulGetHolderSize8(); void fn_vMicroAlloc(); void fn_vMicroFree(); void fn_vMicroInit(); void fn_vMicroDesinit();
+#include "GAM/MS_Micro.h"
+void GAM_PC_fn_ulGetHolderSize8();   /* 0x00411190 */
 #include "GAM/MSPrtSrc.h"
-void fn_vMSSoundCopyClone(); void fn_vMSSoundAlloc(); void fn_vMSSoundFree(); void fn_vMSSoundInit(); void fn_vMSSoundDesinit();
-void fn_vAnimEffectCopyClone(); void fn_ulAnimEffectSizeOf(); void fn_vAnimEffectAlloc(); void fn_vAnimEffectFree(); void fn_vAnimEffectDesinit();
+#include "GAM/MSSound.h"
+#include "GAM/AnimFx.h"
 #include "GAM/MSMag.h"
 
 #define GAM_M_SHF(a, b, c, d, e, f) { \
