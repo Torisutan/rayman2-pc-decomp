@@ -20,6 +20,9 @@ void SND_CALL SND_fn_vInitBankSnd(char *czPathName);
 void SND_CALL SND_fn_vDesInitBankSnd(void);
 
 /* 0x00454370 */
+SndBool SND_fn_bInitDataLoadSnd(const char *_szFileTitle);
+
+/* 0x00454370 */
 int  __stdcall SND_fn_bCanSetOptions(void);
 
 #endif

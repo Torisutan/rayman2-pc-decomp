@@ -1262,12 +1262,6 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stOperatorGetPerso(
 void __cdecl fn_vSetUltraOperatorPerso(HIE_tdstSuperObject *hCurrentSuperObjPerso,
                                        HIE_tdstSuperObject *hNewCurrentSuperObjPerso);
 
-struct tdstEngineObject_;
-void __cdecl fn_vBrainAlloc(struct tdstEngineObject_ *p_stObject);
-void __cdecl fn_vBrainCopyClone(
-    struct tdstEngineObject_ *p_stObjectDest,
-    struct tdstEngineObject_ *p_stObjectSrc);
-
 extern unsigned long AI_g_ulSpoMask;
 extern unsigned long AI_g_ulOverRideRayTraceSpoMask;
 

@@ -98,7 +98,7 @@ void fn_vBrainInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ 
     }
 }
 
-void __cdecl fn_vBrainDesinit(struct tdstEngineObject_ *p_stObject, int eObjectInit)
+void __cdecl fn_vBrainDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     if (p_stObject == NULL)
         M_GameFatalError(E_uwGameMiniStructObjectNull);

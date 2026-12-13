@@ -59,8 +59,7 @@ GMT_tdxHandleToGameMaterial GAM_PC_g_hEngineGameMaterial;
 
 extern void __cdecl SNA_fn_vReadSectionFromDscFile();
 #include "SND/sound3D.h"
-
-extern int __cdecl SND_fn_bInitDataLoadSnd(const char *_szFileTitle);
+#include "SND/sndldbin.h"
 extern void __cdecl GAM_PC_fn_vCloseExternalCtrlFile(void);
 
 #include "GLI/GLI_Defn.h"

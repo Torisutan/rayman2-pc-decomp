@@ -34,9 +34,9 @@ HIE_tdstSuperObject *SECT_hFatherSector;        /* 0x500FC0 */
 SND_tduRefEvt g_stBeginMapSoundEvent;           /* 0x005013CC */
 ACP_tdxBool g_bBeginMapSoundEventFlag = FALSE;  /* 0x004A6ACC */
 
-void fn_v3dDataCopyClone(); void fn_ul3dDataSizeOf(); void fn_v3dDataAlloc(); void fn_v3dDataFree(); void fn_v3dDataInit(); void fn_v3dDataDesinit();
-void fn_vDynamCopyClone(); void fn_ulBrainSizeOf(); void fn_vDynamAlloc(); void fn_vDynamFree(); void fn_vDynamInit(); void fn_vDynamDesinit();
-void fn_vBrainCopyClone(); void fn_vBrainAlloc(); void fn_vBrainFree(); void fn_vBrainInit(); void fn_vBrainDesinit();
+#include "GAM/Actions/3dData.h"
+#include "GAM/Actions/Dynam.h"
+#include "GAM/Actions/Brain.h"
 void CAM_fn_vCineinfoCopyClone(); void CAM_fn_ulCineinfoSizeOf(); void CAM_fn_vCineinfoAlloc(); void CAM_fn_vCineinfoFree(); void CAM_fn_vCineinfoInit(); void CAM_fn_vCineinfoDesinit();
 void fn_vCollSetCopyClone(); void fn_ulCollSetSizeOf(); void fn_vCollSetAlloc(); void fn_vCollSetFree(); void fn_vCollSetInit(); void fn_vCollSetDesinit();
 void fn_vMSWayCopyClone(); void fn_vMSWayAlloc(); void fn_vMSWayFree(); void fn_vMSWayInit(); void fn_vMSWayDesinit();
