@@ -60,7 +60,7 @@ COL_fn_vCollideStaticSphereWithStaticEdge(COL_tdstGVForCollision *p_stGV,
             MTH3D_M_vSubVector(&stTempDistance, &p_stGV->stDinST0Point, &stTempHit);
             POS_fn_vMulMatrixVector(&stTempDistance, p_stGV->p_stStaticGeomObjMatrix, &stTempDistance);
 
-            MTH3D_M_vMulMatrixVector(&stTempNormal, &p_stGV->p_stStaticGeomObjMatrix->stRotationMatrix, p_stNormal);
+            MTH3D_M_vMulMatrixVector(&stTempNormal, &p_stGV->p_stStaticGeomObjMatrix->stRotationMatrixPriv, p_stNormal);
 
             xDotProduct = MTH_M_xSub(MTH_M_xMul(p_stGV->xDynamicRadius, p_stGV->xStaticScale),
                                      MTH3D_M_xDotProductVector(&stTempDistance, &stTempNormal));
@@ -111,7 +111,7 @@ COL_fn_vCollideStaticSphereWithStaticEdge(COL_tdstGVForCollision *p_stGV,
                 MTH3D_M_vSubVector(&stTempVector, &stHit, &stNormal);
                 MTH3D_M_vDivScalarVector(&stTempVector, &stTempVector, p_stGV->xDynamicRadius);
 
-                MTH3D_M_vMulMatrixVector(&stTempNormal, &p_stGV->p_stStaticGeomObjMatrix->stRotationMatrix, p_stNormal);
+                MTH3D_M_vMulMatrixVector(&stTempNormal, &p_stGV->p_stStaticGeomObjMatrix->stRotationMatrixPriv, p_stNormal);
 
                 MTH3D_M_vNullVector(&stTempDistance);
 
@@ -147,7 +147,7 @@ COL_fn_vCollideStaticSphereWithStaticEdge(COL_tdstGVForCollision *p_stGV,
 
                     POS_fn_vMulMatrixVertex(&stTempHit, p_stGV->p_stStaticGeomObjMatrix, &stTempHit);
 
-                    MTH3D_M_vMulMatrixVector(&stTempNormal, &p_stGV->p_stStaticGeomObjMatrix->stRotationMatrix, p_stNormal);
+                    MTH3D_M_vMulMatrixVector(&stTempNormal, &p_stGV->p_stStaticGeomObjMatrix->stRotationMatrixPriv, p_stNormal);
                     POS_fn_vMulMatrixVector(&stMovementVector, p_stGV->p_stStaticGeomObjMatrix, &stMovementVector);
                     POS_fn_vMulMatrixVertex(&stEndPosition, p_stGV->p_stStaticGeomObjMatrix, &p_stGV->stDinST0Point);
 

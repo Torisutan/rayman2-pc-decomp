@@ -40,7 +40,7 @@ typedef unsigned long     (__cdecl *t_fn_ulStandardGameGetCustomBits)(HIE_tdstSu
 static __inline void POS_fn_vForcedRotation(POS_tdxHandleToPosition _hPos,
                                             MTH3D_tdstMatrix *_pRotation)
 {
-    _hPos->stRotationMatrix = *_pRotation;
+    _hPos->stRotationMatrixPriv = *_pRotation;
 }
 
 typedef ACP_tdxBool   (__cdecl *t_MEC_fn_bNoMove)(DNM_tdstDynamics *);

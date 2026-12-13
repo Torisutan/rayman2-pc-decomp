@@ -16,12 +16,7 @@ SndReal SND_fn_rGetRandomSnd(SndReal max)
 }
 
 #if defined(_DLL_COMPILATION_MODE)
-extern void *SND_pc_hModuleSxd;
-extern void *SND_pc_hModuleCd;
-extern void *SND_pc_hModuleMpeg;
-extern void *SND_pc_hModuleDbg;
-extern void *SND_pc_hModuleAdpcm;
-extern void *SND_pc_hModuleRecord;
+#include "SND/SND.h"
 
 /* 0x00458850 */
 void *__stdcall SND_fn_vGetHModuleDbg(void)    { return SND_pc_hModuleDbg; }

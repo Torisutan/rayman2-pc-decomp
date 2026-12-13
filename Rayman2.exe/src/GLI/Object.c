@@ -21,10 +21,6 @@
 
 #include "GLI/light.h"
 #include "GLI/sprite.h"
-void __cdecl GLI_PC_fn_vPackVertexColoursIdx(unsigned char *p_ucThis, short sCount, short *psIdx);
-void __cdecl GLI_PC_fn_vPackVertexColoursAll(unsigned char *p_ucThis, short sCount);
-void __cdecl GLI_PC_fn_vPackVertexColoursIdxRaw(unsigned char *p_ucThis, short sCount, short *psIdx);
-void __cdecl GLI_PC_fn_vPackVertexColoursAllRaw(unsigned char *p_ucThis, short sCount);
 void __cdecl GLI_PC_fn_vDrawSpriteQuadsOfElement(
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals, short sIndex);
 void __cdecl GLI_PC_fn_vSendTriangleElement(
@@ -131,20 +127,20 @@ void __cdecl GLI_PC_fn_vSendTriangleElement(
     p_stElem = (GEO_tdstElementIndexedTriangles *)((void **)p_stSub->d_stListOfElements)[sIndex];
     if (p_stGlobals->lCurrentDrawMask & GLI_C_lIsNotLightAlphaSensitive) {
         if (p_stElem->d_stListOfIndexUsedByThisElement != 0) {
-            GLI_PC_fn_vPackVertexColoursIdx((unsigned char *)p_stGlobals,
+            GLI_PC_fn_vPackVertexColoursIdx(p_stGlobals,
                                             p_stElem->xNumberOfIndexsUsed,
                                             p_stElem->d_stListOfIndexUsedByThisElement);
         } else {
-            GLI_PC_fn_vPackVertexColoursAll((unsigned char *)p_stGlobals,
+            GLI_PC_fn_vPackVertexColoursAll(p_stGlobals,
                                             p_stSub->xNbPoints);
         }
     } else {
         if (p_stElem->d_stListOfIndexUsedByThisElement != 0) {
-            GLI_PC_fn_vPackVertexColoursIdxRaw((unsigned char *)p_stGlobals,
+            GLI_PC_fn_vPackVertexColoursIdxRaw(p_stGlobals,
                                                p_stElem->xNumberOfIndexsUsed,
                                                p_stElem->d_stListOfIndexUsedByThisElement);
         } else {
-            GLI_PC_fn_vPackVertexColoursAllRaw((unsigned char *)p_stGlobals,
+            GLI_PC_fn_vPackVertexColoursAllRaw(p_stGlobals,
                                                p_stSub->xNbPoints);
         }
     }
@@ -184,8 +180,7 @@ void __cdecl GLI_PC_fn_vTransformObjectVertices(struct GLI_tdstInternalGlobalVal
 void __cdecl GLI_PC_fn_vSetSinusEffectVertexColors(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals,
                                                   long lFirstVertex, long lNbVertices); /* 0x00423D00 */
 void __cdecl GLI_vSendObjectToLights();                       /* 0x00428CB0 */
-extern int g_lActiveLightCount;                                /* 0x00503D4C */
-
+/* 0x00503D4C */
 extern POS_tdstCompletePosition *g_p_stCurrentInCamCoordsMatrix;
 /* 0x0042AAE0 */
 void __cdecl GLI_xSendObjectToViewportWithLights(
@@ -509,13 +504,13 @@ void __cdecl GLI_PC_vProjectVerticesToScreen(struct GLI_tdstInternalGlobalValues
         do {
             p_xSrc += 3;
             p_xDest += 2;
-            p_xDest[-2] = ((p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrix.stCol_2.xX * p_xSrc[-1] +
-                            p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrix.stCol_1.xX * p_xSrc[-2] +
-                            p_xSrc[-3] * p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrix.stCol_0.xX) - GLI_PRJ_K_xNegOne) * GLI_PRJ_K_xHalf;
+            p_xDest[-2] = ((p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_2.xX * p_xSrc[-1] +
+                            p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_1.xX * p_xSrc[-2] +
+                            p_xSrc[-3] * p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_0.xX) - GLI_PRJ_K_xNegOne) * GLI_PRJ_K_xHalf;
             p_xDest[-1] = (GLI_PRJ_K_xOne -
-                           (p_xSrc[-3] * p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrix.stCol_0.xY +
-                            p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrix.stCol_1.xY * p_xSrc[-2] +
-                            p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrix.stCol_2.xY * p_xSrc[-1])) * GLI_PRJ_K_xHalf;
+                           (p_xSrc[-3] * p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_0.xY +
+                            p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_1.xY * p_xSrc[-2] +
+                            p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_2.xY * p_xSrc[-1])) * GLI_PRJ_K_xHalf;
         } while (p_xSrc < p_xSrcEnd);
     }
 }

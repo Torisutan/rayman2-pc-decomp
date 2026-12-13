@@ -155,12 +155,12 @@ EXTERN HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot;
 typedef struct GAM_PC_tdstMapLinkPos_
 {
     long                                 lSubMapNumber;
-    struct POS_tdstCompletePosition_    *p_stPosition;
+    struct POS_stCompletePosition    *p_stPosition;
     struct GAM_PC_tdstMapLinkPos_       *p_stNext;
 } GAM_PC_tdstMapLinkPos;
 EXTERN GAM_PC_tdstMapLinkPos *GAM_PC_g_p_stMapLinkPosList;
 /* 0x00412BA0 */
-struct POS_tdstCompletePosition_ *__cdecl GAM_PC_fn_p_stFindMapLinkPos(long lSubMap, long lEntry);
+struct POS_stCompletePosition *__cdecl GAM_PC_fn_p_stFindMapLinkPos(long lSubMap, long lEntry);
 
 #undef EXTERN
 #if !defined(D_GAM_VariableDefine)

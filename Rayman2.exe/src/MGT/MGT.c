@@ -473,7 +473,7 @@ unsigned char __cdecl MGT_fn_bComputeInfluenceOnSuperObject(MS_tdxHandleToMSMagn
         } else {
             hBox = (GEO_tdxHandleToParallelBox)p_stSuper->hBoundingVolume;
             if (hBox != NULL) {
-                p_stPos = &p_stMatrix->stTranslationVector;
+                p_stPos = &p_stMatrix->stTranslationVectorPriv;
                 MTH3D_M_vAddVector(&stBoxMin, p_stPos, &hBox->stMinPoint);
                 MTH3D_M_vAddVector(&stBoxMax, p_stPos, &hBox->stMaxPoint);
                 fFar = fn_xMSMagnetGetFar(p_stTarget);
@@ -557,7 +557,7 @@ void __cdecl MGT_fn_vRecurUpdateBoundingVolumeInHierarchy(struct HIE_tdstSuperOb
     if (bHasMagnet != 0) {
         p_stGeo = HIE_fn_p_stGetGeometricObjectFromSuperObject(p_uSprObj);
         p_uMat = HIE_fn_hGetSuperObjectGlobalMatrix(p_uSprObj);
-        pfM = (float *)&p_uMat->stTransformMatrix;
+        pfM = (float *)&p_uMat->stTransformMatrixPriv;
         if ((p_uSprObj->ulFlags & HIE_C_Flag_ulTypeOfBoundingVolume) == 0) {
             pfOut = (float *)p_uSprObj->hBoundingVolume;
             if (pfOut != (float *)0) {

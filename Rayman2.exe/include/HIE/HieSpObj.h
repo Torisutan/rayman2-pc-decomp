@@ -90,6 +90,21 @@ static __inline unsigned long HIE_fn_ulGetSuperObjectType(struct HIE_tdstSuperOb
     return HIE_M_xGetSuperObjectMember(_hSprObj,ulTypeOfLinkedObject);
 }
 
+static __inline HIE_tdxHandleToVoid HIE_fn_hGetSuperObjectObject(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+	return HIE_M_xGetSuperObjectMember(_hSprObj,hLinkedObject.p_Void);
+}
+
+static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
+}
+
+static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+	return HIE_M_xGetSuperObjectMember(_hSprObj,hLocalMatrix);
+}
+
 static __inline ACP_tdxBool HIE_fn_SO_bIsSuperimposed(struct HIE_tdstSuperObject_ *_hSO)
 {
     return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulSuperimposed);

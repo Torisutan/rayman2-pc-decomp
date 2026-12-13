@@ -45,14 +45,14 @@ void __cdecl fn_vGetCenterOfBoundingVolume(HIE_tdstSuperObject *hPerso, MTH3D_td
     if (hBoundingSphere != NULL)
     {
 
-        MTH3D_M_vMulMatrixVector(p_stVertex, &HIE_fn_hGetSuperObjectGlobalMatrix(hPerso)->stRotationMatrix,
+        MTH3D_M_vMulMatrixVector(p_stVertex, &HIE_fn_hGetSuperObjectGlobalMatrix(hPerso)->stRotationMatrixPriv,
                                  &(hBoundingSphere->stCenterPoint));
-        MTH3D_M_vAddVector(p_stVertex, p_stVertex, &HIE_fn_hGetSuperObjectGlobalMatrix(hPerso)->stTranslationVector);
+        MTH3D_M_vAddVector(p_stVertex, p_stVertex, &HIE_fn_hGetSuperObjectGlobalMatrix(hPerso)->stTranslationVectorPriv);
     }
     else
     {
 
-        MTH3D_M_vCopyVector(p_stVertex, &HIE_fn_hGetSuperObjectGlobalMatrix(hPerso)->stTranslationVector);
+        MTH3D_M_vCopyVector(p_stVertex, &HIE_fn_hGetSuperObjectGlobalMatrix(hPerso)->stTranslationVectorPriv);
     }
 }
 

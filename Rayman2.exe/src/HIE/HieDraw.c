@@ -1,6 +1,7 @@
 #include "HIE/HIE_types.h"
 #include "HIE/HieSpObj.h"
 #include "POS/POS_types.h"
+#include "POS/PosProto.h"
 #include "MTH/MTH_flt.h"
 #include "GEO/GEO_types.h"
 #include "GLI/light.h"

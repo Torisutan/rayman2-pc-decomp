@@ -196,7 +196,7 @@ COL_fn_bCollideStaticSphereWithStaticIndexedTriangle(COL_tdstGVForCollision *p_s
                 return FALSE;
 
             POS_fn_vMulMatrixVertex(&stTempHit, p_stGV->p_stStaticGeomObjMatrix, &stTempHit);
-            MTH3D_M_vMulMatrixVector(&stTempNormalOut, &p_stGV->p_stStaticGeomObjMatrix->stRotationMatrix, p_stNormal);
+            MTH3D_M_vMulMatrixVector(&stTempNormalOut, &p_stGV->p_stStaticGeomObjMatrix->stRotationMatrixPriv, p_stNormal);
             POS_fn_vMulMatrixVector(&stMovementVector, p_stGV->p_stStaticGeomObjMatrix, &stMovementVector);
             POS_fn_vMulMatrixVertex(&stEndPosition, p_stGV->p_stStaticGeomObjMatrix, &p_stGV->stDinST0Point);
 
@@ -227,7 +227,7 @@ COL_fn_bCollideStaticSphereWithStaticIndexedTriangle(COL_tdstGVForCollision *p_s
                 MTH3D_tdstVector stEndPosition;
 
                 POS_fn_vMulMatrixVertex(&stTempHit, p_stGV->p_stStaticGeomObjMatrix, &stHit);
-                MTH3D_M_vMulMatrixVector(&stTempNormalOut, &p_stGV->p_stStaticGeomObjMatrix->stRotationMatrix, p_stNormal);
+                MTH3D_M_vMulMatrixVector(&stTempNormalOut, &p_stGV->p_stStaticGeomObjMatrix->stRotationMatrixPriv, p_stNormal);
                 MTH3D_M_vNullVector(&stTempDistance);
                 POS_fn_vMulMatrixVector(&stMovementVector, p_stGV->p_stStaticGeomObjMatrix, &stMovementVector);
                 POS_fn_vMulMatrixVertex(&stEndPosition, p_stGV->p_stStaticGeomObjMatrix, &p_stGV->stDinST0Point);
@@ -360,7 +360,7 @@ void __cdecl COL_fn_vCollideStaticSphereWithStaticSphere(COL_tdstGVForCollision 
                                               MTH_M_xDiv(p_stGV->xDynamicRadius, xRadiusSum));
                 POS_fn_vMulMatrixVertex(&stTempHit, p_stGV->p_stStaticGeomObjMatrix, &stHit);
 
-                MTH3D_M_vMulMatrixVector(&stTempNormal, &p_stGV->p_stStaticGeomObjMatrix->stRotationMatrix, &stNormal);
+                MTH3D_M_vMulMatrixVector(&stTempNormal, &p_stGV->p_stStaticGeomObjMatrix->stRotationMatrixPriv, &stNormal);
 
                 MTH3D_M_vNullVector(&stTempDistance);
 

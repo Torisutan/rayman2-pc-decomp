@@ -318,8 +318,8 @@ tdstNodeInterpret *__cdecl fn_p_stCode4TextAffiche(
                         }
 
                         hPersoGlobalMatrix->ulType = 4;
-                        hPersoGlobalMatrix->stTransformMatrix.stCol_0.xX = xScaleW;
-                        hPersoGlobalMatrix->stTransformMatrix.stCol_2.xZ = xScaleH;
+                        hPersoGlobalMatrix->stTransformMatrixPriv.stCol_0.xX = xScaleW;
+                        hPersoGlobalMatrix->stTransformMatrixPriv.stCol_2.xZ = xScaleH;
                     }
                     else
                     {

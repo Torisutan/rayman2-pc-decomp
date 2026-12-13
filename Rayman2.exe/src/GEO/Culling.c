@@ -49,7 +49,7 @@ void __cdecl GEO_fn_vAddObjectToBox(GEO_tdstGeometricObject *p_stObj, POS_tdstCo
     pfPoint = (float *)p_stObj->d_stListOfPoints;
     iPoint = 0;
     if (0 < (short)p_stObj->xNbPoints) {
-        pfM = (float *)&p_stMatrix->stTransformMatrix;
+        pfM = (float *)&p_stMatrix->stTransformMatrixPriv;
         do {
             MTH3D_M_vMulMatrixVector(&stPt, (MTH3D_tdstMatrix *)pfM, (MTH3D_tdstVector *)pfPoint);
             if (stPt.xX < p_stMin->xX) {
@@ -82,7 +82,7 @@ void __cdecl GEO_fn_vAddObjectToBox(GEO_tdstGeometricObject *p_stObj, POS_tdstCo
                 piSpriteSet = (GEO_tdstElementSprite *)p_stObj->d_stListOfElements[iElem];
                 iSprite = 0;
                 if (0 < piSpriteSet->xNbSprites) {
-                    pfM = (float *)&p_stMatrix->stTransformMatrix;
+                    pfM = (float *)&p_stMatrix->stTransformMatrixPriv;
                     iOffset = 0;
                     do {
                         pfSpriteSize = &((GEO_tdstIndexedSprite *)((char *)piSpriteSet->d_stListOfSprites + iOffset))->hSprite->d_xSizeOfSprite->xX;
@@ -266,7 +266,7 @@ void GEO_vTurnLookAt ( GEO_tdstGeometricObject *p_stObj,
     POS_fn_vInvertIsoMatrix(&stCamInv,
         &((GLI_tdstSpecificAttributesFor3D *) p_stVptAttrib->p_vSpecificToXD)->p_stCam->stMatrix);
 
-    MTH3D_M_vSubVector(&stDir, &stCamInv.stTranslationVector, &p_stCurrentMatrix->stTranslationVector);
+    MTH3D_M_vSubVector(&stDir, &stCamInv.stTranslationVectorPriv, &p_stCurrentMatrix->stTranslationVectorPriv);
 
     fScale = MTH_M_xInvSqrt(MTH3D_M_xDotProductVector(&stDir, &stDir));
     MTH3D_M_vMulScalarVector(&stDir, fScale, &stDir);
@@ -274,9 +274,9 @@ void GEO_vTurnLookAt ( GEO_tdstGeometricObject *p_stObj,
     if (p_stObj->ulType & 2) {
         POS_fn_vGetRotationMatrixCol2(p_stCurrentMatrix, &stUp);
     } else {
-        stUp.xX = stCamInv.stTransformMatrix.stCol_1.xX;
-        stUp.xY = stCamInv.stTransformMatrix.stCol_1.xY;
-        stUp.xZ = stCamInv.stTransformMatrix.stCol_1.xZ;
+        stUp.xX = stCamInv.stTransformMatrixPriv.stCol_1.xX;
+        stUp.xY = stCamInv.stTransformMatrixPriv.stCol_1.xY;
+        stUp.xZ = stCamInv.stTransformMatrixPriv.stCol_1.xZ;
     }
 
     stRight.xX = stUp.xY * stDir.xZ - stUp.xZ * stDir.xY;
@@ -466,12 +466,12 @@ void GEO_fn_vComputeCameraParametersForCulling(GLD_tdstViewportAttributes *p_stV
     hCamera = ((GLI_tdstSpecificAttributesFor3D *) p_stVpt->p_vSpecificToXD)->p_stCam;
 
     POS_fn_vInvertIsoMatrix(&stMatrixInverse, &hCamera->stMatrix);
-    p_stMatrix = &stMatrixInverse.stTransformMatrix;
+    p_stMatrix = &stMatrixInverse.stTransformMatrixPriv;
 
     MTH3D_M_vSetVectorElements(&gs_stCameraPosInGlobal, MTH_C_ZERO, MTH_C_ZERO, MTH_C_MinusONE);
     MTH3D_M_vMulMatrixVector(&gs_stGlobalNormPlaneNear, p_stMatrix, &gs_stCameraPosInGlobal);
 
-    MTH3D_M_vCopyVector(&gs_stCameraPosInGlobal, &stMatrixInverse.stTranslationVector);
+    MTH3D_M_vCopyVector(&gs_stCameraPosInGlobal, &stMatrixInverse.stTranslationVectorPriv);
 
     MTH3D_M_vMulMatrixVector(&gs_stGlobalNormPlaneLeft, p_stMatrix, &hCamera->stNormPlaneRight);
 

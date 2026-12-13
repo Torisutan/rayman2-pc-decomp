@@ -14,7 +14,7 @@
 /* 0x00487810 */
 static void AI_fn_vStorePersoPosition(HIE_tdstSuperObject *p_SuperObj, AI_tdstGetSetParam *p_stValue)
 {
-    const MTH3D_tdstVector *p_stVector = &HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObj)->stTranslationVector;
+    const MTH3D_tdstVector *p_stVector = &HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObj)->stTranslationVectorPriv;
     p_stValue->uParam.a_xVectorValue[0] = p_stVector->xX;
     p_stValue->uParam.a_xVectorValue[1] = p_stVector->xY;
     p_stValue->uParam.a_xVectorValue[2] = p_stVector->xZ;
@@ -51,7 +51,7 @@ tdstNodeInterpret *__cdecl fn_p_stDistanceToPersoCenter(
 	{
 
 		p_stCenter1 = &stCenter1;
-		MTH3D_M_vMulMatrixVector(&stGlobalCenter1, &HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjTarget)->stRotationMatrix, &(hBoundingSphere1->stCenterPoint));
+		MTH3D_M_vMulMatrixVector(&stGlobalCenter1, &HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjTarget)->stRotationMatrixPriv, &(hBoundingSphere1->stCenterPoint));
 		MTH3D_M_vAddVector (p_stCenter1,&stGlobalCenter1,POS_fn_vGetTranslationVectorReadOnly(p_SuperObjTarget->hGlobalMatrix));
 	}
 	else
@@ -61,7 +61,7 @@ tdstNodeInterpret *__cdecl fn_p_stDistanceToPersoCenter(
 	{
 
 		p_stCenter2 = &stCenter2;
-		MTH3D_M_vMulMatrixVector(&stGlobalCenter2, &HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso)->stRotationMatrix, &(hBoundingSphere2->stCenterPoint));
+		MTH3D_M_vMulMatrixVector(&stGlobalCenter2, &HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso)->stRotationMatrixPriv, &(hBoundingSphere2->stCenterPoint));
 		MTH3D_M_vAddVector (p_stCenter2,&stGlobalCenter2,POS_fn_vGetTranslationVectorReadOnly(hNewSuperObjPerso->hGlobalMatrix));
 	}
 	else
@@ -502,20 +502,20 @@ static const MTH3D_tdstVector *AI_fn_p_xComputePersoGlobalCenter(HIE_tdstSuperOb
     hBoundingSphere = (GEO_tdxHandleToBoundingSphere)p_SuperObj->hBoundingVolume;
 
     if (hBoundingSphere == (GEO_tdxHandleToBoundingSphere)0)
-        return &hGlobalMatrix->stTranslationVector;
+        return &hGlobalMatrix->stTranslationVectorPriv;
 
-    p_stLocal->xX = hBoundingSphere->stCenterPoint.xZ * hGlobalMatrix->stRotationMatrix.stCol_2.xX
-                  + hBoundingSphere->stCenterPoint.xY * hGlobalMatrix->stRotationMatrix.stCol_1.xX
-                  + hBoundingSphere->stCenterPoint.xX * hGlobalMatrix->stRotationMatrix.stCol_0.xX
-                  + hGlobalMatrix->stTranslationVector.xX;
-    p_stLocal->xY = hBoundingSphere->stCenterPoint.xZ * hGlobalMatrix->stRotationMatrix.stCol_2.xY
-                  + hBoundingSphere->stCenterPoint.xY * hGlobalMatrix->stRotationMatrix.stCol_1.xY
-                  + hBoundingSphere->stCenterPoint.xX * hGlobalMatrix->stRotationMatrix.stCol_0.xY
-                  + hGlobalMatrix->stTranslationVector.xY;
-    p_stLocal->xZ = hBoundingSphere->stCenterPoint.xZ * hGlobalMatrix->stRotationMatrix.stCol_2.xZ
-                  + hBoundingSphere->stCenterPoint.xY * hGlobalMatrix->stRotationMatrix.stCol_1.xZ
-                  + hBoundingSphere->stCenterPoint.xX * hGlobalMatrix->stRotationMatrix.stCol_0.xZ
-                  + hGlobalMatrix->stTranslationVector.xZ;
+    p_stLocal->xX = hBoundingSphere->stCenterPoint.xZ * hGlobalMatrix->stRotationMatrixPriv.stCol_2.xX
+                  + hBoundingSphere->stCenterPoint.xY * hGlobalMatrix->stRotationMatrixPriv.stCol_1.xX
+                  + hBoundingSphere->stCenterPoint.xX * hGlobalMatrix->stRotationMatrixPriv.stCol_0.xX
+                  + hGlobalMatrix->stTranslationVectorPriv.xX;
+    p_stLocal->xY = hBoundingSphere->stCenterPoint.xZ * hGlobalMatrix->stRotationMatrixPriv.stCol_2.xY
+                  + hBoundingSphere->stCenterPoint.xY * hGlobalMatrix->stRotationMatrixPriv.stCol_1.xY
+                  + hBoundingSphere->stCenterPoint.xX * hGlobalMatrix->stRotationMatrixPriv.stCol_0.xY
+                  + hGlobalMatrix->stTranslationVectorPriv.xY;
+    p_stLocal->xZ = hBoundingSphere->stCenterPoint.xZ * hGlobalMatrix->stRotationMatrixPriv.stCol_2.xZ
+                  + hBoundingSphere->stCenterPoint.xY * hGlobalMatrix->stRotationMatrixPriv.stCol_1.xZ
+                  + hBoundingSphere->stCenterPoint.xX * hGlobalMatrix->stRotationMatrixPriv.stCol_0.xZ
+                  + hGlobalMatrix->stTranslationVectorPriv.xZ;
     return p_stLocal;
 }
 
@@ -533,7 +533,7 @@ tdstNodeInterpret *__cdecl fn_p_stLocalToGlobal(
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     MTH3D_M_vMulMatrixVector(p_stVector,
-        &HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso)->stRotationMatrix,
+        &HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso)->stRotationMatrixPriv,
         p_stVector);
     return (p_stTree);
 }
@@ -553,7 +553,7 @@ tdstNodeInterpret *__cdecl fn_p_stGlobalToLocal(
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
 
     MTH3D_M_vTranspMatrixWithoutBuffer(&stTransposedMatrix,
-        &HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso)->stRotationMatrix);
+        &HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso)->stRotationMatrixPriv);
     MTH3D_M_vMulMatrixVector(p_stVector, &stTransposedMatrix, p_stVector);
     return (p_stTree);
 }

@@ -4,6 +4,7 @@
 
 int  __cdecl GLI_PC_fn_lSumSizeOfLoadedTextures(void);
 void __cdecl GLI_PC_fn_vResetAllTexturesToFullSize(void);
+unsigned long __cdecl GLI_PC_fn_vTrackMaxTextureBytes(void);                                            /* 0x0042C720 */
 
 /* 0x0042c250 */
 struct GLI_tdstTexture_;

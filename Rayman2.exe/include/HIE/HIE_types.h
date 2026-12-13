@@ -23,20 +23,6 @@ extern HIE_tdstSuperObject *HIE_gd_hFixSPO[HIE_C_MaxNumberOfSPOInTheFix];
 extern HIE_tdstSuperObject *HIE_gd_hFixSPOSave[HIE_C_MaxNumberOfSPOInTheFix];
 extern unsigned char HIE_gd_ucContextOfSPOSave[HIE_C_MaxNumberOfSPOInTheFix];
 
-static __inline void *HIE_fn_hGetSuperObjectObject(HIE_tdstSuperObject *_hSprObj)
-{
-    return _hSprObj->hLinkedObject.p_Void;
-}
-
-static __inline POS_tdstCompletePosition *HIE_fn_hGetSuperObjectMatrix(HIE_tdstSuperObject *_hSprObj)
-{
-    return (POS_tdstCompletePosition *)_hSprObj->hLocalMatrix;
-}
-static __inline POS_tdstCompletePosition *HIE_fn_hGetSuperObjectGlobalMatrix(HIE_tdstSuperObject *_hSprObj)
-{
-    return (POS_tdstCompletePosition *)_hSprObj->hGlobalMatrix;
-}
-
 static __inline void HIE_fn_vValidateGlobalMatrix(HIE_tdstSuperObject *_hSprObj)
 {
     _hSprObj->lLastComputeFrame = HIE_gs_lCurrentFrame;

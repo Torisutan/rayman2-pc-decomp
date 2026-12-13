@@ -55,7 +55,7 @@ ACP_tdxBool fn_bDetectIntersectSegmentWithBoundingSphere(
 	MTH3D_tdstVector	stGlobalSphereCenter;
 	MTH_tdxReal			xScaledRadius;
 
-	MTH3D_M_vMulMatrixVector(&stGlobalSphereCenter, &_p_stCurrentMatrix->stRotationMatrix, GEO_fn_pGetCenterPointOfBoundingSphere(_hBoundingSphere));
+	MTH3D_M_vMulMatrixVector(&stGlobalSphereCenter, &_p_stCurrentMatrix->stRotationMatrixPriv, GEO_fn_pGetCenterPointOfBoundingSphere(_hBoundingSphere));
 	MTH3D_M_vAddVector(&stGlobalSphereCenter, POS_fn_vGetTranslationVectorReadOnly(_p_stCurrentMatrix), &stGlobalSphereCenter);
 
 	xScaledRadius = MTH_M_xMul(_hBoundingSphere->xRadius, POS_fn_xGetMaxScale(_p_stCurrentMatrix));

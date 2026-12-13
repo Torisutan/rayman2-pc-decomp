@@ -433,13 +433,13 @@ void __cdecl fn_vCreateFixCamera(void)
     POS_fn_vSetTranslationVector(&stCamMatrix, &stTrans);
     POS_fn_vRotateX(&stCamMatrix, 1.5707964f);
 
-    MTH3D_M_vSetVectorElements(&stRotMatrix.stTranslationVector, 0.0f, 0.0f, 0.0f);
-    MTH3D_M_vSetVectorElements(&stRotMatrix.stRotationMatrix.stCol_0, 1.0f, 0.0f, 0.0f);
-    MTH3D_M_vSetVectorElements(&stRotMatrix.stRotationMatrix.stCol_1, 0.0f, 1.0f, 0.0f);
-    MTH3D_M_vSetVectorElements(&stRotMatrix.stRotationMatrix.stCol_2, 0.0f, 0.0f, 1.0f);
-    MTH3D_M_vSetVectorElements(&stRotMatrix.stTransformMatrix.stCol_0, 1.0f, 0.0f, 0.0f);
-    MTH3D_M_vSetVectorElements(&stRotMatrix.stTransformMatrix.stCol_1, 0.0f, 1.0f, 0.0f);
-    MTH3D_M_vSetVectorElements(&stRotMatrix.stTransformMatrix.stCol_2, 0.0f, 0.0f, 1.0f);
+    MTH3D_M_vSetVectorElements(&stRotMatrix.stTranslationVectorPriv, 0.0f, 0.0f, 0.0f);
+    MTH3D_M_vSetVectorElements(&stRotMatrix.stRotationMatrixPriv.stCol_0, 1.0f, 0.0f, 0.0f);
+    MTH3D_M_vSetVectorElements(&stRotMatrix.stRotationMatrixPriv.stCol_1, 0.0f, 1.0f, 0.0f);
+    MTH3D_M_vSetVectorElements(&stRotMatrix.stRotationMatrixPriv.stCol_2, 0.0f, 0.0f, 1.0f);
+    MTH3D_M_vSetVectorElements(&stRotMatrix.stTransformMatrixPriv.stCol_0, 1.0f, 0.0f, 0.0f);
+    MTH3D_M_vSetVectorElements(&stRotMatrix.stTransformMatrixPriv.stCol_1, 0.0f, 1.0f, 0.0f);
+    MTH3D_M_vSetVectorElements(&stRotMatrix.stTransformMatrixPriv.stCol_2, 0.0f, 0.0f, 1.0f);
     stRotMatrix.ulType = POS_C_ulIdentityMatrixFlag;
     POS_fn_vRotateZ(&stRotMatrix, 3.1415927f);
 
@@ -549,7 +549,7 @@ void __cdecl GAM_fn_vAskToChangeLevel(char *szNewLevelName, ACP_tdxBool _bAskFor
                     aVector[3] = 0.0f;
                     aVector[4] = 0.0f;
                     aVector[5] = 1.0f;
-                    CAM_fn_vForceCameraTgt(p_stCamera, &HIE_fn_hGetSuperObjectGlobalMatrix(p_stSO)->stTranslationVector, (MTH3D_tdstVector *)&aVector[3]);
+                    CAM_fn_vForceCameraTgt(p_stCamera, &HIE_fn_hGetSuperObjectGlobalMatrix(p_stSO)->stTranslationVectorPriv, (MTH3D_tdstVector *)&aVector[3]);
                     CAM_fn_vForceBestPosition(p_stCamera);
 
                     h_NewSector = p_stEngine->h_SectInfo->hCurrentSector;

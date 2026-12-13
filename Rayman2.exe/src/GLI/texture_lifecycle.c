@@ -1,14 +1,14 @@
 #include "GLI/texture_lifecycle.h"
 #include "GLI/Init_Gli.h"
 #include "GLI/cluster3_texture_table.h"
+#include "GLI/Cache.h"
+#include "GLI/misc_trivial.h"
 #include "GLI/GLI_types.h"
 
 void __cdecl GLI_PC_fn_vUnLoadTexturesViaSlot(void);   /* 0x004269a0 */
 void __cdecl GLI_PC_fn_vSetLodOfAllTextures(void);     /* 0x00426940 */
 void __cdecl GLI_vDownLoadTexture(int bReload); /* 0x00426a00 */
 long __cdecl GLI_PC_fn_lReduceTexturesToVramBudget(void); /* 0x0042d270 */
-
-extern long GLI_PC_g_lTexturesMemMode;
 
 /* 0x00426940 */
 unsigned long GLI_PC_g_ulSizeOfConvertBufferMipMapping;
@@ -18,13 +18,7 @@ unsigned long GLI_PC_g_ulSizeOfConvertBufferMipMapping;
 
 #include "GLI/GLI_globals.h"
 
-unsigned long __cdecl GLI_PC_fn_vTrackMaxTextureBytes(void);
 extern long (__cdecl *GLI_g_pfn_SetCommonData)(char const *, void *);
-
-/* 0x00426A00 */
-long __cdecl GLI_PC_fn_lGetTexturesMemMode(void);
-
-void __cdecl GLI_PC_fn_vReleaseTextureSlotsOfKey(unsigned char ucChannel);
 
 #include "GLI/devinfo.h"
 #include "GLI/texture_mipmap.h"

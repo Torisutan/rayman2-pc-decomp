@@ -1,6 +1,7 @@
 #include "POS/POS_types.h"
 #include "GLI/light_st.h"
 #include "GLI/GLI_BigGlobals.h"
+#include "GLI/light.h"
 
 #define GLI_PC_xFastRecip(xValue) MTH_fn_fInverseOpt(xValue)
 
@@ -15,7 +16,7 @@ unsigned long __fastcall GLI_PC_fn_ulClassifyLightVsSphere(struct GLI_tdstLight_
         return 0xFUL;
     }
     /* 0x42715B */
-    MTH3D_M_vSubVector(&stDiff, &p_stLight->stMatrix.stTranslationVector,
+    MTH3D_M_vSubVector(&stDiff, &p_stLight->stMatrix.stTranslationVectorPriv,
                        &p_stGlobals->stCenterOfCurrentBoundingSphere);
     xDist = MTH_fn_fSquareRootOpt(MTH3D_M_xSqrVector(&stDiff));
 
@@ -43,10 +44,10 @@ void __cdecl GLI_PC_fn_vOffsetVerticesByLightProjection(struct GLI_tdstLight_ *p
     int   iVtx;
     unsigned char ucMode;
 
-    p_stMat = &p_stGlobals->gs_st_CurrentMatrix->stRotationMatrix;
-    xL3C = p_stLight->stMatrix.stRotationMatrix.stCol_0.xZ;
-    xL48 = p_stLight->stMatrix.stRotationMatrix.stCol_1.xZ;
-    xL54 = p_stLight->stMatrix.stRotationMatrix.stCol_2.xZ;
+    p_stMat = &p_stGlobals->gs_st_CurrentMatrix->stRotationMatrixPriv;
+    xL3C = p_stLight->stMatrix.stRotationMatrixPriv.stCol_0.xZ;
+    xL48 = p_stLight->stMatrix.stRotationMatrixPriv.stCol_1.xZ;
+    xL54 = p_stLight->stMatrix.stRotationMatrixPriv.stCol_2.xZ;
 
     wCount = p_stVtxBlock->xNbPoints;
     p_stIn = p_stVtxBlock->d_stListOfPointsNormals;
@@ -410,10 +411,10 @@ void __cdecl GLI_PC_fn_vDispatchLightAccumulation(struct GLI_tdstLight_ *p_stLig
         }
 
         MTH3D_M_vMulMatrixVector(&GLI_PC_g_stLocalOrigin,
-                                 &p_stEngine->gs_st_CurrentMatrixInverted.stTransformMatrix,
-                                 &p_stLight->stMatrix.stTranslationVector);
+                                 &p_stEngine->gs_st_CurrentMatrixInverted.stTransformMatrixPriv,
+                                 &p_stLight->stMatrix.stTranslationVectorPriv);
         MTH3D_M_vAddVector(&GLI_PC_g_stLocalOrigin,
-                           &p_stEngine->gs_st_CurrentMatrixInverted.stTranslationVector,
+                           &p_stEngine->gs_st_CurrentMatrixInverted.stTranslationVectorPriv,
                            &GLI_PC_g_stLocalOrigin);
         GLI_PC_fn_vAccumulateLightScaledNormalGated(p_stLight, p_stVtxBlk, p_xOut, p_stEngine);
     }

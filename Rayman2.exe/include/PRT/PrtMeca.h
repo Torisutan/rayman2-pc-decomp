@@ -13,7 +13,7 @@ extern CPA_EXPORT void PRT_fn_vSourceGenerateParticle
 						(
 							PRT_tdstParticlesSystem *_p_stParticlesSystem,
                             PRT_tdstParticlesSource *_p_stParticlesSource,
-                            struct POS_tdstCompletePosition_ *_p_stSourceMatrix,
+                            struct POS_stCompletePosition *_p_stSourceMatrix,
                             MTH_tdxReal _xTimeT
 						);
 

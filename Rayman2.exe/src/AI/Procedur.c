@@ -6192,7 +6192,7 @@ tdstNodeInterpret *__cdecl fn_p_stSPOSuperimpoed(
 			POS_fn_vSetTranslationVector(hPersoGlobalMatrix,&stVertex);
 
 			hPersoGlobalMatrix->ulType = 4;
-			hPersoGlobalMatrix->stTransformMatrix.stCol_2.xZ = hPersoGlobalMatrix->stTransformMatrix.stCol_0.xX =
+			hPersoGlobalMatrix->stTransformMatrixPriv.stCol_2.xZ = hPersoGlobalMatrix->stTransformMatrixPriv.stCol_0.xX =
 				MTH_M_xMul(MTH_M_xLongToReal(g_stEngineStructure.stFixViewportAttr.dwWidth), AI_SPO_x0_001565);
 
 			if ( h_Dynam )
@@ -6487,8 +6487,8 @@ tdstNodeInterpret *__cdecl fn_p_stFixePositionFade(
     POS_fn_vSetTranslationVector(p_stLocal, &stVertex);
     p_stLocal->ulType = 4;
     fScale = (float)g_stEngineStructure.stFixViewportAttr.dwWidth * AI_SPO_x0_001565;
-    p_stLocal->stTransformMatrix.stCol_0.xX = fScale;
-    p_stLocal->stTransformMatrix.stCol_2.xZ = fScale;
+    p_stLocal->stTransformMatrixPriv.stCol_0.xX = fScale;
+    p_stLocal->stTransformMatrixPriv.stCol_2.xZ = fScale;
     return(p_stTree);
 }
 

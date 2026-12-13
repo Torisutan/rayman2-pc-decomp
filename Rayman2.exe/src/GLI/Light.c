@@ -143,14 +143,14 @@ unsigned char __cdecl GLI_bDoesLightAffectBV(struct GLI_tdstLight_ *p_stLight, M
     {
     case GLI_C_lSphericalLight:
     case GLI_C_lHotSpotLight:
-        p_stPos = &p_stLight->stMatrix.stTranslationVector;
+        p_stPos = &p_stLight->stMatrix.stTranslationVectorPriv;
         xRadius = MTH_M_xAdd(p_stLight->xFar, xRadius);
         MTH3D_M_vSubVector(&stDist, p_stCenter, p_stPos);
         xDist = MTH3D_M_xSqrVector(&stDist);
         xRadius = MTH_M_xSqr(xRadius);
         break;
     case GLI_C_lParallelLight_With_Limit:
-        p_stPos = &p_stLight->stMatrix.stTranslationVector;
+        p_stPos = &p_stLight->stMatrix.stTranslationVectorPriv;
         xRadius = MTH_M_xAdd(p_stLight->xRadius, xRadius);
         MTH3D_M_vSubVector(&stDist, p_stCenter, p_stPos);
         xDist = MTH3D_M_xSqrVector(&stDist);

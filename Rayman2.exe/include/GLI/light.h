@@ -45,7 +45,7 @@ void			GLI_xGetLightState ( struct GLI_tdstLight_ *p_stLight , long *pb_lOnOff )
 
 void			GLI_xSetLightColor ( struct GLI_tdstLight_ *p_stLight , struct GEO_tdstColor_ *p_stColor ) ;	/* 0x00426F60 */
 
-void			GLI_xSetLightMatrix ( struct GLI_tdstLight_ *p_stLight , POS_tdstCompletePosition *p_stMatrix ) ;	/* 0x00426FC0 */
+void			GLI_xSetLightMatrix ( struct GLI_tdstLight_ *p_stLight , struct POS_stCompletePosition *p_stMatrix ) ;	/* 0x00426FC0 */
 
 void			GLI_vSetLightNearFar ( struct GLI_tdstLight_ *p_stLight , MTH_tdxReal xNear, MTH_tdxReal xFar ) ;		/* 0x00426FE0 */
 void			GLI_vGetLightNearFar ( struct GLI_tdstLight_ *p_stLight , MTH_tdxReal *p_xNear, MTH_tdxReal *p_xFar ) ;	/* 0x00427000 */
@@ -91,5 +91,11 @@ extern CPA_EXPORT void GLI_vCopyLight(struct GLI_tdstLight_ *p_stLightDst,struct
 /* 0x00426DA0 */
 extern CPA_EXPORT void GLI_vStoreLightForInit(struct GLI_tdstLight_ *p_stLight,SAI_tdeFlags eUserFlags);
 extern CPA_EXPORT void GLI_vRemoveLightForInit(struct GLI_tdstLight_ *p_stLight,SAI_tdeFlags eUserFlags);
+
+struct GLI_tdstInternalGlobalValuesFor3dEngine_;
+void GLI_PC_fn_vPackVertexColoursIdx(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stThis, short sCount, short *psIdx);       /* 0x0042D520 */
+void GLI_PC_fn_vPackVertexColoursAll(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stThis, short sCount);                     /* 0x0042D680 */
+void GLI_PC_fn_vPackVertexColoursIdxRaw(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stThis, short sCount, short *psIdx);    /* 0x0042D7D0 */
+void GLI_PC_fn_vPackVertexColoursAllRaw(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stThis, short sCount);                  /* 0x0042D940 */
 
 #endif

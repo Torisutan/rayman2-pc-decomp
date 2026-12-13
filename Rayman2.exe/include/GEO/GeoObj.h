@@ -193,6 +193,6 @@ GEO_vComputeObjectListOfParallelBox
 struct GLD_tdstViewportAttributes_;
 extern CPA_EXPORT void GEO_vTurnLookAt ( GEO_tdstGeometricObject *p_stObj,
                                          struct GLD_tdstViewportAttributes_ *hVpt,
-                                         POS_tdstCompletePosition * p_stCurrentMatrix) ;
+                                         struct POS_stCompletePosition * p_stCurrentMatrix) ;
 
 ACP_tdxBool GEO_bIsLookAt (GEO_tdstGeometricObject *p_stObj) ;             /* 0x41dac0 */

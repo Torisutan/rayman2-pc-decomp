@@ -1656,7 +1656,7 @@
 "name": "fn_vTreatDynamicHierarchy",
 "src": "src/GAM/GameEng.c",
 "len": 585,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040AA10",
@@ -7410,14 +7410,14 @@
 "name": "GLI_PC_fn_vBlendLightColorRGBA",
 "src": "src/GLI/pc_light_pipeline.c",
 "len": 101,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00427AA0",
 "name": "GLI_PC_fn_vBlendLightColorRGB",
 "src": "src/GLI/pc_light_pipeline.c",
 "len": 75,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00427AF0",
@@ -7759,7 +7759,7 @@
 "addr": "0x0042B480",
 "name": "GLI_PC_fn_vBlendScanlineRGB",
 "src": "src/GLI/DevVpt.c",
-"len": 548,
+"len": 546,
 "verdict": "MISMATCH"
 },
 {
@@ -7851,7 +7851,7 @@
 "name": "GLI_PC_ulVerifyTextureIsReallyAlpha",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 42,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042C280",
@@ -15292,7 +15292,7 @@
 "name": "SND_fn_vProduitVectorSnd",
 "src": "src/SND/sndvect.c",
 "len": 117,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045B430",
@@ -15606,7 +15606,7 @@
 "addr": "0x0045C210",
 "name": "HIE_fn_vSendStaticWorldToViewport",
 "src": "src/HIE/HieDraw.c",
-"len": 313,
+"len": 328,
 "verdict": "MISMATCH"
 },
 {
@@ -15627,7 +15627,7 @@
 "addr": "0x0045C850",
 "name": "HIE_fn_hFindAllMirrorsInHierarchy",
 "src": "src/HIE/HieDraw.c",
-"len": 338,
+"len": 333,
 "verdict": "MISMATCH"
 },
 {
@@ -15985,7 +15985,7 @@
 "name": "GLI_PC_fn_szStristr",
 "src": "src/GLI/ui_reset_redraw.c",
 "len": 92,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045FBF0",

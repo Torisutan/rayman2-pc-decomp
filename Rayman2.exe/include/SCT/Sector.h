@@ -124,10 +124,10 @@ void __cdecl SECT_fn_vIsolateCharListNode(void *_hNode);                        
 void __cdecl SECT_fn_vAddTailDNMLightsListNode(HIE_tdstSuperObject *, SECT_tdxHandleOfElementLstDNMLights);   /* 0x44c210 */
 
 /* 0x0044B410 */
-struct POS_tdstCompletePosition_;
+struct POS_stCompletePosition;
 struct MTH3D_tdstVector_;
-void __cdecl SCT_fn_vGetSymMatrixOfCameraInMirror(struct POS_tdstCompletePosition_ *_p_stSourceMatrix,
-                                            struct POS_tdstCompletePosition_ *_p_stMirrorMatrix,
+void __cdecl SCT_fn_vGetSymMatrixOfCameraInMirror(struct POS_stCompletePosition *_p_stSourceMatrix,
+                                            struct POS_stCompletePosition *_p_stMirrorMatrix,
                                             struct MTH3D_tdstVector_         *_p_stReflectedPoint,
                                             struct MTH3D_tdstVector_         *_p_stPlaneNormal,
                                             struct MTH3D_tdstVector_         *_p_stPlanePoint);

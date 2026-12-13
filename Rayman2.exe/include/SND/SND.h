@@ -193,6 +193,13 @@ void __cdecl SND_pc_fn_vLoadRecordProcs(HMODULE hModule);      /* 0x00456700 */
 void __cdecl SND_pc_fn_vLoadMidiCdProcs(HMODULE hModule);      /* 0x004568C0 */
 void __cdecl SND_pc_fn_vLoadDbgProcs(HMODULE hModule);         /* 0x00457040 */
 void __cdecl SND_pc_fn_vLoadCanFreeDataADPCM(HMODULE hModule); /* 0x00457470 */
+
+extern HMODULE SND_pc_hModuleSxd;      /* 0x004B88D8 */
+extern HMODULE SND_pc_hModuleCd;       /* 0x004B88DC */
+extern HMODULE SND_pc_hModuleMpeg;     /* 0x004B88E0 */
+extern HMODULE SND_pc_hModuleDbg;      /* 0x004B88E4 */
+extern HMODULE SND_pc_hModuleAdpcm;    /* 0x004B88E8 */
+extern HMODULE SND_pc_hModuleRecord;   /* 0x004B88EC */
 #endif
 void __cdecl SND_pc_fn_vLoadSxdDistances(RollOffParam *p_stRollOff);   /* 0x00458B60 */
 void __cdecl SND_pc_fn_vLoadDriversFromIni(long *plAppInfo);   /* 0x00458CB0 */
