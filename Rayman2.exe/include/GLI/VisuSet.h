@@ -20,6 +20,9 @@ extern CPA_EXPORT void   GLI_vGetVisualSetLOD ( void *p_stVisualSet, long lNumbe
 /* 0x0042AF60 */
 extern CPA_EXPORT long   GLI_lGetVisualSetNumbertOfLOD ( GEO_tdxHandleToVisualSet p_stVisualSet );
 
+/* 0x0042B2B0 */
+extern CPA_EXPORT ACP_tdxHandleToRadiosity GLI_hGetRLI ( GEO_tdxHandleToVisualSet hVisualSet, unsigned char ucIndex ) ;
+
 /* 0x0042B2D0 */
 extern CPA_EXPORT ACP_tdxHandleToRadiosity GLI_hComputeBlendRLI (GEO_tdxHandleToVisualSet hVisualSet, unsigned char ucIndex1, unsigned char ucIndex2, void *xNumISILOD,MTH_tdxReal xPercent) ;
 

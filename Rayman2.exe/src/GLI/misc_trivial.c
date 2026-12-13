@@ -682,12 +682,9 @@ long GLI_lGetVisualSetNumbertOfLOD(GEO_tdxHandleToVisualSet hVisualSet)
 }
 
 /* 0x0042b2b0 */
-ACP_tdxHandleToRadiosity __cdecl GLI_hGetRLI(void *p, unsigned int idx)
+ACP_tdxHandleToRadiosity GLI_hGetRLI ( GEO_tdxHandleToVisualSet hVisualSet, unsigned char ucIndex )
 {
-    GEO_tdstVisualSet *hVisualSet = p;
-    int iIdx = (int)(idx & 0xff);
-    int iCount = hVisualSet->lNumberOfRLI;
-    if (iIdx < iCount)
-        return hVisualSet->d_hRLI[iIdx];
+    if (ucIndex < hVisualSet->lNumberOfRLI)
+        return hVisualSet->d_hRLI[ucIndex];
     return NULL;
 }

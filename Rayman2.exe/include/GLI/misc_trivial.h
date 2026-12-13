@@ -7,12 +7,9 @@ struct ISI_tdstColor_;
 
 void          __cdecl GLI_PC_fn_vBeginScene(unsigned short hDevice); /* 0x420b00 */
 void          __cdecl GLI_PC_fn_vEndScene(unsigned short hDevice);   /* 0x420b10 */
-int           __cdecl GLI_fn_cWindowedModeIsOptimized(void);   /* 0x422020 */
-void          __cdecl GLI_fn_vOptimizedWindowedMode(void);     /* 0x422030 */
-void          __cdecl GLI_fn_vNonOptimizedWindowedMode(void);  /* 0x422040 */
+/* 0x00422020 */
 void          __cdecl GLI_PC_fn_vLoadColorsRLID(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals,
                                                 struct ISI_tdstColor_ *d_stColor, long lIndex, long lCount); /* 0x00428DA0 */
-void          __cdecl GLI_vSetLensFlareRef(void *p_vRef);      /* 0x00428DD0 */
 
 void          __cdecl GLI_PC_fn_vSetTexArchiveFileName(const char *name);          /* 0x004a05c0 */
 
@@ -26,13 +23,9 @@ void GLI_fnv_SetDriverName( char *);     /* 0x00421EB0 */
 void GLI_fnv_SetDeviceName( char *);     /* 0x00421EE0 */
 void GLI_fnv_SetModeByString( char *);   /* 0x00421F10 */
 void          __cdecl GLI_xClearViewingList(void);                     /* 0x00504848 */
-void          __cdecl GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt); /* 0x00504870 */
-void          __cdecl GLI_ClearZBufferRegion(long lXStart,long lXEnd,long lYStart,long lYEnd); /* 0x0050485c */
+#include "GLI/send.h"
+#include "GLI/ZBuffer.h"
 void          __cdecl GLI_PC_fn_vSetAMirrorIsDetected(int bDetected); /* 0x00422000 */
-char          __cdecl GLI_cRegisterLensFlare(void *p_vRef);    /* 0x00428DE0 */
-void          __cdecl GLI_vUnregisterLensFlare(void *p_vRef);  /* 0x00428E60 */
-
-void *__cdecl GLI_hGetRLI(void *p, unsigned int idx);   /* 0x0042B2B0 */
 
 #include "GLI/GLI_Defn.h"
 struct GLD_tdstViewportAttributes_;

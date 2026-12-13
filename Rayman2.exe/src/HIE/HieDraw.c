@@ -5,6 +5,7 @@
 #include "GEO/GEO_types.h"
 #include "GLI/light.h"
 #include "GLI/misc_trivial.h"
+#include "GLI/sprite.h"
 #include "GLI/watrplan.h"
 #include "GLI/Object.h"
 #include "HIE/HIE_globals.h"
@@ -621,7 +622,7 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
             GLI_vSetGlobalAlpha(fGlobalAlphaTemp); return;
         }
         if (HIE_g_ucRenderMode == 1) {
-            hRLI = GLI_hGetRLI(hVS, (int)HIE_g_ucShadowIdx);
+            hRLI = GLI_hGetRLI(hVS, HIE_g_ucShadowIdx);
             GLI_lSendVisualSetToViewportWithRLI2(_hVpt, hVS, &stCenter, _lDrawMask, hRLI);
             GLI_vSetGlobalAlpha(fGlobalAlphaTemp); return;
         }
