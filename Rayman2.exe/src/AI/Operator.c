@@ -1,4 +1,5 @@
 #include "AI/AI_types.h"
+#include "AI/ProtOper.h"
 #include "AI/EnumType.h"
 #include "GAM/GAM_types.h"
 #include "AI/AI_Struc.h"
@@ -293,35 +294,35 @@ void __cdecl fn_vOperatorGetDsgVar(unsigned char ucVarId, unsigned char ucIndex,
 }
 
 /* 0x00481CE0 */
-tdstNodeInterpret *__cdecl fn_p_stDotOperator(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+tdstNodeInterpret *fn_p_stDotOperator(HIE_tdxHandleToSuperObject p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
 
-    HIE_tdstSuperObject *hSuperObjPerso;
-    long                 eTypeInterpret;
-    unsigned char        ucIndex = 0;
+	HIE_tdxHandleToSuperObject hSuperObjPerso;
+	tdeTypeInterpret eTypeInterpret;
+	unsigned char ucIndex=0;
 
-    p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree, &hSuperObjPerso);
+    p_stTree=fn_p_stOperatorGetPerso(p_SuperObjPerso,p_stTree,&hSuperObjPerso);
 
-    eTypeInterpret = p_stTree->eType;
+	eTypeInterpret = M_GetTypeInterpret(p_stTree);
 
-    if (eTypeInterpret == 0x0b)
+    if (eTypeInterpret==E_ti_DsgVarRef)
     {
-        unsigned char ucVarId = (unsigned char)M_ucVarIdInterpret(p_stTree);
-        p_stTree++;
-        fn_vOperatorGetDsgVar(ucVarId, ucIndex, hSuperObjPerso, (AI_tdstGetSetParam *)p_lValue);
+       unsigned char ucVarId = (unsigned char) M_ucVarIdInterpret(p_stTree);
+			 p_stTree ++;
+       fn_vOperatorGetDsgVar(ucVarId,ucIndex,hSuperObjPerso,p_stValue);
     }
-    else if (eTypeInterpret == 0x09)
+	else if (eTypeInterpret==E_ti_Field)
     {
-        tdeFieldId eFieldId = M_eFieldIdInterpret(p_stTree);
-        p_stTree++;
-        fn_vOperatorGetField(eFieldId, hSuperObjPerso, (AI_tdstGetSetParam *)p_lValue);
-    }
-    else if ((eTypeInterpret == 0x02) && (p_stTree->uParam.lValue == eOperator_ModelCast))
-    {
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, (AI_tdstGetSetParam *)p_lValue);
-    }
-    return p_stTree;
+       enum tdeFieldId_ eFieldId = M_eFieldIdInterpret(p_stTree);
+			 p_stTree ++;
+       fn_vOperatorGetField(eFieldId,hSuperObjPerso,p_stValue);
+	}
+	else if ( (eTypeInterpret==E_ti_Operator) && (M_eOperatorIdInterpret(p_stTree)==eOperator_ModelCast) )
+	{
+
+		p_stTree=fn_p_stEvalTree(p_SuperObjPerso,p_stTree,p_stValue);
+	}
+    return(p_stTree);
 }
 
 /* 0x00481D70 */

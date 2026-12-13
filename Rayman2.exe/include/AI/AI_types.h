@@ -239,31 +239,6 @@ tdstNodeInterpret *__cdecl fn_p_stEvalMacro(
 tdstNodeInterpret *__cdecl fn_p_stSkipThenElseParameter(
     tdstNodeInterpret *p_stTree, tdstNodeInterpret *p_stTreeInit);
 
-/* 0x00481DA0 */
-tdstNodeInterpret *__cdecl fn_p_stVectorDotOperator(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-/* 0x00481A60 */
-tdstNodeInterpret *__cdecl fn_p_stVectorOperator(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-/* 0x00481880 */
-tdstNodeInterpret *__cdecl fn_p_stScalarOperator(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-/* 0x00481CE0 */
-tdstNodeInterpret *__cdecl fn_p_stDotOperator(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-/* 0x004825E0 */
-tdstNodeInterpret *__cdecl fn_p_stUltraOperator(
-    HIE_tdstSuperObject *hCurrentSuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-/* 0x00482620 */
-tdstNodeInterpret *__cdecl fn_p_stModelCastOperator(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-/* 0x00481C50 */
-tdstNodeInterpret *__cdecl fn_p_stArrayOperator(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-/* 0x00481DF0 */
-tdstNodeInterpret *__cdecl fn_p_stAffectOperator(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-
 /* 0x0047B7D0 */
 tdstNodeInterpret *__cdecl fn_p_stGetPersoAbsolutePosition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);

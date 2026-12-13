@@ -1,6 +1,9 @@
 #if !defined(__CONV_CST_H__)
 #define __CONV_CST_H__
 
+#define ULTRA_ABLE 1
+#define NOT_ULTRA_ABLE 0
+
 #define STRING1_TO_CHAR(str1) ((char) (*((char *)str1)))
 
 #if !defined(U64) && !defined(NITRO)

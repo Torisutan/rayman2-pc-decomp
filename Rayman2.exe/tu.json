@@ -892,6 +892,21 @@
    "toolchain": "vc5sp3"
   },
   {
+   "src": "src/AI/ConvKey.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
+   "src": "src/AI/ConvCond.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
+   "src": "src/AI/ConvOper.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
    "src": "src/AI/ConvAct.c",
    "flags": [],
    "toolchain": "vc5sp3"

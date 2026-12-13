@@ -15698,7 +15698,7 @@
 "name": "HIE_bIntersectSegmentWithFirstSuperObject",
 "src": "src/HIE/HiePick.c",
 "len": 428,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0045D8F0",
@@ -18526,7 +18526,7 @@
 "name": "fn_p_st_SPO_GetDrawFlag",
 "src": "src/AI/Function.c",
 "len": 106,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0047D710",
@@ -20435,28 +20435,28 @@
 {
 "addr": "0x00487D50",
 "name": "fn_p_fn_pGetKeyWordFunctionPtr",
-"src": "src/AI/Intell.c",
+"src": "src/AI/ConvKey.c",
 "len": 12,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00487D60",
 "name": "fn_ucGetConditionUltraOperator",
-"src": "src/AI/Intell.c",
+"src": "src/AI/ConvCond.c",
 "len": 12,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00487D70",
 "name": "fn_p_fn_pGetConditionFunctionPtr",
-"src": "src/AI/Intell.c",
+"src": "src/AI/ConvCond.c",
 "len": 12,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00487D80",
 "name": "fn_p_fn_pGetOperatorFunctionPtr",
-"src": "src/AI/Intell.c",
+"src": "src/AI/ConvOper.c",
 "len": 12,
 "verdict": "EXACT"
 },

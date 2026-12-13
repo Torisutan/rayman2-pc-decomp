@@ -1,6 +1,5 @@
 #include "AI/AI_types.h"
 #include "AI/ProtCond.h"
-#include "AI/ProtKey.h"
 #include "AI/AI_Erm.h"
 #include "GAM/GAM_types.h"
 #include "AI/AI_globals.h"
@@ -13,89 +12,6 @@
 #endif
 
 unsigned char g_ucAIModuleId = 0xFF;
-
-#define AI_M_OP(f)  ((AI_tdp_fn_p_stOperatorFunctionPtr)(f))
-static AI_tdp_fn_p_stKeyWordFunctionPtr a_pfnKeyWordTable[20] =
-{
-    fn_p_stIfKeyWord, fn_p_stIfKeyWord, fn_p_stIfKeyWord,
-    fn_p_stIfKeyWord, fn_p_stIfKeyWord, fn_p_stIfKeyWord,
-    fn_p_stIfDebug, fn_p_stIfNotU64,
-    fn_p_stThenKeyWord, fn_p_stElseKeyWord, fn_p_stEngineGotoKeyWord,
-    fn_p_stMeKeyWord, fn_p_stMainActorKeyWord, fn_p_stNobodyKeyWord,
-    fn_p_stNoSuperObjectKeyWord, fn_p_stNowhereKeyWord, fn_p_stEmptyTextKeyWord,
-    fn_p_stCapsNullKeyWord, fn_p_stNoGraphKeyWord, fn_p_stNoActionKeyWord
-};
-
-/* 0x004A6398 */
-static AI_tdp_fn_p_stOperatorFunctionPtr a_pfnOperatorTable[28] =
-{
-    AI_M_OP(fn_p_stScalarOperator), AI_M_OP(fn_p_stScalarOperator), AI_M_OP(fn_p_stScalarOperator),
-    AI_M_OP(fn_p_stScalarOperator), AI_M_OP(fn_p_stScalarOperator),
-    AI_M_OP(fn_p_stAffectOperator), AI_M_OP(fn_p_stAffectOperator), AI_M_OP(fn_p_stAffectOperator),
-    AI_M_OP(fn_p_stAffectOperator), AI_M_OP(fn_p_stAffectOperator), AI_M_OP(fn_p_stAffectOperator),
-    AI_M_OP(fn_p_stAffectOperator),
-    AI_M_OP(fn_p_stDotOperator),
-    AI_M_OP(fn_p_stVectorDotOperator), AI_M_OP(fn_p_stVectorDotOperator), AI_M_OP(fn_p_stVectorDotOperator),
-    AI_M_OP(fn_p_stVectorOperator), AI_M_OP(fn_p_stVectorOperator), AI_M_OP(fn_p_stVectorOperator),
-    AI_M_OP(fn_p_stVectorOperator), AI_M_OP(fn_p_stVectorOperator),
-    AI_M_OP(fn_p_stAffectOperator), AI_M_OP(fn_p_stAffectOperator), AI_M_OP(fn_p_stAffectOperator),
-    AI_M_OP(fn_p_stUltraOperator), AI_M_OP(fn_p_stModelCastOperator), AI_M_OP(fn_p_stArrayOperator),
-    AI_M_OP(fn_p_stAffectOperator)
-};
-
-#include "AI/EnumCond.h"
-typedef struct AI_tdstConditionEntry_
-{
-    AI_tdp_fn_p_stConditionFunctionPtr p_fn_pCondition;
-    unsigned char                      ucUltraOperator;
-} AI_tdstConditionEntry;
-#define AI_M_CD(f, u)  { (AI_tdp_fn_p_stConditionFunctionPtr)(f), (u) }
-#if defined(RAYMAN2_DREAMCAST_LEVELS)
-static AI_tdstConditionEntry a_stConditionTable[eNbCond + 1] =
-#else
-static AI_tdstConditionEntry a_stConditionTable[eNbCond] =
-#endif
-{
-      AI_M_CD(fn_p_stBooleanCondition, 0), AI_M_CD(fn_p_stBooleanCondition, 0), AI_M_CD(fn_p_stBooleanCondition, 0), AI_M_CD(fn_p_stBooleanCondition, 0),
-      AI_M_CD(fn_p_stComparisonCondition, 0), AI_M_CD(fn_p_stComparisonCondition, 0), AI_M_CD(fn_p_stComparisonCondition, 0), AI_M_CD(fn_p_stComparisonCondition, 0), AI_M_CD(fn_p_stComparisonCondition, 0), AI_M_CD(fn_p_stComparisonCondition, 0),
-      AI_M_CD(fn_p_stZDDCondition, 0), AI_M_CD(fn_p_stZDDCondition, 0), AI_M_CD(fn_p_stZDDCondition, 0), AI_M_CD(fn_p_stZDDCondition, 0), AI_M_CD(fn_p_stZDDCondition, 0),
-      AI_M_CD(fn_p_stZDECondition, 0), AI_M_CD(fn_p_stZDECondition, 0), AI_M_CD(fn_p_stZDECondition, 0), AI_M_CD(fn_p_stZDECondition, 0), AI_M_CD(fn_p_stZDECondition, 0), AI_M_CD(fn_p_stZDECondition, 0),
-      AI_M_CD(fn_p_stZDECondition, 0), AI_M_CD(fn_p_stZDECondition, 0), AI_M_CD(fn_p_stZDECondition, 0), AI_M_CD(fn_p_stZDECondition, 0), AI_M_CD(fn_p_stZDECondition, 0), AI_M_CD(fn_p_stZDECondition, 0),
-      AI_M_CD(fn_p_stReportOnSurfaceCondition, 1), AI_M_CD(fn_p_stReportOnSurfaceCondition, 1), AI_M_CD(fn_p_stReportOnSurfaceCondition, 1), AI_M_CD(fn_p_stReportOnSurfaceCondition, 1), AI_M_CD(fn_p_stReportOnSurfaceCondition, 1), AI_M_CD(fn_p_stReportOnSurfaceCondition, 1),
-      AI_M_CD(fn_p_stReportThisPerso, 1),
-      AI_M_CD(fn_p_stReportOnZDMSurfaceCondition, 1), AI_M_CD(fn_p_stReportOnZDMSurfaceCondition, 1), AI_M_CD(fn_p_stReportOnZDMSurfaceCondition, 1), AI_M_CD(fn_p_stReportOnZDMSurfaceCondition, 1),
-      AI_M_CD(fn_p_stListCondition, 0), AI_M_CD(fn_p_stListCondition, 0), AI_M_CD(fn_p_stListCondition, 0), AI_M_CD(fn_p_stListCondition, 0),
-      AI_M_CD(fn_p_st_UserEvent_IsSet, 0), AI_M_CD(fn_p_st_UserEvent_IsSet, 0),
-      AI_M_CD(fn_p_stButtonCondition, 0), AI_M_CD(fn_p_stButtonCondition, 0), AI_M_CD(fn_p_stButtonCondition, 0), AI_M_CD(fn_p_stButtonCondition, 0),
-      AI_M_CD(fn_p_stTimeCondition, 0),
-      AI_M_CD(fn_p_stValidityCondition, 0), AI_M_CD(fn_p_stValidityCondition, 0), AI_M_CD(fn_p_stValidityCondition, 0), AI_M_CD(fn_p_stValidityCondition, 0), AI_M_CD(fn_p_stValidityCondition, 0),
-      AI_M_CD(fn_p_stSectorCondition, 1), AI_M_CD(fn_p_st_ActivationCondition, 1), AI_M_CD(fn_p_st_HandledCondition, 0), AI_M_CD(fn_p_stAlw_IsMine, 1),
-      AI_M_CD(fn_p_stLightCondition, 1), AI_M_CD(fn_p_stLightCondition, 1), AI_M_CD(fn_p_stLightCondition, 1),
-      AI_M_CD(fn_p_stZDMCollideWithObstacle, 0), AI_M_CD(fn_p_stZDMCollideWithObstacle, 0), AI_M_CD(fn_p_stZDMCollideWithObstacle, 0), AI_M_CD(fn_p_stZDMCollideWithObstacle, 0),
-      AI_M_CD(fn_p_stMiscCondition, 0), AI_M_CD(fn_p_stMiscCondition, 0), AI_M_CD(fn_p_stMiscCondition, 0), AI_M_CD(fn_p_stMiscCondition, 0), AI_M_CD(fn_p_stMiscCondition, 0),
-      AI_M_CD(fn_p_stCheckAnimEnd, 1),
-      AI_M_CD(fn_p_stMiscCondition, 0), AI_M_CD(fn_p_stMiscCondition, 0), AI_M_CD(fn_p_stMiscCondition, 0),
-      AI_M_CD(fn_p_stCollisionWP, 0), AI_M_CD(fn_p_stCustomBitsCond, 1), AI_M_CD(fn_p_stIsPersoActive, 0), AI_M_CD(fn_p_stCheckAnimEnd, 1), AI_M_CD(fn_p_stCustomBitsCond, 1),
-      AI_M_CD(fn_p_stMechanicOption, 1), AI_M_CD(fn_p_stMechanicOption, 1), AI_M_CD(fn_p_stMechanicOption, 1), AI_M_CD(fn_p_stMechanicOption, 1), AI_M_CD(fn_p_stMechanicOption, 1), AI_M_CD(fn_p_stMechanicOption, 1),
-      AI_M_CD(fn_p_stMechanicOption, 1), AI_M_CD(fn_p_stMechanicOption, 1), AI_M_CD(fn_p_stMechanicOption, 1), AI_M_CD(fn_p_stMechanicOption, 1), AI_M_CD(fn_p_stMechanicOption, 1), AI_M_CD(fn_p_stMechanicOption, 1),
-      AI_M_CD(fn_p_stMechanicOption, 1), AI_M_CD(fn_p_stMechanicOption, 1), AI_M_CD(fn_p_stMechanicOption, 1), AI_M_CD(fn_p_stMechanicOption, 1), AI_M_CD(fn_p_stMechanicOption, 1), AI_M_CD(fn_p_stMechanicOption, 1),
-      AI_M_CD(fn_p_stMechanicOption, 1), AI_M_CD(fn_p_stMechanicOption, 1), AI_M_CD(fn_p_stMechanicOption, 1), AI_M_CD(fn_p_stMechanicOption, 1), AI_M_CD(fn_p_stMechanicOption, 1), AI_M_CD(fn_p_stMechanicOption, 1),
-      AI_M_CD(fn_p_stNullVector, 0), AI_M_CD(fn_p_stHierarchySon, 1), AI_M_CD(fn_p_stIsMorphing, 1), AI_M_CD(fn_p_stCheckAnimEnd, 1),
-      AI_M_CD(fn_p_stCheckCapabilities, 1), AI_M_CD(fn_p_stCheckCapabilities, 1), AI_M_CD(fn_p_stCheckCapabilities, 1), AI_M_CD(fn_p_stCheckCapabilities, 1), AI_M_CD(fn_p_stCheckCapabilities, 1), AI_M_CD(fn_p_stCheckCapabilities, 1),
-      AI_M_CD(fn_p_stMagnetActivated, 1),
-      AI_M_CD(fn_p_stIsCollisionFlag, 1), AI_M_CD(fn_p_stIsCollisionFlag, 1), AI_M_CD(fn_p_stIsCollisionFlag, 1), AI_M_CD(fn_p_stIsCollisionFlag, 1), AI_M_CD(fn_p_stIsCollisionFlag, 1),
-      AI_M_CD(fn_p_stIsOf, 1), AI_M_CD(fn_p_stIsOf, 1),
-      AI_M_CD(fn_p_stAJoypadIsConnected, 1), AI_M_CD(fn_p_stAKeyJustPressed, 0), AI_M_CD(fn_p_stAButtonPadJustPressed, 0),
-      AI_M_CD(fn_p_stDemoCondition, 1), AI_M_CD(fn_p_stIsInStereoMode, 0), AI_M_CD(fn_p_stIsMusicPlaying, 0), AI_M_CD(fn_p_stIsIsShapnessMax, 0),
-      AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1),
-      AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1),
-      AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1),
-      AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1)
-#if defined(RAYMAN2_DREAMCAST_LEVELS)
-    , AI_M_CD(fn_p_stDummyCondition, 0)
-#endif
-};
-typedef char AI_PC_ac_CheckNbCond[(eNbCond == 149) ? 1 : -1];
 
 #include "AI/Action.h"
 
@@ -907,22 +823,4 @@ void __cdecl fn_vComputeScheduleInterrupt(AI_tdstIntelligence *p_stIntelligence)
 
         fn_vUnuseAllRulesFromSchedule(p_stIntelligence);
     }
-}
-
-AI_tdp_fn_p_stKeyWordFunctionPtr __cdecl fn_p_fn_pGetKeyWordFunctionPtr(enum tdeKeyWordId_ eKeyWordId)
-{
-    return a_pfnKeyWordTable[eKeyWordId];
-}
-/* 0x00487D60 */
-unsigned char __cdecl fn_ucGetConditionUltraOperator(enum tdeCondId_ eCondId)
-{
-    return a_stConditionTable[eCondId].ucUltraOperator;
-}
-AI_tdp_fn_p_stConditionFunctionPtr __cdecl fn_p_fn_pGetConditionFunctionPtr(enum tdeCondId_ eCondId)
-{
-    return a_stConditionTable[eCondId].p_fn_pCondition;
-}
-AI_tdp_fn_p_stOperatorFunctionPtr __cdecl fn_p_fn_pGetOperatorFunctionPtr(enum tdeOperatorId_ eOperatorId)
-{
-    return a_pfnOperatorTable[eOperatorId];
 }
