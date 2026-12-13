@@ -9531,7 +9531,7 @@
 "name": "MEC_fn_bCollision",
 "src": "src/MEC/MECCol.c",
 "len": 1451,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0043F470",
@@ -9559,7 +9559,7 @@
 "name": "MEC_fn_vComputeAdjustVector",
 "src": "src/MEC/MECCol.c",
 "len": 1247,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0043FF20",
@@ -16832,7 +16832,7 @@
 "name": "fn_p_stCustomBitsProc",
 "src": "src/AI/Procedur.c",
 "len": 192,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00469960",
@@ -17167,7 +17167,7 @@
 "addr": "0x00470000",
 "name": "fn_p_stMiscProtectProcedure",
 "src": "src/AI/Procedur.c",
-"len": 563,
+"len": 565,
 "verdict": "MISMATCH"
 },
 {
@@ -17224,7 +17224,7 @@
 "name": "fn_p_stCode4ChangeCaractere",
 "src": "src/AI/Procedur.c",
 "len": 260,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00470770",
@@ -17847,7 +17847,7 @@
 "name": "fn_hGetClosestPersoInSector",
 "src": "src/AI/FuncRay2.c",
 "len": 803,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00476630",
@@ -17952,7 +17952,7 @@
 "name": "fn_p_stVectorOperations",
 "src": "src/AI/FuncRay2.c",
 "len": 383,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00478180",
@@ -18001,7 +18001,7 @@
 "name": "fn_p_stDotProduct",
 "src": "src/AI/FuncRay2.c",
 "len": 100,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00478560",
@@ -18301,14 +18301,14 @@
 "addr": "0x0047B170",
 "name": "fn_p_stComputeXor",
 "src": "src/AI/Function.c",
-"len": 516,
+"len": 520,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0047B340",
 "name": "AI_PC_fn_p_stComputeNotU",
 "src": "src/AI/Function.c",
-"len": 347,
+"len": 349,
 "verdict": "MISMATCH"
 },
 {
@@ -18575,7 +18575,7 @@
 "name": "CAM_fn_vChangeARealParameter",
 "src": "src/AI/CAM_Proc.c",
 "len": 141,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0047DC70",
@@ -19527,7 +19527,7 @@
 "name": "fn_p_stScalarOperator",
 "src": "src/AI/Operator.c",
 "len": 472,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00481A60",
@@ -20812,8 +20812,8 @@
 },
 {
 "addr": "0x004894D0",
-"name": "AI_fn_p_stCameraCondition",
-"src": "src/AI/Cond.c",
+"name": "CAM_fn_p_stIs",
+"src": "src/AI/CAM_Cond.c",
 "len": 736,
 "verdict": "EXACT"
 },
@@ -20843,7 +20843,7 @@
 "name": "fn_p_stBooleanCondition",
 "src": "src/AI/Cond.c",
 "len": 320,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00489C80",
@@ -21036,35 +21036,35 @@
 },
 {
 "addr": "0x0048BA50",
-"name": "AI_fn_p_stIsOfFamilyOrModel",
+"name": "fn_p_stIsOf",
 "src": "src/AI/Cond.c",
 "len": 188,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048BB10",
-"name": "AI_fn_p_stIsJoypadConnected",
+"name": "fn_p_stAJoypadIsConnected",
 "src": "src/AI/Cond.c",
 "len": 21,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048BB30",
-"name": "AI_fn_p_stIsKeyJustPressed",
+"name": "fn_p_stAKeyJustPressed",
 "src": "src/AI/Cond.c",
 "len": 21,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048BB50",
-"name": "AI_fn_p_stIsButtonPadJustPressed",
+"name": "fn_p_stAButtonPadJustPressed",
 "src": "src/AI/Cond.c",
 "len": 21,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048BB70",
-"name": "AI_fn_p_stIsInDemoMode",
+"name": "fn_p_stDemoCondition",
 "src": "src/AI/Cond.c",
 "len": 18,
 "verdict": "EXACT"
@@ -21085,7 +21085,7 @@
 },
 {
 "addr": "0x0048BBB0",
-"name": "AI_fn_p_stIsSharpnessMax",
+"name": "fn_p_stIsIsShapnessMax",
 "src": "src/AI/Cond.c",
 "len": 15,
 "verdict": "EXACT"

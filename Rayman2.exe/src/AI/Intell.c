@@ -1,4 +1,6 @@
 #include "AI/AI_types.h"
+#include "AI/ProtCond.h"
+#include "AI/ProtKey.h"
 #include "AI/AI_Erm.h"
 #include "GAM/GAM_types.h"
 #include "AI/AI_globals.h"
@@ -82,13 +84,13 @@ static AI_tdstConditionEntry a_stConditionTable[eNbCond] =
       AI_M_CD(fn_p_stCheckCapabilities, 1), AI_M_CD(fn_p_stCheckCapabilities, 1), AI_M_CD(fn_p_stCheckCapabilities, 1), AI_M_CD(fn_p_stCheckCapabilities, 1), AI_M_CD(fn_p_stCheckCapabilities, 1), AI_M_CD(fn_p_stCheckCapabilities, 1),
       AI_M_CD(fn_p_stMagnetActivated, 1),
       AI_M_CD(fn_p_stIsCollisionFlag, 1), AI_M_CD(fn_p_stIsCollisionFlag, 1), AI_M_CD(fn_p_stIsCollisionFlag, 1), AI_M_CD(fn_p_stIsCollisionFlag, 1), AI_M_CD(fn_p_stIsCollisionFlag, 1),
-      AI_M_CD(AI_fn_p_stIsOfFamilyOrModel, 1), AI_M_CD(AI_fn_p_stIsOfFamilyOrModel, 1),
-      AI_M_CD(AI_fn_p_stIsJoypadConnected, 1), AI_M_CD(AI_fn_p_stIsKeyJustPressed, 0), AI_M_CD(AI_fn_p_stIsButtonPadJustPressed, 0),
-      AI_M_CD(AI_fn_p_stIsInDemoMode, 1), AI_M_CD(fn_p_stIsInStereoMode, 0), AI_M_CD(fn_p_stIsMusicPlaying, 0), AI_M_CD(AI_fn_p_stIsSharpnessMax, 0),
-      AI_M_CD(AI_fn_p_stCameraCondition, 1), AI_M_CD(AI_fn_p_stCameraCondition, 1), AI_M_CD(AI_fn_p_stCameraCondition, 1), AI_M_CD(AI_fn_p_stCameraCondition, 1), AI_M_CD(AI_fn_p_stCameraCondition, 1), AI_M_CD(AI_fn_p_stCameraCondition, 1),
-      AI_M_CD(AI_fn_p_stCameraCondition, 1), AI_M_CD(AI_fn_p_stCameraCondition, 1), AI_M_CD(AI_fn_p_stCameraCondition, 1), AI_M_CD(AI_fn_p_stCameraCondition, 1), AI_M_CD(AI_fn_p_stCameraCondition, 1), AI_M_CD(AI_fn_p_stCameraCondition, 1),
-      AI_M_CD(AI_fn_p_stCameraCondition, 1), AI_M_CD(AI_fn_p_stCameraCondition, 1), AI_M_CD(AI_fn_p_stCameraCondition, 1), AI_M_CD(AI_fn_p_stCameraCondition, 1), AI_M_CD(AI_fn_p_stCameraCondition, 1), AI_M_CD(AI_fn_p_stCameraCondition, 1),
-      AI_M_CD(AI_fn_p_stCameraCondition, 1), AI_M_CD(AI_fn_p_stCameraCondition, 1), AI_M_CD(AI_fn_p_stCameraCondition, 1)
+      AI_M_CD(fn_p_stIsOf, 1), AI_M_CD(fn_p_stIsOf, 1),
+      AI_M_CD(fn_p_stAJoypadIsConnected, 1), AI_M_CD(fn_p_stAKeyJustPressed, 0), AI_M_CD(fn_p_stAButtonPadJustPressed, 0),
+      AI_M_CD(fn_p_stDemoCondition, 1), AI_M_CD(fn_p_stIsInStereoMode, 0), AI_M_CD(fn_p_stIsMusicPlaying, 0), AI_M_CD(fn_p_stIsIsShapnessMax, 0),
+      AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1),
+      AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1),
+      AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1),
+      AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1), AI_M_CD(CAM_fn_p_stIs, 1)
 #if defined(RAYMAN2_DREAMCAST_LEVELS)
     , AI_M_CD(fn_p_stDummyCondition, 0)
 #endif

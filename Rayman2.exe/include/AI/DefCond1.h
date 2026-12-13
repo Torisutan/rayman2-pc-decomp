@@ -87,5 +87,5 @@
 #if defined(U64) || defined(NITRO)
    M_DEFINE_CONDITION(eCond_IsShapnessMax							,"VID_IsShapnessMax"			,"VID_IsShapnessMax"			,"Cond_IsShapnessMax"		,fn_p_stIsIsShapnessMax,			  USE_NO_PARAM,  NOT_ULTRA_ABLE)
 #else
-   M_DEFINE_CONDITION(eCond_IsShapnessMax							,"VID_IsShapnessMax"			,"VID_IsShapnessMax"			,"Cond_IsShapnessMax"		,fn_p_stDummyCondition,				  USE_NO_PARAM,  NOT_ULTRA_ABLE)
+   M_DEFINE_CONDITION(eCond_IsShapnessMax							,"VID_IsShapnessMax"			,"VID_IsShapnessMax"			,"Cond_IsShapnessMax"		,fn_p_stIsIsShapnessMax,			  USE_NO_PARAM,  NOT_ULTRA_ABLE) /* 0x0048BBB0 */
 #endif

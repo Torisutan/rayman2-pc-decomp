@@ -1,4 +1,5 @@
 #include "AI/AI_types.h"
+#include "AI/ProtCond.h"
 #include "AI/StrIntel.h"
 #include "AI/AI_Struc.h"
 #include "AI/EnumType.h"
@@ -1518,7 +1519,7 @@ tdstNodeInterpret *__cdecl fn_p_stIsCollisionFlag(
 #include "GAM/Actions/3dData.h"
 
 /* 0x0048BA50 */
-tdstNodeInterpret *__cdecl AI_fn_p_stIsOfFamilyOrModel(
+tdstNodeInterpret *__cdecl fn_p_stIsOf(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
     enum tdeCondId_      eCondId = M_eCondIdInterpret(p_stTree - 1);
@@ -1558,7 +1559,7 @@ tdstNodeInterpret *__cdecl AI_fn_p_stIsOfFamilyOrModel(
 #include "SND/sound3D.h"
 
 /* 0x0048BB10 */
-tdstNodeInterpret *__cdecl AI_fn_p_stIsJoypadConnected(
+tdstNodeInterpret *__cdecl fn_p_stAJoypadIsConnected(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
     (void)p_SuperObjPerso;
@@ -1567,7 +1568,7 @@ tdstNodeInterpret *__cdecl AI_fn_p_stIsJoypadConnected(
 }
 
 /* 0x0048BB30 */
-tdstNodeInterpret *__cdecl AI_fn_p_stIsKeyJustPressed(
+tdstNodeInterpret *__cdecl fn_p_stAKeyJustPressed(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
     (void)p_SuperObjPerso;
@@ -1576,7 +1577,7 @@ tdstNodeInterpret *__cdecl AI_fn_p_stIsKeyJustPressed(
 }
 
 /* 0x0048BB50 */
-tdstNodeInterpret *__cdecl AI_fn_p_stIsButtonPadJustPressed(
+tdstNodeInterpret *__cdecl fn_p_stAButtonPadJustPressed(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
     (void)p_SuperObjPerso;
@@ -1585,7 +1586,7 @@ tdstNodeInterpret *__cdecl AI_fn_p_stIsButtonPadJustPressed(
 }
 
 /* 0x0048BB70 */
-tdstNodeInterpret *__cdecl AI_fn_p_stIsInDemoMode(
+tdstNodeInterpret *__cdecl fn_p_stDemoCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
     (void)p_SuperObjPerso;
@@ -1612,7 +1613,7 @@ tdstNodeInterpret *__cdecl fn_p_stIsMusicPlaying(
 }
 
 /* 0x0048BBB0 */
-tdstNodeInterpret *__cdecl AI_fn_p_stIsSharpnessMax(
+tdstNodeInterpret *__cdecl fn_p_stIsIsShapnessMax(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
     (void)p_SuperObjPerso;
@@ -1639,130 +1640,6 @@ tdstNodeInterpret *__cdecl fn_p_stIsMorphing(
 }
 
 #include "MEC/dnmcame.h"
-
-tdstNodeInterpret *__cdecl AI_fn_p_stCameraCondition(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
-{
-
-    HIE_tdstSuperObject         *hCamera;
-    MS_tdxHandleToCineinfo       hCineInfo;
-    MS_tdxHandleToInternalCineinfo hIntCineInfo;
-    AI_tdstGetSetParam           stValue;
-    long                         lCurrentValue;
-    long                         lViewport;
-    enum tdeCondId_              eCondId = M_eCondIdInterpret(p_stTree - 1);
-
-    fn_vGetUltraOperatorPerso(
-        fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hCamera);
-
-    hCineInfo = ((struct tdstEngineObject_ *)(HIE_fn_hGetSuperObjectObject(hCamera)))->h_Cineinfo;
-
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-    lCurrentValue = stValue.uParam.lValue;
-
-    if (lCurrentValue == 1)
-    {
-        if (hCineInfo->ucVolIAFlags & C_VolIAFlags_CurrentAlreadyCopiedInWork)
-        {
-            hIntCineInfo = hCineInfo->hWork;
-        }
-        else
-        {
-            hIntCineInfo = hCineInfo->hCurrent;
-        }
-    }
-    else if (lCurrentValue == -1)
-    {
-        hIntCineInfo = hCineInfo->hInit;
-    }
-    else
-    {
-        if (hCineInfo->ucPerIAFlags & C_PerIAFlags_VisibilityCopied)
-        {
-            hIntCineInfo = hCineInfo->hVisibility;
-        }
-        else
-        {
-            hIntCineInfo = hCineInfo->hCurrent;
-        }
-    }
-
-    switch (eCondId)
-    {
-    case eCond_Cam_IsActive:
-        *p_lValue = (long)hIntCineInfo->bIsActive;
-        return p_stTree;
-    case eCond_Cam_IsViewportOwner:
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-        lViewport = stValue.uParam.lValue;
-        *p_lValue = (long)(lViewport == (long)hIntCineInfo->eTypeOfViewport);
-        return p_stTree;
-
-    case eCond_Cam_IsFlagNoDynamicTarget:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_NoDynamicTarget);
-        return p_stTree;
-    case eCond_Cam_IsFlagNoAverageMoveTgtPerso:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_NoAverageMoveTgtPerso);
-        return p_stTree;
-    case eCond_Cam_IsFlagNoParseCutAngle:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_NoParseCutAngle);
-        return p_stTree;
-    case eCond_Cam_IsFlagNoVisibility:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_NoVisibility);
-        return p_stTree;
-    case eCond_Cam_IsFlagNoVisibilityWithDynHie:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_NoVisibilityWithDynHie);
-        return p_stTree;
-    case eCond_Cam_IsFlagNoDynChangeTheta:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_NoDynChangeTheta);
-        return p_stTree;
-    case eCond_Cam_IsFlagNoShiftUntilPosReached:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_NoShiftUntilPosReached);
-        return p_stTree;
-    case eCond_Cam_IsFlagNoDynSpeed:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_NoDynSpeed);
-        return p_stTree;
-
-    case eCond_Cam_IsFlagNoLinearParsing:
-        *p_lValue = (long)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_NoLinearParsing);
-        return p_stTree;
-    case eCond_Cam_IsFlagNoLinearInertia:
-        *p_lValue = (long)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_NoLinearInertia);
-        return p_stTree;
-    case eCond_Cam_IsFlagNoAngularParsing:
-        *p_lValue = (long)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_NoAngularParsing);
-        return p_stTree;
-    case eCond_Cam_IsFlagNoAngularInertia:
-        *p_lValue = (long)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_NoAngularInertia);
-        return p_stTree;
-    case eCond_Cam_IsFlagNoTargetParsing:
-        *p_lValue = (long)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_NoTargetParsing);
-        return p_stTree;
-    case eCond_Cam_IsFlagNoTargetInertia:
-        *p_lValue = (long)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_NoTargetInertia);
-        return p_stTree;
-    case eCond_Cam_IsFlagNoObstacle:
-        *p_lValue = (long)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_NoObstacle);
-        return p_stTree;
-    case eCond_Cam_IsFlagFixedOrientation:
-        *p_lValue = (long)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_FixedOrientation);
-        return p_stTree;
-
-    case eCond_Cam_IsFlagForcedTarget:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_TargetIsAlreadyComputed);
-        return p_stTree;
-    case eCond_Cam_IsFlagForcedAxis:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_RefAxisIsAlreadyComputed);
-        return p_stTree;
-    case eCond_Cam_IsFlagForcedPosition:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_PositionIsAlreadyComputed);
-        return p_stTree;
-    default:
-        break;
-    }
-    M_AIFatalError(E_uwAIFatalNotValidCondition);
-    return p_stTree;
-}
 
 /* 0x004897B0 */
 ACP_tdxBool __cdecl fn_bTestTypeOfGameMaterial(GMT_tdxHandleToGameMaterial hGameMat,

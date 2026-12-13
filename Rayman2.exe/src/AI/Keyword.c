@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "AI/AI_types.h"
+#include "AI/ProtKey.h"
 #include "ERM/CpaError.h"
 #include "AI/AI_Erm.h"
 #include "AI/AIMacros.h"

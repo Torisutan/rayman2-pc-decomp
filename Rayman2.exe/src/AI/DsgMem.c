@@ -14,56 +14,20 @@
 
 #define M_TEST_TRUNCATED(p_stGetSetParam,expression,a,b) (void) fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam)
 
-unsigned char fn_ucGetDsgVarArray(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char fn_ucSetDsgVarArray(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
-
-unsigned char fn_ucGetDsgVarBoolean(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
-
 #define fn_ucGetDsgVar_128To127         fn_ucGetDsgVarBoolean
-
-unsigned char fn_ucGetDsgVarInteger(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
 #define fn_ucGetDsgVarPositiveInteger   fn_ucGetDsgVarInteger
-
-unsigned char fn_ucSetDsgVarBoolean(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
 #define fn_ucSetDsgVar_128To127         fn_ucSetDsgVarBoolean
 #define fn_ucSetDsgVar0To255            fn_ucSetDsgVarBoolean
-
-unsigned char fn_ucSetDsgVar_32768To32767(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
 #define fn_ucSetDsgVar0To65535          fn_ucSetDsgVar_32768To32767
-
-unsigned char fn_ucSetDsgVarInteger(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
 #define fn_ucSetDsgVarPositiveInteger   fn_ucSetDsgVarInteger
-
-unsigned char fn_ucSetDsgVarWayPoint(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
 #define fn_ucSetDsgVarAction            fn_ucSetDsgVarWayPoint
 #define fn_ucSetDsgVarText              fn_ucSetDsgVarWayPoint
 #define fn_ucSetDsgVarCaps              fn_ucSetDsgVarWayPoint
 #define fn_ucSetDsgVarGraph             fn_ucSetDsgVarWayPoint
-
-unsigned char fn_ucSetDsgVarComport(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
 #define fn_ucSetDsgVarGameMaterial      fn_ucSetDsgVarComport
-
-unsigned char fn_ucSetDsgVarPerso(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
 #define fn_ucSetDsgVarSuperObject       fn_ucSetDsgVarPerso
 
-unsigned char fn_ucGetDsgVar0To255(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char fn_ucGetDsgVar_32768To32767(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char fn_ucGetDsgVar0To65535(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char fn_ucGetDsgVarFloat(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char fn_ucGetDsgVarWayPoint(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char fn_ucGetDsgVarPerso(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char fn_ucGetDsgVarList(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char fn_ucGetDsgVarVector(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char fn_ucGetDsgVarComport(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char fn_ucGetDsgVarAction(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char fn_ucGetDsgVarText(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char fn_ucGetDsgVarGameMaterial(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char fn_ucGetDsgVarCaps(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char fn_ucGetDsgVarGraph(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char fn_ucGetDsgVarSuperObject(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char fn_ucSetDsgVarFloat(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char fn_ucSetDsgVarVector(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
-unsigned char fn_ucSetDsgVarList(void *pMyVarAddr,unsigned char ucIndex,AI_tdstGetSetParam *p_stGetSetParam);
+#include "AI/ProtVar.h"
 
 /* 0x004A4278 */
 tdstDsgVarTypeTableEntry a_stDsgVarTypeTable[eNbDsgVarType]=

@@ -922,6 +922,11 @@
    "toolchain": "vc5sp3"
   },
   {
+   "src": "src/AI/CAM_Cond.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
    "src": "src/AI/Cond.c",
    "flags": [],
    "toolchain": "vc5sp3"
