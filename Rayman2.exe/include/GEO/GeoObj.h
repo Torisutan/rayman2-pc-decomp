@@ -5,6 +5,8 @@
 #include "GEO/Element.h"
 #include "POS/POS_types.h"
 
+#include "HDL/HDL.h"
+
 #define C_IndexedTrianglesObject            0xC0DE0001
 
 #define C_lDuplicable                       1
@@ -190,9 +192,8 @@ GEO_vComputeObjectListOfParallelBox
 );
 
 /* 0x0041DAD0 */
-struct GLD_tdstViewportAttributes_;
 extern CPA_EXPORT void GEO_vTurnLookAt ( GEO_tdstGeometricObject *p_stObj,
-                                         struct GLD_tdstViewportAttributes_ *hVpt,
+                                         GLD_tdxHandleToViewportAttributes hVpt,
                                          struct POS_stCompletePosition * p_stCurrentMatrix) ;
 
 ACP_tdxBool GEO_bIsLookAt (GEO_tdstGeometricObject *p_stObj) ;             /* 0x41dac0 */

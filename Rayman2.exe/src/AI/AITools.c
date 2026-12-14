@@ -315,36 +315,3 @@ void fn_vConvertColorToParam(struct GEO_tdstColor_ *p_stColor,struct tdstGetSetP
 	M_GetSetParam_AlphaValue(p_stParam)	=(unsigned char) (100*p_stColor->xA);
 	M_GetSetParam_Type(p_stParam)=E_vt_Color;
 }
-
-/* 0x00487830 */
-void WP_fnv_WayPoint_GetVertex
-(
- WP_tdhWayPoint _hWayPoint,
- MTH3D_tdstVector*_pstVector
-)
-{
- WP_M_vWayPointGetVertex(_hWayPoint,_pstVector);
-}
-
-/* 0x00487850 */
-MTH_tdxReal WP_fnx_WayPoint_GetRadius
-(WP_tdhWayPoint _hWayPoint)
-{
- return WP_M_xWayPointGetRadius(_hWayPoint);
-}
-
-/* 0x00487860 */
-void WP_fnv_WayPoint_ComputeLocation( WP_tdhWayPoint _hWayPoint, MTH3D_tdstVector*_p_stVertex)
-{
-	MTH3D_tdstVector stWPVertex;
-	POS_tdxHandleToPosition hGlobalMatrix;
-
-	if (WP_M_hWayPointGetSuperObject(_hWayPoint))
-	{
-		WP_M_vWayPointGetVertex(_hWayPoint,&stWPVertex);
-		hGlobalMatrix = HIE_fn_hGetSuperObjectGlobalMatrix (WP_M_hWayPointGetSuperObject(_hWayPoint));
-		POS_fn_vMulMatrixVertex( _p_stVertex, HIE_fn_hGetSuperObjectGlobalMatrix (WP_M_hWayPointGetSuperObject(_hWayPoint)), &stWPVertex );
-	}
-	else
-		WP_M_vWayPointGetVertex(_hWayPoint,_p_stVertex);
-}

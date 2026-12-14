@@ -5,7 +5,7 @@
 #pragma once
 #endif
 
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 #include "RND/RND_Main.h"
 
 #if !defined(CPA_EXPORT)

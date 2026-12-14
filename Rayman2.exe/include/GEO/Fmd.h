@@ -1,7 +1,7 @@
 #pragma once
 
 #include "ACP/ACP_types.h"
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 #include "GMT/GMT_types.h"
 
 typedef MTH_tdxReal GLI_tdxUVValue ;

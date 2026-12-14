@@ -1,7 +1,7 @@
 #ifndef MATERPLANEH
 #define MATERPLANEH
 
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 
 #define GLI_C_l2DPlaneIsEnable 1
 #define GLI_C_lWaterPlaneHorizonIsNotInScreen 2

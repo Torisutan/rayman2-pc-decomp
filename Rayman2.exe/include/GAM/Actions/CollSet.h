@@ -2,7 +2,7 @@
 #define GAM_ACTIONS_COLLSET_H
 
 #include "acp_base.h"
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 #include "SPO/HieHand.h"
 #include "GAM/InitEnum.h"
 struct tdstEngineObject_;

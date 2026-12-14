@@ -66,27 +66,6 @@ unsigned long __cdecl GAM_PC_fn_ulGetEngineTrameNumber(void)
     return GAM_g_ulEngineTrameNumber;
 }
 
-/* 0x00421820 */
-void __cdecl GLI_vEndofGeometricLoad(void)
-{
-    if (SNA_PC_g_bSaveLoadFix == 0) {
-        GLI_PC_fn_vLoadTexGlobalsTail();
-        GLI_vComputeTextures();
-    } else {
-        GLI_PC_fn_vLoadTexGlobalsFull();
-    }
-    if (SNA_g_pGptContext != NULL) {
-        SNA_PC_vFreeGptTable(SNA_g_pGptContext);
-    }
-    SNA_g_pGptContext = NULL;
-}
-
-/* 0x00421860 */
-void __cdecl GLI_vSignalCurrentMemoryChannel(unsigned char CurrentChannel)
-{
-    GLI_PC_fn_vSetCurrentTextureMemoryChannel(CurrentChannel);
-}
-
 /* 0x00421e80 */
 void __cdecl GLI_fnv_SetDllName(const char *name)
 {
@@ -670,18 +649,4 @@ void GLI_vDrawIndexedSprite(struct GLD_tdstViewportAttributes_ *p_stVpt,
                                       p_stGlobals);
         p_stGlobals->lHierachDrawMask = (long)ulFlagsG;
     }
-}
-
-/* 0x0042af60 */
-long GLI_lGetVisualSetNumbertOfLOD(GEO_tdxHandleToVisualSet hVisualSet)
-{
-    return (long)hVisualSet->xNbLodDefinitions;
-}
-
-/* 0x0042b2b0 */
-ACP_tdxHandleToRadiosity GLI_hGetRLI ( GEO_tdxHandleToVisualSet hVisualSet, unsigned char ucIndex )
-{
-    if (ucIndex < hVisualSet->lNumberOfRLI)
-        return hVisualSet->d_hRLI[ucIndex];
-    return NULL;
 }

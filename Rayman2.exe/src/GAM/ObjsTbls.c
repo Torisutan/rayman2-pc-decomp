@@ -44,6 +44,13 @@ unsigned short __cdecl fn_uwGetObjectTableNumberOfelements(tdxHandleToObjectsTab
         return 0;
 }
 
+/* 0x00419480 */
+void __cdecl GAM_PC_fn_vCopyArrayOfElts20(tdstObjectsTablesList *p_stList)
+{
+    memcpy(p_stList->d_stObjectsTable, p_stList->d_stInitObjectsTable,
+           (unsigned int)p_stList->wNumberOfElement * 20);
+}
+
 /* 0x004194C0 */
 ACP_tdxBool __cdecl fn_bObjectTableHasZde(tdxHandleToObjectsTablesList _hObjectTableList)
 {

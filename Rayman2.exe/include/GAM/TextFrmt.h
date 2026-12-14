@@ -5,7 +5,7 @@
 #include <windows.h>
 #endif
 #include "acp_base.h"
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 #include "SPO/HieHand.h"
 #include "GAM/GAMHandl.h"
 

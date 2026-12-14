@@ -10,23 +10,7 @@ extern unsigned int (__cdecl *_imp__fread)(void *pBuffer, unsigned int uSize, un
 #define fread (*_imp__fread)
 #endif
 
-/* 0x0042E0C0 */
-IPT_tdstEntryElement *__cdecl IPT_PC_fn_p_stFindEntryByName(char *szName)
-{
-    IPT_tdstEntryElement *hFound;
-    unsigned long         ulI;
-
-    hFound = NULL;
-    for (ulI = 0; ulI < IPT_g_hInputStructure.ulNumberOfEntryElement; ulI++)
-    {
-        if (IPT_g_hInputStructure.d_stEntryElementArray[ulI].p_szEntryName != NULL
-            && _stricmp(IPT_g_hInputStructure.d_stEntryElementArray[ulI].p_szEntryName, szName) == 0)
-        {
-            hFound = &IPT_g_hInputStructure.d_stEntryElementArray[ulI];
-        }
-    }
-    return hFound;
-}
+IPT_tdstEntryElement *__cdecl IPT_PC_fn_p_stFindEntryByName(char *szName);
 
 #define IPT_C_swKeyWordKeyPressed   ((short)0xf006)
 

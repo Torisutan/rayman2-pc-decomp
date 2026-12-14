@@ -108,3 +108,82 @@ void __cdecl GLI_xCreateCamera(GLI_tdstCamera **h_stCam, long lCameraMode)
         (*h_stCam)->xRatio = GLI_M_Div((*h_stCam)->xAlphaY , (*h_stCam)->xAlphaX );
     }
 }
+
+static struct GLI_tdstCamera_ *p_stCamAntiBug;   /* 0x004A723C */
+
+void GLI_xAdjustCameraToViewport( GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, struct GLI_tdstCamera_ *p_stCam )
+{
+	GLD_tdstDeviceAttributes        stDevAttrib;
+	struct GLD_tdstViewportAttributes_ stViewAttrib;
+
+	if ( !GLD_bGetDeviceAttributes( hDevice, &stDevAttrib ) )
+		return;
+
+	if ( !GLD_bGetViewportAttributes( hDevice, hViewport, &stViewAttrib ) )
+		return;
+
+	if( p_stCam == NULL )
+		p_stCam = p_stCamAntiBug;
+	else
+		p_stCamAntiBug = p_stCam;
+
+	GLI_xAdjustCameraToViewport2( &stDevAttrib, &stViewAttrib, p_stCam );
+}
+
+void __cdecl GLI_vGet3DVertexFromScreenPos(
+			struct GLD_tdstViewportAttributes_	*p_stVpt,
+			MTH3D_tdstVector			*p_stPos3D,
+			MTH_tdxReal					xRatioX,
+			MTH_tdxReal					xRatioY,
+			MTH_tdxReal					xSize)
+{
+
+	GLI_tdst2DVertex					stPos2D, stTrans ;
+	GLI_tdstSpecificAttributesFor3D		*p_stSpecAttrib3D;
+	GLI_tdstCamera						*p_stCam;
+	MTH_tdxReal							xScreen;
+	MTH3D_tdstVector					stTemp ;
+	POS_tdstCompletePosition			stMatrix, stInvMatrix ;
+
+	stPos2D.xX = MTH_M_xMul(MTH_M_xLongToReal(p_stVpt->dwWidth), xRatioX);
+	stPos2D.xY = MTH_M_xMul(MTH_M_xLongToReal(p_stVpt->dwHeight), xRatioY);
+
+	p_stSpecAttrib3D = (GLI_tdstSpecificAttributesFor3D *)p_stVpt->p_vSpecificToXD;
+	p_stCam = p_stSpecAttrib3D->p_stCam ;
+
+	switch(p_stCam->lCameraMode)
+	{
+		case GLI_C_lIsoCamWithDistorsion :
+		case GLI_C_lIsoCamWithoutDistorsion :
+			xScreen = MTH_M_xConstFloatToReal(0.1f);
+			break;
+
+		case GLI_C_lPersCamWithDistorsion :
+		case GLI_C_lPersCamWithoutDistorsion :
+			xScreen = p_stCam->xScreen;
+			break ;
+
+		default:
+			p_stPos3D->xX = p_stPos3D->xY = p_stPos3D->xZ = MTH_C_ZERO;
+			return;
+	}
+	stTrans.xX = p_stCam->stTrans.xX;
+	stTrans.xY = p_stCam->stTrans.xY;
+
+	if ( xSize != 0.0 )
+	{
+		stTemp.xX = MTH_M_xDiv(MTH_M_xDiv(MTH_M_xSub(stPos2D.xX, stTrans.xX), p_stCam->stScale.xX), xSize);
+		stTemp.xY = MTH_M_xDiv(MTH_M_xDiv(MTH_M_xSub(stPos2D.xY, stTrans.xY), p_stCam->stScale.xY), xSize);
+		stTemp.xZ = MTH_M_xMul(MTH_M_xDiv(MTH_M_xAdd(xSize, MTH_C_ONE), xSize), xScreen);
+	}
+	else
+	{
+		stTemp.xX = MTH_M_xDiv(MTH_M_xSub(stPos2D.xX, stTrans.xX), p_stCam->stScale.xX);
+		stTemp.xY = MTH_M_xDiv(MTH_M_xSub(stPos2D.xY, stTrans.xY), p_stCam->stScale.xY);
+		stTemp.xZ = MTH_C_ZERO;
+	}
+
+	GLI_xGetCameraMatrix ( p_stCam , &stMatrix );
+	POS_fn_vInvertMatrix ( &stInvMatrix , &stMatrix );
+	POS_fn_vMulMatrixVertex ( p_stPos3D , &stInvMatrix , &stTemp );
+}

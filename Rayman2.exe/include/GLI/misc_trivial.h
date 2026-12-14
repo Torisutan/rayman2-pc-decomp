@@ -1,6 +1,6 @@
 #pragma once
 
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 struct GLD_tdstViewportAttributes_;
 struct GLI_tdstInternalGlobalValuesFor3dEngine_;
 struct ISI_tdstColor_;

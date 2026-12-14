@@ -61,8 +61,6 @@ static const char GLI_PC_C_szErrBodyCould[]   =
 #include "GLI/texture_lifecycle.h"
 #include "GLD/GLD_Pub.h"
 
-static struct GLI_tdstCamera_ *p_stCamAntiBug;   /* 0x004A723C */
-
 void __cdecl GLI_fnv_SetDllFileName(const char *szBaseName)
 {
     sprintf((char *)GLI_PC_g_szDllFileName,
@@ -296,36 +294,4 @@ long __cdecl GLI_PC_bInitDisplayModes(void)
     }
 
     return 1;
-}
-
-void GLI_xAdjustCameraToViewport( GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, struct GLI_tdstCamera_ *p_stCam )
-{
-	GLD_tdstDeviceAttributes        stDevAttrib;
-	struct GLD_tdstViewportAttributes_ stViewAttrib;
-
-	if ( !GLD_bGetDeviceAttributes( hDevice, &stDevAttrib ) )
-		return;
-
-	if ( !GLD_bGetViewportAttributes( hDevice, hViewport, &stViewAttrib ) )
-		return;
-
-	if( p_stCam == NULL )
-		p_stCam = p_stCamAntiBug;
-	else
-		p_stCamAntiBug = p_stCam;
-
-	GLI_xAdjustCameraToViewport2( &stDevAttrib, &stViewAttrib, p_stCam );
-}
-
-struct GEO_tdstGeometricObject_ *__cdecl GLI_hGetVisualSetGeometricForADistance(GEO_tdstVisualSet *p_stVSE, MTH_tdxReal xThreshold)
-{
-    int i;
-    int nKeys = (int)p_stVSE->xNbLodDefinitions;
-
-    for (i = 0; i < nKeys - 1; i++) {
-        if (p_stVSE->d_xThresholdsTable[i + 1] > xThreshold) {
-            break;
-        }
-    }
-    return p_stVSE->d_p_stLodDefinitions[i];
 }

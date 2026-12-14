@@ -6,7 +6,7 @@
 #include "IPT/IPT_Hdl.h"
 #include "IPT/IPT_KDef.h"
 #include "LST/LstDef2.h"
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 
 #define IPT_E_MouseDeviceEvent     18
 #define IPT_E_NumberOfDeviceEvent  19

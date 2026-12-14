@@ -1,7 +1,7 @@
 #ifndef RAYMAN2_AGO_AGO_PUB_H
 #define RAYMAN2_AGO_AGO_PUB_H
 
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 #include "GLD/GLD_Pub.h"
 
 #ifdef __cplusplus

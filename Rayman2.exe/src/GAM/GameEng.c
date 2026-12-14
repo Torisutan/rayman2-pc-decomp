@@ -211,74 +211,6 @@ typedef int GameEng_fn_vTreatCameraHierarchy_knob0, GameEng_fn_vTreatCameraHiera
 	GameEng_fn_vTreatCameraHierarchy_knob2, GameEng_fn_vTreatCameraHierarchy_knob3,
 	GameEng_fn_vTreatCameraHierarchy_knob4, GameEng_fn_vTreatCameraHierarchy_knob5,
 	GameEng_fn_vTreatCameraHierarchy_knob6, GameEng_fn_vTreatCameraHierarchy_knob7;
-void __cdecl fn_vTreatCameraHierarchy(HIE_tdstSuperObject *hSuperObj,
-                                      ACP_tdxBool bForcedActivity)
-{
-    HIE_tdstSuperObject      *hChild;
-    struct tdstEngineObject_ *p_stObj;
-    ACP_tdxBool               bTmp = FALSE;
-
-    HIE_fn_vPushMatrix(hSuperObj);
-
-    if ((hSuperObj->ulTypeOfLinkedObject == HIE_C_ulActor)
-        &&
-        (
-          !GAM_g_bEngineFrozen
-          || (fn_ulStandardGameGetCustomBits(M_GetMSHandle(hSuperObj, StandardGame))
-              & GAM_C_CustBitUnfreezable)
-        ))
-    {
-        p_stObj = (struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(hSuperObj);
-
-        if (bForcedActivity)
-            bTmp = TRUE;
-
-        if (M_ObjectIsActivable(p_stObj) && (!M_ObjectIsAlreadyTreated(p_stObj)))
-        {
-            MTH3D_tdstVector            stDist;
-            MTH3D_tdstVector           *p_stMainCharTranslation;
-            MS_tdxHandleToStandardGame  hStdGame;
-            unsigned long               ulCustomBits;
-
-            p_stMainCharTranslation = POS_fn_p_stGetTranslationVector(
-                HIE_fn_hGetSuperObjectGlobalMatrix(GAM_g_hMainCharacterSO));
-
-            hStdGame = M_GetMSHandle(hSuperObj, StandardGame);
-            if (hStdGame)
-            {
-                ulCustomBits = fn_ulStandardGameGetCustomBits(hStdGame);
-                if (ulCustomBits & (GAM_C_CustBitNoAnimPlayerWhenTooFar
-                                    | GAM_C_CustBitNoAIWhenTooFar
-                                    | GAM_C_CustBitNoMecaWhenTooFar))
-                {
-                    MTH3D_M_vSubVector(&stDist,
-                        POS_fn_p_stGetTranslationVector(
-                            HIE_fn_hGetSuperObjectGlobalMatrix(hSuperObj)),
-                        p_stMainCharTranslation);
-
-                    if (MTH_M_bLess(MTH3D_M_xNorm1Vector(&stDist),
-                                    MTH_M_xLongToReal(fn_ucStandardGameGetTooFarLimit(hStdGame))))
-                        fn_vStandardGameSetTooFar(hStdGame, FALSE);
-                    else
-                        fn_vStandardGameSetTooFar(hStdGame, TRUE);
-                }
-            }
-            fn_vTreatCharactersInSector(hSuperObj);
-            bTmp = TRUE;
-        }
-
-        HIE_fn_bPopMatrix();
-        HIE_fn_vPushMatrix(hSuperObj);
-    }
-
-    for (hChild = hSuperObj->hFirstElementDyn; hChild != NULL;
-         hChild = hChild->hNextBrotherDyn)
-    {
-        fn_vTreatCameraHierarchy(hChild, bTmp);
-    }
-
-    HIE_fn_bPopMatrix();
-}
 
 typedef int GameEng_fn_vTreatDynamicHierarchy_knob0, GameEng_fn_vTreatDynamicHierarchy_knob1,
 	GameEng_fn_vTreatDynamicHierarchy_knob2, GameEng_fn_vTreatDynamicHierarchy_knob3,
@@ -465,6 +397,74 @@ void fn_vTreatDynamicHierarchyOfPlatForms(HIE_tdstSuperObject *hSuperObj)
         hChild     = hNextChild;
         hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild);
     }
+    HIE_fn_bPopMatrix();
+}
+void __cdecl fn_vTreatCameraHierarchy(HIE_tdstSuperObject *hSuperObj,
+                                      ACP_tdxBool bForcedActivity)
+{
+    HIE_tdstSuperObject      *hChild;
+    struct tdstEngineObject_ *p_stObj;
+    ACP_tdxBool               bTmp = FALSE;
+
+    HIE_fn_vPushMatrix(hSuperObj);
+
+    if ((hSuperObj->ulTypeOfLinkedObject == HIE_C_ulActor)
+        &&
+        (
+          !GAM_g_bEngineFrozen
+          || (fn_ulStandardGameGetCustomBits(M_GetMSHandle(hSuperObj, StandardGame))
+              & GAM_C_CustBitUnfreezable)
+        ))
+    {
+        p_stObj = (struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(hSuperObj);
+
+        if (bForcedActivity)
+            bTmp = TRUE;
+
+        if (M_ObjectIsActivable(p_stObj) && (!M_ObjectIsAlreadyTreated(p_stObj)))
+        {
+            MTH3D_tdstVector            stDist;
+            MTH3D_tdstVector           *p_stMainCharTranslation;
+            MS_tdxHandleToStandardGame  hStdGame;
+            unsigned long               ulCustomBits;
+
+            p_stMainCharTranslation = POS_fn_p_stGetTranslationVector(
+                HIE_fn_hGetSuperObjectGlobalMatrix(GAM_g_hMainCharacterSO));
+
+            hStdGame = M_GetMSHandle(hSuperObj, StandardGame);
+            if (hStdGame)
+            {
+                ulCustomBits = fn_ulStandardGameGetCustomBits(hStdGame);
+                if (ulCustomBits & (GAM_C_CustBitNoAnimPlayerWhenTooFar
+                                    | GAM_C_CustBitNoAIWhenTooFar
+                                    | GAM_C_CustBitNoMecaWhenTooFar))
+                {
+                    MTH3D_M_vSubVector(&stDist,
+                        POS_fn_p_stGetTranslationVector(
+                            HIE_fn_hGetSuperObjectGlobalMatrix(hSuperObj)),
+                        p_stMainCharTranslation);
+
+                    if (MTH_M_bLess(MTH3D_M_xNorm1Vector(&stDist),
+                                    MTH_M_xLongToReal(fn_ucStandardGameGetTooFarLimit(hStdGame))))
+                        fn_vStandardGameSetTooFar(hStdGame, FALSE);
+                    else
+                        fn_vStandardGameSetTooFar(hStdGame, TRUE);
+                }
+            }
+            fn_vTreatCharactersInSector(hSuperObj);
+            bTmp = TRUE;
+        }
+
+        HIE_fn_bPopMatrix();
+        HIE_fn_vPushMatrix(hSuperObj);
+    }
+
+    for (hChild = hSuperObj->hFirstElementDyn; hChild != NULL;
+         hChild = hChild->hNextBrotherDyn)
+    {
+        fn_vTreatCameraHierarchy(hChild, bTmp);
+    }
+
     HIE_fn_bPopMatrix();
 }
 
@@ -908,37 +908,8 @@ void fn_vUpdateDynamicHierarchy(void)
         fn_vDesinitInactivePerso();
     }
 }
-void fn_vDisplayFix(void)
-{
 
-    /* 0x00460670 */
-    int bEnabledWrite;
-
-    if (GAM_g_ucRefreshUi)
-        GLI_RefreshUiSurfaceUnsynchronized(&GAM_PC_g_stUiSurface);
-
-    GLI_ClearZBufferRegion(g_stEngineStructure.stFixViewportAttr.dwLeftInPixForClip, g_stEngineStructure.stFixViewportAttr.dwRightInPixForClip,
-                           g_stEngineStructure.stFixViewportAttr.dwTopInPixForClip, g_stEngineStructure.stFixViewportAttr.dwBottomInPixForClip);
-
-    GLI_xClearViewingList();
-
-    if (GLD_bRequestWriteToViewport(GAM_g_hDevice3D, GAM_g_hGLDFixViewport,
-                                    &g_stEngineStructure.stFixViewportAttr, (unsigned long *)&bEnabledWrite) == 0)
-    {
-        M_GameFatalError(E_uwGameCantWriteToViewPort);
-    }
-
-    GEO_fn_vComputeCameraParametersForCulling(&g_stEngineStructure.stFixViewportAttr, 0.0f);
-
-    HIE_fn_bSendSPOToFixViewport(&g_stEngineStructure.stFixViewportAttr, GAM_g_ulDisplayMode);
-    AGO_vDisplayGAUGES(&g_stEngineStructure.stFixViewportAttr);
-    GLI_xSendListToViewport(&g_stEngineStructure.stFixViewportAttr);
-
-    if (GLD_bWriteToViewportFinished(GAM_g_hDevice3D, GAM_g_hGLDFixViewport) == 0)
-    {
-        M_GameFatalError(E_uwGameCantWriteToViewPortFinished);
-    }
-}
+void fn_vDisplayFix(void);
 
 extern void GAM_knob0(void), GAM_knob1(void), GAM_knob2(void), GAM_knob3(void), GAM_knob4(void),
 	GAM_knob5(void);

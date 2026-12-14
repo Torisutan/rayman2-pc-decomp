@@ -45,6 +45,33 @@ void GLI_vGetVisualSetLOD(void *hVisualSet, long lNumberOfLodToGet,
     }
 }
 
+struct GEO_tdstGeometricObject_ *__cdecl GLI_hGetVisualSetGeometricForADistance(GEO_tdstVisualSet *p_stVSE, MTH_tdxReal xThreshold)
+{
+    int i;
+    int nKeys = (int)p_stVSE->xNbLodDefinitions;
+
+    for (i = 0; i < nKeys - 1; i++) {
+        if (p_stVSE->d_xThresholdsTable[i + 1] > xThreshold) {
+            break;
+        }
+    }
+    return p_stVSE->d_p_stLodDefinitions[i];
+}
+
+/* 0x0042af60 */
+long GLI_lGetVisualSetNumbertOfLOD(GEO_tdxHandleToVisualSet hVisualSet)
+{
+    return (long)hVisualSet->xNbLodDefinitions;
+}
+
+/* 0x0042b2b0 */
+ACP_tdxHandleToRadiosity GLI_hGetRLI ( GEO_tdxHandleToVisualSet hVisualSet, unsigned char ucIndex )
+{
+    if (ucIndex < hVisualSet->lNumberOfRLI)
+        return hVisualSet->d_hRLI[ucIndex];
+    return NULL;
+}
+
 #include "ISI/ISI_Ext.h"
 
 /* 0x0042B2D0 */

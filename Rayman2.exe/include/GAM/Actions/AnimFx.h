@@ -1,7 +1,7 @@
 #ifndef RAYMAN2_GAM_ANIMFX_H
 #define RAYMAN2_GAM_ANIMFX_H
 
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 
 struct tdstAnimEffect_
 {

@@ -339,12 +339,6 @@ unsigned char __cdecl fn_ucStdGameCheckValidity(struct HIE_tdstSuperObject_ *_h_
     return (FALSE);
 }
 
-/* 0x00419BA0 */
-unsigned int GAM_PC_fn_ulStdGameAlwaysActiveViaTwoHops(struct HIE_tdstSuperObject_ *p_stObjectChain)
-{
-    return (M_GetMSHandle(p_stObjectChain,StandardGame)->ucMiscFlags & GAM_C_AlwaysActive) >> 6;
-}
-
 static __inline POS_tdstCompletePosition *fn_p_st3dDataGetAbsoluteMatrix(MS_tdxHandleTo3dData _h_3dData)
 {
     return((_h_3dData->p_stGLIObjectAbsoluteMatrix));

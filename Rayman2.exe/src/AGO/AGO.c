@@ -295,6 +295,13 @@ void __cdecl InitGauges(void)
     }
 }
 
+void __cdecl InitIcones(void)
+{
+    int i;
+    for (i = 0; i < MAX_ICONES; i++)
+        AGO_g_TheIcones[i].Transparency = 0;
+}
+
 /* 0x00460530 */
 void AddGauge(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num,
                       void *EmptyMat, void *FullMat)
@@ -483,6 +490,248 @@ void AGO_vProcessAllParts(GLD_tdstViewportAttributes *p_stVpt)
 #define MTH_M_xMul3_32(a, b, c)   MTH_M_xMul_32(MTH_M_xMul_32((a), (b)), (c))
 
 #define AGO_vVectorMulAdd(pfdest, pfsrc, mul) AGO_vVectorMulAddInternal((MTH_tdxReal *)(pfdest), (MTH_tdxReal *)(pfsrc), (MTH_tdxReal)(mul))
+
+/* 0x00460A10 */
+void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p_stViewport)
+{
+    AGO_Part *p;
+    unsigned long ulTemp;
+    MTH_tdxReal AddX = MTH_C_ZERO;
+    MTH_tdxReal AddY = MTH_C_ZERO;
+    MTH_tdxReal AddZ = MTH_C_ZERO;
+
+    p = &AGO_g_AGO[ulPartNumber];
+
+    ulTemp = (p->ulType & AGO_TYPEMASK);
+
+    switch(ulTemp)
+    {
+
+        case AGO_STILL:
+            break;
+        case AGO_MOVINGSINXYUP:
+        case AGO_MOVINGSINXY:
+            {
+                MTH_tdxReal timet = MTH_M_xMul(p->vInitialPosition.xZ, g_ffFrameTime-p->fCreationTime);
+                AddX = MTH_M_xMul(p->vInitialPosition.xX, SINUS(timet));
+                AddY = MTH_M_xMul(p->vInitialPosition.xX, COSINUS(timet));
+                p->vPosition.xX += AddX;
+                p->vPosition.xY += AddY;
+                p->vPosition.xZ += AddX + AddY;
+            }
+            break;
+
+        case AGO_SPIRALE:
+            {
+                MTH_tdxReal timet = MTH_M_xMul(p->vInitialPosition.xZ, g_ffFrameTime-p->fCreationTime) + p->vDirection.xZ;
+
+                AddX = MTH_M_xMul(p->vInitialPosition.xX, SINUS(timet));
+                AddY = MTH_M_xMul(p->vInitialPosition.xX, COSINUS(timet));
+                AddX += MTH_M_xMul(p->vInitialPosition.xY, COSINUS(timet));
+                AddZ = MTH_M_xMul(p->vInitialPosition.xY, SINUS(timet));
+                p->vPosition.xX += AddX;
+                p->vPosition.xY += AddY;
+                p->vPosition.xZ += AddZ;
+            }
+            break;
+
+        default: break;
+    }
+
+    if ((p->ulType & AGO_TYPEMASK) == AGO_2DSPIRALE)
+    {
+        g_AGO_AnimTimeScale = MTH_C_ONE;
+    }
+    else
+    {
+        g_AGO_AnimTimeScale = p->fAnimTimeScale;
+    }
+
+    if (p->Transparency >= MTH_M_xLongToReal(255))
+        GLI_vSetGlobalAlpha(MTH_M_xLongToReal(255));
+    else
+        GLI_vSetGlobalAlpha(p->Transparency);
+
+    if (p->VisualMaterial != NULL)
+    {
+        if ((p->ulType & AGO_TYPEMASK) == AGO_FRAME)
+        {
+            GLI_vDisplayFrame(&p->vPosition, &p->vDirection, p->Transparency,_p_stViewport);
+            p->ulType |= AGO_MUSTDIE;
+        }
+        else if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_ORIENTEDXYPLAN)
+        {
+            MTH3D_tdstVector stV1, stV2;
+            MTH_tdxReal fNorm;
+
+            stV2.xX = MTH_M_xNeg(p->vDirection.xX);
+            stV2.xY = MTH_M_xNeg(p->vDirection.xY);
+            stV2.xZ = MTH_C_ZERO;
+            fNorm = MTH_M_xSqrt(MTH_M_xSqrAddSqr(stV2.xX, stV2.xY));
+            if (fNorm >= MTH_M_xConstFloatToReal(0.01f))
+            {
+                fNorm = MTH_M_xInv(fNorm);
+                stV1.xX = MTH_M_xMul(MTH_M_xNeg(p->vDirection.xY), fNorm);
+                stV1.xY = MTH_M_xMul(p->vDirection.xX, fNorm);
+                stV1.xZ = MTH_C_ZERO;
+                stV2.xX = MTH_M_xMul(stV2.xX, fNorm);
+                stV2.xY = MTH_M_xMul(stV2.xY, fNorm);
+                if (GLI_vDrawWorldOrthoPlanarSprite(&p->vPosition,(void *)p->VisualMaterial,p->fScale[0],p->fScale[1],_p_stViewport,p->AnimTime,&stV1, &stV2,0))
+                {
+
+                        p->ulType |= AGO_MUSTDIE;
+                }
+            }
+            else
+            {
+                p->ulType |= AGO_MUSTDIE;
+            }
+        }
+        else
+        if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE ||
+            (p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE2 ||
+            (p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE3)
+        {
+            MTH3D_tdstVector stV1, stV2, stV3;
+            MTH_tdxReal Val1, Val2;
+            MTH3D_tdstVector TempPos;
+
+            MTH3D_M_vSubVectorORG(&stV1, &p->vPosition, &p->vInitialPosition);
+
+            if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE3)
+                stV1.xZ = MTH_C_ZERO;
+
+            TempPos.xX = MTH_M_xAdd(p->vInitialPosition.xX, MTH_M_xMul(stV1.xX, MTH_C_Inv2));
+            TempPos.xY = MTH_M_xAdd(p->vInitialPosition.xY, MTH_M_xMul(stV1.xY, MTH_C_Inv2));
+            TempPos.xZ = MTH_M_xAdd(p->vInitialPosition.xZ, MTH_M_xMul(stV1.xZ, MTH_C_Inv2));
+
+            stV2.xX = MTH_M_xNeg(stV1.xY);
+            stV2.xY = stV1.xZ;
+            stV2.xZ = MTH_C_ZERO;
+
+            if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE3)
+                stV2.xY = stV1.xX;
+
+            Val1 = MTH_M_xSqrAddSqr(stV1.xX, stV1.xY);
+
+            if (Val1 >= MTH_M_xConstFloatToReal(0.05f))
+            {
+                Val2 = MTH_M_xAdd(MTH_M_xMul(stV1.xZ, stV1.xZ), Val1);
+
+                p->fScale[0] = MTH_M_xMul(MTH_M_xSqrt(Val2), MTH_C_Inv2);
+
+                Val1 = MTH_M_xInvSqrt(Val1);
+                Val2 = MTH_M_xInvSqrt(Val2);
+
+                stV2.xX = MTH_M_xMul(stV2.xX, Val1);
+                stV2.xY = MTH_M_xMul(stV2.xY, Val1);
+                stV1.xX = MTH_M_xMul(stV1.xX, Val2);
+                stV1.xY = MTH_M_xMul(stV1.xY, Val2);
+                stV1.xZ = MTH_M_xMul(stV1.xZ, Val2);
+
+                if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE3)
+                {
+                    if (!GAM_g_bInGameMenu)
+                        GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (void *)p->VisualMaterial, MTH_M_xConstFloatToReal(0.4f), p->fScale[0],_p_stViewport,p->AnimTime,&stV2, &stV1, 0);
+                }
+                else
+                if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE2)
+                {
+                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos,(void *)p->VisualMaterial,MTH_M_xConstFloatToReal(0.3f),p->fScale[0],_p_stViewport,p->AnimTime,&stV2, &stV1,0);
+
+                    stV3.xX = MTH_M_xMulSubMul(stV1.xY, stV2.xZ, stV1.xZ, stV2.xY);
+                    stV3.xY = MTH_M_xMulSubMul(stV1.xZ, stV2.xX, stV1.xX, stV2.xZ);
+                    stV3.xZ = MTH_M_xMulSubMul(stV1.xX, stV2.xY, stV1.xY, stV2.xX);
+
+                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos,(void *)p->VisualMaterial,MTH_M_xConstFloatToReal(0.3f),p->fScale[0],_p_stViewport,p->AnimTime,&stV3, &stV1,0);
+                }
+                else
+                if (AGO_g_OddFrame)
+                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos,(void *)p->VisualMaterial,MTH_M_xConstFloatToReal(0.1f),p->fScale[0],_p_stViewport,p->AnimTime,&stV2, &stV1,0);
+                else
+                {
+
+                    stV3.xX = MTH_M_xMulSubMul(stV1.xY, stV2.xZ, stV1.xZ, stV2.xY);
+                    stV3.xY = MTH_M_xMulSubMul(stV1.xZ, stV2.xX, stV1.xX, stV2.xZ);
+                    stV3.xZ = MTH_M_xMulSubMul(stV1.xX, stV2.xY, stV1.xY, stV2.xX);
+
+                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos,(void *)p->VisualMaterial,MTH_M_xConstFloatToReal(0.1f), p->fScale[0],_p_stViewport,p->AnimTime,&stV3, &stV1,0);
+                }
+            }
+        }
+        else
+        if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_ORTHOPLAN)
+        {
+            MTH3D_tdstVector stV1, stV2;
+            MTH3D_tdstVector *p1,*p2;
+
+            AGO_Define_OrthogonalVectors(&p->vDirection, &stV1, &stV2);
+
+            if ((p->ulType & AGO_FOLLOWZ) == AGO_FOLLOWZ)
+            {
+
+                if (stV1.xZ > stV2.xZ)
+                    { p1=&stV2; p2=&stV1; }
+                else
+                    { p1=&stV1; p2=&stV2; }
+            }
+            else { p1=&stV1; p2=&stV2; }
+
+            if (GLI_vDrawWorldOrthoPlanarSprite(&p->vPosition,(void *)p->VisualMaterial,p->fScale[0],p->fScale[1],_p_stViewport,p->AnimTime, p1, p2,0))
+            {
+
+                p->ulType |= AGO_MUSTDIE;
+            }
+        }
+        else
+        if ((p->ulType & AGO_GEOMETRY_TYPE_MASK)==AGO_XYPLAN)
+        {
+
+            if (GLI_vDrawWorldPlanarSprite(&p->vPosition,(void *)p->VisualMaterial,p->fScale[0],p->fScale[1],_p_stViewport,p->AnimTime))
+            {
+
+                    p->ulType |= AGO_MUSTDIE;
+            }
+        }
+        else
+        {
+
+            if (p->ulType & AGO_BASEDSCALE)
+                p->vPosition.xZ += p->fScale[1];
+
+            if (GLI_vDrawWorldSprite(&p->vPosition,(void *)p->VisualMaterial,p->fScale[0],p->fScale[1],_p_stViewport,p->AnimTime))
+            {
+
+                    p->ulType |= AGO_MUSTDIE;
+            }
+
+            if (p->ulType & AGO_BASEDSCALE)
+                p->vPosition.xZ -= p->fScale[1];
+        }
+
+        if (((p->ulType & AGO_TYPEMASK) == AGO_MOVINGSINXY) || ((p->ulType & AGO_TYPEMASK) == AGO_MOVINGSINXYUP))
+        {
+            p->vPosition.xX -= AddX;
+            p->vPosition.xY -= AddY;
+            p->vPosition.xZ -= AddY + AddX;
+        }
+
+        if ((p->ulType & AGO_TYPEMASK) == AGO_SPIRALE)
+        {
+            p->vPosition.xX -= AddX;
+            p->vPosition.xY -= AddY;
+            p->vPosition.xZ -= AddZ;
+        }
+    }
+}
+
+/* 0x004610F0 */
+void AGO_vVectorMulAddInternal(MTH_tdxReal *pfdest, MTH_tdxReal *pfsrc, MTH_tdxReal mul)
+{
+    int i;
+    for (i = 0; i < 3; i++)
+        pfdest[i] = pfdest[i] + pfsrc[i] * mul;
+}
 void AGO_vProcessPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *p_stVpt)
 {
     AGO_Part *p;
@@ -866,248 +1115,6 @@ void AGO_vProcessPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *p_
     }
 
     AGO_vDisplayPart(ulPartNumber, p_stVpt);
-}
-
-/* 0x00460A10 */
-void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p_stViewport)
-{
-    AGO_Part *p;
-    unsigned long ulTemp;
-    MTH_tdxReal AddX = MTH_C_ZERO;
-    MTH_tdxReal AddY = MTH_C_ZERO;
-    MTH_tdxReal AddZ = MTH_C_ZERO;
-
-    p = &AGO_g_AGO[ulPartNumber];
-
-    ulTemp = (p->ulType & AGO_TYPEMASK);
-
-    switch(ulTemp)
-    {
-
-        case AGO_STILL:
-            break;
-        case AGO_MOVINGSINXYUP:
-        case AGO_MOVINGSINXY:
-            {
-                MTH_tdxReal timet = MTH_M_xMul(p->vInitialPosition.xZ, g_ffFrameTime-p->fCreationTime);
-                AddX = MTH_M_xMul(p->vInitialPosition.xX, SINUS(timet));
-                AddY = MTH_M_xMul(p->vInitialPosition.xX, COSINUS(timet));
-                p->vPosition.xX += AddX;
-                p->vPosition.xY += AddY;
-                p->vPosition.xZ += AddX + AddY;
-            }
-            break;
-
-        case AGO_SPIRALE:
-            {
-                MTH_tdxReal timet = MTH_M_xMul(p->vInitialPosition.xZ, g_ffFrameTime-p->fCreationTime) + p->vDirection.xZ;
-
-                AddX = MTH_M_xMul(p->vInitialPosition.xX, SINUS(timet));
-                AddY = MTH_M_xMul(p->vInitialPosition.xX, COSINUS(timet));
-                AddX += MTH_M_xMul(p->vInitialPosition.xY, COSINUS(timet));
-                AddZ = MTH_M_xMul(p->vInitialPosition.xY, SINUS(timet));
-                p->vPosition.xX += AddX;
-                p->vPosition.xY += AddY;
-                p->vPosition.xZ += AddZ;
-            }
-            break;
-
-        default: break;
-    }
-
-    if ((p->ulType & AGO_TYPEMASK) == AGO_2DSPIRALE)
-    {
-        g_AGO_AnimTimeScale = MTH_C_ONE;
-    }
-    else
-    {
-        g_AGO_AnimTimeScale = p->fAnimTimeScale;
-    }
-
-    if (p->Transparency >= MTH_M_xLongToReal(255))
-        GLI_vSetGlobalAlpha(MTH_M_xLongToReal(255));
-    else
-        GLI_vSetGlobalAlpha(p->Transparency);
-
-    if (p->VisualMaterial != NULL)
-    {
-        if ((p->ulType & AGO_TYPEMASK) == AGO_FRAME)
-        {
-            GLI_vDisplayFrame(&p->vPosition, &p->vDirection, p->Transparency,_p_stViewport);
-            p->ulType |= AGO_MUSTDIE;
-        }
-        else if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_ORIENTEDXYPLAN)
-        {
-            MTH3D_tdstVector stV1, stV2;
-            MTH_tdxReal fNorm;
-
-            stV2.xX = MTH_M_xNeg(p->vDirection.xX);
-            stV2.xY = MTH_M_xNeg(p->vDirection.xY);
-            stV2.xZ = MTH_C_ZERO;
-            fNorm = MTH_M_xSqrt(MTH_M_xSqrAddSqr(stV2.xX, stV2.xY));
-            if (fNorm >= MTH_M_xConstFloatToReal(0.01f))
-            {
-                fNorm = MTH_M_xInv(fNorm);
-                stV1.xX = MTH_M_xMul(MTH_M_xNeg(p->vDirection.xY), fNorm);
-                stV1.xY = MTH_M_xMul(p->vDirection.xX, fNorm);
-                stV1.xZ = MTH_C_ZERO;
-                stV2.xX = MTH_M_xMul(stV2.xX, fNorm);
-                stV2.xY = MTH_M_xMul(stV2.xY, fNorm);
-                if (GLI_vDrawWorldOrthoPlanarSprite(&p->vPosition,(void *)p->VisualMaterial,p->fScale[0],p->fScale[1],_p_stViewport,p->AnimTime,&stV1, &stV2,0))
-                {
-
-                        p->ulType |= AGO_MUSTDIE;
-                }
-            }
-            else
-            {
-                p->ulType |= AGO_MUSTDIE;
-            }
-        }
-        else
-        if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE ||
-            (p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE2 ||
-            (p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE3)
-        {
-            MTH3D_tdstVector stV1, stV2, stV3;
-            MTH_tdxReal Val1, Val2;
-            MTH3D_tdstVector TempPos;
-
-            MTH3D_M_vSubVectorORG(&stV1, &p->vPosition, &p->vInitialPosition);
-
-            if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE3)
-                stV1.xZ = MTH_C_ZERO;
-
-            TempPos.xX = MTH_M_xAdd(p->vInitialPosition.xX, MTH_M_xMul(stV1.xX, MTH_C_Inv2));
-            TempPos.xY = MTH_M_xAdd(p->vInitialPosition.xY, MTH_M_xMul(stV1.xY, MTH_C_Inv2));
-            TempPos.xZ = MTH_M_xAdd(p->vInitialPosition.xZ, MTH_M_xMul(stV1.xZ, MTH_C_Inv2));
-
-            stV2.xX = MTH_M_xNeg(stV1.xY);
-            stV2.xY = stV1.xZ;
-            stV2.xZ = MTH_C_ZERO;
-
-            if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE3)
-                stV2.xY = stV1.xX;
-
-            Val1 = MTH_M_xSqrAddSqr(stV1.xX, stV1.xY);
-
-            if (Val1 >= MTH_M_xConstFloatToReal(0.05f))
-            {
-                Val2 = MTH_M_xAdd(MTH_M_xMul(stV1.xZ, stV1.xZ), Val1);
-
-                p->fScale[0] = MTH_M_xMul(MTH_M_xSqrt(Val2), MTH_C_Inv2);
-
-                Val1 = MTH_M_xInvSqrt(Val1);
-                Val2 = MTH_M_xInvSqrt(Val2);
-
-                stV2.xX = MTH_M_xMul(stV2.xX, Val1);
-                stV2.xY = MTH_M_xMul(stV2.xY, Val1);
-                stV1.xX = MTH_M_xMul(stV1.xX, Val2);
-                stV1.xY = MTH_M_xMul(stV1.xY, Val2);
-                stV1.xZ = MTH_M_xMul(stV1.xZ, Val2);
-
-                if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE3)
-                {
-                    if (!GAM_g_bInGameMenu)
-                        GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (void *)p->VisualMaterial, MTH_M_xConstFloatToReal(0.4f), p->fScale[0],_p_stViewport,p->AnimTime,&stV2, &stV1, 0);
-                }
-                else
-                if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE2)
-                {
-                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos,(void *)p->VisualMaterial,MTH_M_xConstFloatToReal(0.3f),p->fScale[0],_p_stViewport,p->AnimTime,&stV2, &stV1,0);
-
-                    stV3.xX = MTH_M_xMulSubMul(stV1.xY, stV2.xZ, stV1.xZ, stV2.xY);
-                    stV3.xY = MTH_M_xMulSubMul(stV1.xZ, stV2.xX, stV1.xX, stV2.xZ);
-                    stV3.xZ = MTH_M_xMulSubMul(stV1.xX, stV2.xY, stV1.xY, stV2.xX);
-
-                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos,(void *)p->VisualMaterial,MTH_M_xConstFloatToReal(0.3f),p->fScale[0],_p_stViewport,p->AnimTime,&stV3, &stV1,0);
-                }
-                else
-                if (AGO_g_OddFrame)
-                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos,(void *)p->VisualMaterial,MTH_M_xConstFloatToReal(0.1f),p->fScale[0],_p_stViewport,p->AnimTime,&stV2, &stV1,0);
-                else
-                {
-
-                    stV3.xX = MTH_M_xMulSubMul(stV1.xY, stV2.xZ, stV1.xZ, stV2.xY);
-                    stV3.xY = MTH_M_xMulSubMul(stV1.xZ, stV2.xX, stV1.xX, stV2.xZ);
-                    stV3.xZ = MTH_M_xMulSubMul(stV1.xX, stV2.xY, stV1.xY, stV2.xX);
-
-                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos,(void *)p->VisualMaterial,MTH_M_xConstFloatToReal(0.1f), p->fScale[0],_p_stViewport,p->AnimTime,&stV3, &stV1,0);
-                }
-            }
-        }
-        else
-        if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_ORTHOPLAN)
-        {
-            MTH3D_tdstVector stV1, stV2;
-            MTH3D_tdstVector *p1,*p2;
-
-            AGO_Define_OrthogonalVectors(&p->vDirection, &stV1, &stV2);
-
-            if ((p->ulType & AGO_FOLLOWZ) == AGO_FOLLOWZ)
-            {
-
-                if (stV1.xZ > stV2.xZ)
-                    { p1=&stV2; p2=&stV1; }
-                else
-                    { p1=&stV1; p2=&stV2; }
-            }
-            else { p1=&stV1; p2=&stV2; }
-
-            if (GLI_vDrawWorldOrthoPlanarSprite(&p->vPosition,(void *)p->VisualMaterial,p->fScale[0],p->fScale[1],_p_stViewport,p->AnimTime, p1, p2,0))
-            {
-
-                p->ulType |= AGO_MUSTDIE;
-            }
-        }
-        else
-        if ((p->ulType & AGO_GEOMETRY_TYPE_MASK)==AGO_XYPLAN)
-        {
-
-            if (GLI_vDrawWorldPlanarSprite(&p->vPosition,(void *)p->VisualMaterial,p->fScale[0],p->fScale[1],_p_stViewport,p->AnimTime))
-            {
-
-                    p->ulType |= AGO_MUSTDIE;
-            }
-        }
-        else
-        {
-
-            if (p->ulType & AGO_BASEDSCALE)
-                p->vPosition.xZ += p->fScale[1];
-
-            if (GLI_vDrawWorldSprite(&p->vPosition,(void *)p->VisualMaterial,p->fScale[0],p->fScale[1],_p_stViewport,p->AnimTime))
-            {
-
-                    p->ulType |= AGO_MUSTDIE;
-            }
-
-            if (p->ulType & AGO_BASEDSCALE)
-                p->vPosition.xZ -= p->fScale[1];
-        }
-
-        if (((p->ulType & AGO_TYPEMASK) == AGO_MOVINGSINXY) || ((p->ulType & AGO_TYPEMASK) == AGO_MOVINGSINXYUP))
-        {
-            p->vPosition.xX -= AddX;
-            p->vPosition.xY -= AddY;
-            p->vPosition.xZ -= AddY + AddX;
-        }
-
-        if ((p->ulType & AGO_TYPEMASK) == AGO_SPIRALE)
-        {
-            p->vPosition.xX -= AddX;
-            p->vPosition.xY -= AddY;
-            p->vPosition.xZ -= AddZ;
-        }
-    }
-}
-
-/* 0x004610F0 */
-void AGO_vVectorMulAddInternal(MTH_tdxReal *pfdest, MTH_tdxReal *pfsrc, MTH_tdxReal mul)
-{
-    int i;
-    for (i = 0; i < 3; i++)
-        pfdest[i] = pfdest[i] + pfsrc[i] * mul;
 }
 
 /* 0x00461B10 */
@@ -2507,13 +2514,6 @@ void AGO_vDisplayLogo(GLD_tdstViewportAttributes *p_stVpt)
         }
         x = xNext;
     }
-}
-
-void __cdecl InitIcones(void)
-{
-    int i;
-    for (i = 0; i < MAX_ICONES; i++)
-        AGO_g_TheIcones[i].Transparency = 0;
 }
 
 /* 0x00460600 */

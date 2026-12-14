@@ -107,16 +107,6 @@ typedef int MECTools_MEC_fn_vAdjustSpeed_knob0, MECTools_MEC_fn_vAdjustSpeed_kno
 	MECTools_MEC_fn_vAdjustSpeed_knob6, MECTools_MEC_fn_vAdjustSpeed_knob7,
 	MECTools_MEC_fn_vAdjustSpeed_knob8;
 
-void __cdecl DNM_fn_vInvalidateMatCharacteristics (DNM_tdxHandleToMecMatCharacteristics *_p_hMatCharacteristics)
-{
-	*_p_hMatCharacteristics = NULL;
-}
-
-ACP_tdxBool DNM_fn_bIsMatCharacteristicsValid(DNM_tdxHandleToMecMatCharacteristics _hMatCharacteristics)
-{
-    return _hMatCharacteristics != NULL;
-}
-
 ACP_tdxBool __cdecl MEC_fn_bWallNormal (DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stNormal)
 {
 	MTH_tdxReal xDotProduct;
@@ -560,11 +550,6 @@ void __cdecl MEC_fn_vRepeatMove (DNM_tdstDynamics *p_stDynamic)
 	MTH3D_M_vAddVector ( p_stCurrentPosition, p_stCurrentPosition, &stVector );
 }
 
-DNM_tdstMecMatCharacteristics *DNM_fn_p_stMecMatCharacteristicsGiveBackSemantic(DNM_tdxHandleToMecMatCharacteristics _hMatCharacteristics)
-{
-    return (DNM_tdstMecMatCharacteristics *)_hMatCharacteristics;
-}
-
 #pragma optimize("y", off)
 void __cdecl MEC_fn_vDeleteHangingObstacle ( long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic )
 {
@@ -822,6 +807,8 @@ void __cdecl MEC_fn_vDeleteWallEdge ( long lObstacle, DNM_tdstMecObstacle *p_stO
 	}
 }
 
+typedef int MECTools_MEC_fn_vDeleteOnGroundBackFace_knob0,
+	MECTools_MEC_fn_vDeleteOnGroundBackFace_knob1, MECTools_MEC_fn_vDeleteOnGroundBackFace_knob2;
 void __cdecl MEC_fn_vDeleteOnGroundBackFace ( long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stVector, DNM_tdstMecObstacle *p_stGroundObstacle )
 {
 	MTH3D_tdstVector stVector, stAdjustVector;
@@ -994,125 +981,10 @@ ACP_tdxBool __cdecl MEC_fn_bMainActor (HIE_tdstSuperObject *hSupObj)
 }
 
 #include <string.h>
-DNM_tdstReport *__cdecl DNM_p_stReportDefaultInit(DNM_tdstReport *_p_stReport)
-{
-    memset ( _p_stReport, 0, sizeof(DNM_tdstReport) );
-
-    return _p_stReport;
-}
 
 #include "MEC/dnmdynam.h"
-void __cdecl DNM_fn_vDynamicsInitDefault(DNM_tdstDynamics *_p_stDynamic)
-{
-    DNM_tdstReport *p_stReport = NULL;
-    unsigned long   ulEndFlags = 0;
-
-    memset(&g_stReport, 0, sizeof(DNM_tdstMecReport));
-
-    _p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = 0;
-    _p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= (DNM_C_CollisionReport|DNM_C_Always|0xF);
-    ulEndFlags = _p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags;
-
-    if (DNM_M_bDynamicsIsCollisionReport(_p_stDynamic))
-    {
-        p_stReport = DNM_M_p_stDynamicsGetReport(_p_stDynamic);
-        DNM_p_stReportDefaultInit(p_stReport);
-    }
-
-    if (DNM_M_bDynamicsIsComplexSize(_p_stDynamic)) memset ( _p_stDynamic, 0, sizeof(DNM_tdstComplexDynamics) );
-    else if (DNM_M_bDynamicsIsAdvancedSize(_p_stDynamic)) memset ( _p_stDynamic, 0, sizeof(DNM_tdstAdvancedDynamics) );
-    else memset ( _p_stDynamic, 0, sizeof(DNM_tdstBaseDynamics) );
-
-    _p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
-    if (p_stReport)
-        DNM_M_p_stDynamicsGetReport(_p_stDynamic) = p_stReport;
-
-    DNM_M_vDynamicsSetInit(_p_stDynamic, TRUE);
-
-    DNM_M_vDynamicsSetNbFrame(_p_stDynamic, 1);
-
-    if (DNM_M_bDynamicsIsAdvancedSize(_p_stDynamic))
-    {
-        DNM_M_vDynamicsSetStreamFactor(_p_stDynamic, MTH_C_ONE);
-    }
-
-    if (DNM_M_bDynamicsIsComplexSize(_p_stDynamic))
-    {
-
-        DNM_M_vDynamicsSetPlatformSO(_p_stDynamic, (void *)0);
-    }
-
-    memset(&g_stReport, 0, sizeof(DNM_tdstMecReport));
-}
-
-/* 0x00435B70 */
-void DNM_fn_vInitBaseMechanic (DNM_tdstDynamics *p_stDynamic)
-{
-	DNM_fn_vDynamicsInitDefault (p_stDynamic);
-}
 
 #include "MEC/mbase.h"
 #include "MEC/dnmdynam.h"
 
 #include "HDL/HDL.h"
-
-/* 0x00435B80 */
-void __cdecl DNM_fn_vInitDynamic(DNM_tdstDynamics *p_stDynamic, DNM_tdxHandleToMecIdentityCard hIdCard)
-{
-    DNM_tdstMecBaseIdCard* p_IdCard = (DNM_tdstMecBaseIdCard*)hIdCard;
-
-    DNM_M_vDynamicsSetAnimation(p_stDynamic,DNM_M_bBaseIdCardIsAnimation(p_IdCard));
-    DNM_M_vDynamicsSetCollide(p_stDynamic,DNM_M_bBaseIdCardIsCollide(p_IdCard));
-    DNM_M_vDynamicsSetGravity(p_stDynamic,DNM_M_bBaseIdCardIsGravity(p_IdCard));
-    DNM_M_vDynamicsSetTilt(p_stDynamic,DNM_M_bBaseIdCardIsTilt(p_IdCard));
-    DNM_M_vDynamicsSetGi(p_stDynamic,DNM_M_bBaseIdCardIsGi(p_IdCard));
-    DNM_M_vDynamicsSetOnGround(p_stDynamic,DNM_M_bBaseIdCardIsOnGround(p_IdCard));
-    DNM_M_vDynamicsSetClimb(p_stDynamic,DNM_M_bBaseIdCardIsClimb(p_IdCard));
-    DNM_M_vDynamicsSetSpider(p_stDynamic,DNM_M_bBaseIdCardIsSpider(p_IdCard));
-    DNM_M_vDynamicsSetShoot(p_stDynamic,DNM_M_bBaseIdCardIsShoot(p_IdCard));
-    DNM_M_vDynamicsSetSwim(p_stDynamic,DNM_M_bBaseIdCardIsSwim(p_IdCard));
-    DNM_M_vDynamicsSetCollisionControl(p_stDynamic,DNM_M_bBaseIdCardIsCollisionControl(p_IdCard));
-    DNM_M_vDynamicsSetKeepWallSpeedZ(p_stDynamic,DNM_M_bBaseIdCardIsKeepWallSpeedZ(p_IdCard));
-    DNM_M_vDynamicsSetSpeedLimit(p_stDynamic,DNM_M_bBaseIdCardIsSpeedLimit(p_IdCard));
-    DNM_M_vDynamicsSetInertia(p_stDynamic,DNM_M_bBaseIdCardIsInertia(p_IdCard));
-    DNM_M_vDynamicsSetStream(p_stDynamic,DNM_M_bBaseIdCardIsStream(p_IdCard));
-    DNM_M_vDynamicsSetStickOnPlatform(p_stDynamic,DNM_M_bBaseIdCardIsStickOnPlatform(p_IdCard));
-    DNM_M_vDynamicsSetScaleOption(p_stDynamic,DNM_M_bBaseIdCardIsScale(p_IdCard));
-    DNM_M_vDynamicsSetGravityFactor(p_stDynamic,DNM_M_xBaseIdCardGetGravityFactor(p_IdCard));
-    DNM_M_vDynamicsSetSlopeLimit(p_stDynamic,DNM_M_xBaseIdCardGetSlopeLimit(p_IdCard));
-    DNM_M_bDynamicsSetMechanicChange(p_stDynamic,TRUE);
-    DNM_M_vDynamicsSetNeverFall(p_stDynamic,FALSE);
-    DNM_M_vDynamicsSetForceSafeWalk ( p_stDynamic, FALSE );
-
-    {
-        register MTH_tdxReal xSlopeLimit = MTH_M_xSqrt (MTH_M_xDiv (MTH_C_ONE,MTH_M_xAdd(MTH_C_ONE,MTH_M_xSqr(DNM_M_xDynamicsGetSlopeLimit(p_stDynamic)))));
-        DNM_M_vDynamicsSetCosSlope ( p_stDynamic, xSlopeLimit );
-    }
-
-    if (DNM_M_bDynamicsIsAdvancedSize(p_stDynamic))
-    {
-        DNM_M_vDynamicsSetSlide(p_stDynamic,DNM_M_xBaseIdCardGetSlide(p_IdCard));
-        DNM_M_vDynamicsSetRebound(p_stDynamic,DNM_M_xBaseIdCardGetRebound(p_IdCard));
-        DNM_M_vDynamicsSetInertiaFactorX(p_stDynamic,DNM_M_xBaseIdCardGetInertiaFactorX(p_IdCard));
-        DNM_M_vDynamicsSetInertiaFactorY(p_stDynamic,DNM_M_xBaseIdCardGetInertiaFactorY(p_IdCard));
-        DNM_M_vDynamicsSetInertiaFactorZ(p_stDynamic,DNM_M_xBaseIdCardGetInertiaFactorZ(p_IdCard));
-        DNM_M_vDynamicsSetMaxSpeed(p_stDynamic,DNM_M_pBaseIdCardGetMaxSpeed(p_IdCard));
-
-        DNM_M_vDynamicsSetCollisionTranslation(p_stDynamic, POS_fn_p_stGetTranslationVector(DNM_M_p_stDynamicsGetCurrentMatrix(p_stDynamic)));
-    }
-
-    else if (DNM_M_bDynamicsIsComplexSize(p_stDynamic))
-    {
-        DNM_M_vDynamicsSetTiltIntensity(p_stDynamic,DNM_M_xBaseIdCardGetTiltIntensity(p_IdCard));
-        DNM_M_vDynamicsSetTiltInertia(p_stDynamic,DNM_M_xBaseIdCardGetTiltInertia(p_IdCard));
-        DNM_M_vDynamicsSetTiltOrigin(p_stDynamic,DNM_M_xBaseIdCardGetTiltOrigin(p_IdCard));
-    }
-}
-
-/* 0x00435DF0 */
-void DNM_fn_vChangeIdCard (DNM_tdstDynamics *_p_stDynamics,DNM_tdxHandleToMecIdentityCard _hNewIdCard)
-{
-    if (DNM_M_eBaseIdCardGetIdentity((DNM_tdstMecBaseIdCard*)(_hNewIdCard)) == DNM_eBase)
-        DNM_fn_vInitDynamic (_p_stDynamics, _hNewIdCard);
-    DNM_M_vDynamicsSetCurrentIdCard(_p_stDynamics,_hNewIdCard);
-}

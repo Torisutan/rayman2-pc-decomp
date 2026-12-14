@@ -2,7 +2,7 @@
 #define _MECBASE_H_
 
 #include "acp_base.h"
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 #include "POS/POS_types.h"
 #include "HDL/HDL.h"
 

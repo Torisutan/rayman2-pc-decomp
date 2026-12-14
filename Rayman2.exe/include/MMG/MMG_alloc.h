@@ -6,9 +6,6 @@ extern "C" {
 
 #include <stdint.h>
 
-/* 0x516148 */
-extern uint8_t MMG_g_bAllocDisabled;
-
 #ifdef WIN32
 #include <windows.h>
 

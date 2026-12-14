@@ -250,54 +250,6 @@ void GEO_xComputeObjectSphereBox(
     }
 }
 
-ACP_tdxBool GEO_bIsLookAt(GEO_tdstGeometricObject *p_stObj)
-{
-    return (ACP_tdxBool)p_stObj->ulType;
-}
-void GEO_vTurnLookAt ( GEO_tdstGeometricObject *p_stObj,
-                                         struct GLD_tdstViewportAttributes_ *hVpt,
-                                         POS_tdstCompletePosition * p_stCurrentMatrix)
-{
-    struct GLD_tdstViewportAttributes_ *p_stVptAttrib = hVpt;
-    POS_tdstCompletePosition stCamInv;
-    MTH3D_tdstVector stDir, stUp, stRight, stNewDir;
-    float fScale;
-
-    POS_fn_vInvertIsoMatrix(&stCamInv,
-        &((GLI_tdstSpecificAttributesFor3D *) p_stVptAttrib->p_vSpecificToXD)->p_stCam->stMatrix);
-
-    MTH3D_M_vSubVector(&stDir, &stCamInv.stTranslationVectorPriv, &p_stCurrentMatrix->stTranslationVectorPriv);
-
-    fScale = MTH_M_xInvSqrt(MTH3D_M_xDotProductVector(&stDir, &stDir));
-    MTH3D_M_vMulScalarVector(&stDir, fScale, &stDir);
-
-    if (p_stObj->ulType & 2) {
-        POS_fn_vGetRotationMatrixCol2(p_stCurrentMatrix, &stUp);
-    } else {
-        stUp.xX = stCamInv.stTransformMatrixPriv.stCol_1.xX;
-        stUp.xY = stCamInv.stTransformMatrixPriv.stCol_1.xY;
-        stUp.xZ = stCamInv.stTransformMatrixPriv.stCol_1.xZ;
-    }
-
-    stRight.xX = stUp.xY * stDir.xZ - stUp.xZ * stDir.xY;
-    stRight.xY = stUp.xZ * stDir.xX - stUp.xX * stDir.xZ;
-    stRight.xZ = stUp.xX * stDir.xY - stUp.xY * stDir.xX;
-
-    fScale = MTH_M_xSqrt(stRight.xX*stRight.xX + stRight.xY*stRight.xY + stRight.xZ*stRight.xZ);
-    if (MTH_C_ZERO < fScale) {
-        fScale = MTH_C_ONE / fScale;
-        stRight.xX *= fScale;
-        stRight.xY *= fScale;
-        stRight.xZ *= fScale;
-
-        stNewDir.xX = stRight.xY * stUp.xZ - stRight.xZ * stUp.xY;
-        stNewDir.xY = stRight.xZ * stUp.xX - stRight.xX * stUp.xZ;
-        stNewDir.xZ = stRight.xX * stUp.xY - stRight.xY * stUp.xX;
-
-        POS_fn_vSetRotationMatrix(p_stCurrentMatrix, &stNewDir, &stRight, &stUp);
-    }
-}
-
 MTH_tdxReal GEO_xGetZFar(void)
 {
     return GEO_g_xZFar;

@@ -160,164 +160,6 @@ void __cdecl SNA_PC_vReleaseGptTable(void)
     SNA_g_pRelocCursorEnd = NULL;
     SNA_g_pRelocCursor    = NULL;
 }
-
-/* 0x0044D4F0 */
-int __cdecl SNA_fn_bReadAllMemoryBlocks(char *_szFile)
-{
-    SNA_PC_tdstStream stStream;
-    tdstBlockInfo  stBlockInfo;
-    char           a_cTemp[256];
-    unsigned char  ucOk;
-    unsigned long  ulMainHeader = 0;
-    unsigned long  ulRead = 0;
-    int            iReadOk;
-    unsigned long  ulModule;
-    unsigned long  ulBlock;
-    unsigned long  ulThirdByte;
-    unsigned long  ulOldBase;
-    char          *p_cSavedEndBlock;
-
-    char          *p_cSavedFirstFree;
-    char          *p_cSavedMaxMem;
-    unsigned long  ulSize;
-    int            iIdx;
-
-    SNA_PC_vInitLoadLists();
-
-    ucOk = SNA_fn_bFOpen(_szFile, 2, 3, &stStream);
-    if (ucOk == 0) {
-        strcpy(a_cTemp, _szFile);
-        sprintf(_szFile, SNA_C_szFmtCd, (int)g_cCDROM, a_cTemp);
-        ucOk = SNA_fn_bFOpen(_szFile, 2, 3, &stStream);
-        while (ucOk == 0) {
-            int iResponse = SNA_p_iAskInsertCd(SNA_C_szInsertCd,
-                                               SNA_C_szInsertCd, MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL);
-            if (iResponse == 2) {
-                GLI_FatalExitOrSleep();
-            }
-            ucOk = SNA_fn_bFOpen(_szFile, 2, 3, &stStream);
-        }
-        strcpy(_szFile, a_cTemp);
-        if (ucOk == 0) {
-            return 0;
-        }
-    }
-
-    iReadOk = SNA_PC_M_bReadFile(stStream.hFile, &ulMainHeader, 4, &ulRead);
-
-    if (SNA_g_pGptContext != NULL) {
-        SNA_PC_vFreeGptTable(SNA_g_pGptContext);
-    }
-    SNA_g_pGptContext = NULL;
-    SNA_g_pGptContext = SNA_fn_pLoadRelocationTable();
-    GLI_AddToProgressBar(1);
-
-    while (iReadOk != 0) {
-        if (SNA_fn_ulFRead(&ulModule, 1, 1, &stStream) == 0) {
-            break;
-        }
-        SNA_fn_ulFRead(&ulBlock, 1, 1, &stStream);
-        SNA_fn_ulFRead(&ulThirdByte, 1, 1, &stStream);
-        Mmg_fn_vGiveInformationBlock(ulModule, ulBlock, &stBlockInfo);
-        SNA_PC_g_a_ucRelocFlag[(ulModule & 0xFF) * 10 + (ulBlock & 0xFF)] = 0;
-        SNA_fn_ulFRead(&ulOldBase, 4, 1, &stStream);
-
-        iIdx = (ulBlock & 0xFF) + (ulModule & 0xFF) * 10;
-        if ((unsigned long)stBlockInfo.p_cBeginBlock == ulOldBase) {
-            SNA_PC_g_a_lRelocDelta[iIdx] = 0;
-        } else {
-            SNA_PC_g_a_ucRelocFlag[iIdx] = 1;
-            SNA_PC_g_a_lRelocDelta[iIdx] =
-                (int)stBlockInfo.p_cBeginBlock - (int)ulOldBase;
-        }
-
-        if (ulOldBase != (unsigned long)C_p_cBlockNotValidKey) {
-
-            SNA_fn_ulFRead(&p_cSavedEndBlock, 4, 1, &stStream);
-            SNA_fn_ulFRead(&p_cSavedFirstFree, 4, 1, &stStream);
-            SNA_fn_ulFRead(&p_cSavedMaxMem, 4, 1, &stStream);
-            SNA_fn_ulFRead(&ulSize, 4, 1, &stStream);
-
-            if (SNA_PC_bIsBlockInLoadList((unsigned char)ulModule,
-                                          (char)ulBlock) == 0) {
-                if (ulSize != 0) {
-                    SNA_PC_ulSeek(&stStream, (long)ulSize, 1);
-                }
-            } else if (ulSize != 0) {
-
-                stBlockInfo.p_cMaxMem =
-                    p_cSavedMaxMem + SNA_PC_g_a_lRelocDelta[iIdx];
-                if (p_cSavedFirstFree != (char *)-1) {
-                    stBlockInfo.p_cFirstFree =
-                        p_cSavedFirstFree + SNA_PC_g_a_lRelocDelta[iIdx];
-                }
-
-                SNA_fn_ulFRead(stBlockInfo.p_cBeginBlock, 1, ulSize, &stStream);
-                Mmg_fn_vSaveInformationBlock(ulModule, ulBlock, &stBlockInfo);
-                GLI_AddToProgressBar(1);
-
-                {
-                    unsigned int   uCount = SNA_g_pGptContext->ucNbRecords;
-                    unsigned int   uRec = 0;
-
-                    if (uCount != 0) {
-                        SNA_PC_tdstGptRecord *p_stScan = SNA_g_pGptContext->d_stRecord;
-                        do {
-                            if (p_stScan->ucModule == (char)ulModule &&
-                                p_stScan->ucBlock == (char)ulBlock) {
-                                break;
-                            }
-                            uRec++;
-                            p_stScan++;
-                        } while (uRec < uCount);
-                    }
-
-                    if (uRec < uCount) {
-                        if (SNA_g_pGptContext->d_stRecord[uRec].ulNbSlots != 0) {
-                            unsigned int uSlot = 0;
-                            do {
-                                SNA_PC_tdstRelocSlot *p_stSlot =
-                                    &SNA_g_pGptContext->d_stRecord[uRec].d_stSlot[uSlot];
-                                unsigned char  ucTargetBlock  = p_stSlot->ucBlock;
-                                unsigned char  ucTargetModule = p_stSlot->ucModule;
-                                int           *p_iPtr;
-
-                                if (SNA_PC_g_a_ucRelocFlag[iIdx] == 0) {
-                                    p_iPtr = (int *)p_stSlot->ulValue;
-                                } else {
-                                    p_iPtr = (int *)(SNA_PC_g_a_lRelocDelta[iIdx] +
-                                                     (int)p_stSlot->ulValue);
-                                }
-
-                                if (ucTargetModule == g_ucTMPModuleId) {
-                                    *p_iPtr = 0;
-                                } else if (ucTargetModule != 0xFF) {
-                                    *p_iPtr += SNA_PC_g_a_lRelocDelta[
-                                        (unsigned int)ucTargetBlock +
-                                        (unsigned int)ucTargetModule * 10];
-                                }
-
-                                uSlot++;
-                            } while (uSlot < SNA_g_pGptContext->d_stRecord[uRec].ulNbSlots);
-                        }
-                        GLI_AddToProgressBar(1);
-                    }
-                }
-            }
-        }
-    }
-
-    if (SNA_g_pGptContext != NULL) {
-        SNA_PC_vFreeGptTable(SNA_g_pGptContext);
-    }
-    SNA_g_pGptContext = NULL;
-
-    if (stStream.ulChecksum != SNA_g_ulGptHeaderScratch && SNA_PC_fn_bProtectionGate())
-        SNA_PC_g_a_ulTableState[SNA_g_ulTableIndex - 1] = ~SNA_PC_g_a_ulTableState[SNA_g_ulTableIndex - 1];
-
-    SNA_PC_bCloseFile(&stStream);
-    return 1;
-}
 FILE  *SNA_g_pSndFile;   /* 0x005149B8 */
 #define SNA_p_pGetBinEvent(ulId) ((int)SND_fn_pGetBinEvent((unsigned long)(ulId)))
 
@@ -563,6 +405,164 @@ void __cdecl SNA_PC_vInitLoadLists(void)
         SNA_PC_vSortLoadList(SNA_C_pLoadList2, 2);
         SNA_g_bLoadListsSorted = 1;
     }
+}
+
+/* 0x0044D4F0 */
+int __cdecl SNA_fn_bReadAllMemoryBlocks(char *_szFile)
+{
+    SNA_PC_tdstStream stStream;
+    tdstBlockInfo  stBlockInfo;
+    char           a_cTemp[256];
+    unsigned char  ucOk;
+    unsigned long  ulMainHeader = 0;
+    unsigned long  ulRead = 0;
+    int            iReadOk;
+    unsigned long  ulModule;
+    unsigned long  ulBlock;
+    unsigned long  ulThirdByte;
+    unsigned long  ulOldBase;
+    char          *p_cSavedEndBlock;
+
+    char          *p_cSavedFirstFree;
+    char          *p_cSavedMaxMem;
+    unsigned long  ulSize;
+    int            iIdx;
+
+    SNA_PC_vInitLoadLists();
+
+    ucOk = SNA_fn_bFOpen(_szFile, 2, 3, &stStream);
+    if (ucOk == 0) {
+        strcpy(a_cTemp, _szFile);
+        sprintf(_szFile, SNA_C_szFmtCd, (int)g_cCDROM, a_cTemp);
+        ucOk = SNA_fn_bFOpen(_szFile, 2, 3, &stStream);
+        while (ucOk == 0) {
+            int iResponse = SNA_p_iAskInsertCd(SNA_C_szInsertCd,
+                                               SNA_C_szInsertCd, MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL);
+            if (iResponse == 2) {
+                GLI_FatalExitOrSleep();
+            }
+            ucOk = SNA_fn_bFOpen(_szFile, 2, 3, &stStream);
+        }
+        strcpy(_szFile, a_cTemp);
+        if (ucOk == 0) {
+            return 0;
+        }
+    }
+
+    iReadOk = SNA_PC_M_bReadFile(stStream.hFile, &ulMainHeader, 4, &ulRead);
+
+    if (SNA_g_pGptContext != NULL) {
+        SNA_PC_vFreeGptTable(SNA_g_pGptContext);
+    }
+    SNA_g_pGptContext = NULL;
+    SNA_g_pGptContext = SNA_fn_pLoadRelocationTable();
+    GLI_AddToProgressBar(1);
+
+    while (iReadOk != 0) {
+        if (SNA_fn_ulFRead(&ulModule, 1, 1, &stStream) == 0) {
+            break;
+        }
+        SNA_fn_ulFRead(&ulBlock, 1, 1, &stStream);
+        SNA_fn_ulFRead(&ulThirdByte, 1, 1, &stStream);
+        Mmg_fn_vGiveInformationBlock(ulModule, ulBlock, &stBlockInfo);
+        SNA_PC_g_a_ucRelocFlag[(ulModule & 0xFF) * 10 + (ulBlock & 0xFF)] = 0;
+        SNA_fn_ulFRead(&ulOldBase, 4, 1, &stStream);
+
+        iIdx = (ulBlock & 0xFF) + (ulModule & 0xFF) * 10;
+        if ((unsigned long)stBlockInfo.p_cBeginBlock == ulOldBase) {
+            SNA_PC_g_a_lRelocDelta[iIdx] = 0;
+        } else {
+            SNA_PC_g_a_ucRelocFlag[iIdx] = 1;
+            SNA_PC_g_a_lRelocDelta[iIdx] =
+                (int)stBlockInfo.p_cBeginBlock - (int)ulOldBase;
+        }
+
+        if (ulOldBase != (unsigned long)C_p_cBlockNotValidKey) {
+
+            SNA_fn_ulFRead(&p_cSavedEndBlock, 4, 1, &stStream);
+            SNA_fn_ulFRead(&p_cSavedFirstFree, 4, 1, &stStream);
+            SNA_fn_ulFRead(&p_cSavedMaxMem, 4, 1, &stStream);
+            SNA_fn_ulFRead(&ulSize, 4, 1, &stStream);
+
+            if (SNA_PC_bIsBlockInLoadList((unsigned char)ulModule,
+                                          (char)ulBlock) == 0) {
+                if (ulSize != 0) {
+                    SNA_PC_ulSeek(&stStream, (long)ulSize, 1);
+                }
+            } else if (ulSize != 0) {
+
+                stBlockInfo.p_cMaxMem =
+                    p_cSavedMaxMem + SNA_PC_g_a_lRelocDelta[iIdx];
+                if (p_cSavedFirstFree != (char *)-1) {
+                    stBlockInfo.p_cFirstFree =
+                        p_cSavedFirstFree + SNA_PC_g_a_lRelocDelta[iIdx];
+                }
+
+                SNA_fn_ulFRead(stBlockInfo.p_cBeginBlock, 1, ulSize, &stStream);
+                Mmg_fn_vSaveInformationBlock(ulModule, ulBlock, &stBlockInfo);
+                GLI_AddToProgressBar(1);
+
+                {
+                    unsigned int   uCount = SNA_g_pGptContext->ucNbRecords;
+                    unsigned int   uRec = 0;
+
+                    if (uCount != 0) {
+                        SNA_PC_tdstGptRecord *p_stScan = SNA_g_pGptContext->d_stRecord;
+                        do {
+                            if (p_stScan->ucModule == (char)ulModule &&
+                                p_stScan->ucBlock == (char)ulBlock) {
+                                break;
+                            }
+                            uRec++;
+                            p_stScan++;
+                        } while (uRec < uCount);
+                    }
+
+                    if (uRec < uCount) {
+                        if (SNA_g_pGptContext->d_stRecord[uRec].ulNbSlots != 0) {
+                            unsigned int uSlot = 0;
+                            do {
+                                SNA_PC_tdstRelocSlot *p_stSlot =
+                                    &SNA_g_pGptContext->d_stRecord[uRec].d_stSlot[uSlot];
+                                unsigned char  ucTargetBlock  = p_stSlot->ucBlock;
+                                unsigned char  ucTargetModule = p_stSlot->ucModule;
+                                int           *p_iPtr;
+
+                                if (SNA_PC_g_a_ucRelocFlag[iIdx] == 0) {
+                                    p_iPtr = (int *)p_stSlot->ulValue;
+                                } else {
+                                    p_iPtr = (int *)(SNA_PC_g_a_lRelocDelta[iIdx] +
+                                                     (int)p_stSlot->ulValue);
+                                }
+
+                                if (ucTargetModule == g_ucTMPModuleId) {
+                                    *p_iPtr = 0;
+                                } else if (ucTargetModule != 0xFF) {
+                                    *p_iPtr += SNA_PC_g_a_lRelocDelta[
+                                        (unsigned int)ucTargetBlock +
+                                        (unsigned int)ucTargetModule * 10];
+                                }
+
+                                uSlot++;
+                            } while (uSlot < SNA_g_pGptContext->d_stRecord[uRec].ulNbSlots);
+                        }
+                        GLI_AddToProgressBar(1);
+                    }
+                }
+            }
+        }
+    }
+
+    if (SNA_g_pGptContext != NULL) {
+        SNA_PC_vFreeGptTable(SNA_g_pGptContext);
+    }
+    SNA_g_pGptContext = NULL;
+
+    if (stStream.ulChecksum != SNA_g_ulGptHeaderScratch && SNA_PC_fn_bProtectionGate())
+        SNA_PC_g_a_ulTableState[SNA_g_ulTableIndex - 1] = ~SNA_PC_g_a_ulTableState[SNA_g_ulTableIndex - 1];
+
+    SNA_PC_bCloseFile(&stStream);
+    return 1;
 }
 
 /* 0x0044D990 */

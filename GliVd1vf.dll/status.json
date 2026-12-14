@@ -522,7 +522,7 @@
 "name": "GLI_lGetTextureMemory",
 "src": "driver/GLI_lGetTextureMemory.c",
 "len": 50,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x100085A0",

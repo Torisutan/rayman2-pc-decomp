@@ -1,7 +1,7 @@
 #ifndef RAYMAN2_AI_GSPARAM_H
 #define RAYMAN2_AI_GSPARAM_H
 
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 
 #define C_INVALID_GET 0
 #define C_VALID_GET   1

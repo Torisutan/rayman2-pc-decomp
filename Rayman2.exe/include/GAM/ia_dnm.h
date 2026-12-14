@@ -7,7 +7,7 @@
 
 #include "SPO/HieHand.h"
 #include "HDL/HDL.h"
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 
 struct DNM_stParsingDatas;
 

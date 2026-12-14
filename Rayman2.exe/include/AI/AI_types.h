@@ -2,7 +2,7 @@
 
 #include <stddef.h>
 #include "ACP/ACP_types.h"
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 #include "HIE/HIE_types.h"
 #include "AI/AI_globals.h"
 

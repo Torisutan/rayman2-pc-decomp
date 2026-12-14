@@ -101,14 +101,6 @@ void (*p_fn_vDisplayAll)()                     = fn_vEmptyFunction;
 /* 0x004E0ED8 */
 static void *GAM_PC_g_a4_pfnEngineCallback[4];
 
-/* 0x00401540 */
-DWORD WINAPI GAM_PC_fn_ulEngineThreadProc(LPVOID lpParameter)
-{
-    (void)lpParameter;
-    fn_uiEngineMainLoop();
-    return 0;
-}
-
 /* 0x004A6AAC */
 typedef struct GAM_PC_tdstMessageBoxRequest_
 {
@@ -415,6 +407,8 @@ int GAM_PC_fn_bInitDisplayAndSync(void)
     return 1;
 }
 
+DWORD WINAPI GAM_PC_fn_ulEngineThreadProc(LPVOID lpParameter);
+
 /* 0x00401540 */
 void GAM_PC_fn_vCreateEngineThread(void)
 {
@@ -429,6 +423,14 @@ void GAM_PC_fn_vCreateEngineThread(void)
                            &ulThreadId);
     GAM_PC_g_hEngineThread = hThread;
     SetThreadPriority(hThread, 0x80);
+}
+
+/* 0x00401540 */
+DWORD WINAPI GAM_PC_fn_ulEngineThreadProc(LPVOID lpParameter)
+{
+    (void)lpParameter;
+    fn_uiEngineMainLoop();
+    return 0;
 }
 
 /* 0x00401550 */

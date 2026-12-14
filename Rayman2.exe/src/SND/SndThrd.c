@@ -107,46 +107,6 @@ void __stdcall SND_fn_vQuitCriticalSectionThreadSnd(void)
     SND_pc_M_bReleaseLock(SND_pc_g_hSoundMutex);
 }
 
-void __stdcall SND_fn_vEnterCriticalSectionForErrorDisplay(void)
-{
-    SND_pc_M_vEnterCriticalSection(&SND_pc_g_stErrDispCs);
-    SND_pc_M_bSetEvent(SND_pc_g_hErrDispBusyEvent);
-    SND_pc_fn_vMouchardErrorDisplay((char *)SND_C_szSndThrdSrcFile, 0x13A);
-}
-
-void __stdcall SND_fn_vQuitCriticalSectionForErrorDisplay(void)
-{
-    SND_pc_M_bResetEvent(SND_pc_g_hErrDispBusyEvent);
-    SND_pc_M_vLeaveCriticalSection(&SND_pc_g_stErrDispCs);
-}
-
-int __stdcall SND_fn_bEnterCriticalSectionForDriverThreadSnd(void)
-{
-    SND_pc_tdhWaitable aHandles[2];
-    char   szBuffer[256];
-
-    if (SND_pc_g_ulThreadInitDone == 0) {
-        SND_fn_vDisplayError(E_uwSndInitNotDoneError, (char *)SND_C_szEmptyThrd);
-    }
-    if (SND_pc_g_hSoundMutex != NULL && SND_pc_g_hErrDispBusyEvent != NULL) {
-        sprintf(szBuffer, SND_C_szLastCallFmt,
-                (unsigned int)SND_pc_g_stMutexMouchard.ulThreadId,
-                (int)SND_pc_g_stMutexMouchard.lLine,
-                SND_pc_g_stMutexMouchard.szFile);
-        aHandles[0] = SND_pc_g_hSoundMutex;
-        aHandles[1] = SND_pc_g_hErrDispBusyEvent;
-        if (SND_pc_M_ulWaitAny(2, aHandles, SND_pc_C_ulWaitForever) == 0) {
-            if (SND_pc_M_ulWaitEvent(SND_pc_g_hErrDispBusyEvent, 0) != 0) {
-                SND_pc_g_ulMutexWaitFlag = 0;
-                SND_pc_g_ulMutexLocked   = 1;
-                return 1;
-            }
-            SND_pc_M_bReleaseLock(SND_pc_g_hSoundMutex);
-        }
-    }
-    return 0;
-}
-
 typedef const char * (*tdpfnResNameCallback)(unsigned long);
 
 #include "SND/sndtheme.h"
@@ -189,6 +149,46 @@ void __cdecl SND_pc_fn_vDesInitErrorDisplayCs(void)
     SND_pc_g_hErrDispBusyEvent = NULL;
     SND_pc_M_bResetEvent(hEvent);
     SND_pc_M_bDeleteEvent(hEvent);
+}
+
+void __stdcall SND_fn_vEnterCriticalSectionForErrorDisplay(void)
+{
+    SND_pc_M_vEnterCriticalSection(&SND_pc_g_stErrDispCs);
+    SND_pc_M_bSetEvent(SND_pc_g_hErrDispBusyEvent);
+    SND_pc_fn_vMouchardErrorDisplay((char *)SND_C_szSndThrdSrcFile, 0x13A);
+}
+
+void __stdcall SND_fn_vQuitCriticalSectionForErrorDisplay(void)
+{
+    SND_pc_M_bResetEvent(SND_pc_g_hErrDispBusyEvent);
+    SND_pc_M_vLeaveCriticalSection(&SND_pc_g_stErrDispCs);
+}
+
+int __stdcall SND_fn_bEnterCriticalSectionForDriverThreadSnd(void)
+{
+    SND_pc_tdhWaitable aHandles[2];
+    char   szBuffer[256];
+
+    if (SND_pc_g_ulThreadInitDone == 0) {
+        SND_fn_vDisplayError(E_uwSndInitNotDoneError, (char *)SND_C_szEmptyThrd);
+    }
+    if (SND_pc_g_hSoundMutex != NULL && SND_pc_g_hErrDispBusyEvent != NULL) {
+        sprintf(szBuffer, SND_C_szLastCallFmt,
+                (unsigned int)SND_pc_g_stMutexMouchard.ulThreadId,
+                (int)SND_pc_g_stMutexMouchard.lLine,
+                SND_pc_g_stMutexMouchard.szFile);
+        aHandles[0] = SND_pc_g_hSoundMutex;
+        aHandles[1] = SND_pc_g_hErrDispBusyEvent;
+        if (SND_pc_M_ulWaitAny(2, aHandles, SND_pc_C_ulWaitForever) == 0) {
+            if (SND_pc_M_ulWaitEvent(SND_pc_g_hErrDispBusyEvent, 0) != 0) {
+                SND_pc_g_ulMutexWaitFlag = 0;
+                SND_pc_g_ulMutexLocked   = 1;
+                return 1;
+            }
+            SND_pc_M_bReleaseLock(SND_pc_g_hSoundMutex);
+        }
+    }
+    return 0;
 }
 
 /* 0x00454E00 */

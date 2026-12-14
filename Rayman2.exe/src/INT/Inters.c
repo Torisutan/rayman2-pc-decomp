@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include "ACP/ACP_types.h"
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 /* 0x00491650 */
 ACP_tdxBool INT_fn_bFastRejectIntersectSegmentWithSphere(MTH3D_tdstVector *p_stVertex1,
                                                          MTH3D_tdstVector *p_stVect12,
@@ -8,7 +8,6 @@ ACP_tdxBool INT_fn_bFastRejectIntersectSegmentWithSphere(MTH3D_tdstVector *p_stV
                                                          MTH_tdxReal       xSphereRadius);
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH_xNeg.h"
-#include "MTH/MTH3D.h"
 #include "COL/Inters.h"
 #include "COL/Futil.h"
 #include "COL/Box.h"

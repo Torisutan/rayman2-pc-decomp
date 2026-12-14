@@ -1140,6 +1140,21 @@ void SND_pc_fn_vFreeObjectTypeTable(void)
     SND_RT_fn_vFreeSndEx(E_ucSndBlockMain, g_d_pstTypeObjectSoundInfos);
 }
 
+void SND_pc_fn_vFreeVolumeLines(void)
+{
+    ptdstVolumeLine pLine, pLineNext;
+    int i;
+
+    SNDLST2_M_DynamicForEachMovingElementOf(&(g_VolumeLines.pList), pLine, pLineNext, i)
+    {
+        SND_RT_fn_vFreeSndEx(E_ucSndBlockMain, pLine);
+#if defined(_DLL_COMPILATION_MODE) || defined(SUPERVISATER)
+        SND_fn_vKillVolumeLine((long)pLine);
+#endif
+    }
+    nb_volume_lines = 0;
+}
+
 void init_association(void)
 {
         SNDLST2_M_DynamicInitAnchor(&association.pList);
@@ -1455,6 +1470,37 @@ void __cdecl SND_fn_vKillAllObjectSound(void)
     for (type = 0; type < nb_object_type; type++)
         fn_vChangeVolumeForType(type, C_SOUNDVOL_MAXI);
     SND_RT_fn_vQuitCriticalSectionThreadSnd();
+}
+
+long __cdecl SND_fn_lCreateMicroSound(void)
+{
+        long lRet=C_CREATEMICRO_FAILED;
+        pMICRO_DESCRIPTION pMicro;
+
+        SND_RT_fn_vEnterCriticalSectionThreadSnd();
+        SND_RT_fn_vMouchardThreadsnd(SND_C_szSound3DSrcFile, 0x967);
+
+		if (g_iNbActiveMicros==NB_MICRO_MAX)
+		{
+			SND_fn_vDisplayError(E_uwSndSystemError,"Too many microphone");
+			SND_RT_fn_vQuitCriticalSectionThreadSnd();
+			return C_CREATEMICRO_FAILED;
+		}
+
+        g_iNbActiveMicros++;
+
+        pMicro=SND_fn_pvMallocSndEx(E_ucSndBlockMain,sizeof(MICRO_DESCRIPTION));
+        SNDLST2_M_DynamicInitElement(pMicro);
+        SNDLST2_M_DynamicAddTail(&micros_sound.pList,pMicro);
+
+        pMicro->sndId=SND_fn_lCreateMicroSnd(NULL);
+        lRet=(long)pMicro;
+
+#if defined(_DLL_COMPILATION_MODE) || defined(SUPERVISATER)
+        SND_fn_vAddMicro(lRet);
+#endif
+        SND_RT_fn_vQuitCriticalSectionThreadSnd();
+        return lRet;
 }
 
 void __cdecl SND_fn_vDestroyMicroSound(long Id)
@@ -1866,21 +1912,6 @@ int __cdecl SND_pc_fn_iSetThemeNodeByte(tdstBlockResourceMem *pRes, unsigned cha
     return TRUE;
 }
 
-void SND_pc_fn_vFreeVolumeLines(void)
-{
-    ptdstVolumeLine pLine, pLineNext;
-    int i;
-
-    SNDLST2_M_DynamicForEachMovingElementOf(&(g_VolumeLines.pList), pLine, pLineNext, i)
-    {
-        SND_RT_fn_vFreeSndEx(E_ucSndBlockMain, pLine);
-#if defined(_DLL_COMPILATION_MODE) || defined(SUPERVISATER)
-        SND_fn_vKillVolumeLine((long)pLine);
-#endif
-    }
-    nb_volume_lines = 0;
-}
-
 void __cdecl SND_fn_vDesInitSound(void)
 {
 #if defined(_DLL_COMPILATION_MODE) || defined(SUPERVISATER)
@@ -1904,37 +1935,6 @@ void __cdecl SND_fn_vDesInitSound(void)
         SND_pc_fn_vFreeDriverDlls();
 #endif
     }
-}
-
-long __cdecl SND_fn_lCreateMicroSound(void)
-{
-        long lRet=C_CREATEMICRO_FAILED;
-        pMICRO_DESCRIPTION pMicro;
-
-        SND_RT_fn_vEnterCriticalSectionThreadSnd();
-        SND_RT_fn_vMouchardThreadsnd(SND_C_szSound3DSrcFile, 0x967);
-
-		if (g_iNbActiveMicros==NB_MICRO_MAX)
-		{
-			SND_fn_vDisplayError(E_uwSndSystemError,"Too many microphone");
-			SND_RT_fn_vQuitCriticalSectionThreadSnd();
-			return C_CREATEMICRO_FAILED;
-		}
-
-        g_iNbActiveMicros++;
-
-        pMicro=SND_fn_pvMallocSndEx(E_ucSndBlockMain,sizeof(MICRO_DESCRIPTION));
-        SNDLST2_M_DynamicInitElement(pMicro);
-        SNDLST2_M_DynamicAddTail(&micros_sound.pList,pMicro);
-
-        pMicro->sndId=SND_fn_lCreateMicroSnd(NULL);
-        lRet=(long)pMicro;
-
-#if defined(_DLL_COMPILATION_MODE) || defined(SUPERVISATER)
-        SND_fn_vAddMicro(lRet);
-#endif
-        SND_RT_fn_vQuitCriticalSectionThreadSnd();
-        return lRet;
 }
 
 int __cdecl SND_pc_fn_iSetSequenceNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume)

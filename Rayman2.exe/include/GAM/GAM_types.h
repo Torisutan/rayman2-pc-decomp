@@ -2,7 +2,7 @@
 
 #include <stddef.h>
 #include "HIE/HIE_types.h"
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 #include "GAM/GAMLst.h"
 #include "GLD/GLD_Pub.h"
 #include "GLI/Vpt3D.h"

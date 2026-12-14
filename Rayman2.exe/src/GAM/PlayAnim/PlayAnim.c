@@ -1619,12 +1619,5 @@ BOOL PLA_fn_bTestIfEndOfAnim(HIE_tdxHandleToSuperObject p_stSuperObject)
     return FALSE;
 }
 
-/* 0x004192E0 */
-tdstA3dGENERAL *__cdecl fn_p_GetA3dGENERAL(unsigned short uwNumOfA3dGENERAL, unsigned long ulFrameNumber)
-{
-    (void)ulFrameNumber;
-    return &p_stA3dGENERAL[uwNumOfA3dGENERAL & 0xffff];
-}
-
 /* 0x0041A610 */
 typedef int PlayAnim_fn_vUpdateFrameMatrix_knob0, PlayAnim_fn_vUpdateFrameMatrix_knob1, PlayAnim_fn_vUpdateFrameMatrix_knob2, PlayAnim_fn_vUpdateFrameMatrix_knob3;

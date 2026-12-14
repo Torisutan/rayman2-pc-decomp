@@ -119,116 +119,6 @@ float __cdecl GLI_PC_fn_xLightRampFactor(float xValue, float xOuterLo, float xIn
     return xRes;
 }
 
-float __cdecl GLI_PC_fn_xLightBoxAttenuation(struct GLI_tdstLight_ *p_stLight, MTH3D_tdstVector *p_stPos,
-                                             MTH3D_tdstVector *p_stRef)
-{
-    float xSgnA;
-    float xSgnB;
-    float xF1;
-    float xF2;
-    float xF3;
-    float xRes;
-
-    if (p_stLight->bIsPainting == 0) {
-        /* 0x4287D9 */
-        xSgnA = MTH_M_xSign(p_stPos->xZ);
-        xSgnB = MTH_M_xSign(p_stRef->xZ);
-        if (xSgnA == xSgnB) {
-            return 0.0f;
-        }
-    }
-
-    xF1 = GLI_PC_fn_xLightRampFactor(p_stPos->xX, p_stLight->xExter_Min_Pos.xX, p_stLight->xInter_Min_Pos.xX,
-                                  p_stLight->xInter_Max_Pos.xX, p_stLight->xExter_Max_Pos.xX);
-    if (xF1 == 0.0f) {
-        return 0.0f;
-    }
-    xF2 = GLI_PC_fn_xLightRampFactor(p_stPos->xY, p_stLight->xExter_Min_Pos.xY, p_stLight->xInter_Min_Pos.xY,
-                                  p_stLight->xInter_Max_Pos.xY, p_stLight->xExter_Max_Pos.xY);
-    if (xF2 == 0.0f) {
-        return 0.0f;
-    }
-    xF3 = GLI_PC_fn_xLightRampFactor(p_stPos->xZ, p_stLight->xExter_Min_Pos.xZ, p_stLight->xInter_Min_Pos.xZ,
-                                  p_stLight->xInter_Max_Pos.xZ, p_stLight->xExter_Max_Pos.xZ);
-    if (xF3 == 0.0f) {
-        return 0.0f;
-    }
-    if (xF2 < xF1) {
-        xF2 = xF1;
-    }
-    xRes = ((1.0f - xF3) * p_stLight->xIntensity_Min
-            + (p_stLight->xIntensity_Max * xF2
-               + (1.0f - xF2) * p_stLight->xIntensity_Min) * xF3);
-    return xRes;
-}
-
-void __cdecl GLI_PC_fn_vAccumulateLightAttenuatedColor(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stObj,
-                                                       float *p_xAccum, GLI_tdstInternalGlobalValuesFor3dEngine *p_stEngine)
-{
-    POS_tdstCompletePosition stCombined;
-    MTH3D_tdstVector         stOrigin;
-    float                    xNear2;
-    float                    xFar2;
-    float                    xInvSpan;
-    float                    xMaxScale;
-    float                    xDx;
-    float                    xDy;
-    float                    xDz;
-    float                    xDist2;
-    float                    xFactor;
-    GLI_tdstAligned3DVector *p_stVtx;
-    GLI_tdstAligned3DVector *p_stVtxEnd;
-
-    xNear2 = p_stLight->xNear * p_stLight->xNear;
-    xFar2  = p_stLight->xFar * p_stLight->xFar;
-    if (xNear2 == xFar2) {
-        xInvSpan = 1.0f;
-    } else {
-        xInvSpan = 1.0f / (xFar2 - xNear2);
-    }
-    xMaxScale = POS_fn_xGetMaxScale(p_stEngine->gs_st_CurrentMatrix);
-    POS_fn_vMulMatrixMatrix(&stCombined, p_stEngine->gs_st_CameraMatrix, &p_stLight->stMatrix);
-    POS_fn_vGetTranslationVector(&stCombined, &stOrigin);
-
-    p_stVtx    = p_stEngine->GLI_TurnedScaledDisplecedPoint;
-    p_stVtxEnd = p_stVtx + p_stObj->xNbPoints;
-    while (p_stVtxEnd > p_stVtx) {
-        xDx = stOrigin.xX - p_stVtx->xX;
-        xDy = stOrigin.xY - p_stVtx->xY;
-        xDz = stOrigin.xZ - p_stVtx->xZ;
-        xDist2 = xDx * xDx;
-        if ((xDist2 < xFar2) && ((xDist2 = xDy * xDy + xDist2) < xFar2)) {
-            xDist2 = xDz * xDz + xDist2;
-            if (xNear2 <= xDist2) {
-                if (xFar2 <= xDist2) {
-                    p_stVtx++;
-                    p_xAccum += 4;
-                    continue;
-                }
-                xFactor = (xFar2 - xDist2) * xMaxScale * xInvSpan;
-            } else {
-                xFactor = xMaxScale;
-                if (xDist2 == 0.0f) {
-                    xFactor = 1.0f;
-                }
-            }
-            if (p_stLight->ucIsAlpha != 1) {
-                p_xAccum[0] = p_stLight->stColor.xR * xFactor + p_xAccum[0];
-                p_xAccum[1] = p_stLight->stColor.xG * xFactor + p_xAccum[1];
-                p_xAccum[2] = p_stLight->stColor.xB * xFactor + p_xAccum[2];
-                if (p_stLight->ucIsAlpha != 0) {
-                    p_stVtx++;
-                    p_xAccum += 4;
-                    continue;
-                }
-            }
-            p_xAccum[3] = p_stLight->stColor.xA * xFactor + p_xAccum[3];
-        }
-        p_stVtx++;
-        p_xAccum += 4;
-    }
-}
-
 float        *GLI_PC_g_pxLightColour;                 /* 0x004A729C */
 float        *GLI_PC_g_pxAccumCursor;                 /* 0x004A72A0 */
 float         GLI_PC_g_xLightFactor;                  /* 0x004A72A4 */
@@ -374,6 +264,73 @@ void __cdecl GLI_PC_fn_vAccumulateLightScaledNormalGated(struct GLI_tdstLight_ *
             p_xVtx++;
             p_xNrm++;
         }
+    }
+}
+
+void __cdecl GLI_PC_fn_vAccumulateLightAttenuatedColor(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stObj,
+                                                       float *p_xAccum, GLI_tdstInternalGlobalValuesFor3dEngine *p_stEngine)
+{
+    POS_tdstCompletePosition stCombined;
+    MTH3D_tdstVector         stOrigin;
+    float                    xNear2;
+    float                    xFar2;
+    float                    xInvSpan;
+    float                    xMaxScale;
+    float                    xDx;
+    float                    xDy;
+    float                    xDz;
+    float                    xDist2;
+    float                    xFactor;
+    GLI_tdstAligned3DVector *p_stVtx;
+    GLI_tdstAligned3DVector *p_stVtxEnd;
+
+    xNear2 = p_stLight->xNear * p_stLight->xNear;
+    xFar2  = p_stLight->xFar * p_stLight->xFar;
+    if (xNear2 == xFar2) {
+        xInvSpan = 1.0f;
+    } else {
+        xInvSpan = 1.0f / (xFar2 - xNear2);
+    }
+    xMaxScale = POS_fn_xGetMaxScale(p_stEngine->gs_st_CurrentMatrix);
+    POS_fn_vMulMatrixMatrix(&stCombined, p_stEngine->gs_st_CameraMatrix, &p_stLight->stMatrix);
+    POS_fn_vGetTranslationVector(&stCombined, &stOrigin);
+
+    p_stVtx    = p_stEngine->GLI_TurnedScaledDisplecedPoint;
+    p_stVtxEnd = p_stVtx + p_stObj->xNbPoints;
+    while (p_stVtxEnd > p_stVtx) {
+        xDx = stOrigin.xX - p_stVtx->xX;
+        xDy = stOrigin.xY - p_stVtx->xY;
+        xDz = stOrigin.xZ - p_stVtx->xZ;
+        xDist2 = xDx * xDx;
+        if ((xDist2 < xFar2) && ((xDist2 = xDy * xDy + xDist2) < xFar2)) {
+            xDist2 = xDz * xDz + xDist2;
+            if (xNear2 <= xDist2) {
+                if (xFar2 <= xDist2) {
+                    p_stVtx++;
+                    p_xAccum += 4;
+                    continue;
+                }
+                xFactor = (xFar2 - xDist2) * xMaxScale * xInvSpan;
+            } else {
+                xFactor = xMaxScale;
+                if (xDist2 == 0.0f) {
+                    xFactor = 1.0f;
+                }
+            }
+            if (p_stLight->ucIsAlpha != 1) {
+                p_xAccum[0] = p_stLight->stColor.xR * xFactor + p_xAccum[0];
+                p_xAccum[1] = p_stLight->stColor.xG * xFactor + p_xAccum[1];
+                p_xAccum[2] = p_stLight->stColor.xB * xFactor + p_xAccum[2];
+                if (p_stLight->ucIsAlpha != 0) {
+                    p_stVtx++;
+                    p_xAccum += 4;
+                    continue;
+                }
+            }
+            p_xAccum[3] = p_stLight->stColor.xA * xFactor + p_xAccum[3];
+        }
+        p_stVtx++;
+        p_xAccum += 4;
     }
 }
 
@@ -660,6 +617,49 @@ void __cdecl GLI_PC_fn_vAccumulateLightColor(struct GLI_tdstLight_ *p_stLight, v
     if (p_stLight->ucIsAlpha == 0) {
         p_xAccum[3] = p_stLight->stColor.xA + p_xAccum[3];
     }
+}
+
+float __cdecl GLI_PC_fn_xLightBoxAttenuation(struct GLI_tdstLight_ *p_stLight, MTH3D_tdstVector *p_stPos,
+                                             MTH3D_tdstVector *p_stRef)
+{
+    float xSgnA;
+    float xSgnB;
+    float xF1;
+    float xF2;
+    float xF3;
+    float xRes;
+
+    if (p_stLight->bIsPainting == 0) {
+        /* 0x4287D9 */
+        xSgnA = MTH_M_xSign(p_stPos->xZ);
+        xSgnB = MTH_M_xSign(p_stRef->xZ);
+        if (xSgnA == xSgnB) {
+            return 0.0f;
+        }
+    }
+
+    xF1 = GLI_PC_fn_xLightRampFactor(p_stPos->xX, p_stLight->xExter_Min_Pos.xX, p_stLight->xInter_Min_Pos.xX,
+                                  p_stLight->xInter_Max_Pos.xX, p_stLight->xExter_Max_Pos.xX);
+    if (xF1 == 0.0f) {
+        return 0.0f;
+    }
+    xF2 = GLI_PC_fn_xLightRampFactor(p_stPos->xY, p_stLight->xExter_Min_Pos.xY, p_stLight->xInter_Min_Pos.xY,
+                                  p_stLight->xInter_Max_Pos.xY, p_stLight->xExter_Max_Pos.xY);
+    if (xF2 == 0.0f) {
+        return 0.0f;
+    }
+    xF3 = GLI_PC_fn_xLightRampFactor(p_stPos->xZ, p_stLight->xExter_Min_Pos.xZ, p_stLight->xInter_Min_Pos.xZ,
+                                  p_stLight->xInter_Max_Pos.xZ, p_stLight->xExter_Max_Pos.xZ);
+    if (xF3 == 0.0f) {
+        return 0.0f;
+    }
+    if (xF2 < xF1) {
+        xF2 = xF1;
+    }
+    xRes = ((1.0f - xF3) * p_stLight->xIntensity_Min
+            + (p_stLight->xIntensity_Max * xF2
+               + (1.0f - xF2) * p_stLight->xIntensity_Min) * xF3);
+    return xRes;
 }
 
 void __cdecl GLI_vSendObjectToParallelLightOtherType(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stVtxBlk,

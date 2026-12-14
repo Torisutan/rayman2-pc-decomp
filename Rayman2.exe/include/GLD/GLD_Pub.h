@@ -3,7 +3,7 @@
 #ifdef WIN32
 #include <windows.h>
 #endif
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 #include "GLD/GLD_Pu1.h"
 
 typedef short   GLD_tdhDevice;

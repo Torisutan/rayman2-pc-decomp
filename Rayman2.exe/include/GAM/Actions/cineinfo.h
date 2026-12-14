@@ -1,7 +1,8 @@
 #ifndef RAYMAN2_GAM_CINEINFO_H
 #define RAYMAN2_GAM_CINEINFO_H
 
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
+#include "MEC/DNMMth.h"
 #include "ACP/ACP_types.h"
 #include "GAM/GAMLst.h"
 

@@ -1,7 +1,6 @@
 #ifndef RAYMAN2_AI_CAM_BASE_H
 #define RAYMAN2_AI_CAM_BASE_H
 
-#include "MTH/MTH_types.h"
 #include "MTH/MTH3D.h"
 #include "HIE/HIE_types.h"
 #include "DNM/DNM_types.h"

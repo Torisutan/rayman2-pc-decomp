@@ -1621,24 +1621,6 @@ tdstNodeInterpret *__cdecl fn_p_stIsIsShapnessMax(
     return p_stTree;
 }
 
-/* 0x00488100 */
-tdstNodeInterpret *__cdecl fn_p_stIsMorphing(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
-{
-    enum tdeCondId_      eCondId = M_eCondIdInterpret(p_stTree - 1);
-    HIE_tdstSuperObject *hNewSuperObjPerso;
-    AI_tdstGetSetParam   stValue;
-
-    fn_vGetUltraOperatorPerso(
-        fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
-
-    p_stTree  = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-    *p_lValue = (long)MOR_fn_bIsChannelMorphed(
-                           p_SuperObjPerso, M_GetSetParam_lValue(&stValue));
-
-    return p_stTree;
-}
-
 #include "MEC/dnmcame.h"
 
 /* 0x004897B0 */

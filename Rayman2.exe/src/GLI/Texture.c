@@ -353,107 +353,6 @@ void __cdecl GLI_PC_fn_vExpandRows32B(uint32_t *pBuffer, int lHeight, int lWidth
 #include "GLI/devinfo.h"
 
 #define GLI_PC_C_ulHalfSumMask  0x7f7f7f7fUL
-void __cdecl GLI_PC_fn_vColorKeyNeighborhoodPassB(int hTexture, uint32_t ulBuffer)
-{
-    uint32_t  ulWidth, ulHeight, ulKey;
-    uint32_t  ulPixCount, ulRowOffset, ulCol;
-    int       lYPrev, lYNext, lXPrev, lXNext;
-    uint32_t *p_ulCursor;
-    uint32_t *p_ulPix;
-    GLI_tdstTexture *p_stTexture;
-
-    p_ulPix     = (uint32_t *)(uintptr_t)ulBuffer;
-    p_stTexture = (GLI_tdstTexture *)(intptr_t)hTexture;
-    ulWidth  = (uint32_t)p_stTexture->uwWidth;
-    ulHeight = (uint32_t)p_stTexture->uwHeight;
-    ulKey    = p_stTexture->ulChromakeyColorRGBA;
-
-    if ((ulWidth == 1) && (ulHeight == 1)) {
-        return;
-    }
-
-    ulPixCount = ulWidth * ulHeight;
-
-    ulRowOffset = 0;
-    while (ulRowOffset < ulPixCount) {
-        ulCol      = 0;
-        p_ulCursor = p_ulPix + ulRowOffset;
-        while (ulCol < ulWidth) {
-            uint32_t ulRgb = *p_ulCursor & 0xffffffu;
-            if (ulRgb == (ulKey & 0xffffffu)) {
-                *p_ulCursor = ulRgb;
-            } else {
-                *p_ulCursor = *p_ulCursor | 0xff000000u;
-            }
-            ulCol++;
-            p_ulCursor++;
-        }
-        ulRowOffset += ulWidth;
-    }
-
-    ulRowOffset = 0;
-    while (ulRowOffset < ulPixCount) {
-
-        lYPrev = (ulRowOffset == 0) ? (int)ulWidth : -(int)ulWidth;
-        lYNext = (ulRowOffset == (ulHeight - 1) * ulWidth)
-                     ? -(int)ulWidth : (int)ulWidth;
-
-        ulCol = 0;
-        while (ulCol < ulWidth) {
-            int       lOff_self;
-            uint32_t  ulAcc;
-            uint32_t  ulNeigh;
-
-            lXPrev = (ulCol == 0)            ?  1 : -1;
-            lXNext = (ulCol == ulWidth - 1)  ? -1 :  1;
-            lOff_self = (int)ulCol + (int)ulRowOffset;
-            ulAcc = 0;
-
-            if ((p_ulPix[lOff_self] & 0xff000000u) == 0) {
-
-                int      lOff;
-
-                lOff   = lOff_self + lXNext;
-                ulNeigh = p_ulPix[lOff];
-                if ((ulNeigh & 0xff000000u) != 0) {
-                    ulAcc = (ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask;
-                }
-                lOff   = lOff_self + lXPrev;
-                ulNeigh = p_ulPix[lOff];
-                if ((ulNeigh & 0xff000000u) != 0) {
-                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
-                }
-                ulNeigh = p_ulPix[lYNext + lOff_self];
-                if ((ulNeigh & 0xff000000u) != 0) {
-                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
-                }
-                ulNeigh = p_ulPix[(lOff_self + lXNext) + lYNext];
-                if ((ulNeigh & 0xff000000u) != 0) {
-                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
-                }
-                ulNeigh = p_ulPix[lYNext + (lOff_self + lXPrev)];
-                if ((ulNeigh & 0xff000000u) != 0) {
-                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
-                }
-                ulNeigh = p_ulPix[lYPrev + lOff_self];
-                if ((ulNeigh & 0xff000000u) != 0) {
-                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
-                }
-                ulNeigh = p_ulPix[(lOff_self + lXNext) + lYPrev];
-                if ((ulNeigh & 0xff000000u) != 0) {
-                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
-                }
-                ulNeigh = p_ulPix[lYPrev + (lOff_self + lXPrev)];
-                if ((ulNeigh & 0xff000000u) != 0) {
-                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
-                }
-                p_ulPix[lOff_self] = ulAcc & 0xffffffu;
-            }
-            ulCol++;
-        }
-        ulRowOffset += ulWidth;
-    }
-}
 
 /* 0x004254b0 */
 void __cdecl GLI_PC_fn_vColorKeyNeighborhoodPassA(uint32_t *pPixels,
@@ -800,6 +699,8 @@ void __cdecl GLI_PC_fn_vLoadTextureSourceB(void *p_stTexture, char *p_szFileName
 
     GLI_PC_fn_vFreeIfNotNull((void **)&p_vTakeOwnership);
 }
+
+void __cdecl GLI_PC_fn_vColorKeyNeighborhoodPassB(int hTexture, uint32_t ulBuffer);
 
 /* 0x00426550 */
 void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
@@ -1285,6 +1186,107 @@ void __cdecl GLI_PC_fn_vApplyColorKeyAlpha(uint32_t *pPixels,
             *pPixels = ulPixel | 0xff000000u;
         }
         ++pPixels;
+    }
+}
+void __cdecl GLI_PC_fn_vColorKeyNeighborhoodPassB(int hTexture, uint32_t ulBuffer)
+{
+    uint32_t  ulWidth, ulHeight, ulKey;
+    uint32_t  ulPixCount, ulRowOffset, ulCol;
+    int       lYPrev, lYNext, lXPrev, lXNext;
+    uint32_t *p_ulCursor;
+    uint32_t *p_ulPix;
+    GLI_tdstTexture *p_stTexture;
+
+    p_ulPix     = (uint32_t *)(uintptr_t)ulBuffer;
+    p_stTexture = (GLI_tdstTexture *)(intptr_t)hTexture;
+    ulWidth  = (uint32_t)p_stTexture->uwWidth;
+    ulHeight = (uint32_t)p_stTexture->uwHeight;
+    ulKey    = p_stTexture->ulChromakeyColorRGBA;
+
+    if ((ulWidth == 1) && (ulHeight == 1)) {
+        return;
+    }
+
+    ulPixCount = ulWidth * ulHeight;
+
+    ulRowOffset = 0;
+    while (ulRowOffset < ulPixCount) {
+        ulCol      = 0;
+        p_ulCursor = p_ulPix + ulRowOffset;
+        while (ulCol < ulWidth) {
+            uint32_t ulRgb = *p_ulCursor & 0xffffffu;
+            if (ulRgb == (ulKey & 0xffffffu)) {
+                *p_ulCursor = ulRgb;
+            } else {
+                *p_ulCursor = *p_ulCursor | 0xff000000u;
+            }
+            ulCol++;
+            p_ulCursor++;
+        }
+        ulRowOffset += ulWidth;
+    }
+
+    ulRowOffset = 0;
+    while (ulRowOffset < ulPixCount) {
+
+        lYPrev = (ulRowOffset == 0) ? (int)ulWidth : -(int)ulWidth;
+        lYNext = (ulRowOffset == (ulHeight - 1) * ulWidth)
+                     ? -(int)ulWidth : (int)ulWidth;
+
+        ulCol = 0;
+        while (ulCol < ulWidth) {
+            int       lOff_self;
+            uint32_t  ulAcc;
+            uint32_t  ulNeigh;
+
+            lXPrev = (ulCol == 0)            ?  1 : -1;
+            lXNext = (ulCol == ulWidth - 1)  ? -1 :  1;
+            lOff_self = (int)ulCol + (int)ulRowOffset;
+            ulAcc = 0;
+
+            if ((p_ulPix[lOff_self] & 0xff000000u) == 0) {
+
+                int      lOff;
+
+                lOff   = lOff_self + lXNext;
+                ulNeigh = p_ulPix[lOff];
+                if ((ulNeigh & 0xff000000u) != 0) {
+                    ulAcc = (ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask;
+                }
+                lOff   = lOff_self + lXPrev;
+                ulNeigh = p_ulPix[lOff];
+                if ((ulNeigh & 0xff000000u) != 0) {
+                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
+                }
+                ulNeigh = p_ulPix[lYNext + lOff_self];
+                if ((ulNeigh & 0xff000000u) != 0) {
+                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
+                }
+                ulNeigh = p_ulPix[(lOff_self + lXNext) + lYNext];
+                if ((ulNeigh & 0xff000000u) != 0) {
+                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
+                }
+                ulNeigh = p_ulPix[lYNext + (lOff_self + lXPrev)];
+                if ((ulNeigh & 0xff000000u) != 0) {
+                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
+                }
+                ulNeigh = p_ulPix[lYPrev + lOff_self];
+                if ((ulNeigh & 0xff000000u) != 0) {
+                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
+                }
+                ulNeigh = p_ulPix[(lOff_self + lXNext) + lYPrev];
+                if ((ulNeigh & 0xff000000u) != 0) {
+                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
+                }
+                ulNeigh = p_ulPix[lYPrev + (lOff_self + lXPrev)];
+                if ((ulNeigh & 0xff000000u) != 0) {
+                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
+                }
+                p_ulPix[lOff_self] = ulAcc & 0xffffffu;
+            }
+            ulCol++;
+        }
+        ulRowOffset += ulWidth;
     }
 }
 

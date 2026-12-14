@@ -1,7 +1,7 @@
 #ifndef GLI_VISUSET_H
 #define GLI_VISUSET_H
 
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 #include "ISI/ISI_Ext.h"
 
   typedef struct GEO_tdstVisualSet_ *GEO_tdxHandleToVisualSet;

@@ -1,7 +1,7 @@
 #ifndef __AGO_globals_h__
 #define __AGO_globals_h__
 
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 
 #undef EXTERN
 #if !defined(D_AGO_VariableDefine)

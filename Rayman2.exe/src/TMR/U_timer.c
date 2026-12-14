@@ -9,37 +9,6 @@
 
 __declspec(dllimport) DWORD __stdcall timeGetTime(void);
 
-short TMR_fn_wInitLibrary( void )
-{
-
-    if (TimerLibOk != 0) return (0);
-
-    memset((unsigned char*)a_stTimerTab,0,sizeof(tdstTimer)*C_uwTimerMaxCount);
-    wTimerCount = 0;
-
-    a3_ulTimerFrequency[C_wTimerFrequencyLow] = fn_ulTimerTickPerSecond(C_wTimerFrequencyLow);
-
-    a3_ulTimerFrequency[C_wTimerFrequencyMedium] = fn_ulTimerTickPerSecond(C_wTimerFrequencyMedium);
-
-    a3_ulTimerFrequency[C_wTimerFrequencyHigh] = fn_ulTimerTickPerSecond(C_wTimerFrequencyHigh);
-
-    a3_ulEventFrequency[C_wTimerFrequencyLow] = fn_ulTimerEventTickPerSecond(C_wTimerFrequencyLow);
-
-    a3_ulEventFrequency[C_wTimerFrequencyMedium] = fn_ulTimerEventTickPerSecond(C_wTimerFrequencyMedium);
-
-    a3_ulEventFrequency[C_wTimerFrequencyHigh] = fn_ulTimerEventTickPerSecond(C_wTimerFrequencyHigh);
-
-    if (!TMR_g_wErmOK)
-    {
-        Erm_M_InitErrMsg(Tmr);
-        TMR_g_wErmOK = 1;
-    }
-
-    TimerLibOk++;
-
-    return (0);
-}
-
 unsigned long __cdecl fn_ulTimerTickPerSecond(short sChannel)
 {
     int iCh = (int)sChannel;

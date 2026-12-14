@@ -249,17 +249,3 @@ SND_tdxHandleToSoundMaterial __cdecl GMT_fn_hGetSoundMaterial(GMT_tdxHandleToGam
 }
 
 #include "DNM/DNM_types.h"
-unsigned short __cdecl fn_xMaskOfObstacle(DNM_tdstObstacle *_p_stObstacle)
-{
-    if (_p_stObstacle != (void *)0)
-    {
-        GMT_tdxHandleToGameMaterial hGameMaterial = DNM_M_hObstacleGetCollidedMaterial(_p_stObstacle);
-        if (GMT_fn_b_ulIsValid(hGameMaterial))
-        {
-            GMT_tdxHandleToCollideMaterial hMaterialCollide = GMT_fn_hGetCollideMaterial(hGameMaterial);
-            if (hMaterialCollide != 0 && hMaterialCollide != (GMT_tdxHandleToCollideMaterial)-1)
-                return GMT_fn_hGetCollideMaterialIdentifier(hMaterialCollide);
-        }
-    }
-    return 0;
-}

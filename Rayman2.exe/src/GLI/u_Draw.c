@@ -61,6 +61,85 @@ void GLI_vDraw2DSprite(struct GLD_tdstViewportAttributes_ *p_stVpt,
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     (*GLI_DRV_g_vSendSpriteToClip)(a4_st2DVertex, MTH_C_ONE, GLI_BIG_GLOBALS);
 }
+#include "AGO/AGO_pub.h"
+#define GLI_SPRITE_MATERIAL_MASK   (GLI_C_lAllIsEnable - GLI_C_lIsTestingBackface - GLI_C_lIsNotGrided)
+extern unsigned char g_GLI_bForceAAAColor;
+extern unsigned char g_GLI_ForcedAAAColor[3];
+
+static const float GLI_gs_xOnePercent = 0.01f;   /* 0x0049c618 */
+
+void __cdecl GLI_vDraw2DSpriteWithPercent(
+    GLD_tdstViewportAttributes *p_stViewport,
+    MTH_tdxReal XMin, MTH_tdxReal YMin,
+    MTH_tdxReal XMax, MTH_tdxReal YMax,
+    ACP_tdxHandleOfMaterial hMaterial)
+{
+
+    unsigned int ulRightInPix  = p_stViewport->dwWidth;
+    unsigned int ulBottomInPix = p_stViewport->dwHeight;
+
+    float fWidth, fHeight;
+    float fXMinScaled, fXMaxScaled, fYMinScaled, fYMaxScaled;
+    fWidth  = MTH_M_xLongToReal(ulRightInPix);
+    fXMinScaled = XMin * GLI_gs_xOnePercent * fWidth;
+    fXMaxScaled = XMax * GLI_gs_xOnePercent * fWidth;
+    fHeight = MTH_M_xLongToReal(ulBottomInPix);
+    fYMinScaled = YMin * GLI_gs_xOnePercent * fHeight;
+    fYMaxScaled = YMax * GLI_gs_xOnePercent * fHeight;
+
+    {
+
+    GLI_tdstAligned2DVector aQuad[4];
+    aQuad[0].xX = fXMaxScaled;  aQuad[0].xY = fYMinScaled;  aQuad[0].xOoZ = 1.0f;
+    aQuad[1].xX = fXMinScaled;  aQuad[1].xY = fYMinScaled;  aQuad[1].xOoZ = 1.0f;
+    aQuad[2].xX = fXMinScaled;  aQuad[2].xY = fYMaxScaled;  aQuad[2].xOoZ = 1.0f;
+    aQuad[3].xX = fXMaxScaled;  aQuad[3].xY = fYMaxScaled;  aQuad[3].xOoZ = 1.0f;
+
+    GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
+    GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = GLI_SPRITE_MATERIAL_MASK;
+    GLI_BIG_GLOBALS->lHierachDrawMask = GLI_SPRITE_MATERIAL_MASK;
+    GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_SPRITE_MATERIAL_MASK;
+
+    GLI_vDoMaterialSelection(GLI_BIG_GLOBALS);
+    GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
+
+    /* 0x4A72AC */
+    if (g_GLI_bForceAAAColor != 0) {
+
+        unsigned long ulAlphaMask;
+        unsigned long ulFullColor;
+        unsigned long ulForcedColor;
+        unsigned long aColors[4];
+
+        ulAlphaMask = GLI_BIG_GLOBALS->ulColorInitForSprite & 0xff000000UL;
+
+        ulFullColor = ulAlphaMask | 0x00ffffffUL;
+
+        /* 0x4297ae */
+        {
+            unsigned char r = g_GLI_ForcedAAAColor[0];
+            unsigned char g = g_GLI_ForcedAAAColor[1];
+            unsigned char b = g_GLI_ForcedAAAColor[2];
+            ulForcedColor = ulAlphaMask
+                          | ((unsigned long)r << 16)
+                          | ((unsigned long)g <<  8)
+                          | (unsigned long)b;
+        }
+
+        aColors[0] = ulFullColor;
+        aColors[1] = ulFullColor;
+        aColors[2] = ulForcedColor;
+        aColors[3] = ulForcedColor;
+
+        (*GLI_DRV_vSendSpriteToClipWithColors_)(aQuad, aColors, AGO_g_xZValueForSprite,
+                                                GLI_BIG_GLOBALS);
+    } else {
+
+        (*GLI_DRV_vSendSpriteToClip_)(aQuad, AGO_g_xZValueForSprite, GLI_BIG_GLOBALS);
+    }
+
+    }
+}
 
 extern unsigned char g_bHasTextureAnimationFinished;
 extern unsigned char g_bTakeCareOfAnimationCoordination;
@@ -344,6 +423,93 @@ int GLI_vDrawWorldOrthoPlanarSprite(MTH3D_tdstVector *pPosition,
     g_bTakeCareOfAnimationCoordination = 0;
     g_bOneShotAnim = 0;
     return g_bHasTextureAnimationFinished;
+}
+#include "SCT/Sector.h"
+#include "GLI/Camera.h"
+#include "GLI/Texture.h"
+#include "HIE/HieSpObj.h"
+
+/* 0x00429F70 */
+static const double GLI_PC_dInvPi = 0.3183098861837907;
+
+unsigned char __cdecl fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt)
+{
+    struct GLD_tdstViewportAttributes_ *p_stVptAttr;
+    SECT_tdxHandleOfSectorObject hSectorObject;
+    MTH3D_tdstVector a3_stVector[3];
+    float          aVert[16];
+    float          aUV[8];
+    float          dfAlpha;
+    unsigned long  ulSavedMode;
+
+    p_stVptAttr = (struct GLD_tdstViewportAttributes_ *)p_stVpt;
+
+    hSectorObject = (SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject((HIE_tdstSuperObject *)hCamSector);
+    if (hSectorObject->pSkyVisualMaterial == NULL) {
+        return 0;
+    }
+
+    POS_fn_vGetTransformMatrix(
+        HIE_fn_hGetSuperObjectGlobalMatrix((HIE_tdstSuperObject *)hCamera),
+        &a3_stVector[0], &a3_stVector[1], &a3_stVector[2]);
+
+    if (MTH3D_M_xGetZofVector(&a3_stVector[0]) > 0.9f) {
+        dfAlpha = 0.0f;
+    } else {
+        dfAlpha = (float)-(atan2(MTH3D_M_xGetYofVector(&a3_stVector[0]),
+                                 MTH3D_M_xGetXofVector(&a3_stVector[0])) * GLI_PC_dInvPi);
+    }
+
+    aVert[0]  = (float)p_stVptAttr->dwClipLeftInPix;
+    aVert[1]  = (float)p_stVptAttr->dwClipTopInPix;
+    aVert[4]  = (float)p_stVptAttr->dwClipRightInPix;
+    aVert[9]  = (float)p_stVptAttr->dwClipBottomInPix;
+    aVert[5]  = aVert[1];
+    aVert[8]  = aVert[4];
+    aVert[12] = aVert[0];
+    aVert[13] = aVert[9];
+
+    aUV[0] = dfAlpha;
+    aUV[1] = MTH3D_M_xGetZofVector(&a3_stVector[2]);
+    aUV[2] = dfAlpha - (-1.0f);
+    aUV[3] = MTH3D_M_xGetZofVector(&a3_stVector[2]);
+    aUV[4] = dfAlpha - (-1.0f);
+    aUV[5] = MTH3D_M_xGetZofVector(&a3_stVector[2]) - (-1.0f);
+    aUV[6] = dfAlpha;
+    aUV[7] = aUV[5];
+
+    GLI_vSetGlobalAlpha(255.0f);
+
+    GLI_BIG_GLOBALS->hCurrentMaterial = hSectorObject->pSkyVisualMaterial;
+    GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = (GLI_C_lAllIsEnable - GLI_C_lIsTestingBackface);
+    GLI_BIG_GLOBALS->lHierachDrawMask = (GLI_C_lAllIsEnable - GLI_C_lIsTestingBackface);
+    GLI_BIG_GLOBALS->lCurrentDrawMask = (GLI_C_lAllIsEnable - GLI_C_lIsTestingBackface);
+    ulSavedMode = (unsigned long)GLI_BIG_GLOBALS->xFogIsOn;
+    GLI_BIG_GLOBALS->xFogIsOn = 2;
+    GLI_BIG_GLOBALS->ulSpecularColorForSprite =
+        (unsigned long)hSectorObject->FogIntensity << 24;
+
+    GLI_vDoMaterialSelection(GLI_BIG_GLOBALS);
+
+    GLI_BIG_GLOBALS->ulColorInitForSprite =
+        (GLI_BIG_GLOBALS->ulColorInitForSprite & 0xffffffUL)
+        | ((unsigned long)hSectorObject->FogIntensity << 24);
+
+    (*GLI_DRV_vSetClipWindow_PTR)(
+        (float)p_stVptAttr->dwClipLeftInPix,
+        (float)p_stVptAttr->dwClipRightInPix,
+        (float)p_stVptAttr->dwClipTopInPix,
+        (float)p_stVptAttr->dwClipBottomInPix,
+        GLI_BIG_GLOBALS);
+
+    (*GLI_DRV_vSendSpriteToClipWithUV_)(
+        (struct GLI_tdstAligned2DVector_ *)aVert,
+        (MTH_tdxReal *)aUV,
+        0.00006103515625f,
+        (struct GLI_tdstInternalGlobalValuesFor3dEngine_ *)GLI_BIG_GLOBALS);
+
+    GLI_BIG_GLOBALS->xFogIsOn = ulSavedMode;
+    return 1;
 }
 
 void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *p_stViewport,

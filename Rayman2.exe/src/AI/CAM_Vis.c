@@ -29,9 +29,6 @@
 
 #include "AI/CAM_Vis.h"
 
-#pragma optimize("y", off)
-#pragma optimize("", on)
-
 #define CAM_C_xEpsilonLastMove  ((MTH_tdxReal)1.0e-4f)
 
 #include "AI/CAM_Tool.h"

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "ACP/ACP_types.h"
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 
 struct GEO_tdstColor_;
 struct GLI_tdstTexture_;

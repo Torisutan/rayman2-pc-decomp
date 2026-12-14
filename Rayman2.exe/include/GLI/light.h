@@ -40,6 +40,7 @@ extern GEO_tdstColor	GLI_stFogColor;   /* 0x00504000 */
 extern ACP_tdxBool	GLI_g_bSaveFog;   /* 0x00503D68 */
 
 extern tdstFogParams	GLI_g_stSaveFog;   /* 0x00503D80 */
+extern tdstFogParams	GLI_g_stGlobalFog;
 
 extern tdstFogParams GLI_ga_stFogTable[ GLI_C_lMaxFog ];   /* 0x00503DC0 */
 extern tdstFogParams *GLI_gp_stCurrentFog;   /* 0x004A0714 */

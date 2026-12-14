@@ -455,10 +455,3 @@ void __cdecl fn_vFreeArrayOfElts3d(MS_tdxHandleTo3dData h_3dData)
     fn_p_st3dDataGetCurrentFrame(h_3dData)->p_stArrayOfElts3d = NULL;
     fn_v3dDataSetSizeOfArrayOfElts3d(h_3dData, 0);
 }
-
-/* 0x00419480 */
-void __cdecl GAM_PC_fn_vCopyArrayOfElts20(tdstObjectsTablesList *p_stList)
-{
-    memcpy(p_stList->d_stObjectsTable, p_stList->d_stInitObjectsTable,
-           (unsigned int)p_stList->wNumberOfElement * 20);
-}

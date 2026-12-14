@@ -4,7 +4,7 @@
 #include "HIE/HIE_types.h"
 #include "GEO/GEO_types.h"
 #include "GEO/GeoObj.h"
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 #include "TMP/Tmp_Ext.h"
 #include "GAM/GAM_types.h"
 #include "GAM/ChanList.h"

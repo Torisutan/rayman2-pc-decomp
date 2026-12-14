@@ -77,6 +77,7 @@ __declspec(dllimport) void *__stdcall ShellExecuteA(void *hWnd, const char *lpOp
 #include "AI/List.h"
 #include "HIE/HieSpObj.h"
 #include "SPO/HieDef.h"
+
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 #include "GAM/Actions/3dData.h"
 
@@ -7739,93 +7740,12 @@ tdstNodeInterpret *__cdecl fn_p_stJFFTXTProcedure(
     return p_stTree;
 }
 
-/* 0x00487FD0 */
-tdstNodeInterpret *__cdecl fn_p_stPrepareMorph(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
-{
-    ACP_tdxIndex    xStartIndexInObjectTable;
-    ACP_tdxIndex    xEndIndexInObjectTable;
-    int             iNbMillisecond;
-    unsigned char   ucMorphType;
-    ACP_tdxIndex    xChannelIndex;
-    AI_tdstGetSetParam	stValue [5];
-
-    enum tdeProcedureId_ eProcId=M_eProcedureIdInterpret(p_stTree-1);
-
-    HIE_tdstSuperObject *hNewSuperObjPerso;
-    fn_vGetUltraOperatorPerso (fn_ucGetProcedureUltraOperator(eProcId),p_SuperObjPerso,&hNewSuperObjPerso);
-
-    M_EvalNextParameter(&stValue[0]);
-    M_EvalNextParameter(&stValue[1]);
-    M_EvalNextParameter(&stValue[2]);
-    M_EvalNextParameter(&stValue[3]);
-    M_EvalNextParameter(&stValue[4]);
-
-    xStartIndexInObjectTable = M_GetSetParam_lValue(&stValue[0]);
-    xEndIndexInObjectTable   = M_GetSetParam_lValue(&stValue[1]);
-    iNbMillisecond           = M_GetSetParam_lValue(&stValue[2]);
-    ucMorphType              = M_GetSetParam_lValue(&stValue[3]);
-    xChannelIndex            = M_GetSetParam_lModuleValue(&stValue[4]);
-
-    if (MOR_fn_xPrepareMorph (p_SuperObjPerso, xStartIndexInObjectTable, xEndIndexInObjectTable,
-                              iNbMillisecond, 0, iNbMillisecond, ucMorphType, xChannelIndex) == -1)
-    {
-        M_AIWarningErrorAndNeverStopForDebug(E_uwAIWarningScriptError, C_ucErmOpenInfoWindow,
-                                             "Morphing requires two objects with the same number of points");
-    }
-
-    return (p_stTree);
-}
-
-/* 0x004880B0 */
-tdstNodeInterpret *__cdecl fn_p_stStopMorph(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
-{
-    enum tdeProcedureId_  eProcId = M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam    stParam;
-    HIE_tdstSuperObject  *hNewSuperObjPerso;
-
-    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcId), p_SuperObjPerso, &hNewSuperObjPerso);
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    MOR_fn_xStopMorph(p_SuperObjPerso, stParam.uParam.uwValue);
-    return p_stTree;
-}
-
-/* 0x00488160 */
-tdstNodeInterpret *__cdecl fn_p_stMorphing(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
-{
-    enum tdeProcedureId_  eProcId = M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam    stValue[4];
-    tdstNodeInterpret *p_stNode;
-    HIE_tdstSuperObject  *hNewSuperObjPerso;
-    ACP_tdxIndex          xStartIndexInObjectTable, xEndIndexInObjectTable, xRatio, xChannelIndex;
-
-    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcId), p_SuperObjPerso, &hNewSuperObjPerso);
-
-    p_stNode = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue[0]);
-    p_stNode = fn_p_stEvalTree(p_SuperObjPerso, p_stNode, &stValue[1]);
-    p_stNode = fn_p_stEvalTree(p_SuperObjPerso, p_stNode, &stValue[2]);
-    p_stNode = fn_p_stEvalTree(p_SuperObjPerso, p_stNode, &stValue[3]);
-    xStartIndexInObjectTable = stValue[0].uParam.lValue;
-    xEndIndexInObjectTable   = stValue[1].uParam.lValue;
-    xRatio                   = stValue[2].uParam.lValue;
-    xChannelIndex            = stValue[3].uParam.lValue;
-
-    if (MOR_fn_xMorphing(p_SuperObjPerso, (ACP_tdxIndex)(xStartIndexInObjectTable - 1),
-                         (ACP_tdxIndex)(xEndIndexInObjectTable - 1), xRatio, xChannelIndex) == -1) {
-        M_AIWarningErrorAndNeverStopForDebug(E_uwAIWarningScriptError, C_ucErmOpenInfoWindow,
-                                             "Morphing requires two objects with the same number of points");
-    }
-    return p_stNode;
-}
-
 #include "IPO/IPOHandl.h"
 #include "IPO/IPOProto.h"
 #include "PO/POProto.h"
 void __cdecl RAY_vComputeAllIPOInSector(HIE_tdstSuperObject *p_stNode)
 {
-    void          *hIPO;
+    IPO_tdxHandleToInstanciatedPhysicalObject hIPO;
     void          *hPO;
     void          *hVisualSet;
     short          sCount;
@@ -7841,10 +7761,10 @@ void __cdecl RAY_vComputeAllIPOInSector(HIE_tdstSuperObject *p_stNode)
     if ((p_stNode->ulTypeOfLinkedObject & (HIE_C_ulIPO | HIE_C_ulIPO_Mirror)) != 0)
     {
         hIPO = p_stNode->hLinkedObject.p_Void;
-        hPO = IPO_fn_hGetPhysicalObject((IPO_tdxHandleToInstanciatedPhysicalObject)hIPO);
+        hPO = IPO_fn_hGetPhysicalObject(hIPO);
         hVisualSet = PO_fn_hGetVisualSet(hPO);
         sCount = (short)GLI_lGetVisualSetNumbertOfLOD(hVisualSet);
-        hRLI = IPO_fn_hGetRadiosity((IPO_tdxHandleToInstanciatedPhysicalObject)hIPO);
+        hRLI = IPO_fn_hGetRadiosity(hIPO);
         if (hRLI == NULL)
         {
             hRLI = ISI_fn_hCreateISI(sCount);
@@ -7858,7 +7778,7 @@ void __cdecl RAY_vComputeAllIPOInSector(HIE_tdstSuperObject *p_stNode)
                     sIndex++;
                 } while ((int)sIndex < (int)sCount);
             }
-            IPO_fn_vSetRadiosity((IPO_tdxHandleToInstanciatedPhysicalObject)hIPO, hRLI);
+            IPO_fn_vSetRadiosity(hIPO, hRLI);
         }
 
         if (0 < (int)sCount)

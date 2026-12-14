@@ -1,7 +1,7 @@
 #ifndef __GEO_COLOR_H
 #define __GEO_COLOR_H
 
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 
 #define GLI_tdstColor GEO_tdstColor
 

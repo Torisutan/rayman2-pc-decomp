@@ -1,7 +1,6 @@
 #ifndef __DNMPARDA_H__
 #define __DNMPARDA_H__
 
-#include "MTH/MTH_types.h"
 #include "MTH/MTH3D.h"
 
 #ifdef __cplusplus

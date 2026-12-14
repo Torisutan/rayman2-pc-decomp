@@ -3,7 +3,7 @@
 
 #include "cpa_expt.h"
 #include "ACP/ACP_types.h"
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 
 #define INT_C_xNoSolution   0
 #define INT_C_xOneSolution  1

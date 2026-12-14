@@ -11,7 +11,7 @@
 #define MAGNET_POSITION_MODIFIED    4
 
 #if defined(D_MSMagnet_StructureDefine)
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 #include "ACP/ACP_types.h"
 #include "MGT/MGTStruc.h"
 

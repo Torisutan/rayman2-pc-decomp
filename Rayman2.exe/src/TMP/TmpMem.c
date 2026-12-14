@@ -29,9 +29,10 @@ void __cdecl TMP_fn_vCreateLevelMemory(unsigned long ulSize)
 void *__cdecl TMP_fnp_vMalloc(unsigned long ulSize)
 {
     void *pUser = NULL;
+    static unsigned char ucDynamicAlloc = FALSE;
 
     Mmg_M_SetModeAlloc4Ch(TMP,(unsigned char)TMP_g_ucMemoryBlock,C_ucMmgDefaultChannel);
-    if (MMG_g_bAllocDisabled == 0) {
+    if (ucDynamicAlloc == 0) {
         pUser = Mmg_fn_p_vAlloc4Ch(ulSize,C_ucMmgDefaultChannel);
         if (pUser != NULL) {
             goto zero_allocation;

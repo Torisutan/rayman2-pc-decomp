@@ -81,117 +81,9 @@ void __cdecl MEC_fn_vUpdateSpeed(HIE_tdstSuperObject *hSupObj)
 
 #define	MYH_C_PiMinusPiBy6		   MTH_M_xSub(MTH_C_Pi, MTH_C_PiBy6)
 
-void __cdecl DNM_fn_vDynamicsCameraPositionParsing (
-	MTH_tdxReal _xSpeed, MTH_tdxReal _xIncSpeed, MTH_tdxReal _xDecSpeed, MTH_tdxReal _xLastNorm,
-	char _cIgnoreParsing, char _cIgnoreInertia,
-	MTH3D_tdstVector *_p_stActualPos, MTH3D_tdstVector *_p_stShiftingSrc,
-	MTH3D_tdstVector *_p_stDestPos, MTH3D_tdstVector *_p_stShiftingResult)
-{
-	MTH_tdxReal xNorm, xNormSrc, xTmpNorm;
-	MTH_tdxReal xFactAccel, xInt;
-	MTH_tdxReal xNormWanted;
-	ACP_tdxBool bNormWantedIsModified = FALSE;
-	MTH_tdxReal xScale;
-
-	xNormWanted = xNormSrc = MTH3D_M_xNormVector(_p_stShiftingSrc);
-
-	/* 0x0049C6F8 */
-	if((_cIgnoreParsing) || (MTH_M_bLessEqual(xNormSrc, MTH_M_xConstFloatToReal(0.001f))))
-	{
-		MTH3D_M_vAddVector(_p_stDestPos, _p_stActualPos, _p_stShiftingSrc);
-		MTH3D_M_vCopyVector(_p_stShiftingResult, _p_stShiftingSrc);
-		return;
-	}
-
-	if (MTH_M_bEqualZero(_xSpeed))
-	{
-		MTH3D_M_vCopyVector(_p_stDestPos, _p_stActualPos);
-		MTH3D_M_vNullVector(_p_stShiftingSrc);
-		return;
-	}
-
-	MTH3D_M_vCopyVector(_p_stShiftingResult, _p_stShiftingSrc);
-
-	if (MTH_M_bGreater(xNormSrc, _xSpeed))
-	{
-		xNormWanted = _xSpeed;
-		bNormWantedIsModified = TRUE;
-	}
-
-	if (!_cIgnoreInertia)
-	{
-
-		xNorm = xNormSrc;
-		if (!MTH_M_bIsNull(_xDecSpeed))
-		{
-			xInt = MTH_M_xMul(_xSpeed, _xDecSpeed);
-			if (MTH_M_bLess(xNorm, xInt))
-			{
-				xNorm = MTH_M_xDiv(xNorm, _xDecSpeed);
-				if (MTH_M_bGreater(xNorm, MTH_M_xConstFloatToReal(0.001f)) && MTH_M_bLess(xNorm, xNormWanted))
-				{
-					bNormWantedIsModified = TRUE;
-					xNormWanted = xNorm;
-				}
-			}
-		}
-
-		if (!MTH_M_bIsNull(_xIncSpeed))
-		{
-			xFactAccel = MTH_M_xDiv(_xSpeed, _xIncSpeed);
-			if (MTH_M_bGreater(xNormWanted, (xTmpNorm = MTH_M_xAdd(_xLastNorm, xFactAccel))))
-			{
-				bNormWantedIsModified = TRUE;
-				xNormWanted = xTmpNorm;
-			}
-		}
-	}
-
-	if (bNormWantedIsModified)
-	{
-		xScale = MTH_M_xDiv(xNormWanted, xNormSrc);
-		MTH3D_M_vMulScalarVector(_p_stShiftingResult, xScale, _p_stShiftingResult);
-	}
-
-	MTH3D_M_vAddVector(_p_stDestPos, _p_stActualPos, _p_stShiftingResult);
-}
-
 typedef int DNMCame_MTH_p_stRotationComputeRotationWith2Vectors_knob0, DNMCame_MTH_p_stRotationComputeRotationWith2Vectors_knob1, DNMCame_MTH_p_stRotationComputeRotationWith2Vectors_knob2, DNMCame_MTH_p_stRotationComputeRotationWith2Vectors_knob3, DNMCame_MTH_p_stRotationComputeRotationWith2Vectors_knob4;
-MTH_tdstRotation * __cdecl MTH_p_stRotationComputeRotationWith2Vectors (MTH_tdstRotation *_p_stResult, MTH3D_tdstVector *_p_stSrcUnitVector, MTH3D_tdstVector *_p_stImaUnitVector)
-{
-	MTH3D_tdstVector *p_stAxis;
-	MTH_tdxReal xCos;
-	MTH_tdxReal xEpsilon = MTH_M_xConstFloatToReal(1.0e-5f);
 
-	p_stAxis = MTH_M_p_stRotationGetAxis(_p_stResult);
-	MTH3D_M_vCrossProductVectorWithoutBuffer(p_stAxis, _p_stSrcUnitVector, _p_stImaUnitVector);
-
-	if (MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetXofVector(p_stAxis), xEpsilon) &&
-	    MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetYofVector(p_stAxis), xEpsilon) &&
-	    MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetZofVector(p_stAxis), xEpsilon))
-	{
-		if (MTH_M_bEqualWithEpsilon(MTH3D_M_xGetXofVector(_p_stSrcUnitVector), MTH3D_M_xGetXofVector(_p_stImaUnitVector), xEpsilon) &&
-		    MTH_M_bEqualWithEpsilon(MTH3D_M_xGetYofVector(_p_stSrcUnitVector), MTH3D_M_xGetYofVector(_p_stImaUnitVector), xEpsilon) &&
-		    MTH_M_bEqualWithEpsilon(MTH3D_M_xGetZofVector(_p_stSrcUnitVector), MTH3D_M_xGetZofVector(_p_stImaUnitVector), xEpsilon))
-			{ MTH_M_RotationSetNull(_p_stResult); }
-		else
-			MTH_M_xRotationSetAngle(_p_stResult, MTH_C_Pi);
-	}
-	else
-	{
-		MTH3D_M_vNormalizeVector(p_stAxis, p_stAxis);
-
-		xCos = MTH3D_M_xDotProductVector(_p_stSrcUnitVector, _p_stImaUnitVector);
-		if (MTH_M_bLessEqual(xCos, MTH_C_MinusONE))
-			MTH_M_xRotationSetAngle(_p_stResult, MTH_C_Pi);
-		else if (MTH_M_bGreaterEqual(xCos, MTH_C_ONE))
-			{ MTH_M_RotationSetNull(_p_stResult); }
-		else
-			MTH_M_xRotationSetAngle(_p_stResult, MTH_M_xACos(xCos));
-	}
-
-	return _p_stResult;
-}
+MTH_tdstRotation * __cdecl MTH_p_stRotationComputeRotationWith2Vectors (MTH_tdstRotation *_p_stResult, MTH3D_tdstVector *_p_stSrcUnitVector, MTH3D_tdstVector *_p_stImaUnitVector);
 
 typedef int DNMCame_MTH_p_stRotationMulVector_knob0, DNMCame_MTH_p_stRotationMulVector_knob1,
 	DNMCame_MTH_p_stRotationMulVector_knob2, DNMCame_MTH_p_stRotationMulVector_knob3,
@@ -202,33 +94,6 @@ typedef int DNMCame_MTH_p_stRotationMulVector_knob0, DNMCame_MTH_p_stRotationMul
 	DNMCame_MTH_p_stRotationMulVector_knob4, DNMCame_MTH_p_stRotationMulVector_knob5,
 	DNMCame_MTH_p_stRotationMulVector_knob6, DNMCame_MTH_p_stRotationMulVector_knob7,
 	DNMCame_MTH_p_stRotationMulVector_knob8, DNMCame_MTH_p_stRotationMulVector_knob9;
-MTH3D_tdstVector * __cdecl MTH_p_stRotationMulVector (MTH_tdstRotation *_p_stRotation, MTH3D_tdstVector *_p_stSource, MTH3D_tdstVector *_p_stResult)
-{
-	MTH3D_tdstVector stTmp0, stTmp1;
-	MTH3D_tdstVector *p_stAxis;
-	MTH_tdxReal xCos, xSin, xValue, xAngle;
-
-	xAngle = MTH_M_xRotationGetAngle(_p_stRotation);
-	xCos = MTH_M_xCos(xAngle);
-	xSin = MTH_M_xSin(xAngle);
-	p_stAxis = MTH_M_p_stRotationGetAxis(_p_stRotation);
-
-	MTH3D_M_vCrossProductVector(&stTmp0, p_stAxis, _p_stSource);
-	MTH3D_M_vMulScalarVector(&stTmp0, xSin, &stTmp0);
-
-	xValue = MTH_M_xMul(MTH3D_M_xDotProductVector(p_stAxis, _p_stSource), MTH_M_xSub(MTH_C_ONE, xCos));
-	MTH3D_M_vCopyVector(&stTmp1, p_stAxis);
-	MTH3D_M_vMulScalarVector(&stTmp1, xValue, &stTmp1);
-
-	if(_p_stSource != _p_stResult)
-		MTH3D_M_vCopyVector(_p_stResult, _p_stSource);
-	MTH3D_M_vMulScalarVector(_p_stResult, xCos, _p_stResult);
-
-	MTH3D_M_vAddVector(_p_stResult, _p_stResult, &stTmp1);
-	MTH3D_M_vAddVector(_p_stResult, _p_stResult, &stTmp0);
-
-	return _p_stResult;
-}
 
 typedef int DNMCame_MTH_p_stRotationMulVector_knob0, DNMCame_MTH_p_stRotationMulVector_knob1,
 	DNMCame_MTH_p_stRotationMulVector_knob2, DNMCame_MTH_p_stRotationMulVector_knob3,
@@ -391,6 +256,81 @@ void __cdecl DNM_fn_vDynamicsTakeCareOfLastMove (MTH3D_tdstVector *_p_stShifting
 
 		MTH3D_M_vMulScalarVector(_p_stShiftingResult, xNormShiftingResult, &stTempVector);
 	}
+}
+
+void __cdecl DNM_fn_vDynamicsCameraPositionParsing (
+	MTH_tdxReal _xSpeed, MTH_tdxReal _xIncSpeed, MTH_tdxReal _xDecSpeed, MTH_tdxReal _xLastNorm,
+	char _cIgnoreParsing, char _cIgnoreInertia,
+	MTH3D_tdstVector *_p_stActualPos, MTH3D_tdstVector *_p_stShiftingSrc,
+	MTH3D_tdstVector *_p_stDestPos, MTH3D_tdstVector *_p_stShiftingResult)
+{
+	MTH_tdxReal xNorm, xNormSrc, xTmpNorm;
+	MTH_tdxReal xFactAccel, xInt;
+	MTH_tdxReal xNormWanted;
+	ACP_tdxBool bNormWantedIsModified = FALSE;
+	MTH_tdxReal xScale;
+
+	xNormWanted = xNormSrc = MTH3D_M_xNormVector(_p_stShiftingSrc);
+
+	/* 0x0049C6F8 */
+	if((_cIgnoreParsing) || (MTH_M_bLessEqual(xNormSrc, MTH_M_xConstFloatToReal(0.001f))))
+	{
+		MTH3D_M_vAddVector(_p_stDestPos, _p_stActualPos, _p_stShiftingSrc);
+		MTH3D_M_vCopyVector(_p_stShiftingResult, _p_stShiftingSrc);
+		return;
+	}
+
+	if (MTH_M_bEqualZero(_xSpeed))
+	{
+		MTH3D_M_vCopyVector(_p_stDestPos, _p_stActualPos);
+		MTH3D_M_vNullVector(_p_stShiftingSrc);
+		return;
+	}
+
+	MTH3D_M_vCopyVector(_p_stShiftingResult, _p_stShiftingSrc);
+
+	if (MTH_M_bGreater(xNormSrc, _xSpeed))
+	{
+		xNormWanted = _xSpeed;
+		bNormWantedIsModified = TRUE;
+	}
+
+	if (!_cIgnoreInertia)
+	{
+
+		xNorm = xNormSrc;
+		if (!MTH_M_bIsNull(_xDecSpeed))
+		{
+			xInt = MTH_M_xMul(_xSpeed, _xDecSpeed);
+			if (MTH_M_bLess(xNorm, xInt))
+			{
+				xNorm = MTH_M_xDiv(xNorm, _xDecSpeed);
+				if (MTH_M_bGreater(xNorm, MTH_M_xConstFloatToReal(0.001f)) && MTH_M_bLess(xNorm, xNormWanted))
+				{
+					bNormWantedIsModified = TRUE;
+					xNormWanted = xNorm;
+				}
+			}
+		}
+
+		if (!MTH_M_bIsNull(_xIncSpeed))
+		{
+			xFactAccel = MTH_M_xDiv(_xSpeed, _xIncSpeed);
+			if (MTH_M_bGreater(xNormWanted, (xTmpNorm = MTH_M_xAdd(_xLastNorm, xFactAccel))))
+			{
+				bNormWantedIsModified = TRUE;
+				xNormWanted = xTmpNorm;
+			}
+		}
+	}
+
+	if (bNormWantedIsModified)
+	{
+		xScale = MTH_M_xDiv(xNormWanted, xNormSrc);
+		MTH3D_M_vMulScalarVector(_p_stShiftingResult, xScale, _p_stShiftingResult);
+	}
+
+	MTH3D_M_vAddVector(_p_stDestPos, _p_stActualPos, _p_stShiftingResult);
 }
 
 MTH_tdxReal __cdecl DNM_fn_xDynamicsCameraAngleParsing (
@@ -1057,32 +997,4 @@ void __cdecl MEC_fn_vUpdateMatrix(DNM_tdstDynamics *p_stDynamic,
                                       DNM_M_p_stDynamicsGetScaleZ(p_stDynamic));
 
     POS_fn_vSetScaleMatrix(_hMatrix, &stI, &stJ, &stK);
-}
-
-void __cdecl MTH_fn_vVectorPlaneProjection (MTH3D_tdstVector *_p_stResult, MTH3D_tdstVector *_p_stSource, MTH3D_tdstVector *_p_stPlaneNorm, MTH3D_tdstVector *_p_stProjDirection)
-{
-	MTH3D_tdstVector a_stVector[1];
-	MTH3D_tdstVector *p_stTmp = a_stVector;
-
-	MTH_tdxReal xAlpha;
-	MTH_tdxReal xDotProduct;
-
-	if (_p_stProjDirection != _p_stPlaneNorm)
-		xDotProduct = MTH3D_M_xDotProductVector(_p_stProjDirection, _p_stPlaneNorm);
-	else
-		xDotProduct = MTH_C_ONE;
-
-	if (MTH_M_bDifferentZero(xDotProduct))
-	{
-		xAlpha = MTH_M_xNeg(MTH3D_M_xDotProductVector(_p_stSource, _p_stPlaneNorm));
-
-		xAlpha = MTH_M_xDiv(xAlpha, xDotProduct);
-
-		MTH3D_M_vMulScalarVector(p_stTmp, xAlpha, _p_stProjDirection);
-
-		if (_p_stResult != _p_stSource)
-			MTH3D_M_vCopyVector(_p_stResult, _p_stSource);
-
-		MTH3D_M_vAddVector(_p_stResult, _p_stResult, p_stTmp);
-	}
 }

@@ -170,6 +170,36 @@ long __cdecl GLI_xIsGliInit(void)
 {
     return g_lGliInit;
 }
+#include "MMG/SNA_reloc.h"
+void          __cdecl GLI_PC_fn_vLoadTexGlobalsTail(void);     /* 0x00423640 */
+void          __cdecl GLI_PC_fn_vLoadTexGlobalsFull(void);     /* 0x004237f0 */
+
+/* 0x00421820 */
+void __cdecl GLI_vEndofGeometricLoad(void)
+{
+    if (SNA_PC_g_bSaveLoadFix == 0) {
+        GLI_PC_fn_vLoadTexGlobalsTail();
+        GLI_vComputeTextures();
+    } else {
+        GLI_PC_fn_vLoadTexGlobalsFull();
+    }
+    if (SNA_g_pGptContext != NULL) {
+        SNA_PC_vFreeGptTable(SNA_g_pGptContext);
+    }
+    SNA_g_pGptContext = NULL;
+}
+#include "GLI/misc_trivial.h"
+
+/* 0x00421860 */
+void __cdecl GLI_vSignalCurrentMemoryChannel(unsigned char CurrentChannel)
+{
+    GLI_PC_fn_vSetCurrentTextureMemoryChannel(CurrentChannel);
+}
+
+void __cdecl GLI_vKillMemoryChannel(unsigned char CurrentChannel)
+{
+    GLI_PC_fn_vUnloadTexturesOfKey(CurrentChannel);
+}
 
 long __cdecl GLI_fnl_InitDll(void)
 {

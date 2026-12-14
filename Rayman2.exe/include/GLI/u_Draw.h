@@ -1,7 +1,7 @@
 #pragma once
 
 #include "ACP/ACP_types.h"
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 
 struct GLD_tdstViewportAttributes_;
 

@@ -292,25 +292,3 @@ DNM_tdstDynamics * __cdecl fn_p_stDynamGetDynamicsSO(HIE_tdstSuperObject *hSupOb
 
     return p_stDynamics;
 }
-
-void __cdecl DNM_fn_vDynamicsCopyClone ( DNM_tdstDynamics *_p_stDst, DNM_tdstDynamics *_p_stSrc )
-{
-	DNM_tdstReport* p_stReport=NULL;
-
-	if (DNM_M_bDynamicsIsCollisionReport(_p_stDst))
-	{
-
-		p_stReport = DNM_M_p_stDynamicsGetReport (_p_stDst);
-	}
-
-	if (DNM_M_bDynamicsIsComplexSize(_p_stSrc)) memcpy ( _p_stDst, _p_stSrc, DNM_C_xCloneComplexBytes );
-	else if (DNM_M_bDynamicsIsAdvancedSize(_p_stSrc)) memcpy ( _p_stDst, _p_stSrc, DNM_C_xCloneAdvancedBytes );
-	else memcpy ( _p_stDst, _p_stSrc, DNM_C_xCloneBaseBytes );
-
-	if (p_stReport)
-	{
-		DNM_M_p_stDynamicsGetReport(_p_stDst) = p_stReport;
-		if (DNM_M_bDynamicsIsCollisionReport(_p_stSrc))
-			memcpy ( p_stReport, DNM_M_p_stDynamicsGetReport(_p_stSrc), DNM_C_xCloneReportBytes );
-	}
-}

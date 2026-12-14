@@ -14,7 +14,8 @@
 #include "GAM/PlayAnim.h"
 #include "HIE/HIE_types.h"
 
-#define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject) != (HIE_tdstSuperObject *)0)
+#include "SPO/HieDef.h"
+#define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 
 #define AI_MAGIC_lReadLong(p)  ((p)->eType == 8 ? (long)(p)->uParam.xValue : (p)->uParam.lValue)
 

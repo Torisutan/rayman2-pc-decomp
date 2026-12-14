@@ -5,7 +5,7 @@
 #include "MEC/hMecMatC.h"
 #include "GMT/GMT_types.h"
 #include "ACP/ACP_types.h"
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 #include "MTH/MTH2D.h"
 
 #define GEO_C_xElementNULL								0

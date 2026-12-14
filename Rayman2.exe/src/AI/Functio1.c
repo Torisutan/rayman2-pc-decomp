@@ -11,7 +11,7 @@
 #include "GAM/PlayAnim.h"
 #include "GAM/Actions/CollSet.h"
 #include "GAM/Actions/MSSound.h"
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 #include "HIE/HIE_types.h"
 #include "HIE/HieSpObj.h"
 #include "AI/AI_types.h"
@@ -1367,6 +1367,20 @@ tdstNodeInterpret *__cdecl fn_p_stNamesFunc(
         return p_stTree;
         break;
     }
+}
+unsigned short __cdecl fn_xMaskOfObstacle(DNM_tdstObstacle *_p_stObstacle)
+{
+    if (_p_stObstacle != (void *)0)
+    {
+        GMT_tdxHandleToGameMaterial hGameMaterial = DNM_M_hObstacleGetCollidedMaterial(_p_stObstacle);
+        if (GMT_fn_b_ulIsValid(hGameMaterial))
+        {
+            GMT_tdxHandleToCollideMaterial hMaterialCollide = GMT_fn_hGetCollideMaterial(hGameMaterial);
+            if (hMaterialCollide != 0 && hMaterialCollide != (GMT_tdxHandleToCollideMaterial)-1)
+                return GMT_fn_hGetCollideMaterialIdentifier(hMaterialCollide);
+        }
+    }
+    return 0;
 }
 
 /* 0x00479260 */

@@ -2,7 +2,6 @@
 #define RAYMAN2_PRT_PRT_TYPES_H
 
 #include "ACP/ACP_types.h"
-#include "MTH/MTH_types.h"
 #include "MTH/MTH3D.h"
 #include "MTH/MTH2D.h"
 #include "GEO/GEO_types.h"
