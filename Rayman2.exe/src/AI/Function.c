@@ -4955,6 +4955,147 @@ tdstNodeInterpret *__cdecl fn_p_stGetStdGameLimit(
     return p_stTree;
 }
 
+#include "MMG/SNA_reloc.h"
+
+#pragma optimize("", off)
+
+tdstNodeInterpret *__cdecl fn_p_ExecuteVariable(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+{
+
+    AI_tdstMind       *v1;
+    enum tdeFuncId_    v2;
+    unsigned long      v3 = 0;
+    unsigned long      v4;
+    unsigned long      v5[16];
+    AI_tdpfnPcExecVar  v6;
+    unsigned long      v7;
+    unsigned char     *v8;
+
+    if (SNA_g_lProtectionGate != 0)
+    {
+        __asm { mov dword ptr [AI_PC_g_pvExecVarResume], offset L_body }
+        __asm { mov dword ptr [AI_PC_g_pvExecVarExit], offset L_epi }
+        return (tdstNodeInterpret *)0;
+    }
+L_body:
+    v2 = M_eFuncIdInterpret(p_stTree-1);
+    if (v2 == eFunc_ExecuteVariable)
+    {
+        M_vEvalNextVarId(v1, v4);
+        v6 = (AI_tdpfnPcExecVar)((tdstArray *)M_GetDsgVarAddr(v1, v4))->d_ArrayElement;
+        if (*(unsigned char *)v6 != 0)
+        {
+            M_vEvalNextVarId(v1, v7);
+            v8 = (unsigned char *)((tdstArray *)M_GetDsgVarAddr(v1, v7))->d_ArrayElement;
+            MMG_PC_fn_vFillTamperApiTable(v5);
+            M_EvalNextParameter(p_stValue);
+            if (M_ReturnParam_lValue(p_stValue) != 0)
+            {
+                *v8 = (unsigned char)g_cCDROM;
+            }
+            v3 = v6(v8, v5);
+        }
+        else
+        {
+            p_stTree = fn_p_stSkipThisArgument(p_stTree);
+            p_stTree = fn_p_stSkipThisArgument(p_stTree);
+        }
+    }
+    M_Full_GetSetParam_Integer(p_stValue, v3);
+
+    __asm { mov eax, p_stTree }
+L_epi:
+    ;
+}
+
+#pragma optimize("", on)
+
+/* 0x0047B0E0 */
+tdstNodeInterpret *__cdecl fn_p_stComputeProtectKey(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+{
+    enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree-1);
+    HIE_tdstSuperObject  *hNewSuperObjPerso;
+    unsigned long         ulKey = 0;
+    unsigned long         ulSeed;
+    AI_tdstGetSetParam    stParam;
+
+    fn_vGetUltraOperatorPerso(
+        fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+    M_EvalNextParameter(&stParam);
+
+    if (eFuncId == eFunc_ComputeProtectKey)
+    {
+        ulSeed = (unsigned long)M_GetSetParam_lValue(&stParam) ^ 0x075bd924u;
+        ulKey  = ulSeed * 0xbc8fu + (ulSeed / 0xadc8u) * 0x80000001u;
+    }
+
+    M_Full_GetSetParam_Integer(p_stValue, ulKey);
+    return p_stTree;
+}
+
+/* 0x0047B170 */
+tdstNodeInterpret *__cdecl fn_p_stComputeXor(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+{
+    enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree-1);
+    unsigned long         ulResult = 0;
+    unsigned long         ulModule;
+    unsigned long         ulValue1;
+    unsigned char        *p_ucStub;
+    unsigned char        *p_ucEnd;
+    void                 *hProcess;
+    AI_tdstGetSetParam    stParam1;
+    AI_tdstGetSetParam    stParam2;
+
+    AI_PRO_M_vCallModuleStub(ulModule);
+
+    M_EvalNextParameter(&stParam1);
+    ulValue1 = (unsigned long)M_GetSetParam_lValue(&stParam1);
+    if (eFuncId == eFunc_GetMemoryValue)
+    {
+        ulResult = *(unsigned long *)(ulModule + ulValue1);
+    }
+    else
+    {
+        M_EvalNextParameter(&stParam2);
+        switch (eFuncId)
+        {
+        case eFunc_Xor:         ulResult = ulValue1 ^ (unsigned long)M_GetSetParam_lValue(&stParam2); break;
+        case AI_PC_C_And:       ulResult = ulValue1 & (unsigned long)M_GetSetParam_lValue(&stParam2); break;
+        case AI_PC_C_Or:        ulResult = ulValue1 | (unsigned long)M_GetSetParam_lValue(&stParam2); break;
+        case eFunc_DivUnsigned: ulResult = ulValue1 / (unsigned long)M_GetSetParam_lValue(&stParam2); break;
+        case eFunc_MulUnsigned: ulResult = ulValue1 * (unsigned long)M_GetSetParam_lValue(&stParam2); break;
+        case eFunc_AddUnsigned: ulResult = ulValue1 + (unsigned long)M_GetSetParam_lValue(&stParam2); break;
+        case eFunc_SubUnsigned: ulResult = ulValue1 - (unsigned long)M_GetSetParam_lValue(&stParam2); break;
+        }
+    }
+
+    M_GetSetParam_lValue(p_stValue) = (long)ulResult;
+    M_GetSetParam_Type(p_stValue) = E_vt_PositiveInteger;
+    return p_stTree;
+}
+
+/* 0x0047B340 */
+tdstNodeInterpret *__cdecl AI_PC_fn_p_stComputeNotU(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+{
+    unsigned long         ulModule;
+    unsigned char        *p_ucStub;
+    unsigned char        *p_ucEnd;
+    void                 *hProcess;
+    AI_tdstGetSetParam    stParam;
+
+    AI_PRO_M_vCallModuleStub(ulModule);
+
+    M_EvalNextParameter(&stParam);
+    M_GetSetParam_lValue(p_stValue) = (long)~(unsigned long)M_GetSetParam_lValue(&stParam);
+    M_GetSetParam_Type(p_stValue) = E_vt_PositiveInteger;
+    return p_stTree;
+}
+
 /* 0x0047B480 */
 tdstNodeInterpret *__cdecl fn_p_stDistanceToPersoCenter(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
@@ -6398,145 +6539,4 @@ tdstNodeInterpret *__cdecl fn_p_stSaveGameFunction(
 
     M_Full_GetSetParam_Integer( p_stValue, (long)bReturn );
     return (p_stTree);
-}
-
-#include "MMG/SNA_reloc.h"
-
-#pragma optimize("", off)
-
-tdstNodeInterpret *__cdecl fn_p_ExecuteVariable(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
-{
-
-    AI_tdstMind       *v1;
-    enum tdeFuncId_    v2;
-    unsigned long      v3 = 0;
-    unsigned long      v4;
-    unsigned long      v5[16];
-    AI_tdpfnPcExecVar  v6;
-    unsigned long      v7;
-    unsigned char     *v8;
-
-    if (SNA_g_lProtectionGate != 0)
-    {
-        __asm { mov dword ptr [AI_PC_g_pvExecVarResume], offset L_body }
-        __asm { mov dword ptr [AI_PC_g_pvExecVarExit], offset L_epi }
-        return (tdstNodeInterpret *)0;
-    }
-L_body:
-    v2 = M_eFuncIdInterpret(p_stTree-1);
-    if (v2 == eFunc_ExecuteVariable)
-    {
-        M_vEvalNextVarId(v1, v4);
-        v6 = (AI_tdpfnPcExecVar)((tdstArray *)M_GetDsgVarAddr(v1, v4))->d_ArrayElement;
-        if (*(unsigned char *)v6 != 0)
-        {
-            M_vEvalNextVarId(v1, v7);
-            v8 = (unsigned char *)((tdstArray *)M_GetDsgVarAddr(v1, v7))->d_ArrayElement;
-            MMG_PC_fn_vFillTamperApiTable(v5);
-            M_EvalNextParameter(p_stValue);
-            if (M_ReturnParam_lValue(p_stValue) != 0)
-            {
-                *v8 = (unsigned char)g_cCDROM;
-            }
-            v3 = v6(v8, v5);
-        }
-        else
-        {
-            p_stTree = fn_p_stSkipThisArgument(p_stTree);
-            p_stTree = fn_p_stSkipThisArgument(p_stTree);
-        }
-    }
-    M_Full_GetSetParam_Integer(p_stValue, v3);
-
-    __asm { mov eax, p_stTree }
-L_epi:
-    ;
-}
-
-#pragma optimize("", on)
-
-/* 0x0047B0E0 */
-tdstNodeInterpret *__cdecl fn_p_stComputeProtectKey(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
-{
-    enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree-1);
-    HIE_tdstSuperObject  *hNewSuperObjPerso;
-    unsigned long         ulKey = 0;
-    unsigned long         ulSeed;
-    AI_tdstGetSetParam    stParam;
-
-    fn_vGetUltraOperatorPerso(
-        fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
-
-    M_EvalNextParameter(&stParam);
-
-    if (eFuncId == eFunc_ComputeProtectKey)
-    {
-        ulSeed = (unsigned long)M_GetSetParam_lValue(&stParam) ^ 0x075bd924u;
-        ulKey  = ulSeed * 0xbc8fu + (ulSeed / 0xadc8u) * 0x80000001u;
-    }
-
-    M_Full_GetSetParam_Integer(p_stValue, ulKey);
-    return p_stTree;
-}
-
-/* 0x0047B170 */
-tdstNodeInterpret *__cdecl fn_p_stComputeXor(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
-{
-    enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree-1);
-    unsigned long         ulResult = 0;
-    unsigned long         ulModule;
-    unsigned long         ulValue1;
-    unsigned char        *p_ucStub;
-    unsigned char        *p_ucEnd;
-    void                 *hProcess;
-    AI_tdstGetSetParam    stParam1;
-    AI_tdstGetSetParam    stParam2;
-
-    AI_PRO_M_vCallModuleStub(ulModule);
-
-    M_EvalNextParameter(&stParam1);
-    ulValue1 = (unsigned long)M_GetSetParam_lValue(&stParam1);
-    if (eFuncId == eFunc_GetMemoryValue)
-    {
-        ulResult = *(unsigned long *)(ulModule + ulValue1);
-    }
-    else
-    {
-        M_EvalNextParameter(&stParam2);
-        switch (eFuncId)
-        {
-        case eFunc_Xor:         ulResult = ulValue1 ^ (unsigned long)M_GetSetParam_lValue(&stParam2); break;
-        case AI_PC_C_And:       ulResult = ulValue1 & (unsigned long)M_GetSetParam_lValue(&stParam2); break;
-        case AI_PC_C_Or:        ulResult = ulValue1 | (unsigned long)M_GetSetParam_lValue(&stParam2); break;
-        case eFunc_DivUnsigned: ulResult = ulValue1 / (unsigned long)M_GetSetParam_lValue(&stParam2); break;
-        case eFunc_MulUnsigned: ulResult = ulValue1 * (unsigned long)M_GetSetParam_lValue(&stParam2); break;
-        case eFunc_AddUnsigned: ulResult = ulValue1 + (unsigned long)M_GetSetParam_lValue(&stParam2); break;
-        case eFunc_SubUnsigned: ulResult = ulValue1 - (unsigned long)M_GetSetParam_lValue(&stParam2); break;
-        }
-    }
-
-    M_GetSetParam_lValue(p_stValue) = (long)ulResult;
-    M_GetSetParam_Type(p_stValue) = E_vt_PositiveInteger;
-    return p_stTree;
-}
-
-/* 0x0047B340 */
-tdstNodeInterpret *__cdecl AI_PC_fn_p_stComputeNotU(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
-{
-    unsigned long         ulModule;
-    unsigned char        *p_ucStub;
-    unsigned char        *p_ucEnd;
-    void                 *hProcess;
-    AI_tdstGetSetParam    stParam;
-
-    AI_PRO_M_vCallModuleStub(ulModule);
-
-    M_EvalNextParameter(&stParam);
-    M_GetSetParam_lValue(p_stValue) = (long)~(unsigned long)M_GetSetParam_lValue(&stParam);
-    M_GetSetParam_Type(p_stValue) = E_vt_PositiveInteger;
-    return p_stTree;
 }

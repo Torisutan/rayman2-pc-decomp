@@ -261,7 +261,7 @@ void start_new_theme(active_theme *theme,tduRefRes theme_res)
     raj_next_part(theme);
 }
 
-static void SND_CALL fn_Transition(long par)
+void SND_CALL fn_Transition(long par)
 {
 	active_theme *theme=(active_theme*)par;
 	tduRefRes	NextRes;

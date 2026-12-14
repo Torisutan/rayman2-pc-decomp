@@ -253,7 +253,7 @@ SndBool __stdcall SND_fn_bTestSnd_Win32(void);
 #include "SND/sndtheme.h"
 
 /* 0x00457A10 */
-static long fn_rRetMicroSoundSndReal1Default(long indice);
+long fn_rRetMicroSoundSndReal1Default(long indice);
 
 /* 0x00457DE0 */
 void init_micro_fct(void);
@@ -1097,7 +1097,7 @@ void __cdecl SND_pc_fn_vSetUnitVecZ(long lUnused, long *pVec)
     }
 }
 
-static long fn_rRetMicroSoundSndReal1Default(long indice)
+long fn_rRetMicroSoundSndReal1Default(long indice)
 {
     (void)indice;
     return C_SNDREAL_1;

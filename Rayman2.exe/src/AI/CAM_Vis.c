@@ -399,7 +399,7 @@ char CAM_fn_cCameraCantGo
 	);
 }
 
-static char CAM_fn_cCameraCantGoFailure
+char CAM_fn_cCameraCantGoFailure
 (
 	CAM_tdstUpdateCamera	*_p_stStruct,
 	MTH3D_tdstVector		*_p_stSourcePos,
@@ -611,7 +611,7 @@ char CAM_fnc_IsDirectionCorrect
 	return 1;
 }
 
-static int CAM_fni_ComparePositions(const void *_pv_Elem1, const void *_pv_Elem2)
+int CAM_fni_ComparePositions(const void *_pv_Elem1, const void *_pv_Elem2)
 {
 
 	MTH_tdxReal		xPound1, xPound2;

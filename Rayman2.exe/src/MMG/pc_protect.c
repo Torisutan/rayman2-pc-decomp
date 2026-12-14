@@ -100,51 +100,6 @@ void *MMG_PC_g_pvTamperExitB;     /* 0x00510C50 */
 void *MMG_PC_g_pvTamperResumeC;   /* 0x00510E0C */
 void *MMG_PC_g_pvTamperExitC;     /* 0x00510C4C */
 
-#pragma optimize("y", off)
-
-void __cdecl MMG_PC_fn_vInstallTableDsgVars(AI_tdstMind *p_stMind)
-{
-    AI_tdstGetSetParam stVal;
-    unsigned long ulSlot;
-    unsigned long ulIdx;
-    long *p_lDst1;
-    long *p_lDst2;
-
-    if (SNA_g_lProtectionGate != 0) {
-        __asm { mov dword ptr [MMG_PC_g_pvTamperResumeA], offset L_pc_body }
-        __asm { mov dword ptr [MMG_PC_g_pvTamperExitA], offset L_pc_epi }
-        return;
-    }
-L_pc_body:
-    if (p_stMind != NULL) {
-        if (fn_ucGetDsgVarInteger((long *)M_GetDsgVarAddrDefault(p_stMind, 0), 0, &stVal) == 1
-            && stVal.uParam.lValue == 0) {
-            *(unsigned char *)&ulSlot = 0;
-            p_lDst1 = (long *)M_GetDsgVarAddrDefault(p_stMind, 1);
-            p_lDst2 = (long *)M_GetDsgVarAddrDefault(p_stMind, 3);
-            if (SNA_g_ulTableIndex > 0) {
-                ulIdx = 0;
-                do {
-                    stVal.uParam.lValue = (long)SNA_PC_g_a_ulTableKey[ulIdx];
-                    stVal.eType = 6;
-                    fn_ucSetDsgVarArray(p_lDst1, ulSlot, &stVal);
-                    stVal.uParam.lValue = (long)SNA_PC_g_a_ulTableState[ulIdx];
-                    stVal.eType = 6;
-                    fn_ucSetDsgVarArray(p_lDst2, ulSlot, &stVal);
-                    *(unsigned char *)&ulSlot += 1;
-                    ulIdx = ulSlot & 0xffu;
-                } while (ulIdx < SNA_g_ulTableIndex);
-            }
-            stVal.uParam.lValue = (long)SNA_g_ulTableIndex;
-            stVal.eType = 6;
-            fn_ucSetDsgVarInteger((long *)M_GetDsgVarAddrDefault(p_stMind, 2), 0, &stVal);
-        }
-    }
-L_pc_epi:;
-}
-
-#pragma optimize("", on)
-
 #define MMG_PC_C_lTamperIntelligenceShift  0x60
 #define MMG_PC_C_lTamperDsgMemShift        0x78
 
@@ -235,6 +190,51 @@ void __cdecl MMG_PC_fn_vFillTamperApiTable(unsigned long *_p_ulTable)
     _p_ulTable[12] = (unsigned long)MMG_PC_fn_ulGetExeIatDelta;
     _p_ulTable[1]  = (unsigned long)MMG_PC_fn_vTamperRandomEntry;
 }
+
+#pragma optimize("y", off)
+
+void __cdecl MMG_PC_fn_vInstallTableDsgVars(AI_tdstMind *p_stMind)
+{
+    AI_tdstGetSetParam stVal;
+    unsigned long ulSlot;
+    unsigned long ulIdx;
+    long *p_lDst1;
+    long *p_lDst2;
+
+    if (SNA_g_lProtectionGate != 0) {
+        __asm { mov dword ptr [MMG_PC_g_pvTamperResumeA], offset L_pc_body }
+        __asm { mov dword ptr [MMG_PC_g_pvTamperExitA], offset L_pc_epi }
+        return;
+    }
+L_pc_body:
+    if (p_stMind != NULL) {
+        if (fn_ucGetDsgVarInteger((long *)M_GetDsgVarAddrDefault(p_stMind, 0), 0, &stVal) == 1
+            && stVal.uParam.lValue == 0) {
+            *(unsigned char *)&ulSlot = 0;
+            p_lDst1 = (long *)M_GetDsgVarAddrDefault(p_stMind, 1);
+            p_lDst2 = (long *)M_GetDsgVarAddrDefault(p_stMind, 3);
+            if (SNA_g_ulTableIndex > 0) {
+                ulIdx = 0;
+                do {
+                    stVal.uParam.lValue = (long)SNA_PC_g_a_ulTableKey[ulIdx];
+                    stVal.eType = 6;
+                    fn_ucSetDsgVarArray(p_lDst1, ulSlot, &stVal);
+                    stVal.uParam.lValue = (long)SNA_PC_g_a_ulTableState[ulIdx];
+                    stVal.eType = 6;
+                    fn_ucSetDsgVarArray(p_lDst2, ulSlot, &stVal);
+                    *(unsigned char *)&ulSlot += 1;
+                    ulIdx = ulSlot & 0xffu;
+                } while (ulIdx < SNA_g_ulTableIndex);
+            }
+            stVal.uParam.lValue = (long)SNA_g_ulTableIndex;
+            stVal.eType = 6;
+            fn_ucSetDsgVarInteger((long *)M_GetDsgVarAddrDefault(p_stMind, 2), 0, &stVal);
+        }
+    }
+L_pc_epi:;
+}
+
+#pragma optimize("", on)
 
 #undef M_ulApi
 

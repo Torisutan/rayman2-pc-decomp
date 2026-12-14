@@ -170,7 +170,7 @@ static SND_pc_tdstSeqCallbackArg SND_pc_g_stSeqCallbackArg;   /* 0x00514D48 */
 #include "SND/SND.h"
 
 /* 0x0045AC90 */
-static unsigned long __stdcall SND_pc_fn_ulSeqCallbackThread(SND_pc_tdstSeqCallbackArg *pArg)
+unsigned long __stdcall SND_pc_fn_ulSeqCallbackThread(SND_pc_tdstSeqCallbackArg *pArg)
 {
     void (__stdcall *pfn)(long);
     long lPar;

@@ -9090,7 +9090,7 @@
 "name": "MEC_fn_vDeleteUnderGroundWall",
 "src": "src/MEC/MECTools.c",
 "len": 363,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00436610",
@@ -9104,7 +9104,7 @@
 "name": "MEC_fn_bDetectStep",
 "src": "src/MEC/MECTools.c",
 "len": 519,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00436A30",
@@ -9174,7 +9174,7 @@
 "name": "MEC_fn_vAdjustSpeed",
 "src": "src/MEC/MECTools.c",
 "len": 352,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00437040",
@@ -9223,7 +9223,7 @@
 "name": "MEC_fn_vDeleteBaseBackFace",
 "src": "src/MEC/MECTools.c",
 "len": 598,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00437780",
@@ -9272,7 +9272,7 @@
 "name": "MEC_fn_vComputeStream",
 "src": "src/MEC/MECTools.c",
 "len": 97,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00437AF0",
@@ -9300,14 +9300,14 @@
 "name": "MEC_fn_vSlowMode",
 "src": "src/MEC/MECTools.c",
 "len": 178,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00437D20",
 "name": "MEC_fn_vNormalMode",
 "src": "src/MEC/MECTools.c",
 "len": 169,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00437DD0",
@@ -9328,7 +9328,7 @@
 "name": "MEC_fn_vWallObstacleManagement",
 "src": "src/MEC/MECBhv.c",
 "len": 974,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x004394A0",
@@ -18519,14 +18519,14 @@
 "name": "fn_lAddColor",
 "src": "src/AI/Function.c",
 "len": 200,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0047D6A0",
 "name": "fn_p_st_SPO_GetDrawFlag",
 "src": "src/AI/Function.c",
 "len": 106,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0047D710",
@@ -21816,7 +21816,7 @@
 "name": "INT_fn_bIntersectSegmentWithSphere",
 "src": "src/INT/Inters.c",
 "len": 569,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00491A50",
