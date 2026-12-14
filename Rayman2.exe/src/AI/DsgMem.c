@@ -29,14 +29,6 @@
 
 #include "AI/ProtVar.h"
 
-/* 0x004A4278 */
-tdstDsgVarTypeTableEntry a_stDsgVarTypeTable[eNbDsgVarType]=
-{
-			#define M_DEFINE_DSGVAR_TYPE(a,b,c,d,e,f,g,h,i,j) {d,g,h},
-	#include "AI/DefVar.h"
-	#undef M_DEFINE_DSGVAR_TYPE
-};
-
 /* 0x00481260 */
 unsigned long fn_ulSizeOfDsgVar(tdeDsgVarTypeId eDsgVarTypeId, unsigned char ucNbElt)
 {
@@ -414,22 +406,4 @@ unsigned char __cdecl fn_ucSetDsgVar(unsigned char ucId, unsigned char ucIndex,
     void *pMyVarAddr=(void*) M_GetDsgVarAddr(p_stPerso,ucId);
 
 	return(p_fn_ucSetDsgVar(pMyVarAddr,ucIndex,p_stGetSetParam));
-}
-
-/* 0x00481850 */
-tdp_fn_ucGetDsgVarFunctionPtr fn_p_fn_pGetDsgVarGetFunctionPtr(enum tdeDsgVarTypeId_ eDsgVarTypeId)
-{
-	return(a_stDsgVarTypeTable[eDsgVarTypeId].p_fn_ucGetDsgVarFunction);
-}
-
-/* 0x00481860 */
-tdp_fn_ucSetDsgVarFunctionPtr fn_p_fn_pGetDsgVarSetFunctionPtr(enum tdeDsgVarTypeId_ eDsgVarTypeId)
-{
-	return(a_stDsgVarTypeTable[eDsgVarTypeId].p_fn_ucSetDsgVarFunction);
-}
-
-/* 0x00481870 */
-enum tdeVariableType_ fn_GetDsgVarType(enum tdeDsgVarTypeId_ eDsgVarTypeId)
-{
-   return(a_stDsgVarTypeTable[eDsgVarTypeId].eVariableType);
 }

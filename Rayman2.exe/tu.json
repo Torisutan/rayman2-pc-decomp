@@ -443,7 +443,22 @@
    "toolchain": "vc5sp3"
   },
   {
+   "src": "src/GMT/GmtInit.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
    "src": "src/GMT/cpagmt.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
+   "src": "src/GMT/GmtVFunc.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
+   "src": "src/GMT/GmtZone.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },
@@ -654,6 +669,13 @@
   {
    "src": "src/MMG/SNA.c",
    "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
+   "src": "src/SND/snderr.c",
+   "flags": [
+    "MD"
+   ],
    "toolchain": "vc5sp3"
   },
   {
@@ -878,6 +900,11 @@
   },
   {
    "src": "src/AI/DsgMem.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
+   "src": "src/AI/ConvVar.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },

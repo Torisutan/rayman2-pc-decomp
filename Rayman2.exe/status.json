@@ -8045,7 +8045,7 @@
 {
 "addr": "0x0042DAA0",
 "name": "GMT_fn_vInitFor3DOS",
-"src": "src/GMT/cpagmt.c",
+"src": "src/GMT/GmtInit.c",
 "len": 35,
 "verdict": "EXACT"
 },
@@ -8129,49 +8129,49 @@
 {
 "addr": "0x0042DBB0",
 "name": "GMT_fn_hCreateFor3DOS",
-"src": "src/GMT/cpagmt.c",
+"src": "src/GMT/GmtVFunc.c",
 "len": 288,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042DCD0",
 "name": "GMT_fn_vCopyFor3DOS",
-"src": "src/GMT/cpagmt.c",
+"src": "src/GMT/GmtVFunc.c",
 "len": 58,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042DD10",
 "name": "GMT_fn_vDestroyFor3DOS",
-"src": "src/GMT/cpagmt.c",
+"src": "src/GMT/GmtVFunc.c",
 "len": 181,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042DDD0",
 "name": "GMT_fn_hGetCollideMaterialIdentifier",
-"src": "src/GMT/cpagmt.c",
+"src": "src/GMT/GmtZone.c",
 "len": 9,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042DDE0",
 "name": "GMT_fn_xTestCollideMaterialTypeOfIdentifier",
-"src": "src/GMT/cpagmt.c",
+"src": "src/GMT/GmtZone.c",
 "len": 31,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042DE00",
 "name": "GMT_fn_xMultipleTestCollideIdentifier",
-"src": "src/GMT/cpagmt.c",
+"src": "src/GMT/GmtZone.c",
 "len": 30,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042DE20",
 "name": "GMT_fn_vResetEntireMask",
-"src": "src/GMT/cpagmt.c",
+"src": "src/GMT/GmtZone.c",
 "len": 10,
 "verdict": "EXACT"
 },
@@ -11580,56 +11580,56 @@
 {
 "addr": "0x00451440",
 "name": "SND_pc_fn_lGetTwicePlus25",
-"src": "src/SND/sound3d.c",
+"src": "src/SND/snderr.c",
 "len": 10,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00451450",
 "name": "SND_fn_vDisplayError",
-"src": "src/SND/sound3d.c",
+"src": "src/SND/snderr.c",
 "len": 83,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004514B0",
 "name": "SND_fn_vDisplayErrorEx",
-"src": "src/SND/sound3d.c",
+"src": "src/SND/snderr.c",
 "len": 18,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004514D0",
 "name": "SND_fn_vInitErrorSnd",
-"src": "src/SND/sound3d.c",
+"src": "src/SND/snderr.c",
 "len": 101,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00451540",
 "name": "SND_fn_vUpdateLastError",
-"src": "src/SND/sound3d.c",
+"src": "src/SND/snderr.c",
 "len": 91,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004515A0",
 "name": "_snd_assert",
-"src": "src/SND/sound3d.c",
+"src": "src/SND/snderr.c",
 "len": 219,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00451680",
 "name": "snd_erreur_init",
-"src": "src/SND/sound3d.c",
+"src": "src/SND/snderr.c",
 "len": 108,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004516F0",
 "name": "SND_fn_iErreurInit",
-"src": "src/SND/sound3d.c",
+"src": "src/SND/snderr.c",
 "len": 108,
 "verdict": "EXACT"
 },
@@ -19504,21 +19504,21 @@
 {
 "addr": "0x00481850",
 "name": "fn_p_fn_pGetDsgVarGetFunctionPtr",
-"src": "src/AI/DsgMem.c",
+"src": "src/AI/ConvVar.c",
 "len": 15,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00481860",
 "name": "fn_p_fn_pGetDsgVarSetFunctionPtr",
-"src": "src/AI/DsgMem.c",
+"src": "src/AI/ConvVar.c",
 "len": 15,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00481870",
 "name": "fn_GetDsgVarType",
-"src": "src/AI/DsgMem.c",
+"src": "src/AI/ConvVar.c",
 "len": 15,
 "verdict": "EXACT"
 },
