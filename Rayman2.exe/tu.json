@@ -11,7 +11,7 @@
  ],
  "link_order": [
   {
-   "src": "src/GAM/pc_winmain.c",
+   "src": "src/GAM/GameITF.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },

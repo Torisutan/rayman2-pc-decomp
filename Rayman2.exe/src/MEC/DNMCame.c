@@ -76,51 +76,6 @@ typedef int DNMCame_DNM_p_stObstacleCameraObstacle_knob0,
 	DNMCame_DNM_p_stObstacleCameraObstacle_knob1, DNMCame_DNM_p_stObstacleCameraObstacle_knob2,
 	DNMCame_DNM_p_stObstacleCameraObstacle_knob3, DNMCame_DNM_p_stObstacleCameraObstacle_knob4;
 
-void __cdecl MEC_fn_vUpdateSpeed(HIE_tdstSuperObject *hSupObj)
-{
-	MS_tdxHandleToDynam h_Dynam;
-	DNM_tdstDynamics *p_stDynamic;
-	MTH3D_tdstVector *p_stSpeed;
-	POS_tdxHandleToPosition hPreviousMatrix;
-	MTH3D_tdstVector *p_stCurrentX, *p_stCurrentY, *p_stCurrentZ;
-	MTH3D_tdstVector stPreviousY;
-	MTH3D_tdstVector stAxis;
-	MTH3D_tdstVector  stCrossProduct;
-	MTH_tdstMove* p_stMove;
-	MTH_tdxReal xDotProd, xAngle;
-
-	h_Dynam = M_GetMSHandle(hSupObj,Dynam);
-	if (!h_Dynam) return;
-	p_stDynamic = fn_p_stDynamGetDynamics(h_Dynam);
-	if ( !DNM_M_bDynamicsIsComplexSize(p_stDynamic) || !DNM_M_bDynamicsIsCollisionReport(p_stDynamic) ) return;
-
-	p_stSpeed = DNM_M_pDynamicsGetPreviousSpeed (p_stDynamic);
-	hPreviousMatrix = DNM_M_p_stDynamicsGetPreviousMatrix (p_stDynamic);
-
-	POS_fn_vGetRotationVector ( hPreviousMatrix, &p_stCurrentX, &p_stCurrentY, &p_stCurrentZ );
-
-	p_stMove = DNM_M_p_stReportGetAbsoluteCurrSpeed ( DNM_M_p_stDynamicsGetReport (p_stDynamic) );
-	MTH3D_M_vCopyVector (&stPreviousY,MTH_M_p_stRotationGetAxis(MTH_M_p_stMoveGetAngular(p_stMove)));
-
-	/* 0x00433290 */
-	xDotProd = MTH3D_M_xDotProductVector (&stPreviousY,p_stCurrentY);
-	MTH3D_M_vCrossProductVectorWithoutBuffer (&stCrossProduct, &stPreviousY, p_stCurrentY);
-
-	xDotProd = MTH_M_xMin ( MTH_M_xMax ( xDotProd, MTH_C_MinusONE ), MTH_C_ONE );
-
-	if (MTH_M_bGreater(MTH3D_M_xGetZofVector(&stCrossProduct),MTH_C_ZERO))
-	{
-		xAngle = MTH_M_xACos (xDotProd);
-	}
-	else
-	{
-		xAngle = MTH_M_xNeg (MTH_M_xACos(xDotProd));
-	}
-
-	MTH3D_M_vSetBaseKVector (&stAxis);
-	MTH_M_MoveSetAngularPosition ( p_stMove, xAngle, &stAxis );
-}
-
 MTH_tdxReal CAM_fn_xComputeHorizontalAngle(
 	MTH3D_tdstVector	*_p_stOrgVector,
 	MTH3D_tdstVector	*_p_stDestVector,

@@ -2,364 +2,364 @@
 {
 "addr": "0x00401000",
 "name": "fn_vInitEngineWhenInitApplication",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 77,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401050",
 "name": "GAM_PC_fn_vClearAndFlipDevice",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 37,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401080",
 "name": "GAM_PC_fn_vOpenEngineEventsForwarder",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 5,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401090",
 "name": "GAM_PC_fn_vEngineThreadExit",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 31,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004010B0",
 "name": "GAM_PC_fn_vChooseTheGoodInit",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 62,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004010F0",
 "name": "GAM_PC_fn_vChooseTheGoodDesInit",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 5,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401100",
 "name": "GAM_PC_fn_bExitEventOrEndOfGame",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 35,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401130",
 "name": "GAM_PC_fn_bExitEventOrEndOfOneStep",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 45,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401160",
 "name": "GAM_PC_fn_vOneTrameWithPauseHandshake",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 96,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004011C0",
 "name": "GLI_FatalExitOrSleep",
-"src": "src/GAM/pc_winmain.c",
-"len": 71,
+"src": "src/GAM/GameITF.c",
+"len": 70,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00401210",
 "name": "fn_uiEngineMainLoop",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 76,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401260",
 "name": "GAM_PC_fn_vOpenEngineEvents",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 95,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004012C0",
 "name": "GAM_PC_fn_ulGetQuitFlag",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 6,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004012D0",
 "name": "GAM_PC_fn_bAreBothEventsIdle",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 55,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401310",
 "name": "GAM_PC_fn_vWaitForEitherEngineEvent",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 43,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401340",
 "name": "fn_hGetGLDDevice",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 7,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401350",
 "name": "fn_hGetGLDViewport",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 7,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401360",
 "name": "GAM_PC_fn_szGetCmdLine",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 6,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401370",
 "name": "GAM_PC_fn_vSetDisplaySize",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 20,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401390",
 "name": "GAM_PC_fn_ulGetDisplayWidth",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 6,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004013A0",
 "name": "GAM_PC_fn_ulGetDisplayHeight",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 6,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004013B0",
 "name": "GAM_PC_fn_vSetDisplayFullScreen",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 10,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004013C0",
 "name": "fn_vInitSoundStruct",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 29,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004013E0",
 "name": "fn_hGetDrawSemaphore",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 6,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004013F0",
 "name": "GAM_PC_fn_hGetAppInstance",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 6,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401400",
 "name": "GAM_fn_hGetWindowHandle",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 6,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401410",
 "name": "GAM_PC_fn_vPostResumeAfterFocus",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 11,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401420",
 "name": "GAM_PC_fn_vCreateSyncObjects",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 121,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004014A0",
 "name": "GAM_PC_fn_vProbeDisplayBpp",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 67,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004014F0",
 "name": "GAM_PC_fn_bInitDisplayAndSync",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 21,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401510",
 "name": "GAM_PC_fn_vCreateEngineThread",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 44,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401540",
 "name": "_GAM_PC_fn_ulEngineThreadProc@4",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 10,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401540",
 "name": "GAM_PC_fn_ulEngineThreadProc@4",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 10,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401550",
 "name": "GAM_PC_fn_vSignalEngineAndPostQuit",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 61,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401590",
 "name": "GAM_PC_fn_vKillEngineThreadAfterExit",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 30,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004015B0",
 "name": "GAM_PC_fn_vResumeEngineThread",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 41,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004015E0",
 "name": "GAM_PC_fn_vEngineEventControl",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 108,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401650",
 "name": "GAM_PC_fn_vPostWindowCmd",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 136,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004016E0",
 "name": "GAM_PC_fn_vEnterPauseOnDeactivate",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 162,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401790",
 "name": "GAM_PC_fn_vRestoreEngineOnActivate",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 137,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401820",
 "name": "GAM_PC_fn_vHandleActivateEnterFullScreen",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 235,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401910",
 "name": "GAM_PC_fn_vHandleActivateExitToWindowed",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 194,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004019E0",
 "name": "GAM_PC_fn_vDispatchWmActivate",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 151,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00401A80",
 "name": "GAM_PC_fn_vResumeAfterFocusReturn",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 145,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401B20",
 "name": "GAM_PC_fn_ulStopEngineAndReleaseDisplay",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 41,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401B50",
 "name": "GAM_PC_fn_vDispatchWmUser",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 236,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00401C50",
 "name": "GAM_PC_fn_vHandleWmPowerBroadcast",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 228,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00401D40",
 "name": "GAM_PC_fn_WinMain",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 656,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00402020",
 "name": "GAM_fn_bCreateMainWindow",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 278,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00402150",
 "name": "fn_bCreateMainDisplayScreen",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 385,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x004022D0",
 "name": "GAM_fn_WndProc",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 746,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00402580",
 "name": "GAM_PC_fn_lDispatchAppMessage",
-"src": "src/GAM/pc_winmain.c",
+"src": "src/GAM/GameITF.c",
 "len": 63,
 "verdict": "EXACT"
 },
@@ -8864,9 +8864,9 @@
 {
 "addr": "0x00433210",
 "name": "MEC_fn_vUpdateSpeed",
-"src": "src/MEC/DNMCame.c",
+"src": "src/MEC/MECBase.c",
 "len": 380,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00433390",
