@@ -433,12 +433,7 @@ zero_blend:
 #include "GAM/Actions/MSlight.h"
 #include "GLI/light.h"
 
-#pragma optimize("y", off)
-#pragma optimize("", on)
-
 #include "GAM/Actions/3dData.h"
-
-#pragma optimize("y", off)
 
 #define SPO_M_UpdateLightsBeforeSending(_hSO,_hLight,_hVpt) \
 {                                                           \
@@ -458,7 +453,3 @@ zero_blend:
     if (((_hSO)->ulFlags & HIE_C_Flag_ExcluLight))          \
         GLI_xSetViewportLightsOnOff(1);                     \
 }
-#pragma optimize("", on)
-
-#pragma optimize("y", off)
-#pragma optimize("", on)

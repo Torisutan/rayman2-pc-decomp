@@ -14,15 +14,6 @@ MTH3D_tdstVector GLI_PC_g_stLocalOrigin;              /* 0x004A7290 */
 #include "MTH/MTH_fopt.h"
 #define GLI_PC_xFastInvSqrt  MTH_fn_fInvSquareRootOpt
 
-typedef int pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob0,
-	pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob1,
-	pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob2,
-	pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob3,
-	pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob4,
-	pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob5,
-	pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob6,
-	pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob7;
-
 void __cdecl GLI_PC_fn_vBlendLightColorRGBA(void);
 
 void __cdecl GLI_PC_fn_vBlendLightColorRGB(void);

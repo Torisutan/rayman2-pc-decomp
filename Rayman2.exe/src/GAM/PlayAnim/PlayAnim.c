@@ -52,9 +52,6 @@ unsigned short *p_uwLastA3dGENERAL;
 
 #include "RND/RND_Main.h"
 
-#pragma optimize("y", off)
-#pragma optimize("", on)
-
 #define PLA_M_SuperObjectIsolate(hSO)                                               \
     do {                                                                            \
         if ((hSO)->hNextBrotherDyn != NULL)                                         \
@@ -865,9 +862,9 @@ void __cdecl PLA_fn_vCreateAndInitHeaps(void)
 }
 
 /* 0x0040F140 */
-HIE_tdstSuperObject *__cdecl PLA_fn_hFindNextFreeSupObj(void)
+HIE_tdxHandleToSuperObject __cdecl PLA_fn_hFindNextFreeSupObj(void)
 {
-    HIE_tdstSuperObject *p_stSO_Child;
+    HIE_tdxHandleToSuperObject p_stSO_Child;
 
     PLA_g_ulNbAllocInSupObjHeap++;
 
@@ -902,7 +899,7 @@ HIE_tdstSuperObject *__cdecl PLA_fn_hFindNextFreeSupObj(void)
 }
 
 /* 0x0040F220 */
-void __cdecl PLA_fn_vReleaseSuperObjectInHeap(HIE_tdstSuperObject *_hSupObj)
+void __cdecl PLA_fn_vReleaseSuperObjectInHeap(HIE_tdxHandleToSuperObject _hSupObj)
 {
     long lPos;
 
@@ -1380,13 +1377,6 @@ ACP_tdxBool __cdecl PLA_fn_bSetNewStateWithRandom(HIE_tdstSuperObject *p_stSuper
     return (TRUE);
 }
 
-typedef int PlayAnim_PLA_fn_vSetCurrFrame_knob0,
-	PlayAnim_PLA_fn_vSetCurrFrame_knob1,
-	PlayAnim_PLA_fn_vSetCurrFrame_knob2,
-	PlayAnim_PLA_fn_vSetCurrFrame_knob3,
-	PlayAnim_PLA_fn_vSetCurrFrame_knob4,
-	PlayAnim_PLA_fn_vSetCurrFrame_knob5,
-	PlayAnim_PLA_fn_vSetCurrFrame_knob6;
 void __cdecl PLA_fn_vSetCurrFrame(HIE_tdstSuperObject *p_stSuperObject, short _wFrame)
 {
     MS_tdxHandleTo3dData  h_Current3dData = M_GetMSHandle(p_stSuperObject, 3dData);
@@ -1618,6 +1608,3 @@ BOOL PLA_fn_bTestIfEndOfAnim(HIE_tdxHandleToSuperObject p_stSuperObject)
 
     return FALSE;
 }
-
-/* 0x0041A610 */
-typedef int PlayAnim_fn_vUpdateFrameMatrix_knob0, PlayAnim_fn_vUpdateFrameMatrix_knob1, PlayAnim_fn_vUpdateFrameMatrix_knob2, PlayAnim_fn_vUpdateFrameMatrix_knob3;

@@ -52,15 +52,11 @@ static __inline void fn_vSetMatrixAsIdentity(MTH3D_tdstMatrix *_hMatrix)
 	*_hMatrix = POS_g_p_stIdentityMatrix->stRotationMatrixPriv;
 }
 
-typedef int Position_POS_fn_vInvertIsoMatrix_knob0;
-
-void POS_fn_vSetIdentityMatrix(POS_tdstCompletePosition *p_stPos)
+void POS_fn_vSetIdentityMatrix(POS_tdstCompletePosition *_hMatrix)
 {
 
-    *p_stPos = *POS_g_p_stIdentityMatrix;
+	POS_fn_vCopyMatrix(_hMatrix, (POS_tdstCompletePosition *) POS_g_p_stIdentityMatrix);
 }
-
-typedef int Position_POS_fn_vInvertIsoMatrix_knob0, Position_POS_fn_vInvertIsoMatrix_knob1;
 
 void POS_fn_vMulMatrixVertex(MTH3D_tdstVector *_p_stDest,
                              POS_tdstCompletePosition *_hMatrix,
@@ -380,7 +376,7 @@ void POS_fn_vSetRotationMatrix(POS_tdstCompletePosition *_hMatrix,
                                MTH3D_tdstVector *_p_stJ,
                                MTH3D_tdstVector *_p_stK)
 {
-
+	/* 0x00445D00 */
 	switch(_hMatrix->ulType)
 	{
 	case POS_C_ulIdentityMatrixFlag:

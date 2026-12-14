@@ -28,24 +28,8 @@ typedef struct GLI_PC_tdstTexelPackSrc {
 
 #include "GLI/GLI_types.h"
 
-typedef int cluster3_texture_table_GLI_PC_fn_vTrackMaxTextureBytes_knob0,
-	cluster3_texture_table_GLI_PC_fn_vTrackMaxTextureBytes_knob1;
-
 #include "GLI/devinfo.h"
 
-typedef int cluster3_texture_table_GLD_vBitmapConvert16bPixelFormat_knob0,
-	cluster3_texture_table_GLD_vBitmapConvert16bPixelFormat_knob1,
-	cluster3_texture_table_GLD_vBitmapConvert16bPixelFormat_knob2,
-	cluster3_texture_table_GLD_vBitmapConvert16bPixelFormat_knob3,
-	cluster3_texture_table_GLD_vBitmapConvert16bPixelFormat_knob4,
-	cluster3_texture_table_GLD_vBitmapConvert16bPixelFormat_knob5,
-	cluster3_texture_table_GLD_vBitmapConvert16bPixelFormat_knob6,
-	cluster3_texture_table_GLD_vBitmapConvert16bPixelFormat_knob7,
-	cluster3_texture_table_GLD_vBitmapConvert16bPixelFormat_knob8,
-	cluster3_texture_table_GLD_vBitmapConvert16bPixelFormat_knob9;
-
-typedef int cluster3_texture_table_GLI_PC_ulVerifyTextureIsReallyAlpha_knob0,
-	cluster3_texture_table_GLI_PC_ulVerifyTextureIsReallyAlpha_knob1;
 unsigned long __cdecl GLI_PC_ulVerifyTextureIsReallyAlpha(GLI_tdstTexture *p_stTexture)
 {
     unsigned long  ulAlpha = 0xFF000000u;

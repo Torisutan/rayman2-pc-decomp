@@ -32,9 +32,6 @@
 
 #include "RND/RND_Main.h"
 
-#pragma optimize("y", off)
-#pragma optimize("", on)
-
 #define PLA_M_SuperObjectIsolate(hSO)                                               \
     do {                                                                            \
         if ((hSO)->hNextBrotherDyn != NULL)                                         \

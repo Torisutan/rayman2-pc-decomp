@@ -144,7 +144,7 @@ void fn_vStartEngineClock(void)
 
     GAM_g_ulEngineTrameNumber = 1;
     GAM_g_a_ulCounter[0] = 1;
-    for (i = 1; i < GAM_C_NumberOfCounter; i++)
+    for (i = 1; i < C_NumberOfCounter; i++)
         GAM_g_a_ulCounter[i] = 0;
 }
 
@@ -182,7 +182,7 @@ void fn_vActualizeEngineClock(void)
 
     GAM_g_ulUsefulDeltaTime = fn_ulDetermineUsefulDT();
 
-    for (i = 2; i < GAM_C_NumberOfCounter; i++)
+    for (i = 2; i < C_NumberOfCounter; i++)
     {
         if (GAM_g_a_ulCounter[i] == i - 1)
             GAM_g_a_ulCounter[i] = 0;

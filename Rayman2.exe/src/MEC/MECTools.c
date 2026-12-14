@@ -56,13 +56,6 @@ ACP_tdxBool __cdecl MEC_fn_bCeilObstacle (DNM_tdstDynamics *p_stDynamic, DNM_tds
 		return (ACP_tdxBool)0;
 }
 
-typedef int MECTools_MEC_fn_vAdjustSpeed_knob0;
-
-typedef int MECTools_MEC_fn_vAdjustSpeed_knob0, MECTools_MEC_fn_vAdjustSpeed_knob1,
-	MECTools_MEC_fn_vAdjustSpeed_knob2, MECTools_MEC_fn_vAdjustSpeed_knob3,
-	MECTools_MEC_fn_vAdjustSpeed_knob4, MECTools_MEC_fn_vAdjustSpeed_knob5,
-	MECTools_MEC_fn_vAdjustSpeed_knob6, MECTools_MEC_fn_vAdjustSpeed_knob7,
-	MECTools_MEC_fn_vAdjustSpeed_knob8;
 #include "GAM/GAM_types.h"
 
 #include "GAM/Actions/StdGame.h"
@@ -995,9 +988,6 @@ void __cdecl MEC_fn_vRepeatMove (DNM_tdstDynamics *p_stDynamic)
 	MTH3D_M_vCopyVector ( p_stPreviousPosition, p_stCurrentPosition );
 	MTH3D_M_vAddVector ( p_stCurrentPosition, p_stCurrentPosition, &stVector );
 }
-
-typedef int MECTools_MEC_fn_vDeleteOnGroundBackFace_knob0,
-	MECTools_MEC_fn_vDeleteOnGroundBackFace_knob1, MECTools_MEC_fn_vDeleteOnGroundBackFace_knob2;
 
 #include <string.h>
 

@@ -640,6 +640,3 @@ struct GLI_tdstLight_ *HIE_fn_hGetSuperObjectLight(HIE_tdstSuperObject *_hSprObj
     }
     return NULL;
 }
-
-#pragma optimize("y", off)
-#pragma optimize("", on)

@@ -29,21 +29,11 @@ void *fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneType, void *hSuperObj)
 #include "PCS/PCS_Prt.h"
 #include "PCS/PCS_Fct.h"
 
-/* 0x0040DBD0 */
-typedef int ZdxStuff_fn_hMakeOneObjectFromManyOthers_knob0,
-	ZdxStuff_fn_hMakeOneObjectFromManyOthers_knob1, ZdxStuff_fn_hMakeOneObjectFromManyOthers_knob2,
-	ZdxStuff_fn_hMakeOneObjectFromManyOthers_knob3, ZdxStuff_fn_hMakeOneObjectFromManyOthers_knob4,
-	ZdxStuff_fn_hMakeOneObjectFromManyOthers_knob5, ZdxStuff_fn_hMakeOneObjectFromManyOthers_knob6,
-	ZdxStuff_fn_hMakeOneObjectFromManyOthers_knob7, ZdxStuff_fn_hMakeOneObjectFromManyOthers_knob8,
-	ZdxStuff_fn_hMakeOneObjectFromManyOthers_knob9, ZdxStuff_fn_hMakeOneObjectFromManyOthers_knob10;
-
 #include "GAM/ZeMem.h"
 
 ZDX_tdxHandleToZoneSetEncapsulation fn_p_stCreateZoneSetEncapsulation(void);
 
 /* 0x0040CFA0 */
-typedef int ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob0;
-
 void fn_vGetAllObjectsInModuleZdd( HIE_tdstSuperObject *hSuperObj, unsigned char _ucChannelNumber, HIE_tdstSuperObject * * p_hSuperObjTable, long _lNumberMaxOfObjects, long * _p_lCurrentNumberOfObjects);
 
 void fn_vDetectAllObjectsInThisModule( HIE_tdstSuperObject *_hCharacter, ACP_tdxHandleOfObject _hModule, POS_tdstCompletePosition * _p_stMatrix, HIE_tdstSuperObject * * _p_hSuperObjTable, long _lMaxNumberOfObjects, long * _lCurrentNumberOfObjects);
@@ -60,56 +50,11 @@ unsigned char fn_eGetPrivilegedActivationZoneOfCharacter(unsigned char ucZoneTyp
     ((hList) ? ((CHN_tdxHandleToChannelArray)(hList))[(unsigned int)(uwChannel)].hSupObject \
              : (HIE_tdstSuperObject *)NULL)
 
-typedef int ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob0,
-	ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob1,
-	ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob2,
-	ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob3;
-
 ACP_tdxBool fn_bIsAllDefaultPrivilegedActivationZoneOfCharacter(unsigned char ucZoneType, void *hCharacter);
-
-typedef int ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob0,
-	ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob1,
-	ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob2,
-	ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob3,
-	ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob4,
-	ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob5,
-	ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob6;
 
 long fn_lGetZdxListNumberOfElements(unsigned char ucZoneType, void *hSuperObj);
 
-typedef int ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob0,
-	ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob1,
-	ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob2,
-	ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob3,
-	ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob4,
-	ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob5,
-	ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob6,
-	ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob7,
-	ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob8,
-	ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob9,
-	ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob10,
-	ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob11;
-
 ACP_tdxBool fn_bThisTypeFromOneVsThisTypeFromTwo( HIE_tdstSuperObject *_hCharacterONE, GMT_tdxMask _wMaterialMaskOfONE, HIE_tdstSuperObject *_hCharacterTWO, GMT_tdxMask _wMaterialMaskOfTWO);
-
-/* 0x0040D7E0 */
-typedef int ZdxStuff_fn_bIsCharacterTWODetectedByCharacterOne_knob0,
-	ZdxStuff_fn_bIsCharacterTWODetectedByCharacterOne_knob1;
-
-typedef int ZdxStuff_fn_bIsCharacterTWODetectedByCharacterOne_knob0,
-	ZdxStuff_fn_bIsCharacterTWODetectedByCharacterOne_knob1,
-	ZdxStuff_fn_bIsCharacterTWODetectedByCharacterOne_knob2,
-	ZdxStuff_fn_bIsCharacterTWODetectedByCharacterOne_knob3,
-	ZdxStuff_fn_bIsCharacterTWODetectedByCharacterOne_knob4,
-	ZdxStuff_fn_bIsCharacterTWODetectedByCharacterOne_knob5,
-	ZdxStuff_fn_bIsCharacterTWODetectedByCharacterOne_knob6,
-	ZdxStuff_fn_bIsCharacterTWODetectedByCharacterOne_knob7,
-	ZdxStuff_fn_bIsCharacterTWODetectedByCharacterOne_knob8,
-	ZdxStuff_fn_bIsCharacterTWODetectedByCharacterOne_knob9,
-	ZdxStuff_fn_bIsCharacterTWODetectedByCharacterOne_knob10,
-	ZdxStuff_fn_bIsCharacterTWODetectedByCharacterOne_knob11;
-
-typedef int ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob0;
 
 #pragma warning (disable : 4706)
 #pragma warning (default : 4706)
@@ -117,25 +62,6 @@ typedef int ZdxStuff_fn_bIsThisZdeInClashWithCharacterZdeOfTypes_knob0;
 #define ZDX_M_hGetZoomSuperObjectInChannel(hList, uwChannel)                              \
     ((hList) ? ((CHN_tdxHandleToChannelArray)(hList))[(unsigned int)(uwChannel)].hZoomSupObject \
              : (HIE_tdstSuperObject *)NULL)
-
-typedef int ZdxStuff_fn_bThisTypeFromOneVsThisTypeFromTwo_knob0,
-	ZdxStuff_fn_bThisTypeFromOneVsThisTypeFromTwo_knob1,
-	ZdxStuff_fn_bThisTypeFromOneVsThisTypeFromTwo_knob2,
-	ZdxStuff_fn_bThisTypeFromOneVsThisTypeFromTwo_knob3,
-	ZdxStuff_fn_bThisTypeFromOneVsThisTypeFromTwo_knob4,
-	ZdxStuff_fn_bThisTypeFromOneVsThisTypeFromTwo_knob5,
-	ZdxStuff_fn_bThisTypeFromOneVsThisTypeFromTwo_knob6;
-
-/* 0x0040D570 */
-typedef int ZdxStuff_fn_bThisTypeFromOneVsThisTypeFromTwo_knob0,
-	ZdxStuff_fn_bThisTypeFromOneVsThisTypeFromTwo_knob1,
-	ZdxStuff_fn_bThisTypeFromOneVsThisTypeFromTwo_knob2,
-	ZdxStuff_fn_bThisTypeFromOneVsThisTypeFromTwo_knob3,
-	ZdxStuff_fn_bThisTypeFromOneVsThisTypeFromTwo_knob4,
-	ZdxStuff_fn_bThisTypeFromOneVsThisTypeFromTwo_knob5,
-	ZdxStuff_fn_bThisTypeFromOneVsThisTypeFromTwo_knob6,
-	ZdxStuff_fn_bThisTypeFromOneVsThisTypeFromTwo_knob7,
-	ZdxStuff_fn_bThisTypeFromOneVsThisTypeFromTwo_knob8;
 
 #include "GAM/Family.h"
 #include "GAM/Actions/3dData.h"

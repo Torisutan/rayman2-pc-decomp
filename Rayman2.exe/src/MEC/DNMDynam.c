@@ -14,12 +14,6 @@
 #include "HIE/HieSpObj.h"
 #include "GAM/GAM_types.h"
 
-#pragma optimize("y", off)
-#pragma optimize("", on)
-
-#pragma optimize("y", off)
-#pragma optimize("", on)
-
 #include "GAM/Actions/StdGame.h"
 
 #ifndef HIE_fn_bIsSuperObjectValid

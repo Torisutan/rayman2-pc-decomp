@@ -158,8 +158,8 @@ void __cdecl PLA_fn_vDoFrame(tdstAnim3d *p_stCurrentAnim, unsigned short uwCurre
                              HIE_tdstSuperObject *p_stSuperObject);
 
 /* 0x0040F140 */
-HIE_tdstSuperObject *__cdecl PLA_fn_hFindNextFreeSupObj(void);
-void __cdecl PLA_fn_vReleaseSuperObjectInHeap(HIE_tdstSuperObject *_hSupObj);
+HIE_tdxHandleToSuperObject __cdecl PLA_fn_hFindNextFreeSupObj(void);
+void __cdecl PLA_fn_vReleaseSuperObjectInHeap(HIE_tdxHandleToSuperObject _hSupObj);
 
 void __cdecl PLA_fn_vInitMatrixHeap(void);      /* 0x0040EF60 */
 void __cdecl PLA_fn_vCreateMatrixHeap(void);    /* 0x0040EF80 */

@@ -242,7 +242,7 @@ typedef unsigned long (__cdecl *MMG_PC_tdpfnTamperBlock)(unsigned char *p_ucDst,
 
 #pragma optimize("", off)
 
-void __cdecl MMG_PC_fn_vRunTamperCodeBlock(AI_tdstMind *volatile p_stMind)
+void __cdecl MMG_PC_fn_vRunTamperCodeBlock(AI_tdstMind *p_stMind)
 {
 
     AI_tdstGetSetParam a;

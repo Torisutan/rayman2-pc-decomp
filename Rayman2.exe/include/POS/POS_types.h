@@ -5,7 +5,7 @@
 
 #include "POS/PosPubSt.h"
 
-void POS_fn_vSetIdentityMatrix(POS_tdstCompletePosition *p_stPos);
+void POS_fn_vSetIdentityMatrix(POS_tdstCompletePosition *_hMatrix);
 void POS_fn_vMulMatrixVertex(MTH3D_tdstVector *_p_stDest, POS_tdstCompletePosition *_hMatrix, MTH3D_tdstVector *_p_stSource);
 void POS_fn_vMulMatrixVector(MTH3D_tdstVector *_p_stDest, POS_tdstCompletePosition *_hMatrix, MTH3D_tdstVector *_p_stSource);
 void POS_fn_vRotateVector(MTH3D_tdstVector *_p_stDest, POS_tdstCompletePosition *_hMatrix, MTH3D_tdstVector *_p_stSource);

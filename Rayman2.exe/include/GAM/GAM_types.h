@@ -63,8 +63,7 @@ enum GAM_tdeEngineMode_
     NbTotalEngineMode
 };
 
-#define GAM_C_MAX_NAME_LEVEL  30
-#define GAM_C_NumberOfCounter 16
+#include "GAM/STRUCTUR/Engmode.h"
 
 typedef unsigned char GAM_tdeInputMode;
 typedef unsigned char GAM_tdeDisplayFixMode;
@@ -76,7 +75,7 @@ typedef struct GAM_tdstEngineTimerStructure_
 
     unsigned long ulCurrentTimerCount;                    /* 0x5003ec */
     unsigned long ulDeltaTimerCount;                      /* 0x5003f0 */
-    unsigned long a_ulCounter[GAM_C_NumberOfCounter];     /* 0x5003f4 */
+    unsigned long a_ulCounter[C_NumberOfCounter];     /* 0x5003f4 */
     unsigned long ulUsefulDeltaTime;                      /* 0x500434 */
     unsigned long ulPauseTime;                            /* 0x500438 */
     MTH_tdxReal   xFrameLength;                           /* 0x50043c */
@@ -90,9 +89,9 @@ typedef struct GAM_tdstEngineTimerStructure_
 typedef struct GAM_tdstEngineStructure_
 {
     GAM_tdeEngineMode eEngineMode;                        /* 0x00500380 */
-    char              szLevelName[GAM_C_MAX_NAME_LEVEL];  /* 0x00500381 */
-    char              szNextLevelName[GAM_C_MAX_NAME_LEVEL];  /* 0x0050039f */
-    char              szFirstLevelName[GAM_C_MAX_NAME_LEVEL]; /* 0x005003bd */
+    char              szLevelName[_MAX_NAME_LEVEL];  /* 0x00500381 */
+    char              szNextLevelName[_MAX_NAME_LEVEL];  /* 0x0050039f */
+    char              szFirstLevelName[_MAX_NAME_LEVEL]; /* 0x005003bd */
     GAM_tdeInputMode      eInputMode;                     /* 0x005003db */
     GAM_tdeDisplayFixMode eDisplayFixMode;                /* 0x005003dc */
 
@@ -125,7 +124,7 @@ typedef struct GAM_tdstEngineStructure_
     long              lSubMapNumber;                      /* 0x0050063c */
     unsigned char     bEngineIsInPaused;                  /* 0x00500640 */
     unsigned char     bEngineHasInPaused;                 /* 0x00500641 */
-    char              a_szLevelName[80][GAM_C_MAX_NAME_LEVEL]; /* 0x00500642 */
+    char              a_szLevelName[80][_MAX_NAME_LEVEL]; /* 0x00500642 */
     unsigned char     ucNumberOfLevels;                   /* 0x00500fa2 */
     unsigned char     ucCurrentLevel;                     /* 0x00500fa3 */
     unsigned char     ucPreviousLevel;                    /* 0x00500fa4 */

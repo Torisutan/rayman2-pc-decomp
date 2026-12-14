@@ -531,8 +531,6 @@ ACP_tdxBool __cdecl MEC_fn_vComputeAdjustVector (MTH3D_tdstVector *p_stAdjustVec
 }
 
 typedef int MEC_tdxCtxKnob0, MEC_tdxCtxKnob1, MEC_tdxCtxKnob2, MEC_tdxCtxKnob3;
-
-typedef int MECCol_MEC_fn_vEdgeAnalysis_knob0;
 void __cdecl MEC_fn_vEdgeAnalysis ( DNM_tdstDynamics *p_stDynamic, long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstMecObstacle *p_stGround )
 {
 	long lCounter;

@@ -90,7 +90,7 @@ unsigned char __cdecl GAM_PC_fn_ucFindLevelNameIndex(char *szName);             
 
 struct AI_tdstMind_;
 void __cdecl MMG_PC_fn_vInstallTableDsgVars(struct AI_tdstMind_ *p_stMind);      /* 0x00467210 */
-void __cdecl MMG_PC_fn_vRunTamperCodeBlock(struct AI_tdstMind_ *volatile p_stMind);   /* 0x00467350 */
+void __cdecl MMG_PC_fn_vRunTamperCodeBlock(struct AI_tdstMind_ *p_stMind);   /* 0x00467350 */
 void __cdecl MMG_PC_fn_vFillTamperApiTable(unsigned long *_p_ulTable);   /* 0x00467130 */
 
 void __cdecl SNA_PC_vReloadGptTable(void);                        /* 0x0044CF10 */

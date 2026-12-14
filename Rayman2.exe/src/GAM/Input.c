@@ -3,8 +3,7 @@
 
 #include <stdlib.h>
 
-static const unsigned long AI_PC_C_xPadScaleBits = 0x38000100u;   /* 0x0049C32C */
-#define AI_PC_C_xPadScale (*(const volatile float *)&AI_PC_C_xPadScaleBits)
+static const float AI_PC_C_xPadScale = (float)(1.0 / RAND_MAX);   /* 0x0049C32C */
 
 void __cdecl fnInvertPad(void)
 {
@@ -16,7 +15,7 @@ void __cdecl fnRandomPad(void)
 {
     double Test;
 
-    Test = (double)(rand() << 1) * (double)AI_PC_C_xPadScale;
+    Test = (double)(rand() * 2) * AI_PC_C_xPadScale;
     AI_PAD_lCurXValue *= Test;
     AI_PAD_lCurYValue *= Test;
 }

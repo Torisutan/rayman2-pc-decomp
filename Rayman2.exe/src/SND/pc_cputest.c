@@ -49,13 +49,6 @@ typedef SndReal (__stdcall *t_SND_PerTypeRealFn)(long);
 
 #if defined(_DLL_COMPILATION_MODE)
 
-#pragma optimize("", on)
-
-#pragma optimize("", on)
-#pragma optimize("", off)
-#pragma optimize("", on)
-#pragma optimize("", on)
-
 /* 0x00455090 */
 typedef SndBool (__stdcall *t_SND_GetBoolFn)(void);
 

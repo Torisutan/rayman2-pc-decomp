@@ -138,7 +138,6 @@ long SND_fn_lPlaySwitch(tduRefRes num_res,SoundParam* par,long prio,SND_td_pfn_v
 }
 
 /* 0x0045A6F0 */
-typedef int sndswtch_SND_fn_bSetParamSwitch_knob0;
 SndBool SND_CALL SND_fn_bSetParamSwitch(long voice,SoundParam* par)
 {
 	switch_voice *pstSwitchVoice=(switch_voice*)voice;

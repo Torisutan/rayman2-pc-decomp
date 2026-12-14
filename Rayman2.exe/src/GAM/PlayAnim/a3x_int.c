@@ -14,7 +14,7 @@ static const unsigned long GAM_PC_C_xInvStepBits = 0x39000000u;
 #define GAM_PC_C_xTwoPi    (*(const float *)&GAM_PC_C_xTwoPiBits)
 #define GAM_PC_C_xInvStep  (*(const float *)&GAM_PC_C_xInvStepBits)
 
-static const volatile double GAM_PC_C_xNegHalf = -0.5;
+static const double GAM_PC_C_xNegHalf = -0.5;
 
 #include "MTH/MTH3D.h"
 

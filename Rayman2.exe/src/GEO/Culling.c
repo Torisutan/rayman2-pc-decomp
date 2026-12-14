@@ -420,5 +420,3 @@ long GEO_lCullingBox(
 
 	return _lCullingResult;
 }
-#pragma optimize("y", off)
-#pragma optimize("", on)

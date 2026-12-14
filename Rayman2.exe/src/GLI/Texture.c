@@ -130,9 +130,6 @@ void __cdecl GLI_PC_fn_vColorKeyNeighborhoodPassB(int hTexture, uint32_t ulBuffe
 unsigned long GLI_PC_g_ulSizeOfConvertBufferMipMapping;
 #include "GLI/misc_trivial.h"
 
-/* 0x0045f030 */
-typedef int Texture_GLI_BlendPixelIntoUiSurface_knob0;
-
 #include "GLI/misc_trivial.h"
 #include "GLI/mater_st.h"
 

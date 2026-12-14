@@ -119,7 +119,7 @@ long __cdecl pre_associe_snd(void)
 {
     int i;
 
-    for (i = 0; i < NB_VOICE_MAX; i++)
+    for (i = 0 ; i < NB_VOICE_MAX ; i++)
     {
         if (voice_snd[i].bFree)
             break;
@@ -127,14 +127,13 @@ long __cdecl pre_associe_snd(void)
 
     if (i == NB_VOICE_MAX)
     {
-        SND_fn_vDisplayErrorEx(E_uwSndTooManyVoices, (char *)SND_C_szEmpty,
-                               SNDERR_DISPLAY_IF_WANTED);
+        SND_M_DisplayErrorEx(E_uwSndTooManyVoices, "", SNDERR_DISPLAY_IF_WANTED);
         return C_PLAY_FAILED;
     }
 
-    voice_snd[i].bFree                = 0;
-    voice_snd[i].bAssociation_running = 1;
-    voice_snd[i].bValid               = 1;
+    voice_snd[i].bFree                = FALSE;
+    voice_snd[i].bAssociation_running = TRUE;
+    voice_snd[i].bValid               = TRUE;
     voice_snd[i].voice_sxd            = C_PLAY_FAILED;
     return (long)&voice_snd[i];
 }

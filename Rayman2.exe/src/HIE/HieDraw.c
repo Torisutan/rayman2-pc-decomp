@@ -74,7 +74,7 @@ POS_tdstCompletePosition *HIE_hRetrieveCurrentMatrix(void)
 
 void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt, HIE_tdxHandleToSuperObject _hSprObj , long _lDrawMask);
 
-#pragma optimize("y", off)
+/* 0x00426B80 */
 void HIE_fn_vSendStaticWorldToViewport(void *_hVpt,
                                         HIE_tdstSuperObject *_hSprObj,
                                         long _DrawMask,
@@ -142,7 +142,6 @@ void HIE_fn_vSendStaticWorldToViewport(void *_hVpt,
     HIE_fn_vPopMatrix();
     HIE_fn_vPopOnCameraMatrixStack();
 }
-#pragma optimize("", on)
 
 void HIE_fn_vSendCharacterModulesToViewPort(void *hVpt,
                                              HIE_tdstSuperObject *hSprObj,
@@ -185,8 +184,6 @@ void HIE_fn_vSendCharacterModulesToViewPort(void *hVpt,
 }
 
 void HIE_vSetCharactereRLI ( unsigned char ucNbRLI, unsigned char ucIndex1, unsigned char ucIndex2, MTH_tdxReal xPercent);
-
-#pragma optimize("y", off)
 
 #define SPO_M_UpdateLightsBeforeSending(_hSO,_hLight,_hVpt) \
 {                                                           \
@@ -400,9 +397,8 @@ void HIE_fn_vSendCharacterToViewport
     }
 
 }
-#pragma optimize("", on)
 
-#pragma optimize("y", off)
+#pragma optimize("y", off)   /* 0x0045C850 */
 void HIE_fn_hFindAllMirrorsInHierarchy(void *hVpt, HIE_tdstSuperObject *hSprObj,
     HIE_tdstSuperObject **p_hHandleOfMirror, void **p_hHandleOfGeometricMirror,
     short *p_shNbOfMirrors, short shNbMaxOfMirrors)
@@ -669,7 +665,7 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
     GLI_vSetLensFlareRef(_hSprObj);
     fGlobalAlphaTemp = GLI_vGetGlobalAlpha();
     fCullingTransparency = GEO_xGetZFarTransparencyLevel();
-    GLI_vSetGlobalAlpha(MTH_M_xMul(HIE_fn_fGetSuperObjectTransparenceLevel(_hSprObj), fCullingTransparency));
+    GLI_vSetGlobalAlpha(MTH_M_xMul(fCullingTransparency, HIE_fn_fGetSuperObjectTransparenceLevel(_hSprObj)));
 
     ulType = HIE_fn_ulGetSuperObjectType(_hSprObj);
     if( ulType == HIE_C_ulPO )

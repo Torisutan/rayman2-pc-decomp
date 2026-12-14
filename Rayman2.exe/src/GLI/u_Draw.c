@@ -275,10 +275,6 @@ unsigned char __cdecl GLI_vDrawWorldSprite(
     return g_bHasTextureAnimationFinished;
 }
 
-typedef int u_Draw_GLI_vDrawWorldPlanarSprite_knob0, u_Draw_GLI_vDrawWorldPlanarSprite_knob1,
-	u_Draw_GLI_vDrawWorldPlanarSprite_knob2, u_Draw_GLI_vDrawWorldPlanarSprite_knob3,
-	u_Draw_GLI_vDrawWorldPlanarSprite_knob4, u_Draw_GLI_vDrawWorldPlanarSprite_knob5,
-	u_Draw_GLI_vDrawWorldPlanarSprite_knob6, u_Draw_GLI_vDrawWorldPlanarSprite_knob7;
 int GLI_vDrawWorldPlanarSprite(MTH3D_tdstVector *pPosition,
                                void *pVisualMaterial,
                                MTH_tdxReal fscaleX,

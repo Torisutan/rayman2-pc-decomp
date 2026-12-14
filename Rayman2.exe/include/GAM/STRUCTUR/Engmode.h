@@ -1,6 +1,8 @@
 #ifndef GAM_STRUCTUR_ENGMODE_H
 #define GAM_STRUCTUR_ENGMODE_H
 
+#define C_NumberOfCounter 16
+
 enum
 {
  IM_Normal,
@@ -30,6 +32,8 @@ typedef struct tdstLanguageStructure_
 				MTH_M_xLongToReal(1000)))
 
 #define M_xGetFrameLength(stTimer) ((stTimer).xFrameLength)
+
+#define _MAX_NAME_LEVEL		30
 
 #define C_CamModeNormal 0
 #define C_CamModeLook	1

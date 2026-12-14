@@ -118,31 +118,21 @@ static __inline unsigned long MMG_PC_fn_ulFindExportRva(unsigned long hModule,
     return 0;
 }
 
-#pragma optimize("y", off)
-
 /* 0x004B72E0 */
 void *MMG_PC_g_pvKernel32Base;
 
 void *MMG_PC_g_pvFindKernel32Resume;     /* 0x00510DDC */
 void *MMG_PC_g_pvFindKernel32Exit;       /* 0x00510C1C */
 
-#pragma optimize("", on)
-
-#pragma optimize("y", off)
-
 void *MMG_PC_g_pvResolveModuleApiResume;    /* 0x00510DE0 */
 void *MMG_PC_g_pvResolveModuleApiExit;      /* 0x00510C20 */
-
-#pragma optimize("", on)
 
 void *MMG_PC_g_pvCheckToolhelpResume;    /* 0x00510DD8 */
 void *MMG_PC_g_pvCheckToolhelpExit;      /* 0x00510C18 */
 
 #include "GLI/Init_Gli.h"
 
-#pragma optimize("y", off)
-#pragma optimize("", on)
-
+/* 0x00448E30 */
 static __inline unsigned int lcg_next(unsigned int seed)
 {
     unsigned int s = seed ^ 0x75bd924u;
@@ -158,25 +148,14 @@ static __inline unsigned int lcg_next(unsigned int seed)
 void *MMG_PC_g_pvCountToolhelpResume;    /* 0x00510DD4 */
 void *MMG_PC_g_pvCountToolhelpExit;      /* 0x00510C14 */
 
-#pragma optimize("y", off)
-
 void *MMG_PC_g_pvCountPsapiResume;       /* 0x00510DD0 */
 void *MMG_PC_g_pvCountPsapiExit;         /* 0x00510C10 */
 
 void *MMG_PC_g_pvIatDeltaResume;         /* 0x00510DE4 */
 void *MMG_PC_g_pvIatDeltaExit;           /* 0x00510C24 */
 
-#pragma optimize("", on)
-
 void *MMG_PC_g_pvCountExportersResume;   /* 0x00510DCC */
 void *MMG_PC_g_pvCountExportersExit;     /* 0x00510C0C */
-
-#pragma optimize("y", off)
-
-#pragma optimize("", on)
-
-#pragma optimize("y", off)
-#pragma optimize("", on)
 
 /* 0x00511404 */
 void *MMG_PC_g_pvNopGateResume;

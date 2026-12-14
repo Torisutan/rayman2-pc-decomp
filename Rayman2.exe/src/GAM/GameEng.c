@@ -51,32 +51,6 @@ void fn_vDesinitInactivePerso();
 #include "DNM/DNM_types.h"
 #include "GAM/Actions/cineinfo.h"
 
-/* 0x00412DF0 */
-typedef int GameEng_fn_vTreatCameraHierarchy_knob0, GameEng_fn_vTreatCameraHierarchy_knob1,
-	GameEng_fn_vTreatCameraHierarchy_knob2, GameEng_fn_vTreatCameraHierarchy_knob3;
-
-typedef int GameEng_fn_vTreatCameraHierarchy_knob0, GameEng_fn_vTreatCameraHierarchy_knob1,
-	GameEng_fn_vTreatCameraHierarchy_knob2, GameEng_fn_vTreatCameraHierarchy_knob3,
-	GameEng_fn_vTreatCameraHierarchy_knob4;
-
-typedef int GameEng_fn_vTreatCameraHierarchy_knob0, GameEng_fn_vTreatCameraHierarchy_knob1,
-	GameEng_fn_vTreatCameraHierarchy_knob2, GameEng_fn_vTreatCameraHierarchy_knob3,
-	GameEng_fn_vTreatCameraHierarchy_knob4, GameEng_fn_vTreatCameraHierarchy_knob5,
-	GameEng_fn_vTreatCameraHierarchy_knob6, GameEng_fn_vTreatCameraHierarchy_knob7;
-
-typedef int GameEng_fn_vTreatDynamicHierarchy_knob0, GameEng_fn_vTreatDynamicHierarchy_knob1,
-	GameEng_fn_vTreatDynamicHierarchy_knob2, GameEng_fn_vTreatDynamicHierarchy_knob3,
-	GameEng_fn_vTreatDynamicHierarchy_knob4;
-
-typedef int GameEng_fn_vTreatDynamicHierarchy_knob0, GameEng_fn_vTreatDynamicHierarchy_knob1,
-	GameEng_fn_vTreatDynamicHierarchy_knob2, GameEng_fn_vTreatDynamicHierarchy_knob3,
-	GameEng_fn_vTreatDynamicHierarchy_knob4, GameEng_fn_vTreatDynamicHierarchy_knob5,
-	GameEng_fn_vTreatDynamicHierarchy_knob6, GameEng_fn_vTreatDynamicHierarchy_knob7,
-	GameEng_fn_vTreatDynamicHierarchy_knob8, GameEng_fn_vTreatDynamicHierarchy_knob9,
-	GameEng_fn_vTreatDynamicHierarchy_knob10, GameEng_fn_vTreatDynamicHierarchy_knob11;
-
-typedef int GameEng_fn_vTreatDynamicHierarchyOfPlatForms_knob0, GameEng_fn_vTreatDynamicHierarchyOfPlatForms_knob1;
-
 #define GAM_g_hDevice3D             (g_stEngineStructure.hGLDDevice)             /* 0x500454 */
 #define GAM_g_hViewport3D           (g_stEngineStructure.hGLDViewport)           /* 0x500456 */
 #define GAM_g_hGLDFixViewport       (g_stEngineStructure.hGLDFixViewport)        /* 0x5004D0 */
@@ -105,11 +79,6 @@ __declspec(dllimport) int __stdcall ReleaseSemaphore(void *hSemaphore, long lRel
      ((struct tdstEngineObject_ *)(HIE_fn_hGetSuperObjectObject(p_stSuperObject))))
 
 void fn_vDisplayFix(void);
-
-extern void GAM_knob0(void), GAM_knob1(void), GAM_knob2(void), GAM_knob3(void), GAM_knob4(void),
-	GAM_knob5(void);
-
-extern void GameEng_knob0(void), GameEng_knob1(void);
 
 void __cdecl fn_vTreatCharactersInSector(HIE_tdstSuperObject *hCharacter)
 {
@@ -491,7 +460,7 @@ void fn_vEngine(void)
 {
 
     /* 0x00429F70 */
-    int bEnabledWrite;
+    BOOL bEnabledWrite ;
 
     SND_fn_vSynchroSound();   /* 0x452B70 */
     SHW_fn_vInitShadowCounter();
@@ -523,65 +492,59 @@ void fn_vEngine(void)
         CAM_fn_vCameraManagement();
 
         GLI_vRefreshAllCyclingTextures(
-            (float)(unsigned long)GAM_g_ulUsefulDeltaTime / (GAM_g_xFrameLength * 1000.0f));
+            MTH_M_xDiv(
+                MTH_M_xLongToReal(g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime),
+                MTH_M_xMul(M_xGetFrameLength(g_stEngineStructure.stEngineTimer), MTH_M_xLongToReal(1000))));
     }
 
     GAM_PC_M_ulWaitDrawSemaphore(GAM_g_hDrawSemaphore);
 
-    if (GLD_bFlipDeviceWithSynchro(GAM_g_hDevice3D, 0xfe) == 0)
-    {
+    if (!GLD_bFlipDeviceWithSynchro(GAM_g_hDevice3D, C_DefaultSynchro))
         M_GameFatalError(E_uwGameCantFlipDevice);
-    }
 
     fn_vActualizeEngineClock();
 
     if (gc_EraseBackground)
     {
-        if (GLD_bClearViewportWithChoice(GAM_g_hDevice3D, GAM_g_hGLDFixViewport, 3) == 0)
-        {
+        if (!GLD_bClearViewportWithChoice(GAM_g_hDevice3D, GAM_g_hGLDFixViewport, GLD_C_CLEAR_BACKBUF | GLD_C_CLEAR_ZBUF))
             M_GameFatalError(E_uwGameCantClearViewPort);
-        }
     }
     else
     {
-        if (GLD_bClearViewportWithChoice(GAM_g_hDevice3D, GAM_g_hGLDFixViewport, 2) == 0)
-        {
+        if (!GLD_bClearViewportWithChoice(GAM_g_hDevice3D, GAM_g_hGLDFixViewport, GLD_C_CLEAR_ZBUF))
             M_GameFatalError(E_uwGameCantClearViewPort);
-        }
     }
 
     GLI_xClearViewingList();
     GLI_PC_fn_vBeginScene(GAM_g_hDevice3D);
     GLI_vUpdateEffectData(GAM_g_ulUsefulDeltaTime);
 
-    if (GLD_bRequestWriteToViewport(GAM_g_hDevice3D, GAM_g_hViewport3D,
-                                    &g_stEngineStructure.stViewportAttr, (unsigned long *)&bEnabledWrite) == 0)
-    {
+    if (!GLD_bRequestWriteToViewport(GAM_g_hDevice3D, GAM_g_hViewport3D,
+                                     &g_stEngineStructure.stViewportAttr, &bEnabledWrite))
         M_GameFatalError(E_uwGameCantWriteToViewPort);
-    }
 
     if (bEnabledWrite)
     {
-        MTH3D_tdstVector     stCameraPos;
-        HIE_tdstSuperObject *hCamera;
-        void                *hCamSector;
+        HIE_tdstSuperObject *hSprObjCamera;
+        MTH3D_tdstVector     stAbsolutePositionOfCamera;
+        HIE_tdstSuperObject *hCamCurrentSector;
 
         GEO_fn_vMorphAddInMainLoop();
 
-        hCamera    = CAM_fn_hGetActiveCamera(1);
-        POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hCamera), &stCameraPos);
-        hCamSector = fn_h_SectInfoGetCurrentSector(((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(hCamera))->h_SectInfo);
+        hSprObjCamera = CAM_fn_hGetActiveCamera(CAM_e_MainViewport);
+        POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hSprObjCamera), &stAbsolutePositionOfCamera);
+        hCamCurrentSector = fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hSprObjCamera, SectInfo));
 
-        fn_vSendBackGroundColor(hCamSector);
+        fn_vSendBackGroundColor(hCamCurrentSector);
 
         SCT_fn_vSendSectorWhereIAmToViewportWithMirror(
-            &stCameraPos, GAM_g_hDevice3D, GAM_g_hViewport3D, &g_stEngineStructure.stViewportAttr,
-            hCamSector, GAM_g_ulDisplayMode);
+            &stAbsolutePositionOfCamera, GAM_g_hDevice3D, GAM_g_hViewport3D, &g_stEngineStructure.stViewportAttr,
+            hCamCurrentSector, GAM_g_ulDisplayMode);
 
         if (GAM_g_ucMirrorDisplayMode)
             GLI_fn_vDisplayMenuBackground(&g_stEngineStructure.stFixViewportAttr);
         else
-            fn_bDisplaySky(hCamSector, hCamera, &g_stEngineStructure.stViewportAttr);
+            fn_bDisplaySky(hCamCurrentSector, hSprObjCamera, &g_stEngineStructure.stViewportAttr);
     }
 }
 

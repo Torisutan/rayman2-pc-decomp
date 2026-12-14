@@ -14,6 +14,10 @@ typedef MTH_tdxReal GLD_tdxValue;
 #define RGB(r,g,b) ((COLORREF)(((BYTE)(r)|((WORD)((BYTE)(g))<<8))|(((DWORD)(BYTE)(b))<<16)))
 #endif
 
+#define GLD_C_CLEAR_NOTHING       0
+#define GLD_C_CLEAR_BACKBUF       1
+#define GLD_C_CLEAR_ZBUF          2
+
 typedef struct GLD_tdstViewportAttributes_
 {
     unsigned long dwInitialHeight;

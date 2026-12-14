@@ -6,7 +6,7 @@ MD5 `ef4954015d8b67e3534c9dc40ca3ad6e`). The goal is C source that rebuilds a **
 
 ## Status
 
-**`Rayman2.exe`**: the census of the retail code section (0x00401000..0x0049C000, 2026-12-14) finds **3167 functions**. 65 are library code (C runtime, import thunks) that the linker supplies; the other **3102 are game code, and all of them have C source**. **2709 are byte-exact** (87.3%; 62% of the 597,353 bytes of game code) and 393 are not yet.
+**`Rayman2.exe`**: the census of the retail code section (0x00401000..0x0049C000, 2026-12-14) finds **3167 functions**. 65 are library code (C runtime, import thunks) that the linker supplies; the other **3102 are game code, and all of them have C source**. **2709 are byte-exact** (87.3%; 63% of the 597,359 bytes of game code) and 393 are not yet.
 
 The source holds 3272 C functions (`Rayman2.exe/status.json`): where the linker folded identical functions into one retail function, each C function is listed with that address.
 
@@ -14,10 +14,10 @@ The source holds 3272 C functions (`Rayman2.exe/status.json`): where the linker 
 
 | Module | Functions | Byte-exact | In retail order |
 |---|---:|---:|---:|
-| GAM | 774 | 720 | 765 |
-| AI | 712 | 683 | 706 |
+| GAM | 774 | 721 | 765 |
+| AI | 712 | 684 | 706 |
 | SND | 417 | 404 | 406 |
-| GLI | 304 | 220 | 301 |
+| GLI | 304 | 218 | 301 |
 | MEC | 118 | 90 | 116 |
 | MMG | 94 | 54 | 94 |
 | GEO | 82 | 73 | 81 |

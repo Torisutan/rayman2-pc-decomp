@@ -269,7 +269,6 @@ static short fn_xIntersectSegmentWithRepositioningSuperObject(
     return *p_xNbPickInfo;
 }
 
-#pragma optimize("y", off)
 ACP_tdxBool HIE_bIntersectSegmentWithFirstSuperObject(
     MTH3D_tdstVector     *_p_stVertexA,
     MTH3D_tdstVector     *_p_stVectAB,
@@ -323,9 +322,7 @@ ACP_tdxBool HIE_bIntersectSegmentWithFirstSuperObject(
         return 0;
     }
 }
-#pragma optimize("", on)
 
-#pragma optimize("y", off)
 ACP_tdxBool HIE_bDetectIntersectSegmentWithSuperObject(
     MTH3D_tdstVector    *p_stVertexA,
     MTH3D_tdstVector    *p_stVectAB,
@@ -418,4 +415,3 @@ ACP_tdxBool HIE_bDetectIntersectSegmentWithSuperObject(
 
     return 0;
 }
-#pragma optimize("", on)
