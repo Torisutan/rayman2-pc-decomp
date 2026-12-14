@@ -16,6 +16,7 @@
 #include "GMT/GMT_types.h"
 #include "ERM/CpaError.h"
 
+#include "GAM/ErrGame.h"
 #include "GAM/GAM_pc.h"
 
 #if defined(RAYMAN2_LANGUAGE_ONCE)
@@ -309,7 +310,7 @@ void fn_vInitGameLoop(void)
 
     fn_vInitAllObjectsWhenNewGameStart();
     SAI_fn_bInitAllWhen(SAI_eInitWhenNewGameStart);   /* 0x449e80 */
-    fn_vChangeEngineMode(E_EM_ModeEnterLevel);
+    fn_vChangeEngineMode(EM_ModeEnterLevel);
     fn_vInitLevelLoop();                         /* 0x403730 */
     fn_vChangeEngineMode(eCallingMode);
     fn_vTestUnusedComport();
@@ -331,7 +332,7 @@ void fn_vInitDeadLoop(void)
     fn_vReinitTheStaticHierarchie((HIE_tdstSuperObject *)SECT_hFatherSector);
     CAM_fn_vActualizeAViewport(1);   /* 0x0040b950 */
 
-    if (g_stEngineStructure.eEngineMode != E_EM_ModeEnterLevel && g_stEngineStructure.eEngineMode != E_EM_ModeEnterGame)
+    if (g_stEngineStructure.eEngineMode != EM_ModeEnterLevel && g_stEngineStructure.eEngineMode != EM_ModeEnterGame)
     {
         HIE_tdstSuperObject *hMaincharacter = GAM_PC_g_hMainCharacterSO;
 
@@ -368,7 +369,7 @@ void fn_vInitDeadLoop(void)
     /* 0x40b040 */
     fn_vReputCharacterSuperObjectAtTheWorld(GAM_PC_g_hMainCharacterSO);
 
-    if (g_stEngineStructure.eEngineMode == E_EM_ModeDeadLoop && g_bBeginMapSoundEventFlag)
+    if (g_stEngineStructure.eEngineMode == EM_ModeDeadLoop && g_bBeginMapSoundEventFlag)
     {
         uSoundEvent.pstPtr = GAM_p_stGetBlockEventSlotMemory(0);
         SND_fn_lSendRequestSound(SND_C_OBJET_FANTOME, GAM_g_lSoundObjectTypeMusic, uSoundEvent, 0, NULL);
@@ -435,8 +436,7 @@ void GAM_PC_fn_vCheckMemoryCanary(void)
         GAM_g_aulMemoryCanary[5] != 6)
     {
         Erm_fn_ClearLastError(0);
-        Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x15,
-                                -1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, (char *)0);
+        Erm_M_UpdateLastError(Game, C_ucErmDefaultChannel, E_uwGameVerifySomeProgramVariableHandleFunction, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
     }
 }
 
@@ -527,7 +527,7 @@ void GAM_PC_fn_vInitEngineModules(void)
     GAM_fn_vReadUbiIniFileForGame();
     GAM_PC_fn_vLoadGliDll();
 
-    g_stEngineStructure.eEngineMode = E_EM_ModeStartingProgram;
+    g_stEngineStructure.eEngineMode = EM_ModeStartingProgram;
 
     GEO_xInitGEOError();
     IPT_fn_vFirstInitInput();
@@ -973,7 +973,7 @@ void fn_vInitLevelLoop(void)
         SNA_PC_fn_vSetLoadType(1);
     }
 
-    if (g_stEngineStructure.eEngineMode == E_EM_ModeEnterLevel || g_stEngineStructure.eEngineMode == E_EM_ModeEnterGame)
+    if (g_stEngineStructure.eEngineMode == EM_ModeEnterLevel || g_stEngineStructure.eEngineMode == EM_ModeEnterGame)
     {
         if (g_bBeginMapSoundEventFlag)
         {

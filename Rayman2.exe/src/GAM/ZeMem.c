@@ -46,15 +46,18 @@ void *fnp_vGameMallocInHLM(unsigned long ulSize)
     return pMem;
 }
 
-void __cdecl fn_vGameFreeInHLM(void *p_vObject)
+void __cdecl fn_vGameFreeInHLM(void *p_vPointer)
 {
-    if (p_vObject == (void *)0)
-    {
-        M_GameInformationError(E_uwGameGameFreeNullPointer);
-        return;
-    }
-    Mmg_fn_v_SetModeAlloc(g_ucGameModuleId, GAM_g_ucHLMMemoryBlock, 0);
-    fn_vGenFree(p_vObject, 0);
+	if (p_vPointer==NULL)
+	{
+		M_GameInformationError(E_uwGameGameFreeNullPointer);
+
+		return;
+
+	}
+
+	Mmg_M_SetModeAlloc4Ch(Game,(unsigned char)GAM_g_ucHLMMemoryBlock,C_ucMmgDefaultChannel);
+	Mmg_fn_vFree4Ch(p_vPointer,C_ucMmgDefaultChannel);
 }
 #include "GLI/texture_lifecycle.h"
 #include "GEO/GeoMem.h"

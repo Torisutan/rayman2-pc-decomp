@@ -524,16 +524,6 @@ void __cdecl TEXT_vComputeLengthOgString(char *p_szString, tdstTfmtStatus *p_stS
 }
 
 /* 0x00409060 */
-typedef int TextFrmt_TFMT_pszReadNextChar2_knob0, TextFrmt_TFMT_pszReadNextChar2_knob1,
-	TextFrmt_TFMT_pszReadNextChar2_knob2, TextFrmt_TFMT_pszReadNextChar2_knob3;
-
-typedef int TextFrmt_TFMT_pszReadNextChar2_knob0, TextFrmt_TFMT_pszReadNextChar2_knob1,
-	TextFrmt_TFMT_pszReadNextChar2_knob2, TextFrmt_TFMT_pszReadNextChar2_knob3,
-	TextFrmt_TFMT_pszReadNextChar2_knob4, TextFrmt_TFMT_pszReadNextChar2_knob5,
-	TextFrmt_TFMT_pszReadNextChar2_knob6, TextFrmt_TFMT_pszReadNextChar2_knob7,
-	TextFrmt_TFMT_pszReadNextChar2_knob8, TextFrmt_TFMT_pszReadNextChar2_knob9,
-	TextFrmt_TFMT_pszReadNextChar2_knob10;
-
 char *TFMT_pszReadNextChar2(
                              tdstTfmtStatus            *_p_stStatus,
                              HIE_tdstSuperObject        *_hSuperObjPerso,

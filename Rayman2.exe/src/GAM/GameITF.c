@@ -213,7 +213,7 @@ int GAM_PC_fn_bExitEventOrEndOfOneStep(void)
     if (WaitForSingleObject(GAM_PC_g_hEngineEventExit, 0) == WAIT_OBJECT_0)
     {
         /* 0x00404BF0 */
-        fn_vChangeEngineMode(E_EM_ModeStoppingProgram);
+        fn_vChangeEngineMode(EM_ModeStoppingProgram);
         return 1;
     }
     return GAM_fn_bIsDesInitMode() & 0xFF;
@@ -619,7 +619,7 @@ unsigned long __cdecl GAM_PC_fn_vHandleActivateEnterFullScreen(int bRebuildMode)
         if (GLD_bSwapDeviceMode(g_hDeviceHandle, bRebuildMode) != 0)
         {
             GAM_PC_g_ulPauseFlag = 0;
-            if ((unsigned char)GAM_fn_ucGetEngineMode() != E_EM_ModeStoppingProgram)
+            if ((unsigned char)GAM_fn_ucGetEngineMode() != EM_ModeStoppingProgram)
             {
                 GAM_fn_vActualizeAllGameViewportSize();
             }
@@ -658,12 +658,12 @@ unsigned long __cdecl GAM_PC_fn_vHandleActivateExitToWindowed(int bRebuildMode)
     {
         if (GLD_bSwapToWindowedMode(g_hDeviceHandle, bRebuildMode) != 0)
         {
-            if ((unsigned char)GAM_fn_ucGetEngineMode() != E_EM_ModeStoppingProgram)
+            if ((unsigned char)GAM_fn_ucGetEngineMode() != EM_ModeStoppingProgram)
             {
                 GAM_fn_vActualizeAllGameViewportSize();
             }
             ReleaseSemaphore(GAM_PC_g_hSemDraw, 1, NULL);
-            if ((unsigned char)GAM_fn_ucGetEngineMode() != E_EM_ModePlaying)
+            if ((unsigned char)GAM_fn_ucGetEngineMode() != EM_ModePlaying)
             {
                 GLI_PC_fn_vShowProgressUiIfOverlay();
             }

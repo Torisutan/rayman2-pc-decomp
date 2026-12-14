@@ -304,9 +304,7 @@ void SND_CALL SND_fn_vInitMallocSnd(void)
     if (Erm_fn_uwCheckError(g_ucSndModuleId,
                             (unsigned long)SND_pc_M_ulGetCurrentThreadId()) != 0) {
         Erm_fn_ClearLastError((unsigned long)SND_pc_M_ulGetCurrentThreadId());
-        Erm_fn_v_UpdateLastError(7, g_ucSndModuleId,
-                                (unsigned long)SND_pc_M_ulGetCurrentThreadId(),
-                                1, -1, 0xFF, 0xFF, SND_C_szEmpty);
+        Erm_M_UpdateLastError(Snd, (unsigned long)SND_pc_M_ulGetCurrentThreadId(), E_uwSndMemoryBlockError, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, SND_C_szEmpty);
     }
     SND_fn_vQuitCriticalSectionForErrorDisplay();
 }

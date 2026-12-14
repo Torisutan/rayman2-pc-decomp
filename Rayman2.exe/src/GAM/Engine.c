@@ -103,7 +103,7 @@ unsigned char GAM_fn_bIsStoppingProgram(void)
 {
     unsigned char ucReturn = 0;
 
-    if (g_stEngineStructure.eEngineMode == E_EM_ModeStoppingProgram)
+    if (g_stEngineStructure.eEngineMode == EM_ModeStoppingProgram)
         ucReturn = 1;
 
     return ucReturn;
@@ -114,9 +114,9 @@ unsigned char GAM_fn_bIsDesInitMode(void)
 {
     unsigned char ucReturn = 0;
 
-    if (g_stEngineStructure.eEngineMode == E_EM_ModeStoppingProgram ||
-        g_stEngineStructure.eEngineMode == E_EM_ModeChangeLevel ||
-        g_stEngineStructure.eEngineMode == E_EM_ModePlayerDead ||
+    if (g_stEngineStructure.eEngineMode == EM_ModeStoppingProgram ||
+        g_stEngineStructure.eEngineMode == EM_ModeChangeLevel ||
+        g_stEngineStructure.eEngineMode == EM_ModePlayerDead ||
         SNA_PC_fn_ucGetLoadType() == 2)
         ucReturn = 1;
 
@@ -127,68 +127,66 @@ void fn_vChooseTheGoodInit(void)
 {
 
     /* 0x402710 */
-    unsigned char *p_byte0   = &SNA_g_ucNextRelocationTableToLoad;
-    unsigned char *p_byte1   = &SNA_PC_g_ucNextRelocationTableKind;
-    unsigned char *p_byte2   = &GAM_PC_g_ucAlwaysSpawnCounter;
-    unsigned int  *p_ulLCG   = &MMG_g_ulLCGState;  /* 0x00510bf0 */
-    unsigned char  ucRNGCount = g_stEngineStructure.ucNumberOfLevels;
     unsigned int   uVar;
 
     switch (g_stEngineStructure.eEngineMode)
     {
-    case E_EM_ModeStartingProgram:
+    case EM_ModeStartingProgram:
         fn_vFirstInitEngine();          /* 0x00403430 */
         fn_vFreeNextLevelName();
-        fn_vChangeEngineMode(E_EM_ModeEnterGame);
+        fn_vChangeEngineMode(EM_ModeEnterGame);
 
-    case E_EM_ModeEnterGame:
+    case EM_ModeEnterGame:
+
+        {
+        unsigned char ucRNGCount = g_stEngineStructure.ucNumberOfLevels;
 
         if (ucRNGCount == 0)
         {
-            *p_byte0 = 0;
+            SNA_g_ucNextRelocationTableToLoad = 0;
         }
         else
         {
-            *p_ulLCG = gam_lcg_step(*p_ulLCG);
-            *p_byte0 = (unsigned char)(*p_ulLCG % ucRNGCount);
+            MMG_g_ulLCGState = gam_lcg_step(MMG_g_ulLCGState);
+            SNA_g_ucNextRelocationTableToLoad = (unsigned char)(MMG_g_ulLCGState % ucRNGCount);
         }
-        uVar     = gam_lcg_step(*p_ulLCG);
-        *p_byte1 = (unsigned char)(uVar % 3);
-        *p_ulLCG = gam_lcg_step(uVar);
+        uVar = gam_lcg_step(MMG_g_ulLCGState);
+        SNA_PC_g_ucNextRelocationTableKind = (unsigned char)(uVar % 3);
+        MMG_g_ulLCGState = gam_lcg_step(uVar);
         SNA_g_ulTableIndex = 0;
-        *p_byte2 = (unsigned char)(*p_ulLCG % 0x14);
+        GAM_PC_g_ucAlwaysSpawnCounter = (unsigned char)(MMG_g_ulLCGState % 0x14);
 
         GAM_fn_vActualizeAllGameViewportSize();
         fn_vInitGameLoop();                      /* 0x004030c0 */
         p_fn_vEngine     = fn_vEngine;       /* 0x0049F37C */
         p_fn_vDisplayAll = fn_vDisplayAll;       /* 0x0049F380 */
-        fn_vChangeEngineMode(E_EM_ModePlaying);
+        fn_vChangeEngineMode(EM_ModePlaying);
         fn_vValidateAllOption();
         fn_vFreeNextLevelName();
         if (SNA_PC_fn_ucGetLoadType() == 2)
-            fn_vChangeEngineMode(E_EM_ModeStoppingProgram);
+            fn_vChangeEngineMode(EM_ModeStoppingProgram);
         fn_vStartEngineClock();
         return;
+        }
 
-    case E_EM_ModeEnterLevel:
+    case EM_ModeEnterLevel:
         GAM_fn_vActualizeAllGameViewportSize();
         p_fn_vEngine     = fn_vEngine;       /* 0x0049F37C */
         p_fn_vDisplayAll = fn_vDisplayAll;       /* 0x0049F380 */
         fn_vInitLevelLoop();                     /* 0x403730 */
-        fn_vChangeEngineMode(E_EM_ModePlaying);
+        fn_vChangeEngineMode(EM_ModePlaying);
         fn_vValidateAllOption();
         return;
 
-    case E_EM_ModeDeadLoop:
+    case EM_ModeDeadLoop:
         fn_vInitDeadLoop();             /* 0x00403150 */
         fn_vValidateAllOption();
-        fn_vChangeEngineMode(E_EM_ModePlaying);
+        fn_vChangeEngineMode(EM_ModePlaying);
         return;
 
     default:
         Erm_fn_ClearLastError(0);
-        Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x11,
-                                -1, 0xff, 0xff, (char *)0);
+        Erm_M_UpdateLastError(Game, C_ucErmDefaultChannel, E_uwGameChooseTheGoodInitInvalidMode, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
         return;
     }
 }
@@ -197,34 +195,32 @@ void fn_vChooseTheGoodInit(void)
 void fn_vChooseTheGoodDesInit(void)
 {
     /* 0x402710 */
-    unsigned char *p_bSaveFlag = &GAM_PC_g_ucMode6SaveFlag;
-
     switch (g_stEngineStructure.eEngineMode)
     {
-    case E_EM_ModeStoppingProgram:
+    case EM_ModeStoppingProgram:
         fn_vDesInitLevelLoop();         /* 0x004044a0 */
         fn_vLastDesinitEngine();            /* 0x00403060 */
         return;
 
-    case E_EM_ModeChangeLevel:
+    case EM_ModeChangeLevel:
 
-        if (*p_bSaveFlag != 0)
+        if (GAM_PC_g_ucMode6SaveFlag != 0)
         {
             fn_bPlayerSaveGameAll();                 /* 0x00410360 */
             fn_bLevelSaveGameAll();                 /* 0x004103a0 */
         }
         else
         {
-            *p_bSaveFlag = 1;
+            GAM_PC_g_ucMode6SaveFlag = 1;
         }
         fn_vDesInitLevelLoop();         /* 0x004044a0 */
         fn_vSetLevelName(fn_p_szGetNextLevelName());
-        fn_vChangeEngineMode(E_EM_ModeEnterLevel);
+        fn_vChangeEngineMode(EM_ModeEnterLevel);
         return;
 
-    case E_EM_ModePlayerDead:
+    case EM_ModePlayerDead:
         fn_vDesInitDeadLoop();          /* 0x00403280 */
-        fn_vChangeEngineMode(E_EM_ModeDeadLoop);
+        fn_vChangeEngineMode(EM_ModeDeadLoop);
         return;
 
     default:
@@ -244,7 +240,7 @@ void fn_vOneTrame(void)
     if (GAM_fn_bIsStoppingProgram())
         return;
     p_fn_vEngine();
-    if (g_stEngineStructure.eEngineMode == E_EM_ModeStoppingProgram)
+    if (g_stEngineStructure.eEngineMode == EM_ModeStoppingProgram)
         return;
     p_fn_vDisplayAll();
     p_fn_vReadInput();

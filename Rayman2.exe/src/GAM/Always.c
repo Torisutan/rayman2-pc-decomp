@@ -9,6 +9,7 @@
 #include "GAM/GAM_PC_session.h"
 #include "GLI/GLI_types.h"
 #include "ERM/CpaError.h"
+#include "GAM/ErrGame.h"
 #include <stddef.h>
 
 #include "SPO/HieDef.h"
@@ -251,8 +252,8 @@ HIE_tdxHandleToSuperObject __cdecl fn_p_stAllocateAlways(
         }
     }
 
-    Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x36, -1, 0xff, 0xff, NULL);
-    Erm_fn_ClearLastError(0);
+    Erm_M_UpdateLastError(Game, C_ucErmDefaultChannel, E_uwGameAllocateAlwaysUnknownModel, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+    Erm_M_ClearLastError(C_ucErmDefaultChannel);
     return NULL;
 }
 
@@ -278,8 +279,8 @@ void __cdecl fn_vKillAlwaysByPersonalType(tdObjectType otPersonalType)
     p_stEngineObject = (tdstEngineObject *)HIE_fn_hGetSuperObjectObject(h_SuperObject);
 
     if (p_stEngineObject->h_StandardGame->otObjectModelType == C_InvalidObjectType) {
-        Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x48, -1, 0, 0, NULL);
-        Erm_fn_ClearLastError(0);
+        Erm_M_UpdateLastError(Game, C_ucErmDefaultChannel, E_uwGameKillAlwaysByRankInvalidObject, C_lErmNoDebugData, C_ucErmNoOpenInfoWindow, C_ucNeverStopForDebug, NULL);
+        Erm_M_ClearLastError(C_ucErmDefaultChannel);
     }
 
     g_stAlways.d_hAlwaysGenerator[ ulRank ] = NULL;

@@ -3,6 +3,7 @@
 #include "MMG/MMG_alloc.h"
 #include "GEO/GEO_globals.h"
 #include "ERM/CpaError.h"
+#include "GAM/ErrGame.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -94,7 +95,7 @@ void fn_v_InitInterpol(void)
     do {
         if (*pulCount == 0) {
             sprintf(szMsg, (char *)GAM_AS_szStackSizeErr, iStack);
-            Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x1c, -1, 0xff, 0xff, szMsg);
+            Erm_M_UpdateLastError(Game, C_ucErmDefaultChannel, E_uwGameErrorWhileLoadingAnimation, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, szMsg);
         }
         iStack++;
         pulCount += sizeof(tdstStackInfos) / sizeof(unsigned long);

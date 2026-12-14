@@ -169,8 +169,7 @@
    "g_cCDROM"
   ],
   "0x00510BF0": [
-   "MMG_g_ulLCGState",
-   "p_ulLCG"
+   "MMG_g_ulLCGState"
   ],
   "0x00510C04": [
    "SNA_PC_g_pOpenEmbeddedFrame2"

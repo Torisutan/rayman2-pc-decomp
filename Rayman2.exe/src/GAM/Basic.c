@@ -111,11 +111,11 @@ void GAM_PC_fn_vInitDataDirAndLoadTypes(void)
 void fn_vChangeEngineMode(GAM_tdeEngineMode eNewMode)
 {
 
-	if (g_stEngineStructure.eEngineMode == E_EM_ModeInvalid)
+	if (g_stEngineStructure.eEngineMode == EM_ModeInvalid)
 	{
 		M_GameWarningError(E_uwGameChangeEngineModeOldMode);
 	}
-	if (eNewMode == E_EM_ModeInvalid || eNewMode >= E_EM_NbTotalEngineMode)
+	if (eNewMode == EM_ModeInvalid || eNewMode >= NbTotalEngineMode)
 	{
 		M_GameFatalError(E_uwGameChangeEngineModeNewMode);
 	}
@@ -134,7 +134,7 @@ long __cdecl fn_lAToI(const char *szString)
     if ((szString[0]<'0'&&szString[0]>'9')&&szString[0]!='+'&&szString[0]!='-')
     {
         Erm_fn_ClearLastError(0);
-        Erm_fn_v_UpdateLastError(E_uwGameStartOfWarning, g_ucGameModuleId, 0, E_uwGameAToIBadEntry, -1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+        Erm_M_UpdateLastError(Game, C_ucErmDefaultChannel, E_uwGameAToIBadEntry, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
     }
     return atoi(szString);
 }
@@ -388,12 +388,12 @@ void __cdecl fn_vCreateFixViewPort(short _hDevice)
 	g_stEngineStructure.stFixViewportAttr.iOffsetPosY = 0;
 
 	if (!GLD_bCreateViewport(_hDevice,&g_stEngineStructure.stFixViewportAttr,&g_stEngineStructure.hGLDFixViewport)) {
-		Erm_fn_ClearLastError(0);
-		Erm_fn_v_UpdateLastError(E_uwGameStartOfWarning, g_ucGameModuleId, 0, E_uwGameCantCreateFixViewPort, -1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+		Erm_M_ClearLastError(C_ucErmDefaultChannel);
+		Erm_M_UpdateLastError(Game, C_ucErmDefaultChannel, E_uwGameCantCreateFixViewPort, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
 	}
 	if (!GLD_bGiveSpecificAttributesToViewport(_hDevice,g_stEngineStructure.hGLDFixViewport,&g_stEngineStructure.stFixAttributes3D)) {
-		Erm_fn_ClearLastError(0);
-		Erm_fn_v_UpdateLastError(E_uwGameStartOfWarning, g_ucGameModuleId, 0, E_uwGameCantCreateFixViewPort, -1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+		Erm_M_ClearLastError(C_ucErmDefaultChannel);
+		Erm_M_UpdateLastError(Game, C_ucErmDefaultChannel, E_uwGameCantCreateFixViewPort, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
 	}
 
 	GLD_bGetViewportAttributes(_hDevice,g_stEngineStructure.hGLDFixViewport,&g_stEngineStructure.stFixViewportAttr);
@@ -563,7 +563,7 @@ void __cdecl GAM_fn_vAskToChangeLevel(char *szNewLevelName, ACP_tdxBool _bAskFor
 
 LAB_SetNextLevel:
     fn_vSetNextLevelName(szNewLevelName);
-    fn_vChangeEngineMode(E_EM_ModeChangeLevel);
+    fn_vChangeEngineMode(EM_ModeChangeLevel);
 }
 #include "GEO/GeoMem.h"
 #include "GAM/ZeMem.h"

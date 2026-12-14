@@ -245,7 +245,7 @@ void fn_vKillEngineObjectOrAlwaysByPointer(struct tdstEngineObject_ *p_stEngObj)
     }
     else
     {
-        Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x38, -1, 0xff, 0xff, NULL);
+        Erm_M_UpdateLastError(Game, C_ucErmDefaultChannel, E_uwGameKillOneEngineObjectInvalid, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
     }
 }
 
@@ -369,7 +369,7 @@ void __cdecl fn_vSnifThePlayerIsDead(void)
     g_stEngineStructure.bResurection = FALSE;
 
     SND_fn_vKillAllObjectTypeSound( GAM_g_lSoundObjectTypeAnim );
-    fn_vChangeEngineMode(E_EM_ModePlayerDead);
+    fn_vChangeEngineMode(EM_ModePlayerDead);
 }
 
 void __cdecl fn_vSnifThePlayerIsDeadWithResurrectionAt(HIE_tdxHandleToSuperObject _hCharacterPositionOne, HIE_tdxHandleToSuperObject _hCharacterPositionTwo)
@@ -421,7 +421,7 @@ void __cdecl fn_vSnifThePlayerIsDeadWithResurrectionAt(HIE_tdxHandleToSuperObjec
     }
 
     SND_fn_vKillAllObjectTypeSound( GAM_g_lSoundObjectTypeAnim );
-    fn_vChangeEngineMode(E_EM_ModePlayerDead);
+    fn_vChangeEngineMode(EM_ModePlayerDead);
 }
 
 /* 0x00406600 */
@@ -458,7 +458,7 @@ void __cdecl fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, HIE_tdst
     if (p_stObject == NULL && (ulSuperObjectType & (HIE_C_ulSuperObject | HIE_C_ulNoAction)) == 0)
     {
         Erm_fn_ClearLastError(0);
-        Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 10, -1, 0xff, 0xff, NULL);
+        Erm_M_UpdateLastError(Game, C_ucErmDefaultChannel, E_uwGameInitAllObjectTreeNullPointer, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
     }
 
     if (ulSuperObjectType == HIE_C_ulActor)

@@ -102,4 +102,12 @@ typedef int SndBool;
 #define SND_pc_M_bGetOsVersion(p_stVersion)		GetVersionExA(p_stVersion)
 #define SND_pc_M_ulGetDeviceCaps(p_stCaps)		waveOutGetDevCapsA(WAVE_MAPPER,(p_stCaps),sizeof(*(p_stCaps)))
 
+#ifndef max
+#define max(a,b)            (((a) > (b)) ? (a) : (b))
+#endif
+
+#ifndef min
+#define min(a,b)            (((a) < (b)) ? (a) : (b))
+#endif
+
 #endif

@@ -831,7 +831,7 @@ tdstNodeInterpret *__cdecl fn_p_stMiscCondition(
     {
     case eCond_EngineReinitRequested:
 
-        *p_lValue = (long) ( g_stEngineStructure . eEngineMode != E_EM_ModePlaying ) ;
+        *p_lValue = (long) ( g_stEngineStructure . eEngineMode != EM_ModePlaying ) ;
         return p_stTree;
 
     case eCond_CmtIdentifierContainsMask:

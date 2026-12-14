@@ -113,7 +113,7 @@ unsigned char __cdecl fn_bSaveCurrentGameOptions(void)
     }
     else
     {
-        bResult = 0;
+        bResult = FALSE;
     }
     remove(szTmpPath);
     return bResult;
@@ -125,12 +125,14 @@ unsigned char __cdecl fn_bLoadGameOptions(char *pszFileName);
 unsigned char fn_bLoadCurrentGameOptions(void)
 {
     unsigned char ucReturn = TRUE;
-    int uwFileNode;
+    int i;
 
     if (!fn_bLoadGameOptions(g_stGameOptions.szCurrentFileName))
     {
         if (!fn_bLoadDefaultGameOptions())
+        {
             ucReturn = FALSE;
+        }
     }
     if (!ucReturn)
     {
@@ -139,10 +141,10 @@ unsigned char fn_bLoadCurrentGameOptions(void)
         g_stGameOptions.ulVoiceVolume = 127;
         g_stGameOptions.ulMusicVolume = 127;
         g_stGameOptions.ulScreenSize = 0;
-        for (uwFileNode = 0; uwFileNode < C_ucNbSaveGameSlots; uwFileNode++)
+        for (i = 0; i < C_ucNbSaveGameSlots; i++)
         {
-            memset(g_stGameOptions.a_szSlotNames[uwFileNode], ' ', C_ucSaveGameSlotNameLength);
-            g_stGameOptions.a_szSlotNames[uwFileNode][C_ucSaveGameSlotNameLength] = '\0';
+            memset(g_stGameOptions.a_szSlotNames[i], ' ', C_ucSaveGameSlotNameLength);
+            g_stGameOptions.a_szSlotNames[i][C_ucSaveGameSlotNameLength] = '\0';
         }
     }
     return ucReturn;
@@ -461,8 +463,7 @@ void __cdecl fn_vChangeMusicVolumeValue(unsigned long ulValue)
 /* 0x00408550 */
 void __cdecl fn_vChangeFxVolumeValue(unsigned long ulValue)
 {
-    if (ulValue > 127)
-        ulValue = 127;
+    ulValue = max(0,min(127,ulValue));
     g_stGameOptions.ulFxVolume = ulValue;
     SND_fn_vSetVolumeLineSound(GAM_g_lSoundVolumeLineSound, ulValue);
 }

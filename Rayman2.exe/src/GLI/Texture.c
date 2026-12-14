@@ -6,6 +6,7 @@
 #include "GEO/GEO_globals.h"
 #include "FIL/File.h"
 #include "ERM/CpaError.h"
+#include "GEO/ErrGEO.h"
 #include "GLI/ui_reset_redraw.h"
 #include <string.h>
 
@@ -744,9 +745,7 @@ void __cdecl GLI_xLoadTextureBMP(void *p_stTexture, char *p_szFileName, uint32_t
         }
     } else {
 
-        Erm_fn_v_UpdateLastError(4, g_ucGEOModuleId, C_ucErmDefaultChannel,
-                                6, C_lErmNoDebugData,
-                                C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, p_szFileName);
+        Erm_M_UpdateLastError(GEO, C_ucErmDefaultChannel, E_uwGEOCanNotloadBitmap, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, p_szFileName);
     }
 
     GLI_PC_fn_vFreeIfNotNull((void **)&stGF.p_ucBitMap);
@@ -830,9 +829,7 @@ void __cdecl GLI_PC_fn_vLoadTextureSourceB(void *p_stTexture, char *p_szFileName
                    (uint32_t)(pTex->uwHeight) * 8);
         } else {
 
-            Erm_fn_v_UpdateLastError(4, g_ucGEOModuleId, C_ucErmDefaultChannel,
-                                    6, C_lErmNoDebugData,
-                                    C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, p_szFileName);
+            Erm_M_UpdateLastError(GEO, C_ucErmDefaultChannel, E_uwGEOCanNotloadBitmap, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, p_szFileName);
         }
     }
 

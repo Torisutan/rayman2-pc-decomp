@@ -50,17 +50,17 @@ extern void *GAM_PC_g_hEngineThread;
 typedef unsigned char GAM_tdeEngineMode;
 enum GAM_tdeEngineMode_
 {
-    E_EM_ModeInvalid = 0,
-    E_EM_ModeStartingProgram,
-    E_EM_ModeStoppingProgram,
-    E_EM_ModeEnterGame,
-    E_EM_ModeQuitGame,
-    E_EM_ModeEnterLevel,
-    E_EM_ModeChangeLevel,
-    E_EM_ModeDeadLoop,
-    E_EM_ModePlayerDead,
-    E_EM_ModePlaying,
-    E_EM_NbTotalEngineMode
+    EM_ModeInvalid = 0,
+    EM_ModeStartingProgram,
+    EM_ModeStoppingProgram,
+    EM_ModeEnterGame,
+    EM_ModeQuitGame,
+    EM_ModeEnterLevel,
+    EM_ModeChangeLevel,
+    EM_ModeDeadLoop,
+    EM_ModePlayerDead,
+    EM_ModePlaying,
+    NbTotalEngineMode
 };
 
 #define GAM_C_MAX_NAME_LEVEL  30
