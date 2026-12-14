@@ -77,6 +77,25 @@ t_SND_PerTypeRealFn     g_pfn_SND_GetPosCD;
 #include "SND/sndplay.h"
 #include "SND/sndspace.h"
 #include "SND/sndldbin.h"
+#include "SND/sndmem.h"
+
+#include "SND/sound3D.h"
+
+#include "SND/sndrnd.h"
+
+#include "FIL/FIL_pc.h"
+#include "SND/sndfile.h"
+#include "ERM/CpaError.h"
+#include "MMG/MMG_alloc.h"
+#include "MMG/MMG_pubaccess.h"
+#include "MMG/CpaMmg.h"
+#include "MMG/MMG_globals.h"
+#include <stdio.h>
+
+#include "SND/sndseq.h"
+#include "SND/sndswtch.h"
+#include "SND/sndrndom.h"
+#include "SND/sndtheme.h"
 
 void SND_CALL SND_fn_vSetStereoSxd(SndBool active);
 
@@ -85,133 +104,14 @@ SndBool SND_CALL SND_fn_bGetStereoSxd(void);
 
 #if defined(_DLL_COMPILATION_MODE)
 
-void SND_CALL SND_fn_vReleaseDriverSxd(void)
-{
-    if (g_pfn_SND_ReleaseDriverSxd == NULL) DebugBreak();
-    g_pfn_SND_ReleaseDriverSxd();
-}
-
-void SND_CALL SND_fn_vRestoreDriverSxd(void)
-{
-    if (g_pfn_SND_RestoreDriverSxd == NULL) DebugBreak();
-    g_pfn_SND_RestoreDriverSxd();
-}
-void SND_CALL SND_fn_vReleaseDriverMidi(void)
-{
-    if (g_pfn_SND_ReleaseDriverMidi == NULL) DebugBreak();
-    g_pfn_SND_ReleaseDriverMidi();
-}
-
-#pragma optimize("", on)
-void SND_CALL SND_fn_vRestoreDriverMidi(void)
-{
-    if (g_pfn_SND_RestoreDriverMidi == NULL) DebugBreak();
-    g_pfn_SND_RestoreDriverMidi();
-}
-void __stdcall SND_fn_vReleaseDriverCD(void)
-{
-    if (g_pfn_SND_ReleaseDriverCD == NULL) DebugBreak();
-    g_pfn_SND_ReleaseDriverCD();
-}
-
-#pragma optimize("", on)
-void __stdcall SND_fn_vRestoreDriverCD(void)
-{
-    if (g_pfn_SND_RestoreDriverCD == NULL) DebugBreak();
-    g_pfn_SND_RestoreDriverCD();
-}
-#pragma optimize("", off)
-#pragma optimize("", on)
-
-/* 0x00458470 */
-void SND_CALL SND_fn_vPauseTransitionSxd(long voice)
-{
-    if (g_pfn_SND_PauseTransitionSxd == NULL) DebugBreak();
-    g_pfn_SND_PauseTransitionSxd(voice);
-}
-
-void SND_CALL SND_fn_vResumeTransitionSxd(long voice)
-{
-    if (g_pfn_SND_ResumeTransitionSxd == NULL) DebugBreak();
-    g_pfn_SND_ResumeTransitionSxd(voice);
-}
-
-void SND_CALL SND_fn_vResumeTransitionMidi(long voice)
-{
-    if (g_pfn_SND_ResumeTransitionMidi == NULL) DebugBreak();
-    g_pfn_SND_ResumeTransitionMidi(voice);
-}
-
-void SND_CALL SND_fn_vPauseTransitionMidi(long voice)
-{
-    if (g_pfn_SND_PauseTransitionMidi == NULL) DebugBreak();
-    g_pfn_SND_PauseTransitionMidi(voice);
-}
-#pragma optimize("", on)
-
-void SND_CALL SND_fn_vPauseSxd(long voice_sxd)
-{
-    if (g_pfn_SND_PauseSxd == NULL) DebugBreak();
-    g_pfn_SND_PauseSxd(voice_sxd);
-}
-
-/* 0x00455040 */
-void SND_CALL SND_fn_vResumeSxd(long voice_sxd)
-{
-    if (g_pfn_SND_ResumeSxd == NULL) DebugBreak();
-    g_pfn_SND_ResumeSxd(voice_sxd);
-}
-
-void SND_CALL SND_fn_vPauseMidi(long voice_sxd)
-{
-    if (g_pfn_SND_PauseMidi == NULL) DebugBreak();
-    g_pfn_SND_PauseMidi(voice_sxd);
-}
-
-void SND_CALL SND_fn_vResumeMidi(long voice_sxd)
-{
-    if (g_pfn_SND_ResumeMidi == NULL) DebugBreak();
-    g_pfn_SND_ResumeMidi(voice_sxd);
-}
-
-void __stdcall SND_fn_vPauseCD(long voice_sxd)
-{
-    if (g_pfn_SND_PauseCD == NULL) DebugBreak();
-    g_pfn_SND_PauseCD(voice_sxd);
-}
-
-void __stdcall SND_fn_vResumeCD(long voice_sxd)
-{
-    if (g_pfn_SND_ResumeCD == NULL) DebugBreak();
-    g_pfn_SND_ResumeCD(voice_sxd);
-}
-
 static t_SND_PerTypeFn g_pfn_SND_SetStereoSxd;
 
 /* 0x00455090 */
 typedef SndBool (__stdcall *t_SND_GetBoolFn)(void);
 static t_SND_GetBoolFn g_pfn_SND_GetStereoSxd;
 
-void SND_CALL SND_fn_vSetStereoSxd(SndBool active)
-{
-    if (g_pfn_SND_SetStereoSxd == NULL) DebugBreak();
-    g_pfn_SND_SetStereoSxd(active);
-}
-
-SndBool SND_CALL SND_fn_bGetStereoSxd(void)
-{
-    if (g_pfn_SND_GetStereoSxd == NULL) DebugBreak();
-    return g_pfn_SND_GetStereoSxd();
-}
-
 /* 0x004550F0 */
 static t_SND_PerTypeFn g_pfn_SND_SetEffectSxd;
-
-void SND_CALL SND_fn_vSetEffectSxd(long num)
-{
-    if (g_pfn_SND_SetEffectSxd == NULL) DebugBreak();
-    g_pfn_SND_SetEffectSxd(num);
-}
 
 typedef int       (__stdcall *t_SND_IntPtrFn)(void *);
 typedef long      (__stdcall *t_SND_LongPtrFn)(MicroParam *);
@@ -300,283 +200,21 @@ static t_SND_VoidFn g_pfn_SND_KillSupervisater_s;     /* 0x004B8868 */
 static t_SND_VoidFn g_pfn_SND_SetSupervisaterActive_s; /* 0x004B886C */
 
 static t_SND_PerTypeFn g_pfn_SND_KillMicro_s;          /* 0x004B8888 */
-void __stdcall SND_fn_vKillMicro(long indice)
-{
-    if (g_pfn_SND_KillMicro_s == NULL) DebugBreak();
-    g_pfn_SND_KillMicro_s(indice);
-}
-
-void SND_CALL SND_fn_vStopSxd(long voice_sxd)
-{
-    if (g_pfn_SND_StopSxd == NULL) DebugBreak();
-    g_pfn_SND_StopSxd(voice_sxd);
-}
-
-void SND_CALL SND_fn_vStopMidi(long voice_sxd)
-{
-    if (g_pfn_SND_StopMidi == NULL) DebugBreak();
-    g_pfn_SND_StopMidi(voice_sxd);
-}
-
-void __stdcall SND_fn_vStopCD(long voice_sxd)
-{
-    if (g_pfn_SND_StopCD == NULL) DebugBreak();
-    g_pfn_SND_StopCD(voice_sxd);
-}
-
-SndBool SND_CALL SND_fn_bTestIsPlayingSxd(long voice_sxd)
-{
-    if (g_pfn_SND_TestIsPlayingSxd == NULL) DebugBreak();
-    return g_pfn_SND_TestIsPlayingSxd(voice_sxd);
-}
-
-SndBool SND_CALL SND_fn_bTestIsPlayingMidi(long voice_sxd)
-{
-    if (g_pfn_SND_TestIsPlayingMidi == NULL) DebugBreak();
-    return g_pfn_SND_TestIsPlayingMidi(voice_sxd);
-}
-
-SndBool __stdcall SND_fn_bTestIsPlayingCD(long voice_sxd)
-{
-    if (g_pfn_SND_TestIsPlayingCD == NULL) DebugBreak();
-    return g_pfn_SND_TestIsPlayingCD(voice_sxd);
-}
-
-SndBool SND_CALL SND_fn_bSetParamSxd(long voice_sxd, struct _SoundParam *par)
-{
-    if (g_pfn_SND_SetParamSxd == NULL) DebugBreak();
-    return g_pfn_SND_SetParamSxd(voice_sxd, par);
-}
-
-SndBool SND_CALL SND_fn_bSetParamMidi(long voice_sxd, struct _SoundParam *par)
-{
-    if (g_pfn_SND_SetParamMidi == NULL) DebugBreak();
-    return g_pfn_SND_SetParamMidi(voice_sxd, par);
-}
-
-SndBool __stdcall SND_fn_bSetParamCD(long voice_sxd, struct _SoundParam *par)
-{
-    if (g_pfn_SND_SetParamCD == NULL) DebugBreak();
-    return g_pfn_SND_SetParamCD(voice_sxd, par);
-}
-
-SndReal SND_CALL SND_fn_rGetPosSxd(long voice_sxd)
-{
-    if (g_pfn_SND_GetPosSxd == NULL) DebugBreak();
-    return g_pfn_SND_GetPosSxd(voice_sxd);
-}
-
-SndReal SND_CALL SND_fn_rGetPosMidi(long voice_sxd)
-{
-    if (g_pfn_SND_GetPosMidi == NULL) DebugBreak();
-    return g_pfn_SND_GetPosMidi(voice_sxd);
-}
-
-SndReal __stdcall SND_fn_rGetPosCD(long voice_sxd)
-{
-    if (g_pfn_SND_GetPosCD == NULL) DebugBreak();
-    return g_pfn_SND_GetPosCD(voice_sxd);
-}
-SndBool __stdcall SND_fn_bCanFreeDataMPEG(void)
-{
-    if (g_pfn_SND_CanFreeDataMPEG_s == NULL) DebugBreak();
-    return g_pfn_SND_CanFreeDataMPEG_s();
-}
-int SND_CALL SND_fn_iInitSxd(SND_tdstInitStruct *pInitStruct)
-{
-    if (g_pfn_SND_InitSxd_s == NULL) DebugBreak();
-    return g_pfn_SND_InitSxd_s(pInitStruct);
-}
-void SND_CALL SND_fn_vDesInitSxd(void)
-{
-    if (g_pfn_SND_DesInitSxd_s == NULL) DebugBreak();
-    g_pfn_SND_DesInitSxd_s();
-}
-long SND_CALL SND_fn_lCreateMicroSxd(MicroParam *par)
-{
-    if (g_pfn_SND_CreateMicroSxd_s == NULL) DebugBreak();
-    return g_pfn_SND_CreateMicroSxd_s(par);
-}
-void SND_CALL SND_fn_vDestroyMicroSxd(long sxdId)
-{
-    if (g_pfn_SND_DestroyMicroSxd_s == NULL) DebugBreak();
-    g_pfn_SND_DestroyMicroSxd_s(sxdId);
-}
-SndBool SND_CALL SND_fn_bLoadResBinarySxd(tdstBlockResourceDisk *disk, tdstBlockResourceMem *mem, char *pDataBloc)
-{
-    if (g_pfn_SND_LoadResBinarySxd_s == NULL) DebugBreak();
-    return g_pfn_SND_LoadResBinarySxd_s(disk, mem, pDataBloc);
-}
-void SND_CALL SND_fn_vUnLoadResSxd(tdstBlockResourceMem *mem)
-{
-    if (g_pfn_SND_UnLoadResSxd_s == NULL) DebugBreak();
-    g_pfn_SND_UnLoadResSxd_s(mem);
-}
-long SND_CALL SND_fn_lPlayTransitionExSxd(tduRefRes FirstRes, tduRefRes NextRes, SND_td_pfn_vSoundCallback transition_callback,
-                                           long param_callback, struct _SoundParam *par)
-{
-    if (g_pfn_SND_PlayTransitionExSxd_s == NULL) DebugBreak();
-    return g_pfn_SND_PlayTransitionExSxd_s(FirstRes, NextRes, transition_callback, param_callback, par);
-}
-SndBool SND_CALL SND_fn_bSetParamTransitionSxd(long voice, struct _SoundParam *par)
-{
-    if (g_pfn_SND_SetParamTransitionSxd_s == NULL) DebugBreak();
-    return g_pfn_SND_SetParamTransitionSxd_s(voice, par);
-}
-SndBool SND_CALL SND_fn_bSetNextTransitionSxd(long voice,tduRefRes new_res)
-{
-    if (g_pfn_SND_SetNextTransitionSxd_s == NULL) DebugBreak();
-    return g_pfn_SND_SetNextTransitionSxd_s(voice, new_res);
-}
-SndBool SND_CALL SND_fn_bDoTransitionWithFadeSxd(long voice,tduRefRes new_res)
-{
-    if (g_pfn_SND_DoTransitionWithFadeSxd_s == NULL) DebugBreak();
-    return g_pfn_SND_DoTransitionWithFadeSxd_s(voice, new_res);
-}
-SndBool SND_CALL SND_fn_bDoTransitionWithFadeSxd2( long voice, tduRefRes new_res, SndReal rDuration )
-{
-    if (g_pfn_SND_DoTransitionWithFadeSxd2_s == NULL) DebugBreak();
-    return g_pfn_SND_DoTransitionWithFadeSxd2_s(voice, new_res, rDuration);
-}
-void SND_CALL SND_fn_vStopTransitionSxd(long voice)
-{
-    if (g_pfn_SND_StopTransitionSxd_s == NULL) DebugBreak();
-    g_pfn_SND_StopTransitionSxd_s(voice);
-}
-SndBool SND_CALL SND_fn_bCanFreeDataSample(void)
-{
-    if (g_pfn_SND_CanFreeDataSample_s == NULL) DebugBreak();
-    return g_pfn_SND_CanFreeDataSample_s();
-}
-void SND_CALL SND_fn_vSetDefaultRollOffSxd(RollOffParam *rolloff)
-{
-    if (g_pfn_SND_SetDefaultRollOffSxd_s == NULL) DebugBreak();
-    g_pfn_SND_SetDefaultRollOffSxd_s(rolloff);
-}
-SndBool __stdcall SND_fn_bSetResourceStaticVolumeSxd(long a, long b)
-{
-    if (g_pfn_SND_SetResourceStaticVolumeSxd_s == NULL) DebugBreak();
-    return g_pfn_SND_SetResourceStaticVolumeSxd_s(a, b);
-}
-int __stdcall SND_fn_iInitRecord(void *pInitStruct)
-{
-    if (g_pfn_SND_InitRecord_s == NULL) DebugBreak();
-    return g_pfn_SND_InitRecord_s(pInitStruct);
-}
-void __stdcall SND_fn_vDesInitRecord(void)
-{
-    if (g_pfn_SND_DesInitRecord_s == NULL) DebugBreak();
-    g_pfn_SND_DesInitRecord_s();
-}
-SndBool SND_CALL SND_fn_bLoadResBinaryMidi(tdstBlockResourceDisk *disk, tdstBlockResourceMem *mem, char *pDataBloc)
-{
-    if (g_pfn_SND_LoadResBinaryMidi_s == NULL) DebugBreak();
-    return g_pfn_SND_LoadResBinaryMidi_s(disk, mem, pDataBloc);
-}
-int SND_CALL SND_fn_iInitMidi(SND_tdstInitStruct *pInitStruct)
-{
-    if (g_pfn_SND_InitMidi_s == NULL) DebugBreak();
-    return g_pfn_SND_InitMidi_s(pInitStruct);
-}
-void SND_CALL SND_fn_vDesInitMidi(void)
-{
-    if (g_pfn_SND_DesInitMidi_s == NULL) DebugBreak();
-    g_pfn_SND_DesInitMidi_s();
-}
-void SND_CALL SND_fn_vUnLoadResMidi(tdstBlockResourceMem *mem)
-{
-    if (g_pfn_SND_UnLoadResMidi_s == NULL) DebugBreak();
-    g_pfn_SND_UnLoadResMidi_s(mem);
-}
-long SND_CALL SND_fn_lPlayTransitionMidi(tduRefRes FirstRes, tduRefRes NextRes, SND_td_pfn_vSoundCallback transition_callback,
-                                          long param_callback, struct _SoundParam *par)
-{
-    if (g_pfn_SND_PlayTransitionMidi_s == NULL) DebugBreak();
-    return g_pfn_SND_PlayTransitionMidi_s(FirstRes, NextRes, transition_callback, param_callback, par);
-}
-SndBool SND_CALL SND_fn_bSetParamTransitionMidi(long voice, struct _SoundParam *par)
-{
-    if (g_pfn_SND_SetParamTransitionMidi_s == NULL) DebugBreak();
-    return g_pfn_SND_SetParamTransitionMidi_s(voice, par);
-}
-SndBool SND_CALL SND_fn_bSetNextTransitionMidi(long voice,tduRefRes new_res)
-{
-    if (g_pfn_SND_SetNextTransitionMidi_s == NULL) DebugBreak();
-    return g_pfn_SND_SetNextTransitionMidi_s(voice, new_res);
-}
-void SND_CALL SND_fn_vStopTransitionMidi(long voice)
-{
-    if (g_pfn_SND_StopTransitionMidi_s == NULL) DebugBreak();
-    g_pfn_SND_StopTransitionMidi_s(voice);
-}
-SndBool SND_CALL SND_fn_bDoTransitionWithFadeMidi(long voice,tduRefRes new_res)
-{
-    if (g_pfn_SND_DoTransitionWithFadeMidi_s == NULL) DebugBreak();
-    return g_pfn_SND_DoTransitionWithFadeMidi_s(voice, new_res);
-}
-SndBool SND_CALL SND_fn_bDoTransitionWithFadeMidi2( long voice, tduRefRes new_res, SndReal rDuration )
-{
-    if (g_pfn_SND_DoTransitionWithFadeMidi2_s == NULL) DebugBreak();
-    return g_pfn_SND_DoTransitionWithFadeMidi2_s(voice, new_res, rDuration);
-}
-SndBool SND_CALL SND_fn_bCanFreeDataMidi(void)
-{
-    if (g_pfn_SND_CanFreeDataMidi_s == NULL) DebugBreak();
-    return g_pfn_SND_CanFreeDataMidi_s();
-}
-SndBool __stdcall SND_fn_bSetResourceStaticVolumeMidi(long a, long b)
-{
-    if (g_pfn_SND_SetResourceStaticVolumeMidi_s == NULL) DebugBreak();
-    return g_pfn_SND_SetResourceStaticVolumeMidi_s(a, b);
-}
-SndBool __stdcall SND_fn_bLoadResBinaryCd(tdstBlockResourceDisk *disk, tdstBlockResourceMem *mem, char *pDataBloc)
-{
-    if (g_pfn_SND_LoadResBinaryCd_s == NULL) DebugBreak();
-    return g_pfn_SND_LoadResBinaryCd_s(disk, mem, pDataBloc);
-}
-int __stdcall SND_fn_iInitCD(void *pInitStruct)
-{
-    if (g_pfn_SND_InitCD_s == NULL) DebugBreak();
-    return g_pfn_SND_InitCD_s(pInitStruct);
-}
-void __stdcall SND_fn_vDesInitCD(void)
-{
-    if (g_pfn_SND_DesInitCD_s == NULL) DebugBreak();
-    g_pfn_SND_DesInitCD_s();
-}
-SndBool __stdcall SND_fn_bSetResourceStaticVolumeCD(long a, long b)
-{
-    if (g_pfn_SND_SetResourceStaticVolumeCD_s == NULL) DebugBreak();
-    return g_pfn_SND_SetResourceStaticVolumeCD_s(a, b);
-}
-void SND_CALL SND_fn_vLaunchSupervisater(SND_tdstInitStruct *pInitStruct)
-{
-    if (g_pfn_SND_LaunchSupervisater_s == NULL) DebugBreak();
-    g_pfn_SND_LaunchSupervisater_s(pInitStruct);
-}
-void __stdcall SND_fn_vKillSupervisater(void)
-{
-    if (g_pfn_SND_KillSupervisater_s == NULL) DebugBreak();
-    g_pfn_SND_KillSupervisater_s();
-}
-void __stdcall SND_fn_vSetSupervisaterActive(void)
-{
-    if (g_pfn_SND_SetSupervisaterActive_s == NULL) DebugBreak();
-    g_pfn_SND_SetSupervisaterActive_s();
-}
 
 static t_SND_GetBoolFn g_pfn_SND_CanFreeDataADPCM_s;  /* 0x004B88D4 */
-SndBool __stdcall SND_fn_bCanFreeDataADPCM(void)
-{
-    if (g_pfn_SND_CanFreeDataADPCM_s == NULL) DebugBreak();
-    return g_pfn_SND_CanFreeDataADPCM_s();
-}
+#endif
+
+#if defined(_DLL_COMPILATION_MODE)
+void __stdcall SND_pc_fn_vKillSupervisaterDefault(void)                         { }  /* 0x00403290 */
+
+void __stdcall SND_pc_fn_vRefreshSupervisaterDefault(void)                      { }  /* 0x00403290 */
+
+void __stdcall SND_pc_fn_vSetSupervisaterActiveDefault(void)                    { }  /* 0x00403290 */
 #endif
 
 /* 0x004584F0 */
 typedef void (__stdcall *t_SND_fn_vFreeSndEx)(unsigned char, void *);
 #define SND_RT_fn_vFreeSndEx SND_fn_vFreeSndEx
-#include "SND/sndmem.h"
 
 /* 0x004B749C */
 typedef SndReal (*td_pc_pfn_rRetSoundCoordKey)(long key,long obj);
@@ -657,16 +295,7 @@ typedef void *(__stdcall *t_SND_fn_pvMallocSndEx)(unsigned char, long);
 typedef void (__stdcall *t_SND_fn_vSetDopplerFactorSxd)(SndReal);
 #if defined(_DLL_COMPILATION_MODE)
 static t_SND_fn_vSetDopplerFactorSxd g_pfn_SND_SetDopplerFactorSxd;
-
-/* 0x00455110 */
-void SND_CALL SND_fn_vSetDopplerFactorSxd(SndReal factor)
-{
-    if (g_pfn_SND_SetDopplerFactorSxd == NULL) DebugBreak();
-    g_pfn_SND_SetDopplerFactorSxd(factor);
-}
 #endif
-
-#include "SND/sound3D.h"
 typedef void (__cdecl *t_SND_fn_vSetDopplerFactorSnd)(long);
 
 #define SND_RT_fn_vSetDopplerFactorSnd SND_fn_vSetDopplerFactorSnd
@@ -677,12 +306,6 @@ typedef void (__stdcall *t_SND_fn_vKillEventToObject)(long indice, void *asso);
 #if defined(_DLL_COMPILATION_MODE)
 t_SND_fn_vKillEventToObject g_pfn_SND_KillEventToObject;
 #define SND_M_g_pfnKillEventToObject  (g_pfn_SND_KillEventToObject)
-/* 0x00455B50 */
-void __stdcall SND_fn_vKillEventToObject(long indice, void *asso)
-{
-    if (SND_M_g_pfnKillEventToObject == NULL) DebugBreak();
-    SND_M_g_pfnKillEventToObject(indice, asso);
-}
 #endif
 
 /* 0x00452780 */
@@ -697,18 +320,9 @@ typedef void (__stdcall *t_SND_fn_vAddHistoric)(
 #if defined(_DLL_COMPILATION_MODE)
 t_SND_fn_vAddHistoric g_pfn_SND_AddHistoric;
 #define SND_M_g_pfnAddHistoric   (g_pfn_SND_AddHistoric)
-
-/* 0x00455C20 */
-void __stdcall SND_fn_vAddHistoric(SND_tduRefEvt evt, long indice, long type, void *asso, tdstBlockResourceMem *res)
-{
-    if (SND_M_g_pfnAddHistoric == NULL) DebugBreak();
-    SND_M_g_pfnAddHistoric(evt, indice, type, asso, res);
-}
 #endif
 
 #define EVT_FANTOME_PTR NULL
-
-#include "SND/sndrnd.h"
 #define SND_RT_fn_rGetRandomSnd SND_fn_rGetRandomSnd
 
 #define SND_C_NO_DETUNING  0
@@ -719,12 +333,6 @@ typedef void (__stdcall *t_SND_fn_vAddEventToObject)(long, long, void *, SND_tdu
 #if defined(_DLL_COMPILATION_MODE)
 t_SND_fn_vAddEventToObject g_pfn_SND_AddEventToObject;
 #define SND_M_g_pfnAddEventToObject  (g_pfn_SND_AddEventToObject)
-/* 0x00455B10 */
-void __stdcall SND_fn_vAddEventToObject(long indice, long type, void *asso, SND_tduRefEvt evt)
-{
-    if (SND_M_g_pfnAddEventToObject == NULL) DebugBreak();
-    SND_M_g_pfnAddEventToObject(indice, type, asso, evt);
-}
 #endif
 
 /* 0x00455150 */
@@ -732,11 +340,6 @@ typedef void (__stdcall *t_SND_fn_vSetMicroParamSxd)(long sndId, MicroParam *par
 #if defined(_DLL_COMPILATION_MODE)
 t_SND_fn_vSetMicroParamSxd g_pfn_SND_SetMicroParamSxd;
 #define SND_M_g_pfnSetMicroParamSxd  (g_pfn_SND_SetMicroParamSxd)
-void SND_CALL SND_fn_vSetMicroParamSxd(long sndId, MicroParam *par)
-{
-    if (SND_M_g_pfnSetMicroParamSxd == NULL) DebugBreak();
-    SND_M_g_pfnSetMicroParamSxd(sndId, par);
-}
 #endif
 
 /* 0x00455BF0 */
@@ -744,11 +347,6 @@ typedef void (__stdcall *t_SND_fn_vSetPosMicro)(void *pMicro, MicroParam *par);
 #if defined(_DLL_COMPILATION_MODE)
 t_SND_fn_vSetPosMicro g_pfn_SND_SetPosMicro;
 #define SND_M_g_pfnSetPosMicro  (g_pfn_SND_SetPosMicro)
-void __stdcall SND_fn_vSetPosMicro(void *pMicro, MicroParam *par)
-{
-    if (SND_M_g_pfnSetPosMicro == NULL) DebugBreak();
-    SND_M_g_pfnSetPosMicro(pMicro, par);
-}
 #endif
 /* 0x00452510 */
 typedef void (__cdecl   *t_SND_fn_get_param_objet2)(long indice, long type,
@@ -762,26 +360,8 @@ static t_SND_SynchroFn g_pfn_SND_SynchroSxd;
 
 static t_SND_SynchroFn g_pfn_SND_SynchroMidi;
 
-void SND_CALL SND_fn_vSynchroSxd(void)
-{
-    if (g_pfn_SND_SynchroSxd == NULL) DebugBreak();
-    g_pfn_SND_SynchroSxd();
-}
-
 /* 0x00455A60 */
 static t_SND_SynchroFn g_pfn_SND_SynchroCD;
-
-void __stdcall SND_fn_vSynchroCD(void)
-{
-    if (g_pfn_SND_SynchroCD == NULL) DebugBreak();
-    g_pfn_SND_SynchroCD();
-}
-
-void SND_CALL SND_fn_vSynchroMidi(void)
-{
-    if (g_pfn_SND_SynchroMidi == NULL) DebugBreak();
-    g_pfn_SND_SynchroMidi();
-}
 #endif
 
 #define SND_RT_fn_vSynchroSnd SND_fn_vSynchroSnd
@@ -804,11 +384,6 @@ typedef struct LISTE_MICRO_{
 #if defined(_DLL_COMPILATION_MODE)
 t_SND_cbMicroPost g_pfn_SND_SetPosObject;
 #define SND_M_g_pfnSetPosObject  (g_pfn_SND_SetPosObject)
-void __stdcall SND_fn_vSetPosObject(long indice, void *param)
-{
-    if (SND_M_g_pfnSetPosObject == NULL) DebugBreak();
-    SND_M_g_pfnSetPosObject(indice, param);
-}
 #endif
 
 /* 0x00455CB0 */
@@ -817,11 +392,6 @@ typedef void (__stdcall *t_SND_fn_vSetVolumeLine)(void *pLine, long lNewVolume);
 #if defined(_DLL_COMPILATION_MODE)
 t_SND_fn_vSetVolumeLine g_pfn_SND_SetVolumeLine;
 #define SND_M_g_pfnSetVolumeLine  (g_pfn_SND_SetVolumeLine)
-void __stdcall SND_fn_vSetVolumeLine(void *pLine, long lNewVolume)
-{
-    if (SND_M_g_pfnSetVolumeLine == NULL) DebugBreak();
-    SND_M_g_pfnSetVolumeLine(pLine, lNewVolume);
-}
 #endif
 
 /* 0x00455C90 */
@@ -830,20 +400,7 @@ typedef void (__stdcall *t_SND_fn_vAddVolumeLine)(void *pLine);
 #if defined(_DLL_COMPILATION_MODE)
 t_SND_fn_vAddVolumeLine g_pfn_SND_AddVolumeLine;
 #define SND_M_g_pfnAddVolumeLine  (g_pfn_SND_AddVolumeLine)
-void __stdcall SND_fn_vAddVolumeLine(void *pLine)
-{
-    if (SND_M_g_pfnAddVolumeLine == NULL) DebugBreak();
-    SND_M_g_pfnAddVolumeLine(pLine);
-}
 #endif
-
-#include "FIL/FIL_pc.h"
-#include "SND/sndfile.h"
-#include "ERM/CpaError.h"
-#include "MMG/MMG_alloc.h"
-#include "MMG/MMG_pubaccess.h"
-#include "MMG/CpaMmg.h"
-#include "MMG/MMG_globals.h"
 
 #define SNDERR_MAX_DISPLAYED_ERROR  0x10
 
@@ -858,29 +415,7 @@ t_SND_PlayDriverFn SND_g_pfnPlayCDDriver;
 #define SND_M_g_pfnPlayMidi  (SND_g_pfnPlayMidiDriver)
 #define SND_M_g_pfnPlayCD    (SND_g_pfnPlayCDDriver)
 
-/* 0x00454F40 */
-long SND_CALL SND_fn_lPlaySxd(tduRefRes res,struct _SoundParam *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback)
-{
-    if (SND_M_g_pfnPlaySxd == NULL) DebugBreak();
-    return SND_M_g_pfnPlaySxd(res, par, prio, fn_callback, par_callback);
-}
-
-/* 0x00455580 */
-long SND_CALL SND_fn_lPlayMidi(tduRefRes res,struct _SoundParam *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback)
-{
-    if (SND_M_g_pfnPlayMidi == NULL) DebugBreak();
-    return SND_M_g_pfnPlayMidi(res, par, prio, fn_callback, par_callback);
-}
-
-/* 0x00455940 */
-long __stdcall SND_pc_fn_lPlayCD(tduRefRes res,struct _SoundParam *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback)
-{
-    if (SND_M_g_pfnPlayCD == NULL) DebugBreak();
-    return SND_M_g_pfnPlayCD(res, par, prio, fn_callback, par_callback);
-}
-
 #endif
-#include <stdio.h>
 #if defined(_DLL_COMPILATION_MODE)
 
 static long SND_g_lDbgProcsLoaded;              /* 0x004B8900 */
@@ -906,11 +441,6 @@ static t_SND_VoidFn    g_pfn_SND_RefreshSupervisater_s; /* 0x004B88D0 */
 static t_SND_VoidPtrFn g_pfn_SND_SetProjectTitle_s;     /* 0x004B8874 */
 static t_SND_GetBoolFn g_pfn_SND_IsSupervisaterActive_s;/* 0x004B8870 */
 #endif
-/* 0x00454F30 */
-SndBool __stdcall SND_pc_fn_bNop0(void)                                   { return 0; }
-
-/* 0x00455CE0 */
-void __stdcall SND_pc_fn_vNopStd4(long a)                                 { (void)a; }
 
 #if defined(_DLL_COMPILATION_MODE)
 
@@ -921,119 +451,9 @@ void __stdcall SND_pc_fn_vNopStd4(long a)                                 { (voi
         if ((slot) == NULL) (slot) = (type)(fallback);                             \
     }                                                                              \
     else (slot) = (type)(fallback)
-void __stdcall SND_pc_fn_vKillSupervisaterDefault(void)                         { }  /* 0x00403290 */
-void __stdcall SND_pc_fn_vRefreshSupervisaterDefault(void)                      { }  /* 0x00403290 */
-void __stdcall SND_pc_fn_vSetSupervisaterActiveDefault(void)                    { }  /* 0x00403290 */
-SndBool __stdcall SND_pc_fn_bDoesSupervisaterSelectResourceDefault(void)        { return 0; }  /* 0x00454F30 */
-SndBool __stdcall SND_pc_fn_bIsSupervisaterActiveDefault(void)                  { return 0; }  /* 0x00454F30 */
-void * __stdcall SND_pc_fn_pstGetSelectedResourceDefault(void)                  { return 0; }  /* 0x00454F30 */
-void __stdcall SND_pc_fn_vInitListesSxdVirtualDefault(long a, long b)           { (void)a; (void)b; }  /* 0x00455180 */
-void __stdcall SND_pc_fn_vKillEventToObjectDefault(long a, long b)              { (void)a; (void)b; }  /* 0x00455180 */
-void __stdcall SND_pc_fn_vSetParVoiceSampleDefault(long a, long b)              { (void)a; (void)b; }  /* 0x00455180 */
-void __stdcall SND_pc_fn_vSetPosMicroDefault(long a, long b)                    { (void)a; (void)b; }  /* 0x00455180 */
-void __stdcall SND_pc_fn_vSetPosObjectDefault(long a, long b)                   { (void)a; (void)b; }  /* 0x00455180 */
-void __stdcall SND_pc_fn_vSetVolumeLineDefault(long a, long b)                  { (void)a; (void)b; }  /* 0x00455180 */
-void __stdcall SND_pc_fn_vAddVoiceSampleDefault(long a, long b, long c)         { (void)a; (void)b; (void)c; }  /* 0x004551F0 */
-void __stdcall SND_pc_fn_vAddEventToObjectDefault(long a, long b, long c, long d) { (void)a; (void)b; (void)c; (void)d; }  /* 0x00455B40 */
-void __stdcall SND_pc_fn_vAddHistoricDefault(long a, long b, long c, long d, long e) { (void)a; (void)b; (void)c; (void)d; (void)e; }  /* 0x00455C60 */
-void __stdcall SND_pc_fn_vSetProjectTitleForSuperVisaterDefault(long a)         { (void)a; }  /* 0x00455CE0 */
-void __stdcall SND_pc_fn_vSetProcessTimeSampleDefault(long a)                   { (void)a; }  /* 0x00455CE0 */
-void __stdcall SND_pc_fn_vResumeVoiceSampleDefault(long a)                      { (void)a; }  /* 0x00455CE0 */
-void __stdcall SND_pc_fn_vRajListesSxdVirtual2Default(long a)                   { (void)a; }  /* 0x00455CE0 */
-void __stdcall SND_pc_fn_vPauseVoiceSampleDefault(long a)                       { (void)a; }  /* 0x00455CE0 */
-void __stdcall SND_pc_fn_vLoadBankDefault(long a)                               { (void)a; }  /* 0x00455CE0 */
-
-void __stdcall SND_pc_fn_vLaunchSupervisaterDefault(long a)                     { (void)a; }  /* 0x00455CE0 */
-void __stdcall SND_pc_fn_vKillVolumeLineDefault(long a)                         { (void)a; }  /* 0x00455CE0 */
-void __stdcall SND_pc_fn_vKillMicroDefault(long a)                              { (void)a; }  /* 0x00455CE0 */
-void __stdcall SND_pc_fn_vDelVoiceSampleDefault(long a)                         { (void)a; }  /* 0x00455CE0 */
-void __stdcall SND_pc_fn_vAddVolumeLineDefault(long a)                          { (void)a; }  /* 0x00455CE0 */
-void __stdcall SND_pc_fn_vAddMicroDefault(long a)                               { (void)a; }  /* 0x00455CE0 */
-void __stdcall SND_pc_fn_vUnLoadBankDefault(long a)                             { (void)a; }  /* 0x00455CE0 */
-
-/* 0x00455D10 */
-FARPROC __cdecl SND_pc_fn_pfnGetDriverProc(HMODULE hModule, char *pszName)
-{
-    FARPROC pfn;
-    char szModuleName[0x100];
-    char szMsg[0x100];
-
-    pfn = GetProcAddress(hModule, pszName);
-    if (pfn == NULL)
-    {
-        GetModuleFileNameA(hModule, szModuleName, 0x100);
-        sprintf(szMsg, "Function cannot be loaded dynamically:\n%.20s\nfrom module %.80s",
-                pszName, szModuleName);
-        SND_fn_vDisplayError(0x1d, szMsg);
-    }
-    return pfn;
-}
 
 static long SND_g_lCanFreeMPEGLoaded;           /* 0x004B88F4 */
 static long SND_g_lCanFreeADPCMLoaded;          /* 0x004B8904 */
-
-void __cdecl SND_pc_fn_vLoadCanFreeDataMPEG(HMODULE hModule)
-{
-    if (SND_g_lCanFreeMPEGLoaded == 0)
-    {
-        if (hModule == NULL ||
-            (g_pfn_SND_CanFreeDataMPEG_s = (t_SND_GetBoolFn)SND_pc_fn_pfnGetDriverProc(hModule, "_SND_fn_bCanFreeDataMPEG@0")) == NULL)
-        {
-            g_pfn_SND_CanFreeDataMPEG_s = SND_pc_fn_bNop0;
-        }
-        SND_g_lCanFreeMPEGLoaded = 1;
-    }
-}
-
-/* 0x00457040 */
-void __cdecl SND_pc_fn_vLoadDbgProcs(HMODULE hModule)
-{
-    if (SND_g_lDbgProcsLoaded != 0) return;
-
-    SND_M_DbgSlotLoad(g_pfn_SND_LaunchSupervisater_s, t_SND_VoidPtrFn, "_SND_fn_vLaunchSupervisater@4", SND_pc_fn_vLaunchSupervisaterDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_KillSupervisater_s, t_SND_VoidFn, "_SND_fn_vKillSupervisater@0", SND_pc_fn_vKillSupervisaterDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetSupervisaterActive_s, t_SND_VoidFn, "_SND_fn_vSetSupervisaterActive@0", SND_pc_fn_vSetSupervisaterActiveDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_IsSupervisaterActive_s, t_SND_GetBoolFn, "_SND_fn_bIsSupervisaterActive@0", SND_pc_fn_bIsSupervisaterActiveDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetProjectTitle_s, t_SND_VoidPtrFn, "_dbgSND_fn_vSetProjectTitleForSuperVisater@4", SND_pc_fn_vSetProjectTitleForSuperVisaterDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_AddEventToObject, t_SND_fn_vAddEventToObject, "_dbgSND_fn_vAddEventToObject@16", SND_pc_fn_vAddEventToObjectDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_KillEventToObject, t_SND_fn_vKillEventToObject, "_dbgSND_fn_vKillEventToObject@8", SND_pc_fn_vKillEventToObjectDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetPosObject, t_SND_cbMicroPost, "_dbgSND_fn_vSetPosObject@8", SND_pc_fn_vSetPosObjectDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_AddMicro_s, t_SND_PerTypeFn, "_dbgSND_fn_vAddMicro@4", SND_pc_fn_vAddMicroDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_KillMicro_s, t_SND_PerTypeFn, "_dbgSND_fn_vKillMicro@4", SND_pc_fn_vKillMicroDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetPosMicro, t_SND_fn_vSetPosMicro, "_dbgSND_fn_vSetPosMicro@8", SND_pc_fn_vSetPosMicroDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_AddHistoric, t_SND_fn_vAddHistoric, "_dbgSND_fn_vAddHistoric@20", SND_pc_fn_vAddHistoricDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_KillVolumeLine_s, t_SND_PerTypeFn, "_dbgSND_fn_vKillVolumeLine@4", SND_pc_fn_vKillVolumeLineDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_AddVolumeLine, t_SND_fn_vAddVolumeLine, "_dbgSND_fn_vAddVolumeLine@4", SND_pc_fn_vAddVolumeLineDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetVolumeLine, t_SND_fn_vSetVolumeLine, "_dbgSND_fn_vSetVolumeLine@8", SND_pc_fn_vSetVolumeLineDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_LoadBank_s, t_SND_PerTypeFn, "_dbgSND_fn_vLoadBank@4", SND_pc_fn_vLoadBankDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_UnLoadBank_s, t_SND_PerTypeFn, "_dbgSND_fn_vUnLoadBank@4", SND_pc_fn_vUnLoadBankDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_AddVoiceSample_s, t_SND_Void3Fn, "_dbgSND_fn_vAddVoiceSample@12", SND_pc_fn_vAddVoiceSampleDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetParVoiceSample_s, t_SND_Void2Fn, "_dbgSND_fn_vSetParVoiceSample@8", SND_pc_fn_vSetParVoiceSampleDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_DelVoiceSample_s, t_SND_PerTypeFn, "_dbgSND_fn_vDelVoiceSample@4", SND_pc_fn_vDelVoiceSampleDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_PauseVoiceSample_s, t_SND_PerTypeFn, "_dbgSND_fn_vPauseVoiceSample@4", SND_pc_fn_vPauseVoiceSampleDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_ResumeVoiceSample_s, t_SND_PerTypeFn, "_dbgSND_fn_vResumeVoiceSample@4", SND_pc_fn_vResumeVoiceSampleDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetProcessTimeSample_s, t_SND_PerTypeFn, "_dbgSND_fn_vSetProcessTimeSample@4", SND_pc_fn_vSetProcessTimeSampleDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_GetSelectedResource_s, t_SND_PtrVoidFn, "_dbgSND_fn_pstGetSelectedResource@0", SND_pc_fn_pstGetSelectedResourceDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_DoesSelectResource_s, t_SND_GetBoolFn, "_dbgSND_fn_bDoesSupervisaterSelectResource@0", SND_pc_fn_bDoesSupervisaterSelectResourceDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_RajListesSxdVirtual2_s, t_SND_VoidPtrFn, "_dbgSND_fn_vRajListesSxdVirtual2@4", SND_pc_fn_vRajListesSxdVirtual2Default);
-    SND_M_DbgSlotLoad(g_pfn_SND_InitListesSxdVirtual_s, t_SND_Void2Fn, "_dbgSND_fn_vInitListesSxdVirtual@8", SND_pc_fn_vInitListesSxdVirtualDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_RefreshSupervisater_s, t_SND_VoidFn, "_dbgSND_fn_vRefreshSupervisater@0", SND_pc_fn_vRefreshSupervisaterDefault);
-
-    SND_g_lDbgProcsLoaded = 1;
-}
-
-void __cdecl SND_pc_fn_vLoadCanFreeDataADPCM(HMODULE hModule)
-{
-    if (SND_g_lCanFreeADPCMLoaded == 0)
-    {
-        if (hModule == NULL ||
-            (g_pfn_SND_CanFreeDataADPCM_s = (t_SND_GetBoolFn)SND_pc_fn_pfnGetDriverProc(hModule, "_SND_fn_bCanFreeDataADPCM@0")) == NULL)
-        {
-            g_pfn_SND_CanFreeDataADPCM_s = SND_pc_fn_bNop0;
-        }
-        SND_g_lCanFreeADPCMLoaded = 1;
-    }
-}
 #endif
 
 #if defined(_DLL_COMPILATION_MODE)
@@ -1041,12 +461,18 @@ void __cdecl SND_pc_fn_vLoadCanFreeDataADPCM(HMODULE hModule)
 #pragma intrinsic(strcmp)
 #endif
 
-#include "SND/sndseq.h"
-#include "SND/sndswtch.h"
-#include "SND/sndrndom.h"
-#include "SND/sndtheme.h"
-
 #pragma intrinsic(strcmp)
+
+#if defined(_DLL_COMPILATION_MODE)
+#endif
+
+/* 0x00457DE0 */
+typedef struct SND_pc_tdstSndErrorOccurElement
+{
+    SndBool bOccured;
+    SndBool bDontDisplay;
+    SndBool bDONTAskToBeDisplayed;
+} SND_pc_tdstSndErrorOccurElement;
 
 #if defined(_DLL_COMPILATION_MODE)
 
@@ -1089,132 +515,877 @@ static long SND_g_lSxdProcsLoaded;              /* 0x004B88F8 */
 typedef long (__stdcall *t_SND_Play4Fn)(long, long, long, long);
 typedef void *(__stdcall *t_SND_PtrPerTypeFn)(long);
 void __stdcall SND_pc_fn_vDesInitCDDefault(void)                                { }  /* 0x00403290 */
+
 void __stdcall SND_pc_fn_vDesInitMidiDefault(void)                              { }  /* 0x00403290 */
+
 void __stdcall SND_pc_fn_vDesInitRecordDefault(void)                           { }
+
 void __stdcall SND_pc_fn_vDesInitSxdDefault(void)                               { }  /* 0x00403290 */
+
 void __stdcall SND_pc_fn_vForceReleaseDriverSxdDefault(void)                    { }  /* 0x00403290 */
+
 void __stdcall SND_pc_fn_vForceRestoreDriverSxdDefault(void)                    { }  /* 0x00403290 */
+
 void __stdcall SND_pc_fn_vReleaseDriverCDDefault(void)                          { }  /* 0x00403290 */
+
 void __stdcall SND_pc_fn_vReleaseDriverMidiDefault(void)                        { }  /* 0x00403290 */
+
 void __stdcall SND_pc_fn_vReleaseDriverSxdDefault(void)                         { }  /* 0x00403290 */
+
 void __stdcall SND_pc_fn_vRestoreDriverCDDefault(void)                          { }  /* 0x00403290 */
+
 void __stdcall SND_pc_fn_vRestoreDriverMidiDefault(void)                        { }  /* 0x00403290 */
+
 void __stdcall SND_pc_fn_vRestoreDriverSxdDefault(void)                         { }  /* 0x00403290 */
+
 void __stdcall SND_pc_fn_vSetupTargetSxdDefault(void)                           { }  /* 0x00403290 */
+
 void __stdcall SND_pc_fn_vSynchroCDDefault(void)                                { }  /* 0x00403290 */
+
 void __stdcall SND_pc_fn_vSynchroMidiDefault(void)                              { }  /* 0x00403290 */
+
 void __stdcall SND_pc_fn_vSynchroSxdDefault(void)                               { }  /* 0x00403290 */
+
+SndBool __stdcall SND_fn_bCanFreeDataMPEG(void)
+{
+    if (g_pfn_SND_CanFreeDataMPEG_s == NULL) DebugBreak();
+    return g_pfn_SND_CanFreeDataMPEG_s();
+}
+#endif
+/* 0x00454F30 */
+SndBool __stdcall SND_pc_fn_bNop0(void)                                   { return 0; }
+
+#if defined(_DLL_COMPILATION_MODE)
+SndBool __stdcall SND_pc_fn_bDoesSupervisaterSelectResourceDefault(void)        { return 0; }  /* 0x00454F30 */
+
+SndBool __stdcall SND_pc_fn_bIsSupervisaterActiveDefault(void)                  { return 0; }  /* 0x00454F30 */
+
+void * __stdcall SND_pc_fn_pstGetSelectedResourceDefault(void)                  { return 0; }  /* 0x00454F30 */
+
 long __stdcall SND_pc_fn_lGetNbVoiceOptimumSxdDefault(void)                     { return 0; }  /* 0x00454F30 */
+
 long __stdcall SND_pc_fn_eGetMainFormatSxdDefault(void)                         { return 0; }  /* 0x00454F30 */
+
 SndBool __stdcall SND_pc_fn_bTestInitSxdDefault(void)                           { return 0; }  /* 0x00454F30 */
+
 SndBool __stdcall SND_pc_fn_bTestInitMidiDefault(void)                          { return 0; }  /* 0x00454F30 */
+
 SndBool __stdcall SND_pc_fn_bTestInitCDDefault(void)                            { return 0; }  /* 0x00454F30 */
+
 SndBool __stdcall SND_pc_fn_bGetStereoSxdDefault(void)                          { return 0; }  /* 0x00454F30 */
+
 SndBool __stdcall SND_pc_fn_bGetReverseStereoSxdDefault(void)                   { return 0; }  /* 0x00454F30 */
+
 SndBool __stdcall SND_pc_fn_bCanSetupTargetSxdDefault(void)                     { return 0; }  /* 0x00454F30 */
+
 SndBool __stdcall SND_pc_fn_bCanFreeDataSampleDefault(void)                     { return 0; }  /* 0x00454F30 */
+
 SndBool __stdcall SND_pc_fn_bCanFreeDataMidiDefault(void)                       { return 0; }  /* 0x00454F30 */
+
 long __stdcall SND_pc_fn_lGetNbVoiceWishedSxdDefault(void)                      { return 0; }  /* 0x00454F30 */
+
+/* 0x00454F40 */
+long SND_CALL SND_fn_lPlaySxd(tduRefRes res,struct _SoundParam *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback)
+{
+    if (SND_M_g_pfnPlaySxd == NULL) DebugBreak();
+    return SND_M_g_pfnPlaySxd(res, par, prio, fn_callback, par_callback);
+}
+
 long __stdcall SND_pc_fn_lPlayTransitionExSxdDefault(long a, long b, long c, long d, long e) { (void)a; (void)b; (void)c; (void)d; (void)e; return -1; }  /* 0x00454F80 */
 
 long __stdcall SND_pc_fn_lPlaySxdDefault(long a, long b, long c, long d, long e) { (void)a; (void)b; (void)c; (void)d; (void)e; return -1; }  /* 0x00454F80 */
+
 long __stdcall SND_pc_fn_lPlayMidiDefault(long a, long b, long c, long d, long e) { (void)a; (void)b; (void)c; (void)d; (void)e; return -1; }  /* 0x00454F80 */
+
 long __stdcall SND_pc_fn_lPlayCDDefault(long a, long b, long c, long d, long e) { (void)a; (void)b; (void)c; (void)d; (void)e; return -1; }  /* 0x00454F80 */
+
 long __stdcall SND_pc_fn_lPlayTransitionMidiDefault(long a, long b, long c, long d, long e) { (void)a; (void)b; (void)c; (void)d; (void)e; return -1; }  /* 0x00454F80 */
+
+SndBool SND_CALL SND_fn_bSetParamSxd(long voice_sxd, struct _SoundParam *par)
+{
+    if (g_pfn_SND_SetParamSxd == NULL) DebugBreak();
+    return g_pfn_SND_SetParamSxd(voice_sxd, par);
+}
+
 long __stdcall SND_pc_fn_lCreateBufferRecordDefault(long a, long b)            { (void)a; (void)b; return 0; }
 
 SndBool __stdcall SND_pc_fn_bTestFormatRecordDefault(long a, long b)           { (void)a; (void)b; return 0; }
+
 SndBool __stdcall SND_pc_fn_bSetResourceStaticVolumeSxdDefault(long a, long b)  { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+
 SndBool __stdcall SND_pc_fn_bSetResourceStaticVolumeMidiDefault(long a, long b) { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+
 SndBool __stdcall SND_pc_fn_bSetResourceStaticVolumeCDDefault(long a, long b)   { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+
 SndBool __stdcall SND_pc_fn_bSetParamTransitionSxdDefault(long a, long b)       { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+
 SndBool __stdcall SND_pc_fn_bSetParamTransitionMidiDefault(long a, long b)      { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+
 SndBool __stdcall SND_pc_fn_bSetParamSxdDefault(long a, long b)                 { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+
 SndBool __stdcall SND_pc_fn_bSetParamMidiDefault(long a, long b)                { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+
 SndBool __stdcall SND_pc_fn_bSetParamCDDefault(long a, long b)                  { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+
 SndBool __stdcall SND_pc_fn_bSetNextTransitionSxdDefault(long a, long b)        { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+
 SndBool __stdcall SND_pc_fn_bSetNextTransitionMidiDefault(long a, long b)       { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+
 SndBool __stdcall SND_pc_fn_bLoadResScriptSxdDefault(long a, long b)            { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
 
 SndBool __stdcall SND_pc_fn_bLoadResScriptMidiDefault(long a, long b)           { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+
 SndBool __stdcall SND_pc_fn_bLoadResScriptCdDefault(long a, long b)             { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+
 SndBool __stdcall SND_pc_fn_bDoTransitionWithFadeSxdDefault(long a, long b)     { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+
 SndBool __stdcall SND_pc_fn_bDoTransitionWithFadeMidiDefault(long a, long b)    { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+
 long __stdcall SND_pc_fn_lPushBufferExSxdDefault(long a, long b)                { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+
+SndBool SND_CALL SND_fn_bTestIsPlayingSxd(long voice_sxd)
+{
+    if (g_pfn_SND_TestIsPlayingSxd == NULL) DebugBreak();
+    return g_pfn_SND_TestIsPlayingSxd(voice_sxd);
+}
+
 long __stdcall SND_pc_fn_rGetPosMidiDefault(long a)                             { (void)a; return 0; }  /* 0x00454FF0 */
-unsigned char __stdcall SND_pc_fn_ucGetInstantVuMeterRecordDefault(void)       { return 0; }
+
 long __stdcall SND_pc_fn_rGetPosCDDefault(long a)                               { (void)a; return 0; }  /* 0x00454FF0 */
+
 long __stdcall SND_pc_fn_rGetPosBufferSxdDefault(long a)                        { (void)a; return 0; }  /* 0x00454FF0 */
+
 long __stdcall SND_pc_fn_rGetLengthSxdDefault(long a)                           { (void)a; return 0; }  /* 0x00454FF0 */
+
 long __stdcall SND_pc_fn_rGetLengthMidiDefault(long a)                          { (void)a; return 0; }  /* 0x00454FF0 */
+
 long __stdcall SND_pc_fn_rGetLengthCDDefault(long a)                            { (void)a; return 0; }  /* 0x00454FF0 */
+
 void * __stdcall SND_pc_fn_pvGetPtrBufferSxdDefault(long a)                     { (void)a; return 0; }  /* 0x00454FF0 */
+
 long __stdcall SND_pc_fn_lGetPosBufferExSxdDefault(long a)                      { (void)a; return 0; }  /* 0x00454FF0 */
+
 long __stdcall SND_pc_fn_lCreateMicroSxdDefault(long a)                         { (void)a; return 0; }  /* 0x00454FF0 */
+
 int __stdcall SND_pc_fn_iInitSxdDefault(long a)                                 { (void)a; return 0; }  /* 0x00454FF0 */
+
 int __stdcall SND_pc_fn_iInitRecordDefault(void *a)                            { (void)a; return 0; }
+
 int __stdcall SND_pc_fn_iInitMidiDefault(long a)                                { (void)a; return 0; }  /* 0x00454FF0 */
+
 int __stdcall SND_pc_fn_iInitCDDefault(long a)                                  { (void)a; return 0; }  /* 0x00454FF0 */
+
 SndBool __stdcall SND_pc_fn_bTestIsPlayingSxdDefault(long a)                    { (void)a; return 0; }  /* 0x00454FF0 */
+
 SndBool __stdcall SND_pc_fn_bTestIsPlayingMidiDefault(long a)                   { (void)a; return 0; }  /* 0x00454FF0 */
+
 SndBool __stdcall SND_pc_fn_bTestIsPlayingCDDefault(long a)                     { (void)a; return 0; }  /* 0x00454FF0 */
+
 SndBool __stdcall SND_pc_fn_bStartRecordDefault(long a)                        { (void)a; return 0; }
+
 SndBool __stdcall SND_pc_fn_bManageMsgForRecordDefault(long a)                 { (void)a; return 0; }
+
 SndBool __stdcall SND_pc_fn_bIsWorkingRecordDefault(long a)                    { (void)a; return 0; }
+
 SndBool __stdcall SND_pc_fn_bIsResLoadedSxdDefault(long a)                      { (void)a; return 0; }  /* 0x00454FF0 */
+
 SndBool __stdcall SND_pc_fn_bIsResLoadedMidiDefault(long a)                     { (void)a; return 0; }  /* 0x00454FF0 */
+
 SndBool __stdcall SND_pc_fn_bIsBufferFullDuplexRecordDefault(long a)           { (void)a; return 0; }
+
 long __stdcall SND_pc_fn_rGetPosSxdDefault(long a)                              { (void)a; return 0; }  /* 0x00454FF0 */
+
+void SND_CALL SND_fn_vStopSxd(long voice_sxd)
+{
+    if (g_pfn_SND_StopSxd == NULL) DebugBreak();
+    g_pfn_SND_StopSxd(voice_sxd);
+}
+
+void SND_CALL SND_fn_vPauseSxd(long voice_sxd)
+{
+    if (g_pfn_SND_PauseSxd == NULL) DebugBreak();
+    g_pfn_SND_PauseSxd(voice_sxd);
+}
+
+/* 0x00455040 */
+void SND_CALL SND_fn_vResumeSxd(long voice_sxd)
+{
+    if (g_pfn_SND_ResumeSxd == NULL) DebugBreak();
+    g_pfn_SND_ResumeSxd(voice_sxd);
+}
+
+unsigned char __stdcall SND_pc_fn_ucGetInstantVuMeterRecordDefault(void)       { return 0; }
+
 unsigned char __stdcall SND_pc_fn_ucGetSoundVolumeSxdDefault(void)              { return 0; }  /* 0x00455060 */
+
+void SND_CALL SND_fn_vSetStereoSxd(SndBool active)
+{
+    if (g_pfn_SND_SetStereoSxd == NULL) DebugBreak();
+    g_pfn_SND_SetStereoSxd(active);
+}
+
+SndBool SND_CALL SND_fn_bGetStereoSxd(void)
+{
+    if (g_pfn_SND_GetStereoSxd == NULL) DebugBreak();
+    return g_pfn_SND_GetStereoSxd();
+}
+
+int SND_CALL SND_fn_iInitSxd(SND_tdstInitStruct *pInitStruct)
+{
+    if (g_pfn_SND_InitSxd_s == NULL) DebugBreak();
+    return g_pfn_SND_InitSxd_s(pInitStruct);
+}
+
+void SND_CALL SND_fn_vDesInitSxd(void)
+{
+    if (g_pfn_SND_DesInitSxd_s == NULL) DebugBreak();
+    g_pfn_SND_DesInitSxd_s();
+}
+
+void SND_CALL SND_fn_vSetEffectSxd(long num)
+{
+    if (g_pfn_SND_SetEffectSxd == NULL) DebugBreak();
+    g_pfn_SND_SetEffectSxd(num);
+}
+
+/* 0x00455110 */
+void SND_CALL SND_fn_vSetDopplerFactorSxd(SndReal factor)
+{
+    if (g_pfn_SND_SetDopplerFactorSxd == NULL) DebugBreak();
+    g_pfn_SND_SetDopplerFactorSxd(factor);
+}
+
+long SND_CALL SND_fn_lCreateMicroSxd(MicroParam *par)
+{
+    if (g_pfn_SND_CreateMicroSxd_s == NULL) DebugBreak();
+    return g_pfn_SND_CreateMicroSxd_s(par);
+}
+
+void SND_CALL SND_fn_vSetMicroParamSxd(long sndId, MicroParam *par)
+{
+    if (SND_M_g_pfnSetMicroParamSxd == NULL) DebugBreak();
+    SND_M_g_pfnSetMicroParamSxd(sndId, par);
+}
+
+void __stdcall SND_pc_fn_vInitListesSxdVirtualDefault(long a, long b)           { (void)a; (void)b; }  /* 0x00455180 */
+
+void __stdcall SND_pc_fn_vKillEventToObjectDefault(long a, long b)              { (void)a; (void)b; }  /* 0x00455180 */
+
+void __stdcall SND_pc_fn_vSetParVoiceSampleDefault(long a, long b)              { (void)a; (void)b; }  /* 0x00455180 */
+
+void __stdcall SND_pc_fn_vSetPosMicroDefault(long a, long b)                    { (void)a; (void)b; }  /* 0x00455180 */
+
+void __stdcall SND_pc_fn_vSetPosObjectDefault(long a, long b)                   { (void)a; (void)b; }  /* 0x00455180 */
+
+void __stdcall SND_pc_fn_vSetVolumeLineDefault(long a, long b)                  { (void)a; (void)b; }  /* 0x00455180 */
+
 void __stdcall SND_pc_fn_vSetNbVoiceWishedSxdDefault(long a, long b)            { (void)a; (void)b; }  /* 0x00455180 */
+
 void __stdcall SND_pc_fn_vSetMicroParamSxdDefault(long a, long b)               { (void)a; (void)b; }  /* 0x00455180 */
+
 void __stdcall SND_pc_fn_vParam3Dto2DDefault(long a, long b)                    { (void)a; (void)b; }  /* 0x00455180 */
+
 void __stdcall SND_pc_fn_vGetTargetLabelSxdDefault(long a, long b)              { (void)a; (void)b; }  /* 0x00455180 */
+
 void __stdcall SND_pc_fn_vSetParamBufferSxdDefault(long a, long b)              { (void)a; (void)b; }  /* 0x00455180 */
+
+void SND_CALL SND_fn_vDestroyMicroSxd(long sxdId)
+{
+    if (g_pfn_SND_DestroyMicroSxd_s == NULL) DebugBreak();
+    g_pfn_SND_DestroyMicroSxd_s(sxdId);
+}
+
+void SND_CALL SND_fn_vSynchroSxd(void)
+{
+    if (g_pfn_SND_SynchroSxd == NULL) DebugBreak();
+    g_pfn_SND_SynchroSxd();
+}
+
 long __stdcall SND_pc_fn_lCreateNewBufferSxdDefault(long a, long b, long c, long d, long e, long f, long g) { (void)a; (void)b; (void)c; (void)d; (void)e; (void)f; (void)g; return -1; }  /* 0x004551D0 */
+
 long __stdcall SND_pc_fn_lCreateNewBufferExSxdDefault(long a, long b, long c, long d) { (void)a; (void)b; (void)c; (void)d; return -1; }  /* 0x004551E0 */
+
+void __stdcall SND_pc_fn_vAddVoiceSampleDefault(long a, long b, long c)         { (void)a; (void)b; (void)c; }  /* 0x004551F0 */
+
 void __stdcall SND_pc_fn_vConvertResDiskToMemSxdDefault(long a, long b, long c) { (void)a; (void)b; (void)c; }  /* 0x004551F0 */
+
+SndBool SND_CALL SND_fn_bLoadResBinarySxd(tdstBlockResourceDisk *disk, tdstBlockResourceMem *mem, char *pDataBloc)
+{
+    if (g_pfn_SND_LoadResBinarySxd_s == NULL) DebugBreak();
+    return g_pfn_SND_LoadResBinarySxd_s(disk, mem, pDataBloc);
+}
+
 SndBool __stdcall SND_pc_fn_bLoadResBinarySxdDefault(long a, long b, long c)    { (void)a; (void)b; (void)c; return 0; }  /* 0x00455230 */
+
 SndBool __stdcall SND_pc_fn_bLoadResBinaryMidiDefault(long a, long b, long c)   { (void)a; (void)b; (void)c; return 0; }  /* 0x00455230 */
+
 SndBool __stdcall SND_pc_fn_bLoadResBinaryCdDefault(long a, long b, long c)     { (void)a; (void)b; (void)c; return 0; }  /* 0x00455230 */
+
 SndBool __stdcall SND_pc_fn_bDoTransitionWithFadeSxd2Default(long a, long b, long c) { (void)a; (void)b; (void)c; return 0; }  /* 0x00455230 */
+
 SndBool __stdcall SND_pc_fn_bDoTransitionWithFadeMidi2Default(long a, long b, long c) { (void)a; (void)b; (void)c; return 0; }  /* 0x00455230 */
+
 long __stdcall SND_pc_fn_lPushBufferToRecordDefault(long a, long b, long c)    { (void)a; (void)b; (void)c; return 0; }
+
+void SND_CALL SND_fn_vUnLoadResSxd(tdstBlockResourceMem *mem)
+{
+    if (g_pfn_SND_UnLoadResSxd_s == NULL) DebugBreak();
+    g_pfn_SND_UnLoadResSxd_s(mem);
+}
+
+SndReal SND_CALL SND_fn_rGetPosSxd(long voice_sxd)
+{
+    if (g_pfn_SND_GetPosSxd == NULL) DebugBreak();
+    return g_pfn_SND_GetPosSxd(voice_sxd);
+}
+
+long SND_CALL SND_fn_lPlayTransitionExSxd(tduRefRes FirstRes, tduRefRes NextRes, SND_td_pfn_vSoundCallback transition_callback,
+                                           long param_callback, struct _SoundParam *par)
+{
+    if (g_pfn_SND_PlayTransitionExSxd_s == NULL) DebugBreak();
+    return g_pfn_SND_PlayTransitionExSxd_s(FirstRes, NextRes, transition_callback, param_callback, par);
+}
+
+SndBool SND_CALL SND_fn_bSetParamTransitionSxd(long voice, struct _SoundParam *par)
+{
+    if (g_pfn_SND_SetParamTransitionSxd_s == NULL) DebugBreak();
+    return g_pfn_SND_SetParamTransitionSxd_s(voice, par);
+}
+
+SndBool SND_CALL SND_fn_bSetNextTransitionSxd(long voice,tduRefRes new_res)
+{
+    if (g_pfn_SND_SetNextTransitionSxd_s == NULL) DebugBreak();
+    return g_pfn_SND_SetNextTransitionSxd_s(voice, new_res);
+}
+
+SndBool SND_CALL SND_fn_bDoTransitionWithFadeSxd(long voice,tduRefRes new_res)
+{
+    if (g_pfn_SND_DoTransitionWithFadeSxd_s == NULL) DebugBreak();
+    return g_pfn_SND_DoTransitionWithFadeSxd_s(voice, new_res);
+}
+
+SndBool SND_CALL SND_fn_bDoTransitionWithFadeSxd2( long voice, tduRefRes new_res, SndReal rDuration )
+{
+    if (g_pfn_SND_DoTransitionWithFadeSxd2_s == NULL) DebugBreak();
+    return g_pfn_SND_DoTransitionWithFadeSxd2_s(voice, new_res, rDuration);
+}
+
+void SND_CALL SND_fn_vStopTransitionSxd(long voice)
+{
+    if (g_pfn_SND_StopTransitionSxd_s == NULL) DebugBreak();
+    g_pfn_SND_StopTransitionSxd_s(voice);
+}
+
+/* 0x00458470 */
+void SND_CALL SND_fn_vPauseTransitionSxd(long voice)
+{
+    if (g_pfn_SND_PauseTransitionSxd == NULL) DebugBreak();
+    g_pfn_SND_PauseTransitionSxd(voice);
+}
+
+void SND_CALL SND_fn_vResumeTransitionSxd(long voice)
+{
+    if (g_pfn_SND_ResumeTransitionSxd == NULL) DebugBreak();
+    g_pfn_SND_ResumeTransitionSxd(voice);
+}
+
+void SND_CALL SND_fn_vReleaseDriverSxd(void)
+{
+    if (g_pfn_SND_ReleaseDriverSxd == NULL) DebugBreak();
+    g_pfn_SND_ReleaseDriverSxd();
+}
+
+void SND_CALL SND_fn_vRestoreDriverSxd(void)
+{
+    if (g_pfn_SND_RestoreDriverSxd == NULL) DebugBreak();
+    g_pfn_SND_RestoreDriverSxd();
+}
+
+SndBool SND_CALL SND_fn_bCanFreeDataSample(void)
+{
+    if (g_pfn_SND_CanFreeDataSample_s == NULL) DebugBreak();
+    return g_pfn_SND_CanFreeDataSample_s();
+}
+
+void SND_CALL SND_fn_vSetDefaultRollOffSxd(RollOffParam *rolloff)
+{
+    if (g_pfn_SND_SetDefaultRollOffSxd_s == NULL) DebugBreak();
+    g_pfn_SND_SetDefaultRollOffSxd_s(rolloff);
+}
+
 SndBool __stdcall SND_pc_fn_bCheckVersionResourceMidiDefault(long a)            { (void)a; return 1; }  /* 0x00455460 */
+
 SndBool __stdcall SND_pc_fn_bCheckVersionResourceCDDefault(long a)              { (void)a; return 1; }  /* 0x00455460 */
+
 SndBool __stdcall SND_pc_fn_bCheckVersionResourceSxdDefault(long a)             { (void)a; return 1; }  /* 0x00455460 */
+
+SndBool __stdcall SND_fn_bSetResourceStaticVolumeSxd(long a, long b)
+{
+    if (g_pfn_SND_SetResourceStaticVolumeSxd_s == NULL) DebugBreak();
+    return g_pfn_SND_SetResourceStaticVolumeSxd_s(a, b);
+}
+
+int __stdcall SND_fn_iInitRecord(void *pInitStruct)
+{
+    if (g_pfn_SND_InitRecord_s == NULL) DebugBreak();
+    return g_pfn_SND_InitRecord_s(pInitStruct);
+}
+
+void __stdcall SND_fn_vDesInitRecord(void)
+{
+    if (g_pfn_SND_DesInitRecord_s == NULL) DebugBreak();
+    g_pfn_SND_DesInitRecord_s();
+}
+
+SndBool SND_CALL SND_fn_bLoadResBinaryMidi(tdstBlockResourceDisk *disk, tdstBlockResourceMem *mem, char *pDataBloc)
+{
+    if (g_pfn_SND_LoadResBinaryMidi_s == NULL) DebugBreak();
+    return g_pfn_SND_LoadResBinaryMidi_s(disk, mem, pDataBloc);
+}
+
+SndBool SND_CALL SND_fn_bSetParamMidi(long voice_sxd, struct _SoundParam *par)
+{
+    if (g_pfn_SND_SetParamMidi == NULL) DebugBreak();
+    return g_pfn_SND_SetParamMidi(voice_sxd, par);
+}
+
+SndBool SND_CALL SND_fn_bTestIsPlayingMidi(long voice_sxd)
+{
+    if (g_pfn_SND_TestIsPlayingMidi == NULL) DebugBreak();
+    return g_pfn_SND_TestIsPlayingMidi(voice_sxd);
+}
+
+int SND_CALL SND_fn_iInitMidi(SND_tdstInitStruct *pInitStruct)
+{
+    if (g_pfn_SND_InitMidi_s == NULL) DebugBreak();
+    return g_pfn_SND_InitMidi_s(pInitStruct);
+}
+
+/* 0x00455580 */
+long SND_CALL SND_fn_lPlayMidi(tduRefRes res,struct _SoundParam *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback)
+{
+    if (SND_M_g_pfnPlayMidi == NULL) DebugBreak();
+    return SND_M_g_pfnPlayMidi(res, par, prio, fn_callback, par_callback);
+}
+
 long __stdcall SND_pc_fn_lPlayMidiWithFadeDefault(long a, long b, long c, long d, long e, long f, long g) { (void)a; (void)b; (void)c; (void)d; (void)e; (void)f; (void)g; return 0; }  /* 0x004555C0 */
+
+void SND_CALL SND_fn_vDesInitMidi(void)
+{
+    if (g_pfn_SND_DesInitMidi_s == NULL) DebugBreak();
+    g_pfn_SND_DesInitMidi_s();
+}
+
+void SND_CALL SND_fn_vPauseMidi(long voice_sxd)
+{
+    if (g_pfn_SND_PauseMidi == NULL) DebugBreak();
+    g_pfn_SND_PauseMidi(voice_sxd);
+}
+
+void SND_CALL SND_fn_vResumeMidi(long voice_sxd)
+{
+    if (g_pfn_SND_ResumeMidi == NULL) DebugBreak();
+    g_pfn_SND_ResumeMidi(voice_sxd);
+}
+
+void SND_CALL SND_fn_vStopMidi(long voice_sxd)
+{
+    if (g_pfn_SND_StopMidi == NULL) DebugBreak();
+    g_pfn_SND_StopMidi(voice_sxd);
+}
+
+void SND_CALL SND_fn_vUnLoadResMidi(tdstBlockResourceMem *mem)
+{
+    if (g_pfn_SND_UnLoadResMidi_s == NULL) DebugBreak();
+    g_pfn_SND_UnLoadResMidi_s(mem);
+}
+
+void SND_CALL SND_fn_vReleaseDriverMidi(void)
+{
+    if (g_pfn_SND_ReleaseDriverMidi == NULL) DebugBreak();
+    g_pfn_SND_ReleaseDriverMidi();
+}
+
+void SND_CALL SND_fn_vRestoreDriverMidi(void)
+{
+    if (g_pfn_SND_RestoreDriverMidi == NULL) DebugBreak();
+    g_pfn_SND_RestoreDriverMidi();
+}
+
+SndReal SND_CALL SND_fn_rGetPosMidi(long voice_sxd)
+{
+    if (g_pfn_SND_GetPosMidi == NULL) DebugBreak();
+    return g_pfn_SND_GetPosMidi(voice_sxd);
+}
+
+void SND_CALL SND_fn_vSynchroMidi(void)
+{
+    if (g_pfn_SND_SynchroMidi == NULL) DebugBreak();
+    g_pfn_SND_SynchroMidi();
+}
+
+long SND_CALL SND_fn_lPlayTransitionMidi(tduRefRes FirstRes, tduRefRes NextRes, SND_td_pfn_vSoundCallback transition_callback,
+                                          long param_callback, struct _SoundParam *par)
+{
+    if (g_pfn_SND_PlayTransitionMidi_s == NULL) DebugBreak();
+    return g_pfn_SND_PlayTransitionMidi_s(FirstRes, NextRes, transition_callback, param_callback, par);
+}
+
+SndBool SND_CALL SND_fn_bSetParamTransitionMidi(long voice, struct _SoundParam *par)
+{
+    if (g_pfn_SND_SetParamTransitionMidi_s == NULL) DebugBreak();
+    return g_pfn_SND_SetParamTransitionMidi_s(voice, par);
+}
+
+SndBool SND_CALL SND_fn_bSetNextTransitionMidi(long voice,tduRefRes new_res)
+{
+    if (g_pfn_SND_SetNextTransitionMidi_s == NULL) DebugBreak();
+    return g_pfn_SND_SetNextTransitionMidi_s(voice, new_res);
+}
+
+void SND_CALL SND_fn_vStopTransitionMidi(long voice)
+{
+    if (g_pfn_SND_StopTransitionMidi_s == NULL) DebugBreak();
+    g_pfn_SND_StopTransitionMidi_s(voice);
+}
+
+void SND_CALL SND_fn_vResumeTransitionMidi(long voice)
+{
+    if (g_pfn_SND_ResumeTransitionMidi == NULL) DebugBreak();
+    g_pfn_SND_ResumeTransitionMidi(voice);
+}
+
+void SND_CALL SND_fn_vPauseTransitionMidi(long voice)
+{
+    if (g_pfn_SND_PauseTransitionMidi == NULL) DebugBreak();
+    g_pfn_SND_PauseTransitionMidi(voice);
+}
+
+SndBool SND_CALL SND_fn_bDoTransitionWithFadeMidi(long voice,tduRefRes new_res)
+{
+    if (g_pfn_SND_DoTransitionWithFadeMidi_s == NULL) DebugBreak();
+    return g_pfn_SND_DoTransitionWithFadeMidi_s(voice, new_res);
+}
+
+SndBool SND_CALL SND_fn_bDoTransitionWithFadeMidi2( long voice, tduRefRes new_res, SndReal rDuration )
+{
+    if (g_pfn_SND_DoTransitionWithFadeMidi2_s == NULL) DebugBreak();
+    return g_pfn_SND_DoTransitionWithFadeMidi2_s(voice, new_res, rDuration);
+}
+
+SndBool SND_CALL SND_fn_bCanFreeDataMidi(void)
+{
+    if (g_pfn_SND_CanFreeDataMidi_s == NULL) DebugBreak();
+    return g_pfn_SND_CanFreeDataMidi_s();
+}
+
+SndBool __stdcall SND_fn_bSetResourceStaticVolumeMidi(long a, long b)
+{
+    if (g_pfn_SND_SetResourceStaticVolumeMidi_s == NULL) DebugBreak();
+    return g_pfn_SND_SetResourceStaticVolumeMidi_s(a, b);
+}
+
+SndBool __stdcall SND_fn_bLoadResBinaryCd(tdstBlockResourceDisk *disk, tdstBlockResourceMem *mem, char *pDataBloc)
+{
+    if (g_pfn_SND_LoadResBinaryCd_s == NULL) DebugBreak();
+    return g_pfn_SND_LoadResBinaryCd_s(disk, mem, pDataBloc);
+}
+
+SndBool __stdcall SND_fn_bSetParamCD(long voice_sxd, struct _SoundParam *par)
+{
+    if (g_pfn_SND_SetParamCD == NULL) DebugBreak();
+    return g_pfn_SND_SetParamCD(voice_sxd, par);
+}
+
+SndBool __stdcall SND_fn_bTestIsPlayingCD(long voice_sxd)
+{
+    if (g_pfn_SND_TestIsPlayingCD == NULL) DebugBreak();
+    return g_pfn_SND_TestIsPlayingCD(voice_sxd);
+}
+
+int __stdcall SND_fn_iInitCD(void *pInitStruct)
+{
+    if (g_pfn_SND_InitCD_s == NULL) DebugBreak();
+    return g_pfn_SND_InitCD_s(pInitStruct);
+}
+
+/* 0x00455940 */
+long __stdcall SND_pc_fn_lPlayCD(tduRefRes res,struct _SoundParam *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback)
+{
+    if (SND_M_g_pfnPlayCD == NULL) DebugBreak();
+    return SND_M_g_pfnPlayCD(res, par, prio, fn_callback, par_callback);
+}
+
+void __stdcall SND_fn_vDesInitCD(void)
+{
+    if (g_pfn_SND_DesInitCD_s == NULL) DebugBreak();
+    g_pfn_SND_DesInitCD_s();
+}
+
+void __stdcall SND_fn_vPauseCD(long voice_sxd)
+{
+    if (g_pfn_SND_PauseCD == NULL) DebugBreak();
+    g_pfn_SND_PauseCD(voice_sxd);
+}
+
+void __stdcall SND_fn_vResumeCD(long voice_sxd)
+{
+    if (g_pfn_SND_ResumeCD == NULL) DebugBreak();
+    g_pfn_SND_ResumeCD(voice_sxd);
+}
+
+void __stdcall SND_fn_vStopCD(long voice_sxd)
+{
+    if (g_pfn_SND_StopCD == NULL) DebugBreak();
+    g_pfn_SND_StopCD(voice_sxd);
+}
+
+void __stdcall SND_fn_vReleaseDriverCD(void)
+{
+    if (g_pfn_SND_ReleaseDriverCD == NULL) DebugBreak();
+    g_pfn_SND_ReleaseDriverCD();
+}
+
+void __stdcall SND_fn_vRestoreDriverCD(void)
+{
+    if (g_pfn_SND_RestoreDriverCD == NULL) DebugBreak();
+    g_pfn_SND_RestoreDriverCD();
+}
+
+SndReal __stdcall SND_fn_rGetPosCD(long voice_sxd)
+{
+    if (g_pfn_SND_GetPosCD == NULL) DebugBreak();
+    return g_pfn_SND_GetPosCD(voice_sxd);
+}
+
+void __stdcall SND_fn_vSynchroCD(void)
+{
+    if (g_pfn_SND_SynchroCD == NULL) DebugBreak();
+    g_pfn_SND_SynchroCD();
+}
+
+SndBool __stdcall SND_fn_bSetResourceStaticVolumeCD(long a, long b)
+{
+    if (g_pfn_SND_SetResourceStaticVolumeCD_s == NULL) DebugBreak();
+    return g_pfn_SND_SetResourceStaticVolumeCD_s(a, b);
+}
+
+void SND_CALL SND_fn_vLaunchSupervisater(SND_tdstInitStruct *pInitStruct)
+{
+    if (g_pfn_SND_LaunchSupervisater_s == NULL) DebugBreak();
+    g_pfn_SND_LaunchSupervisater_s(pInitStruct);
+}
+
+void __stdcall SND_fn_vKillSupervisater(void)
+{
+    if (g_pfn_SND_KillSupervisater_s == NULL) DebugBreak();
+    g_pfn_SND_KillSupervisater_s();
+}
+
+void __stdcall SND_fn_vSetSupervisaterActive(void)
+{
+    if (g_pfn_SND_SetSupervisaterActive_s == NULL) DebugBreak();
+    g_pfn_SND_SetSupervisaterActive_s();
+}
+
+/* 0x00455B10 */
+void __stdcall SND_fn_vAddEventToObject(long indice, long type, void *asso, SND_tduRefEvt evt)
+{
+    if (SND_M_g_pfnAddEventToObject == NULL) DebugBreak();
+    SND_M_g_pfnAddEventToObject(indice, type, asso, evt);
+}
+
+void __stdcall SND_pc_fn_vAddEventToObjectDefault(long a, long b, long c, long d) { (void)a; (void)b; (void)c; (void)d; }  /* 0x00455B40 */
+
+/* 0x00455B50 */
+void __stdcall SND_fn_vKillEventToObject(long indice, void *asso)
+{
+    if (SND_M_g_pfnKillEventToObject == NULL) DebugBreak();
+    SND_M_g_pfnKillEventToObject(indice, asso);
+}
+
+void __stdcall SND_fn_vSetPosObject(long indice, void *param)
+{
+    if (SND_M_g_pfnSetPosObject == NULL) DebugBreak();
+    SND_M_g_pfnSetPosObject(indice, param);
+}
+
+/* 0x004581F0 */
+void __stdcall SND_fn_vAddMicro(long indice)
+{
+    if (g_pfn_SND_AddMicro_s == NULL) DebugBreak();
+    g_pfn_SND_AddMicro_s(indice);
+}
+
+void __stdcall SND_fn_vKillMicro(long indice)
+{
+    if (g_pfn_SND_KillMicro_s == NULL) DebugBreak();
+    g_pfn_SND_KillMicro_s(indice);
+}
+
+void __stdcall SND_fn_vSetPosMicro(void *pMicro, MicroParam *par)
+{
+    if (SND_M_g_pfnSetPosMicro == NULL) DebugBreak();
+    SND_M_g_pfnSetPosMicro(pMicro, par);
+}
+
+/* 0x00455C20 */
+void __stdcall SND_fn_vAddHistoric(SND_tduRefEvt evt, long indice, long type, void *asso, tdstBlockResourceMem *res)
+{
+    if (SND_M_g_pfnAddHistoric == NULL) DebugBreak();
+    SND_M_g_pfnAddHistoric(evt, indice, type, asso, res);
+}
+
+void __stdcall SND_pc_fn_vAddHistoricDefault(long a, long b, long c, long d, long e) { (void)a; (void)b; (void)c; (void)d; (void)e; }  /* 0x00455C60 */
+
+/* 0x0045AB10 */
+void __stdcall SND_fn_vKillVolumeLine(long indice)
+{
+    if (g_pfn_SND_KillVolumeLine_s == NULL) DebugBreak();
+    g_pfn_SND_KillVolumeLine_s(indice);
+}
+
+void __stdcall SND_fn_vAddVolumeLine(void *pLine)
+{
+    if (SND_M_g_pfnAddVolumeLine == NULL) DebugBreak();
+    SND_M_g_pfnAddVolumeLine(pLine);
+}
+
+void __stdcall SND_fn_vSetVolumeLine(void *pLine, long lNewVolume)
+{
+    if (SND_M_g_pfnSetVolumeLine == NULL) DebugBreak();
+    SND_M_g_pfnSetVolumeLine(pLine, lNewVolume);
+}
+#endif
+
+/* 0x00455CE0 */
+void __stdcall SND_pc_fn_vNopStd4(long a)                                 { (void)a; }
+
+#if defined(_DLL_COMPILATION_MODE)
+void __stdcall SND_pc_fn_vSetProjectTitleForSuperVisaterDefault(long a)         { (void)a; }  /* 0x00455CE0 */
+
+void __stdcall SND_pc_fn_vSetProcessTimeSampleDefault(long a)                   { (void)a; }  /* 0x00455CE0 */
+
+void __stdcall SND_pc_fn_vResumeVoiceSampleDefault(long a)                      { (void)a; }  /* 0x00455CE0 */
+
+void __stdcall SND_pc_fn_vRajListesSxdVirtual2Default(long a)                   { (void)a; }  /* 0x00455CE0 */
+
+void __stdcall SND_pc_fn_vPauseVoiceSampleDefault(long a)                       { (void)a; }  /* 0x00455CE0 */
+
+void __stdcall SND_pc_fn_vLoadBankDefault(long a)                               { (void)a; }  /* 0x00455CE0 */
+
+void __stdcall SND_pc_fn_vLaunchSupervisaterDefault(long a)                     { (void)a; }  /* 0x00455CE0 */
+
+void __stdcall SND_pc_fn_vKillVolumeLineDefault(long a)                         { (void)a; }  /* 0x00455CE0 */
+
+void __stdcall SND_pc_fn_vKillMicroDefault(long a)                              { (void)a; }  /* 0x00455CE0 */
+
+void __stdcall SND_pc_fn_vDelVoiceSampleDefault(long a)                         { (void)a; }  /* 0x00455CE0 */
+
+void __stdcall SND_pc_fn_vAddVolumeLineDefault(long a)                          { (void)a; }  /* 0x00455CE0 */
+
+void __stdcall SND_pc_fn_vAddMicroDefault(long a)                               { (void)a; }  /* 0x00455CE0 */
+
+void __stdcall SND_pc_fn_vUnLoadBankDefault(long a)                             { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vUnLoadResSxdDefault(long a)                           { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vUnLoadResMidiDefault(long a)                          { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vStopTransitionSxdDefault(long a)                      { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vStopTransitionMidiDefault(long a)                     { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vStopSxdDefault(long a)                                { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vStopRecordDefault(long a)                            { (void)a; }
+
 void __stdcall SND_pc_fn_vStopMidiDefault(long a)                               { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vStopCDDefault(long a)                                 { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vSetStereoSxdDefault(long a)                           { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vSetSoundVolumeSxdDefault(long a)                      { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vSetReverseStereoSxdDefault(long a)                    { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vSetEffectSxdDefault(long a)                           { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vSetDopplerFactorSxdDefault(long a)                    { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vSetDefaultRollOffSxdDefault(long a)                   { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vResumeTransitionSxdDefault(long a)                    { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vResumeTransitionMidiDefault(long a)                   { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vResumeSxdDefault(long a)                              { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vResumeMidiDefault(long a)                             { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vResumeCDDefault(long a)                               { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vResumeBufferSxdDefault(long a)                        { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vRemoveCallbackSxdDefault(long a)                      { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vRemoveCallbackMidiDefault(long a)                     { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vRemoveCallbackCDDefault(long a)                       { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vPauseTransitionSxdDefault(long a)                     { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vPauseTransitionMidiDefault(long a)                    { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vPauseSxdDefault(long a)                               { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vPauseMidiDefault(long a)                              { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vPauseCDDefault(long a)                                { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vPauseBufferSxdDefault(long a)                         { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vDestroyMicroSxdDefault(long a)                        { (void)a; }  /* 0x00455CE0 */
+
 void __stdcall SND_pc_fn_vDeleteBufferSxdDefault(long a)                        { (void)a; }  /* 0x00455CE0 */
+
+SndBool __stdcall SND_fn_bCanFreeDataADPCM(void)
+{
+    if (g_pfn_SND_CanFreeDataADPCM_s == NULL) DebugBreak();
+    return g_pfn_SND_CanFreeDataADPCM_s();
+}
+
+/* 0x00455D10 */
+FARPROC __cdecl SND_pc_fn_pfnGetDriverProc(HMODULE hModule, char *pszName)
+{
+    FARPROC pfn;
+    char szModuleName[0x100];
+    char szMsg[0x100];
+
+    pfn = GetProcAddress(hModule, pszName);
+    if (pfn == NULL)
+    {
+        GetModuleFileNameA(hModule, szModuleName, 0x100);
+        sprintf(szMsg, "Function cannot be loaded dynamically:\n%.20s\nfrom module %.80s",
+                pszName, szModuleName);
+        SND_fn_vDisplayError(0x1d, szMsg);
+    }
+    return pfn;
+}
+
+void __cdecl SND_pc_fn_vLoadCanFreeDataMPEG(HMODULE hModule)
+{
+    if (SND_g_lCanFreeMPEGLoaded == 0)
+    {
+        if (hModule == NULL ||
+            (g_pfn_SND_CanFreeDataMPEG_s = (t_SND_GetBoolFn)SND_pc_fn_pfnGetDriverProc(hModule, "_SND_fn_bCanFreeDataMPEG@0")) == NULL)
+        {
+            g_pfn_SND_CanFreeDataMPEG_s = SND_pc_fn_bNop0;
+        }
+        SND_g_lCanFreeMPEGLoaded = 1;
+    }
+}
 
 static t_SND_PerTypeFn      g_pfn_SND_RemoveCallbackSxd_s;          /* 0x004B8654 */
 static t_SND_PerTypeFn      g_pfn_SND_SetSoundVolumeSxd_s;          /* 0x004B866C */
@@ -1396,34 +1567,57 @@ void __cdecl SND_pc_fn_vLoadMidiCdProcs(HMODULE hModule)
 
     SND_g_lMidiCdProcsLoaded = 1;
 }
-#endif
 
-#if defined(_DLL_COMPILATION_MODE)
-#endif
-
-/* 0x00457DE0 */
-typedef struct SND_pc_tdstSndErrorOccurElement
+/* 0x00457040 */
+void __cdecl SND_pc_fn_vLoadDbgProcs(HMODULE hModule)
 {
-    SndBool bOccured;
-    SndBool bDontDisplay;
-    SndBool bDONTAskToBeDisplayed;
-} SND_pc_tdstSndErrorOccurElement;
+    if (SND_g_lDbgProcsLoaded != 0) return;
 
-#if defined(_DLL_COMPILATION_MODE)
-void __stdcall SND_fn_vKillVolumeLine(long indice)
+    SND_M_DbgSlotLoad(g_pfn_SND_LaunchSupervisater_s, t_SND_VoidPtrFn, "_SND_fn_vLaunchSupervisater@4", SND_pc_fn_vLaunchSupervisaterDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_KillSupervisater_s, t_SND_VoidFn, "_SND_fn_vKillSupervisater@0", SND_pc_fn_vKillSupervisaterDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetSupervisaterActive_s, t_SND_VoidFn, "_SND_fn_vSetSupervisaterActive@0", SND_pc_fn_vSetSupervisaterActiveDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_IsSupervisaterActive_s, t_SND_GetBoolFn, "_SND_fn_bIsSupervisaterActive@0", SND_pc_fn_bIsSupervisaterActiveDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetProjectTitle_s, t_SND_VoidPtrFn, "_dbgSND_fn_vSetProjectTitleForSuperVisater@4", SND_pc_fn_vSetProjectTitleForSuperVisaterDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_AddEventToObject, t_SND_fn_vAddEventToObject, "_dbgSND_fn_vAddEventToObject@16", SND_pc_fn_vAddEventToObjectDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_KillEventToObject, t_SND_fn_vKillEventToObject, "_dbgSND_fn_vKillEventToObject@8", SND_pc_fn_vKillEventToObjectDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetPosObject, t_SND_cbMicroPost, "_dbgSND_fn_vSetPosObject@8", SND_pc_fn_vSetPosObjectDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_AddMicro_s, t_SND_PerTypeFn, "_dbgSND_fn_vAddMicro@4", SND_pc_fn_vAddMicroDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_KillMicro_s, t_SND_PerTypeFn, "_dbgSND_fn_vKillMicro@4", SND_pc_fn_vKillMicroDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetPosMicro, t_SND_fn_vSetPosMicro, "_dbgSND_fn_vSetPosMicro@8", SND_pc_fn_vSetPosMicroDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_AddHistoric, t_SND_fn_vAddHistoric, "_dbgSND_fn_vAddHistoric@20", SND_pc_fn_vAddHistoricDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_KillVolumeLine_s, t_SND_PerTypeFn, "_dbgSND_fn_vKillVolumeLine@4", SND_pc_fn_vKillVolumeLineDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_AddVolumeLine, t_SND_fn_vAddVolumeLine, "_dbgSND_fn_vAddVolumeLine@4", SND_pc_fn_vAddVolumeLineDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetVolumeLine, t_SND_fn_vSetVolumeLine, "_dbgSND_fn_vSetVolumeLine@8", SND_pc_fn_vSetVolumeLineDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_LoadBank_s, t_SND_PerTypeFn, "_dbgSND_fn_vLoadBank@4", SND_pc_fn_vLoadBankDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_UnLoadBank_s, t_SND_PerTypeFn, "_dbgSND_fn_vUnLoadBank@4", SND_pc_fn_vUnLoadBankDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_AddVoiceSample_s, t_SND_Void3Fn, "_dbgSND_fn_vAddVoiceSample@12", SND_pc_fn_vAddVoiceSampleDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetParVoiceSample_s, t_SND_Void2Fn, "_dbgSND_fn_vSetParVoiceSample@8", SND_pc_fn_vSetParVoiceSampleDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_DelVoiceSample_s, t_SND_PerTypeFn, "_dbgSND_fn_vDelVoiceSample@4", SND_pc_fn_vDelVoiceSampleDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_PauseVoiceSample_s, t_SND_PerTypeFn, "_dbgSND_fn_vPauseVoiceSample@4", SND_pc_fn_vPauseVoiceSampleDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_ResumeVoiceSample_s, t_SND_PerTypeFn, "_dbgSND_fn_vResumeVoiceSample@4", SND_pc_fn_vResumeVoiceSampleDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetProcessTimeSample_s, t_SND_PerTypeFn, "_dbgSND_fn_vSetProcessTimeSample@4", SND_pc_fn_vSetProcessTimeSampleDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_GetSelectedResource_s, t_SND_PtrVoidFn, "_dbgSND_fn_pstGetSelectedResource@0", SND_pc_fn_pstGetSelectedResourceDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_DoesSelectResource_s, t_SND_GetBoolFn, "_dbgSND_fn_bDoesSupervisaterSelectResource@0", SND_pc_fn_bDoesSupervisaterSelectResourceDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_RajListesSxdVirtual2_s, t_SND_VoidPtrFn, "_dbgSND_fn_vRajListesSxdVirtual2@4", SND_pc_fn_vRajListesSxdVirtual2Default);
+    SND_M_DbgSlotLoad(g_pfn_SND_InitListesSxdVirtual_s, t_SND_Void2Fn, "_dbgSND_fn_vInitListesSxdVirtual@8", SND_pc_fn_vInitListesSxdVirtualDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_RefreshSupervisater_s, t_SND_VoidFn, "_dbgSND_fn_vRefreshSupervisater@0", SND_pc_fn_vRefreshSupervisaterDefault);
+
+    SND_g_lDbgProcsLoaded = 1;
+}
+
+void __cdecl SND_pc_fn_vLoadCanFreeDataADPCM(HMODULE hModule)
 {
-    if (g_pfn_SND_KillVolumeLine_s == NULL) DebugBreak();
-    g_pfn_SND_KillVolumeLine_s(indice);
+    if (SND_g_lCanFreeADPCMLoaded == 0)
+    {
+        if (hModule == NULL ||
+            (g_pfn_SND_CanFreeDataADPCM_s = (t_SND_GetBoolFn)SND_pc_fn_pfnGetDriverProc(hModule, "_SND_fn_bCanFreeDataADPCM@0")) == NULL)
+        {
+            g_pfn_SND_CanFreeDataADPCM_s = SND_pc_fn_bNop0;
+        }
+        SND_g_lCanFreeADPCMLoaded = 1;
+    }
 }
 #endif
 
 #if defined(_DLL_COMPILATION_MODE)
-#endif
-
-#if defined(_DLL_COMPILATION_MODE)
-void __stdcall SND_fn_vAddMicro(long indice)
-{
-    if (g_pfn_SND_AddMicro_s == NULL) DebugBreak();
-    g_pfn_SND_AddMicro_s(indice);
-}
 #endif

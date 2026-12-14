@@ -14,6 +14,21 @@ MTH_tdxReal HiePick_VoidReal;
 
 #include "HIE/HieSpObj.h"
 
+#include "GAM/ZdxStuff.h"
+
+#include "GAM/Actions/StdGame.h"
+
+#include "SPO/HieExt.h"
+
+#include "PIC/Picking.h"
+
+#include "GEO/GeoObj.h"
+#include "GEO/GeoBdVol.h"
+
+#include "SCT/Sector.h"
+#include "GAM/GAM_types.h"
+#include "GAM/Actions/SectInfo.h"
+
 static __inline ACP_tdxBool	HIE_fn_SO_bHasABoxBoundingVolume( struct HIE_tdstSuperObject_ *_hSO )
 {
 	return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulTypeOfBoundingVolume);
@@ -23,8 +38,6 @@ static __inline ACP_tdxBool	HIE_fn_SO_bHasNoTransformationMatrix( struct HIE_tds
 {
 	return (ACP_tdxBool) (_hSO->ulFlags & HIE_C_Flag_ulNoTransformationMatrix);
 }
-
-#include "GAM/ZdxStuff.h"
 
 #define M_hGetRepositionZoneFromPo(Po) \
     (GLI_vGetVisualSetLOD(PO_fn_hGetVisualSet(Po), 0, &HiePick_VoidReal, &HiePick_GeoHandle), HiePick_GeoHandle)
@@ -37,14 +50,49 @@ static __inline void HiePick_vCopyTranslationVector(MTH3D_tdstVector *_p_stTrs, 
 #define HiePick_vGetTranslationVector(_hMatrix, _p_stTrs) \
     HiePick_vCopyTranslationVector((_p_stTrs), POS_fn_vGetTranslationVectorReadOnly(_hMatrix))
 
-#include "GAM/Actions/StdGame.h"
+static short fn_xIntersectSegmentWithRepositioningSuperObject( MTH3D_tdstVector *p_stVertexA, MTH3D_tdstVector *p_stVectAB, HIE_tdstSuperObject *_hSprObj, HIE_tdstPickInfo *p_stPickInfo, short *p_xNbPickInfo);
 
-#include "SPO/HieExt.h"
+ACP_tdxBool HIE_bIntersectSegmentWithFirstSuperObject( MTH3D_tdstVector *_p_stVertexA, MTH3D_tdstVector *_p_stVectAB, HIE_tdstSuperObject *hSprObj, MTH3D_tdstVector *_p_stHit, MTH3D_tdstVector *_p_stNormal, HIE_tdstSuperObject **_p_hSprObjHit);
 
-#include "PIC/Picking.h"
+#pragma optimize("y", off)
+ACP_tdxBool HIE_fn_bIsSegmentIntersectedInCameraSector(POS_tdstCompletePosition *p_stMatA,
+                                                             POS_tdstCompletePosition *p_stMatB)
+{
+    POS_tdstCompletePosition stInv;
+    MTH3D_tdstVector stT1, stT2, stAB, stHit, stNormal;
+    HIE_tdstSuperObject *hCamera;
+    HIE_tdstSuperObject *hSector;
+    HIE_tdstSuperObject *hHitSO;
+    SECT_tdxHandleOfElementLstGraphicInteraction p_stNode;
+    struct tdstEngineObject_ *hEngine;
+    SECT_tdstSector *hSectStruct;
 
-#include "GEO/GeoObj.h"
-#include "GEO/GeoBdVol.h"
+    hCamera = CAM_fn_hGetActiveCamera(1);
+    POS_fn_vInvertIsoMatrix(&stInv, p_stMatA);
+    POS_fn_vGetTranslationVector(&stInv, &stT1);
+    POS_fn_vGetTranslationVector(p_stMatB, &stT2);
+    stAB.xX = stT2.xX - stT1.xX;
+    stAB.xY = stT2.xY - stT1.xY;
+    stAB.xZ = stT2.xZ - stT1.xZ;
+
+    hEngine = (struct tdstEngineObject_ *)hCamera->hLinkedObject.p_Void;
+    hSector = fn_h_SectInfoGetCurrentSector(hEngine->h_SectInfo);
+
+    if (HIE_bIntersectSegmentWithFirstSuperObject(&stT1, &stAB, hSector,
+                                                  &stHit, &stNormal, &hHitSO))
+        return 1;
+
+    hSectStruct = (SECT_tdstSector *)hSector->hLinkedObject.p_Void;
+    p_stNode = LST2_M_StaticGetFirstElement(&hSectStruct->stListOfSectorsInGraphicInteraction);
+    while (p_stNode != NULL) {
+        if (HIE_bIntersectSegmentWithFirstSuperObject(&stT1, &stAB, p_stNode->hPointerOfSectorSO,
+                                                      &stHit, &stNormal, &hHitSO))
+            return 1;
+        p_stNode = LST2_M_StaticGetNextElement(p_stNode);
+    }
+    return 0;
+}
+#pragma optimize("", on)
 
 ACP_tdxBool fn_bDetectIntersectSegmentWithBoundingSphere(
     POS_tdstCompletePosition    *_p_stCurrentMatrix,
@@ -63,8 +111,6 @@ ACP_tdxBool fn_bDetectIntersectSegmentWithBoundingSphere(
 
 	return INT_fn_bDetectIntersectSegmentWithSphere (_p_stVertexA, _p_stVectAB, &stGlobalSphereCenter, xScaledRadius);
 }
-
-static short fn_xIntersectSegmentWithRepositioningSuperObject( MTH3D_tdstVector *p_stVertexA, MTH3D_tdstVector *p_stVectAB, HIE_tdstSuperObject *_hSprObj, HIE_tdstPickInfo *p_stPickInfo, short *p_xNbPickInfo);
 
 short HIE_bIntersectSegmentWithSuperObject(
     MTH3D_tdstVector    *p_stVertexA,
@@ -278,49 +324,6 @@ ACP_tdxBool HIE_bIntersectSegmentWithFirstSuperObject(
     }
 }
 #pragma optimize("", on)
-
-#include "SCT/Sector.h"
-#include "GAM/GAM_types.h"
-#include "GAM/Actions/SectInfo.h"
-
-#pragma optimize("y", off)
-ACP_tdxBool HIE_fn_bIsSegmentIntersectedInCameraSector(POS_tdstCompletePosition *p_stMatA,
-                                                             POS_tdstCompletePosition *p_stMatB)
-{
-    POS_tdstCompletePosition stInv;
-    MTH3D_tdstVector stT1, stT2, stAB, stHit, stNormal;
-    HIE_tdstSuperObject *hCamera;
-    HIE_tdstSuperObject *hSector;
-    HIE_tdstSuperObject *hHitSO;
-    SECT_tdxHandleOfElementLstGraphicInteraction p_stNode;
-    struct tdstEngineObject_ *hEngine;
-    SECT_tdstSector *hSectStruct;
-
-    hCamera = CAM_fn_hGetActiveCamera(1);
-    POS_fn_vInvertIsoMatrix(&stInv, p_stMatA);
-    POS_fn_vGetTranslationVector(&stInv, &stT1);
-    POS_fn_vGetTranslationVector(p_stMatB, &stT2);
-    stAB.xX = stT2.xX - stT1.xX;
-    stAB.xY = stT2.xY - stT1.xY;
-    stAB.xZ = stT2.xZ - stT1.xZ;
-
-    hEngine = (struct tdstEngineObject_ *)hCamera->hLinkedObject.p_Void;
-    hSector = fn_h_SectInfoGetCurrentSector(hEngine->h_SectInfo);
-
-    if (HIE_bIntersectSegmentWithFirstSuperObject(&stT1, &stAB, hSector,
-                                                  &stHit, &stNormal, &hHitSO))
-        return 1;
-
-    hSectStruct = (SECT_tdstSector *)hSector->hLinkedObject.p_Void;
-    p_stNode = LST2_M_StaticGetFirstElement(&hSectStruct->stListOfSectorsInGraphicInteraction);
-    while (p_stNode != NULL) {
-        if (HIE_bIntersectSegmentWithFirstSuperObject(&stT1, &stAB, p_stNode->hPointerOfSectorSO,
-                                                      &stHit, &stNormal, &hHitSO))
-            return 1;
-        p_stNode = LST2_M_StaticGetNextElement(p_stNode);
-    }
-    return 0;
-}
 
 #pragma optimize("y", off)
 ACP_tdxBool HIE_bDetectIntersectSegmentWithSuperObject(

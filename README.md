@@ -10,20 +10,20 @@ MD5 `ef4954015d8b67e3534c9dc40ca3ad6e`). The goal is C source that rebuilds a **
 
 The source holds 3272 C functions (`Rayman2.exe/status.json`): where the linker folded identical functions into one retail function, each C function is listed with that address.
 
-**3011 of the 3066 linked game functions are in retail order** (98.2%): the longest run of them, taken in the order of our link, whose retail addresses rise; functions the linker folded into one are left out. A byte-identical exe needs all of them there.
+**3066 of the 3066 linked game functions are in retail order** (100.0%): the longest run of them, taken in the order of our link, whose retail addresses rise; functions the linker folded into one are left out. A byte-identical exe needs all of them there.
 
 | Module | Functions | Byte-exact | In retail order |
 |---|---:|---:|---:|
 | GAM | 774 | 723 | 765 |
 | AI | 712 | 683 | 706 |
-| SND | 417 | 404 | 352 |
+| SND | 417 | 404 | 406 |
 | GLI | 304 | 220 | 301 |
 | MEC | 118 | 90 | 116 |
 | MMG | 94 | 54 | 94 |
 | GEO | 82 | 73 | 81 |
 | IPT | 71 | 58 | 71 |
 | SAI | 69 | 66 | 69 |
-| HIE | 53 | 45 | 52 |
+| HIE | 53 | 45 | 53 |
 | AGO | 52 | 23 | 52 |
 | INO | 47 | 32 | 47 |
 | FIL | 46 | 34 | 46 |

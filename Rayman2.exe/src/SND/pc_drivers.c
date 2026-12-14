@@ -267,6 +267,11 @@ typedef long (__stdcall *t_SND_PlayDriverFn)(tduRefRes, struct _SoundParam *, lo
 
 #endif
 #include <stdio.h>
+
+#include "SND/sndseq.h"
+#include "SND/sndswtch.h"
+#include "SND/sndrndom.h"
+#include "SND/sndtheme.h"
 #if defined(_DLL_COMPILATION_MODE)
 
 typedef void (__stdcall *t_SND_Void2Fn)(long, void *);
@@ -276,20 +281,6 @@ typedef void *(__stdcall *t_SND_PtrVoidFn)(void);
 
 static char SND_pc_szDllDir[0x100];       /* 0x004A3E18 */
 static char SND_pc_szCpaIniPath[0x100];   /* 0x004B94B8 */
-
-/* 0x004593C0 */
-SndBool __stdcall SND_fn_bGetOptions(LPCSTR pszSection, LPCSTR pszKey, char *pszValue, DWORD ulSize)
-{
-    FIL_PC_M_ulGetProfileString(pszSection, pszKey, "None", pszValue, ulSize, SND_pc_szCpaIniPath);
-    return strcmp(pszValue, "None") != 0;
-}
-
-/* 0x00459440 */
-void __stdcall SND_fn_vSetOptions(LPCSTR pszSection, LPCSTR pszKey, LPCSTR pszValue)
-{
-    FIL_PC_M_bWriteProfileString(pszSection, pszKey, pszValue, SND_pc_szCpaIniPath);
-}
-
 #if defined(_DLL_COMPILATION_MODE)
 
 #define SND_M_DbgSlotLoad(slot, type, name, fallback)                              \
@@ -303,6 +294,47 @@ void __stdcall SND_fn_vSetOptions(LPCSTR pszSection, LPCSTR pszKey, LPCSTR pszVa
 #endif
 
 SndBool __stdcall SND_fn_bTestSnd_Win32(void);
+
+#pragma intrinsic(strcmp)
+
+#if defined(_DLL_COMPILATION_MODE)
+
+typedef SndBool (__stdcall *t_SND_RecTestFormatFn)(void *, int);
+typedef long    (__stdcall *t_SND_RecCreateBufferFn)(void *, void *);
+typedef long    (__stdcall *t_SND_RecPushBufferFn)(long, void *, int);
+typedef unsigned char (__stdcall *t_SND_UcharVoidFn)(void);
+
+typedef long (__stdcall *t_SND_Play7Fn)(long, long, long, long, long, long, long);
+
+typedef long (__stdcall *t_SND_Play4Fn)(long, long, long, long);
+typedef void *(__stdcall *t_SND_PtrPerTypeFn)(long);
+
+#endif
+
+#if defined(_DLL_COMPILATION_MODE)
+
+HMODULE SND_pc_hModuleSxd;               /* 0x004B88D8 */
+HMODULE SND_pc_hModuleCd;                /* 0x004B88DC */
+HMODULE SND_pc_hModuleMpeg;              /* 0x004B88E0 */
+HMODULE SND_pc_hModuleDbg;               /* 0x004B88E4 */
+HMODULE SND_pc_hModuleAdpcm;             /* 0x004B88E8 */
+HMODULE SND_pc_hModuleRecord;            /* 0x004B88EC */
+#endif
+static long SND_pc_lMpegOn;                     /* 0x004B94A0 */
+static long SND_pc_lCdOn;                       /* 0x004B94A4 */
+static long SND_pc_lWavOn;                      /* 0x004B94A8 */
+static long SND_pc_lAdpcmOn;                    /* 0x004B94AC */
+static long SND_pc_lRecordOn;                   /* 0x004B94B0 */
+static long SND_pc_lSupervisaterOn;             /* 0x004B94B4 */
+static long SND_pc_lSoundOnOff;                 /* 0x004A3F18 */
+
+/* 0x00457DE0 */
+typedef struct SND_pc_tdstSndErrorOccurElement
+{
+    SndBool bOccured;
+    SndBool bDontDisplay;
+    SndBool bDONTAskToBeDisplayed;
+} SND_pc_tdstSndErrorOccurElement;
 
 #if defined(_DLL_COMPILATION_MODE)
 
@@ -380,88 +412,6 @@ HMODULE __cdecl SND_pc_fn_hLoadDriverDll(LPCSTR pszSection, HMODULE *phModules, 
     }
     return NULL;
 }
-#endif
-
-#include "SND/sndseq.h"
-#include "SND/sndswtch.h"
-#include "SND/sndrndom.h"
-#include "SND/sndtheme.h"
-
-#pragma intrinsic(strcmp)
-
-#if defined(_DLL_COMPILATION_MODE)
-
-typedef SndBool (__stdcall *t_SND_RecTestFormatFn)(void *, int);
-typedef long    (__stdcall *t_SND_RecCreateBufferFn)(void *, void *);
-typedef long    (__stdcall *t_SND_RecPushBufferFn)(long, void *, int);
-typedef unsigned char (__stdcall *t_SND_UcharVoidFn)(void);
-
-typedef long (__stdcall *t_SND_Play7Fn)(long, long, long, long, long, long, long);
-
-typedef long (__stdcall *t_SND_Play4Fn)(long, long, long, long);
-typedef void *(__stdcall *t_SND_PtrPerTypeFn)(long);
-
-#endif
-
-#if defined(_DLL_COMPILATION_MODE)
-
-HMODULE SND_pc_hModuleSxd;               /* 0x004B88D8 */
-HMODULE SND_pc_hModuleCd;                /* 0x004B88DC */
-HMODULE SND_pc_hModuleMpeg;              /* 0x004B88E0 */
-HMODULE SND_pc_hModuleDbg;               /* 0x004B88E4 */
-HMODULE SND_pc_hModuleAdpcm;             /* 0x004B88E8 */
-HMODULE SND_pc_hModuleRecord;            /* 0x004B88EC */
-#endif
-static long SND_pc_lMpegOn;                     /* 0x004B94A0 */
-static long SND_pc_lCdOn;                       /* 0x004B94A4 */
-static long SND_pc_lWavOn;                      /* 0x004B94A8 */
-static long SND_pc_lAdpcmOn;                    /* 0x004B94AC */
-static long SND_pc_lRecordOn;                   /* 0x004B94B0 */
-static long SND_pc_lSupervisaterOn;             /* 0x004B94B4 */
-static long SND_pc_lSoundOnOff;                 /* 0x004A3F18 */
-
-/* 0x00457DE0 */
-typedef struct SND_pc_tdstSndErrorOccurElement
-{
-    SndBool bOccured;
-    SndBool bDontDisplay;
-    SndBool bDONTAskToBeDisplayed;
-} SND_pc_tdstSndErrorOccurElement;
-
-#if defined(_DLL_COMPILATION_MODE)
-#endif
-
-#if defined(_DLL_COMPILATION_MODE)
-void __cdecl SND_pc_fn_vFreeDriverDlls(void)
-{
-    if (SND_pc_hModuleSxd != NULL)
-    {
-        FreeLibrary(SND_pc_hModuleSxd);
-    }
-    if (SND_pc_hModuleCd != NULL)
-    {
-        FreeLibrary(SND_pc_hModuleCd);
-    }
-    if (SND_pc_hModuleMpeg != NULL)
-    {
-        FreeLibrary(SND_pc_hModuleMpeg);
-    }
-    if (SND_pc_hModuleDbg != NULL)
-    {
-        FreeLibrary(SND_pc_hModuleDbg);
-    }
-    if (SND_pc_hModuleAdpcm != NULL)
-    {
-        FreeLibrary(SND_pc_hModuleAdpcm);
-    }
-    if (SND_pc_hModuleRecord != NULL)
-    {
-        FreeLibrary(SND_pc_hModuleRecord);
-    }
-}
-#endif
-
-#if defined(_DLL_COMPILATION_MODE)
 #endif
 void __cdecl SND_pc_fn_vLoadSxdDistances(RollOffParam *p_stRollOff)
 {
@@ -644,3 +594,52 @@ void __cdecl SND_pc_fn_vLoadDriversFromIni(long *plAppInfo)
     }
 #endif
 }
+
+#if defined(_DLL_COMPILATION_MODE)
+void __cdecl SND_pc_fn_vFreeDriverDlls(void)
+{
+    if (SND_pc_hModuleSxd != NULL)
+    {
+        FreeLibrary(SND_pc_hModuleSxd);
+    }
+    if (SND_pc_hModuleCd != NULL)
+    {
+        FreeLibrary(SND_pc_hModuleCd);
+    }
+    if (SND_pc_hModuleMpeg != NULL)
+    {
+        FreeLibrary(SND_pc_hModuleMpeg);
+    }
+    if (SND_pc_hModuleDbg != NULL)
+    {
+        FreeLibrary(SND_pc_hModuleDbg);
+    }
+    if (SND_pc_hModuleAdpcm != NULL)
+    {
+        FreeLibrary(SND_pc_hModuleAdpcm);
+    }
+    if (SND_pc_hModuleRecord != NULL)
+    {
+        FreeLibrary(SND_pc_hModuleRecord);
+    }
+}
+#endif
+
+/* 0x004593C0 */
+SndBool __stdcall SND_fn_bGetOptions(LPCSTR pszSection, LPCSTR pszKey, char *pszValue, DWORD ulSize)
+{
+    FIL_PC_M_ulGetProfileString(pszSection, pszKey, "None", pszValue, ulSize, SND_pc_szCpaIniPath);
+    return strcmp(pszValue, "None") != 0;
+}
+
+/* 0x00459440 */
+void __stdcall SND_fn_vSetOptions(LPCSTR pszSection, LPCSTR pszKey, LPCSTR pszValue)
+{
+    FIL_PC_M_bWriteProfileString(pszSection, pszKey, pszValue, SND_pc_szCpaIniPath);
+}
+
+#if defined(_DLL_COMPILATION_MODE)
+#endif
+
+#if defined(_DLL_COMPILATION_MODE)
+#endif
