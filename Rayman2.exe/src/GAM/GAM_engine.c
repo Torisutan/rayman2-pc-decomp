@@ -43,9 +43,6 @@ char *GAM_PC_g_szHiddenSlot = (char *)GAM_ENG_szHiddenSlot;  /* 0x0049F8C0 */
 
 #include "SND/SND.h"
 
-/* 0x004A71A4 */
-GMT_tdxHandleToGameMaterial GAM_PC_g_hEngineGameMaterial;
-
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"
 #include "IPT/IPT_Str.h"
 
@@ -85,9 +82,3 @@ GMT_tdxHandleToGameMaterial GAM_PC_g_hEngineGameMaterial;
 #include "FON/FonPub.h"
 
 #include "GAM/GamSave.h"
-
-/* 0x00403430 */
-void __cdecl GAM_PC_fn_vCreateEngineGameMaterial(void)
-{
-    GAM_PC_g_hEngineGameMaterial = GMT_fn_hCreateGameMaterial();
-}

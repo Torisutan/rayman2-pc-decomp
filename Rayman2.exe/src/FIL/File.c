@@ -101,183 +101,10 @@ typedef struct
 
 long __cdecl fn_lCheckForFileinAVI(FILE *pFile, const char *szSectionName, const char *szExtension);
 
-/* 0x00493170 */
-FILE * __cdecl fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lOffset)
-{
-    char *pcAt;
-    char *pcDot;
-    FILE *pFile;
-    long  lOffset;
-
-    char szSection[260];
-    char szFilePath[260];
-    char szExtension[8];
-
-    *p_lOffset = 0;
-
-    pcAt = strrchr(szSectionAtPath, '@');
-    if (pcAt == NULL) {
-
-        strcpy(szFilePath, szSectionAtPath);
-        szSection[0] = '\0';
-
-        memcpy(szExtension, FIL_PC_C_szCntExt, 5);
-    } else {
-
-        strcpy(szFilePath, pcAt + 1);
-        memcpy(szSection, szSectionAtPath, (size_t)(pcAt - szSectionAtPath));
-        szSection[pcAt - szSectionAtPath] = '\0';
-
-        pcDot = strrchr(szSection, '.');
-        if (pcDot == NULL) {
-
-            memcpy(szExtension, FIL_PC_C_szCntExt, 5);
-        } else {
-
-            memset(szExtension, 0, 5);
-            strncpy(szExtension, pcDot, 4);
-            *pcDot = '\0';
-        }
-    }
-
-    _strupr(szSection);
-    _strupr(szExtension);
-
-    pFile = s_fopen(szFilePath, FIL_PC_C_szModeRb);
-    if (pFile != NULL) {
-        lOffset = fn_lCheckForFileinAVI(pFile, szSection, szExtension);
-        *p_lOffset = lOffset;
-        if (lOffset == -1) {
-
-            *p_lOffset = 0;
-            rewind(pFile);
-        }
-    }
-    return pFile;
-}
-
-/* 0x00493a40 */
-void __cdecl FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(void       *hConcatFile,
-                                         char       *p_szPath,
-                                         char       *p_szFilename,
-                                         FIL_tdstGF *pGF)
-{
-    struct FIL_tdstFileInConcatFile_ *hStream;
-    FIL_tdstRealGFFileHeader hdr;
-    unsigned char *pBitMap;
-    unsigned long  uPlane, uPixel, k;
-    unsigned char  ucByte, ucRepeatVal, ucRepeatCount;
-
-    /* 0x493a5a */
-    pGF->p_ucBitMap                      = (unsigned char *)0;
-    pGF->p_ucPalette                     = (unsigned char *)0;
-    pGF->stFileHeader.uwNbColorInPalette = 0;
-    pGF->stFileHeader.ulWidth            = 0;
-    pGF->stFileHeader.ulHeight           = 0;
-    pGF->stFileHeader.ucBpp              = 0;
-    pGF->stFileHeader.ucBpcInPalette     = 0;
-    pGF->stFileHeader.ulImageSize        = 0;
-    pGF->stFileHeader.ucFormat           = 0xff;
-
-    hStream = (struct FIL_tdstFileInConcatFile_ *)
-        FIL_fn_hOpenFileInConcatFile(hConcatFile, p_szPath, p_szFilename);
-    if (hStream == NULL)
-        return;
-
-    FIL_fn_lReadFileInConcatFile(&hdr, sizeof(hdr), 1, hStream);
-
-    pGF->stFileHeader.ulWidth     = hdr.ulWidth;
-    pGF->stFileHeader.ulHeight    = hdr.ulHeight;
-    pGF->stFileHeader.ulImageSize = hdr.ulWidth * hdr.ulHeight;
-    pGF->stFileHeader.ucBpp       = hdr.ucBpp;
-    pGF->stFileHeader.ucRLECode   = hdr.ucRLECode;
-    pGF->stFileHeader.ucVersion   = 1;
-
-    if (hdr.ucBpp == 1) {
-        pGF->stFileHeader.uwNbColorInPalette = 0x100;
-        pGF->stFileHeader.ucBpcInPalette     = 4;
-    }
-
-    if (pGF->stFileHeader.lChromakeyIndex == -1) {
-        pGF->stFileHeader.ucRed   = 0;
-        pGF->stFileHeader.ucGreen = 0;
-        pGF->stFileHeader.ucBlue  = 0;
-    }
-
-    pGF->p_ucBitMap = (unsigned char *)TMP_fnp_vMalloc(
-        (unsigned long)hdr.ucBpp *
-        hdr.ulWidth *
-        hdr.ulHeight);
-
-    if (pGF->stFileHeader.uwNbColorInPalette != 0 &&
-        pGF->stFileHeader.ucBpcInPalette     != 0) {
-        pGF->p_ucPalette = (unsigned char *)TMP_fnp_vMalloc(
-            (unsigned long)pGF->stFileHeader.uwNbColorInPalette *
-            (unsigned long)pGF->stFileHeader.ucBpcInPalette);
-        FIL_fn_lReadFileInConcatFile(
-            pGF->p_ucPalette,
-            (long)pGF->stFileHeader.ucBpcInPalette,
-            (long)pGF->stFileHeader.uwNbColorInPalette,
-            hStream);
-    }
-
-    pBitMap = pGF->p_ucBitMap;
-    if (pGF->stFileHeader.ucBpp != 0) {
-        for (uPlane = 0; uPlane < (unsigned long)pGF->stFileHeader.ucBpp; uPlane++) {
-            uPixel = 0;
-            while (uPixel < (unsigned long)pGF->stFileHeader.ulImageSize) {
-                FIL_fn_lReadFileInConcatFile(&ucByte, 1, 1, hStream);
-                if (ucByte == pGF->stFileHeader.ucRLECode) {
-                    FIL_fn_lReadFileInConcatFile(&ucRepeatVal,   1, 1, hStream);
-                    FIL_fn_lReadFileInConcatFile(&ucRepeatCount, 1, 1, hStream);
-                    for (k = 0; k < (unsigned long)ucRepeatCount; k++) {
-                        pBitMap[(uPixel + k) *
-                                (unsigned long)pGF->stFileHeader.ucBpp + uPlane] = ucRepeatVal;
-                    }
-                    uPixel += (unsigned long)ucRepeatCount;
-                } else {
-                    pBitMap[uPixel * (unsigned long)pGF->stFileHeader.ucBpp + uPlane] = ucByte;
-                    uPixel++;
-                }
-            }
-        }
-    }
-
-    FIL_fn_vCloseFileInConcatFile(&hStream);
-}
-
-/* 0x00494040 */
-void __cdecl FIL_vAddMatchToFileNameList(FIL_tdxHandleToFileNameList hFileNameList,
-                                                char *szBase,
-                                                FIL_tdstFindData32 *p_stFindData,
-                                                unsigned long ulAttribMask)
-{
-    FIL_tdxHandleToFileNameListElement p_stElem;
-
-    if ((p_stFindData->attrib & ulAttribMask) == 0)
-        return;
-
-    if (strcmp(p_stFindData->name, ".") == 0 ||
-        strcmp(p_stFindData->name, "..") == 0)
-        return;
-
-    p_stElem = (FIL_tdxHandleToFileNameListElement)TMP_fnp_vMalloc(sizeof(struct FIL_tdstFileNameListElement_));
-
-    if (*szBase == '\0') {
-        p_stElem->szFileName =
-            (char *)TMP_fnp_vMalloc(strlen(p_stFindData->name) + 1);
-        sprintf(p_stElem->szFileName, "%s", p_stFindData->name);
-    } else {
-        p_stElem->szFileName =
-            (char *)TMP_fnp_vMalloc((strlen(szBase) + 1) +
-                                     (strlen(p_stFindData->name) + 1));
-        sprintf(p_stElem->szFileName, "%s\\%s", szBase, p_stFindData->name);
-    }
-
-    LST2_M_DynamicAddTail(&hFileNameList->hFileNameListAnchor, p_stElem);
-}
-
 char FIL_g_aaszPathRegistry[FIL_PATH_BUFFER_COUNT][FIL_PATH_BUFFER_SIZE];
+#include "FIL/FIL_pc.h"
+
+static unsigned char __cdecl FIL_fn_bDestroyFileOrDirectory_impl(char *szPath);
 
 /* 0x00492650 */
 void __cdecl FIL_PC_fn_vSetSoundDir(char *szDirectory)
@@ -327,7 +154,6 @@ char *__cdecl FIL_PC_fn_szGetDirectoryOfVignettes(void)          { return FIL_PA
 /* 0x00492820 */
 void  __cdecl FIL_PC_fn_vSetDirectoryOfOptions(char *szDirectory) { strcpy(FIL_PATH_BUFFER(9), szDirectory); }
 char *__cdecl FIL_PC_fn_szGetDirectoryOfOptions(void)          { return FIL_PATH_BUFFER(9); }
-#include "FIL/FIL_pc.h"
 
 /* 0x00492860 */
 void FIL_PC_fn_vInitTempPath(void)
@@ -351,8 +177,6 @@ void FIL_fn_vFirstInit(void)
         FIL_g_ucFILModuleId = Erm_fn_ucInitErrMsg();
     FIL_PC_g_ucInitMarker = 0xff;
 }
-
-static unsigned char __cdecl FIL_fn_bDestroyFileOrDirectory_impl(char *szPath);
 
 /* 0x004928f0 */
 unsigned char __cdecl FIL_fn_bDestroyFileOrDirectory(char *_szFileName)
@@ -736,6 +560,61 @@ long __cdecl fn_lCheckForFileinAVI(FILE *pFile,
     return -1;
 }
 
+/* 0x00493170 */
+FILE * __cdecl fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lOffset)
+{
+    char *pcAt;
+    char *pcDot;
+    FILE *pFile;
+    long  lOffset;
+
+    char szSection[260];
+    char szFilePath[260];
+    char szExtension[8];
+
+    *p_lOffset = 0;
+
+    pcAt = strrchr(szSectionAtPath, '@');
+    if (pcAt == NULL) {
+
+        strcpy(szFilePath, szSectionAtPath);
+        szSection[0] = '\0';
+
+        memcpy(szExtension, FIL_PC_C_szCntExt, 5);
+    } else {
+
+        strcpy(szFilePath, pcAt + 1);
+        memcpy(szSection, szSectionAtPath, (size_t)(pcAt - szSectionAtPath));
+        szSection[pcAt - szSectionAtPath] = '\0';
+
+        pcDot = strrchr(szSection, '.');
+        if (pcDot == NULL) {
+
+            memcpy(szExtension, FIL_PC_C_szCntExt, 5);
+        } else {
+
+            memset(szExtension, 0, 5);
+            strncpy(szExtension, pcDot, 4);
+            *pcDot = '\0';
+        }
+    }
+
+    _strupr(szSection);
+    _strupr(szExtension);
+
+    pFile = s_fopen(szFilePath, FIL_PC_C_szModeRb);
+    if (pFile != NULL) {
+        lOffset = fn_lCheckForFileinAVI(pFile, szSection, szExtension);
+        *p_lOffset = lOffset;
+        if (lOffset == -1) {
+
+            *p_lOffset = 0;
+            rewind(pFile);
+        }
+    }
+    return pFile;
+}
+
 /* 0x00493300 */
 FIL_tdxHandleToConcatFile __cdecl FIL_fn_vOpenConcatFile(char *p_szFilename)
 {
@@ -1074,6 +953,96 @@ long __cdecl FIL_fn_lReadFileInConcatFile(void *p_vBuffer, long lSize, long lNum
     return lItemsRead;
 }
 
+/* 0x00493a40 */
+void __cdecl FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(void       *hConcatFile,
+                                         char       *p_szPath,
+                                         char       *p_szFilename,
+                                         FIL_tdstGF *pGF)
+{
+    struct FIL_tdstFileInConcatFile_ *hStream;
+    FIL_tdstRealGFFileHeader hdr;
+    unsigned char *pBitMap;
+    unsigned long  uPlane, uPixel, k;
+    unsigned char  ucByte, ucRepeatVal, ucRepeatCount;
+
+    /* 0x493a5a */
+    pGF->p_ucBitMap                      = (unsigned char *)0;
+    pGF->p_ucPalette                     = (unsigned char *)0;
+    pGF->stFileHeader.uwNbColorInPalette = 0;
+    pGF->stFileHeader.ulWidth            = 0;
+    pGF->stFileHeader.ulHeight           = 0;
+    pGF->stFileHeader.ucBpp              = 0;
+    pGF->stFileHeader.ucBpcInPalette     = 0;
+    pGF->stFileHeader.ulImageSize        = 0;
+    pGF->stFileHeader.ucFormat           = 0xff;
+
+    hStream = (struct FIL_tdstFileInConcatFile_ *)
+        FIL_fn_hOpenFileInConcatFile(hConcatFile, p_szPath, p_szFilename);
+    if (hStream == NULL)
+        return;
+
+    FIL_fn_lReadFileInConcatFile(&hdr, sizeof(hdr), 1, hStream);
+
+    pGF->stFileHeader.ulWidth     = hdr.ulWidth;
+    pGF->stFileHeader.ulHeight    = hdr.ulHeight;
+    pGF->stFileHeader.ulImageSize = hdr.ulWidth * hdr.ulHeight;
+    pGF->stFileHeader.ucBpp       = hdr.ucBpp;
+    pGF->stFileHeader.ucRLECode   = hdr.ucRLECode;
+    pGF->stFileHeader.ucVersion   = 1;
+
+    if (hdr.ucBpp == 1) {
+        pGF->stFileHeader.uwNbColorInPalette = 0x100;
+        pGF->stFileHeader.ucBpcInPalette     = 4;
+    }
+
+    if (pGF->stFileHeader.lChromakeyIndex == -1) {
+        pGF->stFileHeader.ucRed   = 0;
+        pGF->stFileHeader.ucGreen = 0;
+        pGF->stFileHeader.ucBlue  = 0;
+    }
+
+    pGF->p_ucBitMap = (unsigned char *)TMP_fnp_vMalloc(
+        (unsigned long)hdr.ucBpp *
+        hdr.ulWidth *
+        hdr.ulHeight);
+
+    if (pGF->stFileHeader.uwNbColorInPalette != 0 &&
+        pGF->stFileHeader.ucBpcInPalette     != 0) {
+        pGF->p_ucPalette = (unsigned char *)TMP_fnp_vMalloc(
+            (unsigned long)pGF->stFileHeader.uwNbColorInPalette *
+            (unsigned long)pGF->stFileHeader.ucBpcInPalette);
+        FIL_fn_lReadFileInConcatFile(
+            pGF->p_ucPalette,
+            (long)pGF->stFileHeader.ucBpcInPalette,
+            (long)pGF->stFileHeader.uwNbColorInPalette,
+            hStream);
+    }
+
+    pBitMap = pGF->p_ucBitMap;
+    if (pGF->stFileHeader.ucBpp != 0) {
+        for (uPlane = 0; uPlane < (unsigned long)pGF->stFileHeader.ucBpp; uPlane++) {
+            uPixel = 0;
+            while (uPixel < (unsigned long)pGF->stFileHeader.ulImageSize) {
+                FIL_fn_lReadFileInConcatFile(&ucByte, 1, 1, hStream);
+                if (ucByte == pGF->stFileHeader.ucRLECode) {
+                    FIL_fn_lReadFileInConcatFile(&ucRepeatVal,   1, 1, hStream);
+                    FIL_fn_lReadFileInConcatFile(&ucRepeatCount, 1, 1, hStream);
+                    for (k = 0; k < (unsigned long)ucRepeatCount; k++) {
+                        pBitMap[(uPixel + k) *
+                                (unsigned long)pGF->stFileHeader.ucBpp + uPlane] = ucRepeatVal;
+                    }
+                    uPixel += (unsigned long)ucRepeatCount;
+                } else {
+                    pBitMap[uPixel * (unsigned long)pGF->stFileHeader.ucBpp + uPlane] = ucByte;
+                    uPixel++;
+                }
+            }
+        }
+    }
+
+    FIL_fn_vCloseFileInConcatFile(&hStream);
+}
+
 /* 0x00493c20 */
 void __cdecl FIL_fn_vInitGlobalHandleToFileInConcatFile(void)
 {
@@ -1183,6 +1152,37 @@ static unsigned char __cdecl FIL_fn_bDestroyFileOrDirectory_impl(char *szPath)
     }
 
     return bResult;
+}
+
+/* 0x00494040 */
+void __cdecl FIL_vAddMatchToFileNameList(FIL_tdxHandleToFileNameList hFileNameList,
+                                                char *szBase,
+                                                FIL_tdstFindData32 *p_stFindData,
+                                                unsigned long ulAttribMask)
+{
+    FIL_tdxHandleToFileNameListElement p_stElem;
+
+    if ((p_stFindData->attrib & ulAttribMask) == 0)
+        return;
+
+    if (strcmp(p_stFindData->name, ".") == 0 ||
+        strcmp(p_stFindData->name, "..") == 0)
+        return;
+
+    p_stElem = (FIL_tdxHandleToFileNameListElement)TMP_fnp_vMalloc(sizeof(struct FIL_tdstFileNameListElement_));
+
+    if (*szBase == '\0') {
+        p_stElem->szFileName =
+            (char *)TMP_fnp_vMalloc(strlen(p_stFindData->name) + 1);
+        sprintf(p_stElem->szFileName, "%s", p_stFindData->name);
+    } else {
+        p_stElem->szFileName =
+            (char *)TMP_fnp_vMalloc((strlen(szBase) + 1) +
+                                     (strlen(p_stFindData->name) + 1));
+        sprintf(p_stElem->szFileName, "%s\\%s", szBase, p_stFindData->name);
+    }
+
+    LST2_M_DynamicAddTail(&hFileNameList->hFileNameListAnchor, p_stElem);
 }
 
 /* 0x004941d0 */

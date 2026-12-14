@@ -133,22 +133,6 @@ static const char GLI_PC_C_szErrBodyCould[]   =
 void          __cdecl GLI_PC_fn_vLoadTexGlobalsTail(void);     /* 0x00423640 */
 void          __cdecl GLI_PC_fn_vLoadTexGlobalsFull(void);     /* 0x004237f0 */
 
-void __cdecl GLI_FatalExitOrSleep(void)
-{
-
-    if (GAM_PC_g_hEngineThread != INVALID_HANDLE_VALUE) {
-        if (GLI_xIsGliInit() != 0) {
-            GLI_vCloseGli();
-        }
-        SND_fn_vReleaseDriverSound();
-        GAM_PC_fn_vPostWindowCmd(1);             /* 0x00401650 */
-        SetEvent(GAM_PC_g_hEngineEventIsDead);
-        Sleep(INFINITE);
-        return;
-    }
-    exit(-2);
-}
-
 void __cdecl GLI_xInitGli(void)
 {
 
@@ -713,65 +697,6 @@ void __cdecl GLI_fn_vSetBrightness(long lValue)
 long __cdecl GLI_fn_lGetBrightness(void)
 {
     return (long)(GLI_g_xBrightness * GLI_K_x100);
-}
-
-/* 0x0042BC20 */
-void __cdecl GLD_fn_vBlitStretched16b(long lWDst, long lHDst, unsigned short *pusBufferDst, long lPitch, long lWSrc, long lHSrc, unsigned short *pusBufferSrc)
-{
-    long            alYMap[0x800];
-    long            alXMap[0x800];
-    long            lSum;
-    long            lCount;
-    long            lQuot;
-    long           *plMap;
-    long           *plRow;
-    long            lRow;
-    long            lCol;
-    long            lBase;
-
-    if (0 < lWDst) {
-        lSum = 0;
-        plMap = alXMap;
-        lCount = lWDst;
-        do {
-            lQuot = lSum / lWDst;
-            lSum += lWSrc;
-            *plMap = lQuot;
-            lCount--;
-            plMap++;
-        } while (lCount != 0);
-    }
-    if (0 < lHDst) {
-        lSum = 0;
-        plMap = alYMap;
-        lCount = lHDst;
-        do {
-            lQuot = lSum / lHDst;
-            lSum += lHSrc;
-            *plMap = lQuot * lWSrc;
-            lCount--;
-            plMap++;
-        } while (lCount != 0);
-
-        plRow = alYMap;
-        lRow = lHDst;
-        do {
-            if (0 < lWDst) {
-                lBase = *plRow;
-                plMap = alXMap;
-                lCol = lWDst;
-                do {
-                    *pusBufferDst = pusBufferSrc[lBase + *plMap];
-                    pusBufferDst++;
-                    plMap++;
-                    lCol--;
-                } while (lCol != 0);
-            }
-            pusBufferDst += lPitch - lWDst;
-            plRow++;
-            lRow--;
-        } while (lRow != 0);
-    }
 }
 
 #define GLI_PC_M_ulPack4444Texel(x) \

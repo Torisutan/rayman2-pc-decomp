@@ -276,6 +276,211 @@ void init_association(void);
 
 static long SND_pc_g_lUnnamedA207C = 3;   /* 0x004A207C */
 
+#define SNDERR_MAX_DISPLAYED_ERROR  E_uwSndEndOfWarningLevel2
+
+SndBool SND_fn_bInitDataLoadSnd(const char *_szFileTitle)
+{
+    return 1;
+}
+#define SND_RT_fn_pvMallocSndEx(id, sz) \
+    SND_fn_pvMallocSndEx((id), (unsigned int)(sz))
+
+/* 0x00403290 */
+void __cdecl SND_PrintUsedStaticMemory(void)
+{
+}
+#define SND_M_g_astTypeObjectSoundInfosDefault (&g_astTypeObjectSoundInfosDefault)
+
+/* 0x00403290 */
+void __cdecl check_micro_fct(void)
+{
+}
+
+long __cdecl SND_pc_fn_lGetTwicePlus25(void);
+SND_tdstBlockEvent* __cdecl SND_fn_pstGetLastEventForObjectTypeSound(long type);
+
+#include "SND/sound3D.h"
+
+#define SND_RT_fn_vSetDopplerFactorSnd SND_fn_vSetDopplerFactorSnd
+
+#if defined(_DLL_COMPILATION_MODE)
+#define SND_M_g_pfnKillEventToObject  (g_pfn_SND_KillEventToObject)
+#endif
+
+#if defined(_DLL_COMPILATION_MODE)
+#define SND_M_g_pfnAddHistoric   (g_pfn_SND_AddHistoric)
+#endif
+
+#define EVT_FANTOME_PTR NULL
+#define SND_RT_fn_rGetRandomSnd SND_fn_rGetRandomSnd
+
+#define SND_C_NO_DETUNING  0
+
+#if defined(_DLL_COMPILATION_MODE)
+#define SND_M_g_pfnAddEventToObject  (g_pfn_SND_AddEventToObject)
+#endif
+#if defined(_DLL_COMPILATION_MODE)
+#define SND_M_g_pfnSetMicroParamSxd  (g_pfn_SND_SetMicroParamSxd)
+#endif
+#if defined(_DLL_COMPILATION_MODE)
+#define SND_M_g_pfnSetPosMicro  (g_pfn_SND_SetPosMicro)
+#endif
+#define SND_RT_fn_get_param_objet2 get_param_objet2
+
+#define SND_RT_fn_vSynchroSnd SND_fn_vSynchroSnd
+
+#if defined(_DLL_COMPILATION_MODE)
+#define SND_M_g_pfnSetPosObject  (g_pfn_SND_SetPosObject)
+#endif
+
+SndReal fn_rRetMicroSoundSndReal0Default(long indice);
+long fn_lRetMicroSoundFILTREDefault(long indice);
+
+#if defined(_DLL_COMPILATION_MODE)
+#define SND_M_g_pfnSetVolumeLine  (g_pfn_SND_SetVolumeLine)
+#endif
+
+#if defined(_DLL_COMPILATION_MODE)
+#define SND_M_g_pfnAddVolumeLine  (g_pfn_SND_AddVolumeLine)
+#endif
+
+#if defined(_DLL_COMPILATION_MODE)
+typedef long (__stdcall *t_SND_PlayDriverFn)(tduRefRes, struct _SoundParam *, long, SND_td_pfn_vSoundCallback, long);
+#define SND_M_g_pfnPlaySxd   (SND_g_pfnPlaySxdDriver)
+#define SND_M_g_pfnPlayMidi  (SND_g_pfnPlayMidiDriver)
+#define SND_M_g_pfnPlayCD    (SND_g_pfnPlayCDDriver)
+
+#endif
+#if defined(_DLL_COMPILATION_MODE)
+
+typedef void (__stdcall *t_SND_Void2Fn)(long, void *);
+typedef void (__stdcall *t_SND_Void3Fn)(long, long, void *);
+typedef void *(__stdcall *t_SND_PtrVoidFn)(void);
+#endif
+
+#if defined(_DLL_COMPILATION_MODE)
+
+#define SND_M_DbgSlotLoad(slot, type, name, fallback)                              \
+    if (hModule != NULL)                                                           \
+    {                                                                              \
+        (slot) = (type)SND_pc_fn_pfnGetDriverProc(hModule, (name));                \
+        if ((slot) == NULL) (slot) = (type)(fallback);                             \
+    }                                                                              \
+    else (slot) = (type)(fallback)
+
+#endif
+
+#if defined(_DLL_COMPILATION_MODE)
+
+#endif
+
+/* 0x00457B00 */
+void __cdecl SND_fn_vUnLoadResTheme(tdstBlockResourceMem *mem)
+{
+    (void)mem;
+}
+
+#if defined(_DLL_COMPILATION_MODE)
+
+typedef SndBool (__stdcall *t_SND_RecTestFormatFn)(void *, int);
+typedef long    (__stdcall *t_SND_RecCreateBufferFn)(void *, void *);
+typedef long    (__stdcall *t_SND_RecPushBufferFn)(long, void *, int);
+typedef unsigned char (__stdcall *t_SND_UcharVoidFn)(void);
+
+typedef long (__stdcall *t_SND_Play7Fn)(long, long, long, long, long, long, long);
+
+typedef long (__stdcall *t_SND_Play4Fn)(long, long, long, long);
+typedef void *(__stdcall *t_SND_PtrPerTypeFn)(long);
+
+#endif
+
+#if defined(_DLL_COMPILATION_MODE)
+#endif
+
+SndReal fn_rRetMicroSoundSndReal0Default(long indice)
+{
+    (void)indice;
+    return 0;
+}
+
+long fn_lRetMicroSoundFILTREDefault(long indice)
+{
+    (void)indice;
+    return 0;
+}
+
+void SND_CALL SND_fn_vDesInitErrorSnd(void)
+{
+}
+
+#if defined(_DLL_COMPILATION_MODE)
+#endif
+
+void __cdecl SND_fn_vDesInitTheme(void)
+{
+}
+
+#if defined(_DLL_COMPILATION_MODE)
+
+void __cdecl SND_pc_fn_vFreeDriverDlls(void);
+#endif
+
+#if defined(_DLL_COMPILATION_MODE)
+#endif
+
+int __cdecl SND_pc_fn_iSetSplitNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume)
+{
+    pRes->ucVolume = ucVolume;
+    return TRUE;
+}
+
+int __cdecl SND_pc_fn_iSetSwitchNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume)
+{
+    pRes->ucVolume = ucVolume;
+    return TRUE;
+}
+
+int __cdecl SND_pc_fn_iSetThemeNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume)
+{
+    pRes->ucVolume = ucVolume;
+    return TRUE;
+}
+
+/* 0x004A3BA8 */
+static unsigned char fn_ucRetObjectSoundREVERBDefault(long indice)
+{
+    (void)indice;
+    return 0;
+}
+
+void __cdecl SND_pc_fn_vSetThreeRealsToOne(long lUnused0, long lUnused1, long *pA, long *pB, long *pC);
+void __cdecl SND_pc_fn_vSetUnitVecX(long lUnused, long *pVec);
+void __cdecl SND_pc_fn_vSetUnitVecY(long lUnused, long *pVec);
+void __cdecl SND_pc_fn_vSetUnitVecZ(long lUnused, long *pVec);
+
+/* 0x004A2480 */
+static tdstAllRetObjectSound g_astTypeObjectSoundInfosDefault =
+{
+    (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0, (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0,
+    (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0, (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0,
+    (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0, (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0,
+    fn_ucRetObjectSoundREVERBDefault,
+    (td_pfn_vRetSoundExtraCoef)SND_pc_fn_vSetThreeRealsToOne,
+    (td_pfn_lRetSoundSwitch)SND_pc_fn_bNop0,
+    (td_pfn_bRetSoundLink)SND_fn_bCanSetOptions,
+    (td_pc_pfn_vRetSoundAxis)SND_pc_fn_vSetUnitVecX, (td_pc_pfn_vRetSoundAxis)SND_pc_fn_vSetUnitVecY,
+    (td_pc_pfn_vRetSoundAxis)SND_pc_fn_vSetUnitVecZ
+};
+
+static SND_pc_tdstAllRetObjectSoundKey SND_pc_g_stRetObjectSoundKeyDefault =   /* 0x004A24B8 */
+{
+    (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0, (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0,
+    (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0, (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0,
+    (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0, (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0,
+    (td_pfn_lRetSoundSwitch)SND_fn_bCanSetOptions,
+    1
+};
+
 long __cdecl SND_pc_fn_lGetTwicePlus25(void)
 {
     return SND_pc_g_lUnnamedA207C * 2 + 0x19;
@@ -317,8 +522,6 @@ void SND_CALL SND_fn_vInitErrorSnd(SND_tdstInitStruct *pInitStruct)
     }
     memset(SND_g_astErrorOccurArray, 0, sizeof(SND_g_astErrorOccurArray));
 }
-
-#define SNDERR_MAX_DISPLAYED_ERROR  E_uwSndEndOfWarningLevel2
 
 /* 0x00451540 */
 void SND_fn_vUpdateLastError(unsigned long ulChannelId, unsigned short uwErrNum,
@@ -433,13 +636,6 @@ SND_tdstBlockEvent* __cdecl SND_fn_pstGetLastEventForObjectTypeSound(long type)
                 return NULL;
 }
 
-SndBool SND_fn_bInitDataLoadSnd(const char *_szFileTitle)
-{
-    return 1;
-}
-#define SND_RT_fn_pvMallocSndEx(id, sz) \
-    SND_fn_pvMallocSndEx((id), (unsigned int)(sz))
-
 void fn_vResetVolumeForObject(long indice,long type)
 {
         ptdstVolumeChanged pVol;
@@ -552,31 +748,6 @@ void GetMicroParam(long id,MicroParam *par)
                                 }
 }
 
-/* 0x00403290 */
-void __cdecl SND_PrintUsedStaticMemory(void)
-{
-}
-#define SND_M_g_astTypeObjectSoundInfosDefault (&g_astTypeObjectSoundInfosDefault)
-
-/* 0x00403290 */
-void __cdecl check_micro_fct(void)
-{
-}
-
-#include "SND/sound3D.h"
-
-#define SND_RT_fn_vSetDopplerFactorSnd SND_fn_vSetDopplerFactorSnd
-
-#if defined(_DLL_COMPILATION_MODE)
-#define SND_M_g_pfnKillEventToObject  (g_pfn_SND_KillEventToObject)
-#endif
-
-#if defined(_DLL_COMPILATION_MODE)
-#define SND_M_g_pfnAddHistoric   (g_pfn_SND_AddHistoric)
-#endif
-
-#define EVT_FANTOME_PTR NULL
-
 /* 0x00451AB0 */
 ASSOCIATION_DESCRIPTION* __cdecl pre_associe_sound(void)
 {
@@ -604,13 +775,6 @@ void __cdecl erase_association(pASSOCIATION_DESCRIPTION asso)
         SNDLST2_M_DynamicIsolate(asso);
         SND_RT_fn_vFreeSndEx(E_ucSndBlockMain,asso);
 }
-#define SND_RT_fn_rGetRandomSnd SND_fn_rGetRandomSnd
-
-#define SND_C_NO_DETUNING  0
-
-#if defined(_DLL_COMPILATION_MODE)
-#define SND_M_g_pfnAddEventToObject  (g_pfn_SND_AddEventToObject)
-#endif
 
 void __cdecl associe_sound(pASSOCIATION_DESCRIPTION asso, long lPcExtra,
                            long indice, long type, long prio, long voice,
@@ -801,19 +965,6 @@ SndVector __cdecl SND_pc_fn_stAddAxisCombinationToBase(SndVector stBase, SndVect
     stBase.z += rZ;
     return stBase;
 }
-#if defined(_DLL_COMPILATION_MODE)
-#define SND_M_g_pfnSetMicroParamSxd  (g_pfn_SND_SetMicroParamSxd)
-#endif
-#if defined(_DLL_COMPILATION_MODE)
-#define SND_M_g_pfnSetPosMicro  (g_pfn_SND_SetPosMicro)
-#endif
-#define SND_RT_fn_get_param_objet2 get_param_objet2
-
-#define SND_RT_fn_vSynchroSnd SND_fn_vSynchroSnd
-
-#if defined(_DLL_COMPILATION_MODE)
-#define SND_M_g_pfnSetPosObject  (g_pfn_SND_SetPosObject)
-#endif
 
 void __cdecl fill_pre_filled_param(long key,long indice,long type,SoundParam* pstPreFilledParam)
 {
@@ -1106,9 +1257,6 @@ static long fn_rRetMicroSoundSndReal1Default(long indice)
     return C_SNDREAL_1;
 }
 
-SndReal fn_rRetMicroSoundSndReal0Default(long indice);
-long fn_lRetMicroSoundFILTREDefault(long indice);
-
 void init_micro_fct(void)
 {
         SNDLST2_M_DynamicInitAnchor(&micros_sound.pList);
@@ -1183,6 +1331,33 @@ int SND_fn_iInitSound(SND_tdstInitStruct *pInitStruct)
     g_bInitDoneSound = 1;
 
     return iRet;
+}
+
+void __cdecl SND_fn_vDestroyAllMicroSound(void);
+
+void __cdecl SND_fn_vDesInitSound(void)
+{
+#if defined(_DLL_COMPILATION_MODE) || defined(SUPERVISATER)
+    SND_fn_vKillSupervisater();
+#endif
+    if (g_bInitDoneSound != 0)
+    {
+        g_bInitDoneSound = 0;
+        SND_fn_vDestroyAllMicroSound();
+        SND_RT_fn_vEnterCriticalSectionThreadSnd();
+        SND_RT_fn_vMouchardThreadsnd(SND_C_szSound3DSrcFile, 0x639);
+        stop_son_all();
+        SND_pc_fn_vFreeObjectTypeTable();
+        SND_pc_fn_vFreeVolumeLines();
+        SND_fn_vDesInitBankSnd();
+        SND_fn_vDesInitSnd();
+        SND_fn_vDesInitThreadSnd();
+        SND_fn_vDesInitMallocSnd();
+        SND_PrintUsedStaticMemory();
+#if defined(_DLL_COMPILATION_MODE)
+        SND_pc_fn_vFreeDriverDlls();
+#endif
+    }
 }
 
 void SND_fn_vSetDopplerFactorSound(SndReal factor)
@@ -1553,14 +1728,6 @@ void __cdecl SND_fn_vSetRetMicroSound(tdstAllRetMicroSound *ptrfct)
     SND_RT_fn_vQuitCriticalSectionThreadSnd();
 }
 
-#if defined(_DLL_COMPILATION_MODE)
-#define SND_M_g_pfnSetVolumeLine  (g_pfn_SND_SetVolumeLine)
-#endif
-
-#if defined(_DLL_COMPILATION_MODE)
-#define SND_M_g_pfnAddVolumeLine  (g_pfn_SND_AddVolumeLine)
-#endif
-
 /* 0x00453370 */
 long SND_fn_lAddVolumeLineSound(void)
 {
@@ -1810,165 +1977,8 @@ void __cdecl SND_fn_vChangeVolumeSound(long indice, long type, long lNewVolume)
     SND_RT_fn_vQuitCriticalSectionThreadSnd();
 }
 
-#if defined(_DLL_COMPILATION_MODE)
-typedef long (__stdcall *t_SND_PlayDriverFn)(tduRefRes, struct _SoundParam *, long, SND_td_pfn_vSoundCallback, long);
-#define SND_M_g_pfnPlaySxd   (SND_g_pfnPlaySxdDriver)
-#define SND_M_g_pfnPlayMidi  (SND_g_pfnPlayMidiDriver)
-#define SND_M_g_pfnPlayCD    (SND_g_pfnPlayCDDriver)
-
-#endif
-#if defined(_DLL_COMPILATION_MODE)
-
-typedef void (__stdcall *t_SND_Void2Fn)(long, void *);
-typedef void (__stdcall *t_SND_Void3Fn)(long, long, void *);
-typedef void *(__stdcall *t_SND_PtrVoidFn)(void);
-#endif
-
-#if defined(_DLL_COMPILATION_MODE)
-
-#define SND_M_DbgSlotLoad(slot, type, name, fallback)                              \
-    if (hModule != NULL)                                                           \
-    {                                                                              \
-        (slot) = (type)SND_pc_fn_pfnGetDriverProc(hModule, (name));                \
-        if ((slot) == NULL) (slot) = (type)(fallback);                             \
-    }                                                                              \
-    else (slot) = (type)(fallback)
-
-#endif
-
-#if defined(_DLL_COMPILATION_MODE)
-
-#endif
-
-/* 0x00457B00 */
-void __cdecl SND_fn_vUnLoadResTheme(tdstBlockResourceMem *mem)
-{
-    (void)mem;
-}
-
-#if defined(_DLL_COMPILATION_MODE)
-
-typedef SndBool (__stdcall *t_SND_RecTestFormatFn)(void *, int);
-typedef long    (__stdcall *t_SND_RecCreateBufferFn)(void *, void *);
-typedef long    (__stdcall *t_SND_RecPushBufferFn)(long, void *, int);
-typedef unsigned char (__stdcall *t_SND_UcharVoidFn)(void);
-
-typedef long (__stdcall *t_SND_Play7Fn)(long, long, long, long, long, long, long);
-
-typedef long (__stdcall *t_SND_Play4Fn)(long, long, long, long);
-typedef void *(__stdcall *t_SND_PtrPerTypeFn)(long);
-
-#endif
-
-#if defined(_DLL_COMPILATION_MODE)
-#endif
-
-SndReal fn_rRetMicroSoundSndReal0Default(long indice)
-{
-    (void)indice;
-    return 0;
-}
-
-long fn_lRetMicroSoundFILTREDefault(long indice)
-{
-    (void)indice;
-    return 0;
-}
-
-void SND_CALL SND_fn_vDesInitErrorSnd(void)
-{
-}
-
-#if defined(_DLL_COMPILATION_MODE)
-#endif
-
-void __cdecl SND_fn_vDesInitTheme(void)
-{
-}
-
-#if defined(_DLL_COMPILATION_MODE)
-
-void __cdecl SND_pc_fn_vFreeDriverDlls(void);
-#endif
-
-#if defined(_DLL_COMPILATION_MODE)
-#endif
-
-int __cdecl SND_pc_fn_iSetSplitNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume)
-{
-    pRes->ucVolume = ucVolume;
-    return TRUE;
-}
-
-int __cdecl SND_pc_fn_iSetSwitchNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume)
-{
-    pRes->ucVolume = ucVolume;
-    return TRUE;
-}
-
-int __cdecl SND_pc_fn_iSetThemeNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume)
-{
-    pRes->ucVolume = ucVolume;
-    return TRUE;
-}
-
-void __cdecl SND_fn_vDesInitSound(void)
-{
-#if defined(_DLL_COMPILATION_MODE) || defined(SUPERVISATER)
-    SND_fn_vKillSupervisater();
-#endif
-    if (g_bInitDoneSound != 0)
-    {
-        g_bInitDoneSound = 0;
-        SND_fn_vDestroyAllMicroSound();
-        SND_RT_fn_vEnterCriticalSectionThreadSnd();
-        SND_RT_fn_vMouchardThreadsnd(SND_C_szSound3DSrcFile, 0x639);
-        stop_son_all();
-        SND_pc_fn_vFreeObjectTypeTable();
-        SND_pc_fn_vFreeVolumeLines();
-        SND_fn_vDesInitBankSnd();
-        SND_fn_vDesInitSnd();
-        SND_fn_vDesInitThreadSnd();
-        SND_fn_vDesInitMallocSnd();
-        SND_PrintUsedStaticMemory();
-#if defined(_DLL_COMPILATION_MODE)
-        SND_pc_fn_vFreeDriverDlls();
-#endif
-    }
-}
-
 int __cdecl SND_pc_fn_iSetSequenceNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume)
 {
     pRes->ucVolume = ucVolume;
     return TRUE;
 }
-
-/* 0x004A3BA8 */
-static unsigned char fn_ucRetObjectSoundREVERBDefault(long indice)
-{
-    (void)indice;
-    return 0;
-}
-
-/* 0x004A2480 */
-static tdstAllRetObjectSound g_astTypeObjectSoundInfosDefault =
-{
-    (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0, (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0,
-    (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0, (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0,
-    (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0, (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0,
-    fn_ucRetObjectSoundREVERBDefault,
-    (td_pfn_vRetSoundExtraCoef)SND_pc_fn_vSetThreeRealsToOne,
-    (td_pfn_lRetSoundSwitch)SND_pc_fn_bNop0,
-    (td_pfn_bRetSoundLink)SND_fn_bCanSetOptions,
-    (td_pc_pfn_vRetSoundAxis)SND_pc_fn_vSetUnitVecX, (td_pc_pfn_vRetSoundAxis)SND_pc_fn_vSetUnitVecY,
-    (td_pc_pfn_vRetSoundAxis)SND_pc_fn_vSetUnitVecZ
-};
-
-static SND_pc_tdstAllRetObjectSoundKey SND_pc_g_stRetObjectSoundKeyDefault =   /* 0x004A24B8 */
-{
-    (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0, (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0,
-    (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0, (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0,
-    (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0, (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0,
-    (td_pfn_lRetSoundSwitch)SND_fn_bCanSetOptions,
-    1
-};

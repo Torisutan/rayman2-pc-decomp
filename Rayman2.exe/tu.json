@@ -258,7 +258,12 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/GAM/GAM_engine.c",
+   "src": "src/GAM/EngGMat.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
+   "src": "src/GEO/GeoBdVol.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },
@@ -393,6 +398,13 @@
    "toolchain": "vc5sp3"
   },
   {
+   "src": "src/GLI/PixFmt.c",
+   "flags": [
+    "G6"
+   ],
+   "toolchain": "vc5sp3"
+  },
+  {
    "src": "src/GLI/MatrixStack.c",
    "flags": [],
    "toolchain": "vc5sp3"
@@ -413,13 +425,6 @@
   },
   {
    "src": "src/GLI/texture_mipmap.c",
-   "flags": [
-    "G6"
-   ],
-   "toolchain": "vc5sp3"
-  },
-  {
-   "src": "src/GLI/texture_lifecycle.c",
    "flags": [
     "G6"
    ],
@@ -1087,6 +1092,11 @@
    "toolchain": "vc5sp3"
   },
   {
+   "src": "src/RAY/RAY_Light.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
    "src": "src/SND/sndmem.c",
    "flags": [
     "MD"
@@ -1140,6 +1150,11 @@
   },
   {
    "src": "src/FON/FON_globals.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
+   "src": "src/GAM/GAM_engine.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },

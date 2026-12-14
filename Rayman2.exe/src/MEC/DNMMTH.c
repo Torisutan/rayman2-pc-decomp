@@ -26,6 +26,34 @@ extern DNM_tdstMecObstacle *g_a_stObstacle;
 #include "MEC/DNMRepor.h"
 #include "MEC/dnmdynam.h"
 
+void __cdecl MTH_fn_vVectorPlaneProjection (MTH3D_tdstVector *_p_stResult, MTH3D_tdstVector *_p_stSource, MTH3D_tdstVector *_p_stPlaneNorm, MTH3D_tdstVector *_p_stProjDirection)
+{
+	MTH3D_tdstVector a_stVector[1];
+	MTH3D_tdstVector *p_stTmp = a_stVector;
+
+	MTH_tdxReal xAlpha;
+	MTH_tdxReal xDotProduct;
+
+	if (_p_stProjDirection != _p_stPlaneNorm)
+		xDotProduct = MTH3D_M_xDotProductVector(_p_stProjDirection, _p_stPlaneNorm);
+	else
+		xDotProduct = MTH_C_ONE;
+
+	if (MTH_M_bDifferentZero(xDotProduct))
+	{
+		xAlpha = MTH_M_xNeg(MTH3D_M_xDotProductVector(_p_stSource, _p_stPlaneNorm));
+
+		xAlpha = MTH_M_xDiv(xAlpha, xDotProduct);
+
+		MTH3D_M_vMulScalarVector(p_stTmp, xAlpha, _p_stProjDirection);
+
+		if (_p_stResult != _p_stSource)
+			MTH3D_M_vCopyVector(_p_stResult, _p_stSource);
+
+		MTH3D_M_vAddVector(_p_stResult, _p_stResult, p_stTmp);
+	}
+}
+
 MTH_tdstRotation * __cdecl MTH_p_stRotationComputeRotationWith2Vectors (MTH_tdstRotation *_p_stResult, MTH3D_tdstVector *_p_stSrcUnitVector, MTH3D_tdstVector *_p_stImaUnitVector)
 {
 	MTH3D_tdstVector *p_stAxis;
@@ -88,32 +116,4 @@ MTH3D_tdstVector * __cdecl MTH_p_stRotationMulVector (MTH_tdstRotation *_p_stRot
 	MTH3D_M_vAddVector(_p_stResult, _p_stResult, &stTmp0);
 
 	return _p_stResult;
-}
-
-void __cdecl MTH_fn_vVectorPlaneProjection (MTH3D_tdstVector *_p_stResult, MTH3D_tdstVector *_p_stSource, MTH3D_tdstVector *_p_stPlaneNorm, MTH3D_tdstVector *_p_stProjDirection)
-{
-	MTH3D_tdstVector a_stVector[1];
-	MTH3D_tdstVector *p_stTmp = a_stVector;
-
-	MTH_tdxReal xAlpha;
-	MTH_tdxReal xDotProduct;
-
-	if (_p_stProjDirection != _p_stPlaneNorm)
-		xDotProduct = MTH3D_M_xDotProductVector(_p_stProjDirection, _p_stPlaneNorm);
-	else
-		xDotProduct = MTH_C_ONE;
-
-	if (MTH_M_bDifferentZero(xDotProduct))
-	{
-		xAlpha = MTH_M_xNeg(MTH3D_M_xDotProductVector(_p_stSource, _p_stPlaneNorm));
-
-		xAlpha = MTH_M_xDiv(xAlpha, xDotProduct);
-
-		MTH3D_M_vMulScalarVector(p_stTmp, xAlpha, _p_stProjDirection);
-
-		if (_p_stResult != _p_stSource)
-			MTH3D_M_vCopyVector(_p_stResult, _p_stSource);
-
-		MTH3D_M_vAddVector(_p_stResult, _p_stResult, p_stTmp);
-	}
 }

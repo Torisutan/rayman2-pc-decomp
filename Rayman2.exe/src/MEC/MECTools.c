@@ -358,6 +358,23 @@ void __cdecl MEC_fn_vTranslateMatrixOn (DNM_tdstDynamics *p_stDynamic, MTH3D_tds
 	MTH3D_M_vSubVector ( p_stPreviousVector, p_stPreviousVector, p_stMatrixTranslation );
 }
 
+/* 0x00445F90 */
+void __cdecl MEC_fn_vUpdateMatrix(DNM_tdstDynamics *p_stDynamic,
+                                  POS_tdxHandleToPosition _hMatrix)
+{
+    MTH3D_tdstVector stI, stJ, stK;
+
+    MTH3D_M_vSetVectorElements(&stI, DNM_M_p_stDynamicsGetScaleX(p_stDynamic),
+                                      MTH_C_ZERO, MTH_C_ZERO);
+    MTH3D_M_vSetVectorElements(&stJ, MTH_C_ZERO,
+                                      DNM_M_p_stDynamicsGetScaleY(p_stDynamic),
+                                      MTH_C_ZERO);
+    MTH3D_M_vSetVectorElements(&stK, MTH_C_ZERO, MTH_C_ZERO,
+                                      DNM_M_p_stDynamicsGetScaleZ(p_stDynamic));
+
+    POS_fn_vSetScaleMatrix(_hMatrix, &stI, &stJ, &stK);
+}
+
 void __cdecl MEC_fn_vAdjustScaleVector (DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stVector)
 {
 	MTH3D_M_vSetXofVector ( p_stVector, MTH_M_xMul(MTH3D_M_xGetXofVector (p_stVector),DNM_M_p_stDynamicsGetScaleX(p_stDynamic)) );

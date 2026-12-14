@@ -65,9 +65,9 @@
 {
 "addr": "0x004011C0",
 "name": "GLI_FatalExitOrSleep",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GAM/pc_winmain.c",
 "len": 71,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00401210",
@@ -2062,7 +2062,7 @@
 "name": "fn_bThisTypeFromOneVsThisTypeFromTwo",
 "src": "src/GAM/ZdxStuff.c",
 "len": 549,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040D7A0",
@@ -3096,9 +3096,9 @@
 {
 "addr": "0x00413800",
 "name": "GAM_PC_fn_vRewindEngineClock",
-"src": "src/GAM/Basic.c",
+"src": "src/GAM/Input.c",
 "len": 83,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00413860",
@@ -5343,42 +5343,42 @@
 {
 "addr": "0x0041B4E0",
 "name": "GAM_PC_fn_vCreateEngineGameMaterial",
-"src": "src/GAM/GAM_engine.c",
+"src": "src/GAM/EngGMat.c",
 "len": 11,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0041B4F0",
 "name": "GEO_fn_vAddObjectToBox",
-"src": "src/GEO/Culling.c",
+"src": "src/GEO/GeoBdVol.c",
 "len": 700,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0041B7C0",
 "name": "GEO_xMergeSpheres",
-"src": "src/GEO/Culling.c",
+"src": "src/GEO/GeoBdVol.c",
 "len": 289,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0041B8F0",
 "name": "GEO_xGrowSphereWithPoint",
-"src": "src/GEO/Culling.c",
+"src": "src/GEO/GeoBdVol.c",
 "len": 229,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0041B9E0",
 "name": "GEO_xComputeSpriteRadius",
-"src": "src/GEO/Culling.c",
+"src": "src/GEO/GeoBdVol.c",
 "len": 65,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0041BA30",
 "name": "GEO_xComputeObjectSphereBox",
-"src": "src/GEO/Culling.c",
+"src": "src/GEO/GeoBdVol.c",
 "len": 387,
 "verdict": "MISMATCH"
 },
@@ -7003,7 +7003,7 @@
 "addr": "0x00425240",
 "name": "GLI_PC_fn_vColorKeyNeighborhoodPassB",
 "src": "src/GLI/Texture.c",
-"len": 665,
+"len": 679,
 "verdict": "MISMATCH"
 },
 {
@@ -7655,7 +7655,7 @@
 "name": "GLI_PC_fn_vDrawSpriteQuadsOfElement",
 "src": "src/GLI/Object.c",
 "len": 70,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0042AA30",
@@ -7744,98 +7744,98 @@
 {
 "addr": "0x0042B320",
 "name": "GLD_PC_fn_vUnpackScanline16ToFloat",
-"src": "src/GLI/DevVpt.c",
+"src": "src/GLI/PixFmt.c",
 "len": 268,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042B430",
 "name": "GLD_PC_fn_vWriteScanlineRgb24",
-"src": "src/GLI/DevVpt.c",
+"src": "src/GLI/PixFmt.c",
 "len": 68,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042B480",
 "name": "GLI_PC_fn_vBlendScanlineRGB",
-"src": "src/GLI/DevVpt.c",
-"len": 548,
+"src": "src/GLI/PixFmt.c",
+"len": 546,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042B6B0",
 "name": "GLD_vSetDefinedPixelFormat",
-"src": "src/GLI/cluster3_texture_table.c",
+"src": "src/GLI/PixFmt.c",
 "len": 30,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042B6D0",
 "name": "GLD_vCopyPixelFormat",
-"src": "src/GLI/cluster3_texture_table.c",
+"src": "src/GLI/PixFmt.c",
 "len": 20,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042B6F0",
 "name": "GLD_fn_p_stGetDefinedPixelFormat",
-"src": "src/GLI/cluster3_texture_table.c",
+"src": "src/GLI/PixFmt.c",
 "len": 27,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042B710",
 "name": "GLD_fn_lAddDefinedPixelFormat",
-"src": "src/GLI/cluster3_texture_table.c",
+"src": "src/GLI/PixFmt.c",
 "len": 61,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042B750",
 "name": "GLD_bGetPixelFormatOfDevice",
-"src": "src/GLI/cluster3_texture_table.c",
+"src": "src/GLI/PixFmt.c",
 "len": 45,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042B780",
 "name": "GLD_vBitmapConvert16bPixelFormat",
-"src": "src/GLI/cluster3_texture_table.c",
+"src": "src/GLI/PixFmt.c",
 "len": 265,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042B890",
 "name": "GLD_vYInvertBitmap24b",
-"src": "src/GLI/cluster3_texture_table.c",
+"src": "src/GLI/PixFmt.c",
 "len": 159,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042B930",
 "name": "GLD_vBitmapConvert24bTo16bPixelFormat",
-"src": "src/GLI/cluster3_texture_table.c",
+"src": "src/GLI/PixFmt.c",
 "len": 114,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042B9B0",
 "name": "GLD_vBitmapConvert24bTo16bPixelFormatAndFiltre",
-"src": "src/GLI/cluster3_texture_table.c",
+"src": "src/GLI/PixFmt.c",
 "len": 599,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042BC20",
 "name": "GLD_fn_vBlitStretched16b",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/PixFmt.c",
 "len": 227,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042BD20",
 "name": "GLD_vGetFrontBufferIn24BitsAA",
-"src": "src/GLI/DevVpt.c",
+"src": "src/GLI/PixFmt.c",
 "len": 1169,
 "verdict": "MISMATCH"
 },
@@ -7851,7 +7851,7 @@
 "name": "GLI_PC_ulVerifyTextureIsReallyAlpha",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 42,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042C280",
@@ -7907,7 +7907,7 @@
 "name": "GLI_PC_fn_vTrackMaxTextureBytes",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 87,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042C780",
@@ -8010,7 +8010,7 @@
 {
 "addr": "0x0042D270",
 "name": "GLI_PC_fn_lReduceTexturesToVramBudget",
-"src": "src/GLI/texture_lifecycle.c",
+"src": "src/GLI/texture_mipmap.c",
 "len": 700,
 "verdict": "MISMATCH"
 },
@@ -8915,7 +8915,7 @@
 "name": "CAM_lHaveITakeSThgIntoTheMug",
 "src": "src/MEC/DNMCame.c",
 "len": 397,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00434520",
@@ -8950,7 +8950,7 @@
 "name": "CAM_fn_vComputeCameraSystemAxis",
 "src": "src/MEC/DNMCame.c",
 "len": 741,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00435930",
@@ -9158,7 +9158,7 @@
 {
 "addr": "0x00436E40",
 "name": "MEC_fn_vUpdateMatrix",
-"src": "src/MEC/DNMCame.c",
+"src": "src/MEC/MECTools.c",
 "len": 108,
 "verdict": "EXACT"
 },
@@ -9174,7 +9174,7 @@
 "name": "MEC_fn_vAdjustSpeed",
 "src": "src/MEC/MECTools.c",
 "len": 352,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00437040",
@@ -9223,7 +9223,7 @@
 "name": "MEC_fn_vDeleteBaseBackFace",
 "src": "src/MEC/MECTools.c",
 "len": 598,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00437780",
@@ -9237,7 +9237,7 @@
 "name": "MEC_fn_vDeleteHangingObstacle",
 "src": "src/MEC/MECTools.c",
 "len": 373,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00437970",
@@ -15949,7 +15949,7 @@
 "addr": "0x0045F030",
 "name": "GLI_BlendPixelIntoUiSurface",
 "src": "src/GLI/Texture.c",
-"len": 891,
+"len": 871,
 "verdict": "MISMATCH"
 },
 {
@@ -15963,7 +15963,7 @@
 "addr": "0x0045F530",
 "name": "GLI_FillProgressBarSpan",
 "src": "src/GLI/Texture.c",
-"len": 553,
+"len": 551,
 "verdict": "MISMATCH"
 },
 {
@@ -18519,14 +18519,14 @@
 "name": "fn_lAddColor",
 "src": "src/AI/Function.c",
 "len": 200,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0047D6A0",
 "name": "fn_p_st_SPO_GetDrawFlag",
 "src": "src/AI/Function.c",
 "len": 106,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0047D710",
@@ -20843,7 +20843,7 @@
 "name": "fn_p_stBooleanCondition",
 "src": "src/AI/Cond.c",
 "len": 320,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00489C80",
@@ -22109,7 +22109,7 @@
 "addr": "0x00493170",
 "name": "fn_p_stExtendedFopenForCNTinAVI",
 "src": "src/FIL/File.c",
-"len": 372,
+"len": 373,
 "verdict": "MISMATCH"
 },
 {
@@ -22158,7 +22158,7 @@
 "addr": "0x00493A40",
 "name": "FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture",
 "src": "src/FIL/File.c",
-"len": 477,
+"len": 482,
 "verdict": "MISMATCH"
 },
 {
@@ -22703,21 +22703,21 @@
 {
 "addr": "0x00497260",
 "name": "RAY_vComputeAllIPOInSector",
-"src": "src/AI/Procedur.c",
+"src": "src/RAY/RAY_Light.c",
 "len": 304,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x004973A0",
 "name": "RAY_vComputeAllSectorRec",
-"src": "src/AI/Procedur.c",
+"src": "src/RAY/RAY_Light.c",
 "len": 150,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00497440",
 "name": "RAY_vComputeAllSector",
-"src": "src/AI/Procedur.c",
+"src": "src/RAY/RAY_Light.c",
 "len": 38,
 "verdict": "EXACT"
 },

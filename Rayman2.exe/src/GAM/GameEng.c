@@ -29,49 +29,6 @@
 
 void fn_vRecurseDestructChildLink(HIE_tdstSuperObject *_hSuperObjRoot);
 
-void fn_vInsertActorInDynamicHierarchy(HIE_tdstSuperObject *_hCharacter, ACP_tdxBool _bNewInsert)
-{
-    struct tdstEngineObject_ *p_stObject;
-    p_stObject = (struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(_hCharacter);
-
-    if (M_ObjectIsActivable(p_stObject)
-        &&
-        (
-          (_bNewInsert
-            &&
-            (
-              !fn_bf1StandardGameGetIsDesactivateAtAll(p_stObject->h_StandardGame)
-              ||
-              (fn_eStandardGameGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) < OI_WhenPlayerIsDead)
-            )
-          )
-          ||
-          (
-            !fn_bf1StandardGameGetIsDesactivateAtAll(p_stObject->h_StandardGame)
-          )
-        )
-      )
-    {
-        if (HIE_fn_hGetSuperObjectFather(_hCharacter) == gp_stInactiveDynamicWorld)
-        {
-            if (fn_ucStandardGameGetPlatFormType(M_GetMSHandle(_hCharacter, StandardGame)) != 0)
-            {
-                HIE_fn_vSuperObjectAddHead(gp_stDynamicWorld, _hCharacter);
-            }
-            else
-            {
-                HIE_fn_vSuperObjectAddTail(gp_stDynamicWorld, _hCharacter);
-            }
-            M_ActivateObject(p_stObject);
-            if (_bNewInsert)
-            {
-                MS_tdxHandleToStandardGame hStdGame = M_GetMSHandle(_hCharacter, StandardGame);
-                fn_vStandardGameSetCustomBits(hStdGame, fn_ulStandardGameGetCustomBits(hStdGame) | GAM_C_CustBitOutOfVisibility);
-            }
-        }
-    }
-}
-
 void fn_vClearDynamicHierarchy(HIE_tdstSuperObject *_hSOCurrentSector);
 
 void fn_vDesinitInactivePerso();
@@ -93,6 +50,66 @@ void fn_vDesinitInactivePerso();
 
 #include "DNM/DNM_types.h"
 #include "GAM/Actions/cineinfo.h"
+
+/* 0x00412DF0 */
+typedef int GameEng_fn_vTreatCameraHierarchy_knob0, GameEng_fn_vTreatCameraHierarchy_knob1,
+	GameEng_fn_vTreatCameraHierarchy_knob2, GameEng_fn_vTreatCameraHierarchy_knob3;
+
+typedef int GameEng_fn_vTreatCameraHierarchy_knob0, GameEng_fn_vTreatCameraHierarchy_knob1,
+	GameEng_fn_vTreatCameraHierarchy_knob2, GameEng_fn_vTreatCameraHierarchy_knob3,
+	GameEng_fn_vTreatCameraHierarchy_knob4;
+
+typedef int GameEng_fn_vTreatCameraHierarchy_knob0, GameEng_fn_vTreatCameraHierarchy_knob1,
+	GameEng_fn_vTreatCameraHierarchy_knob2, GameEng_fn_vTreatCameraHierarchy_knob3,
+	GameEng_fn_vTreatCameraHierarchy_knob4, GameEng_fn_vTreatCameraHierarchy_knob5,
+	GameEng_fn_vTreatCameraHierarchy_knob6, GameEng_fn_vTreatCameraHierarchy_knob7;
+
+typedef int GameEng_fn_vTreatDynamicHierarchy_knob0, GameEng_fn_vTreatDynamicHierarchy_knob1,
+	GameEng_fn_vTreatDynamicHierarchy_knob2, GameEng_fn_vTreatDynamicHierarchy_knob3,
+	GameEng_fn_vTreatDynamicHierarchy_knob4;
+
+typedef int GameEng_fn_vTreatDynamicHierarchy_knob0, GameEng_fn_vTreatDynamicHierarchy_knob1,
+	GameEng_fn_vTreatDynamicHierarchy_knob2, GameEng_fn_vTreatDynamicHierarchy_knob3,
+	GameEng_fn_vTreatDynamicHierarchy_knob4, GameEng_fn_vTreatDynamicHierarchy_knob5,
+	GameEng_fn_vTreatDynamicHierarchy_knob6, GameEng_fn_vTreatDynamicHierarchy_knob7,
+	GameEng_fn_vTreatDynamicHierarchy_knob8, GameEng_fn_vTreatDynamicHierarchy_knob9,
+	GameEng_fn_vTreatDynamicHierarchy_knob10, GameEng_fn_vTreatDynamicHierarchy_knob11;
+
+typedef int GameEng_fn_vTreatDynamicHierarchyOfPlatForms_knob0, GameEng_fn_vTreatDynamicHierarchyOfPlatForms_knob1;
+
+#define GAM_g_hDevice3D             (g_stEngineStructure.hGLDDevice)             /* 0x500454 */
+#define GAM_g_hViewport3D           (g_stEngineStructure.hGLDViewport)           /* 0x500456 */
+#define GAM_g_hGLDFixViewport       (g_stEngineStructure.hGLDFixViewport)        /* 0x5004D0 */
+#define GAM_g_hDrawSemaphore        (g_stEngineStructure.hDrawSem)               /* 0x5004CC */
+/* 0x0049F81C */
+static const unsigned char gc_EraseBackground = 1;
+#define GAM_g_ucMirrorDisplayMode   GAM_g_bInGameMenu   /* 0x004B9BC8 */
+
+__declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void *hHandle, unsigned long dwMilliseconds);
+
+#define GAM_PC_M_ulWaitDrawSemaphore(hSemaphore)   WaitForSingleObject((hSemaphore), 0xFFFFFFFF)
+#define GAM_PC_M_bReleaseDrawSemaphore(hSemaphore) ReleaseSemaphore((hSemaphore), 1, 0)
+
+#include "SHW/ShwFunct.h"
+
+#include "GAM/GAM_pc.h"
+
+#include "GLI/Object.h"
+
+#include "GAM/ErrGame.h"
+
+__declspec(dllimport) int __stdcall ReleaseSemaphore(void *hSemaphore, long lReleaseCount, long *lpPreviousCount);
+
+#define GAM_M_GetEngineObjectOfActor(p_stSuperObject) \
+    ((((p_stSuperObject)->ulTypeOfLinkedObject) != HIE_C_ulActor) ? NULL : \
+     ((struct tdstEngineObject_ *)(HIE_fn_hGetSuperObjectObject(p_stSuperObject))))
+
+void fn_vDisplayFix(void);
+
+extern void GAM_knob0(void), GAM_knob1(void), GAM_knob2(void), GAM_knob3(void), GAM_knob4(void),
+	GAM_knob5(void);
+
+extern void GameEng_knob0(void), GameEng_knob1(void);
 
 void __cdecl fn_vTreatCharactersInSector(HIE_tdstSuperObject *hCharacter)
 {
@@ -198,30 +215,6 @@ void __cdecl fn_vTreatCharactersInSector(HIE_tdstSuperObject *hCharacter)
         }
     }
 }
-
-/* 0x00412DF0 */
-typedef int GameEng_fn_vTreatCameraHierarchy_knob0, GameEng_fn_vTreatCameraHierarchy_knob1,
-	GameEng_fn_vTreatCameraHierarchy_knob2, GameEng_fn_vTreatCameraHierarchy_knob3;
-
-typedef int GameEng_fn_vTreatCameraHierarchy_knob0, GameEng_fn_vTreatCameraHierarchy_knob1,
-	GameEng_fn_vTreatCameraHierarchy_knob2, GameEng_fn_vTreatCameraHierarchy_knob3,
-	GameEng_fn_vTreatCameraHierarchy_knob4;
-
-typedef int GameEng_fn_vTreatCameraHierarchy_knob0, GameEng_fn_vTreatCameraHierarchy_knob1,
-	GameEng_fn_vTreatCameraHierarchy_knob2, GameEng_fn_vTreatCameraHierarchy_knob3,
-	GameEng_fn_vTreatCameraHierarchy_knob4, GameEng_fn_vTreatCameraHierarchy_knob5,
-	GameEng_fn_vTreatCameraHierarchy_knob6, GameEng_fn_vTreatCameraHierarchy_knob7;
-
-typedef int GameEng_fn_vTreatDynamicHierarchy_knob0, GameEng_fn_vTreatDynamicHierarchy_knob1,
-	GameEng_fn_vTreatDynamicHierarchy_knob2, GameEng_fn_vTreatDynamicHierarchy_knob3,
-	GameEng_fn_vTreatDynamicHierarchy_knob4;
-
-typedef int GameEng_fn_vTreatDynamicHierarchy_knob0, GameEng_fn_vTreatDynamicHierarchy_knob1,
-	GameEng_fn_vTreatDynamicHierarchy_knob2, GameEng_fn_vTreatDynamicHierarchy_knob3,
-	GameEng_fn_vTreatDynamicHierarchy_knob4, GameEng_fn_vTreatDynamicHierarchy_knob5,
-	GameEng_fn_vTreatDynamicHierarchy_knob6, GameEng_fn_vTreatDynamicHierarchy_knob7,
-	GameEng_fn_vTreatDynamicHierarchy_knob8, GameEng_fn_vTreatDynamicHierarchy_knob9,
-	GameEng_fn_vTreatDynamicHierarchy_knob10, GameEng_fn_vTreatDynamicHierarchy_knob11;
 void fn_vTreatDynamicHierarchy(HIE_tdstSuperObject *hSuperObj,
                                    HIE_tdstSuperObject *hMainChar,
                                    MTH3D_tdstVector *p_stMainCharTranslation)
@@ -323,8 +316,6 @@ void fn_vTreatDynamicHierarchy(HIE_tdstSuperObject *hSuperObj,
     }
     HIE_fn_bPopMatrix();
 }
-
-typedef int GameEng_fn_vTreatDynamicHierarchyOfPlatForms_knob0, GameEng_fn_vTreatDynamicHierarchyOfPlatForms_knob1;
 
 void fn_vTreatDynamicHierarchyOfPlatForms(HIE_tdstSuperObject *hSuperObj)
 {
@@ -467,23 +458,6 @@ void __cdecl fn_vTreatCameraHierarchy(HIE_tdstSuperObject *hSuperObj,
 
     HIE_fn_bPopMatrix();
 }
-
-#define GAM_g_hDevice3D             (g_stEngineStructure.hGLDDevice)             /* 0x500454 */
-#define GAM_g_hViewport3D           (g_stEngineStructure.hGLDViewport)           /* 0x500456 */
-#define GAM_g_hGLDFixViewport       (g_stEngineStructure.hGLDFixViewport)        /* 0x5004D0 */
-#define GAM_g_hDrawSemaphore        (g_stEngineStructure.hDrawSem)               /* 0x5004CC */
-/* 0x0049F81C */
-static const unsigned char gc_EraseBackground = 1;
-#define GAM_g_ucMirrorDisplayMode   GAM_g_bInGameMenu   /* 0x004B9BC8 */
-
-__declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void *hHandle, unsigned long dwMilliseconds);
-
-#define GAM_PC_M_ulWaitDrawSemaphore(hSemaphore)   WaitForSingleObject((hSemaphore), 0xFFFFFFFF)
-#define GAM_PC_M_bReleaseDrawSemaphore(hSemaphore) ReleaseSemaphore((hSemaphore), 1, 0)
-
-#include "SHW/ShwFunct.h"
-
-#include "GAM/GAM_pc.h"
 void __cdecl fn_vSendBackGroundColor(HIE_tdstSuperObject *hSprObjSector)
 {
 	ACP_tdxIndex							xI;
@@ -513,10 +487,6 @@ void __cdecl fn_vSendBackGroundColor(HIE_tdstSuperObject *hSprObjSector)
 		}
 	}
 }
-
-#include "GLI/Object.h"
-
-#include "GAM/ErrGame.h"
 void fn_vEngine(void)
 {
 
@@ -673,8 +643,6 @@ void fn_vDestructAllFatherSonLinks(void)
     fn_vRecurseDestructChildLink(gp_stInactiveDynamicWorld);
 }
 
-__declspec(dllimport) int __stdcall ReleaseSemaphore(void *hSemaphore, long lReleaseCount, long *lpPreviousCount);
-
 void fn_vDisplayAll(void)
 {
 
@@ -694,10 +662,6 @@ void fn_vDisplayAll(void)
 
     GLI_PC_fn_vEndScene(GAM_g_hDevice3D);
 }
-
-#define GAM_M_GetEngineObjectOfActor(p_stSuperObject) \
-    ((((p_stSuperObject)->ulTypeOfLinkedObject) != HIE_C_ulActor) ? NULL : \
-     ((struct tdstEngineObject_ *)(HIE_fn_hGetSuperObjectObject(p_stSuperObject))))
 
 long GAM_fn_lGetNbPersoActivableInSector(HIE_tdstSuperObject *hSector)
 {
@@ -815,6 +779,49 @@ void fn_vDesinitInactivePerso()
 	}
 }
 
+void fn_vInsertActorInDynamicHierarchy(HIE_tdstSuperObject *_hCharacter, ACP_tdxBool _bNewInsert)
+{
+    struct tdstEngineObject_ *p_stObject;
+    p_stObject = (struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(_hCharacter);
+
+    if (M_ObjectIsActivable(p_stObject)
+        &&
+        (
+          (_bNewInsert
+            &&
+            (
+              !fn_bf1StandardGameGetIsDesactivateAtAll(p_stObject->h_StandardGame)
+              ||
+              (fn_eStandardGameGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) < OI_WhenPlayerIsDead)
+            )
+          )
+          ||
+          (
+            !fn_bf1StandardGameGetIsDesactivateAtAll(p_stObject->h_StandardGame)
+          )
+        )
+      )
+    {
+        if (HIE_fn_hGetSuperObjectFather(_hCharacter) == gp_stInactiveDynamicWorld)
+        {
+            if (fn_ucStandardGameGetPlatFormType(M_GetMSHandle(_hCharacter, StandardGame)) != 0)
+            {
+                HIE_fn_vSuperObjectAddHead(gp_stDynamicWorld, _hCharacter);
+            }
+            else
+            {
+                HIE_fn_vSuperObjectAddTail(gp_stDynamicWorld, _hCharacter);
+            }
+            M_ActivateObject(p_stObject);
+            if (_bNewInsert)
+            {
+                MS_tdxHandleToStandardGame hStdGame = M_GetMSHandle(_hCharacter, StandardGame);
+                fn_vStandardGameSetCustomBits(hStdGame, fn_ulStandardGameGetCustomBits(hStdGame) | GAM_C_CustBitOutOfVisibility);
+            }
+        }
+    }
+}
+
 void fn_vFillDynamicHierarchy(HIE_tdstSuperObject *_hSOCurrentSector, ACP_tdxBool _bInit)
 {
     long                                            i,j;
@@ -908,10 +915,3 @@ void fn_vUpdateDynamicHierarchy(void)
         fn_vDesinitInactivePerso();
     }
 }
-
-void fn_vDisplayFix(void);
-
-extern void GAM_knob0(void), GAM_knob1(void), GAM_knob2(void), GAM_knob3(void), GAM_knob4(void),
-	GAM_knob5(void);
-
-extern void GameEng_knob0(void), GameEng_knob1(void);

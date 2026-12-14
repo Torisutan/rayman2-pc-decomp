@@ -69,6 +69,104 @@ void __cdecl JFFTXT_vDrawString(GLD_tdstViewportAttributes *p_stVpt, AGO_JFFTXT 
 void __cdecl InitGauges(void);
 void __cdecl InitIcones(void);
 
+AGO_Part AGO_g_AGO[AGO_MAX_NUMBER_OF_AGOS + 1];   /* 0x004E5800 */
+
+#define AGO_TYPEMASK		0x000000FF
+#define AGO_STILL			0x00000000
+#define AGO_FALLING			0x00000001
+#define AGO_SINUSING		0x00000002
+#define AGO_MOVING			0x00000003
+#define AGO_GEISER			0x00000004
+#define AGO_FALLING_SLOW	0x00000005
+#define AGO_ROTATING_SLOW	0x00000006
+#define AGO_MOVINGSINXY		0x00000007
+#define AGO_SPIRALE			0x00000008
+#define AGO_MOVING_AND_SLOWING 0x00000009
+#define AGO_GOINGTO			0x0000000A
+#define AGO_MOVINGSINXYUP	0x0000000B
+#define AGO_2DSPIRALE		0x0000000C
+#define AGO_FASEGOINGTO		0x0000000E
+#define AGO_FIREWORKS		0x0000000F
+#define AGO_FALLING_MEGAFAST 0x00000010
+#define AGO_FRAME			0x00000011
+#define AGO_GOTO			0x00000012
+
+#define AGO_SCALEMASK			0x00000F00
+#define AGO_SCALING_SLOW		0x00000100
+#define AGO_SCALING_MID			0x00000200
+#define AGO_SCALING_FAST		0x00000300
+#define AGO_SCALING_FASTEST		0x00000400
+#define AGO_UNSCALING_FAST		0x00000500
+#define AGO_UNSCALING_SLOW		0x00000600
+#define AGO_UNSCALING_FASTEST	0x00000700
+#define AGO_SCALING_MEGASLOW	0x00000800
+#define AGO_SCALING_MEGAFASTY	0x00000900
+#define AGO_SCALING_XTOY		0x00000A00
+#define AGO_SCALING_YTOX		0x00000B00
+#define AGO_SCALING_YTOX2		0x00000D00
+#define AGO_BIG_RANDOM_SCALE	0x00000E00
+#define AGO_SMALL_RANDOM_SCALE	0x00000F00
+
+#define AGO_SHADEMASK		0x0000F000
+#define AGO_SHADE_SLOW		0x00001000
+#define AGO_SHADE_MID 		0x00002000
+#define AGO_SHADE_FAST		0x00003000
+#define AGO_SHADE_FASTEST   0x00004000
+#define AGO_SHADE_MEGAFAST  0x00005000
+#define AGO_SHADE_TWOFRAMES	0x00006000
+#define AGO_APPEAR			0x00007000
+#define AGO_WAIT			0x00008000
+#define AGO_RANDOM_SHADE	0x00009000
+#define AGO_UNSHADE			0x0000A000
+
+#define AGO_TIMELIMITED		0x00010000
+#define AGO_ENDASPLOUF		0x00020000
+#define AGO_ZLIMITED		0x00040000
+#define AGO_ZELDA			0x00080000
+#define AGO_MUSTDIE			0x01000000
+#define AGO_FOLLOWZ			0x02000000
+#define AGO_LOOPANIM		0x04000000
+#define AGO_BASEDSCALE		0x08000000
+
+#define AGO_GEOMETRY_TYPE_MASK	0xF0000000
+#define AGO_XYPLAN				0x10000000
+#define AGO_ORTHOPLAN			0x20000000
+#define AGO_ORIENTEDXYPLAN		0x30000000
+#define AGO_REMANANCE			0x40000000
+#define AGO_REMANANCE2			0x50000000
+#define AGO_REMANANCE3			0x60000000
+
+#define AGO_G				MTH_M_xConstFloatToReal(9.81f)
+#define AGO_G_SLOW			MTH_M_xConstFloatToReal(3.50f)
+
+#define AGO_RAYMAN_SMALL_PLOUF (AGO_STILL | AGO_XYPLAN | AGO_SCALING_SLOW |  AGO_SHADE_FAST)
+
+#define AGO_RAYMAN_PLOUF_SKI (AGO_STILL | AGO_ORIENTEDXYPLAN | AGO_SCALING_SLOW |  AGO_SHADE_MEGAFAST)
+#define AGO_NAISSANCE_OBUS (AGO_MOVING | AGO_SCALING_SLOW | AGO_SHADE_SLOW)
+#define AGO_APPARITION_FUMEE (AGO_MOVING | AGO_SCALING_FAST | AGO_SHADE_FAST)
+
+#define EXPLOSION_SPEED           MTH_M_xLongToReal(3)
+
+#define MTH_M_xMul_32(a, b)       MTH_M_xMul((a), (b))
+#define MTH_M_xMul3_32(a, b, c)   MTH_M_xMul_32(MTH_M_xMul_32((a), (b)), (c))
+
+#define AGO_vVectorMulAdd(pfdest, pfsrc, mul) AGO_vVectorMulAddInternal((MTH_tdxReal *)(pfdest), (MTH_tdxReal *)(pfsrc), (MTH_tdxReal)(mul))
+
+MTH_tdxReal AGO_fGetTimeInSeconds(void);
+
+#define LIMIT_AGO_TO_EVERY(timelimit) \
+{ \
+	static MTH_tdxReal NextBubble = MTH_C_ZERO;					 \
+	g_ffFrameTime = AGO_fGetTimeInSeconds();			 \
+	if ((AGO_g_MustReinitStaticVars) || (NextBubble == MTH_C_ZERO)) NextBubble = g_ffFrameTime;	 \
+	if (NextBubble > g_ffFrameTime) return;			 \
+	NextBubble = g_ffFrameTime + timelimit;				 \
+}
+
+AGO_Triangles AGO_g_pAGO_Triangles[AGO_MAX_TRIANGLES];   /* 0x004E1620 */
+
+float AGO_g_LogoPosition[4];        /* 0x004E1600 */
+
 void __cdecl AGO_vInit(void)
 {
     AGO_g_ulNumberOfAgos       = 0;   /* 0x4B9AD0 */
@@ -93,8 +191,6 @@ MTH_tdxReal AGO_fGetTimeInSeconds(void)
 
     return MTH_M_xMul(MTH_M_xLongToReal(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount), MTH_M_xConstFloatToReal(0.001f));
 }
-
-AGO_Part AGO_g_AGO[AGO_MAX_NUMBER_OF_AGOS + 1];   /* 0x004E5800 */
 
 /* 0x00460020 */
 long AGO_ulGetElderOne(void)
@@ -333,6 +429,108 @@ void AddIcone(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *Mat)
     AGO_g_TheIcones[lIdx].Transparency = (long)V2[2];
 }
 
+/* 0x00460600 */
+void AGO_vDisplayIcones(GLD_tdstViewportAttributes *p_stVpt)
+{
+    int i;
+
+    for (i = 0; i < MAX_ICONES; i++)
+    {
+        if ((!GAM_g_bEngineFrozen) || ((i > 14) && (i < 25)))
+            if (AGO_g_TheIcones[i].Transparency > 0)
+            {
+                GLI_vSetGlobalAlpha((float)AGO_g_TheIcones[i].Transparency);
+                GLI_vDraw2DSpriteWithPercent(p_stVpt,
+                    AGO_g_TheIcones[i].Coords[0], AGO_g_TheIcones[i].Coords[1],
+                    AGO_g_TheIcones[i].Coords[2], AGO_g_TheIcones[i].Coords[3],
+                    AGO_g_TheIcones[i].Material);
+            }
+    }
+}
+
+void AGO_vDisplayLogo(GLD_tdstViewportAttributes *p_stVpt);
+
+void AGO_vDisplayGAUGES(GLD_tdstViewportAttributes *p_stVpt)
+{
+	int i;
+	AGO_Gauge *pG;
+
+	/* 0x00460670 */
+	for(i=0;i<MAX_GAUGES;i++)
+	{
+		pG = &AGO_g_TheGauges[i];
+
+		if (pG->Transparency > 0)
+		{
+			MTH_tdxReal diffx,diffy;
+			MTH_tdxReal position;
+
+			diffx = MTH_M_xSub(pG->Coords[2], pG->Coords[0]);
+			diffy = MTH_M_xSub(pG->Coords[3], pG->Coords[1]);
+
+			if (MTH_M_bGreater(diffx, diffy))
+			{
+				position = MTH_M_xAdd(pG->Coords[0], MTH_M_xMul(MTH_M_xMul(pG->Position, diffx), MTH_M_xConstFloatToReal(0.01f)));
+				GLI_vSetGlobalAlpha(MTH_M_xLongToReal(pG->Transparency));
+
+				GLI_vDraw2DSpriteWithPercent(	p_stVpt,
+									pG->Coords[0],
+									pG->Coords[1],
+									position,
+									pG->Coords[3],
+									pG->FullMaterial);
+
+				if (MTH_M_bLess(pG->Position, MTH_M_xLongToReal(100)))
+				{
+					GLI_vDraw2DSpriteWithPercent(	p_stVpt,
+										position,
+										pG->Coords[1],
+										pG->Coords[2],
+										pG->Coords[3],
+										pG->EmptyMaterial);
+				}
+
+			}
+			else
+			{
+				position = MTH_M_xSub(pG->Coords[3], MTH_M_xMul(MTH_M_xMul(pG->Position, diffy), MTH_M_xConstFloatToReal(0.01f)));
+				GLI_vSetGlobalAlpha(MTH_M_xLongToReal(pG->Transparency));
+
+				GLI_vDraw2DSpriteWithPercent(	p_stVpt,
+									pG->Coords[0],
+									position,
+									pG->Coords[2],
+									pG->Coords[3],
+									pG->FullMaterial);
+
+				if (MTH_M_bLess(pG->Position, MTH_M_xLongToReal(100)))
+				{
+					GLI_vDraw2DSpriteWithPercent(	p_stVpt,
+										pG->Coords[0],
+										pG->Coords[1],
+										pG->Coords[2],
+										position,
+										pG->EmptyMaterial);
+				}
+			}
+		}
+	}
+
+	M_vSetZValueForSprites( MTH_M_xConstFloatToReal(0.998f));
+
+	AGO_vDisplayIcones(p_stVpt);
+
+	if (MTH_M_bGreater(AGO_g_xLogoTransparency, MTH_M_xConstFloatToReal(0.01f)))
+	{
+		M_vSetZValueForSprites( MTH_M_xConstFloatToReal(0.999f ));
+		AGO_vDisplayLogo(p_stVpt);
+	}
+
+	M_vSetZValueForSprites( MTH_C_ONE );
+
+	JFFTXT_vAffiche(p_stVpt);
+}
+
 /* 0x004607E0 */
 void AGO_vProcessAllParts(GLD_tdstViewportAttributes *p_stVpt)
 {
@@ -409,87 +607,6 @@ void AGO_vProcessAllParts(GLD_tdstViewportAttributes *p_stVpt)
     GLI_vSetGlobalAlpha(fAlphaTemp);
     AGO_g_MustReinitStaticVars = 0;
 }
-
-#define AGO_TYPEMASK		0x000000FF
-#define AGO_STILL			0x00000000
-#define AGO_FALLING			0x00000001
-#define AGO_SINUSING		0x00000002
-#define AGO_MOVING			0x00000003
-#define AGO_GEISER			0x00000004
-#define AGO_FALLING_SLOW	0x00000005
-#define AGO_ROTATING_SLOW	0x00000006
-#define AGO_MOVINGSINXY		0x00000007
-#define AGO_SPIRALE			0x00000008
-#define AGO_MOVING_AND_SLOWING 0x00000009
-#define AGO_GOINGTO			0x0000000A
-#define AGO_MOVINGSINXYUP	0x0000000B
-#define AGO_2DSPIRALE		0x0000000C
-#define AGO_FASEGOINGTO		0x0000000E
-#define AGO_FIREWORKS		0x0000000F
-#define AGO_FALLING_MEGAFAST 0x00000010
-#define AGO_FRAME			0x00000011
-#define AGO_GOTO			0x00000012
-
-#define AGO_SCALEMASK			0x00000F00
-#define AGO_SCALING_SLOW		0x00000100
-#define AGO_SCALING_MID			0x00000200
-#define AGO_SCALING_FAST		0x00000300
-#define AGO_SCALING_FASTEST		0x00000400
-#define AGO_UNSCALING_FAST		0x00000500
-#define AGO_UNSCALING_SLOW		0x00000600
-#define AGO_UNSCALING_FASTEST	0x00000700
-#define AGO_SCALING_MEGASLOW	0x00000800
-#define AGO_SCALING_MEGAFASTY	0x00000900
-#define AGO_SCALING_XTOY		0x00000A00
-#define AGO_SCALING_YTOX		0x00000B00
-#define AGO_SCALING_YTOX2		0x00000D00
-#define AGO_BIG_RANDOM_SCALE	0x00000E00
-#define AGO_SMALL_RANDOM_SCALE	0x00000F00
-
-#define AGO_SHADEMASK		0x0000F000
-#define AGO_SHADE_SLOW		0x00001000
-#define AGO_SHADE_MID 		0x00002000
-#define AGO_SHADE_FAST		0x00003000
-#define AGO_SHADE_FASTEST   0x00004000
-#define AGO_SHADE_MEGAFAST  0x00005000
-#define AGO_SHADE_TWOFRAMES	0x00006000
-#define AGO_APPEAR			0x00007000
-#define AGO_WAIT			0x00008000
-#define AGO_RANDOM_SHADE	0x00009000
-#define AGO_UNSHADE			0x0000A000
-
-#define AGO_TIMELIMITED		0x00010000
-#define AGO_ENDASPLOUF		0x00020000
-#define AGO_ZLIMITED		0x00040000
-#define AGO_ZELDA			0x00080000
-#define AGO_MUSTDIE			0x01000000
-#define AGO_FOLLOWZ			0x02000000
-#define AGO_LOOPANIM		0x04000000
-#define AGO_BASEDSCALE		0x08000000
-
-#define AGO_GEOMETRY_TYPE_MASK	0xF0000000
-#define AGO_XYPLAN				0x10000000
-#define AGO_ORTHOPLAN			0x20000000
-#define AGO_ORIENTEDXYPLAN		0x30000000
-#define AGO_REMANANCE			0x40000000
-#define AGO_REMANANCE2			0x50000000
-#define AGO_REMANANCE3			0x60000000
-
-#define AGO_G				MTH_M_xConstFloatToReal(9.81f)
-#define AGO_G_SLOW			MTH_M_xConstFloatToReal(3.50f)
-
-#define AGO_RAYMAN_SMALL_PLOUF (AGO_STILL | AGO_XYPLAN | AGO_SCALING_SLOW |  AGO_SHADE_FAST)
-
-#define AGO_RAYMAN_PLOUF_SKI (AGO_STILL | AGO_ORIENTEDXYPLAN | AGO_SCALING_SLOW |  AGO_SHADE_MEGAFAST)
-#define AGO_NAISSANCE_OBUS (AGO_MOVING | AGO_SCALING_SLOW | AGO_SHADE_SLOW)
-#define AGO_APPARITION_FUMEE (AGO_MOVING | AGO_SCALING_FAST | AGO_SHADE_FAST)
-
-#define EXPLOSION_SPEED           MTH_M_xLongToReal(3)
-
-#define MTH_M_xMul_32(a, b)       MTH_M_xMul((a), (b))
-#define MTH_M_xMul3_32(a, b, c)   MTH_M_xMul_32(MTH_M_xMul_32((a), (b)), (c))
-
-#define AGO_vVectorMulAdd(pfdest, pfsrc, mul) AGO_vVectorMulAddInternal((MTH_tdxReal *)(pfdest), (MTH_tdxReal *)(pfsrc), (MTH_tdxReal)(mul))
 
 /* 0x00460A10 */
 void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p_stViewport)
@@ -1558,15 +1675,6 @@ void CreateType67AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirec
 	AGO_vCreatePart( AGO_ENDASPLOUF | AGO_ZELDA |  AGO_MOVINGSINXYUP |  AGO_APPEAR,  &Pos,  &Direction,  MTH_C_Inv2, scale, scale, hVisualMaterial );
 }
 
-#define LIMIT_AGO_TO_EVERY(timelimit) \
-{ \
-	static MTH_tdxReal NextBubble = MTH_C_ZERO;					 \
-	g_ffFrameTime = AGO_fGetTimeInSeconds();			 \
-	if ((AGO_g_MustReinitStaticVars) || (NextBubble == MTH_C_ZERO)) NextBubble = g_ffFrameTime;	 \
-	if (NextBubble > g_ffFrameTime) return;			 \
-	NextBubble = g_ffFrameTime + timelimit;				 \
-}
-
 void CreateType83AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
                      void *hVisualMaterial, MTH_tdxReal parameter)
 {
@@ -2465,10 +2573,6 @@ void AGO_Define_OrthogonalVectors(MTH3D_tdstVector *p_stDirection, MTH3D_tdstVec
 	p_stV1->xZ = stV1.xZ;
 }
 
-AGO_Triangles AGO_g_pAGO_Triangles[AGO_MAX_TRIANGLES];   /* 0x004E1620 */
-
-float AGO_g_LogoPosition[4];        /* 0x004E1600 */
-
 /* 0x00465850 */
 void AGO_vAddLogoPart(MTH_tdxReal parameter, void *hVisualMaterial)
 {
@@ -2514,106 +2618,6 @@ void AGO_vDisplayLogo(GLD_tdstViewportAttributes *p_stVpt)
         }
         x = xNext;
     }
-}
-
-/* 0x00460600 */
-void AGO_vDisplayIcones(GLD_tdstViewportAttributes *p_stVpt)
-{
-    int i;
-
-    for (i = 0; i < MAX_ICONES; i++)
-    {
-        if ((!GAM_g_bEngineFrozen) || ((i > 14) && (i < 25)))
-            if (AGO_g_TheIcones[i].Transparency > 0)
-            {
-                GLI_vSetGlobalAlpha((float)AGO_g_TheIcones[i].Transparency);
-                GLI_vDraw2DSpriteWithPercent(p_stVpt,
-                    AGO_g_TheIcones[i].Coords[0], AGO_g_TheIcones[i].Coords[1],
-                    AGO_g_TheIcones[i].Coords[2], AGO_g_TheIcones[i].Coords[3],
-                    AGO_g_TheIcones[i].Material);
-            }
-    }
-}
-
-void AGO_vDisplayGAUGES(GLD_tdstViewportAttributes *p_stVpt)
-{
-	int i;
-	AGO_Gauge *pG;
-
-	/* 0x00460670 */
-	for(i=0;i<MAX_GAUGES;i++)
-	{
-		pG = &AGO_g_TheGauges[i];
-
-		if (pG->Transparency > 0)
-		{
-			MTH_tdxReal diffx,diffy;
-			MTH_tdxReal position;
-
-			diffx = MTH_M_xSub(pG->Coords[2], pG->Coords[0]);
-			diffy = MTH_M_xSub(pG->Coords[3], pG->Coords[1]);
-
-			if (MTH_M_bGreater(diffx, diffy))
-			{
-				position = MTH_M_xAdd(pG->Coords[0], MTH_M_xMul(MTH_M_xMul(pG->Position, diffx), MTH_M_xConstFloatToReal(0.01f)));
-				GLI_vSetGlobalAlpha(MTH_M_xLongToReal(pG->Transparency));
-
-				GLI_vDraw2DSpriteWithPercent(	p_stVpt,
-									pG->Coords[0],
-									pG->Coords[1],
-									position,
-									pG->Coords[3],
-									pG->FullMaterial);
-
-				if (MTH_M_bLess(pG->Position, MTH_M_xLongToReal(100)))
-				{
-					GLI_vDraw2DSpriteWithPercent(	p_stVpt,
-										position,
-										pG->Coords[1],
-										pG->Coords[2],
-										pG->Coords[3],
-										pG->EmptyMaterial);
-				}
-
-			}
-			else
-			{
-				position = MTH_M_xSub(pG->Coords[3], MTH_M_xMul(MTH_M_xMul(pG->Position, diffy), MTH_M_xConstFloatToReal(0.01f)));
-				GLI_vSetGlobalAlpha(MTH_M_xLongToReal(pG->Transparency));
-
-				GLI_vDraw2DSpriteWithPercent(	p_stVpt,
-									pG->Coords[0],
-									position,
-									pG->Coords[2],
-									pG->Coords[3],
-									pG->FullMaterial);
-
-				if (MTH_M_bLess(pG->Position, MTH_M_xLongToReal(100)))
-				{
-					GLI_vDraw2DSpriteWithPercent(	p_stVpt,
-										pG->Coords[0],
-										pG->Coords[1],
-										pG->Coords[2],
-										position,
-										pG->EmptyMaterial);
-				}
-			}
-		}
-	}
-
-	M_vSetZValueForSprites( MTH_M_xConstFloatToReal(0.998f));
-
-	AGO_vDisplayIcones(p_stVpt);
-
-	if (MTH_M_bGreater(AGO_g_xLogoTransparency, MTH_M_xConstFloatToReal(0.01f)))
-	{
-		M_vSetZValueForSprites( MTH_M_xConstFloatToReal(0.999f ));
-		AGO_vDisplayLogo(p_stVpt);
-	}
-
-	M_vSetZValueForSprites( MTH_C_ONE );
-
-	JFFTXT_vAffiche(p_stVpt);
 }
 
 void __cdecl JFFTXT_vInit(void)

@@ -5,6 +5,41 @@
 
 #define GLI_PC_xFastRecip(xValue) MTH_fn_fInverseOpt(xValue)
 
+float        *GLI_PC_g_pxLightColour;                 /* 0x004A729C */
+float        *GLI_PC_g_pxAccumCursor;                 /* 0x004A72A0 */
+float         GLI_PC_g_xLightFactor;                  /* 0x004A72A4 */
+void        (*GLI_PC_g_pfnBlendLightColour)(void);    /* 0x004A7288 */
+MTH3D_tdstVector GLI_PC_g_stLocalOrigin;              /* 0x004A7290 */
+
+#include "MTH/MTH_fopt.h"
+#define GLI_PC_xFastInvSqrt  MTH_fn_fInvSquareRootOpt
+
+typedef int pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob0,
+	pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob1,
+	pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob2,
+	pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob3,
+	pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob4,
+	pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob5,
+	pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob6,
+	pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob7;
+
+void __cdecl GLI_PC_fn_vBlendLightColorRGBA(void);
+
+void __cdecl GLI_PC_fn_vBlendLightColorRGB(void);
+
+void __cdecl GLI_PC_fn_vBlendLightAlpha(void);
+
+void __cdecl GLI_PC_fn_vDotVertexArrayWithVector(long lNbOfValues, GLI_tdstAligned3DVector *p_stSrc, float *p_xDst, float *p_xVec);
+
+#include "GLI/watrplan.h"
+#include "GLI/Object.h"
+#include "GLI/Texture.h"
+#include "ISI/ISI_Ext.h"
+
+typedef int pc_light_pipeline_GLI_PC_fn_vDotVertexArrayWithVector_knob0,
+	pc_light_pipeline_GLI_PC_fn_vDotVertexArrayWithVector_knob1,
+	pc_light_pipeline_GLI_PC_fn_vDotVertexArrayWithVector_knob2;
+
 unsigned long __fastcall GLI_PC_fn_ulClassifyLightVsSphere(struct GLI_tdstLight_ *p_stLight,
                                                           GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals)
 {
@@ -28,105 +63,6 @@ unsigned long __fastcall GLI_PC_fn_ulClassifyLightVsSphere(struct GLI_tdstLight_
     }
     return ulResult;
 }
-
-void __cdecl GLI_PC_fn_vOffsetVerticesByLightProjection(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stVtxBlock,
-                                                        float *p_xOut, GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals)
-{
-    float axProj[2500];
-    MTH3D_tdstMatrix *p_stMat;
-    MTH3D_tdstVector *p_stIn;
-    float *p_xWrite;
-    float *p_xEnd;
-    float xL3C;
-    float xL48;
-    float xL54;
-    short wCount;
-    int   iVtx;
-    unsigned char ucMode;
-
-    p_stMat = &p_stGlobals->gs_st_CurrentMatrix->stRotationMatrixPriv;
-    xL3C = p_stLight->stMatrix.stRotationMatrixPriv.stCol_0.xZ;
-    xL48 = p_stLight->stMatrix.stRotationMatrixPriv.stCol_1.xZ;
-    xL54 = p_stLight->stMatrix.stRotationMatrixPriv.stCol_2.xZ;
-
-    wCount = p_stVtxBlock->xNbPoints;
-    p_stIn = p_stVtxBlock->d_stListOfPointsNormals;
-    for (iVtx = 0; iVtx < (int)wCount; iVtx++) {
-        axProj[iVtx] = (xL54 * p_stMat->stCol_0.xZ + xL48 * p_stMat->stCol_0.xY + xL3C * p_stMat->stCol_0.xX) * p_stIn->xX;
-        axProj[iVtx] = (xL54 * p_stMat->stCol_1.xZ + xL48 * p_stMat->stCol_1.xY + xL3C * p_stMat->stCol_1.xX) * p_stIn->xY
-                       + axProj[iVtx];
-        axProj[iVtx] = (xL54 * p_stMat->stCol_2.xZ + xL48 * p_stMat->stCol_2.xY + xL3C * p_stMat->stCol_2.xX) * p_stIn->xZ
-                       + axProj[iVtx];
-        p_stIn++;
-    }
-
-    ucMode = p_stLight->ucIsAlpha;
-    p_xWrite = p_xOut;
-    p_xEnd = p_xOut + (int)wCount * 4;
-    iVtx = 0;
-    if (ucMode == 0) {
-        while (p_xWrite < p_xEnd) {
-            if ((*(unsigned long *)&axProj[iVtx]) & 0x80000000UL) {
-                p_xWrite[0] = p_xWrite[0] - p_stLight->stColor.xR * axProj[iVtx];
-                p_xWrite[1] = p_xWrite[1] - p_stLight->stColor.xG * axProj[iVtx];
-                p_xWrite[2] = p_xWrite[2] - p_stLight->stColor.xB * axProj[iVtx];
-                p_xWrite[3] = p_xWrite[3] - p_stLight->stColor.xA * axProj[iVtx];
-            }
-            p_xWrite += 4;
-            iVtx++;
-        }
-    } else if (ucMode == 1) {
-        while (p_xWrite < p_xEnd) {
-            if ((*(unsigned long *)&axProj[iVtx]) & 0x80000000UL) {
-                p_xWrite[3] = p_xWrite[3] - p_stLight->stColor.xA * axProj[iVtx];
-            }
-            p_xWrite += 4;
-            iVtx++;
-        }
-    } else {
-        while (p_xWrite < p_xEnd) {
-            if ((*(unsigned long *)&axProj[iVtx]) & 0x80000000UL) {
-                p_xWrite[0] = p_xWrite[0] - p_stLight->stColor.xR * axProj[iVtx];
-                p_xWrite[1] = p_xWrite[1] - p_stLight->stColor.xG * axProj[iVtx];
-                p_xWrite[2] = p_xWrite[2] - p_stLight->stColor.xB * axProj[iVtx];
-            }
-            p_xWrite += 4;
-            iVtx++;
-        }
-    }
-}
-
-float __cdecl GLI_PC_fn_xLightRampFactor(float xValue, float xOuterLo, float xInnerLo,
-                                         float xInnerHi, float xOuterHi)
-{
-    float xDenom;
-    float xRes = MTH_C_ONE;
-
-    if ((xValue < xOuterLo) || (xValue > xOuterHi)) {
-        return 0.0f;
-    }
-    if (xValue < xInnerLo) {
-        xDenom = xInnerLo - xOuterLo;
-        if (MTH_M_bDifferentZero(xDenom)) {
-            xRes = (xValue - xOuterLo) * GLI_PC_xFastRecip(xDenom);
-        }
-    } else if (xValue > xInnerHi) {
-        xDenom = xInnerHi - xOuterHi;
-        if (MTH_M_bDifferentZero(xDenom)) {
-            xRes = (xValue - xOuterHi) * GLI_PC_xFastRecip(xDenom);
-        }
-    }
-    return xRes;
-}
-
-float        *GLI_PC_g_pxLightColour;                 /* 0x004A729C */
-float        *GLI_PC_g_pxAccumCursor;                 /* 0x004A72A0 */
-float         GLI_PC_g_xLightFactor;                  /* 0x004A72A4 */
-void        (*GLI_PC_g_pfnBlendLightColour)(void);    /* 0x004A7288 */
-MTH3D_tdstVector GLI_PC_g_stLocalOrigin;              /* 0x004A7290 */
-
-#include "MTH/MTH_fopt.h"
-#define GLI_PC_xFastInvSqrt  MTH_fn_fInvSquareRootOpt
 
 void __cdecl GLI_PC_fn_vAccumulateLightNormalGated(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stVtxBlk,
                                                    float *p_xUnused, GLI_tdstInternalGlobalValuesFor3dEngine *p_stEngine)
@@ -180,15 +116,6 @@ void __cdecl GLI_PC_fn_vAccumulateLightNormalGated(struct GLI_tdstLight_ *p_stLi
         p_xNrm++;
     }
 }
-
-typedef int pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob0,
-	pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob1,
-	pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob2,
-	pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob3,
-	pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob4,
-	pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob5,
-	pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob6,
-	pc_light_pipeline_GLI_PC_fn_vAccumulateLightScaledNormalGated_knob7;
 void __cdecl GLI_PC_fn_vAccumulateLightScaledNormalGated(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stVtxBlk,
                                                          float *p_xUnused, GLI_tdstInternalGlobalValuesFor3dEngine *p_stEngine)
 {
@@ -334,12 +261,6 @@ void __cdecl GLI_PC_fn_vAccumulateLightAttenuatedColor(struct GLI_tdstLight_ *p_
     }
 }
 
-void __cdecl GLI_PC_fn_vBlendLightColorRGBA(void);
-
-void __cdecl GLI_PC_fn_vBlendLightColorRGB(void);
-
-void __cdecl GLI_PC_fn_vBlendLightAlpha(void);
-
 void __cdecl GLI_PC_fn_vDispatchLightAccumulation(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stVtxBlk,
                                                   float *p_xOut, GLI_tdstInternalGlobalValuesFor3dEngine *p_stEngine)
 {
@@ -419,8 +340,6 @@ unsigned long __fastcall GLI_PC_fn_ulTestLightRangeVsSphere(struct GLI_tdstLight
     }
     return 0UL;
 }
-
-void __cdecl GLI_PC_fn_vDotVertexArrayWithVector(long lNbOfValues, GLI_tdstAligned3DVector *p_stSrc, float *p_xDst, float *p_xVec);
 
 void __cdecl GLI_vSendObjectToHotSpotLight(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stVtxBlk,
                                                      float *p_xOut, GLI_tdstInternalGlobalValuesFor3dEngine *p_stEngine)
@@ -619,6 +538,96 @@ void __cdecl GLI_PC_fn_vAccumulateLightColor(struct GLI_tdstLight_ *p_stLight, v
     }
 }
 
+void __cdecl GLI_PC_fn_vOffsetVerticesByLightProjection(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stVtxBlock,
+                                                        float *p_xOut, GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals)
+{
+    float axProj[2500];
+    MTH3D_tdstMatrix *p_stMat;
+    MTH3D_tdstVector *p_stIn;
+    float *p_xWrite;
+    float *p_xEnd;
+    float xL3C;
+    float xL48;
+    float xL54;
+    short wCount;
+    int   iVtx;
+    unsigned char ucMode;
+
+    p_stMat = &p_stGlobals->gs_st_CurrentMatrix->stRotationMatrixPriv;
+    xL3C = p_stLight->stMatrix.stRotationMatrixPriv.stCol_0.xZ;
+    xL48 = p_stLight->stMatrix.stRotationMatrixPriv.stCol_1.xZ;
+    xL54 = p_stLight->stMatrix.stRotationMatrixPriv.stCol_2.xZ;
+
+    wCount = p_stVtxBlock->xNbPoints;
+    p_stIn = p_stVtxBlock->d_stListOfPointsNormals;
+    for (iVtx = 0; iVtx < (int)wCount; iVtx++) {
+        axProj[iVtx] = (xL54 * p_stMat->stCol_0.xZ + xL48 * p_stMat->stCol_0.xY + xL3C * p_stMat->stCol_0.xX) * p_stIn->xX;
+        axProj[iVtx] = (xL54 * p_stMat->stCol_1.xZ + xL48 * p_stMat->stCol_1.xY + xL3C * p_stMat->stCol_1.xX) * p_stIn->xY
+                       + axProj[iVtx];
+        axProj[iVtx] = (xL54 * p_stMat->stCol_2.xZ + xL48 * p_stMat->stCol_2.xY + xL3C * p_stMat->stCol_2.xX) * p_stIn->xZ
+                       + axProj[iVtx];
+        p_stIn++;
+    }
+
+    ucMode = p_stLight->ucIsAlpha;
+    p_xWrite = p_xOut;
+    p_xEnd = p_xOut + (int)wCount * 4;
+    iVtx = 0;
+    if (ucMode == 0) {
+        while (p_xWrite < p_xEnd) {
+            if ((*(unsigned long *)&axProj[iVtx]) & 0x80000000UL) {
+                p_xWrite[0] = p_xWrite[0] - p_stLight->stColor.xR * axProj[iVtx];
+                p_xWrite[1] = p_xWrite[1] - p_stLight->stColor.xG * axProj[iVtx];
+                p_xWrite[2] = p_xWrite[2] - p_stLight->stColor.xB * axProj[iVtx];
+                p_xWrite[3] = p_xWrite[3] - p_stLight->stColor.xA * axProj[iVtx];
+            }
+            p_xWrite += 4;
+            iVtx++;
+        }
+    } else if (ucMode == 1) {
+        while (p_xWrite < p_xEnd) {
+            if ((*(unsigned long *)&axProj[iVtx]) & 0x80000000UL) {
+                p_xWrite[3] = p_xWrite[3] - p_stLight->stColor.xA * axProj[iVtx];
+            }
+            p_xWrite += 4;
+            iVtx++;
+        }
+    } else {
+        while (p_xWrite < p_xEnd) {
+            if ((*(unsigned long *)&axProj[iVtx]) & 0x80000000UL) {
+                p_xWrite[0] = p_xWrite[0] - p_stLight->stColor.xR * axProj[iVtx];
+                p_xWrite[1] = p_xWrite[1] - p_stLight->stColor.xG * axProj[iVtx];
+                p_xWrite[2] = p_xWrite[2] - p_stLight->stColor.xB * axProj[iVtx];
+            }
+            p_xWrite += 4;
+            iVtx++;
+        }
+    }
+}
+
+float __cdecl GLI_PC_fn_xLightRampFactor(float xValue, float xOuterLo, float xInnerLo,
+                                         float xInnerHi, float xOuterHi)
+{
+    float xDenom;
+    float xRes = MTH_C_ONE;
+
+    if ((xValue < xOuterLo) || (xValue > xOuterHi)) {
+        return 0.0f;
+    }
+    if (xValue < xInnerLo) {
+        xDenom = xInnerLo - xOuterLo;
+        if (MTH_M_bDifferentZero(xDenom)) {
+            xRes = (xValue - xOuterLo) * GLI_PC_xFastRecip(xDenom);
+        }
+    } else if (xValue > xInnerHi) {
+        xDenom = xInnerHi - xOuterHi;
+        if (MTH_M_bDifferentZero(xDenom)) {
+            xRes = (xValue - xOuterHi) * GLI_PC_xFastRecip(xDenom);
+        }
+    }
+    return xRes;
+}
+
 float __cdecl GLI_PC_fn_xLightBoxAttenuation(struct GLI_tdstLight_ *p_stLight, MTH3D_tdstVector *p_stPos,
                                              MTH3D_tdstVector *p_stRef)
 {
@@ -754,8 +763,6 @@ void __cdecl GLI_vSendObjectToParallelLightOtherType(struct GLI_tdstLight_ *p_st
     }
 }
 
-#include "GLI/watrplan.h"
-
 void __cdecl GLI_vSendObjectToLights(struct GLI_tdstLight_ **p_pstLights, GEO_tdstGeometricObject *p_stVtxBlk,
                                      GEO_tdstColor *p_stColorRLID, GEO_tdstColor *p_stColorRLIS,
                                      GEO_tdstColor *p_stColorRLIA, long lCount, GLI_tdstInternalGlobalValuesFor3dEngine *p_stEngine)
@@ -797,9 +804,6 @@ void __cdecl GLI_vSendObjectToLights(struct GLI_tdstLight_ **p_pstLights, GEO_td
     }
     GLI_vFogWaterPlaneEffect(p_stEngine, 0L, (long)p_stVtxBlk->xNbPoints);
 }
-#include "GLI/Object.h"
-#include "GLI/Texture.h"
-#include "ISI/ISI_Ext.h"
 
 /* 0x00428da0 */
 void __cdecl GLI_PC_fn_vLoadColorsRLID(GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals,
@@ -808,10 +812,6 @@ void __cdecl GLI_PC_fn_vLoadColorsRLID(GLI_tdstInternalGlobalValuesFor3dEngine *
     ISI_ColISIToGEO((float *)&p_stGlobals->GLI_aDEF_stColorsRLID[lIndex],
                                       (short *)d_stColor, lCount);
 }
-
-typedef int pc_light_pipeline_GLI_PC_fn_vDotVertexArrayWithVector_knob0,
-	pc_light_pipeline_GLI_PC_fn_vDotVertexArrayWithVector_knob1,
-	pc_light_pipeline_GLI_PC_fn_vDotVertexArrayWithVector_knob2;
 void __cdecl GLI_PC_fn_vDotVertexArrayWithVector(long lNbOfValues, GLI_tdstAligned3DVector *p_stSrc,
                                                  float *p_xDst, float *p_xVec)
 {
@@ -828,9 +828,6 @@ void __cdecl GLI_PC_fn_vDotVertexArrayWithVector(long lNbOfValues, GLI_tdstAlign
 #define GLI_PC_M_ulChan(f) \
     ((GLI_PC_M_ulBits(f) & 0x400000ul) == 0ul ? 0ul : \
      (((GLI_PC_M_ulBits(f) >> 8) & 0xfful) == 0ul ? (GLI_PC_M_ulBits(f) & 0xfful) : 0xfful))
-#define GLI_PC_M_ulAlphaRaw(f) \
-    ((GLI_PC_M_ulBits(f) & 0x400000ul) == 0ul ? 0ul : \
-     (((GLI_PC_M_ulBits(f) >> 8) & 0xfful) == 0ul ? (GLI_PC_M_ulBits(f) << 24) : 0xff000000ul))
 
 void __cdecl GLI_PC_fn_vPackVertexColoursIdx(GLI_tdstInternalGlobalValuesFor3dEngine *p_stThis, short sCount, short *psIdx)
 {
@@ -897,6 +894,9 @@ void __cdecl GLI_PC_fn_vPackVertexColoursAll(GLI_tdstInternalGlobalValuesFor3dEn
         } while (sLeft != 0);
     }
 }
+#define GLI_PC_M_ulAlphaRaw(f) \
+    ((GLI_PC_M_ulBits(f) & 0x400000ul) == 0ul ? 0ul : \
+     (((GLI_PC_M_ulBits(f) >> 8) & 0xfful) == 0ul ? (GLI_PC_M_ulBits(f) << 24) : 0xff000000ul))
 
 void __cdecl GLI_PC_fn_vPackVertexColoursIdxRaw(GLI_tdstInternalGlobalValuesFor3dEngine *p_stThis, short sCount, short *psIdx)
 {

@@ -240,6 +240,22 @@ void GAM_PC_fn_vOneTrameWithPauseHandshake(void)
     fn_vOneTrame();             /* 0x004049E0 */
 }
 
+void __cdecl GLI_FatalExitOrSleep(void)
+{
+
+    if (GAM_PC_g_hEngineThread != INVALID_HANDLE_VALUE) {
+        if (GLI_xIsGliInit() != 0) {
+            GLI_vCloseGli();
+        }
+        SND_fn_vReleaseDriverSound();
+        GAM_PC_fn_vPostWindowCmd(1);             /* 0x00401650 */
+        SetEvent(GAM_PC_g_hEngineEventIsDead);
+        Sleep(INFINITE);
+        return;
+    }
+    exit(-2);
+}
+
 /* 0x401540 */
 unsigned int fn_uiEngineMainLoop(void)
 {

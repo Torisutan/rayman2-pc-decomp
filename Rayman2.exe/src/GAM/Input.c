@@ -20,6 +20,30 @@ void __cdecl fnRandomPad(void)
     AI_PAD_lCurXValue *= Test;
     AI_PAD_lCurYValue *= Test;
 }
+#include "TMR/TMR.h"
+#include "GAM/GAM_types.h"
+#include "GAM/PlayAnim.h"
+
+void GAM_PC_fn_vRewindEngineClock(void)
+{
+    unsigned long ulDelta;
+    stTimerCount  stNow;
+
+    TMR_fn_wReadTimer(GAM_g_sTimerHandle, &stNow);
+
+    ulDelta = (stNow.m_ulHighPart == GAM_g_ulCurrentTimerCountHigh)
+              ? (stNow.m_ulLowPart - GAM_g_ulCurrentTimerCountLow)
+              : (stNow.m_ulLowPart - GAM_g_ulCurrentTimerCountLow);
+    if (GAM_g_ulCurrentTimerCountLow >= ulDelta)
+    {
+        GAM_g_ulCurrentTimerCountLow = GAM_g_ulCurrentTimerCountLow - ulDelta;
+    }
+    else
+    {
+        GAM_g_ulCurrentTimerCountLow  = GAM_g_ulCurrentTimerCountLow - ulDelta;
+        GAM_g_ulCurrentTimerCountHigh = GAM_g_ulCurrentTimerCountHigh - 1;
+    }
+}
 #include "IPT/IPT.h"
 #include "GAM/GAM_types.h"
 #include "GAM/PlayAnim/PlayEvts.h"

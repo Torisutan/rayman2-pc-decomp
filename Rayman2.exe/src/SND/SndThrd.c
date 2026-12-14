@@ -32,6 +32,42 @@ static const char SND_C_szSndThrdSrcFile[] =
     "..\\..\\..\\src\\Win95\\sndthrd.c";
 static const char SND_C_szEmptyThrd[] = "";
 
+typedef const char * (*tdpfnResNameCallback)(unsigned long);
+
+#include "SND/sndtheme.h"
+
+/* 0x004B8648 */
+static tdpfnResNameCallback SND_pc_g_pfnResNameCallback;
+
+extern void *__cdecl SND_pc_fn_pstFindBankItemById(long lKey);                 /* 0x00454380 */
+extern int   __cdecl SND_pc_fn_iSetResourceVolumeByType(tdstBlockResourceMem *pRes, long lVolume); /* 0x004585B0 */
+
+#include "SND/sndspace.h"
+
+void __cdecl SND_pc_fn_vInitErrorDisplayCs(void);
+
+void __stdcall SND_fn_vInitThreadSnd(void)
+{
+    SND_pc_g_hSoundMutex      = SND_pc_M_hCreateLock(1);
+    SND_pc_g_ulMutexLocked    = 0;
+    SND_pc_g_ulThreadInitDone = 1;
+    SND_pc_g_ulMutexWaitFlag  = 0;
+    SND_pc_fn_vInitErrorDisplayCs();
+}
+
+void __cdecl SND_pc_fn_vDesInitErrorDisplayCs(void);
+
+void __stdcall SND_fn_vDesInitThreadSnd(void)
+{
+    SND_pc_tdhLock hMutex;
+
+    SND_pc_fn_vDesInitErrorDisplayCs();
+    hMutex = SND_pc_g_hSoundMutex;
+    SND_pc_g_hSoundMutex = NULL;
+    SND_pc_M_bReleaseLock(hMutex);
+    SND_pc_M_bDeleteLock(hMutex);
+}
+
 void __stdcall SND_fn_vMouchardThreadsnd(char *szFile, long lLine)
 {
     strncpy(SND_pc_g_stMutexMouchard.szFile, szFile, 0x80);
@@ -106,18 +142,6 @@ void __stdcall SND_fn_vQuitCriticalSectionThreadSnd(void)
     SND_pc_g_ulMutexLocked = 0;
     SND_pc_M_bReleaseLock(SND_pc_g_hSoundMutex);
 }
-
-typedef const char * (*tdpfnResNameCallback)(unsigned long);
-
-#include "SND/sndtheme.h"
-
-/* 0x004B8648 */
-static tdpfnResNameCallback SND_pc_g_pfnResNameCallback;
-
-extern void *__cdecl SND_pc_fn_pstFindBankItemById(long lKey);                 /* 0x00454380 */
-extern int   __cdecl SND_pc_fn_iSetResourceVolumeByType(tdstBlockResourceMem *pRes, long lVolume); /* 0x004585B0 */
-
-#include "SND/sndspace.h"
 
 void __stdcall SND_fn_vWaitForValueThreadSnd(unsigned long *p_ulValue,
                                              unsigned long ulExpected)
@@ -247,24 +271,4 @@ long __stdcall dbgSND_fn_rGetDopplerFactor(void)
 void __stdcall dbgSND_fn_vSendRequestSound(SND_tduRefEvt evt)
 {
     SND_fn_lSendRequestSound(SND_C_OBJET_FANTOME, 0, evt, 0, NULL);
-}
-
-void __stdcall SND_fn_vInitThreadSnd(void)
-{
-    SND_pc_g_hSoundMutex      = SND_pc_M_hCreateLock(1);
-    SND_pc_g_ulMutexLocked    = 0;
-    SND_pc_g_ulThreadInitDone = 1;
-    SND_pc_g_ulMutexWaitFlag  = 0;
-    SND_pc_fn_vInitErrorDisplayCs();
-}
-
-void __stdcall SND_fn_vDesInitThreadSnd(void)
-{
-    SND_pc_tdhLock hMutex;
-
-    SND_pc_fn_vDesInitErrorDisplayCs();
-    hMutex = SND_pc_g_hSoundMutex;
-    SND_pc_g_hSoundMutex = NULL;
-    SND_pc_M_bReleaseLock(hMutex);
-    SND_pc_M_bDeleteLock(hMutex);
 }

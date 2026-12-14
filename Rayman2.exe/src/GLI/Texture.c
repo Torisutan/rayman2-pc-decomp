@@ -115,6 +115,301 @@ static void GLI_DownscaleRows32_Vertical(uint32_t *pSrc,
     } while (lOuter != 0);
 }
 
+#define GLI_M_ColorKeySubNeighbour(ulPix)                                   \
+    {                                                                       \
+        ulNeigh = (ulPix);                                                  \
+        if ((ulNeigh & 0xff000000u) != 0) {   \
+            xR -= (float)((ulNeigh >> 16) & 0xffu) * (1.0f / -9.0f);   \
+            xG -= (float)((ulNeigh >>  8) & 0xffu) * (1.0f / -9.0f);   \
+            xB -= (float)( ulNeigh        & 0xffu) * (1.0f / -9.0f);   \
+        }                                                                   \
+    }
+
+#include "GLI/GLI_types.h"
+#include "GLI/devinfo.h"
+
+#define GLI_PC_C_ulHalfSumMask  0x7f7f7f7fUL
+
+void __cdecl GLI_PC_fn_vColorKeyNeighborhoodPassB(int hTexture, uint32_t ulBuffer);
+#include "GLI/Cache.h"
+#include "GLI/cluster3_texture_table.h"
+#include "GLI/texture_lifecycle.h"
+#include "GLI/Init_Gli.h"
+
+/* 0x00503D58 */
+unsigned long GLI_PC_g_ulSizeOfConvertBufferMipMapping;
+#include "GLI/misc_trivial.h"
+
+/* 0x0045f030 */
+typedef int Texture_GLI_BlendPixelIntoUiSurface_knob0;
+
+#include "GLI/misc_trivial.h"
+#include "GLI/mater_st.h"
+
+void __cdecl GLI_PC_fn_vReplaceLowAlphaPixels(uint32_t *pPixels,
+                              int lHeight,
+                              int lWidth,
+                              uint32_t ulReplacement)
+{
+    uint32_t *pEnd = pPixels + (lWidth * lHeight);
+
+    while (pPixels < pEnd) {
+        if ((*pPixels & 0xff000000u) < 0xc0000000u) {
+            *pPixels = ulReplacement;
+        }
+        ++pPixels;
+    }
+}
+
+void __cdecl GLI_PC_fn_vApplyColorKeyAlpha(uint32_t *pPixels,
+                              int lHeight,
+                              int lWidth,
+                              uint32_t ulKey)
+{
+    uint32_t *pEnd = pPixels + (lWidth * lHeight);
+
+    while (pPixels < pEnd) {
+        uint32_t ulPixel = *pPixels;
+        if ((ulPixel & 0x00ffffffu) == ulKey) {
+            *pPixels = ulPixel & 0x00ffffffu;
+        } else {
+            *pPixels = ulPixel | 0xff000000u;
+        }
+        ++pPixels;
+    }
+}
+void __cdecl GLI_PC_fn_vColorKeyNeighborhoodPassB(int hTexture, uint32_t ulBuffer)
+{
+    uint32_t  ulWidth, ulHeight, ulKey;
+    uint32_t  ulPixCount, ulRowOffset, ulCol;
+    int       lYPrev, lYNext, lXPrev, lXNext;
+    uint32_t *p_ulCursor;
+    uint32_t *p_ulPix;
+    GLI_tdstTexture *p_stTexture;
+
+    p_ulPix     = (uint32_t *)(uintptr_t)ulBuffer;
+    p_stTexture = (GLI_tdstTexture *)(intptr_t)hTexture;
+    ulWidth  = (uint32_t)p_stTexture->uwWidth;
+    ulHeight = (uint32_t)p_stTexture->uwHeight;
+    ulKey    = p_stTexture->ulChromakeyColorRGBA;
+
+    if ((ulWidth == 1) && (ulHeight == 1)) {
+        return;
+    }
+
+    ulPixCount = ulWidth * ulHeight;
+
+    ulRowOffset = 0;
+    while (ulRowOffset < ulPixCount) {
+        ulCol      = 0;
+        p_ulCursor = p_ulPix + ulRowOffset;
+        while (ulCol < ulWidth) {
+            uint32_t ulRgb = *p_ulCursor & 0xffffffu;
+            if (ulRgb == (ulKey & 0xffffffu)) {
+                *p_ulCursor = ulRgb;
+            } else {
+                *p_ulCursor = *p_ulCursor | 0xff000000u;
+            }
+            ulCol++;
+            p_ulCursor++;
+        }
+        ulRowOffset += ulWidth;
+    }
+
+    ulRowOffset = 0;
+    while (ulRowOffset < ulPixCount) {
+
+        lYPrev = (ulRowOffset == 0) ? (int)ulWidth : -(int)ulWidth;
+        lYNext = (ulRowOffset == (ulHeight - 1) * ulWidth)
+                     ? -(int)ulWidth : (int)ulWidth;
+
+        ulCol = 0;
+        while (ulCol < ulWidth) {
+            int       lOff_self;
+            uint32_t  ulAcc;
+            uint32_t  ulNeigh;
+
+            lXPrev = (ulCol == 0)            ?  1 : -1;
+            lXNext = (ulCol == ulWidth - 1)  ? -1 :  1;
+            lOff_self = (int)ulCol + (int)ulRowOffset;
+            ulAcc = 0;
+
+            if ((p_ulPix[lOff_self] & 0xff000000u) == 0) {
+
+                int      lOff;
+
+                lOff   = lOff_self + lXNext;
+                ulNeigh = p_ulPix[lOff];
+                if ((ulNeigh & 0xff000000u) != 0) {
+                    ulAcc = (ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask;
+                }
+                lOff   = lOff_self + lXPrev;
+                ulNeigh = p_ulPix[lOff];
+                if ((ulNeigh & 0xff000000u) != 0) {
+                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
+                }
+                ulNeigh = p_ulPix[lYNext + lOff_self];
+                if ((ulNeigh & 0xff000000u) != 0) {
+                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
+                }
+                ulNeigh = p_ulPix[(lOff_self + lXNext) + lYNext];
+                if ((ulNeigh & 0xff000000u) != 0) {
+                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
+                }
+                ulNeigh = p_ulPix[lYNext + (lOff_self + lXPrev)];
+                if ((ulNeigh & 0xff000000u) != 0) {
+                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
+                }
+                ulNeigh = p_ulPix[lYPrev + lOff_self];
+                if ((ulNeigh & 0xff000000u) != 0) {
+                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
+                }
+                ulNeigh = p_ulPix[(lOff_self + lXNext) + lYPrev];
+                if ((ulNeigh & 0xff000000u) != 0) {
+                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
+                }
+                ulNeigh = p_ulPix[lYPrev + (lOff_self + lXPrev)];
+                if ((ulNeigh & 0xff000000u) != 0) {
+                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
+                }
+                p_ulPix[lOff_self] = ulAcc & 0xffffffu;
+            }
+            ulCol++;
+        }
+        ulRowOffset += ulWidth;
+    }
+}
+
+/* 0x004254b0 */
+void __cdecl GLI_PC_fn_vColorKeyNeighborhoodPassA(uint32_t *pPixels,
+                              uint32_t  ulWidth,
+                              int       lHeight,
+                              uint32_t  ulKey)
+{
+    uint32_t *p_ulCursor;
+    uint32_t *p_ulRow;
+    uint32_t  ulPixCount;
+    uint32_t  ulRowOffset;
+    uint32_t  ulCol;
+    int       lYPrev, lYNext, lXPrev, lXNext;
+    uint32_t  ulRgb;
+
+    if ((ulWidth == 1) && (lHeight == 1)) {
+        return;
+    }
+
+    ulPixCount = (uint32_t)lHeight * ulWidth;
+
+    for (p_ulCursor = pPixels; p_ulCursor < pPixels + ulPixCount; p_ulCursor++) {
+        ulRgb = *p_ulCursor & 0xffffffu;
+        if (ulRgb == (ulKey & 0xffffffu)) {
+            *p_ulCursor = ulRgb;
+        } else {
+            *p_ulCursor = *p_ulCursor | 0xff000000u;
+        }
+    }
+
+    p_ulRow = pPixels;
+    for (ulRowOffset = 0; ulRowOffset < ulPixCount; ulRowOffset += ulWidth, p_ulRow += ulWidth) {
+
+        lYPrev = ((ulRowOffset != 0) ? -1 : 1) * ulWidth;
+
+        lYNext = ((ulRowOffset == ((uint32_t)(lHeight - 1)) * ulWidth) ? -1 : 1) * ulWidth;
+
+        ulCol      = 0;
+        p_ulCursor = p_ulRow;
+        while (ulCol < ulWidth) {
+
+            lXNext = (ulCol == ulWidth - 1) ? -1 : 1;
+
+            lXPrev = (ulCol != 0) ? -1 : 1;
+
+            if ((*p_ulCursor & 0xff000000u) == 0) {
+
+                float    xR, xG, xB;
+                uint32_t ulNeigh;
+
+                xR = 0.0f;
+                xG = 0.0f;
+                xB = 0.0f;
+                ulNeigh = p_ulCursor[lXNext];
+                if ((ulNeigh & 0xff000000u) != 0) {
+                    xR = (float)((ulNeigh >> 16) & 0xffu) * (1.0f / 9.0f);
+                    xG = (float)((ulNeigh >>  8) & 0xffu) * (1.0f / 9.0f);
+                    xB = (float)( ulNeigh        & 0xffu) * (1.0f / 9.0f);
+                }
+                GLI_M_ColorKeySubNeighbour(p_ulCursor[lXPrev]);
+                GLI_M_ColorKeySubNeighbour(p_ulCursor[lYNext]);
+                GLI_M_ColorKeySubNeighbour(p_ulCursor[lYNext + lXNext]);
+                GLI_M_ColorKeySubNeighbour(p_ulCursor[lYNext + lXPrev]);
+                GLI_M_ColorKeySubNeighbour(p_ulCursor[lYPrev]);
+                GLI_M_ColorKeySubNeighbour(p_ulCursor[lYPrev + lXNext]);
+                GLI_M_ColorKeySubNeighbour(p_ulCursor[lYPrev + lXPrev]);
+
+                /* 0x00425995 */
+                *p_ulCursor = (((long)xG & 0xffffu) | (((long)xR & 0xffu) << 8)) << 8
+                              | ((long)xB & 0xffffffu);
+            } else {
+
+                signed char cKeyNeighborCount = 0;
+                if ((p_ulCursor[lXNext]            & 0xff000000u) == 0) cKeyNeighborCount = 1;
+                if ((p_ulCursor[lXPrev]            & 0xff000000u) == 0) cKeyNeighborCount++;
+                if ((p_ulCursor[lYNext]            & 0xff000000u) == 0) cKeyNeighborCount++;
+                if ((p_ulCursor[lYNext + lXNext]   & 0xff000000u) == 0) cKeyNeighborCount++;
+                if ((p_ulCursor[lYNext + lXPrev]   & 0xff000000u) == 0) cKeyNeighborCount++;
+                if ((p_ulCursor[lYPrev]            & 0xff000000u) == 0) cKeyNeighborCount++;
+                if ((p_ulCursor[lYPrev + lXNext]   & 0xff000000u) == 0) cKeyNeighborCount++;
+                if ((p_ulCursor[lYPrev + lXPrev]   & 0xff000000u) == 0) cKeyNeighborCount++;
+                if (cKeyNeighborCount >= 7) {
+                    *p_ulCursor = *p_ulCursor & 0xffffffu;
+                }
+            }
+            ulCol++;
+            p_ulCursor++;
+        }
+    }
+}
+
+/* 0x00425a90 */
+void __cdecl GLI_PC_fn_vAverageDwordPairs(unsigned long *p_ulSrc, long *p_lDst, int lStride, int lSize)
+{
+    long *p_lEnd;
+    long lHalf;
+
+    lHalf = lSize >> 1;
+    if (1 < lHalf) {
+        p_lEnd = p_lDst + lHalf * lStride;
+        for (; p_lDst < p_lEnd; p_lDst = p_lDst + 1) {
+            *p_lDst = (long)(((p_ulSrc[1] >> 1) & GLI_PC_C_ulHalfSumMask) + ((*p_ulSrc >> 1) & GLI_PC_C_ulHalfSumMask));
+            p_ulSrc = p_ulSrc + 2;
+        }
+    }
+}
+
+/* 0x00425ae0 */
+void __cdecl GLI_PC_fn_vAverageDwordPairsOfRows(unsigned long *p_ulSrc, long *p_lDst, int lSize, int lRowLen)
+{
+    int lRows;
+    int lCol;
+
+    lRows = lSize >> 1;
+    if (1 < lRows && 0 < lRows) {
+        do {
+            lCol = lRowLen;
+            if (0 < lRowLen) {
+                do {
+                    *p_lDst = (long)(((p_ulSrc[lRowLen] >> 1) & GLI_PC_C_ulHalfSumMask) + ((*p_ulSrc >> 1) & GLI_PC_C_ulHalfSumMask));
+                    p_lDst = p_lDst + 1;
+                    p_ulSrc = p_ulSrc + 1;
+                    lCol = lCol - 1;
+                } while (lCol != 0);
+            }
+            p_ulSrc = p_ulSrc + lRowLen;
+            lRows = lRows - 1;
+        } while (lRows != 0);
+    }
+}
+
 void __cdecl GLI_PC_fn_vDownscalePairs32_ChromaH(uint32_t *pSrc,
                               uint32_t *pDst,
                               int lWidth,
@@ -339,151 +634,6 @@ void __cdecl GLI_PC_fn_vExpandRows32B(uint32_t *pBuffer, int lHeight, int lWidth
     }
 }
 
-#define GLI_M_ColorKeySubNeighbour(ulPix)                                   \
-    {                                                                       \
-        ulNeigh = (ulPix);                                                  \
-        if ((ulNeigh & 0xff000000u) != 0) {   \
-            xR -= (float)((ulNeigh >> 16) & 0xffu) * (1.0f / -9.0f);   \
-            xG -= (float)((ulNeigh >>  8) & 0xffu) * (1.0f / -9.0f);   \
-            xB -= (float)( ulNeigh        & 0xffu) * (1.0f / -9.0f);   \
-        }                                                                   \
-    }
-
-#include "GLI/GLI_types.h"
-#include "GLI/devinfo.h"
-
-#define GLI_PC_C_ulHalfSumMask  0x7f7f7f7fUL
-
-/* 0x004254b0 */
-void __cdecl GLI_PC_fn_vColorKeyNeighborhoodPassA(uint32_t *pPixels,
-                              uint32_t  ulWidth,
-                              int       lHeight,
-                              uint32_t  ulKey)
-{
-    uint32_t *p_ulCursor;
-    uint32_t *p_ulRow;
-    uint32_t  ulPixCount;
-    uint32_t  ulRowOffset;
-    uint32_t  ulCol;
-    int       lYPrev, lYNext, lXPrev, lXNext;
-    uint32_t  ulRgb;
-
-    if ((ulWidth == 1) && (lHeight == 1)) {
-        return;
-    }
-
-    ulPixCount = (uint32_t)lHeight * ulWidth;
-
-    for (p_ulCursor = pPixels; p_ulCursor < pPixels + ulPixCount; p_ulCursor++) {
-        ulRgb = *p_ulCursor & 0xffffffu;
-        if (ulRgb == (ulKey & 0xffffffu)) {
-            *p_ulCursor = ulRgb;
-        } else {
-            *p_ulCursor = *p_ulCursor | 0xff000000u;
-        }
-    }
-
-    p_ulRow = pPixels;
-    for (ulRowOffset = 0; ulRowOffset < ulPixCount; ulRowOffset += ulWidth, p_ulRow += ulWidth) {
-
-        lYPrev = ((ulRowOffset != 0) ? -1 : 1) * ulWidth;
-
-        lYNext = ((ulRowOffset == ((uint32_t)(lHeight - 1)) * ulWidth) ? -1 : 1) * ulWidth;
-
-        ulCol      = 0;
-        p_ulCursor = p_ulRow;
-        while (ulCol < ulWidth) {
-
-            lXNext = (ulCol == ulWidth - 1) ? -1 : 1;
-
-            lXPrev = (ulCol != 0) ? -1 : 1;
-
-            if ((*p_ulCursor & 0xff000000u) == 0) {
-
-                float    xR, xG, xB;
-                uint32_t ulNeigh;
-
-                xR = 0.0f;
-                xG = 0.0f;
-                xB = 0.0f;
-                ulNeigh = p_ulCursor[lXNext];
-                if ((ulNeigh & 0xff000000u) != 0) {
-                    xR = (float)((ulNeigh >> 16) & 0xffu) * (1.0f / 9.0f);
-                    xG = (float)((ulNeigh >>  8) & 0xffu) * (1.0f / 9.0f);
-                    xB = (float)( ulNeigh        & 0xffu) * (1.0f / 9.0f);
-                }
-                GLI_M_ColorKeySubNeighbour(p_ulCursor[lXPrev]);
-                GLI_M_ColorKeySubNeighbour(p_ulCursor[lYNext]);
-                GLI_M_ColorKeySubNeighbour(p_ulCursor[lYNext + lXNext]);
-                GLI_M_ColorKeySubNeighbour(p_ulCursor[lYNext + lXPrev]);
-                GLI_M_ColorKeySubNeighbour(p_ulCursor[lYPrev]);
-                GLI_M_ColorKeySubNeighbour(p_ulCursor[lYPrev + lXNext]);
-                GLI_M_ColorKeySubNeighbour(p_ulCursor[lYPrev + lXPrev]);
-
-                /* 0x00425995 */
-                *p_ulCursor = (((long)xG & 0xffffu) | (((long)xR & 0xffu) << 8)) << 8
-                              | ((long)xB & 0xffffffu);
-            } else {
-
-                signed char cKeyNeighborCount = 0;
-                if ((p_ulCursor[lXNext]            & 0xff000000u) == 0) cKeyNeighborCount = 1;
-                if ((p_ulCursor[lXPrev]            & 0xff000000u) == 0) cKeyNeighborCount++;
-                if ((p_ulCursor[lYNext]            & 0xff000000u) == 0) cKeyNeighborCount++;
-                if ((p_ulCursor[lYNext + lXNext]   & 0xff000000u) == 0) cKeyNeighborCount++;
-                if ((p_ulCursor[lYNext + lXPrev]   & 0xff000000u) == 0) cKeyNeighborCount++;
-                if ((p_ulCursor[lYPrev]            & 0xff000000u) == 0) cKeyNeighborCount++;
-                if ((p_ulCursor[lYPrev + lXNext]   & 0xff000000u) == 0) cKeyNeighborCount++;
-                if ((p_ulCursor[lYPrev + lXPrev]   & 0xff000000u) == 0) cKeyNeighborCount++;
-                if (cKeyNeighborCount >= 7) {
-                    *p_ulCursor = *p_ulCursor & 0xffffffu;
-                }
-            }
-            ulCol++;
-            p_ulCursor++;
-        }
-    }
-}
-
-/* 0x00425a90 */
-void __cdecl GLI_PC_fn_vAverageDwordPairs(unsigned long *p_ulSrc, long *p_lDst, int lStride, int lSize)
-{
-    long *p_lEnd;
-    long lHalf;
-
-    lHalf = lSize >> 1;
-    if (1 < lHalf) {
-        p_lEnd = p_lDst + lHalf * lStride;
-        for (; p_lDst < p_lEnd; p_lDst = p_lDst + 1) {
-            *p_lDst = (long)(((p_ulSrc[1] >> 1) & GLI_PC_C_ulHalfSumMask) + ((*p_ulSrc >> 1) & GLI_PC_C_ulHalfSumMask));
-            p_ulSrc = p_ulSrc + 2;
-        }
-    }
-}
-
-/* 0x00425ae0 */
-void __cdecl GLI_PC_fn_vAverageDwordPairsOfRows(unsigned long *p_ulSrc, long *p_lDst, int lSize, int lRowLen)
-{
-    int lRows;
-    int lCol;
-
-    lRows = lSize >> 1;
-    if (1 < lRows && 0 < lRows) {
-        do {
-            lCol = lRowLen;
-            if (0 < lRowLen) {
-                do {
-                    *p_lDst = (long)(((p_ulSrc[lRowLen] >> 1) & GLI_PC_C_ulHalfSumMask) + ((*p_ulSrc >> 1) & GLI_PC_C_ulHalfSumMask));
-                    p_lDst = p_lDst + 1;
-                    p_ulSrc = p_ulSrc + 1;
-                    lCol = lCol - 1;
-                } while (lCol != 0);
-            }
-            p_ulSrc = p_ulSrc + lRowLen;
-            lRows = lRows - 1;
-        } while (lRows != 0);
-    }
-}
-
 void __cdecl GLI_xLoadTextureBMP(void *p_stTexture, char *p_szFileName, uint32_t *pBuffer)
 {
     GLI_tdstTexture *pTex = (GLI_tdstTexture *)p_stTexture;
@@ -700,8 +850,6 @@ void __cdecl GLI_PC_fn_vLoadTextureSourceB(void *p_stTexture, char *p_szFileName
     GLI_PC_fn_vFreeIfNotNull((void **)&p_vTakeOwnership);
 }
 
-void __cdecl GLI_PC_fn_vColorKeyNeighborhoodPassB(int hTexture, uint32_t ulBuffer);
-
 /* 0x00426550 */
 void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
                                           uint32_t *pBuffer,
@@ -844,7 +992,6 @@ void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
         }
     }
 }
-#include "GLI/Cache.h"
 
 void __cdecl GLI_PC_fn_vSetTextureLodFromMinSide(GLI_tdstTexture *p_stTexture)
 {
@@ -871,8 +1018,6 @@ void __cdecl GLI_PC_fn_vSetLodOfAllTextures(void)
         lIdx++;
     } while (lIdx < 1024);
 }
-#include "GLI/cluster3_texture_table.h"
-#include "GLI/texture_lifecycle.h"
 
 void __cdecl GLI_vComputeTextures(void)
 {
@@ -888,10 +1033,6 @@ void __cdecl GLI_PC_fn_vUnLoadTexturesViaSlot(void)
 {
     (*GLI_DRV_vUnLoadTextures)();
 }
-#include "GLI/Init_Gli.h"
-
-/* 0x00503D58 */
-unsigned long GLI_PC_g_ulSizeOfConvertBufferMipMapping;
 
 /* 0x004269B0 */
 void __cdecl GLI_PC_fn_vAllocConvertBufferMipMapping(void)
@@ -910,7 +1051,6 @@ void __cdecl GLI_PC_fn_vFreeConvertBufferAndConcatFile(void)
         TMP_fn_vFree(&GLI_gs_p_ConvertBufferMipMapping);
     FIL_fn_vFreeGlobalHandleToFileInConcatFile();
 }
-#include "GLI/misc_trivial.h"
 
 /* 0x00426A00 */
 void __cdecl GLI_vDownLoadTexture(int bReload)
@@ -928,8 +1068,50 @@ void __cdecl GLI_vReloadTextures(void)
     GLI_vDownLoadTexture(1);        /* 0x00426a00 */
 }
 
-/* 0x0045f030 */
-typedef int Texture_GLI_BlendPixelIntoUiSurface_knob0;
+#include "GAM/GAM_PC_DrawLock.h"
+#include "GLD/GLD_Pub.h"
+void __cdecl GLI_RefreshUiSurfaceIfVisible(GLI_PC_tdstProgressUi *p_stUi)
+{
+    GLD_tdstViewportAttributes stViewAttr;
+    unsigned long ulCurPos;
+    unsigned long ulLastPos;
+    void *hSemaphore;
+
+    if (_stricmp(p_stUi->szName, GLI_PC_g_stProgressUi.szName) != 0) {
+        GLI_PC_fn_vResetAndLoadProgressUiImage(p_stUi, p_stUi->szName, p_stUi->lFormatKind);
+    }
+    if (p_stUi->ucProgressBarEnabled == 0) {
+        return;
+    }
+    ulCurPos = p_stUi->ulProgressBarCurPos;
+    ulLastPos = p_stUi->ulProgressBarLastPos;
+    if (ulCurPos <= ulLastPos) {
+        return;
+    }
+    hSemaphore = GLI_PC_g_hOverlaySemaphore;
+    GAM_PC_M_ulWaitDrawSemaphore(hSemaphore);
+    GLD_bGetViewportAttributes(GLI_PC_g_uwOverlayDevice, GLI_PC_g_uwOverlayViewport, &stViewAttr);
+    GLI_PC_fn_vWrite16bBitmapToBackBuffer(p_stUi->p_vBuffer, p_stUi->lBufferDimC, p_stUi->lBufferDim8,
+                                          stViewAttr.dwLeftInPixForClip, stViewAttr.dwTopInPixForClip,
+                                          stViewAttr.dwRightInPixForClip, stViewAttr.dwBottomInPixForClip);
+    GLD_bFlipDeviceWithSynchro(GLI_PC_g_uwOverlayDevice, C_NoSynchro);
+    hSemaphore = GLI_PC_g_hOverlaySemaphore;
+    GAM_PC_M_bReleaseDrawSemaphore(hSemaphore);
+}
+
+/* 0x0045efb0 */
+void __cdecl GLI_RefreshUiSurfaceUnsynchronized(GLI_PC_tdstProgressUi *p_stUi)
+{
+    GLD_tdstViewportAttributes stViewAttr;
+
+    if (_stricmp(p_stUi->szName, GLI_PC_g_stProgressUi.szName) != 0) {
+        GLI_PC_fn_vResetAndLoadProgressUiImage(p_stUi, p_stUi->szName, p_stUi->lFormatKind);
+    }
+    GLD_bGetViewportAttributes(GLI_PC_g_uwOverlayDevice, GLI_PC_g_uwOverlayViewport, &stViewAttr);
+    GLI_PC_fn_vWrite16bBitmapToBackBuffer(p_stUi->p_vBuffer, p_stUi->lBufferDimC, p_stUi->lBufferDim8,
+                                          stViewAttr.dwLeftInPixForClip, stViewAttr.dwTopInPixForClip,
+                                          stViewAttr.dwRightInPixForClip, stViewAttr.dwBottomInPixForClip);
+}
 void __cdecl GLI_BlendPixelIntoUiSurface(GLI_PC_tdstProgressUi *p_stUi,
                                          int x,
                                          int y,
@@ -1222,186 +1404,4 @@ unsigned int __cdecl GLI_AddToProgressBar(int lIncrement)
         }
     }
     return ulNewPos;
-}
-
-#include "GLI/misc_trivial.h"
-#include "GLI/mater_st.h"
-
-void __cdecl GLI_PC_fn_vReplaceLowAlphaPixels(uint32_t *pPixels,
-                              int lHeight,
-                              int lWidth,
-                              uint32_t ulReplacement)
-{
-    uint32_t *pEnd = pPixels + (lWidth * lHeight);
-
-    while (pPixels < pEnd) {
-        if ((*pPixels & 0xff000000u) < 0xc0000000u) {
-            *pPixels = ulReplacement;
-        }
-        ++pPixels;
-    }
-}
-
-void __cdecl GLI_PC_fn_vApplyColorKeyAlpha(uint32_t *pPixels,
-                              int lHeight,
-                              int lWidth,
-                              uint32_t ulKey)
-{
-    uint32_t *pEnd = pPixels + (lWidth * lHeight);
-
-    while (pPixels < pEnd) {
-        uint32_t ulPixel = *pPixels;
-        if ((ulPixel & 0x00ffffffu) == ulKey) {
-            *pPixels = ulPixel & 0x00ffffffu;
-        } else {
-            *pPixels = ulPixel | 0xff000000u;
-        }
-        ++pPixels;
-    }
-}
-void __cdecl GLI_PC_fn_vColorKeyNeighborhoodPassB(int hTexture, uint32_t ulBuffer)
-{
-    uint32_t  ulWidth, ulHeight, ulKey;
-    uint32_t  ulPixCount, ulRowOffset, ulCol;
-    int       lYPrev, lYNext, lXPrev, lXNext;
-    uint32_t *p_ulCursor;
-    uint32_t *p_ulPix;
-    GLI_tdstTexture *p_stTexture;
-
-    p_ulPix     = (uint32_t *)(uintptr_t)ulBuffer;
-    p_stTexture = (GLI_tdstTexture *)(intptr_t)hTexture;
-    ulWidth  = (uint32_t)p_stTexture->uwWidth;
-    ulHeight = (uint32_t)p_stTexture->uwHeight;
-    ulKey    = p_stTexture->ulChromakeyColorRGBA;
-
-    if ((ulWidth == 1) && (ulHeight == 1)) {
-        return;
-    }
-
-    ulPixCount = ulWidth * ulHeight;
-
-    ulRowOffset = 0;
-    while (ulRowOffset < ulPixCount) {
-        ulCol      = 0;
-        p_ulCursor = p_ulPix + ulRowOffset;
-        while (ulCol < ulWidth) {
-            uint32_t ulRgb = *p_ulCursor & 0xffffffu;
-            if (ulRgb == (ulKey & 0xffffffu)) {
-                *p_ulCursor = ulRgb;
-            } else {
-                *p_ulCursor = *p_ulCursor | 0xff000000u;
-            }
-            ulCol++;
-            p_ulCursor++;
-        }
-        ulRowOffset += ulWidth;
-    }
-
-    ulRowOffset = 0;
-    while (ulRowOffset < ulPixCount) {
-
-        lYPrev = (ulRowOffset == 0) ? (int)ulWidth : -(int)ulWidth;
-        lYNext = (ulRowOffset == (ulHeight - 1) * ulWidth)
-                     ? -(int)ulWidth : (int)ulWidth;
-
-        ulCol = 0;
-        while (ulCol < ulWidth) {
-            int       lOff_self;
-            uint32_t  ulAcc;
-            uint32_t  ulNeigh;
-
-            lXPrev = (ulCol == 0)            ?  1 : -1;
-            lXNext = (ulCol == ulWidth - 1)  ? -1 :  1;
-            lOff_self = (int)ulCol + (int)ulRowOffset;
-            ulAcc = 0;
-
-            if ((p_ulPix[lOff_self] & 0xff000000u) == 0) {
-
-                int      lOff;
-
-                lOff   = lOff_self + lXNext;
-                ulNeigh = p_ulPix[lOff];
-                if ((ulNeigh & 0xff000000u) != 0) {
-                    ulAcc = (ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask;
-                }
-                lOff   = lOff_self + lXPrev;
-                ulNeigh = p_ulPix[lOff];
-                if ((ulNeigh & 0xff000000u) != 0) {
-                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
-                }
-                ulNeigh = p_ulPix[lYNext + lOff_self];
-                if ((ulNeigh & 0xff000000u) != 0) {
-                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
-                }
-                ulNeigh = p_ulPix[(lOff_self + lXNext) + lYNext];
-                if ((ulNeigh & 0xff000000u) != 0) {
-                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
-                }
-                ulNeigh = p_ulPix[lYNext + (lOff_self + lXPrev)];
-                if ((ulNeigh & 0xff000000u) != 0) {
-                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
-                }
-                ulNeigh = p_ulPix[lYPrev + lOff_self];
-                if ((ulNeigh & 0xff000000u) != 0) {
-                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
-                }
-                ulNeigh = p_ulPix[(lOff_self + lXNext) + lYPrev];
-                if ((ulNeigh & 0xff000000u) != 0) {
-                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
-                }
-                ulNeigh = p_ulPix[lYPrev + (lOff_self + lXPrev)];
-                if ((ulNeigh & 0xff000000u) != 0) {
-                    ulAcc = ((ulAcc >> 1) & GLI_PC_C_ulHalfSumMask) + ((ulNeigh >> 1) & GLI_PC_C_ulHalfSumMask);
-                }
-                p_ulPix[lOff_self] = ulAcc & 0xffffffu;
-            }
-            ulCol++;
-        }
-        ulRowOffset += ulWidth;
-    }
-}
-
-#include "GAM/GAM_PC_DrawLock.h"
-#include "GLD/GLD_Pub.h"
-void __cdecl GLI_RefreshUiSurfaceIfVisible(GLI_PC_tdstProgressUi *p_stUi)
-{
-    GLD_tdstViewportAttributes stViewAttr;
-    unsigned long ulCurPos;
-    unsigned long ulLastPos;
-    void *hSemaphore;
-
-    if (_stricmp(p_stUi->szName, GLI_PC_g_stProgressUi.szName) != 0) {
-        GLI_PC_fn_vResetAndLoadProgressUiImage(p_stUi, p_stUi->szName, p_stUi->lFormatKind);
-    }
-    if (p_stUi->ucProgressBarEnabled == 0) {
-        return;
-    }
-    ulCurPos = p_stUi->ulProgressBarCurPos;
-    ulLastPos = p_stUi->ulProgressBarLastPos;
-    if (ulCurPos <= ulLastPos) {
-        return;
-    }
-    hSemaphore = GLI_PC_g_hOverlaySemaphore;
-    GAM_PC_M_ulWaitDrawSemaphore(hSemaphore);
-    GLD_bGetViewportAttributes(GLI_PC_g_uwOverlayDevice, GLI_PC_g_uwOverlayViewport, &stViewAttr);
-    GLI_PC_fn_vWrite16bBitmapToBackBuffer(p_stUi->p_vBuffer, p_stUi->lBufferDimC, p_stUi->lBufferDim8,
-                                          stViewAttr.dwLeftInPixForClip, stViewAttr.dwTopInPixForClip,
-                                          stViewAttr.dwRightInPixForClip, stViewAttr.dwBottomInPixForClip);
-    GLD_bFlipDeviceWithSynchro(GLI_PC_g_uwOverlayDevice, C_NoSynchro);
-    hSemaphore = GLI_PC_g_hOverlaySemaphore;
-    GAM_PC_M_bReleaseDrawSemaphore(hSemaphore);
-}
-
-/* 0x0045efb0 */
-void __cdecl GLI_RefreshUiSurfaceUnsynchronized(GLI_PC_tdstProgressUi *p_stUi)
-{
-    GLD_tdstViewportAttributes stViewAttr;
-
-    if (_stricmp(p_stUi->szName, GLI_PC_g_stProgressUi.szName) != 0) {
-        GLI_PC_fn_vResetAndLoadProgressUiImage(p_stUi, p_stUi->szName, p_stUi->lFormatKind);
-    }
-    GLD_bGetViewportAttributes(GLI_PC_g_uwOverlayDevice, GLI_PC_g_uwOverlayViewport, &stViewAttr);
-    GLI_PC_fn_vWrite16bBitmapToBackBuffer(p_stUi->p_vBuffer, p_stUi->lBufferDimC, p_stUi->lBufferDim8,
-                                          stViewAttr.dwLeftInPixForClip, stViewAttr.dwTopInPixForClip,
-                                          stViewAttr.dwRightInPixForClip, stViewAttr.dwBottomInPixForClip);
 }
