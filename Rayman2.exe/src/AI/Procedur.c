@@ -1293,77 +1293,122 @@ tdstNodeInterpret *__cdecl fn_p_stChangeActivationChannelProcedure(
 tdstNodeInterpret *__cdecl fn_p_stFogProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    enum tdeProcedureId_  eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
     AI_tdstGetSetParam    stParam;
-    tdstNodeInterpret *p_stNext;
 
-    static char				cGlobalFogIsOn;   /* 0x004B9B50 */
+    static char           cGlobalFogIsOn;   /* 0x004B9B50 */
 
-    switch (eProcedureId)
+    switch(eProcedureId)
     {
     case eProc_FogActivate:
-        p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        GLI_cGlobalFogIsOn = (char)((stParam.eType == 8
-            ? (long)stParam.uParam.xValue : (long)stParam.uParam.cValue) != 0);
-        return p_stNext;
+        {
+            unsigned char ucValue;
+            M_EvalNextParameter(&stParam);
+            ucValue = (unsigned char) M_ReturnParam_lValue(&stParam);
+            if (ucValue)
+                GLI_cGlobalFogIsOn=1;
+            else
+                GLI_cGlobalFogIsOn=0;
+        }
+        return(p_stTree);
+        break;
+
     case eProc_SetFogColor:
-    {
-        GEO_tdstColor stColor;
-        p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        fn_vConvertParamToColor(&stParam,&stColor);
-        GLI_stFogColor.xR = stColor.xR; GLI_stFogColor.xG = stColor.xG;
-        GLI_stFogColor.xB = stColor.xB; GLI_stFogColor.xA = stColor.xA;
-        return p_stNext;
-    }
+        {
+            GEO_tdstColor stColor;
+            M_EvalNextParameter(&stParam);
+            fn_vConvertParamToColor(&stParam,&stColor);
+
+            memcpy(&GLI_stFogColor, &stColor, sizeof(GEO_tdstColor));
+
+        }
+        return(p_stTree);
+        break;
+
     case eProc_SetFogNearFarInf:
-        p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        GLI_xFogNear = AI_PROC_xReadReal(&stParam);
-        p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stNext, &stParam);
-        GLI_xFogFar  = AI_PROC_xReadReal(&stParam);
-        p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stNext, &stParam);
-        GLI_xFogInfinite = AI_PROC_xReadReal(&stParam);
-        return p_stNext;
+        {
+            MTH_tdxReal xDist;
+
+            M_EvalNextParameter(&stParam);
+            xDist=M_ReturnParam_xValue(&stParam);
+
+            GLI_xFogNear = xDist;
+
+            M_EvalNextParameter(&stParam);
+            xDist=M_ReturnParam_xValue(&stParam);
+
+            GLI_xFogFar = xDist;
+
+            /* 0x503DA4 */
+            M_EvalNextParameter(&stParam);
+            GLI_xFogInfinite = M_ReturnParam_xValue(&stParam);
+        }
+        return(p_stTree);
+        break;
+
     case eProc_SetFogBlend:
-        p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        GLI_xFogBlendNear = AI_PROC_xReadReal(&stParam);
-        p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stNext, &stParam);
-        GLI_xFogBlendFar  = AI_PROC_xReadReal(&stParam);
-        return p_stNext;
+        {
+            MTH_tdxReal xDist;
+
+            M_EvalNextParameter(&stParam);
+            xDist=M_ReturnParam_xValue(&stParam);
+
+            GLI_xFogBlendNear = xDist;
+
+            M_EvalNextParameter(&stParam);
+            xDist=M_ReturnParam_xValue(&stParam);
+
+            GLI_xFogBlendFar = xDist;
+        }
+        return(p_stTree);
+        break;
+
     case eProc_RestoreFog:
-        if (GLI_g_bSaveFog)
         {
-            GLI_stFogColor.xR = GLI_g_stSaveFog.stColor.xR;
-            GLI_stFogColor.xG = GLI_g_stSaveFog.stColor.xG;
-            GLI_stFogColor.xB = GLI_g_stSaveFog.stColor.xB;
-            GLI_stFogColor.xA = GLI_g_stSaveFog.stColor.xA;
-            GLI_xFogNear      = GLI_g_stSaveFog.xDepthStart;
-            GLI_xFogFar       = GLI_g_stSaveFog.xDepthEnd;
-            GLI_xFogInfinite  = GLI_g_stSaveFog.xInfinite;
-            GLI_xFogBlendNear = GLI_g_stSaveFog.xBlendStart;
-            GLI_xFogBlendFar  = GLI_g_stSaveFog.xBlendEnd;
-            GLI_g_bSaveFog = FALSE;
-            GLI_cGlobalFogIsOn = cGlobalFogIsOn;
+
+            if (GLI_g_bSaveFog)
+            {
+                GLI_stFogColor.xR = GLI_g_stSaveFog.stColor.xR;
+                GLI_stFogColor.xG = GLI_g_stSaveFog.stColor.xG;
+                GLI_stFogColor.xB = GLI_g_stSaveFog.stColor.xB;
+                GLI_stFogColor.xA = GLI_g_stSaveFog.stColor.xA;
+                GLI_xFogNear      = GLI_g_stSaveFog.xDepthStart;
+                GLI_xFogFar       = GLI_g_stSaveFog.xDepthEnd;
+                GLI_xFogInfinite  = GLI_g_stSaveFog.xInfinite;
+                GLI_xFogBlendNear = GLI_g_stSaveFog.xBlendStart;
+                GLI_xFogBlendFar  = GLI_g_stSaveFog.xBlendEnd;
+                GLI_g_bSaveFog = FALSE;
+                GLI_cGlobalFogIsOn = cGlobalFogIsOn;
+            }
         }
-        return p_stTree;
+        return(p_stTree);
+        break;
+
     case eProc_SaveFog:
-        if (!GLI_g_bSaveFog)
         {
-            GLI_g_stSaveFog.stColor.xR  = GLI_stFogColor.xR;
-            GLI_g_stSaveFog.stColor.xG  = GLI_stFogColor.xG;
-            GLI_g_stSaveFog.stColor.xB  = GLI_stFogColor.xB;
-            GLI_g_stSaveFog.stColor.xA  = GLI_stFogColor.xA;
-            GLI_g_stSaveFog.xDepthStart = GLI_xFogNear;
-            GLI_g_stSaveFog.xDepthEnd   = GLI_xFogFar;
-            GLI_g_stSaveFog.xInfinite   = GLI_xFogInfinite;
-            GLI_g_stSaveFog.xBlendStart = GLI_xFogBlendNear;
-            GLI_g_stSaveFog.xBlendEnd   = GLI_xFogBlendFar;
-            GLI_g_bSaveFog = TRUE;
-            cGlobalFogIsOn = GLI_cGlobalFogIsOn;
+
+            if (!GLI_g_bSaveFog)
+            {
+                GLI_g_stSaveFog.stColor.xR  = GLI_stFogColor.xR;
+                GLI_g_stSaveFog.stColor.xG  = GLI_stFogColor.xG;
+                GLI_g_stSaveFog.stColor.xB  = GLI_stFogColor.xB;
+                GLI_g_stSaveFog.stColor.xA  = GLI_stFogColor.xA;
+                GLI_g_stSaveFog.xDepthStart = GLI_xFogNear;
+                GLI_g_stSaveFog.xDepthEnd   = GLI_xFogFar;
+                GLI_g_stSaveFog.xInfinite   = GLI_xFogInfinite;
+                GLI_g_stSaveFog.xBlendStart = GLI_xFogBlendNear;
+                GLI_g_stSaveFog.xBlendEnd   = GLI_xFogBlendFar;
+                GLI_g_bSaveFog = TRUE;
+                cGlobalFogIsOn = GLI_cGlobalFogIsOn;
+            }
         }
-        return p_stTree;
+        return(p_stTree);
+        break;
+
     default:
-        return p_stTree;
+        break;
     }
+    return(p_stTree);
 }
 
 /* 0x00468E90 */
@@ -6753,7 +6798,7 @@ tdstNodeInterpret *__cdecl fn_p_stPlayDemo(
     char              *p_cDollar;
     char               cNext;
 
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    M_EvalNextParameter(&stParam);
     p_cMapName = fn_szGetStringFromTextOrStringParam(&stParam);
     fn_lGetSubMapNumber();
     if (*p_cMapName == '*')
@@ -6778,12 +6823,12 @@ tdstNodeInterpret *__cdecl fn_p_stPlayDemo(
 
 l_NextParams:
 
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    M_EvalNextParameter(&stParam);
     fn_szGetStringFromTextOrStringParam(&stParam);
 
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    M_EvalNextParameter(&stParam);
 
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    M_EvalNextParameter(&stParam);
     fn_szGetStringFromTextOrStringParam(&stParam);
     return p_stTree;
 }
@@ -7583,8 +7628,8 @@ tdstNodeInterpret *__cdecl fn_p_stBreakKeyword(
 tdstNodeInterpret *__cdecl fn_p_stNoneProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    (void)p_SuperObjPerso;
-    return p_stTree;
+  p_SuperObjPerso=p_SuperObjPerso;
+  return(p_stTree);
 }
 
 tdstNodeInterpret *__cdecl fn_p_stAGOProcedure(
@@ -7592,32 +7637,51 @@ tdstNodeInterpret *__cdecl fn_p_stAGOProcedure(
 {
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
     AI_tdstGetSetParam    stParam;
-    unsigned long         ulEffectType;
-    MTH3D_tdstVector      stVec1, stVec2;
-    void                 *hVisualMaterial;
-    float                 xValue;
+    GMT_tdxHandleToGameMaterial hGameMaterial;
+    ACP_tdxHandleOfMaterial hVisualMaterial=NULL;
+    MTH3D_tdstVector     *p_stPosition, *p_stDirection;
+    MTH3D_tdstVector      stPosition, stDirection;
+    unsigned long         PartType;
+    MTH_tdxReal           xParameter;
 
-    if (eProcedureId != eProc_LaunchAGO)
-        return p_stTree;
+    switch(eProcedureId)
+    {
+    case eProc_LaunchAGO:
 
-    M_EvalNextParameter(&stParam);
-    ulEffectType = M_GetSetParam_ulValue(&stParam);
+        M_EvalNextParameter(&stParam);
+        PartType=M_GetSetParam_ulValue(&stParam);
 
-    M_EvalNextParameter(&stParam);
-    stVec1 = M_GetSetParam_stVertexValue(&stParam);
-    M_EvalNextParameter(&stParam);
-    stVec2 = M_GetSetParam_stVertexValue(&stParam);
+        M_EvalNextParameter(&stParam);
+        p_stPosition = &M_GetSetParam_stVertexValue(&stParam);
+        stPosition.xX=p_stPosition->xX;
+        stPosition.xY=p_stPosition->xY;
+        stPosition.xZ=p_stPosition->xZ;
 
-    /* 0x00419B90 */
-    M_EvalNextParameter(&stParam);
-    hVisualMaterial = NULL;
-    if (M_GetSetParam_hGameMaterial(&stParam) != NULL)
-        hVisualMaterial = GMT_fn_hGetVisualMaterial(M_GetSetParam_hGameMaterial(&stParam));
+        M_EvalNextParameter(&stParam);
+        p_stDirection = &M_GetSetParam_stVertexValue(&stParam);
+        stDirection.xX=p_stDirection->xX;
+        stDirection.xY=p_stDirection->xY;
+        stDirection.xZ=p_stDirection->xZ;
 
-    M_EvalNextParameter(&stParam);
-    xValue = M_ReturnParam_xValue(&stParam);
+        M_EvalNextParameter(&stParam);
+        hGameMaterial=M_GetSetParam_hGameMaterial(&stParam);
+        hVisualMaterial=NULL;
+        if (hGameMaterial!=NULL)
+        {
+        hVisualMaterial=GMT_fn_hGetVisualMaterial(hGameMaterial);
+        }
 
-    AGO_vAddParticle(ulEffectType, &stVec1, &stVec2, hVisualMaterial, xValue);
+        M_EvalNextParameter(&stParam);
+        xParameter = M_ReturnParam_xValue(&stParam);
+
+        AGO_vAddParticle(PartType,&stPosition,&stDirection,hVisualMaterial,xParameter);
+
+        return(p_stTree);
+        break ;
+
+    default:
+        break;
+    }
     return(p_stTree);
 }
 

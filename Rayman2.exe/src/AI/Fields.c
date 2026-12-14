@@ -24,7 +24,9 @@ void __cdecl fn_vGetFieldTypeVector(AI_tdstGetSetParam *p_stValue)
 unsigned char __cdecl fn_ucSetFieldDefaultFunction(HIE_tdxHandleToSuperObject hSuperObjPerso,
                                                    AI_tdstGetSetParam *p_stGetSetParam)
 {
-    return 0;
+    hSuperObjPerso=hSuperObjPerso;
+    p_stGetSetParam=p_stGetSetParam;
+    return(C_INVALID_SET);
 }
 
 /* 0x0048CE20 */

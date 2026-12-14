@@ -79,6 +79,7 @@ static __inline unsigned long HIE_fn_ulGetSuperObjectType(struct HIE_tdstSuperOb
 #define AI_FR2_xNormEpsilon (1.0e-9f)
 
 #include "AI/GSParam.h"
+#include "TMR/Specif/counter.h"
 #include "AI/StrIntel.h"
 
 struct WP_tdstGraph_;
@@ -204,9 +205,6 @@ static __inline unsigned char AI_F1_uc3dDataGetLightComputationFrequency(MS_tdxH
         (_acc).xY += _p_stN->xY;                                                         \
         (_acc).xZ += _p_stN->xZ;                                                         \
     } while (0)
-
-#pragma optimize("y", off)
-#pragma optimize("", on)
 
 #include "DNM/DNM_types.h"
 /* 0x00479220 */
@@ -3159,16 +3157,12 @@ tdstNodeInterpret *__cdecl fn_p_stGetCPUCounter(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
 
-    __asm {
-        push edx
-        _emit 0x0F
-        _emit 0x31
-        pop edx
-        mov ecx, p_stValue
-        mov [ecx], eax
-        mov eax, p_stTree
-        mov dword ptr [ecx+0Ch], 6
-    }
+	unsigned long		ulValue;
+
+	ulValue = TMR_fn_ulFastGetInternalCounter();
+
+	M_Full_GetSetParam_Integer(p_stValue, ulValue);
+    return(p_stTree);
 }
 
 /* 0x00478580 */
@@ -6509,13 +6503,13 @@ tdstNodeInterpret *__cdecl fn_p_stSaveGameFunction(
             case eFunc_EraseGame:
                 if (lSlotId == 0) { GAM_PC_fn_lEnsureDefaultSaveSlot(); lSlotId = 1; }
                 GAM_PC_fn_ucErasePrepSaveSlot(lSlotId);
-                bReturn = (unsigned char)GAM_PC_fn_ulRemoveSaveSlotNode(lSlotId);
+                bReturn = GAM_PC_fn_ulRemoveSaveSlotNode(lSlotId);
                 if (lSlotId == (long) g_stGameOptions.ulCurrentSlot)
                     g_stGameOptions.ulCurrentSlot = 0;
                 break;
 
             case AI_PC_C_bSaveCurrentGameOptions:
-                bReturn = (unsigned char)GAM_PC_fn_ulEraseSaveSlotDir(lSlotId);
+                bReturn = GAM_PC_fn_ulEraseSaveSlotDir(lSlotId);
                 g_stGameOptions.ulCurrentSlot = lSlotId;
                 if (GAM_PC_g_ulSaveSlotCount2 == 0)
                     g_stGameOptions.ulCurrentSlot = 1;
@@ -6530,7 +6524,7 @@ tdstNodeInterpret *__cdecl fn_p_stSaveGameFunction(
         break;
 
     case eFunc_GetCurrentSlot:
-        bReturn = (unsigned char)g_stGameOptions.ulCurrentSlot;
+        bReturn = g_stGameOptions.ulCurrentSlot;
         break;
 
     default:

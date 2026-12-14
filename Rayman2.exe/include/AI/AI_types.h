@@ -6,32 +6,16 @@
 #include "HIE/HIE_types.h"
 #include "AI/AI_globals.h"
 
-typedef struct AI_tdstActionTableEntry_
-{
-    unsigned char  a_ucActionParamBlob[0x60];
-    void          *p_stNode;
-    unsigned char  bUsed;
-    unsigned char  ucNumRule;
-    unsigned char  bUseDefaultActionReturn;
-    unsigned char  ucNewActionReturn;
-} AI_tdstActionTableEntry;
-
-typedef struct AI_tdstActionTable_
-{
-    AI_tdstActionTableEntry *p_stEntry;
-    unsigned char            ucNbEntries;
-    unsigned char            ucNbEntriesUsed;
-    unsigned char            ucCurrentEntry;
-    unsigned char            _ucPad;
-} AI_tdstActionTable;
+struct tdstActionTableEntry_;
+struct tdstActionTable_;
 
 extern unsigned char g_ucUseDefaultActionReturn;
 extern unsigned char g_ucNewActionReturn;
 
-AI_tdstActionTableEntry *__cdecl fn_p_stSimulateAllocActionTableEntry(
+struct tdstActionTableEntry_ *__cdecl fn_p_stSimulateAllocActionTableEntry(
     char **p_ptr, unsigned char ucActionTableNbEntry);
 
-AI_tdstActionTable *__cdecl fn_p_stSimulateAllocActionTable(
+struct tdstActionTable_ *__cdecl fn_p_stSimulateAllocActionTable(
     char **p_ptr, unsigned char ucActionTableNbEntry);
 
 struct AI_tdstAIModel_;
@@ -65,7 +49,7 @@ typedef struct AI_tdstIntelligence_
     void             *p_stCurrentSchedule;
     void             *p_stCurrentComport;
     void             *p_stPrevComport;
-    AI_tdstActionTable *p_stActionTable;
+    struct tdstActionTable_ *p_stActionTable;
     unsigned long     ulNoComportInit;
 } AI_tdstIntelligence;
 
@@ -1021,18 +1005,6 @@ typedef struct AI_tdstComport_
 #define AI_M_GetNbRules(p_stInt)              (AI_M_GetComportNbRules(AI_M_GetCurrentComport(p_stInt)))
 #define AI_M_GetNodeInterpret(p_Tree)         ((p_Tree)->p_stNodeInterpret)
 #define AI_M_GetNodeInterpretN(p_Tree, NNode) (&(AI_M_GetNodeInterpret(p_Tree)[NNode]))
-#define AI_M_ActionTableNbEntries(p_stInt)    ((p_stInt)->p_stActionTable->ucNbEntries)
-
-#define AI_M_ActionTableNbEntriesUsed(p_stInt)   ((p_stInt)->p_stActionTable->ucNbEntriesUsed)
-#define AI_M_IsActionTableUsed(p_stInt)          (AI_M_ActionTableNbEntriesUsed(p_stInt) != 0)
-#define AI_M_ActionTableEntryN(p_stInt, N)       ((p_stInt)->p_stActionTable->p_stEntry[(N)])
-#define AI_M_ActionTableNumNode(p_stInt, N)      (AI_M_ActionTableEntryN(p_stInt, N).p_stNode)
-#define AI_M_ActionTableUseActionReturn(p_stInt, N) (AI_M_ActionTableEntryN(p_stInt, N).bUseDefaultActionReturn)
-#define AI_M_ActionTableNewActionReturn(p_stInt, N) (AI_M_ActionTableEntryN(p_stInt, N).ucNewActionReturn)
-#define AI_M_ActionTableUseFlag(p_stInt, N)      (AI_M_ActionTableEntryN(p_stInt, N).bUsed)
-#define AI_M_ActionTableNumRule(p_stInt, N)      (AI_M_ActionTableEntryN(p_stInt, N).ucNumRule)
-#define AI_M_ActionTableParam(p_stInt, N)        (AI_M_ActionTableEntryN(p_stInt, N).a_ucActionParamBlob)
-#define AI_M_ActionTableCurrentEntry(p_stInt)    ((p_stInt)->p_stActionTable->ucCurrentEntry)
 
 void __cdecl fn_vInitActionTableEntry(AI_tdstIntelligence *p_stIntelligence, unsigned char ucNEntry,
                                       unsigned char ucNumRule, tdstNodeInterpret *p_stNode, unsigned char bfUsed);

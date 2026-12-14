@@ -172,9 +172,6 @@
 
 #include "MEC/dnmdynam.h"
 
-#pragma optimize("y", off)
-#pragma optimize("", on)
-
 #include "GAM/Micros.h"
 
 #include "SND/sndldbin.h"

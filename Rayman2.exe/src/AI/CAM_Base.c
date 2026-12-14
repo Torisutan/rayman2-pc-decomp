@@ -505,8 +505,6 @@ void CAM_fn_vComputeMovePosWithDynTheta(CAM_tdstUpdateCamera *_p_stStruct)
 }
 
 typedef int CAM_tdxCtxKnob0;
-
-typedef int CAM_Base_CAM_fn_vComputeSpeed_knob0, CAM_Base_CAM_fn_vComputeSpeed_knob1;
 void CAM_fn_vComputeSpeed(CAM_tdstUpdateCamera *_p_stStruct)
 {
 

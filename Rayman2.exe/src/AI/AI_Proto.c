@@ -27,6 +27,7 @@
 #include "AI/DsgMem.h"
 #include "AI/AI_Proto.h"
 #include "AI/ActConst.h"
+#include "AI/ActTable.h"
 #include "AI/StrIntel.h"
 #include "AI/DsgVarTable.h"
 #include "SAI/SAI.h"
@@ -655,15 +656,15 @@ AI_tdstDsgMem *__cdecl fn_p_stSimulateAllocDsgMem(
 
 
 
-AI_tdstActionTableEntry *__cdecl fn_p_stSimulateAllocActionTableEntry(
+tdstActionTableEntry *__cdecl fn_p_stSimulateAllocActionTableEntry(
     char **p_ptr,
     unsigned char ucActionTableNbEntry)
 {
-    AI_tdstActionTableEntry *p_stActionTableEntry = NULL;
-    p_stActionTableEntry = (AI_tdstActionTableEntry *)(*p_ptr);
+    tdstActionTableEntry *p_stActionTableEntry = NULL;
+    p_stActionTableEntry = (tdstActionTableEntry *)(*p_ptr);
     memset(*p_ptr, 0,
-           ucActionTableNbEntry * sizeof(AI_tdstActionTableEntry));
-    (*p_ptr) += (ucActionTableNbEntry * sizeof(AI_tdstActionTableEntry));
+           ucActionTableNbEntry * sizeof(tdstActionTableEntry));
+    (*p_ptr) += (ucActionTableNbEntry * sizeof(tdstActionTableEntry));
     return p_stActionTableEntry;
 }
 
@@ -673,19 +674,19 @@ AI_tdstActionTableEntry *__cdecl fn_p_stSimulateAllocActionTableEntry(
 
 
 
-AI_tdstActionTable *__cdecl fn_p_stSimulateAllocActionTable(
+tdstActionTable *__cdecl fn_p_stSimulateAllocActionTable(
     char **p_ptr,
     unsigned char ucActionTableNbEntry)
 {
-    AI_tdstActionTable      *p_stActionTable = NULL;
-    AI_tdstActionTableEntry *p_stEntry       = NULL;
+    tdstActionTable      *p_stActionTable = NULL;
+    tdstActionTableEntry *p_stEntry       = NULL;
     unsigned char            ucNEntry;
 
     if (ucActionTableNbEntry != 0)
     {
-        p_stActionTable = (AI_tdstActionTable *)(*p_ptr);
-        memset(*p_ptr, 0, sizeof(AI_tdstActionTable));
-        (*p_ptr) += sizeof(AI_tdstActionTable);
+        p_stActionTable = (tdstActionTable *)(*p_ptr);
+        memset(*p_ptr, 0, sizeof(tdstActionTable));
+        (*p_ptr) += sizeof(tdstActionTable);
     }
     else
     {

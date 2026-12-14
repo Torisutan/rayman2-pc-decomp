@@ -245,18 +245,16 @@ tdstNodeInterpret *__cdecl fn_p_stVectorOperator(
 }
 
 /* 0x00481C10 */
-tdstNodeInterpret *__cdecl fn_p_stOperatorGetPerso(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree,
-    HIE_tdstSuperObject **hSuperObjPersoFound)
+tdstNodeInterpret *__cdecl fn_p_stOperatorGetPerso(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, HIE_tdstSuperObject **hSuperObjPersoFound)
 {
   HIE_tdstSuperObject *hSuperObjPerso;
   AI_tdstGetSetParam stValue;
 
 	M_EvalNextParameter(&stValue);
 
-  hSuperObjPerso = (HIE_tdstSuperObject *)M_GetSetParam_p_stSupObjValue(&stValue);
+  hSuperObjPerso = M_GetSetParam_p_stSupObjValue(&stValue);
 	*hSuperObjPersoFound=hSuperObjPerso;
-	return p_stTree;
+	return(p_stTree);
 }
 
 /* 0x00481C50 */

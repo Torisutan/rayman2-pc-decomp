@@ -37,7 +37,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalMacro(
     g_ucIsInMacro++;
 
     ucIndTabAction = fn_ucIsRuleInActionTable(g_p_stIntelligence, g_ucNRule);
-    if (ucIndTabAction >= AI_M_ActionTableNbEntries(g_p_stIntelligence))
+    if (ucIndTabAction >= M_ActionTableNbEntries(g_p_stIntelligence))
     {
 
         AI_M_GetNodeInterpret(AI_M_GetMacroCurrentTree(p_stMacro)) =
@@ -77,7 +77,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalMacro(
     else
     {
         ucIndTabAction = fn_ucIsRuleInActionTable(g_p_stIntelligence, g_ucNRule);
-        if (ucIndTabAction < AI_M_ActionTableNbEntries(g_p_stIntelligence))
+        if (ucIndTabAction < M_ActionTableNbEntries(g_p_stIntelligence))
         {
             tdstNodeInterpret *p_stTreeTmp = fn_p_stGetTableAction(g_p_stIntelligence, ucIndTabAction);
             if (M_GetTypeInterpret(p_stTreeTmp) != AI_E_ti_MacroRef)
@@ -565,38 +565,37 @@ static unsigned char fn_ucComputeActionNextPerso(HIE_tdstSuperObject *p_SuperObj
 tdstNodeInterpret *__cdecl fn_p_stEvalMetaAction(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    tdstNodeInterpret *p_stTreeForActionTable = (g_ucIsInMacro != 0) ? g_p_stTreeMacro : p_stTree;
-    unsigned long         eMetaActionId;
+    tdstNodeInterpret *p_stTreeForActionTable = (g_ucIsInMacro != 0)?g_p_stTreeMacro:p_stTree;
+    enum tdeMetaActionId_ eMetaActionId;
 
-    if ((AI_M_ActionTableCurrentEntry(g_p_stIntelligence) =
-            fn_ucIsRuleAndNodeInActionTable(g_p_stIntelligence, g_ucNRule, p_stTreeForActionTable))
-        < AI_M_ActionTableNbEntries(g_p_stIntelligence))
+    if ((M_ActionTableCurrentEntry(g_p_stIntelligence)
+        =
+        fn_ucIsRuleAndNodeInActionTable(g_p_stIntelligence, g_ucNRule, p_stTreeForActionTable))<M_ActionTableNbEntries(g_p_stIntelligence))
     {
         eMetaActionId = M_eMetaActionIdInterpret(p_stTree);
 
-        if (AI_M_NodeToSkip(p_stTree))
-        {
-            p_stTree += AI_M_NodeToSkip(p_stTree);
-        }
-        else
-        {
-            tdstNodeInterpret *p_stTreeInit = p_stTree;
-            p_stTree = fn_p_stSwapNextParameter2(p_stTree + 1);
-            AI_M_NodeToSkip(p_stTreeInit) = (unsigned short)(p_stTree - p_stTreeInit);
-        }
+     	if(M_NodeToSkip(p_stTree))
+		{
+		  p_stTree+=M_NodeToSkip(p_stTree);
+		}
+		else
+		{
+		  tdstNodeInterpret *p_stTreeInit=p_stTree;
+		  p_stTree = fn_p_stSwapNextParameter2(p_stTree+1);
+   		  M_NodeToSkip(p_stTreeInit)=(unsigned short) (p_stTree-p_stTreeInit);
+		}
 
-        M_Full_GetSetParam_ActionReturn(p_stValue,
-            (long)fn_ucComputeActionNextPerso(p_SuperObjPerso, eMetaActionId));
+        M_Full_GetSetParam_ActionReturn(p_stValue, (long) fn_ucComputeActionNextPerso(p_SuperObjPerso, eMetaActionId) );
         bSomethingDone = TRUE;
         return p_stTree;
     }
     else
     {
+
         fn_vUnuseAllRulesWhichHaveGreaterNumRule(g_p_stIntelligence, g_ucNRule);
 
-        if ((AI_M_ActionTableCurrentEntry(g_p_stIntelligence) =
-                fn_ucFindPlaceInActionTable(g_p_stIntelligence))
-            < AI_M_ActionTableNbEntries(g_p_stIntelligence))
+        if ((M_ActionTableCurrentEntry(g_p_stIntelligence)
+            =fn_ucFindPlaceInActionTable(g_p_stIntelligence))<M_ActionTableNbEntries(g_p_stIntelligence))
         {
 
             fn_vUseCurrentActionTableEntry(g_p_stIntelligence, g_ucNRule, p_stTree);
@@ -605,7 +604,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalMetaAction(
             p_stTree++;
 
             bSomethingDone = TRUE;
-            return fn_p_stComputeActionStartPerso(p_SuperObjPerso, p_stTree, eMetaActionId, p_stValue);
+            return(fn_p_stComputeActionStartPerso(p_SuperObjPerso, p_stTree, eMetaActionId, p_stValue));
         }
         else
         {
@@ -622,8 +621,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalTree(
     tdstNodeInterpret *p_stTree,
     AI_tdstGetSetParam   *p_stValue)
 {
-    return a_stTypeTable[M_GetTypeInterpret(p_stTree)].p_fn_p_stEvalTypePtr(
-        p_SuperObjPerso, p_stTree, p_stValue);
+    return(a_stTypeTable[M_GetTypeInterpret(p_stTree)].p_fn_p_stEvalTypePtr(p_SuperObjPerso,p_stTree,p_stValue));
 }
 
 /* 0x480BB0 */
@@ -746,7 +744,7 @@ unsigned char __cdecl fn_ucIntelligenceRulesEngine(HIE_tdstSuperObject *p_SuperO
 
 BeginComport:
     cNIntelligenceRule = (char)(AI_M_GetNbRules(p_stIntelligence) - 1);
-    ucTableNbEntries   = AI_M_ActionTableNbEntries(p_stIntelligence);
+    ucTableNbEntries   = M_ActionTableNbEntries(p_stIntelligence);
 
     for (cNRule = 0; cNRule <= cNIntelligenceRule; cNRule++)
     {
@@ -794,7 +792,7 @@ unsigned char __cdecl fn_ucIntelligenceScheduleEngine(HIE_tdstSuperObject *p_Sup
 
     g_ucNRule = 0;
     ucIndTabAction = fn_ucIsRuleInActionTable(p_stIntelligence, g_ucNRule);
-    if (ucIndTabAction < AI_M_ActionTableNbEntries(p_stIntelligence))
+    if (ucIndTabAction < M_ActionTableNbEntries(p_stIntelligence))
         p_stTree = fn_p_stGetTableAction(p_stIntelligence, ucIndTabAction);
 
     if (M_IsTheEndOfTree(p_stTree))
@@ -815,7 +813,7 @@ void __cdecl fn_vComputeScheduleInterrupt(AI_tdstIntelligence *p_stIntelligence)
 {
     unsigned char ucIndTabAction = fn_ucIsRuleInActionTable(p_stIntelligence, 0);
 
-    if (ucIndTabAction < AI_M_ActionTableNbEntries(p_stIntelligence))
+    if (ucIndTabAction < M_ActionTableNbEntries(p_stIntelligence))
     {
 
         AI_M_GetCurrentSchedule(p_stIntelligence) =

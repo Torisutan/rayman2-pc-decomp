@@ -3,8 +3,9 @@
 #include "GAM/GAM_types.h"
 #include "AI/AI_globals.h"
 #include "AI/AI_Proto.h"
+#include "SPO/HieExt.h"
 
-void __cdecl fn_vReinitActors(HIE_tdstSuperObject *p_stSO);
+void __cdecl fn_vReinitActors(HIE_tdxHandleToSuperObject hSuperObj);
 
 void __cdecl AI_PC_fn_vReinitAIInDynamicWorlds(void)
 {
@@ -12,31 +13,19 @@ void __cdecl AI_PC_fn_vReinitAIInDynamicWorlds(void)
     fn_vReinitActors(gp_stInactiveDynamicWorld);
 }
 
-void __cdecl fn_vReinitActors(HIE_tdstSuperObject *p_stSO)
+void __cdecl fn_vReinitActors(HIE_tdxHandleToSuperObject hSuperObj)
 {
-    if (p_stSO->ulTypeOfLinkedObject == 2)
-    {
-        struct tdstEngineObject_ *p_stEngineObject = (struct tdstEngineObject_ *)p_stSO->hLinkedObject.p_Void;
+    struct tdstEngineObject_ *p_stEngineObject;
+    HIE_tdxHandleToSuperObject hChild, hNextChild;
+    long i;
 
-        if (p_stEngineObject->h_Brain != NULL)
-        {
-            fn_vReinitAIWithFlags(M_pstGetMindOfBrain(p_stEngineObject->h_Brain), 0);
-            return;
-        }
+    if( (HIE_fn_ulGetSuperObjectType(hSuperObj) == HIE_C_ulActor) )
+    {
+        p_stEngineObject = (tdstEngineObject *)M_GetEngineObject(hSuperObj);
+        if(p_stEngineObject->h_Brain)
+            fn_vReinitAIWithFlags(M_pstGetMindOfBrain(p_stEngineObject->h_Brain),OTI_WhenGameStart);
     }
     else
-    {
-        HIE_tdstSuperObject *p_stChild;
-        HIE_tdstSuperObject *p_stNextChild;
-
-        /* 0x0047DA07 */
-        for (p_stChild = p_stSO->hFirstElementDyn,
-             p_stNextChild = HIE_fn_hForceGetSuperObjectNextBrother(p_stChild);
-             p_stChild != NULL;
-             p_stChild = p_stNextChild,
-             p_stNextChild = HIE_fn_hForceGetSuperObjectNextBrother(p_stNextChild))
-        {
-            fn_vReinitActors(p_stChild);
-        }
-    }
+        HIE_M_ForEachMovingChildOf( hSuperObj, hChild, hNextChild, i )
+            fn_vReinitActors(hChild);
 }

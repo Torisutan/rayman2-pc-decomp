@@ -10826,7 +10826,7 @@
 "name": "SAI_fn_bInsertAnElementInList",
 "src": "src/SAI/SAI_Priv.c",
 "len": 696,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0044A500",
@@ -16747,7 +16747,7 @@
 "addr": "0x00468B90",
 "name": "fn_p_stFogProcedure",
 "src": "src/AI/Procedur.c",
-"len": 780,
+"len": 756,
 "verdict": "MISMATCH"
 },
 {
@@ -18519,7 +18519,7 @@
 "name": "fn_lAddColor",
 "src": "src/AI/Function.c",
 "len": 200,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0047D6A0",
@@ -20073,7 +20073,7 @@
 "name": "CAM_fn_vComputeSpeed",
 "src": "src/AI/CAM_Base.c",
 "len": 1580,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00485180",
@@ -20577,7 +20577,7 @@
 "name": "MGT_fn_p_stGetInfo",
 "src": "src/AI/MGT_Proc.c",
 "len": 196,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00488480",
@@ -21823,7 +21823,7 @@
 "name": "INT_fn_bDetectIntersectSegmentWithSphere",
 "src": "src/INT/Inters.c",
 "len": 754,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00491D50",

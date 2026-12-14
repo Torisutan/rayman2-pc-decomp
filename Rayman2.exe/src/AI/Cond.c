@@ -1060,10 +1060,10 @@ tdstNodeInterpret *__cdecl fn_p_st_HandledCondition(
 {
     AI_tdstGetSetParam stParam;
 
-    p_stTree  = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    *p_lValue = (long)M_ObjectIsAlreadyTreated(
-                    (struct tdstEngineObject_ *)stParam.uParam.p_stEngObjValue);
-    return p_stTree;
+    M_EvalNextParameter( &stParam );
+
+    *p_lValue = (long) M_ObjectIsAlreadyTreated(M_GetSetParam_p_stEngineObjValue(&stParam));
+    return (p_stTree);
 }
 
 /* 0x0048AEA0 */
