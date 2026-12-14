@@ -262,7 +262,7 @@ void __cdecl fn_vLoadFix(void)
 #endif
 }
 
-/* 0x402960 */
+/* 0x0042E010 */
 void fn_vLastDesinitEngine(void)
 {
     GAM_fn_vSetEngineInFixMode();
@@ -270,9 +270,9 @@ void fn_vLastDesinitEngine(void)
     GAM_PC_fn_vDeleteEngineFixViewport();
     GLI_vCloseGli();
     if (SNA_PC_fn_ucGetLoadType() == 1)
-        GAM_PC_fn_vShutdownInputDevices();
+        IPT_fn_vDesinitInputWhenLoadSnapshot();
     else
-        GAM_PC_fn_vShutdownInputDevices();
+        IPT_fn_vDesinitInput();
     if (SNA_PC_fn_ucGetLoadType() == 2)
         GAM_fn_vSetEngineInFixMode();
     VIG_fn_vCloseBigFileVignette();
@@ -626,6 +626,7 @@ void fn_vInitLevelLoop(void)
     char  szSaveNextName[260];
     unsigned char abSaveTimer[sizeof(GAM_tdstEngineTimerStructure)];  /* 0x5003e4 */
     int   iSaveBlock488;
+    int   iIndex;
     MTH_tdxReal xSaveNear;
     void *pvSaveDrawSem;
     GLI_tdstCamera *p_stCam;
@@ -1006,20 +1007,13 @@ void fn_vInitLevelLoop(void)
 
     szSaveFirstName[0] = '\0';
     GLI_PC_fn_vReadIniString((char *)GAM_LL_szRegSection, (char *)GAM_LL_szRegLanguage, sizeof(szSaveFirstName), szSaveFirstName);
-    GAM_g_ucCurrentLanguage = 0;
-    if (g_stEngineStructure.ucNbLanguages != 0)
+    for (GAM_g_ucCurrentLanguage = 0, iIndex = 0; iIndex < g_stEngineStructure.ucNbLanguages; iIndex++)
     {
-        int iIndex  = 0;
-        while (_stricmp(szSaveFirstName, ((tdstLanguageStructure *)g_stEngineStructure.p_stLanguageTable)[iIndex].szLanguageCode) != 0)
+        if (_stricmp(szSaveFirstName, ((tdstLanguageStructure *)g_stEngineStructure.p_stLanguageTable)[iIndex].szLanguageCode) == 0)
         {
-            iIndex++;
-            if ((int)(unsigned int)g_stEngineStructure.ucNbLanguages <= iIndex)
-            {
-                GLD_PC_fn_vRestartFrameTimer();
-                return;
-            }
+            GAM_g_ucCurrentLanguage = (unsigned char)iIndex;
+            break;
         }
-        GAM_g_ucCurrentLanguage = (unsigned char)iIndex;
     }
     GLD_PC_fn_vRestartFrameTimer();
 }

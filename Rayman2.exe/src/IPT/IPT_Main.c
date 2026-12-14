@@ -226,7 +226,20 @@ void __cdecl IPT_PC_fn_vInitInputDevices(short sHistoricSize, HINSTANCE hInstanc
 #define GAM_PC_a_hINODevice   (IPT_g_hInputStructure.a_hINODevice)
 #define GAM_PC_C_lNbINODevice IPT_E_NumberOfDeviceEvent
 
-void __cdecl GAM_PC_fn_vShutdownInputDevices(void)
+/* 0x0042E010 */
+void IPT_fn_vDesinitInput(void)
+{
+    struct stDevice **ppDevice;
+
+    ppDevice = GAM_PC_a_hINODevice;
+    do {
+        INO_PC_wCheckInitReturnZero((void *)ppDevice);
+        ppDevice = ppDevice + 1;
+    } while ((intptr_t)ppDevice < (intptr_t)&GAM_PC_a_hINODevice[GAM_PC_C_lNbINODevice]);
+    INO_PC_fn_vShutdown();
+}
+
+void IPT_fn_vDesinitInputWhenLoadSnapshot()
 {
     struct stDevice **ppDevice;
 

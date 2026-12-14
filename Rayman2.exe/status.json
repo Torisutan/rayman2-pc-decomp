@@ -288,7 +288,7 @@
 },
 {
 "addr": "0x004019E0",
-"name": "GAM_PC_fn_vDispatchWmActivate",
+"name": "GAM_PC_fn_ulDispatchWmActivate",
 "src": "src/GAM/GameITF.c",
 "len": 151,
 "verdict": "MISMATCH"
@@ -311,8 +311,8 @@
 "addr": "0x00401B50",
 "name": "GAM_PC_fn_vDispatchWmUser",
 "src": "src/GAM/GameITF.c",
-"len": 240,
-"verdict": "MISMATCH"
+"len": 244,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00401C50",
@@ -339,14 +339,14 @@
 "addr": "0x00402150",
 "name": "fn_bCreateMainDisplayScreen",
 "src": "src/GAM/GameITF.c",
-"len": 385,
+"len": 375,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x004022D0",
 "name": "GAM_fn_WndProc",
 "src": "src/GAM/GameITF.c",
-"len": 746,
+"len": 665,
 "verdict": "MISMATCH"
 },
 {
@@ -423,8 +423,8 @@
 "addr": "0x00403060",
 "name": "fn_vLastDesinitEngine",
 "src": "src/GAM/Initeng.c",
-"len": 83,
-"verdict": "MISMATCH"
+"len": 94,
+"verdict": "EXACT"
 },
 {
 "addr": "0x004030C0",
@@ -640,7 +640,7 @@
 "addr": "0x00403730",
 "name": "fn_vInitLevelLoop",
 "src": "src/GAM/Initeng.c",
-"len": 2692,
+"len": 2681,
 "verdict": "MISMATCH"
 },
 {
@@ -8226,7 +8226,7 @@
 },
 {
 "addr": "0x0042E010",
-"name": "GAM_PC_fn_vShutdownInputDevices",
+"name": "IPT_fn_vDesinitInput",
 "src": "src/IPT/IPT_Main.c",
 "len": 33,
 "verdict": "EXACT"
@@ -18512,7 +18512,7 @@
 "name": "fn_lAddColor",
 "src": "src/AI/Function.c",
 "len": 200,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0047D6A0",
