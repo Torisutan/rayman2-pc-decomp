@@ -84,19 +84,7 @@ static GLD_tdhDevice                   g_hDeviceHandle;  /* 0x004E0EA4 */
 /* 0x004A6A98 */
 static int GAM_PC_g_bDesktopNot16Bpp;
 
-/* 0x401340 */
-static void fn_vEmptyFunction(void) { }
 #include "GAM/GameEng.h"
-#include "GAM/Input.h"
-
-/* 0x0049F374 */
-void (__cdecl *p_fn_vReadInput)(void)          = fn_vEngineReadInput;
-/* 0x0049F378 */
-void (__cdecl *p_fn_vNetEngine)(void)          = fn_vEmptyFunction;
-/* 0x0049F37C */
-void (__cdecl *p_fn_vEngine)(void)             = fn_vEmptyFunction;
-/* 0x0049F380 */
-void (*p_fn_vDisplayAll)()                     = fn_vEmptyFunction;
 
 /* 0x004E0ED8 */
 static void *GAM_PC_g_a4_pfnEngineCallback[4];
@@ -115,17 +103,6 @@ typedef struct GAM_PC_tdstMessageBoxRequest_
 #include "GLD/Specif/DevVpt.h"
 
 #include "GLD/GLD_Pub.h"
-
-#if defined(WIN32)
-extern int   (__cdecl *_imp__access)(const char *pszPath, int iMode);
-extern FILE *(__cdecl *_imp__fopen)(const char *pszPath, const char *pszMode);
-extern int   (__cdecl *_imp__fprintf)(FILE *pFile, const char *pszFmt, ...);
-extern int   (__cdecl *_imp__fclose)(FILE *pFile);
-#define _access (*_imp__access)
-#define fopen   (*_imp__fopen)
-#define fprintf (*_imp__fprintf)
-#define fclose  (*_imp__fclose)
-#endif
 
 unsigned long GAM_PC_g_ulMainThreadId;   /* 0x004A6A94 */
 #include "MMG/CpaMmg.h"
@@ -941,12 +918,12 @@ int __stdcall GAM_PC_fn_WinMain(HINSTANCE hInstance,
     }
     GetWindowsDirectoryA(szIniPath, sizeof(szIniPath));
     strcat(szIniPath, "\\UbiSoft");
-    if (_access(szIniPath, 0) != 0)
+    if (access(szIniPath, 0) != 0)
     {
         CreateDirectoryA(szIniPath, NULL);
     }
     strcat(szIniPath, "\\ubi.ini");
-    if (_access(szIniPath, 0) != 0)
+    if (access(szIniPath, 0) != 0)
     {
         pFile = fopen(szIniPath, "wt");
         if (pFile != NULL)

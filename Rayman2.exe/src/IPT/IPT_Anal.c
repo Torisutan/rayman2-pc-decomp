@@ -124,10 +124,6 @@ float __cdecl IPT_fn_lGetAnalogicValue(IPT_tdstEntryElement *_hEntryElement)
     return IPT_g_xDefaultAnalogicValue;
 }
 
-#if defined(WIN32)
-extern unsigned int (__cdecl *_imp__fread)(void *pBuffer, unsigned int uSize, unsigned int uCount, FILE *p_stFile);
-#define fread (*_imp__fread)
-#endif
 #define IPT_C_swKeyWordKeyPressed   ((short)0xf006)
 #define IPT_C_swKeyWordPadKey       ((short)0xf01a)
 

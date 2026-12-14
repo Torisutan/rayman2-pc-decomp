@@ -12,7 +12,9 @@
  "link_order": [
   {
    "src": "src/GAM/GameITF.c",
-   "flags": [],
+   "flags": [
+    "MD"
+   ],
    "toolchain": "vc5sp3"
   },
   {
@@ -464,12 +466,16 @@
   },
   {
    "src": "src/IPT/IPT_Main.c",
-   "flags": [],
+   "flags": [
+    "MD"
+   ],
    "toolchain": "vc5sp3"
   },
   {
    "src": "src/IPT/IPT_Anal.c",
-   "flags": [],
+   "flags": [
+    "MD"
+   ],
    "toolchain": "vc5sp3"
   },
   {
@@ -480,7 +486,8 @@
   {
    "src": "src/IPT/IPT_Hist.c",
    "flags": [
-    "G6"
+    "G6",
+    "MD"
    ],
    "toolchain": "vc5sp3"
   },
@@ -1102,7 +1109,9 @@
   },
   {
    "src": "src/INO/INO.c",
-   "flags": [],
+   "flags": [
+    "MD"
+   ],
    "toolchain": "vc5sp3"
   },
   {

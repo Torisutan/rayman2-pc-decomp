@@ -14,16 +14,8 @@
 
 INO_tdhDevice INO_PC_g_a_hDevices[INO_C_wNbMaxDevice];   /* 0x00509DE0 */
 
-#if defined(WIN32)
-extern long (__cdecl *_imp__time)(long *pTimer);
-extern void (__cdecl *_imp__srand)(unsigned int uiSeed);
-extern int  (__cdecl *_imp__rand)(void);
-#define time  (*_imp__time)
-#define srand (*_imp__srand)
-#define rand  (*_imp__rand)
-#else
+#include <stdlib.h>
 #include <time.h>
-#endif
 
 HWND      INO_PC_g_hWnd;
 HINSTANCE INO_PC_g_hInstance;

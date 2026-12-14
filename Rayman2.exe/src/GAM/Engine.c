@@ -93,10 +93,15 @@ static unsigned int gam_lcg_step(unsigned int seed)
 
 #include "GAM/GamSave.h"
 
-extern void (__cdecl *p_fn_vReadInput)(void);    /* 0x0049F374 */
-extern void (__cdecl *p_fn_vNetEngine)(void);    /* 0x0049F378 */
-extern void (__cdecl *p_fn_vEngine)(void);       /* 0x0049F37C */
-extern void (*p_fn_vDisplayAll)();              /* 0x0049F380 */
+#include "GAM/Input.h"
+
+/* 0x0049F374 */
+static void fn_vEmptyFunction(void) {}
+
+void (*p_fn_vReadInput)()  = fn_vEngineReadInput;
+void (*p_fn_vNetEngine)()  = fn_vEmptyFunction;
+void (*p_fn_vEngine)()     = fn_vEmptyFunction;
+void (*p_fn_vDisplayAll)() = fn_vEmptyFunction;
 
 /* 0x4046C0 */
 unsigned char GAM_fn_bIsStoppingProgram(void)

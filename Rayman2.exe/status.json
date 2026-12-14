@@ -66,8 +66,8 @@
 "addr": "0x004011C0",
 "name": "GLI_FatalExitOrSleep",
 "src": "src/GAM/GameITF.c",
-"len": 70,
-"verdict": "MISMATCH"
+"len": 71,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00401210",
@@ -218,13 +218,6 @@
 },
 {
 "addr": "0x00401540",
-"name": "_GAM_PC_fn_ulEngineThreadProc@4",
-"src": "src/GAM/GameITF.c",
-"len": 10,
-"verdict": "EXACT"
-},
-{
-"addr": "0x00401540",
 "name": "GAM_PC_fn_ulEngineThreadProc@4",
 "src": "src/GAM/GameITF.c",
 "len": 10,
@@ -318,7 +311,7 @@
 "addr": "0x00401B50",
 "name": "GAM_PC_fn_vDispatchWmUser",
 "src": "src/GAM/GameITF.c",
-"len": 236,
+"len": 240,
 "verdict": "MISMATCH"
 },
 {
@@ -332,7 +325,7 @@
 "addr": "0x00401D40",
 "name": "GAM_PC_fn_WinMain",
 "src": "src/GAM/GameITF.c",
-"len": 656,
+"len": 654,
 "verdict": "MISMATCH"
 },
 {
@@ -8257,7 +8250,7 @@
 "name": "IPT_PC_fn_p_stFindEntryByName",
 "src": "src/IPT/IPT_Main.c",
 "len": 80,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042E110",
@@ -8410,7 +8403,7 @@
 "addr": "0x0042E8F0",
 "name": "IPT_fn_bSaveOptionsInFile",
 "src": "src/IPT/IPT_Anal.c",
-"len": 266,
+"len": 262,
 "verdict": "MISMATCH"
 },
 {
@@ -8418,7 +8411,7 @@
 "name": "IPT_fn_bLoadOptionsFromFile",
 "src": "src/IPT/IPT_Anal.c",
 "len": 175,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042EAC0",
@@ -8697,7 +8690,7 @@
 "addr": "0x00430880",
 "name": "IPT_fn_vActualizeHistoric",
 "src": "src/IPT/IPT_Hist.c",
-"len": 1068,
+"len": 1069,
 "verdict": "MISMATCH"
 },
 {

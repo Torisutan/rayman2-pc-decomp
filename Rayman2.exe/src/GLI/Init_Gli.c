@@ -44,13 +44,6 @@ typedef long (__cdecl *pfn_SetCommonFct_t)(char const *, void *);
 
 long g_lGliInit = 0;
 
-#include "SND/sound3D.h"
-
-#if defined(WIN32)
-extern void (__cdecl *_imp__exit)(int iStatus);
-#define exit (*_imp__exit)
-#endif
-
 static long GLI_PC_s_bFirstInitPending = 1;   /* 0x0049FD0C */
 
 #define GLI_K_xRefreshRateMin  (40.0f)
