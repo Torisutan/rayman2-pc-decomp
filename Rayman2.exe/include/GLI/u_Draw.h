@@ -6,8 +6,6 @@
 struct GLD_tdstViewportAttributes_;
 
 /* 0x0042CA40 */
-void GLI_PC_vTransformPointsByObject(long lCount, float *p_xSrc, float *p_xDst, void *p_stObj);
-
 struct MTH3D_tdstVector_;
 
 int GLI_vDrawWorldPlanarSprite(struct MTH3D_tdstVector_ *pPosition,

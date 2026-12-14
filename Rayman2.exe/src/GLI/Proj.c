@@ -86,3 +86,226 @@ void __cdecl GLI_xSerialProjection ( struct GLI_tdstCamera_ *p_stCam ,
         break;
     }
 }
+
+void __cdecl GLI_PC_fn_vDotVertexArrayWithVector(long lNbOfValues, GLI_tdstAligned3DVector *p_stSrc,
+                                                 float *p_xDst, float *p_xVec)
+{
+    float *p_xEnd = p_xDst + lNbOfValues;
+    if (p_xDst < p_xEnd) {
+        do {
+            *p_xDst++ = p_stSrc->xY * p_xVec[1] + p_stSrc->xX * p_xVec[0] + p_stSrc->xZ * p_xVec[2];
+            p_stSrc++;
+        } while (p_xDst < p_xEnd);
+    }
+}
+
+void GLI_PC_vTransformPointsByObject(long lCount, float *p_xSrc, float *p_xDst, void *p_stObj)
+{
+    MTH3D_tdstVector stI;
+    MTH3D_tdstVector stJ;
+    MTH3D_tdstVector stK;
+    MTH3D_tdstVector stT;
+    float *p_xDstEnd;
+    float *p_xDstCur;
+
+    POS_fn_vGetTransformMatrix((POS_tdstCompletePosition *)p_stObj, &stI, &stJ, &stK);
+    POS_fn_vGetTranslationVector((POS_tdstCompletePosition *)p_stObj, &stT);
+
+    p_xDstEnd = p_xDst + lCount * 4;
+    p_xDstCur = p_xDst;
+    for (; p_xDstCur < p_xDstEnd; p_xDstCur = p_xDstCur + 4)
+    {
+
+        p_xDstCur[0] = p_xSrc[1] * stJ.xX + p_xSrc[0] * stI.xX + p_xSrc[2] * stK.xX + stT.xX;
+        p_xDstCur[1] = p_xSrc[1] * stJ.xY + p_xSrc[0] * stI.xY + p_xSrc[2] * stK.xY + stT.xY;
+        p_xDstCur[2] = p_xSrc[1] * stJ.xZ + p_xSrc[0] * stI.xZ + p_xSrc[2] * stK.xZ + stT.xZ;
+        p_xSrc = p_xSrc + 3;
+    }
+}
+
+void __cdecl GLI_PC_fn_vTransformObjectVerticesClipped(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals)
+{
+    GLI_tdstCamera   *p_stCam;
+    MTH3D_tdstVector  stI, stJ, stK, stT;
+    float             fVar2, fVar3, fVar5;
+    float             fScaleX, fScaleY;
+    MTH3D_tdstVector        *p_stSrc;
+    GLI_tdstAligned3DVector *p_stPoint;
+    GLI_tdstAligned3DVector *p_stLast;
+    GLI_tdstAligned2DVector *p_stScreen;
+    unsigned long     ulFar;
+
+    p_stCam = p_stGlobals->p_stCurrentCamera;
+    fScaleX = p_stCam->stScale.xX * p_stCam->xScreen;
+    ulFar   = 0x45fa0000UL;
+    fScaleY = p_stCam->stScale.xY * p_stCam->xScreen;
+    POS_fn_vGetTransformMatrix(&p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &stI, &stJ, &stK);
+    fVar3 = stK.xY; fVar2 = stK.xX; fVar5 = stJ.xX;
+    stJ.xX = stI.xY; stK.xX = stI.xZ; stI.xY = fVar5;
+    stK.xY = stJ.xZ; stI.xZ = fVar2; stJ.xZ = fVar3;
+    POS_fn_vGetTranslationVector(&p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &stT);
+
+    p_stSrc = p_stGlobals->p_stObj->d_stListOfPoints;
+    p_stPoint = p_stGlobals->GLI_TurnedScaledDisplecedPoint;
+    p_stLast = p_stPoint + p_stGlobals->p_stObj->xNbPoints;
+    if (p_stPoint < p_stLast) {
+        p_stScreen = p_stGlobals->GLI_ScreenPoint;
+        do {
+            p_stPoint->xX = p_stSrc->xZ * stI.xZ + p_stSrc->xX * stI.xX + p_stSrc->xY * stI.xY + stT.xX;
+            p_stPoint->xY = p_stSrc->xZ * stJ.xZ + p_stSrc->xX * stJ.xX + p_stSrc->xY * stJ.xY + stT.xY;
+            p_stPoint->xZ = p_stSrc->xZ * stK.xZ + p_stSrc->xX * stK.xX + p_stSrc->xY * stK.xY + stT.xZ;
+
+            if (*(int *)&p_stPoint->xZ < *(int *)&p_stCam->xNear) {
+                *(unsigned long *)&p_stScreen->xOoZ |= 0x80000000UL;
+                *(unsigned long *)&p_stScreen->xX = (~*(unsigned long *)&p_stPoint->xX & 0x80000000UL) | ulFar;
+                *(unsigned long *)&p_stScreen->xY = (~*(unsigned long *)&p_stPoint->xY & 0x80000000UL) | ulFar;
+            } else {
+
+                fVar5 = MTH_fn_fInverseOpt(p_stPoint->xZ);
+                p_stScreen->xX = fVar5 * fScaleX * p_stPoint->xX + p_stCam->stTrans.xX;
+                p_stScreen->xY = fVar5 * fScaleY * p_stPoint->xY + p_stCam->stTrans.xY;
+                p_stScreen->xOoZ = fVar5 * 0.25f;
+            }
+            p_stPoint++;
+            p_stScreen++;
+            p_stSrc++;
+        } while (p_stPoint < p_stLast);
+    }
+}
+#include "GLI/watrplan.h"
+
+void __cdecl GLI_PC_fn_vTransformObjectVerticesSinusClipped(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals)
+{
+    GLI_tdstCamera   *p_stCam;
+    MTH3D_tdstVector  stI, stJ, stK, stT;
+    float             fVar2, fVar3, fVar4;
+    float             fScaleX, fScaleY;
+    MTH3D_tdstVector        *p_stSrc;
+    GLI_tdstAligned3DVector *p_stPoint;
+    GLI_tdstAligned3DVector *p_stLast;
+    GLI_tdstAligned2DVector *p_stScreen;
+    float             fZ;
+    float             fRecip;
+    unsigned long     ulFar;
+
+    p_stCam = p_stGlobals->p_stCurrentCamera;
+    fScaleX = p_stCam->stScale.xX * p_stCam->xScreen;
+    ulFar   = 0x45fa0000UL;
+    fScaleY = p_stCam->stScale.xY * p_stCam->xScreen;
+    POS_fn_vGetTransformMatrix(&p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &stI, &stJ, &stK);
+    fVar4 = stK.xY; fVar3 = stK.xX; fVar2 = stJ.xX;
+    stJ.xX = stI.xY; stK.xX = stI.xZ; stI.xY = fVar2;
+    stK.xY = stJ.xZ; stJ.xZ = fVar4; stI.xZ = fVar3;
+    POS_fn_vGetTranslationVector(&p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &stT);
+
+    p_stPoint = p_stGlobals->GLI_TurnedScaledDisplecedPoint;
+    p_stSrc = p_stGlobals->p_stObj->d_stListOfPoints;
+    p_stLast = p_stPoint + p_stGlobals->p_stObj->xNbPoints;
+    if (p_stPoint < p_stLast) {
+        p_stScreen = p_stGlobals->GLI_ScreenPoint;
+        do {
+            p_stPoint->xX = p_stSrc->xZ * stI.xZ + p_stSrc->xX * stI.xX + p_stSrc->xY * stI.xY + stT.xX;
+            p_stPoint->xY = p_stSrc->xZ * stJ.xZ + p_stSrc->xX * stJ.xX + p_stSrc->xY * stJ.xY + stT.xY;
+            p_stPoint->xZ = p_stSrc->xZ * stK.xZ + p_stSrc->xX * stK.xX + p_stSrc->xY * stK.xY + stT.xZ;
+            GLI_PC_fn_vOffsetPointBySinusEffect(&p_stPoint->xX);
+
+            if (*(int *)&p_stPoint->xZ < *(int *)&p_stCam->xNear) {
+                *(unsigned long *)&p_stScreen->xOoZ |= 0x80000000UL;
+                *(unsigned long *)&p_stScreen->xX = (~*(unsigned long *)&p_stPoint->xX & 0x80000000UL) | ulFar;
+                *(unsigned long *)&p_stScreen->xY = (~*(unsigned long *)&p_stPoint->xY & 0x80000000UL) | ulFar;
+            } else {
+                fZ = p_stPoint->xZ;
+
+                fRecip = MTH_fn_fInverseOpt(fZ);
+                p_stScreen->xX = fRecip * fScaleX * p_stPoint->xX + p_stCam->stTrans.xX;
+                p_stScreen->xY = fRecip * fScaleY * p_stPoint->xY + p_stCam->stTrans.xY;
+                p_stScreen->xOoZ = fRecip * 0.25f;
+            }
+            p_stPoint++;
+            p_stScreen++;
+            p_stSrc++;
+        } while (p_stPoint < p_stLast);
+    }
+}
+
+void __cdecl GLI_PC_fn_vTransformObjectVertices(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals)
+{
+    GLI_tdstCamera   *p_stCam;
+    MTH3D_tdstVector  stI, stJ, stK, stT;
+    float             fVar2, fVar3, fVar5;
+    float             fScaleX, fScaleY;
+    MTH3D_tdstVector        *p_stSrc;
+    GLI_tdstAligned3DVector *p_stPoint;
+    GLI_tdstAligned3DVector *p_stLast;
+    GLI_tdstAligned2DVector *p_stScreen;
+
+    p_stCam = p_stGlobals->p_stCurrentCamera;
+    fScaleX = p_stCam->stScale.xX * p_stCam->xScreen;
+    fScaleY = p_stCam->stScale.xY * p_stCam->xScreen;
+    POS_fn_vGetTransformMatrix(&p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &stI, &stJ, &stK);
+    fVar3 = stK.xY; fVar2 = stK.xX; fVar5 = stJ.xX;
+    stJ.xX = stI.xY; stK.xX = stI.xZ; stI.xY = fVar5;
+    stK.xY = stJ.xZ; stI.xZ = fVar2; stJ.xZ = fVar3;
+    POS_fn_vGetTranslationVector(&p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &stT);
+
+    p_stSrc = p_stGlobals->p_stObj->d_stListOfPoints;
+    p_stPoint = p_stGlobals->GLI_TurnedScaledDisplecedPoint;
+    p_stLast = p_stPoint + p_stGlobals->p_stObj->xNbPoints;
+    p_stScreen = p_stGlobals->GLI_ScreenPoint;
+    for (; p_stPoint < p_stLast; p_stPoint++, p_stScreen++) {
+        p_stPoint->xZ = p_stSrc->xZ * stK.xZ + p_stSrc->xX * stK.xX + p_stSrc->xY * stK.xY + stT.xZ;
+        p_stPoint->xX = p_stSrc->xZ * stI.xZ + p_stSrc->xX * stI.xX + p_stSrc->xY * stI.xY + stT.xX;
+        p_stPoint->xY = p_stSrc->xZ * stJ.xZ + p_stSrc->xX * stJ.xX + p_stSrc->xY * stJ.xY + stT.xY;
+        /* 0x42CFA2 */
+        fVar5 = MTH_fn_fInverseOpt(p_stPoint->xZ);
+        p_stScreen->xX = p_stPoint->xX * fVar5 * fScaleX + p_stCam->stTrans.xX;
+        p_stScreen->xY = fVar5 * fScaleY * p_stPoint->xY + p_stCam->stTrans.xY;
+        p_stScreen->xOoZ = fVar5 * 0.25f;
+        p_stSrc++;
+    }
+}
+
+void __cdecl GLI_PC_fn_vTransformObjectVerticesSinus(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals)
+{
+    GLI_tdstCamera   *p_stCam;
+    MTH3D_tdstVector  stI, stJ, stK, stT;
+    float             fVar2, fVar3, fVar4;
+    float             fScaleX, fScaleY;
+    MTH3D_tdstVector        *p_stSrc;
+    GLI_tdstAligned3DVector *p_stPoint;
+    GLI_tdstAligned3DVector *p_stLast;
+    GLI_tdstAligned2DVector *p_stScreen;
+    float             fZ;
+    float             fRecip;
+
+    p_stCam = p_stGlobals->p_stCurrentCamera;
+    fScaleX = p_stCam->stScale.xX * p_stCam->xScreen;
+    fScaleY = p_stCam->stScale.xY * p_stCam->xScreen;
+    POS_fn_vGetTransformMatrix(&p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &stI, &stJ, &stK);
+    fVar4 = stK.xY; fVar3 = stK.xX; fVar2 = stJ.xX;
+    stJ.xX = stI.xY; stK.xX = stI.xZ; stI.xY = fVar2;
+    stK.xY = stJ.xZ; stJ.xZ = fVar4; stI.xZ = fVar3;
+    POS_fn_vGetTranslationVector(&p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &stT);
+
+    p_stPoint = p_stGlobals->GLI_TurnedScaledDisplecedPoint;
+    p_stSrc = p_stGlobals->p_stObj->d_stListOfPoints;
+    p_stLast = p_stPoint + p_stGlobals->p_stObj->xNbPoints;
+    p_stScreen = p_stGlobals->GLI_ScreenPoint;
+    if (p_stPoint < p_stLast) {
+        do {
+            p_stPoint->xX = p_stSrc->xZ * stI.xZ + p_stSrc->xX * stI.xX + p_stSrc->xY * stI.xY + stT.xX;
+            p_stPoint->xY = p_stSrc->xZ * stJ.xZ + p_stSrc->xX * stJ.xX + p_stSrc->xY * stJ.xY + stT.xY;
+            p_stPoint->xZ = p_stSrc->xZ * stK.xZ + p_stSrc->xX * stK.xX + p_stSrc->xY * stK.xY + stT.xZ;
+            GLI_PC_fn_vOffsetPointBySinusEffect(&p_stPoint->xX);
+            fZ = p_stPoint->xZ;
+
+            fRecip = MTH_fn_fInverseOpt(fZ);
+            p_stScreen->xX = p_stPoint->xX * fRecip * fScaleX + p_stCam->stTrans.xX;
+            p_stScreen->xY = fRecip * fScaleY * p_stPoint->xY + p_stCam->stTrans.xY;
+            p_stScreen->xOoZ = p_stCam->xNear * fRecip;
+            p_stPoint++;
+            p_stScreen++;
+            p_stSrc++;
+        } while (p_stPoint < p_stLast);
+    }
+}

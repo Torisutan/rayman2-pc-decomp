@@ -328,6 +328,13 @@
    "toolchain": "vc5sp3"
   },
   {
+   "src": "src/GLI/pc_fog.c",
+   "flags": [
+    "G6"
+   ],
+   "toolchain": "vc5sp3"
+  },
+  {
    "src": "src/GLI/pc_magic_mirror.c",
    "flags": [
     "G6"
@@ -428,6 +435,11 @@
    "flags": [
     "G6"
    ],
+   "toolchain": "vc5sp3"
+  },
+  {
+   "src": "src/GLI/pc_vertex_colours.c",
+   "flags": [],
    "toolchain": "vc5sp3"
   },
   {
@@ -800,12 +812,7 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/GLI/ui_state.c",
-   "flags": [],
-   "toolchain": "vc5sp3"
-  },
-  {
-   "src": "src/GLI/ui_reset_redraw.c",
+   "src": "src/VIG/Vignette.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },
@@ -831,16 +838,6 @@
   },
   {
    "src": "src/AI/CAM_Tool.c",
-   "flags": [],
-   "toolchain": "vc5sp3"
-  },
-  {
-   "src": "src/AI/FuncRay2.c",
-   "flags": [],
-   "toolchain": "vc5sp3"
-  },
-  {
-   "src": "src/AI/Functio1.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },

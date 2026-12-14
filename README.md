@@ -6,18 +6,18 @@ MD5 `ef4954015d8b67e3534c9dc40ca3ad6e`). The goal is C source that rebuilds a **
 
 ## Status
 
-**`Rayman2.exe`**: the census of the retail code section (0x00401000..0x0049C000, 2026-12-14) finds **3167 functions**. 65 are library code (C runtime, import thunks) that the linker supplies; the other **3102 are game code, and all of them have C source**. **2707 are byte-exact** (87.3%; 63% of the 597,064 bytes of game code) and 395 are not yet.
+**`Rayman2.exe`**: the census of the retail code section (0x00401000..0x0049C000, 2026-12-14) finds **3167 functions**. 65 are library code (C runtime, import thunks) that the linker supplies; the other **3102 are game code, and all of them have C source**. **2712 are byte-exact** (87.4%; 63% of the 597,348 bytes of game code) and 390 are not yet.
 
 The source holds 3272 C functions (`Rayman2.exe/status.json`): where the linker folded identical functions into one retail function, each C function is listed with that address.
 
-**2940 of the 3066 linked game functions are in retail order** (95.9%): the longest run of them, taken in the order of our link, whose retail addresses rise; functions the linker folded into one are left out. A byte-identical exe needs all of them there.
+**2969 of the 3066 linked game functions are in retail order** (96.8%): the longest run of them, taken in the order of our link, whose retail addresses rise; functions the linker folded into one are left out. A byte-identical exe needs all of them there.
 
 | Module | Functions | Byte-exact | In retail order |
 |---|---:|---:|---:|
 | GAM | 774 | 723 | 765 |
-| AI | 712 | 679 | 690 |
+| AI | 712 | 681 | 698 |
 | SND | 417 | 404 | 349 |
-| GLI | 322 | 231 | 298 |
+| GLI | 304 | 220 | 301 |
 | MEC | 118 | 91 | 96 |
 | MMG | 94 | 54 | 93 |
 | GEO | 82 | 73 | 81 |
@@ -32,6 +32,7 @@ The source holds 3272 C functions (`Rayman2.exe/status.json`): where the linker 
 | COL | 27 | 22 | 27 |
 | POS | 27 | 24 | 27 |
 | SCT | 26 | 22 | 25 |
+| VIG | 18 | 14 | 18 |
 | TMR | 17 | 15 | 17 |
 | GMT | 16 | 15 | 13 |
 | MOR | 15 | 9 | 15 |

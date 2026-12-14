@@ -6722,21 +6722,21 @@
 {
 "addr": "0x00424010",
 "name": "GLI_vSetFog2",
-"src": "src/GLI/Light.c",
+"src": "src/GLI/pc_fog.c",
 "len": 361,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00424180",
 "name": "GLI_vFogOn",
-"src": "src/GLI/Light.c",
+"src": "src/GLI/pc_fog.c",
 "len": 16,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00424190",
 "name": "GLI_vFogOff",
-"src": "src/GLI/Light.c",
+"src": "src/GLI/pc_fog.c",
 "len": 39,
 "verdict": "EXACT"
 },
@@ -7003,7 +7003,7 @@
 "addr": "0x00425240",
 "name": "GLI_PC_fn_vColorKeyNeighborhoodPassB",
 "src": "src/GLI/Texture.c",
-"len": 679,
+"len": 665,
 "verdict": "MISMATCH"
 },
 {
@@ -7451,7 +7451,7 @@
 "addr": "0x004284C0",
 "name": "GLI_PC_fn_vOffsetVerticesByLightProjection",
 "src": "src/GLI/pc_light_pipeline.c",
-"len": 453,
+"len": 454,
 "verdict": "MISMATCH"
 },
 {
@@ -7597,14 +7597,14 @@
 {
 "addr": "0x0042A300",
 "name": "GLI_vSetGlobalAlpha",
-"src": "src/GLI/Light.c",
+"src": "src/GLI/Object.c",
 "len": 92,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042A360",
 "name": "GLI_vGetGlobalAlpha",
-"src": "src/GLI/Light.c",
+"src": "src/GLI/Object.c",
 "len": 18,
 "verdict": "EXACT"
 },
@@ -7933,42 +7933,42 @@
 {
 "addr": "0x0042CA00",
 "name": "GLI_PC_fn_vDotVertexArrayWithVector",
-"src": "src/GLI/pc_light_pipeline.c",
+"src": "src/GLI/Proj.c",
 "len": 60,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042CA40",
 "name": "GLI_PC_vTransformPointsByObject",
-"src": "src/GLI/u_Draw.c",
+"src": "src/GLI/Proj.c",
 "len": 178,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042CB30",
 "name": "GLI_PC_fn_vTransformObjectVerticesClipped",
-"src": "src/GLI/Object.c",
+"src": "src/GLI/Proj.c",
 "len": 422,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042CCF0",
 "name": "GLI_PC_fn_vTransformObjectVerticesSinusClipped",
-"src": "src/GLI/Object.c",
+"src": "src/GLI/Proj.c",
 "len": 448,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042CEC0",
 "name": "GLI_PC_fn_vTransformObjectVertices",
-"src": "src/GLI/Object.c",
-"len": 342,
+"src": "src/GLI/Proj.c",
+"len": 341,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042D020",
 "name": "GLI_PC_fn_vTransformObjectVerticesSinus",
-"src": "src/GLI/Object.c",
+"src": "src/GLI/Proj.c",
 "len": 359,
 "verdict": "MISMATCH"
 },
@@ -8017,29 +8017,29 @@
 {
 "addr": "0x0042D520",
 "name": "GLI_PC_fn_vPackVertexColoursIdx",
-"src": "src/GLI/pc_light_pipeline.c",
-"len": 358,
+"src": "src/GLI/pc_vertex_colours.c",
+"len": 380,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042D680",
 "name": "GLI_PC_fn_vPackVertexColoursAll",
-"src": "src/GLI/pc_light_pipeline.c",
-"len": 332,
+"src": "src/GLI/pc_vertex_colours.c",
+"len": 352,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042D7D0",
 "name": "GLI_PC_fn_vPackVertexColoursIdxRaw",
-"src": "src/GLI/pc_light_pipeline.c",
-"len": 358,
+"src": "src/GLI/pc_vertex_colours.c",
+"len": 392,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042D940",
 "name": "GLI_PC_fn_vPackVertexColoursAllRaw",
-"src": "src/GLI/pc_light_pipeline.c",
-"len": 354,
+"src": "src/GLI/pc_vertex_colours.c",
+"len": 386,
 "verdict": "MISMATCH"
 },
 {
@@ -15885,126 +15885,126 @@
 {
 "addr": "0x0045EC20",
 "name": "GLI_PC_fn_vFirstInitUiState",
-"src": "src/GLI/ui_state.c",
+"src": "src/VIG/Vignette.c",
 "len": 27,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0045EC40",
 "name": "VIG_fn_vInitVignette",
-"src": "src/GLI/ui_state.c",
+"src": "src/VIG/Vignette.c",
 "len": 120,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0045ECC0",
 "name": "GLI_PC_fn_vOpenFileWithCdFallback",
-"src": "src/GLI/ui_state.c",
+"src": "src/VIG/Vignette.c",
 "len": 210,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0045EDA0",
 "name": "VIG_fn_vCloseBigFileVignette",
-"src": "src/GLI/ui_state.c",
+"src": "src/VIG/Vignette.c",
 "len": 18,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0045EDC0",
 "name": "GLI_PC_fn_vSetOverlayDevice",
-"src": "src/GLI/ui_state.c",
+"src": "src/VIG/Vignette.c",
 "len": 34,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0045EDF0",
 "name": "GLI_PC_fn_vShowProgressUiIfOverlay",
-"src": "src/GLI/ui_state.c",
+"src": "src/VIG/Vignette.c",
 "len": 23,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0045EE10",
 "name": "GLI_PC_fn_vShowProgressUiImage",
-"src": "src/GLI/ui_state.c",
+"src": "src/VIG/Vignette.c",
 "len": 177,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0045EED0",
 "name": "GLI_RefreshUiSurfaceIfVisible",
-"src": "src/GLI/Texture.c",
-"len": 213,
+"src": "src/VIG/Vignette.c",
+"len": 205,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0045EFB0",
 "name": "GLI_RefreshUiSurfaceUnsynchronized",
-"src": "src/GLI/Texture.c",
+"src": "src/VIG/Vignette.c",
 "len": 125,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045F030",
 "name": "GLI_BlendPixelIntoUiSurface",
-"src": "src/GLI/Texture.c",
-"len": 871,
+"src": "src/VIG/Vignette.c",
+"len": 915,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0045F420",
 "name": "GLI_DrawProgressBarFrameAndFill",
-"src": "src/GLI/Texture.c",
+"src": "src/VIG/Vignette.c",
 "len": 266,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045F530",
 "name": "GLI_FillProgressBarSpan",
-"src": "src/GLI/Texture.c",
-"len": 551,
+"src": "src/VIG/Vignette.c",
+"len": 698,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0045F7E0",
 "name": "GLI_AddToProgressBar",
-"src": "src/GLI/Texture.c",
-"len": 148,
+"src": "src/VIG/Vignette.c",
+"len": 161,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0045F880",
 "name": "VIG_fn_vLoadBMPVignette",
-"src": "src/GLI/ui_reset_redraw.c",
+"src": "src/VIG/Vignette.c",
 "len": 781,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0045FB90",
 "name": "GLI_PC_fn_szStristr",
-"src": "src/GLI/ui_reset_redraw.c",
+"src": "src/VIG/Vignette.c",
 "len": 92,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045FBF0",
 "name": "GLI_PC_fn_vResetAndLoadProgressUiImage",
-"src": "src/GLI/ui_reset_redraw.c",
+"src": "src/VIG/Vignette.c",
 "len": 35,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0045FC20",
 "name": "GLI_PC_fn_vSetProgressUiNameAndFormat",
-"src": "src/GLI/ui_reset_redraw.c",
+"src": "src/VIG/Vignette.c",
 "len": 77,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0045FC70",
 "name": "GLI_PC_fn_vDisableProgressUiAndClearName",
-"src": "src/GLI/ui_reset_redraw.c",
+"src": "src/VIG/Vignette.c",
 "len": 18,
 "verdict": "EXACT"
 },
@@ -16033,7 +16033,7 @@
 "addr": "0x004600C0",
 "name": "AGO_vCreatePart",
 "src": "src/AGO/AGO.c",
-"len": 959,
+"len": 945,
 "verdict": "MISMATCH"
 },
 {
@@ -16166,7 +16166,7 @@
 "addr": "0x004626B0",
 "name": "CreateType35AGO",
 "src": "src/AGO/AGO.c",
-"len": 393,
+"len": 395,
 "verdict": "MISMATCH"
 },
 {
@@ -17768,504 +17768,504 @@
 {
 "addr": "0x00474780",
 "name": "fn_vComputeCollideResult",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 637,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00474A00",
 "name": "fn_p_stCode4VitessePadAnalogique",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 346,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00474B60",
 "name": "fn_p_stCode4LitCentreZDx",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 475,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00474D40",
 "name": "fn_p_stCode4LitDimensionZDx",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 431,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00474EF0",
 "name": "fn_p_stCode4LitAxeZDx",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 497,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004750F0",
 "name": "fn_p_stCode4VecteurPointAxe",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 978,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004754D0",
 "name": "fn_p_stCode4LitPositionZDx",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 320,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00475610",
 "name": "fn_p_stCode4VitesseHorizontaleDuPerso",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 104,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00475680",
 "name": "fn_p_stCode4TextAffiche",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 2312,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00475F90",
 "name": "fn_p_stCode4PointsDair",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 408,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00476130",
 "name": "fn_p_stCode4PointsDeMagie",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 452,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00476300",
 "name": "fn_hGetClosestPersoInSector",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 803,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00476630",
 "name": "fn_vInternGetZDxCenter",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 588,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00476880",
 "name": "fn_vGetZoneCenter",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 219,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00476960",
 "name": "fn_p_stCode4PersoLePlusProche",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 1476,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00476F20",
 "name": "fn_p_stGraphFunction",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 456,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004770F0",
 "name": "fn_p_stGraphToWayFunction",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 520,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00477300",
 "name": "fn_p_stWayFunction",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 804,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00477630",
 "name": "fn_p_stCloserWPInGraph",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 1100,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00477A80",
 "name": "fn_p_stTravelOnAGraph",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 564,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00477CC0",
 "name": "fn_p_stMiscFuncOnTypeOfWP",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 86,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00477D20",
 "name": "fn_p_stGetSituationOnRail",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 361,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00477E90",
 "name": "fn_p_stPersoCapabilityFunction",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 78,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00477EE0",
 "name": "fn_p_stCapabilityFunction",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 44,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00477F10",
 "name": "fn_p_stGetScrollSpeed",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 116,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00477F90",
 "name": "fn_p_stGetNbFrame",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 102,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00478000",
 "name": "fn_p_stVectorOperations",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 383,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00478180",
 "name": "fn_p_stGetSPOCoordinates",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 151,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00478220",
 "name": "fn_p_stGetNbActivePerso",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 49,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00478260",
 "name": "fn_p_stTractionFactorFunction",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 89,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004782C0",
 "name": "fn_p_stGetZDxCenter",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 180,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00478380",
 "name": "fn_hGetNearestActorInSectorWithAnyCustombit",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 201,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00478450",
 "name": "fn_p_stGetNearestActorInCurrentSector",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 154,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004784F0",
 "name": "fn_p_stDotProduct",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 100,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00478560",
 "name": "fn_p_stGetCPUCounter",
-"src": "src/AI/FuncRay2.c",
+"src": "src/AI/Function.c",
 "len": 24,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00478580",
 "name": "fn_p_stGetDTFunction",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 45,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004785B0",
 "name": "fn_p_stGetNormalCollideVector",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 804,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004788E0",
 "name": "fn_p_stCollideCommunicationFunc",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 310,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00478A20",
 "name": "fn_p_stGetPersoSighting",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 126,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00478AA0",
 "name": "fn_p_st3DFunc",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 876,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00478E10",
 "name": "fn_p_stNamesFunc",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 1036,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00479220",
 "name": "fn_xMaskOfObstacle",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 59,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00479260",
 "name": "fn_p_stGetCollidePoint",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 1052,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00479680",
 "name": "fn_p_stGetLastCollisionActor",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 156,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00479720",
 "name": "fn_p_stGetCollision",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 482,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00479910",
 "name": "fn_p_stGetCollisionWithCollideMaterial",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 418,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00479AC0",
 "name": "fn_p_stComputeRebondVector",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 274,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00479BE0",
 "name": "fn_p_stVectorAndAngle",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 1389,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047A150",
 "name": "fn_p_GetMechanicParameter",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 652,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047A3E0",
 "name": "fn_p_GetHierarchyLink",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 171,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047A490",
 "name": "fn_p_GetPriviligedActivationZdx",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 244,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047A590",
 "name": "fn_p_GetComputationFrequency",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 200,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047A660",
 "name": "fn_p_ComputeJumpImpulsion",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 631,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047A8E0",
 "name": "fn_p_GetBooleanInArray",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 394,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047AA70",
 "name": "fn_p_stGetButtonName",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 62,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047AAB0",
 "name": "fn_p_stGetDriversAvailable",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 22,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047AAD0",
 "name": "fn_p_stGetCurrentLanguageId",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 30,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047AAF0",
 "name": "fn_p_stGetNbLanguages",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 26,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047AB10",
 "name": "fn_p_stGetLanguageText",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 60,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047AB50",
 "name": "fn_p_stTextToInt",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 71,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047ABA0",
 "name": "fn_p_stOptionRecupererFunc",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 74,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047ABF0",
 "name": "fn_p_stOptionSlotIsValid",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 57,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047AC30",
 "name": "fn_p_stGetNbAvailableResolution",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 23,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047AC50",
 "name": "fn_p_stGetCurrentResolution",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 23,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047AC70",
 "name": "AI_PC_fn_p_stSaveVideoMode",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 23,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047AC90",
 "name": "AI_PC_fn_p_stIsResolutionAvailable",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 52,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047ACD0",
 "name": "fn_p_stGetNameResolution",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 61,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047AD10",
 "name": "fn_p_stGetBrightness",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 23,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047AD30",
 "name": "fn_p_stGetNbSlotsAvailable",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 46,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047AD60",
 "name": "fn_p_stGetVideoOptions",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 22,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047AD80",
 "name": "fn_p_stGetMSSoundValues",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 136,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047AE10",
 "name": "fn_p_stGetStdGameLimit",
-"src": "src/AI/Functio1.c",
+"src": "src/AI/Function.c",
 "len": 157,
 "verdict": "EXACT"
 },
@@ -18301,14 +18301,14 @@
 "addr": "0x0047B170",
 "name": "fn_p_stComputeXor",
 "src": "src/AI/Function.c",
-"len": 516,
+"len": 520,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0047B340",
 "name": "AI_PC_fn_p_stComputeNotU",
 "src": "src/AI/Function.c",
-"len": 347,
+"len": 349,
 "verdict": "MISMATCH"
 },
 {
@@ -18519,7 +18519,7 @@
 "name": "fn_lAddColor",
 "src": "src/AI/Function.c",
 "len": 200,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0047D6A0",
