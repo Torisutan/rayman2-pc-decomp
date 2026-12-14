@@ -52,6 +52,8 @@ EXTERN struct SNA_PC_tdstRelocSlot_ * SNA_g_pRelocCursorEnd;
 EXTERN unsigned int MMG_g_ulLCGState;
 /* 0x00448480 */
 unsigned int __cdecl MMG_PC_fn_ulStepLcgState(void);
+/* 0x00449360 */
+void __cdecl MMG_fn_vInit(int bInitMMG);
 
 /* 0x00510BF4 */
 EXTERN unsigned long MMG_PC_g_ulPsapiLoaded;

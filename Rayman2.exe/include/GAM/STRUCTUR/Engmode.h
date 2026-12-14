@@ -8,6 +8,15 @@ enum
  IM_NumberOfMode
 };
 
+enum
+{
+ DFM_DisplayAll       = 0xff,
+ DFM_DisplayHitPoints = 0x01,
+ DFM_DisplayGameSave  = 0x02,
+ DFM_DisplayNothing   = 0x00,
+ DFM_NumberOfMode
+};
+
 typedef struct tdstLanguageStructure_
 {
 	char	szLanguageCode[20];

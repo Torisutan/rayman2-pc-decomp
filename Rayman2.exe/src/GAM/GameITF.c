@@ -9,8 +9,6 @@
 #include "ERM/CpaError.h"
 #include "SND/SND.h"
 
-void __cdecl MMG_fn_vInit(int bInitMMG);
-
 #  define GAM_PC_SZ_WNDCLASS  "Rayman2"
 #  define GAM_PC_SZ_WNDTITLE  "Rayman II"
 
@@ -22,8 +20,10 @@ void __cdecl MMG_fn_vInit(int bInitMMG);
 
 #include "GLI/Init_Gli_helpers.h"
 
+#include "r2common.h"
+
 #ifndef USE_SDL
-__declspec(dllimport) DWORD WINAPI timeGetTime(void);
+#include <mmsystem.h>
 #pragma comment(lib, "winmm.lib")
 #endif
 
@@ -1107,7 +1107,7 @@ int __cdecl fn_bCreateMainDisplayScreen(void)
     stDevAttrib.dwFullScreenModeY   = GAM_PC_fn_ulGetDisplayHeight();
     stDevAttrib.hFullScreenModeWnd  = (HWND)*g_hWnd;
     stDevAttrib.hNormalModeWnd      = (HWND)*g_hWnd;
-    stDevAttrib.dwFullScreenModeBpp = 0x10;
+    stDevAttrib.dwFullScreenModeBpp = C_dwScreenDepth;
     stDevAttrib.uiTypeDriver        = 10;
 
     if (GLD_bCreateDevice(&stDevAttrib, &g_hDeviceHandle) == 0)

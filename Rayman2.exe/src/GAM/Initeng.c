@@ -456,8 +456,8 @@ void fn_vFirstInitEngine(void)
     g_stEngineStructure.hGLDDevice = fn_hGetGLDDevice(0);
     g_stEngineStructure.hGLDViewport = fn_hGetGLDViewport(0);
     g_stEngineStructure.hDrawSem = fn_hGetDrawSemaphore();
-    g_stEngineStructure.eInputMode = 0;
-    g_stEngineStructure.eDisplayFixMode = 0xff;
+    g_stEngineStructure.eInputMode = IM_Normal;
+    g_stEngineStructure.eDisplayFixMode = DFM_DisplayAll;
 	LST2_M_DynamicInitAnchor(&g_stEngineStructure.hCameraList);
     GAM_PC_g_hMainCharacterSO = 0;
     AI_g_p_stMainActor = NULL;
