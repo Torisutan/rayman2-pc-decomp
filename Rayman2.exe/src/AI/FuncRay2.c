@@ -7,7 +7,7 @@
 #include <string.h>
 #include "AI/AI_types.h"
 #include "POS/POS_types.h"
-#include "GLI/Proj.h"
+#include "GLI/Camera.h"
 #include "GAM/Actions/MSWay.h"
 #include "AI/AI_globals.h"
 #include "GEO/GEO_types.h"

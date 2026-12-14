@@ -1144,18 +1144,6 @@ unsigned int __cdecl GLI_AddToProgressBar(int lIncrement)
 #include "GLI/misc_trivial.h"
 #include "GLI/mater_st.h"
 
-/* 0x00424bb0 */
-void __cdecl GLI_vLockAnimatedTexture(ACP_tdxHandleOfMaterial _hMaterial)
-{
-    _hMaterial->xIsLocked=TRUE;
-}
-
-/* 0x00424bc0 */
-void __cdecl GLI_vUnLockAnimatedTexture(ACP_tdxHandleOfMaterial _hMaterial)
-{
-    _hMaterial->xIsLocked=FALSE;
-}
-
 void __cdecl GLI_PC_fn_vReplaceLowAlphaPixels(uint32_t *pPixels,
                               int lHeight,
                               int lWidth,

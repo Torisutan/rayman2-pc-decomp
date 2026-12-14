@@ -1,5 +1,6 @@
 #include "GLI/watrplan.h"
 #include "GLI/GLI_globals.h"
+#include "GLI/GLI_BigGlobals.h"
 
 #include <math.h>
 
@@ -17,6 +18,70 @@ extern long xSinusEffectDepthStart;     /* 0x0050401C */
 static long GLI_PC_s_lWaterUnused1;     /* 0x0050405C */
 static long GLI_PC_s_lWaterUnused2;     /* 0x00504084 */
 #include "GLI/misc_trivial.h"
+
+/* 0x00423990 */
+void __cdecl GLI_vSetWaterplane(struct GLD_tdstViewportAttributes_ *p_stVpt, MTH3D_tdstVector *p_stNormale,
+                                MTH_tdxReal xDistance)
+{
+    (void)p_stVpt;
+    GLI_PC_g_a3_xMirrorPlaneNormal[0] = p_stNormale->xX;
+    GLI_PC_g_a3_xMirrorPlaneNormal[1] = p_stNormale->xY;
+    GLI_PC_g_a3_xMirrorPlaneNormal[2] = p_stNormale->xZ;
+    GLI_PC_g_xMirrorPlaneDistance     = xDistance;
+}
+
+void __cdecl GLI_vSetWaterplaneOn(void)
+{
+    GLI_M_WaterDepthColorFlags |= GLI_C_l2DPlaneIsEnable;
+}
+
+void __cdecl GLI_vSetWaterplaneOff(void)
+{
+    GLI_M_WaterDepthColorFlags &= ~GLI_C_l2DPlaneIsEnable;
+}
+
+void __cdecl GLI_vWaterplaneDisable2DSinus(void)
+{
+    GLI_M_WaterDepthColorFlags |= GLI_C_lWaterPlaneNoSinusMoves;
+}
+
+static const float GLI_PC_xNegOneConst = -1.0f;
+
+void __cdecl GLI_vFogWaterPlaneEffect(GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals,
+                                                    long   lFirstVertex,
+                                                    long   lNbVertices)
+{
+    float          fVar1;
+    float          fVar2;
+    GEO_tdstColor *p_stColor;
+    MTH_tdxReal   *p_xDepth;
+    GEO_tdstColor *p_stLastColor;
+
+    if (((GLI_M_WaterDepthColorFlags & 1UL) != 0) && ((GLI_M_WaterDepthColorFlags & GLI_C_lWaterPlaneNoFog) == 0)) {
+        fVar1 = GLI_PC_xNegOneConst / GLI_PC_g_xWaterDepthColorRange;
+        p_stColor = p_stGlobals->GLI_aDEF_stColorsRLID + lFirstVertex;
+        p_stLastColor = p_stColor + lNbVertices;
+        p_xDepth = p_stGlobals->GLI_aDEF_xWaterPlaneDepth + lFirstVertex;
+        for (; p_stColor < p_stLastColor; p_stColor++) {
+
+            if (*(long *)p_xDepth < 0) {
+                /* 0x504070 */
+                if (*p_xDepth <= -GLI_PC_g_xWaterDepthColorRange) {
+                    p_stColor->xR = p_stColor->xR + GLI_M_pWaterDepthColorCoef[0];
+                    p_stColor->xG = GLI_M_pWaterDepthColorCoef[1] + p_stColor->xG;
+                    fVar2 = GLI_M_pWaterDepthColorCoef[2];
+                } else {
+                    fVar2 = *p_xDepth * fVar1;
+                    p_stColor->xR = fVar2 * GLI_M_pWaterDepthColorCoef[0] + p_stColor->xR;
+                    p_stColor->xG = fVar2 * GLI_M_pWaterDepthColorCoef[1] + p_stColor->xG;
+                    fVar2 = fVar2 * GLI_M_pWaterDepthColorCoef[2];
+                }
+                p_stColor->xB = fVar2 + p_stColor->xB;
+            }
+            p_xDepth++;
+        }
+    }
+}
 
 void __cdecl GLI_vInitWaterplaneModule(void)
 {
@@ -117,6 +182,69 @@ void __cdecl GLI_vUpdateEffectData(unsigned long ulDeltaTime)
     a3_xSinEffectBase[0] += GLI_M_a3_lSinEffectFreq[0] * xFactor;
     a3_xSinEffectBase[1] += GLI_M_a3_lSinEffectFreq[1] * xFactor;
     a3_xSinEffectBase[2] += GLI_M_a3_lSinEffectFreq[2] * xFactor;
+}
+#include "GLI/Object.h"
+#include "GEO/GeoObj.h"
+
+static float GLI_PC_xSinusPhaseScale = 1.0f; /* 0x004A0700 */
+
+void __cdecl GLI_PC_fn_vSetSinusEffectVertexColors(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals,
+                                                  long   lFirstVertex,
+                                                  long   lNbVertices)
+{
+    MTH_tdxReal *pfRLIAmp  = a3_lSinRLIAmp;
+    MTH_tdxReal *pfRLIBase = a3_lSinRLIBase;
+    float *pfBase    = (float *)GLI_M_a3_lSinEffectBase;
+    MTH_tdxReal      *p_xColor;
+    MTH_tdxReal      *p_xLastColor;
+    MTH3D_tdstVector *p_stPoint;
+    float  fIdx;
+    unsigned long uIdx;
+    float *pfCos;
+
+    p_xColor = &p_stGlobals->GLI_aDEF_stColorsRLID[lFirstVertex].xR;
+    p_xLastColor = p_xColor + lNbVertices * 4;
+    p_stPoint = p_stGlobals->p_stObj->d_stListOfPoints;
+    for (; p_xColor < p_xLastColor;) {
+
+        fIdx = (pfBase[0] + (p_stPoint->xY + p_stPoint->xZ + p_stPoint->xX)
+                + GLI_PC_g_xFloatToIntMagic) * GLI_PC_xSinusPhaseScale;
+        uIdx = (*(unsigned long *)&fIdx) & 0x3f;
+
+        pfCos = &GLI_M_p2CosTable[uIdx];
+        *p_xColor++ = pfRLIAmp[0] * *pfCos + pfRLIBase[0];
+        *p_xColor++ = pfRLIAmp[1] * *pfCos + pfRLIBase[1];
+        *p_xColor++ = pfRLIAmp[2] * *pfCos + pfRLIBase[2];
+        p_xColor++;
+        p_stPoint++;
+    }
+}
+
+void __cdecl GLI_PC_fn_vOffsetPointBySinusEffect(float *p_xPoint)
+{
+    float  fVar1;
+    float  fNewX;
+    float  fNewY;
+    float  fIdx;
+    float *pfBase = (float *)GLI_M_a3_lSinEffectBase;
+
+    if (GLI_BIG_GLOBALS->lDisplayMenuIsDetected != 0) {
+        fVar1 = GLI_fSinEffectBase;
+    } else {
+        fVar1 = GLI_PC_g_xFloatToIntMagic;
+    }
+
+    fIdx = p_xPoint[2] + (p_xPoint[1] + (fVar1 + pfBase[0]));
+    fNewX = GLI_M_p2CosTable[(*(unsigned long *)&fIdx) & 0x3f] * GLI_M_stSinEffectAmp.xX
+            + p_xPoint[0];
+    fIdx = p_xPoint[2] + (p_xPoint[0] + fVar1 + pfBase[1]);
+    fNewY = GLI_M_p2CosTable[(*(unsigned long *)&fIdx) & 0x3f] * GLI_M_stSinEffectAmp.xY
+            + p_xPoint[1];
+    fIdx = p_xPoint[1] + (p_xPoint[0] + fVar1 + pfBase[2]);
+    p_xPoint[2] = GLI_M_p2CosTable[(*(unsigned long *)&fIdx) & 0x3f] * GLI_M_stSinEffectAmp.xZ
+                + p_xPoint[2];
+    p_xPoint[0] = fNewX;
+    p_xPoint[1] = fNewY;
 }
 
 /* 0x00423E60 */

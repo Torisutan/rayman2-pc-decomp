@@ -30,7 +30,7 @@
 #include "SND/sndreal.h"
 #include "GAM/HitPts.h"
 #include "GAM/Caps.h"
-#include "GLI/Proj.h"
+#include "GLI/Camera.h"
 #include "GLI/light.h"
 #include "GLI/GLI_globals.h"
 #include "GAM/GAM_globals.h"

@@ -63,6 +63,171 @@ long GLI_lGetVisualSetNumbertOfLOD(GEO_tdxHandleToVisualSet hVisualSet)
 {
     return (long)hVisualSet->xNbLodDefinitions;
 }
+#include "GLI/Vpt3D.h"
+#include "HIE/HIE_types.h"
+#include "GLI/Object.h"
+#include "POS/POS_types.h"
+#include "GAM/GAM_types.h"
+#include "ISI/ISI_Func.h"
+#include "HIE/HieSpObj.h"
+#include "HDL/HDL.h"
+#include "GLI/GLI_BigGlobals.h"
+#include "GLI/light.h"
+
+/* 0x0042af70 */
+void GLI_lSendVisualSetToViewportWithRLI2(struct GLD_tdstViewportAttributes_ *_hVpt, GEO_tdstVisualSet *_hVS, MTH3D_tdstVector *_p_stCenter,
+                                      long _lDrawMask, ACP_tdxHandleToRadiosity hISI)
+{
+    float aVector[3];
+    float fDistance;
+    short sIndex;
+    short sCount;
+    int   iLast;
+    int   iIdx;
+    GLI_tdstCamera *pCamera;
+    void *hObject;
+
+    GLI_xSetRLIForNextObjectToDraw(NULL, NULL);
+    if (_hVS->xNbLodDefinitions != 1 ||
+        (GLI_BIG_GLOBALS->xFogIsOn != 0 &&
+         GLI_BIG_GLOBALS->p_stActiveFog->xInfinite < 50000.0f))
+    {
+        POS_fn_vMulMatrixVertex((MTH3D_tdstVector *)aVector, GLI_g_p_stCurrentMatrix,
+                                _p_stCenter);
+        pCamera = ((GLI_tdstSpecificAttributesFor3D *)
+                   _hVpt->p_vSpecificToXD)->p_stCam;
+        POS_fn_vMulMatrixVertex((MTH3D_tdstVector *)aVector,
+                                &pCamera->stMatrix,
+                                (MTH3D_tdstVector *)aVector);
+        fDistance = MTH_M_xSqrt(aVector[2] * aVector[2] + aVector[0] * aVector[0] + aVector[1] * aVector[1]);
+        if (GLI_BIG_GLOBALS->xFogIsOn != 0 &&
+            GLI_BIG_GLOBALS->p_stActiveFog->xInfinite <= fDistance)
+        {
+            return;
+        }
+        iLast = _hVS->xNbLodDefinitions - 1;
+        sIndex = 0;
+        if (0 < iLast) {
+            iIdx = 0;
+            do {
+                if (fDistance < _hVS->d_xThresholdsTable[iIdx + 1]) {
+                    break;
+                }
+                sIndex = sIndex + 1;
+                iIdx = (int)sIndex;
+            } while (iIdx < iLast);
+        }
+    }
+    else {
+        sIndex = 0;
+    }
+    if (hISI != NULL) {
+        sCount = ISI_fn_xGetNbLOD(hISI);
+        if (sIndex <= sCount) {
+            GLI_xSetRLIForNextObjectToDraw(ISI_fn_dGetVertexRLILOD(hISI, sIndex), NULL);
+        }
+    }
+    hObject = ((void **)(_hVS->d_p_stLodDefinitions))[sIndex];
+    if (hObject != NULL) {
+        GLI_xSendObjectToViewportWithLights(_hVpt, hObject,
+                                            _lDrawMask);
+    }
+}
+
+/* 0x0042b0c0 */
+void GLI_lSendVisualSetToViewportBV2(struct GLD_tdstViewportAttributes_ *_hVpt, GEO_tdstVisualSet *_hVS, MTH3D_tdstVector *_p_stCenter,
+                                         float _fRadius, long _lDrawMask)
+{
+    float aVector[3];
+    float fDistance;
+    int   iLast;
+    int   iIdx;
+    GLI_tdstCamera *pCamera;
+    void *hObject;
+
+    GLI_xSetRLIForNextObjectToDraw(NULL, NULL);
+    if (_hVS->xNbLodDefinitions != 1 ||
+        (GLI_BIG_GLOBALS->xFogIsOn != 0 &&
+         GLI_BIG_GLOBALS->p_stActiveFog->xInfinite < 50000.0f))
+    {
+        POS_fn_vMulMatrixVertex((MTH3D_tdstVector *)aVector, GLI_g_p_stCurrentMatrix,
+                                _p_stCenter);
+        pCamera = ((GLI_tdstSpecificAttributesFor3D *)
+                   _hVpt->p_vSpecificToXD)->p_stCam;
+        POS_fn_vMulMatrixVertex((MTH3D_tdstVector *)aVector,
+                                &pCamera->stMatrix,
+                                (MTH3D_tdstVector *)aVector);
+        fDistance = MTH_M_xSqrt(aVector[2] * aVector[2] + aVector[0] * aVector[0] + aVector[1] * aVector[1]);
+        if (GLI_BIG_GLOBALS->xFogIsOn != 0 &&
+            GLI_BIG_GLOBALS->p_stActiveFog->xInfinite <= fDistance)
+        {
+            return;
+        }
+        iLast = _hVS->xNbLodDefinitions - 1;
+        iIdx = 0;
+        if (0 < iLast) {
+            do {
+                if (fDistance < _hVS->d_xThresholdsTable[iIdx + 1]) {
+                    break;
+                }
+                iIdx = iIdx + 1;
+            } while (iIdx < iLast);
+        }
+    }
+    else {
+        iIdx = 0;
+    }
+    hObject = ((void **)(_hVS->d_p_stLodDefinitions))[iIdx];
+    if (hObject != NULL) {
+        GLI_xSendObjectToViewportWithLights(_hVpt, hObject,
+                                            _lDrawMask);
+    }
+}
+
+/* 0x0042b1d0 */
+void GLI_lSendVisualSetToViewport(struct GLD_tdstViewportAttributes_ *_hVpt, GEO_tdstVisualSet *_hVS, float _xDistance,
+                                                long _lDrawMask)
+{
+    int    iLastIndex;
+    int    iIndex;
+    float *pfThreshold;
+    void  *hObject;
+
+    GLI_xSetRLIForNextObjectToDraw(NULL, NULL);
+    iLastIndex = _hVS->xNbLodDefinitions - 1;
+    iIndex = 0;
+    if (0 < iLastIndex) {
+        pfThreshold = _hVS->d_xThresholdsTable;
+        do {
+            pfThreshold = pfThreshold + 1;
+            if (_xDistance < *pfThreshold) {
+                break;
+            }
+            iIndex = iIndex + 1;
+        } while (iIndex < iLastIndex);
+    }
+    hObject = ((void **)(_hVS->d_p_stLodDefinitions))[iIndex];
+    if (hObject != NULL) {
+        GLI_xSendObjectToViewportWithLights(_hVpt, hObject,
+                                            _lDrawMask);
+    }
+}
+
+/* 0x0042b230 */
+void GLI_lSendVisualSetToViewport2(struct GLD_tdstViewportAttributes_ *_hVpt, GEO_tdstVisualSet *_hVS,
+                                                 MTH3D_tdstVector *_p_stCenter, long _lDrawMask)
+{
+    MTH3D_tdstVector stVector;
+
+    POS_fn_vMulMatrixVertex(&stVector, GLI_g_p_stCurrentMatrix, _p_stCenter);
+    POS_fn_vMulMatrixVertex(&stVector,
+                            &((GLI_tdstSpecificAttributesFor3D *)
+                              _hVpt->p_vSpecificToXD)->p_stCam->stMatrix,
+                            &stVector);
+    GLI_lSendVisualSetToViewport(_hVpt, _hVS,
+        MTH_M_xSqrt(stVector.xX * stVector.xX + stVector.xY * stVector.xY + stVector.xZ * stVector.xZ),
+        _lDrawMask);
+}
 
 /* 0x0042b2b0 */
 ACP_tdxHandleToRadiosity GLI_hGetRLI ( GEO_tdxHandleToVisualSet hVisualSet, unsigned char ucIndex )

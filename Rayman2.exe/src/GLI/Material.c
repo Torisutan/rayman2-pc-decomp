@@ -264,6 +264,18 @@ void __cdecl GLI_vSetCurrentAnimatedTextureNumber( ACP_tdxHandleOfMaterial hMate
     hMaterial->p_stActualAnimatedTExtureNode = p_Node;
 }
 
+/* 0x00424bb0 */
+void __cdecl GLI_vLockAnimatedTexture(ACP_tdxHandleOfMaterial _hMaterial)
+{
+    _hMaterial->xIsLocked=TRUE;
+}
+
+/* 0x00424bc0 */
+void __cdecl GLI_vUnLockAnimatedTexture(ACP_tdxHandleOfMaterial _hMaterial)
+{
+    _hMaterial->xIsLocked=FALSE;
+}
+
 void __cdecl GLI_vRefreshAllCyclingTextures(MTH_tdxReal fCoef)
 {
     GLI_M_gs_fCoefMulScrolledTex  = fCoef;

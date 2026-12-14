@@ -466,3 +466,10 @@ void __cdecl fn_vChangeFxVolumeValue(unsigned long ulValue)
     g_stGameOptions.ulFxVolume = ulValue;
     SND_fn_vSetVolumeLineSound(GAM_g_lSoundVolumeLineSound, ulValue);
 }
+#include "GAM/GAM_types.h"
+
+/* 0x00408580 */
+unsigned long __cdecl GAM_PC_fn_ulGetEngineTrameNumber(void)
+{
+    return GAM_g_ulEngineTrameNumber;
+}

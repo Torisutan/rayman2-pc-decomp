@@ -377,6 +377,21 @@ void GAM_fn_vSectInfoTestChangeSectorForCharacter(HIE_tdstSuperObject *_hCharact
 	MTH3D_M_vCopyVector(&p_stSectInfo->stPreviousPosition,&stCurrentPosition);
 }
 
+/* 0x00412BA0 */
+POS_tdstCompletePosition *__cdecl GAM_PC_fn_p_stFindMapLinkPos(long lSubMap, long lEntry)
+{
+    long lSubMapNumber;
+    GAM_PC_tdstMapLinkPos *p_stLink;
+
+    lSubMapNumber = GAM_M_MakeSubMapNumber(lSubMap, lEntry);
+    for (p_stLink = GAM_PC_g_p_stMapLinkPosList; p_stLink != NULL; p_stLink = p_stLink->p_stNext)
+    {
+        if (p_stLink->lSubMapNumber == lSubMapNumber)
+            return p_stLink->p_stPosition;
+    }
+    return NULL;
+}
+
 /* 0x00419B90 */
 HIE_tdstSuperObject *__cdecl fn_h_SectInfoGetCurrentSector(MS_tdxHandleToSectInfo h_SectInfo)
 {

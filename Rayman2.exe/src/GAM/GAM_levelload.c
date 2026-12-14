@@ -35,9 +35,6 @@ int           GAM_PC_g_lFixInfoAnchor1;      /* 0x4B72F4 */
 int           GAM_PC_g_lFixInfoAnchor2;      /* 0x4B72F8 */
 int           GAM_PC_g_lFixInfoAnchor3;      /* 0x4B72FC */
 
-/* 0x004A1FB4 */
-static long GAM_PC_g_lLevelLoadFlag = 1;
-
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"
 #include "GLD/GLD_Pub.h"
 #include "GLI/Vpt3D.h"
@@ -54,24 +51,3 @@ static long GAM_PC_g_lLevelLoadFlag = 1;
 #include "AGO/AGO_pub.h"
 #include "GLI/Init_Gli_helpers.h"
 #include "GAM/Initeng.h"
-
-/* 0x00412BA0 */
-POS_tdstCompletePosition *__cdecl GAM_PC_fn_p_stFindMapLinkPos(long lSubMap, long lEntry)
-{
-    long lSubMapNumber;
-    GAM_PC_tdstMapLinkPos *p_stLink;
-
-    lSubMapNumber = GAM_M_MakeSubMapNumber(lSubMap, lEntry);
-    for (p_stLink = GAM_PC_g_p_stMapLinkPosList; p_stLink != NULL; p_stLink = p_stLink->p_stNext)
-    {
-        if (p_stLink->lSubMapNumber == lSubMapNumber)
-            return p_stLink->p_stPosition;
-    }
-    return NULL;
-}
-
-/* 0x0044ADB0 */
-void __cdecl GAM_PC_fn_vSetLevelLoadFlag(void)
-{
-    GAM_PC_g_lLevelLoadFlag = 1;
-}

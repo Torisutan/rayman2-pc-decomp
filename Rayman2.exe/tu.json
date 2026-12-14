@@ -316,13 +316,6 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/GLI/AdjustCamera.c",
-   "flags": [
-    "G6"
-   ],
-   "toolchain": "vc5sp3"
-  },
-  {
    "src": "src/GLI/misc_trivial.c",
    "flags": [
     "G6"
@@ -448,16 +441,6 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/IPT/IPT_Save.c",
-   "flags": [],
-   "toolchain": "vc5sp3"
-  },
-  {
-   "src": "src/GAM/GAM_levelload.c",
-   "flags": [],
-   "toolchain": "vc5sp3"
-  },
-  {
    "src": "src/IPT/IPT_Kwan.c",
    "flags": [],
    "toolchain": "vc5sp3"
@@ -470,7 +453,7 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/HIE/HieDraw.c",
+   "src": "src/ISI/ISI_Func.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },
@@ -773,6 +756,11 @@
   },
   {
    "src": "src/HIE/HieSpObj.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
+   "src": "src/HIE/HieDraw.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },
@@ -1162,6 +1150,11 @@
   },
   {
    "src": "src/GAM/GAM_init.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
+   "src": "src/GAM/GAM_levelload.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },

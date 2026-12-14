@@ -60,11 +60,7 @@ long GLI_PC_g_lTexturesMemMode = 6;   /* 0x004a077c */
 extern ACP_tdxBool HIE_fn_bIsSegmentIntersectedInCameraSector(POS_tdstCompletePosition *p_stMatA,
                                                                    POS_tdstCompletePosition *p_stMatB);
 
-/* 0x00408580 */
-unsigned long __cdecl GAM_PC_fn_ulGetEngineTrameNumber(void)
-{
-    return GAM_g_ulEngineTrameNumber;
-}
+unsigned long __cdecl GAM_PC_fn_ulGetEngineTrameNumber(void);
 
 /* 0x00421e80 */
 void __cdecl GLI_fnv_SetDllName(const char *name)
@@ -266,32 +262,6 @@ void __cdecl GLI_PC_fn_vLoadTexGlobalsFull(void)
         } while (ulIdx < ulTotal);
     }
     SNA_PC_vReleaseGptTable();
-}
-
-/* 0x00423990 */
-void __cdecl GLI_vSetWaterplane(struct GLD_tdstViewportAttributes_ *p_stVpt, MTH3D_tdstVector *p_stNormale,
-                                MTH_tdxReal xDistance)
-{
-    (void)p_stVpt;
-    GLI_PC_g_a3_xMirrorPlaneNormal[0] = p_stNormale->xX;
-    GLI_PC_g_a3_xMirrorPlaneNormal[1] = p_stNormale->xY;
-    GLI_PC_g_a3_xMirrorPlaneNormal[2] = p_stNormale->xZ;
-    GLI_PC_g_xMirrorPlaneDistance     = xDistance;
-}
-
-void __cdecl GLI_vSetWaterplaneOn(void)
-{
-    GLI_M_WaterDepthColorFlags |= GLI_C_l2DPlaneIsEnable;
-}
-
-void __cdecl GLI_vSetWaterplaneOff(void)
-{
-    GLI_M_WaterDepthColorFlags &= ~GLI_C_l2DPlaneIsEnable;
-}
-
-void __cdecl GLI_vWaterplaneDisable2DSinus(void)
-{
-    GLI_M_WaterDepthColorFlags |= GLI_C_lWaterPlaneNoSinusMoves;
 }
 
 void __cdecl GLI_PC_fn_vParseTexturesMemIni(char *szValue)

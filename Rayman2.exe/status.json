@@ -1339,7 +1339,7 @@
 {
 "addr": "0x00408580",
 "name": "GAM_PC_fn_ulGetEngineTrameNumber",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GAM/GamOpt.c",
 "len": 6,
 "verdict": "EXACT"
 },
@@ -1656,7 +1656,7 @@
 "name": "fn_vTreatDynamicHierarchy",
 "src": "src/GAM/GameEng.c",
 "len": 585,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040AA10",
@@ -2062,7 +2062,7 @@
 "name": "fn_bThisTypeFromOneVsThisTypeFromTwo",
 "src": "src/GAM/ZdxStuff.c",
 "len": 549,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040D7A0",
@@ -2076,7 +2076,7 @@
 "name": "fn_bIsCharacterTWODetectedByCharacterOne",
 "src": "src/GAM/ZdxStuff.c",
 "len": 352,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040D940",
@@ -2118,7 +2118,7 @@
 "name": "fn_hMakeOneObjectFromManyOthers",
 "src": "src/GAM/ZdxStuff.c",
 "len": 353,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040DD40",
@@ -2643,7 +2643,7 @@
 "name": "RetMicroSonoreDTZ",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00411AD0",
@@ -2844,7 +2844,7 @@
 {
 "addr": "0x00412BA0",
 "name": "GAM_PC_fn_p_stFindMapLinkPos",
-"src": "src/GAM/GAM_levelload.c",
+"src": "src/GAM/Actions/SectInfo.c",
 "len": 47,
 "verdict": "EXACT"
 },
@@ -5225,7 +5225,7 @@
 "addr": "0x0041A610",
 "name": "fn_vUpdateFrameMatrix",
 "src": "src/GAM/PlayAnim/a3x_intn.c",
-"len": 485,
+"len": 503,
 "verdict": "MISMATCH"
 },
 {
@@ -5373,7 +5373,7 @@
 "name": "GEO_xComputeSpriteRadius",
 "src": "src/GEO/Culling.c",
 "len": 65,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0041BA30",
@@ -6540,14 +6540,14 @@
 {
 "addr": "0x00422AB0",
 "name": "GLI_xAdjustCameraToViewport2",
-"src": "src/GLI/AdjustCamera.c",
+"src": "src/GLI/Camera.c",
 "len": 1356,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00423050",
 "name": "GLI_vAdjustCameraToMirror",
-"src": "src/GLI/Object.c",
+"src": "src/GLI/Camera.c",
 "len": 1482,
 "verdict": "MISMATCH"
 },
@@ -6575,35 +6575,35 @@
 {
 "addr": "0x00423990",
 "name": "GLI_vSetWaterplane",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/WatrPlan.c",
 "len": 40,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004239C0",
 "name": "GLI_vSetWaterplaneOn",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/WatrPlan.c",
 "len": 8,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004239D0",
 "name": "GLI_vSetWaterplaneOff",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/WatrPlan.c",
 "len": 8,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004239E0",
 "name": "GLI_vWaterplaneDisable2DSinus",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/WatrPlan.c",
 "len": 8,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004239F0",
 "name": "GLI_vFogWaterPlaneEffect",
-"src": "src/GLI/Object.c",
+"src": "src/GLI/WatrPlan.c",
 "len": 188,
 "verdict": "MISMATCH"
 },
@@ -6673,14 +6673,14 @@
 {
 "addr": "0x00423D00",
 "name": "GLI_PC_fn_vSetSinusEffectVertexColors",
-"src": "src/GLI/Object.c",
+"src": "src/GLI/WatrPlan.c",
 "len": 156,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00423DA0",
 "name": "GLI_PC_fn_vOffsetPointBySinusEffect",
-"src": "src/GLI/Object.c",
+"src": "src/GLI/WatrPlan.c",
 "len": 186,
 "verdict": "EXACT"
 },
@@ -6897,14 +6897,14 @@
 {
 "addr": "0x00424BB0",
 "name": "GLI_vLockAnimatedTexture",
-"src": "src/GLI/Texture.c",
+"src": "src/GLI/Material.c",
 "len": 9,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00424BC0",
 "name": "GLI_vUnLockAnimatedTexture",
-"src": "src/GLI/Texture.c",
+"src": "src/GLI/Material.c",
 "len": 9,
 "verdict": "EXACT"
 },
@@ -7003,7 +7003,7 @@
 "addr": "0x00425240",
 "name": "GLI_PC_fn_vColorKeyNeighborhoodPassB",
 "src": "src/GLI/Texture.c",
-"len": 679,
+"len": 665,
 "verdict": "MISMATCH"
 },
 {
@@ -7702,28 +7702,28 @@
 {
 "addr": "0x0042AF70",
 "name": "GLI_lSendVisualSetToViewportWithRLI2",
-"src": "src/HIE/HieDraw.c",
+"src": "src/GLI/VisuaSet.c",
 "len": 329,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042B0C0",
 "name": "GLI_lSendVisualSetToViewportBV2",
-"src": "src/HIE/HieDraw.c",
+"src": "src/GLI/VisuaSet.c",
 "len": 282,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042B1D0",
 "name": "GLI_lSendVisualSetToViewport",
-"src": "src/HIE/HieDraw.c",
-"len": 103,
+"src": "src/GLI/VisuaSet.c",
+"len": 102,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042B230",
 "name": "GLI_lSendVisualSetToViewport2",
-"src": "src/HIE/HieDraw.c",
+"src": "src/GLI/VisuaSet.c",
 "len": 118,
 "verdict": "MISMATCH"
 },
@@ -7759,7 +7759,7 @@
 "addr": "0x0042B480",
 "name": "GLI_PC_fn_vBlendScanlineRGB",
 "src": "src/GLI/DevVpt.c",
-"len": 546,
+"len": 548,
 "verdict": "MISMATCH"
 },
 {
@@ -7962,14 +7962,14 @@
 "addr": "0x0042CEC0",
 "name": "GLI_PC_fn_vTransformObjectVertices",
 "src": "src/GLI/Object.c",
-"len": 341,
+"len": 342,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042D020",
 "name": "GLI_PC_fn_vTransformObjectVerticesSinus",
 "src": "src/GLI/Object.c",
-"len": 359,
+"len": 360,
 "verdict": "MISMATCH"
 },
 {
@@ -8409,14 +8409,14 @@
 {
 "addr": "0x0042E8F0",
 "name": "IPT_fn_bSaveOptionsInFile",
-"src": "src/IPT/IPT_Save.c",
+"src": "src/IPT/IPT_Anal.c",
 "len": 266,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042EA10",
 "name": "IPT_fn_bLoadOptionsFromFile",
-"src": "src/IPT/IPT_Save.c",
+"src": "src/IPT/IPT_Anal.c",
 "len": 175,
 "verdict": "MISMATCH"
 },
@@ -8710,63 +8710,63 @@
 {
 "addr": "0x00430E30",
 "name": "ISI_fn_hCreateISILOD",
-"src": "src/HIE/HieDraw.c",
+"src": "src/ISI/ISI_Func.c",
 "len": 326,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00430F90",
 "name": "ISI_fn_hCreateISI",
-"src": "src/HIE/HieDraw.c",
+"src": "src/ISI/ISI_Func.c",
 "len": 561,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x004311B0",
 "name": "ISI_fn_vFreeISI",
-"src": "src/HIE/HieDraw.c",
+"src": "src/ISI/ISI_Func.c",
 "len": 606,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00431400",
 "name": "ISI_ColISIToGEO",
-"src": "src/HIE/HieDraw.c",
+"src": "src/ISI/ISI_Func.c",
 "len": 135,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00431490",
 "name": "ISI_ColGEOToISI",
-"src": "src/HIE/HieDraw.c",
+"src": "src/ISI/ISI_Func.c",
 "len": 259,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x004315A0",
 "name": "ISI_fn_xGetNbLOD",
-"src": "src/HIE/HieDraw.c",
+"src": "src/ISI/ISI_Func.c",
 "len": 8,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004315B0",
 "name": "ISI_fn_xGetNbVertexRLILOD",
-"src": "src/HIE/HieDraw.c",
+"src": "src/ISI/ISI_Func.c",
 "len": 17,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004315D0",
 "name": "ISI_fn_dGetVertexRLILOD",
-"src": "src/HIE/HieDraw.c",
+"src": "src/ISI/ISI_Func.c",
 "len": 17,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004315F0",
 "name": "ISI_hComputeBlendRLI",
-"src": "src/HIE/HieDraw.c",
+"src": "src/ISI/ISI_Func.c",
 "len": 626,
 "verdict": "MISMATCH"
 },
@@ -9237,7 +9237,7 @@
 "name": "MEC_fn_vDeleteHangingObstacle",
 "src": "src/MEC/MECTools.c",
 "len": 373,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00437970",
@@ -9566,7 +9566,7 @@
 "name": "MEC_fn_vEdgeAnalysis",
 "src": "src/MEC/MECCol.c",
 "len": 1707,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004405D0",
@@ -10027,7 +10027,7 @@
 "addr": "0x004435E0",
 "name": "MOR_fn_xPrepareMorph",
 "src": "src/MOR/u_morph.c",
-"len": 645,
+"len": 637,
 "verdict": "MISMATCH"
 },
 {
@@ -10908,7 +10908,7 @@
 {
 "addr": "0x0044ADB0",
 "name": "GAM_PC_fn_vSetLevelLoadFlag",
-"src": "src/GAM/GAM_levelload.c",
+"src": "src/SAI/SAI_Save.c",
 "len": 11,
 "verdict": "EXACT"
 },
@@ -10964,15 +10964,15 @@
 {
 "addr": "0x0044B410",
 "name": "SCT_fn_vGetSymMatrixOfCameraInMirror",
-"src": "src/SCT/Sector.c",
+"src": "src/SCT/Sectmir.c",
 "len": 507,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0044B610",
 "name": "SCT_PC_fn_vCollectMirrorsOfSectors",
-"src": "src/SCT/Sector.c",
-"len": 327,
+"src": "src/SCT/Sectmir.c",
+"len": 325,
 "verdict": "MISMATCH"
 },
 {
@@ -15698,7 +15698,7 @@
 "name": "HIE_bIntersectSegmentWithFirstSuperObject",
 "src": "src/HIE/HiePick.c",
 "len": 428,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0045D8F0",
@@ -16110,7 +16110,7 @@
 "addr": "0x00461120",
 "name": "AGO_vProcessPart",
 "src": "src/AGO/AGO.c",
-"len": 2476,
+"len": 2480,
 "verdict": "MISMATCH"
 },
 {
