@@ -18,6 +18,8 @@ extern void GLI_vSetWaterplane(struct GLD_tdstViewportAttributes_ *p_stVpt,MTH3D
 extern void GLI_vWaterplaneDisable2DSinus();   /* 0x004239E0 */
 /* 0x004239F0 */
 extern void GLI_vFogWaterPlaneEffect(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobalsParrameters,long xStart,long xNumber);
+/* 0x00423DA0 */
+void __cdecl GLI_PC_fn_vOffsetPointBySinusEffect(float *p_xPoint);
 
 #define C_SinusEffect_cAffectSecondViewPort	1
 #define C_SinusEffect_cUseZFactor			2

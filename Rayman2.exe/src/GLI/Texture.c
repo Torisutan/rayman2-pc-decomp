@@ -844,6 +844,89 @@ void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
         }
     }
 }
+#include "GLI/Cache.h"
+
+void __cdecl GLI_PC_fn_vSetTextureLodFromMinSide(GLI_tdstTexture *p_stTexture)
+{
+
+    if (p_stTexture->uwHeight > 1 && p_stTexture->uwWidth > 1) {
+        p_stTexture->lNumberOfLod =
+            ((GLI_PC_fn_lGetLodLevelFromSize(p_stTexture->uwHeight) < GLI_PC_fn_lGetLodLevelFromSize(p_stTexture->uwWidth))
+                 ? GLI_PC_fn_lGetLodLevelFromSize(p_stTexture->uwHeight)
+                 : GLI_PC_fn_lGetLodLevelFromSize(p_stTexture->uwWidth)) + 1;
+    }
+}
+
+/* 0x00426940 */
+void __cdecl GLI_PC_fn_vSetLodOfAllTextures(void)
+{
+    long lIdx;
+
+    lIdx = 0;
+    do {
+        if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != 0xc0de0005 &&
+            GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->lNumberOfLod != 0) {
+            GLI_PC_fn_vSetTextureLodFromMinSide(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
+        }
+        lIdx++;
+    } while (lIdx < 1024);
+}
+#include "GLI/cluster3_texture_table.h"
+#include "GLI/texture_lifecycle.h"
+
+void __cdecl GLI_vComputeTextures(void)
+{
+    GLI_PC_fn_vUnLoadTexturesViaSlot();       /* 0x004269a0 */
+    GLI_PC_fn_vResetAllTexturesToFullSize();
+    GLI_PC_fn_lReduceTexturesToVramBudget(); /* 0x0042d270 */
+    GLI_PC_fn_vSetLodOfAllTextures();        /* 0x00426940 */
+    GLI_vDownLoadTexture(0);       /* 0x00426a00 */
+}
+
+/* 0x004269A0 */
+void __cdecl GLI_PC_fn_vUnLoadTexturesViaSlot(void)
+{
+    (*GLI_DRV_vUnLoadTextures)();
+}
+#include "GLI/Init_Gli.h"
+
+/* 0x00503D58 */
+unsigned long GLI_PC_g_ulSizeOfConvertBufferMipMapping;
+
+/* 0x004269B0 */
+void __cdecl GLI_PC_fn_vAllocConvertBufferMipMapping(void)
+{
+    GLI_PC_g_ulSizeOfConvertBufferMipMapping = GLI_PC_fn_vTrackMaxTextureBytes();
+    if (GLI_PC_g_ulSizeOfConvertBufferMipMapping != 0) {
+        GLI_gs_p_ConvertBufferMipMapping = TMP_fnp_vMalloc(GLI_PC_g_ulSizeOfConvertBufferMipMapping);
+        (*GLI_g_pfn_SetCommonData)("ConvertBufferMipMapping", GLI_gs_p_ConvertBufferMipMapping);
+    }
+}
+
+/* 0x004269E0 */
+void __cdecl GLI_PC_fn_vFreeConvertBufferAndConcatFile(void)
+{
+    if (GLI_PC_g_ulSizeOfConvertBufferMipMapping != 0)
+        TMP_fn_vFree(&GLI_gs_p_ConvertBufferMipMapping);
+    FIL_fn_vFreeGlobalHandleToFileInConcatFile();
+}
+#include "GLI/misc_trivial.h"
+
+/* 0x00426A00 */
+void __cdecl GLI_vDownLoadTexture(int bReload)
+{
+    GLI_PC_fn_vAllocConvertBufferMipMapping();
+    FIL_fn_vInitGlobalHandleToFileInConcatFile();
+    GLI_g_ulNumberOfLoadedTexture = 0;
+    (*GLI_DRV_vDownLoadTextures)(0, GLI_PC_fn_lGetTexturesMemMode(), bReload);
+    GLI_PC_fn_vFreeConvertBufferAndConcatFile();
+    FIL_fn_vFreeGlobalHandleToFileInConcatFile();
+}
+
+void __cdecl GLI_vReloadTextures(void)
+{
+    GLI_vDownLoadTexture(1);        /* 0x00426a00 */
+}
 
 /* 0x0045f030 */
 typedef int Texture_GLI_BlendPixelIntoUiSurface_knob0;

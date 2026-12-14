@@ -5,14 +5,6 @@
 #include "GLI/misc_trivial.h"
 #include "GLI/GLI_types.h"
 
-void __cdecl GLI_PC_fn_vUnLoadTexturesViaSlot(void);   /* 0x004269a0 */
-void __cdecl GLI_PC_fn_vSetLodOfAllTextures(void);     /* 0x00426940 */
-void __cdecl GLI_vDownLoadTexture(int bReload); /* 0x00426a00 */
-long __cdecl GLI_PC_fn_lReduceTexturesToVramBudget(void); /* 0x0042d270 */
-
-/* 0x00426940 */
-unsigned long GLI_PC_g_ulSizeOfConvertBufferMipMapping;
-
 #include "GLI/Memory.h"
 #include "FIL/File.h"
 
@@ -20,111 +12,6 @@ unsigned long GLI_PC_g_ulSizeOfConvertBufferMipMapping;
 
 #include "GLI/devinfo.h"
 #include "GLI/texture_mipmap.h"
-
-void __cdecl GLI_PC_fn_vUnloadTexturesOfKey(unsigned char ucChannel)
-{
-    GLI_PC_fn_vUnLoadTexturesViaSlot();
-    GLI_PC_fn_vReleaseTextureSlotsOfKey(ucChannel);
-}
-
-long __cdecl GLI_PC_fn_lGetLodLevelFromSize(long lSize)
-{
-    if (lSize > 0x2000)
-        return 13;
-    if (lSize > 0x1000)
-        return 12;
-    if (lSize > 0x800)
-        return 11;
-    if (lSize > 0x400)
-        return 10;
-    if (lSize > 0x200)
-        return 9;
-    if (lSize > 0x100)
-        return 8;
-    if (lSize > 0x80)
-        return 7;
-    if (lSize > 0x40)
-        return 6;
-    if (lSize > 0x20)
-        return 5;
-    if (lSize > 0x10)
-        return 4;
-    if (lSize > 0x8)
-        return 3;
-    if (lSize > 0x4)
-        return 2;
-    return (lSize > 2);
-}
-
-void __cdecl GLI_PC_fn_vSetTextureLodFromMinSide(GLI_tdstTexture *p_stTexture)
-{
-
-    if (p_stTexture->uwHeight > 1 && p_stTexture->uwWidth > 1) {
-        p_stTexture->lNumberOfLod =
-            ((GLI_PC_fn_lGetLodLevelFromSize(p_stTexture->uwHeight) < GLI_PC_fn_lGetLodLevelFromSize(p_stTexture->uwWidth))
-                 ? GLI_PC_fn_lGetLodLevelFromSize(p_stTexture->uwHeight)
-                 : GLI_PC_fn_lGetLodLevelFromSize(p_stTexture->uwWidth)) + 1;
-    }
-}
-
-void __cdecl GLI_PC_fn_vSetLodOfAllTextures(void)
-{
-    long lIdx;
-
-    lIdx = 0;
-    do {
-        if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != 0xc0de0005 &&
-            GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->lNumberOfLod != 0) {
-            GLI_PC_fn_vSetTextureLodFromMinSide(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
-        }
-        lIdx++;
-    } while (lIdx < 1024);
-}
-
-void __cdecl GLI_vComputeTextures(void)
-{
-    GLI_PC_fn_vUnLoadTexturesViaSlot();       /* 0x004269a0 */
-    GLI_PC_fn_vResetAllTexturesToFullSize();
-    GLI_PC_fn_lReduceTexturesToVramBudget(); /* 0x0042d270 */
-    GLI_PC_fn_vSetLodOfAllTextures();        /* 0x00426940 */
-    GLI_vDownLoadTexture(0);       /* 0x00426a00 */
-}
-
-void __cdecl GLI_PC_fn_vUnLoadTexturesViaSlot(void)
-{
-    (*GLI_DRV_vUnLoadTextures)();
-}
-
-void __cdecl GLI_PC_fn_vAllocConvertBufferMipMapping(void)
-{
-    GLI_PC_g_ulSizeOfConvertBufferMipMapping = GLI_PC_fn_vTrackMaxTextureBytes();
-    if (GLI_PC_g_ulSizeOfConvertBufferMipMapping != 0) {
-        GLI_gs_p_ConvertBufferMipMapping = TMP_fnp_vMalloc(GLI_PC_g_ulSizeOfConvertBufferMipMapping);
-        (*GLI_g_pfn_SetCommonData)("ConvertBufferMipMapping", GLI_gs_p_ConvertBufferMipMapping);
-    }
-}
-
-void __cdecl GLI_PC_fn_vFreeConvertBufferAndConcatFile(void)
-{
-    if (GLI_PC_g_ulSizeOfConvertBufferMipMapping != 0)
-        TMP_fn_vFree(&GLI_gs_p_ConvertBufferMipMapping);
-    FIL_fn_vFreeGlobalHandleToFileInConcatFile();
-}
-
-void __cdecl GLI_vDownLoadTexture(int bReload)
-{
-    GLI_PC_fn_vAllocConvertBufferMipMapping();
-    FIL_fn_vInitGlobalHandleToFileInConcatFile();
-    GLI_g_ulNumberOfLoadedTexture = 0;
-    (*GLI_DRV_vDownLoadTextures)(0, GLI_PC_fn_lGetTexturesMemMode(), bReload);
-    GLI_PC_fn_vFreeConvertBufferAndConcatFile();
-    FIL_fn_vFreeGlobalHandleToFileInConcatFile();
-}
-
-void __cdecl GLI_vReloadTextures(void)
-{
-    GLI_vDownLoadTexture(1);        /* 0x00426a00 */
-}
 
 long __cdecl GLI_PC_fn_lReduceTexturesToVramBudget(void)
 {

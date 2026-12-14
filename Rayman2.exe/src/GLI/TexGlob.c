@@ -1,0 +1,147 @@
+#include "GLI/misc_trivial.h"
+#include "GLI/VisuSet.h"
+#include "GLI/watrplan.h"
+#include "GLI/Camera.h"
+#include "GLI/Texture.h"
+#include "GLI/GLI_globals.h"
+#include "FIL/File.h"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include "HIE/HIE_globals.h"
+#include "MMG/SNA_reloc.h"
+#include "GLI/texture_lifecycle.h"
+#include "GLI/Init_Gli.h"
+#include "MTH/MTH3D.h"
+#include "GAM/GAM_types.h"
+#include "GAM/GAM_globals.h"
+#include "POS/POS_types.h"
+#include "GLI/Object.h"
+#include "GLI/Proj.h"
+#include "GLI/sprite.h"
+
+#include "ISI/ISI_Ext.h"
+#include "GLI/Cache.h"
+#include "ERM/CpaError.h"
+
+static const char GLI_CD_szInsertMsg[] = "Please insert the CD";
+
+#include "GLI/GLI_BigGlobals.h"
+
+#pragma intrinsic(memcpy)
+
+#include "GLI/VisuS_st.h"
+
+/* 0x00423610 */
+void __cdecl GLI_PC_fn_vSetTexArchiveFileName(const char *name)
+{
+    strcpy((char *)GLI_PC_g_szTexArchiveFileName, name);
+}
+
+/* 0x00423640 */
+void __cdecl GLI_PC_fn_vLoadTexGlobalsTail(void)
+{
+    FILE *pFile;
+    int iDialog;
+    unsigned int ulTotal;
+    unsigned int ulCount;
+    size_t ulIdx;
+    unsigned long *pulSlot;
+    char szBase[256];
+
+    pFile = fopen(GLI_PC_g_aszTexArchiveFileName, "rb");
+    if (pFile == NULL)
+    {
+        strcpy(szBase, GLI_PC_g_aszTexArchiveFileName);
+        sprintf(GLI_PC_g_aszTexArchiveFileName, "%c\\\\%s", (int)g_cCDROM, szBase);
+        pFile = fopen(GLI_PC_g_aszTexArchiveFileName, "rb");
+        while (pFile == NULL)
+        {
+            iDialog = Erm_fn_iMessageBox((char *)GLI_CD_szInsertMsg, (char *)GLI_CD_szInsertMsg, 0x40035);
+            if (iDialog == 2)
+            {
+                GLI_FatalExitOrSleep();
+            }
+            pFile = fopen(GLI_PC_g_aszTexArchiveFileName, "rb");
+        }
+        strcpy(GLI_PC_g_aszTexArchiveFileName, szBase);
+    }
+    fread(&ulTotal, 4, 1, pFile);
+    fread(&ulCount, 4, 1, pFile);
+    fread(&GLI_gs_aDEFTableOfTextureAlreadyRead[ulTotal - ulCount], ulCount, 4, pFile);
+    fread(&GLI_gs_lNumberOfTextureToCreate, 1, 4, pFile);
+    fread(GLI_gs_aDEFTableOfTextureMemoryChannels, ulTotal, 4, pFile);
+    fread(&GLI_PC_g_ulCurrentTextureMemoryChannel, 1, 4, pFile);
+    fclose(pFile);
+    SNA_PC_vReloadGptTable();
+    ulIdx = ulTotal - ulCount;
+    if (ulIdx < ulTotal)
+    {
+        pulSlot = (unsigned long *)GLI_gs_aDEFTableOfTextureAlreadyRead + ulIdx;
+        do
+        {
+            SNA_PC_vRelocateGptSlot(pulSlot);
+            ulIdx++;
+            pulSlot++;
+        } while (ulIdx < ulTotal);
+    }
+    SNA_PC_vReleaseGptTable();
+}
+
+/* 0x004237f0 */
+void __cdecl GLI_PC_fn_vLoadTexGlobalsFull(void)
+{
+    FILE *pFile;
+    int iDialog;
+    unsigned int ulTotal;
+    unsigned int ulCount;
+    unsigned long ulIdx;
+    unsigned long *pulSlot;
+    char szBase[256];
+
+    GLI_PC_fn_vResetTextureSlotTables();
+    pFile = fopen(GLI_PC_g_aszTexArchiveFileName, "rb");
+    if (pFile == NULL)
+    {
+        strcpy(szBase, GLI_PC_g_aszTexArchiveFileName);
+        sprintf(GLI_PC_g_aszTexArchiveFileName, "%c\\\\%s", (int)g_cCDROM, szBase);
+        pFile = fopen(GLI_PC_g_aszTexArchiveFileName, "rb");
+        while (pFile == NULL)
+        {
+            iDialog = Erm_fn_iMessageBox((char *)GLI_CD_szInsertMsg, (char *)GLI_CD_szInsertMsg, 0x40035);
+            if (iDialog == 2)
+            {
+                GLI_FatalExitOrSleep();
+            }
+            pFile = fopen(GLI_PC_g_aszTexArchiveFileName, "rb");
+        }
+        strcpy(GLI_PC_g_aszTexArchiveFileName, szBase);
+    }
+    fread(&ulTotal, 4, 1, pFile);
+    fread(&ulCount, 4, 1, pFile);
+    fread(GLI_gs_aDEFTableOfTextureAlreadyRead, ulCount, 4, pFile);
+    fread(&GLI_gs_lNumberOfTextureToCreate, 1, 4, pFile);
+    fread(GLI_gs_aDEFTableOfTextureMemoryChannels, ulCount, 4, pFile);
+    fread(&GLI_PC_g_ulCurrentTextureMemoryChannel, 1, 4, pFile);
+    fclose(pFile);
+    SNA_PC_vReloadGptTable();
+    ulIdx = 0;
+    if (ulIdx < ulTotal)
+    {
+        pulSlot = (unsigned long *)GLI_gs_aDEFTableOfTextureAlreadyRead;
+        do
+        {
+            SNA_PC_vRelocateGptSlot(pulSlot);
+            ulIdx++;
+            pulSlot++;
+        } while (ulIdx < ulTotal);
+    }
+    SNA_PC_vReleaseGptTable();
+}
+
+#include "GEO/GeoSprit.h"
+#include "GMT/GmtFunct.h"
+
+#include "GLD/GLD_Pub.h"
+
+#include "GLI/Vpt3D.h"

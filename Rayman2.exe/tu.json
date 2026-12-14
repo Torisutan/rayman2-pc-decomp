@@ -302,13 +302,6 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/GLI/Init_Gli_helpers.c",
-   "flags": [
-    "G6"
-   ],
-   "toolchain": "vc5sp3"
-  },
-  {
    "src": "src/GLI/Camera.c",
    "flags": [
     "G6"
@@ -316,7 +309,7 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/GLI/misc_trivial.c",
+   "src": "src/GLI/TexGlob.c",
    "flags": [
     "G6"
    ],
@@ -344,14 +337,14 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/GLI/Texture.c",
+   "src": "src/GLI/Cache.c",
    "flags": [
     "G6"
    ],
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/GLI/texture_lifecycle.c",
+   "src": "src/GLI/Texture.c",
    "flags": [
     "G6"
    ],
@@ -372,7 +365,7 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/GLI/Cache.c",
+   "src": "src/GLI/sprite.c",
    "flags": [
     "G6"
    ],
@@ -400,15 +393,15 @@
    "toolchain": "vc5sp3"
   },
   {
+   "src": "src/GLI/MatrixStack.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
    "src": "src/GLI/cluster3_texture_table.c",
    "flags": [
     "G6"
    ],
-   "toolchain": "vc5sp3"
-  },
-  {
-   "src": "src/GLI/MatrixStack.c",
-   "flags": [],
    "toolchain": "vc5sp3"
   },
   {
@@ -420,6 +413,13 @@
   },
   {
    "src": "src/GLI/texture_mipmap.c",
+   "flags": [
+    "G6"
+   ],
+   "toolchain": "vc5sp3"
+  },
+  {
+   "src": "src/GLI/texture_lifecycle.c",
    "flags": [
     "G6"
    ],
@@ -1165,6 +1165,11 @@
   },
   {
    "src": "src/GLI/GLI_globals.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
+   "src": "src/GLI/misc_trivial.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },

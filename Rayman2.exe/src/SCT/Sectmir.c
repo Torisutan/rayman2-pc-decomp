@@ -1,9 +1,6 @@
 #include "GLI/light.h"
 #include "HIE/HIE_types.h"
 
-extern void  __cdecl SCT_PC_fn_vCollectMirrorsOfSectors(void *_hVpt, void *_hSprObjSector,
-                                                        void *_p_hMirrorSO, void *_p_hGeomMirror,
-                                                        void *_p_hSectorList, short *_p_shNb);
 extern void  __cdecl SECT_fn_vSendFogToViewport(void *_p_stVpt, HIE_tdstSuperObject *_hSprObjSector);
 extern void  __cdecl GLI_vSetTextureDontAcceptFog(void);
 #include "GLI/misc_trivial.h"
@@ -86,6 +83,8 @@ void __cdecl SCT_fn_vGetSymMatrixOfCameraInMirror(POS_tdstCompletePosition *_p_s
     POS_fn_vSetIdentityMatrix(_p_stMirrorMatrix);
     POS_fn_vInvertMatrix(_p_stMirrorMatrix, &stInvSource);
 }
+
+/* 0x0044B610 */
 void __cdecl SCT_PC_fn_vCollectMirrorsOfSectors(void *_hVpt, HIE_tdstSuperObject *_hSprObjSector,
                                                 HIE_tdstSuperObject **_p_hHandleOfMirror,
                                                 void **_p_hHandleOfGeometricMirror,

@@ -797,6 +797,17 @@ void __cdecl GLI_vSendObjectToLights(struct GLI_tdstLight_ **p_pstLights, GEO_td
     }
     GLI_vFogWaterPlaneEffect(p_stEngine, 0L, (long)p_stVtxBlk->xNbPoints);
 }
+#include "GLI/Object.h"
+#include "GLI/Texture.h"
+#include "ISI/ISI_Ext.h"
+
+/* 0x00428da0 */
+void __cdecl GLI_PC_fn_vLoadColorsRLID(GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals,
+                                       ISI_tdstColor *d_stColor, long lIndex, long lCount)
+{
+    ISI_ColISIToGEO((float *)&p_stGlobals->GLI_aDEF_stColorsRLID[lIndex],
+                                      (short *)d_stColor, lCount);
+}
 
 typedef int pc_light_pipeline_GLI_PC_fn_vDotVertexArrayWithVector_knob0,
 	pc_light_pipeline_GLI_PC_fn_vDotVertexArrayWithVector_knob1,

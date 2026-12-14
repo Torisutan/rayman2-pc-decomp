@@ -11,6 +11,76 @@ static const char GLI_CD_szInsertMsg[] = "Please insert the CD";
 
 #include "ERM/CpaError.h"
 #include "GLI/Init_Gli.h"
+#include "GLI/misc_trivial.h"
+
+long GLI_PC_g_lTexturesMemMode = 6;   /* 0x004a077c */
+
+void __cdecl GLI_PC_fn_vParseTexturesMemIni(char *szValue)
+{
+    if (!_stricmp(szValue, "Vram"))
+        GLI_PC_g_lTexturesMemMode = 0;
+    else if (!_stricmp(szValue, "Vram+"))
+        GLI_PC_g_lTexturesMemMode = 1;
+    else if (!_stricmp(szValue, "Vram4"))
+        GLI_PC_g_lTexturesMemMode = 2;
+    else if (!_stricmp(szValue, "Vram8"))
+        GLI_PC_g_lTexturesMemMode = 3;
+    else if (!_stricmp(szValue, "Agp"))
+        GLI_PC_g_lTexturesMemMode = 6;
+    else if (!_stricmp(szValue, "Agp4"))
+        GLI_PC_g_lTexturesMemMode = 4;
+    else if (!_stricmp(szValue, "Agp8"))
+        GLI_PC_g_lTexturesMemMode = 5;
+    else
+        GLI_PC_g_lTexturesMemMode = 6;
+}
+
+long __cdecl GLI_PC_fn_lGetTexturesMemMode(void)
+{
+    return GLI_PC_g_lTexturesMemMode;
+}
+
+/* 0x00424fe0 */
+void __cdecl GLI_PC_fn_vSetCurrentTextureMemoryChannel(unsigned char ucChannel)
+{
+    GLI_PC_g_ulCurrentTextureMemoryChannel = ucChannel;
+}
+
+/* 0x00424FF0 */
+void __cdecl GLI_PC_fn_vUnloadTexturesOfKey(unsigned char ucChannel)
+{
+    GLI_PC_fn_vUnLoadTexturesViaSlot();
+    GLI_PC_fn_vReleaseTextureSlotsOfKey(ucChannel);
+}
+
+long __cdecl GLI_PC_fn_lGetLodLevelFromSize(long lSize)
+{
+    if (lSize > 0x2000)
+        return 13;
+    if (lSize > 0x1000)
+        return 12;
+    if (lSize > 0x800)
+        return 11;
+    if (lSize > 0x400)
+        return 10;
+    if (lSize > 0x200)
+        return 9;
+    if (lSize > 0x100)
+        return 8;
+    if (lSize > 0x80)
+        return 7;
+    if (lSize > 0x40)
+        return 6;
+    if (lSize > 0x20)
+        return 5;
+    if (lSize > 0x10)
+        return 4;
+    if (lSize > 0x8)
+        return 3;
+    if (lSize > 0x4)
+        return 2;
+    return (lSize > 2);
+}
 
 void __cdecl GLI_PC_fn_vEmptyTextureCache(void)
 {
@@ -45,27 +115,8 @@ void __cdecl GLI_fn_vOpenBigFileTextures(char *p_szArchivePath)
     }
 }
 
-/* 0x0042c670 */
-void __cdecl GLI_PC_fn_vReleaseTextureSlotsOfKey(unsigned char ucChannel)
+/* 0x004251b0 */
+void __cdecl GLI_fn_vCloseBigFileTextures(void)
 {
-    int i;
-
-    for (i = 0; i < 0x400; i++) {
-        if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] == ucChannel) {
-            GLI_gs_aDEFTableOfTextureMemoryChannels[i] = 0xc0de0005;
-            GLI_gs_aDEFTableOfTextureAlreadyRead[i] = NULL;
-        }
-    }
-}
-
-void __cdecl GLI_PC_fn_vResetTextureSlotTables(void)
-{
-    int i;
-
-    for (i = 0; i < 0x400; i++) {
-        GLI_gs_aDEFTableOfTextureAlreadyRead[i] = NULL;
-    }
-    for (i = 0; i < 0x400; i++) {
-        GLI_gs_aDEFTableOfTextureMemoryChannels[i] = 0xc0de0005;
-    }
+    FIL_fn_vCloseConcatFile(&GLI_g_hConcatTexturesFile);  /* 0x00493590 */
 }

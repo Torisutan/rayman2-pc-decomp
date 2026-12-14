@@ -5,6 +5,12 @@
 #include "GLI/Init_Gli_helpers.h"
 #include "GLI/GLD.h"
 
+/* 0x004225d0 */
+void __cdecl GLI_vCopyCamera ( struct GLI_tdstCamera_ *p_stCamDest ,struct GLI_tdstCamera_ *p_stCamSource )
+{
+    memcpy(p_stCamDest, p_stCamSource, sizeof(struct GLI_tdstCamera_));
+}
+
 void __cdecl GLI_xSetCameraNearFar(GLI_tdstCamera *p_stCam, float xNear_unused, float xFar)
 {
     (void)xNear_unused;
@@ -340,7 +346,6 @@ void GLI_xAdjustCameraToViewport2 ( GLD_tdstDeviceAttributes *p_stDev,
 #include "GLI/u_Draw.h"
 #include "SCT/Sector.h"
 #include "GLI/Proj.h"
-void __cdecl GLI_PC_fn_vOffsetPointBySinusEffect(float *p_xPoint);
 
 unsigned short __cdecl GLI_vAdjustCameraToMirror(struct GEO_tdstGeometricObject_ *p_stObj,
                                                         POS_tdstCompletePosition *p_stMatA,

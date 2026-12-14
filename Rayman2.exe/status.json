@@ -1656,14 +1656,14 @@
 "name": "fn_vTreatDynamicHierarchy",
 "src": "src/GAM/GameEng.c",
 "len": 585,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040AA10",
 "name": "fn_vTreatDynamicHierarchyOfPlatForms",
 "src": "src/GAM/GameEng.c",
 "len": 379,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040AB90",
@@ -6232,91 +6232,91 @@
 {
 "addr": "0x00421E60",
 "name": "GLI_fnv_SetDllFileName",
-"src": "src/GLI/Init_Gli_helpers.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 29,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00421E80",
 "name": "GLI_fnv_SetDllName",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 41,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00421EB0",
 "name": "GLI_fnv_SetDriverName",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 41,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00421EE0",
 "name": "GLI_fnv_SetDeviceName",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 41,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00421F10",
 "name": "GLI_fnv_SetModeByString",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 114,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00421F90",
 "name": "GLI_xClearViewingList",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 6,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00421FA0",
 "name": "GLI_xSendListToViewport",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 15,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00421FB0",
 "name": "GLI_ClearZBufferRegion",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 30,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00421FD0",
 "name": "GLI_PC_fn_vWrite16bBitmapToBackBuffer",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 45,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422000",
 "name": "GLI_PC_fn_vSetAMirrorIsDetected",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 24,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422020",
 "name": "GLI_fn_cWindowedModeIsOptimized",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 13,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422030",
 "name": "GLI_fn_vOptimizedWindowedMode",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 6,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422040",
 "name": "GLI_fn_vNonOptimizedWindowedMode",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 6,
 "verdict": "EXACT"
 },
@@ -6330,112 +6330,112 @@
 {
 "addr": "0x00422060",
 "name": "GLI_fn_lIsFullScreenMode",
-"src": "src/GLI/Init_Gli_helpers.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 15,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422070",
 "name": "GLI_fn_lDisplayModeWidth",
-"src": "src/GLI/Init_Gli_helpers.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 15,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422080",
 "name": "GLI_fn_lDisplayModeHeight",
-"src": "src/GLI/Init_Gli_helpers.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 15,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422090",
 "name": "GLI_PC_fn_ulDisplayModeBpp",
-"src": "src/GLI/Init_Gli_helpers.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 15,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004220A0",
 "name": "GLI_PC_fn_vAddDisplayMode",
-"src": "src/GLI/Init_Gli_helpers.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 322,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x004221D0",
 "name": "pc_GLI_lIsResolutionAvailable",
-"src": "src/GLI/Init_Gli_helpers.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 25,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004221F0",
 "name": "pc_GLI_lGetNbResolutions",
-"src": "src/GLI/Init_Gli_helpers.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 6,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422200",
 "name": "pc_GLI_lGetCurrentResolution",
-"src": "src/GLI/Init_Gli_helpers.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 44,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422230",
 "name": "pc_GLI_bGetResolutionSize",
-"src": "src/GLI/Init_Gli_helpers.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 52,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422270",
 "name": "GLI_fn_lGetDisplayModeDescription",
-"src": "src/GLI/Init_Gli_helpers.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 65,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004222C0",
 "name": "GLI_fn_lRequestNewDisplayMode",
-"src": "src/GLI/Init_Gli_helpers.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 58,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422300",
 "name": "GLI_PC_fn_bApplyDeferredMode",
-"src": "src/GLI/Init_Gli_helpers.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 87,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422360",
 "name": "GLI_fn_iSaveCurrentDisplayMode",
-"src": "src/GLI/Init_Gli_helpers.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 77,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004223B0",
 "name": "GLI_PC_lFindDisplayMode",
-"src": "src/GLI/Init_Gli_helpers.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 77,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422400",
 "name": "GLI_fn_lChooseDisplayMode",
-"src": "src/GLI/Init_Gli_helpers.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 94,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422460",
 "name": "GLI_PC_bInitDisplayModes",
-"src": "src/GLI/Init_Gli_helpers.c",
+"src": "src/GLI/Init_Gli.c",
 "len": 257,
 "verdict": "EXACT"
 },
@@ -6456,7 +6456,7 @@
 {
 "addr": "0x004225D0",
 "name": "GLI_vCopyCamera",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/Camera.c",
 "len": 20,
 "verdict": "EXACT"
 },
@@ -6554,21 +6554,21 @@
 {
 "addr": "0x00423610",
 "name": "GLI_PC_fn_vSetTexArchiveFileName",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/TexGlob.c",
 "len": 41,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00423640",
 "name": "GLI_PC_fn_vLoadTexGlobalsTail",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/TexGlob.c",
 "len": 417,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004237F0",
 "name": "GLI_PC_fn_vLoadTexGlobalsFull",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/TexGlob.c",
 "len": 405,
 "verdict": "EXACT"
 },
@@ -6932,35 +6932,35 @@
 {
 "addr": "0x00424EF0",
 "name": "GLI_PC_fn_vParseTexturesMemIni",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/Cache.c",
 "len": 210,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00424FD0",
 "name": "GLI_PC_fn_lGetTexturesMemMode",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/Cache.c",
 "len": 6,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00424FE0",
 "name": "GLI_PC_fn_vSetCurrentTextureMemoryChannel",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/Cache.c",
 "len": 15,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00424FF0",
 "name": "GLI_PC_fn_vUnloadTexturesOfKey",
-"src": "src/GLI/texture_lifecycle.c",
+"src": "src/GLI/Cache.c",
 "len": 19,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00425010",
 "name": "GLI_PC_fn_lGetLodLevelFromSize",
-"src": "src/GLI/texture_lifecycle.c",
+"src": "src/GLI/Cache.c",
 "len": 161,
 "verdict": "EXACT"
 },
@@ -6981,7 +6981,7 @@
 {
 "addr": "0x004251B0",
 "name": "GLI_fn_vCloseBigFileTextures",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/Cache.c",
 "len": 14,
 "verdict": "EXACT"
 },
@@ -7107,56 +7107,56 @@
 {
 "addr": "0x004268D0",
 "name": "GLI_PC_fn_vSetTextureLodFromMinSide",
-"src": "src/GLI/texture_lifecycle.c",
+"src": "src/GLI/Texture.c",
 "len": 106,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00426940",
 "name": "GLI_PC_fn_vSetLodOfAllTextures",
-"src": "src/GLI/texture_lifecycle.c",
+"src": "src/GLI/Texture.c",
 "len": 53,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00426980",
 "name": "GLI_vComputeTextures",
-"src": "src/GLI/texture_lifecycle.c",
+"src": "src/GLI/Texture.c",
 "len": 31,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004269A0",
 "name": "GLI_PC_fn_vUnLoadTexturesViaSlot",
-"src": "src/GLI/texture_lifecycle.c",
+"src": "src/GLI/Texture.c",
 "len": 6,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004269B0",
 "name": "GLI_PC_fn_vAllocConvertBufferMipMapping",
-"src": "src/GLI/texture_lifecycle.c",
+"src": "src/GLI/Texture.c",
 "len": 44,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004269E0",
 "name": "GLI_PC_fn_vFreeConvertBufferAndConcatFile",
-"src": "src/GLI/texture_lifecycle.c",
+"src": "src/GLI/Texture.c",
 "len": 27,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00426A00",
 "name": "GLI_vDownLoadTexture",
-"src": "src/GLI/texture_lifecycle.c",
+"src": "src/GLI/Texture.c",
 "len": 52,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00426A40",
 "name": "GLI_vReloadTextures",
-"src": "src/GLI/texture_lifecycle.c",
+"src": "src/GLI/Texture.c",
 "len": 11,
 "verdict": "EXACT"
 },
@@ -7485,56 +7485,56 @@
 {
 "addr": "0x00428DA0",
 "name": "GLI_PC_fn_vLoadColorsRLID",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/pc_light_pipeline.c",
 "len": 38,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00428DD0",
 "name": "GLI_vSetLensFlareRef",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/sprite.c",
 "len": 10,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00428DE0",
 "name": "GLI_cRegisterLensFlare",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/sprite.c",
 "len": 115,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00428E60",
 "name": "GLI_vUnregisterLensFlare",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/sprite.c",
 "len": 98,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00428ED0",
 "name": "GLI_lLensFlareExist",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/sprite.c",
 "len": 43,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00428F00",
 "name": "GLI_vInitLensFlare",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/sprite.c",
 "len": 11,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00428F10",
 "name": "GLI_vDrawLensFlare",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/sprite.c",
 "len": 787,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x004291E0",
 "name": "GLI_vDrawIndexedSprite",
-"src": "src/GLI/misc_trivial.c",
+"src": "src/GLI/sprite.c",
 "len": 755,
 "verdict": "MISMATCH"
 },
@@ -7815,7 +7815,7 @@
 "addr": "0x0042B930",
 "name": "GLD_vBitmapConvert24bTo16bPixelFormat",
 "src": "src/GLI/cluster3_texture_table.c",
-"len": 113,
+"len": 114,
 "verdict": "MISMATCH"
 },
 {
@@ -7851,47 +7851,47 @@
 "name": "GLI_PC_ulVerifyTextureIsReallyAlpha",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 42,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0042C280",
 "name": "GLI_PC_fn_vCompressTex565",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/cluster3_texture_table.c",
 "len": 236,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042C370",
 "name": "GLI_PC_fn_vPackColourKeyTexels",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/cluster3_texture_table.c",
 "len": 309,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042C4B0",
 "name": "GLI_PC_fn_vCompressTex4444",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/cluster3_texture_table.c",
 "len": 179,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042C570",
 "name": "GLI_PC_fn_vCompressTex1555",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/cluster3_texture_table.c",
 "len": 240,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042C670",
 "name": "GLI_PC_fn_vReleaseTextureSlotsOfKey",
-"src": "src/GLI/Cache.c",
+"src": "src/GLI/cluster3_texture_table.c",
 "len": 52,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042C6B0",
 "name": "GLI_PC_fn_vResetTextureSlotTables",
-"src": "src/GLI/Cache.c",
+"src": "src/GLI/cluster3_texture_table.c",
 "len": 34,
 "verdict": "EXACT"
 },
@@ -7969,7 +7969,7 @@
 "addr": "0x0042D020",
 "name": "GLI_PC_fn_vTransformObjectVerticesSinus",
 "src": "src/GLI/Object.c",
-"len": 360,
+"len": 359,
 "verdict": "MISMATCH"
 },
 {
@@ -15949,7 +15949,7 @@
 "addr": "0x0045F030",
 "name": "GLI_BlendPixelIntoUiSurface",
 "src": "src/GLI/Texture.c",
-"len": 865,
+"len": 891,
 "verdict": "MISMATCH"
 },
 {
@@ -15963,7 +15963,7 @@
 "addr": "0x0045F530",
 "name": "GLI_FillProgressBarSpan",
 "src": "src/GLI/Texture.c",
-"len": 556,
+"len": 553,
 "verdict": "MISMATCH"
 },
 {
@@ -15985,7 +15985,7 @@
 "name": "GLI_PC_fn_szStristr",
 "src": "src/GLI/ui_reset_redraw.c",
 "len": 92,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0045FBF0",
@@ -21289,98 +21289,98 @@
 {
 "addr": "0x0048D110",
 "name": "fn_ucGetFieldPadGlobalVector",
-"src": "src/IPT/IPT_Main.c",
+"src": "src/AI/Fields.c",
 "len": 40,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D140",
 "name": "fn_ucSetFieldPadGlobalVector",
-"src": "src/IPT/IPT_Main.c",
+"src": "src/AI/Fields.c",
 "len": 32,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D160",
 "name": "fn_ucGetFieldPadHorizontalAxis",
-"src": "src/IPT/IPT_Main.c",
+"src": "src/AI/Fields.c",
 "len": 23,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D180",
 "name": "fn_ucSetFieldPadHorizontalAxis",
-"src": "src/IPT/IPT_Main.c",
+"src": "src/AI/Fields.c",
 "len": 17,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D1A0",
 "name": "fn_ucGetFieldPadVerticalAxis",
-"src": "src/IPT/IPT_Main.c",
+"src": "src/AI/Fields.c",
 "len": 23,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D1C0",
 "name": "fn_ucSetFieldPadVerticalAxis",
-"src": "src/IPT/IPT_Main.c",
+"src": "src/AI/Fields.c",
 "len": 17,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D1E0",
 "name": "fn_ucGetFieldPadAnalogForce",
-"src": "src/IPT/IPT_Main.c",
+"src": "src/AI/Fields.c",
 "len": 22,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D200",
 "name": "fn_ucSetFieldPadAnalogForce",
-"src": "src/IPT/IPT_Main.c",
+"src": "src/AI/Fields.c",
 "len": 15,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D210",
 "name": "fn_ucGetFieldPadTrueAnalogForce",
-"src": "src/IPT/IPT_Main.c",
+"src": "src/AI/Fields.c",
 "len": 22,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D230",
 "name": "fn_ucSetFieldPadTrueAnalogForce",
-"src": "src/IPT/IPT_Main.c",
+"src": "src/AI/Fields.c",
 "len": 15,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D240",
 "name": "fn_ucGetFieldPadRotationAngle",
-"src": "src/IPT/IPT_Main.c",
+"src": "src/AI/Fields.c",
 "len": 22,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D260",
 "name": "fn_ucSetFieldPadRotationAngle",
-"src": "src/IPT/IPT_Main.c",
+"src": "src/AI/Fields.c",
 "len": 15,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D270",
 "name": "fn_ucGetFieldPadSector",
-"src": "src/IPT/IPT_Main.c",
+"src": "src/AI/Fields.c",
 "len": 22,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D290",
 "name": "fn_ucSetFieldPadSector",
-"src": "src/IPT/IPT_Main.c",
+"src": "src/AI/Fields.c",
 "len": 15,
 "verdict": "EXACT"
 },

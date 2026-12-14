@@ -463,7 +463,6 @@ void __cdecl GLI_vDoMaterialSelection(
 }
 
 #include "GLI/u_Draw.h"
-void __cdecl GLI_PC_fn_vOffsetPointBySinusEffect(float *p_xPoint);
 
 void __cdecl GLI_ComputeClippingMask(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stG)
 {
