@@ -2822,7 +2822,7 @@
 },
 {
 "addr": "0x00412880",
-"name": "GAM_PC_fn_vStopMatchingSounds",
+"name": "fn_vSectInfoLaunchEventsFromS1ToS2",
 "src": "src/GAM/Actions/SectInfo.c",
 "len": 71,
 "verdict": "MISMATCH"
@@ -5916,7 +5916,7 @@
 },
 {
 "addr": "0x00420340",
-"name": "GLD_PC_fn_vExitCallback",
+"name": "GLD_vCloseErr",
 "src": "src/GLI/DevVpt.c",
 "len": 23,
 "verdict": "EXACT"
@@ -5944,7 +5944,7 @@
 },
 {
 "addr": "0x00420450",
-"name": "GLD_PC_pGetDevice",
+"name": "GLD_pGetDevice",
 "src": "src/GLI/DevVpt.c",
 "len": 13,
 "verdict": "EXACT"
@@ -6084,7 +6084,7 @@
 },
 {
 "addr": "0x00420E10",
-"name": "GLD_PC_lComputeWaitFrameForSmoothSynchro",
+"name": "GLD_fn_lComputeWaitFrameForSmoothSynchro",
 "src": "src/GLI/DevVpt.c",
 "len": 165,
 "verdict": "MISMATCH"
@@ -8788,7 +8788,7 @@
 "addr": "0x00431AD0",
 "name": "MEC_p_stDynamicsBaseMechanics",
 "src": "src/MEC/MECBase.c",
-"len": 3757,
+"len": 3803,
 "verdict": "MISMATCH"
 },
 {
@@ -8879,7 +8879,7 @@
 "addr": "0x00433930",
 "name": "DNM_fn_vDynamicsTakeCareOfLastMove",
 "src": "src/MEC/DNMCame.c",
-"len": 547,
+"len": 448,
 "verdict": "MISMATCH"
 },
 {
@@ -8900,8 +8900,8 @@
 "addr": "0x00433D70",
 "name": "DNM_p_stDynamicsCameraParsing",
 "src": "src/MEC/DNMCame.c",
-"len": 1587,
-"verdict": "MISMATCH"
+"len": 1566,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00434390",
@@ -8936,7 +8936,7 @@
 "name": "DNM_p_stObstacleCameraObstacle",
 "src": "src/MEC/DNMCame.c",
 "len": 4054,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00435640",
@@ -9216,7 +9216,7 @@
 "name": "MEC_fn_vDeleteBaseBackFace",
 "src": "src/MEC/MECTools.c",
 "len": 598,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00437780",

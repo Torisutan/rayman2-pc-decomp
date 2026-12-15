@@ -48,7 +48,7 @@ static BOOL     fn_bGetVPHandle( GLD_tdhDevice, GLD_tdhViewport * );
 
 BOOL GLD_bSetViewportPosition(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP, GLD_tdpstViewportAttributes pstViewAttrib);
 
-void __cdecl GLD_PC_fn_vExitCallback(void)
+void __cdecl GLD_vCloseErr(void)
 {
     GLD_bReleaseViewportAndDevice(0, 0);
     exit(-4);
@@ -59,7 +59,7 @@ long __cdecl GLD_fn_bInitGLD(void)
     int           iSlot;
     GLD_tdpstDevice *ppDeviceTable;
 
-    Erm_fn_vSetCallBackForExit(GLD_PC_fn_vExitCallback);
+    Erm_fn_vSetCallBackForExit(GLD_vCloseErr);
 
     if (g_ucGLDModuleId == C_ucModuleNotInitialized) {
         g_ucGLDModuleId = Erm_fn_ucInitErrMsg();
@@ -96,7 +96,7 @@ GLD_tdstViewport * __cdecl GLD_pGetViewport(GLD_tdhDevice hDev, GLD_tdhViewport 
     return p_stDevice->pstViewports[hOldVP];
 }
 
-GLD_tdstDevice * __cdecl GLD_PC_pGetDevice(GLD_tdhDevice hDev)
+GLD_tdstDevice * __cdecl GLD_pGetDevice(GLD_tdhDevice hDev)
 {
     return g_pstGLDDevices[hDev];
 }
@@ -142,7 +142,7 @@ BOOL GLD_bSetFullScreenModeForDevice(GLD_tdhDevice hDev,
                                           DWORD ulBpp,
                                           HWND hWnd)
 {
-    GLD_tdpstDevice p_stDevice = GLD_PC_pGetDevice((short)hDev);
+    GLD_tdpstDevice p_stDevice = GLD_pGetDevice((short)hDev);
     if (!p_stDevice) {
         return 0;
     }
@@ -343,7 +343,7 @@ BOOL GLD_bGetDeviceAttributes(GLD_tdhDevice hDev, GLD_tdpstDeviceAttributes pstD
     if (GLD_PC_g_bSwapingDevice != 0) {
         for (;;) {   }
     }
-    p_stDev = GLD_PC_pGetDevice(hDev);
+    p_stDev = GLD_pGetDevice(hDev);
     if (p_stDev == NULL) {
         return 0;
     }
@@ -361,7 +361,7 @@ BOOL GLD_bCreateViewport(GLD_tdhDevice  hDev,
     GLD_tdpstViewport pstView;
     GLD_tdhViewport  hOldVP;
 
-    p_stDev = GLD_PC_pGetDevice((short)hDev);
+    p_stDev = GLD_pGetDevice((short)hDev);
     if (!fn_bGetVPHandle(hDev, &hOldVP)) {
         *p_hVP = -1;
         memset(pstViewAttrib, 0xCC, sizeof(GLD_tdstViewportAttributes));
@@ -404,7 +404,7 @@ static BOOL fn_bGetVPHandle( GLD_tdhDevice hDev, GLD_tdhViewport *phVP )
     GLD_tdhViewport   hVP;
     GLD_tdpstDevice   pstDevice;
 
-    pstDevice = GLD_PC_pGetDevice(hDev);
+    pstDevice = GLD_pGetDevice(hDev);
 
     for ( hVP=0; hVP < C_NB_MAX_VPT_IN_DEV; hVP++ )
     {
@@ -430,7 +430,7 @@ BOOL GLD_bGetViewportAttributes(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP, GLD
         for (;;) {   }
     }
     hDev = M_GLD_ParentDeviceHandle(hVP);
-    GLD_PC_pGetDevice(hDev);
+    GLD_pGetDevice(hDev);
     hOldVP = M_GLD_OldViewportHandle(hVP);
     pstView = GLD_pGetViewport(hDev, hOldVP);
     pstView->stViewAttrib.lPitch = -1;
@@ -468,7 +468,7 @@ BOOL GLD_bRequestWriteToViewport(GLD_tdhDevice hNotUsed,
     }
 
     hDev = M_GLD_ParentDeviceHandle( hVP );
-    p_stDev = GLD_PC_pGetDevice(hDev);
+    p_stDev = GLD_pGetDevice(hDev);
     hOldVP = M_GLD_OldViewportHandle( hVP );
     pstView = GLD_pGetViewport(hDev, hOldVP);
 
@@ -487,7 +487,7 @@ BOOL GLD_bWriteToViewportFinished(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP)
     GLD_tdpstDevice p_stDev;
 
     hDev = M_GLD_ParentDeviceHandle( hVP );
-    p_stDev = GLD_PC_pGetDevice(hDev);
+    p_stDev = GLD_pGetDevice(hDev);
     p_stDev->lWriteInProgress = 0;
     return TRUE;
 }
@@ -508,7 +508,7 @@ BOOL GLD_bRequestWriteToViewport2D(GLD_tdhDevice hNotUsed,
     }
 
     hDev = M_GLD_ParentDeviceHandle( hVP );
-    p_stDev = GLD_PC_pGetDevice(hDev);
+    p_stDev = GLD_pGetDevice(hDev);
 
     *pbCanWrite = FALSE;
     memset(pstViewAttrib, 0xCC, sizeof(GLD_tdstViewportAttributes));
@@ -541,7 +541,7 @@ BOOL GLD_bWriteToViewportFinished2D(GLD_tdhDevice hNotUsed,
     GLD_tdpstViewport   pstView;
 
     hDev = M_GLD_ParentDeviceHandle( hVP );
-    p_stDev = GLD_PC_pGetDevice(hDev);
+    p_stDev = GLD_pGetDevice(hDev);
     hOldVP = M_GLD_OldViewportHandle( hVP );
     pstView = GLD_pGetViewport(hDev, hOldVP);
 
@@ -591,7 +591,7 @@ void __cdecl GLD_PC_fn_vRestartFrameTimer(void)
     TMR_fn_wStartTimer((short)GLD_PC_s_wTimerHandle);
 }
 
-long __cdecl GLD_PC_lComputeWaitFrameForSmoothSynchro(long lMode)
+long __cdecl GLD_fn_lComputeWaitFrameForSmoothSynchro(long lMode)
 {
     stTimerCount  stCount;
     unsigned long ulBudget;
@@ -692,7 +692,7 @@ BOOL GLD_bSetViewportPosition(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP, GLD_t
         for (;;) {   }
     }
     hDev = M_GLD_ParentDeviceHandle( hVP );
-    p_stDev = GLD_PC_pGetDevice(hDev);
+    p_stDev = GLD_pGetDevice(hDev);
     hOldVP = M_GLD_OldViewportHandle( hVP );
     pstView = GLD_pGetViewport(hDev, hOldVP);
     memset(pstView, 0, sizeof(GLD_tdstViewport));
@@ -718,7 +718,7 @@ BOOL GLD_bDeleteViewport(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP)
     }
 
     hDev = M_GLD_ParentDeviceHandle( hVP );
-    p_stDev = GLD_PC_pGetDevice(hDev);
+    p_stDev = GLD_pGetDevice(hDev);
     hOldVP = M_GLD_OldViewportHandle( hVP );
     pstView = GLD_pGetViewport(hDev, hOldVP);
 
@@ -738,7 +738,7 @@ BOOL GLD_bDeleteDevice(short hDev)
     GLD_tdpstDevice pDevice;
     GLD_tdhViewport hVP;
 
-    pDevice = GLD_PC_pGetDevice(hDev);
+    pDevice = GLD_pGetDevice(hDev);
 
     if (GLD_PC_g_bSwapingDevice == 0) {
         for (hVP = 0; hVP < C_NB_MAX_VPT_IN_DEV; hVP++) {
@@ -784,7 +784,7 @@ long __cdecl GLD_PC_bRecreateDevice(GLD_tdhDevice hDev, GLD_tdpstDevice p_stDev)
         return 0;
     }
 
-    p_stNewDev = GLD_PC_pGetDevice(hDev);
+    p_stNewDev = GLD_pGetDevice(hDev);
     memcpy(p_stNewDev->pstViewports, a_pstViewports, sizeof(a_pstViewports));
     for (hVP = C_NB_MAX_VPT_IN_DEV - 1; hVP >= 0; hVP--) {
         if (p_stNewDev->pstViewports[hVP]) {
@@ -804,7 +804,7 @@ BOOL GLD_bSwapDeviceMode(short hDev, int bRebuildMode)
     GLD_PC_g_bSwapingDevice = 1;
 
     {
-        GLD_tdpstDevice p_stDev = GLD_PC_pGetDevice((short)hDev);
+        GLD_tdpstDevice p_stDev = GLD_pGetDevice((short)hDev);
         if (!p_stDev) {
             GLD_PC_g_bSwapingDevice = 0;
             return 0;
@@ -841,7 +841,7 @@ BOOL GLD_bSwapToWindowedMode(short hDev, int bRebuildMode)
     GLD_PC_g_bSwapingDevice = 1;
 
     {
-        GLD_tdpstDevice p_stDev = GLD_PC_pGetDevice((short)hDev);
+        GLD_tdpstDevice p_stDev = GLD_pGetDevice((short)hDev);
         if (!p_stDev) {
             GLD_PC_g_bSwapingDevice = 0;
             return 0;
@@ -873,7 +873,7 @@ BOOL __cdecl GLD_fn_bChangeDeviceDisplayMode(GLD_tdhDevice hDev)
     GLD_tdpstDevice          p_stDev;
     GLD_tdhViewport          hVP;
 
-    p_stDev = GLD_PC_pGetDevice(hDev);
+    p_stDev = GLD_pGetDevice(hDev);
     if (GLI_fn_lIsFullScreenMode() == 0 && p_stDev->stDevAttrib.bFullScreen == 0)
         return 1;
     if (GLI_fn_lIsFullScreenMode() != 0 && p_stDev->stDevAttrib.bFullScreen != 0 &&
@@ -905,7 +905,7 @@ BOOL __cdecl GLD_fn_bChangeDeviceDisplayMode(GLD_tdhDevice hDev)
         return 0;
     }
 
-    p_stDev = GLD_PC_pGetDevice(hDev);
+    p_stDev = GLD_pGetDevice(hDev);
     memcpy(p_stDev->pstViewports, a_pstViewports, sizeof(a_pstViewports));
     for (hVP = C_NB_MAX_VPT_IN_DEV - 1; hVP >= 0; hVP--) {
         if (p_stDev->pstViewports[hVP]) {
@@ -927,7 +927,7 @@ BOOL GLD_bGiveSpecificAttributesToViewport(GLD_tdhDevice hNotUsed,
 
     hDev = M_GLD_ParentDeviceHandle(hVP);
 
-    GLD_PC_pGetDevice(hDev);
+    GLD_pGetDevice(hDev);
 
     hOldVP = M_GLD_OldViewportHandle(hVP);
     pstView = (GLD_tdpstViewport)GLD_pGetViewport(hDev, hOldVP);

@@ -283,7 +283,7 @@ HIE_tdstSuperObject *__cdecl GAM_fn_hGetCurrentSector(HIE_tdstSuperObject *_hCha
 #include "GAM/GAM_globals.h"
 #include "HIE/HieSpObj.h"
 
-void __cdecl GAM_PC_fn_vStopMatchingSounds(long lKey, void *p_pObject)
+void __cdecl fn_vSectInfoLaunchEventsFromS1ToS2(long lKey, void *p_pObject)
 {
     SECT_tdxHandleOfSectorObject pStruct;
     SCT_tdxHandleOfLstSoundEvent plNode;
@@ -331,7 +331,7 @@ void GAM_fn_vSectInfoTestChangeSectorForCharacter(HIE_tdstSuperObject *_hCharact
 		ACP_tdxBool bOnInactivedSector;
 
 		if( _hCharacter == g_hCharacterLauchingSoundEvents)
-			GAM_PC_fn_vStopMatchingSounds((long)p_stSectInfo->hCurrentSector,hSector);
+			fn_vSectInfoLaunchEventsFromS1ToS2((long)p_stSectInfo->hCurrentSector,hSector);
 		p_stSectInfo->hCurrentSector = hSector;
 
 		if( !fn_ucIsAnAlwaysObject((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(_hCharacter)) &&

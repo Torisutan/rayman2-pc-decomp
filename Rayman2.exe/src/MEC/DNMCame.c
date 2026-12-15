@@ -2,6 +2,7 @@
 
 #include "MEC/MEC.h"
 #include "MEC/MECTools.h"
+#include "Safe.h"
 #include "DNM/DNM.h"
 #include "HIE/HIE_types.h"
 #include "MTH/MTH_flt.h"
@@ -13,14 +14,6 @@
 
 extern DNM_tdstMecObstacle *g_a_stObstacle;
 #include "GAM/Collisio.h"
-
-static MTH_tdxReal MEC_fn_xNegOpt(MTH_tdxReal xA)
-{
-    return MTH_M_xNeg(xA);
-}
-
-/* 0x00433210 */
-typedef struct DNM_stDynamics_ DNM_tdstDynamics_local0, DNM_tdstDynamics_local1;
 
 #include "MEC/DNMMth.h"
 #include "GAM/GAM_types.h"
@@ -178,8 +171,9 @@ void __cdecl DNM_fn_vDynamicsTakeCareOfLastMove (MTH3D_tdstVector *_p_stShifting
 	if ((MTH_M_bGreater(xNormShiftingResult, xOneOverTen)) &&
 	    (MTH_M_bGreater(xNormLastShiftingResult, xOneOverTen)))
 	{
-		MTH3D_M_vNormalizeVector(&stTempVector, _p_stShiftingResult);
-		MTH3D_M_vNormalizeVector(&stTempVector1, _p_stLastShifting);
+		/* 0x4339EF */
+		MTH3D_M_vDivScalarVector(&stTempVector, _p_stShiftingResult, xNormShiftingResult);
+		MTH3D_M_vDivScalarVector(&stTempVector1, _p_stLastShifting, xNormLastShiftingResult);
 
 		MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, &stTempVector1, &stTempVector);
 
@@ -259,6 +253,7 @@ void __cdecl DNM_fn_vDynamicsCameraPositionParsing (
 
 	if (bNormWantedIsModified)
 	{
+
 		xScale = MTH_M_xDiv(xNormWanted, xNormSrc);
 		MTH3D_M_vMulScalarVector(_p_stShiftingResult, xScale, _p_stShiftingResult);
 	}
@@ -301,9 +296,9 @@ MTH_tdxReal __cdecl DNM_fn_xDynamicsCameraAngleParsing (
 
 DNM_tdstDynamics * __cdecl DNM_p_stDynamicsCameraParsing (
 	DNM_tdstDynamics *_p_stDynamics,
-	HIE_tdstSuperObject *_h_SupObj,
+	HIE_tdxHandleToSuperObject _h_SupObj,
 	DNM_tdstParsingDatas *_p_stExternData,
-	void *_h_MecIdCard,
+	DNM_tdxHandleToMecIdentityCard _h_MecIdCard,
 	MTH_tdxReal _xDT)
 {
 	DNM_tdstReport *p_stReport;
@@ -316,8 +311,6 @@ DNM_tdstDynamics * __cdecl DNM_p_stDynamicsCameraParsing (
 	MTH3D_tdstVector stTempVector1, stTempVector2;
 	MTH_tdstRotation stRotation;
 	MTH3D_tdstVector stDNMTempVector;
-
-	(void)_h_MecIdCard;
 
 	p_stReport = DNM_M_p_stDynamicsGetReport(_p_stDynamics);
 	p_stDNMMACDPID = DNM_M_p_stDynamicsGetExternalDatas(_p_stDynamics);
@@ -363,8 +356,9 @@ DNM_tdstDynamics * __cdecl DNM_p_stDynamicsCameraParsing (
 
 		MTH3D_M_vSubVector(&stTempVector1, &stTempVector1, &stTempVector2);
 		xNorm = MTH3D_M_xNormVector(&stTempVector1);
+
 		if (!MTH_M_bEqualZero(xNorm))
-			MTH3D_M_vNormalizeVector(&stTempVector1, &stTempVector1);
+			MTH3D_M_vDivScalarVector(&stTempVector1, &stTempVector1, xNorm);
 
 		MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, &stTempVector, &stTempVector1);
 		xAngle = MTH_M_xRotationGetAngle(&stRotation);
@@ -790,14 +784,13 @@ DNM_tdstMecObstacle * __cdecl DNM_p_stObstacleCameraObstacle (
 	return _p_stObstacle;
 }
 
-void __cdecl CAM_fn_vComputeCameraSystemAxis (DNM_tdstDynamics *_p_stDynamics, HIE_tdstSuperObject *_h_SupObj, MTH3D_tdstVector *_p_stNewPosition, MTH3D_tdstVector *_p_stNewTarget, MTH3D_tdstVector *_p_stAxisX, MTH3D_tdstVector *_p_stAxisY, MTH3D_tdstVector *_p_stAxisZ)
+void __cdecl CAM_fn_vComputeCameraSystemAxis (DNM_tdstDynamics *_p_stDynamics, HIE_tdxHandleToSuperObject _h_SupObj, MTH3D_tdstVector *_p_stNewPosition, MTH3D_tdstVector *_p_stNewTarget, MTH3D_tdstVector *_p_stAxisX, MTH3D_tdstVector *_p_stAxisY, MTH3D_tdstVector *_p_stAxisZ)
 {
 	MTH3D_tdstVector stXVector, stYVector;
 	static MTH_tdxReal xOneOverFive = MTH_M_xConstFloatToReal(0.2f);
 
-	(void)_p_stDynamics;
-
 	MTH3D_M_vSubVector(_p_stAxisY, _p_stNewPosition, _p_stNewTarget);
+	SAF_M_AssertWithMsg(!MEC_fn_bIsNullVector(_p_stAxisY), "Position = Target impossible !");
 
 	MTH3D_M_vCopyVector(&stYVector,_p_stAxisY);
 

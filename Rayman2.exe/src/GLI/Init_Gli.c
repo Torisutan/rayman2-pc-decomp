@@ -283,7 +283,7 @@ long __cdecl GLI_fnl_InitDll(void)
     pfn_SetCommonFct("BlitStretched16b",                 (void *)&GLD_fn_vBlitStretched16b);
     pfn_SetCommonFct("GetDefinedPixelFormat",            (void *)&GLD_fn_p_stGetDefinedPixelFormat);
     pfn_SetCommonFct("AddDefinedPixelFormat",            (void *)&GLD_fn_lAddDefinedPixelFormat);
-    pfn_SetCommonFct("ComputeWaitFrameForSmoothSynchro", (void *)&GLD_PC_lComputeWaitFrameForSmoothSynchro);
+    pfn_SetCommonFct("ComputeWaitFrameForSmoothSynchro", (void *)&GLD_fn_lComputeWaitFrameForSmoothSynchro);
     pfn_SetCommonFct("SimulateFlipSynchroWithoutVSync",  (void *)&GLD_vSimulateFlipSynchroWithoutVSync);
     pfn_SetCommonFct("ReadIniString",                    (void *)&GLI_PC_fn_vReadIniString);
     pfn_SetCommonFct("WriteIniString",                   (void *)&GLI_PC_fn_vWriteIniString);

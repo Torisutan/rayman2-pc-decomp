@@ -12,7 +12,7 @@ struct GLD_stViewport * __cdecl GLD_pGetViewport(GLD_tdhDevice hDev, GLD_tdhView
 extern unsigned long GLD_PC_g_lRenderingCounter;
 
 /* 0x420450 */
-struct GLD_stDevice * __cdecl GLD_PC_pGetDevice(GLD_tdhDevice hDev);
+struct GLD_stDevice * __cdecl GLD_pGetDevice(GLD_tdhDevice hDev);
 
 /* 0x004211C0 */
 long __cdecl GLD_PC_bRecreateDevice(GLD_tdhDevice hDev, struct GLD_stDevice *p_stDev);
@@ -23,7 +23,7 @@ long __cdecl GLD_PC_lFindFreeDeviceHandle(short *p_hDev);
 /* 0x00420d90 */
 void __cdecl GLD_PC_fn_vRestartFrameTimer(void);
 
-long __cdecl GLD_PC_lComputeWaitFrameForSmoothSynchro(long lMode);
+long __cdecl GLD_fn_lComputeWaitFrameForSmoothSynchro(long lMode);
 void __cdecl GLD_vSimulateFlipSynchroWithoutVSync(long lFrameCount);
 
 /* 0x00420360 */

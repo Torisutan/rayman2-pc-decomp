@@ -44,6 +44,6 @@ extern CPA_EXPORT void GAM_fn_vSectInfoTestChangeSectorForCharacter(HIE_tdstSupe
 
 extern HIE_tdstSuperObject * g_hCharacterLauchingSoundEvents;
 
-void __cdecl GAM_PC_fn_vStopMatchingSounds(long lKey, void *p_pObject);
+void __cdecl fn_vSectInfoLaunchEventsFromS1ToS2(long lKey, void *p_pObject);
 
 #endif

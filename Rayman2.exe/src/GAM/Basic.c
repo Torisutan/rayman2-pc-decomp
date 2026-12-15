@@ -552,7 +552,7 @@ void __cdecl GAM_fn_vAskToChangeLevel(char *szNewLevelName, ACP_tdxBool _bAskFor
                     {
                         fn_vInitObjectsWhenPlayerChangeSector(p_stSO, h_NewSector, h_OldSector);
                         if (p_stSO == g_hCharacterLauchingSoundEvents)
-                            GAM_PC_fn_vStopMatchingSounds((long)h_OldSector, h_NewSector);
+                            fn_vSectInfoLaunchEventsFromS1ToS2((long)h_OldSector, h_NewSector);
                     }
                     fn_vSetLevelName(szNewLevelName);
                 }

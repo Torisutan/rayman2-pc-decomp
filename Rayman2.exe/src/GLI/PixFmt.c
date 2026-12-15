@@ -221,7 +221,7 @@ ACP_tdxBool __cdecl GLD_bGetPixelFormatOfDevice(GLD_tdpstPixelFormat p_stDstPixe
                                                 short hDev, short hVP)
 {
     (void)hVP;
-    if (GLD_PC_pGetDevice(hDev) == NULL) {
+    if (GLD_pGetDevice(hDev) == NULL) {
         return 0;
     }
     GLD_vSetDefinedPixelFormat(p_stDstPixelFormat, (ACP_tdxIndex)GLI_PC_g_stGliCaps.ucPrimarySurfacePixelFormat);
