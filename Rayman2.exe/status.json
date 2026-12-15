@@ -16082,7 +16082,7 @@
 "addr": "0x004607E0",
 "name": "AGO_vProcessAllParts",
 "src": "src/AGO/AGO.c",
-"len": 538,
+"len": 531,
 "verdict": "MISMATCH"
 },
 {
@@ -16159,28 +16159,28 @@
 "addr": "0x004626B0",
 "name": "CreateType35AGO",
 "src": "src/AGO/AGO.c",
-"len": 393,
+"len": 448,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00462860",
 "name": "CreateType15AGO",
 "src": "src/AGO/AGO.c",
-"len": 314,
+"len": 288,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00462980",
 "name": "CreateType158AGO",
 "src": "src/AGO/AGO.c",
-"len": 382,
+"len": 272,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00462A90",
 "name": "CreateType21AGO",
 "src": "src/AGO/AGO.c",
-"len": 332,
+"len": 281,
 "verdict": "MISMATCH"
 },
 {
@@ -16194,7 +16194,7 @@
 "addr": "0x00462C50",
 "name": "CreateType28AGO",
 "src": "src/AGO/AGO.c",
-"len": 469,
+"len": 477,
 "verdict": "MISMATCH"
 },
 {
@@ -16223,7 +16223,7 @@
 "name": "AGO_CompareVector",
 "src": "src/AGO/AGO.c",
 "len": 45,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00463320",
