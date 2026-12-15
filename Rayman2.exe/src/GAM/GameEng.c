@@ -108,7 +108,7 @@ void __cdecl fn_vTreatCharactersInSector(HIE_tdstSuperObject *hCharacter)
 
             bNoDisplay = (ACP_tdxBool)(
                 (p_stCurrentAnim == NULL)
-                || ((ulCurrentBits & GAM_C_CustBitNoAnimPlayer) && (hCharacter->lNumberOfElementsDyn > 0))
+                || ((ulCurrentBits & GAM_C_CustBitNoAnimPlayer) && (HIE_M_lGetNumberOfChildren(hCharacter) > 0))
                 || ((ulCurrentBits & GAM_C_CustBitOutOfVisibility)
                     && (ulCurrentBits & (GAM_C_CustBitUnseenFrozen | GAM_C_CustBitUnseenFrozenAnimPlayer)))
                 || ((ulCurrentBits & GAM_C_CustBitNoAnimPlayerWhenTooFar)
@@ -146,10 +146,10 @@ void __cdecl fn_vTreatCharactersInSector(HIE_tdstSuperObject *hCharacter)
         if (g_ucIsEdInGhostMode && CAM_fn_bSuperObjectIsACamera(hCharacter))
         {
             fn_vSectInfoSetCurrentSector(
-                ((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(hCharacter))->h_SectInfo,
-                fn_h_SectInfoGetCurrentSector(((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(GAM_g_hMainCharacterSO))->h_SectInfo));
+                M_GetMSHandle(hCharacter, SectInfo),
+                fn_h_SectInfoGetCurrentSector(M_GetMSHandle(GAM_g_hMainCharacterSO, SectInfo)));
             fn_vInsertObjectInSectorList(
-                fn_h_SectInfoGetCurrentSector(((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(hCharacter))->h_SectInfo), hCharacter);
+                fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hCharacter, SectInfo)), hCharacter);
         }
         else
         {
@@ -365,10 +365,11 @@ void __cdecl fn_vTreatCameraHierarchy(HIE_tdstSuperObject *hSuperObj,
     HIE_tdstSuperObject      *hChild;
     struct tdstEngineObject_ *p_stObj;
     ACP_tdxBool               bTmp = FALSE;
+    long                      i;
 
     HIE_fn_vPushMatrix(hSuperObj);
 
-    if ((hSuperObj->ulTypeOfLinkedObject == HIE_C_ulActor)
+    if ((HIE_fn_ulGetSuperObjectType(hSuperObj) == HIE_C_ulActor)
         &&
         (
           !GAM_g_bEngineFrozen
@@ -419,8 +420,7 @@ void __cdecl fn_vTreatCameraHierarchy(HIE_tdstSuperObject *hSuperObj,
         HIE_fn_vPushMatrix(hSuperObj);
     }
 
-    for (hChild = hSuperObj->hFirstElementDyn; hChild != NULL;
-         hChild = hChild->hNextBrotherDyn)
+    HIE_M_ForEachChildOf(hSuperObj, hChild, i)
     {
         fn_vTreatCameraHierarchy(hChild, bTmp);
     }

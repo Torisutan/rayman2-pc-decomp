@@ -92,16 +92,10 @@ void fn_vFirstInitEngineClock(void)
 /* 0x00409c80 */
 void __cdecl fn_vInitFrameLenght(void)
 {
-    long lTicks = GLI_PC_g_lTickBudget;   /* 0x004a7218 */
-    __int64 i64Ticks;
-    __int64 i64Tps;
-    volatile float fTicksAsFloat;
+    MTH_tdxReal xTicks;
 
-    i64Ticks = (__int64)(unsigned __int64)(unsigned long)lTicks;
-    fTicksAsFloat = (float)i64Ticks;
-    i64Tps = (__int64)(unsigned __int64)(unsigned long)fn_ulTimerTickPerSecond(1);   /* 0x0045e8a0 */
-
-    GAM_g_xFrameLength = (float)(fTicksAsFloat / (double)i64Tps);
+    xTicks = (MTH_tdxReal)(unsigned long)GLI_PC_g_lTickBudget;   /* 0x004a7218 */
+    GAM_g_xFrameLength = xTicks / (MTH_tdxReal)fn_ulTimerTickPerSecond(1);   /* 0x0045e8a0 */
 }
 
 unsigned long fn_ulDetermineUsefulDT(void)

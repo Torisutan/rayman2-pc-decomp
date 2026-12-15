@@ -174,7 +174,6 @@ unsigned char __cdecl fn_bLoadGameOptions(char *pszFileName)
     int               lSlotId;
     long              lChanged;
     long              lWalk;
-    long              lScanId;
     int               lBrightness;
     GAM_tdstSaveSlot *p_stNode;
     GAM_tdstSaveSlot *p_stScan;
@@ -190,7 +189,7 @@ unsigned char __cdecl fn_bLoadGameOptions(char *pszFileName)
     {
         fread(&lHeaderLen, 1, 4, p_stFile);
         ulCount = (unsigned long)lHeaderLen + 1;
-        pszVersionBuf = (char *)_alloca((unsigned int)((ulCount + 3) & 0xfc));
+        pszVersionBuf = (char *)_alloca(ulCount);   /* 0x407F18 */
         fread(pszVersionBuf, 1, ulCount, p_stFile);
         if (strcmp(GAM_SS_szOptionsVersion, pszVersionBuf) == 0)
         {
@@ -212,11 +211,9 @@ unsigned char __cdecl fn_bLoadGameOptions(char *pszFileName)
                         if ((char)GAM_PC_fn_bBuildSaveSlotPath(szTmpPath, lSlotId) != 0 &&
                             FIL_fn_bIsValidPath(szTmpPath))
                         {
-                            lScanId = GAM_PC_g_p_stSaveSlotHead->lSlotId;
                             p_stScan = GAM_PC_g_p_stSaveSlotHead;
-                            while (lScanId != lSlotId && (p_stNext = p_stScan->pNext) != NULL)
+                            while (p_stScan->lSlotId != lSlotId && (p_stNext = p_stScan->pNext) != NULL)
                             {
-                                lScanId = p_stNext->lSlotId;
                                 p_stScan = p_stNext;
                             }
                             if (p_stScan != p_stNode)

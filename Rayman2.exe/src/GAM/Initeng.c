@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <malloc.h>
 #include "GAM/GameEng.h"
 #include "AI/AI_globals.h"
 #include "MMG/SNA_reloc.h"
@@ -115,8 +116,8 @@ void __cdecl fn_vLoadFix(void)
     char szFixGptPath[0x114];
     FIL_tdxHandleToFileNameList hSavedLevelNameList;
     struct IPT_tdstHistoricElement_ *hSavedEventHistoric;   /* 0x50A578 */
-    struct stDevice *a_hSavedINODevice[IPT_E_NumberOfDeviceEvent];   /* 0x509E74 */
-    unsigned char aucSavedFlagsB[19];        /* 0x509E61 */
+    struct stDevice **a_hSavedINODevice;     /* 0x509E74 */
+    unsigned char *aucSavedFlagsB;           /* 0x509E61 */
     unsigned char ucSavedOnePad;             /* 0x509E60 */
     unsigned char ucSavedAzerty;             /* 0x50A53E */
     struct
@@ -126,7 +127,6 @@ void __cdecl fn_vLoadFix(void)
     } stFixIptBlock;                         /* 0x5002C0 */
     unsigned long *pulCur;
     unsigned long *pulEnd;
-    unsigned long *pulTpl;
     unsigned int   uiIdx;
 
     hSavedLevelNameList = g_stEngineStructure.hLevelNameList;
@@ -145,30 +145,30 @@ void __cdecl fn_vLoadFix(void)
     SNA_PC_g_ucNextRelocationTableKind = 1;
     sprintf(szFixGptPath, "%s\\Fix.gpt", fn_szGetLevelsDataPath());
     SNA_PC_vOpenGptFile(szFixGptPath);
+    /* 0x402B78 */
     POS_g_p_stIdentityMatrix = (POS_tdstCompletePosition *)SNA_PC_ulReadAndRelocateLong();
-    pulTpl = (unsigned long *)POS_g_p_stIdentityMatrix;
-    pulTpl[0]  = 1UL;
-    pulTpl[1]  = 0UL;
-    pulTpl[2]  = 0UL;
-    pulTpl[3]  = 0UL;
-    pulTpl[4]  = 0x3f800000UL;
-    pulTpl[5]  = 0UL;
-    pulTpl[6]  = 0UL;
-    pulTpl[7]  = 0UL;
-    pulTpl[8]  = 0x3f800000UL;
-    pulTpl[9]  = 0UL;
-    pulTpl[10] = 0UL;
-    pulTpl[11] = 0UL;
-    pulTpl[12] = 0x3f800000UL;
-    pulTpl[13] = 0x3f800000UL;
-    pulTpl[14] = 0UL;
-    pulTpl[15] = 0UL;
-    pulTpl[16] = 0UL;
-    pulTpl[17] = 0x3f800000UL;
-    pulTpl[18] = 0UL;
-    pulTpl[19] = 0UL;
-    pulTpl[20] = 0UL;
-    pulTpl[21] = 0x3f800000UL;
+    POS_g_p_stIdentityMatrix->ulType = POS_C_ulIdentityMatrixFlag;
+    POS_g_p_stIdentityMatrix->stTranslationVectorPriv.xX = MTH_C_ZERO;
+    POS_g_p_stIdentityMatrix->stTranslationVectorPriv.xY = MTH_C_ZERO;
+    POS_g_p_stIdentityMatrix->stTranslationVectorPriv.xZ = MTH_C_ZERO;
+    POS_g_p_stIdentityMatrix->stRotationMatrixPriv.stCol_0.xX = MTH_C_ONE;
+    POS_g_p_stIdentityMatrix->stRotationMatrixPriv.stCol_0.xY = MTH_C_ZERO;
+    POS_g_p_stIdentityMatrix->stRotationMatrixPriv.stCol_0.xZ = MTH_C_ZERO;
+    POS_g_p_stIdentityMatrix->stRotationMatrixPriv.stCol_1.xX = MTH_C_ZERO;
+    POS_g_p_stIdentityMatrix->stRotationMatrixPriv.stCol_1.xY = MTH_C_ONE;
+    POS_g_p_stIdentityMatrix->stRotationMatrixPriv.stCol_1.xZ = MTH_C_ZERO;
+    POS_g_p_stIdentityMatrix->stRotationMatrixPriv.stCol_2.xX = MTH_C_ZERO;
+    POS_g_p_stIdentityMatrix->stRotationMatrixPriv.stCol_2.xY = MTH_C_ZERO;
+    POS_g_p_stIdentityMatrix->stRotationMatrixPriv.stCol_2.xZ = MTH_C_ONE;
+    POS_g_p_stIdentityMatrix->stTransformMatrixPriv.stCol_0.xX = MTH_C_ONE;
+    POS_g_p_stIdentityMatrix->stTransformMatrixPriv.stCol_0.xY = MTH_C_ZERO;
+    POS_g_p_stIdentityMatrix->stTransformMatrixPriv.stCol_0.xZ = MTH_C_ZERO;
+    POS_g_p_stIdentityMatrix->stTransformMatrixPriv.stCol_1.xX = MTH_C_ZERO;
+    POS_g_p_stIdentityMatrix->stTransformMatrixPriv.stCol_1.xY = MTH_C_ONE;
+    POS_g_p_stIdentityMatrix->stTransformMatrixPriv.stCol_1.xZ = MTH_C_ZERO;
+    POS_g_p_stIdentityMatrix->stTransformMatrixPriv.stCol_2.xX = MTH_C_ZERO;
+    POS_g_p_stIdentityMatrix->stTransformMatrixPriv.stCol_2.xY = MTH_C_ZERO;
+    POS_g_p_stIdentityMatrix->stTransformMatrixPriv.stCol_2.xZ = MTH_C_ONE;
 
     pulCur = (unsigned long *)&HIE_g_a_hMatrixStack_backing[1];
     pulEnd = pulCur + 50;
@@ -184,10 +184,12 @@ void __cdecl fn_vLoadFix(void)
     IPT_g_hEngineMonitoredEntry = stFixIptBlock.hEngineMonitoredEntry;
 
     hSavedEventHistoric = IPT_g_hInputStructure.hEventHistoric;
+    a_hSavedINODevice = (struct stDevice **)_alloca(sizeof(IPT_g_hInputStructure.a_hINODevice));
+    aucSavedFlagsB = (unsigned char *)_alloca(sizeof(IPT_g_hInputStructure.p_ucValideAndActiveDevice));
     ucSavedAzerty = IPT_g_hInputStructure.ucKeyboardType;
     ucSavedOnePad = IPT_g_hInputStructure.ucOnePadActivate;
-    memcpy(aucSavedFlagsB, IPT_g_hInputStructure.p_ucValideAndActiveDevice, sizeof(IPT_g_hInputStructure.p_ucValideAndActiveDevice));
     memcpy(a_hSavedINODevice, IPT_g_hInputStructure.a_hINODevice, sizeof(IPT_g_hInputStructure.a_hINODevice));
+    memcpy(aucSavedFlagsB, IPT_g_hInputStructure.p_ucValideAndActiveDevice, sizeof(IPT_g_hInputStructure.p_ucValideAndActiveDevice));
 
     IPT_gd_hKeyAndPadDefine = (struct IPT_tdstKeyAndPadDefine_ *)SNA_PC_ulReadAndRelocateLong();
     SNA_PC_vReadAndRelocateBlock((int *)&IPT_g_hInputStructure, sizeof(IPT_g_hInputStructure));
@@ -612,26 +614,15 @@ void fn_vInitLevelLoop(void)
     if (SNA_PC_fn_ucGetLoadDscType() == 1)
     {
         SNA_fn_vReadSectionFromDscFile(1);
-        SNA_fn_vReadSectionFromDscFile(-1);
+        SNA_fn_vReadSectionFromDscFile(0xffff);   /* 0x4037ab */
         GAM_PC_fn_vCloseExternalCtrlFile();
         SNA_PC_g_eFileCurrentlyOpened = 0;
     }
 
-    /* 0x423610 */
-    {
-        char *p1 = fn_p_szGetLevelName();
-        char *p2 = fn_p_szGetLevelName();
-        char *pb = fn_szGetLevelsDataPath();
-        sprintf(szPath480, GAM_LL_szPtxPathFmt, pb, p2, p1);
-    }
+    sprintf(szPath480, GAM_LL_szPtxPathFmt, fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());   /* 0x4037c3 */
     GLI_PC_fn_vSetTexArchiveFileName(szPath480);
 
-    {
-        char *p1 = fn_p_szGetLevelName();
-        char *p2 = fn_p_szGetLevelName();
-        char *pb = fn_szGetLevelsDataPath();
-        sprintf(szPath208, GAM_LL_szSnaPathFmt, pb, p2, p1);
-    }
+    sprintf(szPath208, GAM_LL_szSnaPathFmt, fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());   /* 0x4037f4 */
 
     if (SNA_PC_fn_ucGetLoadType() == 1)
     {
@@ -663,12 +654,7 @@ void fn_vInitLevelLoop(void)
             SNA_PC_M_vRekeyRelocationTable();
         SNA_g_ucNextRelocationTableToLoad = (unsigned char)cTableId;
         SNA_PC_g_ucNextRelocationTableKind = 1;
-        {
-            char *p1 = fn_p_szGetLevelName();
-            char *p2 = fn_p_szGetLevelName();
-            char *pb = fn_szGetLevelsDataPath();
-            sprintf(szPath480, GAM_LL_szGptPathFmt, pb, p2, p1);
-        }
+        sprintf(szPath480, GAM_LL_szGptPathFmt, fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());
         SNA_vOpenGptFile(szPath480);
 
         uReadCount = SNA_ulReadAndRelocateLong();
@@ -898,12 +884,7 @@ void fn_vInitLevelLoop(void)
 
         SNA_g_ucNextRelocationTableToLoad = (unsigned char)cTableId;
         SNA_PC_g_ucNextRelocationTableKind = 2;
-        {
-            char *p1 = fn_p_szGetLevelName();
-            char *p2 = fn_p_szGetLevelName();
-            char *pb = fn_szGetLevelsDataPath();
-            sprintf(szPath480, GAM_LL_szSndPathFmt, pb, p2, p1);
-        }
+        sprintf(szPath480, GAM_LL_szSndPathFmt, fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());
         SNA_vOpenSndFile(szPath480);
         SNA_vReadAndRelocateSnd(szPath480);
 

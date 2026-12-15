@@ -805,6 +805,7 @@ ACP_tdxBool fn_bThisTypeFromOneVsThisTypeFromTwo(
     void *hPhysical;
     void *hPhyCollSet;
     CHN_tdxHandleToChannel hChannel;
+    ACP_tdxIndex xIndex;
     long lType;
     HIE_tdstSuperObject *hModule;
 
@@ -815,6 +816,7 @@ ACP_tdxBool fn_bThisTypeFromOneVsThisTypeFromTwo(
     hPhysical = NULL;
     hPhyCollSet = NULL;
     hChannel = NULL;
+    xIndex = 0;
     hModule = NULL;
     lType = 0;
     xI = 0;
@@ -838,7 +840,7 @@ ACP_tdxBool fn_bThisTypeFromOneVsThisTypeFromTwo(
     else
     {
         p_stZdxIndex = (p_stZoneSet ? LST2_M_StaticGetFirstElement( &p_stZoneSet->hZdxIndexList ) : LST2_C_StaticInvalid);
-        uwCurrentIndexInActivation = (unsigned short)((p_stZdxIndex == NULL) ? -1 : fn_uwGetIndexFromZdxIndexList(p_stZdxIndex));
+        uwCurrentIndexInActivation = (unsigned short)((p_stZdxIndex == LST2_C_StaticInvalid) ? -1 : fn_uwGetIndexFromZdxIndexList(p_stZdxIndex));
         while (xI < fn_lGetZdxListNumberOfElements(C_ucTypeZde, _hCharacterONE))
         {
             ePrivilege = fn_eGetPrivilegedActivationZoneOfCharacter(C_ucTypeZde, _hCharacterONE, xI);
@@ -854,10 +856,10 @@ ACP_tdxBool fn_bThisTypeFromOneVsThisTypeFromTwo(
             }
 
             xI++;
-            if ((p_stZdxIndex != NULL) && (uwCurrentIndexInActivation < xI))
+            if ((p_stZdxIndex != LST2_C_StaticInvalid) && (uwCurrentIndexInActivation < xI))
             {
                 p_stZdxIndex = LST2_M_StaticGetNextElement( p_stZdxIndex );
-                uwCurrentIndexInActivation = (unsigned short)((p_stZdxIndex == NULL) ? -1 : fn_uwGetIndexFromZdxIndexList(p_stZdxIndex));
+                uwCurrentIndexInActivation = (unsigned short)((p_stZdxIndex == LST2_C_StaticInvalid) ? -1 : fn_uwGetIndexFromZdxIndexList(p_stZdxIndex));
             }
         }
     }
@@ -873,7 +875,7 @@ ACP_tdxBool fn_bThisTypeFromOneVsThisTypeFromTwo(
         {
             hModule = hChannel->hSupObject;
         }
-        lType = (long)hModule->ulTypeOfLinkedObject;
+        lType = HIE_fn_ulGetSuperObjectType(hModule);
         if (lType & (HIE_C_ulPO | HIE_C_ulPO_Mirror))
         {
             hPhysical = HIE_fn_hGetSuperObjectObject(hModule);
@@ -918,6 +920,7 @@ ACP_tdxBool fn_bIsCharacterTWODetectedByCharacterOne(
 	void *hPhysical;
 	void *hPhyCollSet;
 	CHN_tdxHandleToChannel hChannel;
+	ACP_tdxIndex xIndex;
 	HIE_tdstSuperObject *hModule;
 	long lType;
 
@@ -928,12 +931,13 @@ ACP_tdxBool fn_bIsCharacterTWODetectedByCharacterOne(
 	hPhysical					= NULL;
 	hPhyCollSet					= NULL;
 	hChannel					= NULL;
+	xIndex						= 0;
 	hModule						= NULL;
 	lType						= 0;
 	xI							= 0;
 	p_stZoneSet					= fn_p_stGetCurrentZoneSetOfType2(C_ucTypeZdd,_hCharacterONE);
 	p_stZdxIndex				= (p_stZoneSet ? LST2_M_StaticGetFirstElement( &p_stZoneSet->hZdxIndexList ) : LST2_C_StaticInvalid);
-	uwCurrentIndexInActivation	= (unsigned short)((p_stZdxIndex == NULL) ? -1 : fn_uwGetIndexFromZdxIndexList(p_stZdxIndex));
+	uwCurrentIndexInActivation	= (unsigned short)((p_stZdxIndex == LST2_C_StaticInvalid) ? -1 : fn_uwGetIndexFromZdxIndexList(p_stZdxIndex));
 	while( xI < fn_lGetZdxListNumberOfElements(C_ucTypeZdd,_hCharacterONE) )
 	{
 		ePrivilege = fn_eGetPrivilegedActivationZoneOfCharacter(C_ucTypeZdd,_hCharacterONE,xI);
@@ -949,10 +953,10 @@ ACP_tdxBool fn_bIsCharacterTWODetectedByCharacterOne(
 		}
 
 		xI++;
-		if( (p_stZdxIndex != NULL) && (uwCurrentIndexInActivation < xI) )
+		if( (p_stZdxIndex != LST2_C_StaticInvalid) && (uwCurrentIndexInActivation < xI) )
 		{
 			p_stZdxIndex = LST2_M_StaticGetNextElement( p_stZdxIndex );
-			uwCurrentIndexInActivation	= (unsigned short)((p_stZdxIndex == NULL) ? -1 : fn_uwGetIndexFromZdxIndexList(p_stZdxIndex));
+			uwCurrentIndexInActivation	= (unsigned short)((p_stZdxIndex == LST2_C_StaticInvalid) ? -1 : fn_uwGetIndexFromZdxIndexList(p_stZdxIndex));
 		}
 	}
 
@@ -967,7 +971,7 @@ ACP_tdxBool fn_bIsCharacterTWODetectedByCharacterOne(
 		{
 			hModule = hChannel->hSupObject;
 		}
-		lType = (long)hModule->ulTypeOfLinkedObject;
+		lType = HIE_fn_ulGetSuperObjectType(hModule);
 		if( lType & (HIE_C_ulPO | HIE_C_ulPO_Mirror ))
 		{
 			hPhysical = HIE_fn_hGetSuperObjectObject(hModule);

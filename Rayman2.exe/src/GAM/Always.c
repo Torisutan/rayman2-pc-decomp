@@ -239,13 +239,11 @@ HIE_tdxHandleToSuperObject __cdecl fn_p_stAllocateAlways(
 
             {
 
-                unsigned int s    = MMG_g_ulLCGState ^ 0x75bd924u;
-                unsigned int next = s * 0x41a7u + (unsigned int)((int)s / 0x1f31d * -0x7fffffff);
-                MMG_g_ulLCGState = next;
-                if ((int)MMG_g_ulLCGState < 0)
-                    MMG_g_ulLCGState += 0x7fffffffu;
-                next = MMG_g_ulLCGState;
-                GAM_PC_g_ucAlwaysSpawnCounter = (unsigned char)(GAM_PC_g_ucAlwaysSpawnCounter + ((int)next % 5 + 1));
+                int lStep;   /* 0x40C0A7 */
+
+                MMG_PC_M_vStepLcg();
+                lStep = (int)MMG_g_ulLCGState % 5 + 1;
+                GAM_PC_g_ucAlwaysSpawnCounter = (unsigned char)(GAM_PC_g_ucAlwaysSpawnCounter + lStep);
             }
 
             return h_stSuperObject;

@@ -710,8 +710,6 @@ void GAM_fn_vReadUbiIniFileForGame(void)
 
     char szValue[256];
     char szIniPath[260];
-    float xRate;
-    int   bHasRate;
 
 #if defined(RAYMAN2_USER_FOLDER)
     strcpy(szIniPath, GAM_fn_szGetUserFolder(GAM_C_lUserIni));
@@ -739,21 +737,12 @@ void GAM_fn_vReadUbiIniFileForGame(void)
     FIL_PC_M_ulGetProfileString(UBIINI_SEC_GAME, UBIINI_K_PARTRATE, UBIINI_D_MEDIUM, szValue, MAX_PATH, szIniPath);
     if (_stricmp(szValue, UBIINI_V_NULL) == 0)                   /* 0x0049f450 */
         GAM_PC_fn_vMSPrtSrcSetParticuleRate(0.0f);   /* 0x00414e70 */
-    bHasRate = 0;
     if (_stricmp(szValue, UBIINI_V_LOW) == 0)                    /* 0x0049f44c */
-    {
-        xRate = 1.0f; bHasRate = 1;
-    }
+        GAM_PC_fn_vMSPrtSrcSetParticuleRate(1.0f);
     else if (_stricmp(szValue, UBIINI_D_MEDIUM) == 0)            /* 0x0049f468 */
-    {
-        xRate = 2.0f; bHasRate = 1;
-    }
+        GAM_PC_fn_vMSPrtSrcSetParticuleRate(2.0f);
     else if (_stricmp(szValue, UBIINI_V_HIGH) == 0)              /* 0x0049f444 */
-    {
-        xRate = 3.0f; bHasRate = 1;
-    }
-    if (bHasRate)
-        GAM_PC_fn_vMSPrtSrcSetParticuleRate(xRate);  /* 0x00414e70 */
+        GAM_PC_fn_vMSPrtSrcSetParticuleRate(3.0f);
 
     /* 0x0049f430 */
     FIL_PC_M_ulGetProfileString(UBIINI_SEC_GAME, UBIINI_K_SOUNDHD, UBIINI_D_ZERO, szValue, MAX_PATH, szIniPath);

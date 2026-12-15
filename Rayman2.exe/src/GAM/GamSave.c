@@ -21,9 +21,6 @@ unsigned long GAM_PC_g_ulSaveSlotCount2;   /* 0x4A7068 */
 
 #define GAM_RT_pvAllocZeroed(n) TMP_fnp_vMalloc(n)
 
-static unsigned long GAM_g_ulAllFilesSuffix = 0x2A2E2A5CUL; /* 0x0049F928 */
-static char GAM_g_cAllFilesSuffixNul = 0; /* 0x0049F92C */
-
 #define GAM_SS_pszEmptyPrefix  ("")
 
 static const char GAM_ENG_szGeneralSaveFmt[] = "%s\\%s\\General.sav";
@@ -107,32 +104,29 @@ int __cdecl GAM_PC_fn_bCopyDirectoryTree(char *pszSrc, char *pszDst)
     char             szDst[256];
     FIL_PC_tdstFindData stFind;
     FIL_PC_tdhFind      hFind;
-    size_t           ulSrcLen;
-    size_t           ulDstLen;
-    unsigned long    ulSuffix;
+    char            *pSrcEnd;
+    char            *pDstEnd;
 
     strcpy(szSrc, pszSrc);
-    ulSuffix = GAM_g_ulAllFilesSuffix;
     strcpy(szDst, pszDst);
-    ulSrcLen = strlen(szSrc);
-    ulDstLen = strlen(szDst);
-    *(unsigned long *)&szSrc[ulSrcLen] = ulSuffix;
-    szSrc[ulSrcLen + 4] = GAM_g_cAllFilesSuffixNul;
+    pSrcEnd = &szSrc[strlen(szSrc)];
+    pDstEnd = &szDst[strlen(szDst)];
+    strcpy(pSrcEnd, "\\*.*");   /* 0x0049F928 */
 
     hFind = FIL_PC_M_hFindFirstFile(szSrc, &stFind);
     if (hFind == FIL_PC_C_hInvalidFind)
         return 0;
     do {
-        szSrc[ulSrcLen] = '\\';
-        szDst[ulDstLen] = '\\';
+        *pSrcEnd = '\\';
+        *pDstEnd = '\\';
         if (!FIL_PC_M_bFindIsDirectory(&stFind)) {
-            strcpy(&szSrc[ulSrcLen + 1], FIL_PC_M_szFindName(&stFind));
-            strcpy(&szDst[ulDstLen + 1], FIL_PC_M_szFindName(&stFind));
+            strcpy(pSrcEnd + 1, FIL_PC_M_szFindName(&stFind));
+            strcpy(pDstEnd + 1, FIL_PC_M_szFindName(&stFind));
             if (!FIL_PC_M_bCopyFile(szSrc, szDst, FALSE))
                 return 0;
         }
-        szDst[ulDstLen] = '\0';
-        szSrc[ulSrcLen] = '\0';
+        *pDstEnd = '\0';
+        *pSrcEnd = '\0';
     } while (FIL_PC_M_bFindNextFile(hFind, &stFind));
     FIL_PC_M_bFindClose(hFind);
     return 1;
@@ -153,8 +147,7 @@ int __cdecl GAM_PC_fn_bDeleteDirectoryTree(char *pszDir)
 
     if (pSuffix[-1] == '\\')
         pSuffix[-1] = '\0';
-    memcpy(pSuffix, &GAM_g_ulAllFilesSuffix, 4);
-    pSuffix[4] = GAM_g_cAllFilesSuffixNul;
+    strcpy(pSuffix, "\\*.*");   /* 0x0049F928 */
 
     hFind = FIL_PC_M_hFindFirstFile(szPattern, &stFind);
     if (hFind != FIL_PC_C_hInvalidFind) {

@@ -416,7 +416,7 @@
 "addr": "0x00402960",
 "name": "fn_vLoadFix",
 "src": "src/GAM/Initeng.c",
-"len": 1653,
+"len": 1802,
 "verdict": "MISMATCH"
 },
 {
@@ -640,7 +640,7 @@
 "addr": "0x00403730",
 "name": "fn_vInitLevelLoop",
 "src": "src/GAM/Initeng.c",
-"len": 3467,
+"len": 3454,
 "verdict": "MISMATCH"
 },
 {
@@ -689,7 +689,7 @@
 "addr": "0x00404700",
 "name": "fn_vChooseTheGoodInit",
 "src": "src/GAM/Engine.c",
-"len": 588,
+"len": 572,
 "verdict": "MISMATCH"
 },
 {
@@ -927,8 +927,8 @@
 "addr": "0x00405A30",
 "name": "GAM_fn_vReadUbiIniFileForGame",
 "src": "src/GAM/Basic.c",
-"len": 681,
-"verdict": "MISMATCH"
+"len": 656,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00405CC0",
@@ -1249,7 +1249,7 @@
 "addr": "0x00407E60",
 "name": "fn_bLoadGameOptions",
 "src": "src/GAM/GamOpt.c",
-"len": 843,
+"len": 837,
 "verdict": "MISMATCH"
 },
 {
@@ -1480,8 +1480,8 @@
 "addr": "0x00409C80",
 "name": "fn_vInitFrameLenght",
 "src": "src/GAM/Clock.c",
-"len": 70,
-"verdict": "MISMATCH"
+"len": 68,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00409CD0",
@@ -1858,7 +1858,7 @@
 "addr": "0x0040BCC0",
 "name": "fn_p_stAllocateAlways",
 "src": "src/GAM/Always.c",
-"len": 1023,
+"len": 1022,
 "verdict": "MISMATCH"
 },
 {
@@ -2054,7 +2054,7 @@
 "addr": "0x0040D570",
 "name": "fn_bThisTypeFromOneVsThisTypeFromTwo",
 "src": "src/GAM/ZdxStuff.c",
-"len": 549,
+"len": 548,
 "verdict": "MISMATCH"
 },
 {
@@ -2418,15 +2418,15 @@
 "addr": "0x00410510",
 "name": "GAM_PC_fn_bCopyDirectoryTree",
 "src": "src/GAM/GamSave.c",
-"len": 398,
-"verdict": "MISMATCH"
+"len": 385,
+"verdict": "EXACT"
 },
 {
 "addr": "0x004106A0",
 "name": "GAM_PC_fn_bDeleteDirectoryTree",
 "src": "src/GAM/GamSave.c",
 "len": 450,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00410870",

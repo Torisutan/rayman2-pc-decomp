@@ -133,25 +133,25 @@ void fn_vChooseTheGoodInit(void)
     case EM_ModeEnterGame:
 
         {
-        unsigned char ucRNGCount = g_stEngineStructure.ucNumberOfLevels;
-        unsigned int  ulSeed;
+        int           lRNGCount = g_stEngineStructure.ucNumberOfLevels;
+        int           lSeed;
 
-        ulSeed = MMG_g_ulLCGState;
-        if (ucRNGCount == 0)
+        lSeed = MMG_g_ulLCGState;
+        if (lRNGCount != 0)
         {
-            SNA_g_ucNextRelocationTableToLoad = 0;
+            MMG_PC_M_vStepLcgSeed(lSeed);
+            SNA_g_ucNextRelocationTableToLoad = (unsigned char)(lSeed % lRNGCount);
         }
         else
         {
-            MMG_PC_M_vStepLcgSeed(ulSeed);
-            SNA_g_ucNextRelocationTableToLoad = (unsigned char)(ulSeed % ucRNGCount);
+            SNA_g_ucNextRelocationTableToLoad = 0;
         }
-        MMG_PC_M_vStepLcgSeed(ulSeed);
-        SNA_PC_g_ucNextRelocationTableKind = (unsigned char)(ulSeed % 3);
-        MMG_g_ulLCGState = ulSeed;
-        MMG_PC_M_vStepLcg();
+        MMG_PC_M_vStepLcgSeed(lSeed);
+        SNA_PC_g_ucNextRelocationTableKind = (unsigned char)(lSeed % 3);
+        MMG_PC_M_vStepLcgSeed(lSeed);
+        MMG_g_ulLCGState = lSeed;
         SNA_g_ulTableIndex = 0;
-        GAM_PC_g_ucAlwaysSpawnCounter = (unsigned char)(MMG_g_ulLCGState % 0x14);
+        GAM_PC_g_ucAlwaysSpawnCounter = (unsigned char)(lSeed % 0x14);
 
         GAM_fn_vActualizeAllGameViewportSize();
         fn_vInitGameLoop();                      /* 0x004030c0 */
