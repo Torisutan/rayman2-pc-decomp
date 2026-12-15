@@ -9579,8 +9579,8 @@
 "addr": "0x004406B0",
 "name": "MTH_fn_vVectorPlaneProjection",
 "src": "src/MEC/DNMMTH.c",
-"len": 209,
-"verdict": "MISMATCH"
+"len": 231,
+"verdict": "EXACT"
 },
 {
 "addr": "0x004407A0",
@@ -9607,7 +9607,7 @@
 "addr": "0x00440B50",
 "name": "MGT_fn_vAddObjectToMagnetList",
 "src": "src/MGT/MGT.c",
-"len": 172,
+"len": 158,
 "verdict": "MISMATCH"
 },
 {
@@ -9649,7 +9649,7 @@
 "addr": "0x00440D80",
 "name": "MGT_fn_vTreatMagnets",
 "src": "src/MGT/MGT.c",
-"len": 620,
+"len": 660,
 "verdict": "MISMATCH"
 },
 {
@@ -9677,7 +9677,7 @@
 "addr": "0x004411B0",
 "name": "MGT_fn_bComputeInfluenceOnSuperObject",
 "src": "src/MGT/MGT.c",
-"len": 578,
+"len": 560,
 "verdict": "MISMATCH"
 },
 {

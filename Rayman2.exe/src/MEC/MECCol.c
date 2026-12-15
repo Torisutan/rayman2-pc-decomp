@@ -649,11 +649,11 @@ void __cdecl MEC_fn_vEdgeAnalysis ( DNM_tdstDynamics *p_stDynamic, long lObstacl
 
 	if ( bNotGround )
 	{
-		MTH_tdxReal xDotProd2;
+		MTH_tdxReal xDotProd;
 		MTH3D_M_vNormalizeVector (&stEdgeVector,&stEdgeVector);
-		xDotProd2 = MTH3D_M_xDotProductVector (&stVector1,&stEdgeVector);
+		xDotProd = MTH3D_M_xDotProductVector (&stVector1,&stEdgeVector);
 
-		if ( MTH_M_bLessZero(xDotProd2) )
+		if ( MTH_M_bLessZero(xDotProd) )
 			return;
 	}
 

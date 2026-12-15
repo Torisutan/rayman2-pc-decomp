@@ -39,13 +39,15 @@ void __cdecl MTH_fn_vVectorPlaneProjection (MTH3D_tdstVector *_p_stResult, MTH3D
 	else
 		xDotProduct = MTH_C_ONE;
 
-	if (MTH_M_bDifferentZero(xDotProduct))
+	/* 0x4406EB */
+	if (!MTH_M_bEqualZero(xDotProduct))
 	{
 		xAlpha = MTH_M_xNeg(MTH3D_M_xDotProductVector(_p_stSource, _p_stPlaneNorm));
 
 		xAlpha = MTH_M_xDiv(xAlpha, xDotProduct);
 
-		MTH3D_M_vMulScalarVector(p_stTmp, xAlpha, _p_stProjDirection);
+		MTH3D_M_vCopyVector(p_stTmp, _p_stProjDirection);
+		MTH3D_M_vMulScalarVector(p_stTmp, xAlpha, p_stTmp);
 
 		if (_p_stResult != _p_stSource)
 			MTH3D_M_vCopyVector(_p_stResult, _p_stSource);

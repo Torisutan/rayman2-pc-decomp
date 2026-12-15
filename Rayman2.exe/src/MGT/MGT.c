@@ -36,7 +36,7 @@ void __cdecl MGT_PC_fn_vBlendPointDisplacementByRatio(MGT_tdstMagnetModification
 
 #include "GEO/GeoBdVol.h"
 
-void __cdecl MGT_fn_vComputeInfluence(struct HIE_tdstSuperObject_ *hMagnetSO, MS_tdxHandleToMSMagnet p_stTarget, int iSlot);
+void __cdecl MGT_fn_vComputeInfluence(struct HIE_tdstSuperObject_ *hMagnetSO, MS_tdxHandleToMSMagnet p_stTarget, short sMagnetIdx);
 void __cdecl MGT_fn_vLastDesInitMagnet(void)
 {
     short sIdx;
@@ -72,21 +72,20 @@ void __cdecl MGT_fn_vAddObjectToMagnetList(struct HIE_tdstSuperObject_ *p_stObje
 {
     short   sCount = g_lNbActiveMagnets;
     short   sSlot  = sCount;
-    int     iLoop  = 0;
+    short   sLoop;
+    struct HIE_tdstSuperObject_ *p_stMagnetObject;
     MS_tdxHandleToMSMagnet    hMagnet;
     POS_tdstCompletePosition *p_stMatrix;
     MTH3D_tdstVector         *p_stPosition;
 
-    if (0 < sCount) {
-        do {
-            if (g_aActiveMagnets[(short)iLoop] == p_stObject) {
-                sSlot = (short)iLoop;
-                break;
-            }
-            if (sSlot == sCount && g_aActiveMagnets[(short)iLoop] == 0)
-                sSlot = (short)iLoop;
-            iLoop++;
-        } while ((short)iLoop < sCount);
+    for (sLoop = 0; sLoop < sCount; sLoop++) {
+        p_stMagnetObject = g_aActiveMagnets[sLoop];
+        if (p_stMagnetObject == p_stObject) {
+            sSlot = sLoop;
+            break;
+        }
+        if (sSlot == sCount && p_stMagnetObject == NULL)
+            sSlot = sLoop;
     }
 
     if (sSlot != 5) {
@@ -99,7 +98,7 @@ void __cdecl MGT_fn_vAddObjectToMagnetList(struct HIE_tdstSuperObject_ *p_stObje
             p_stMatrix = (POS_tdstCompletePosition *)p_stObject->hGlobalMatrix;
             p_stPosition = fn_hMSMagnetGetPosition(hMagnet);
             POS_fn_vGetTranslationVector(p_stMatrix, p_stPosition);
-            MGT_fn_vComputeInfluence(p_stObject, hMagnet, (int)sSlot);
+            MGT_fn_vComputeInfluence(p_stObject, hMagnet, sSlot);
         }
     }
 }
@@ -109,10 +108,12 @@ void __cdecl MGT_fn_vDeleteObjectFromMagnetList(struct HIE_tdstSuperObject_ *p_s
 {
     short sIdx;
 
-    for (sIdx = 0; sIdx < g_lNbActiveMagnets; sIdx = (short)(sIdx + 1)) {
+    for (sIdx = 0; sIdx < g_lNbActiveMagnets; sIdx++) {
         if (g_aActiveMagnets[sIdx] == p_stObject) {
             short sNewCount = (short)(g_lNbActiveMagnets - 1);
-            g_aActiveMagnets[sIdx] = 0;
+
+            g_aActiveMagnets[sIdx] = NULL;
+
             if (sNewCount != 0)
                 g_lNbActiveMagnets = sNewCount;
 
@@ -206,6 +207,7 @@ void __cdecl MGT_fn_vTreatMagnets(void)
     short   sMagnetIdx;
     short   sPendingIdx;
     MTH3D_tdstVector  stPos;
+    MTH3D_tdstVector  stDiff;
     MTH3D_tdstVector *p_stTargetOffset;
 
     if (g_lNbPendingMagnets != 0)
@@ -217,33 +219,33 @@ void __cdecl MGT_fn_vTreatMagnets(void)
         do {
             MS_tdxHandleToMSMagnet p_target;
 
-            if (*piMagnetEntry == NULL) {
-                p_target = NULL;
-            } else {
-
+            if (*piMagnetEntry)
                 p_target = M_GetMSHandle(*piMagnetEntry, MSMagnet);
-            }
+            else
+                p_target = NULL;
 
             if (p_target != NULL) {
-                unsigned char ucState;
-                unsigned char ucInTransition;
-
                 fn_lMSMagnetGetStatus(p_target);
-                ucInTransition = fn_bMSMagnetIsNearFarModified(p_target);
-                if (ucInTransition == 0) {
-                    ucState = fn_lMSMagnetGetStatus(p_target);
-                    switch (ucState) {
-                        case 0:
-                        case 3:
+                if (fn_bMSMagnetIsNearFarModified(p_target)) {
+
+                    POS_fn_vGetTranslationVector(
+                        (POS_tdstCompletePosition *)(*piMagnetEntry)->hGlobalMatrix,
+                        &stPos);
+                    p_stTargetOffset = fn_hMSMagnetGetPosition(p_target);
+                    MTH3D_M_vSubVector(&stDiff, &stPos, p_stTargetOffset);   /* 0x440DF8 */
+                    fn_vMSMagnetSetPosition(p_target, &stPos);
+                    MGT_fn_vComputeInfluence(*piMagnetEntry, p_target, sMagnetIdx);
+                } else {
+                    switch (fn_lMSMagnetGetStatus(p_target)) {
+                        case MAGNETOFF:
+                        case MAGNETRECOVERING:
                             fn_vMSMagnetSetPositionModification(p_target, 0);
                             MGT_fn_vClearTargetModificationsInfluencedBits(p_target, 0);
                             MGT_fn_vSetTargetModificationsUsed(p_target, 1);
                             break;
 
-                        case 1:
-                        case 2: {
-                            double distSq;
-                            MTH3D_tdstVector stDiff;
+                        case MAGNETON:
+                        case MAGNETGROWING: {
 
                             POS_fn_vGetTranslationVector(
                                 (POS_tdstCompletePosition *)(*piMagnetEntry)->hGlobalMatrix,
@@ -251,17 +253,13 @@ void __cdecl MGT_fn_vTreatMagnets(void)
                             p_stTargetOffset = fn_hMSMagnetGetPosition(p_target);
 
                             MTH3D_M_vSubVector(&stDiff, &stPos, p_stTargetOffset);
-                            distSq = (double)stDiff.xX * (double)stDiff.xX
-                                   + (double)stDiff.xY * (double)stDiff.xY
-                                   + (double)stDiff.xZ * (double)stDiff.xZ;
-
-                            if (distSq <= 0.04) {
+                            if (MTH3D_M_xSqrVector(&stDiff) <= 0.04  ) {
                                 fn_vMSMagnetSetPositionModification(p_target, 0);
                                 MGT_fn_vSetTargetModificationsUsed(p_target, 1);
                             } else {
                                 fn_vMSMagnetSetPosition(p_target, &stPos);
                                 fn_vMSMagnetSetPositionModification(p_target, 1);
-                                MGT_fn_vComputeInfluence(*piMagnetEntry, p_target, (int)sMagnetIdx);
+                                MGT_fn_vComputeInfluence(*piMagnetEntry, p_target, sMagnetIdx);
                             }
                             break;
                         }
@@ -270,14 +268,6 @@ void __cdecl MGT_fn_vTreatMagnets(void)
 
                             break;
                     }
-                } else {
-
-                    POS_fn_vGetTranslationVector(
-                        (POS_tdstCompletePosition *)(*piMagnetEntry)->hGlobalMatrix,
-                        &stPos);
-                    p_stTargetOffset = fn_hMSMagnetGetPosition(p_target);
-                    fn_vMSMagnetSetPosition(p_target, &stPos);
-                    MGT_fn_vComputeInfluence(*piMagnetEntry, p_target, (int)sMagnetIdx);
                 }
             }
 
@@ -385,8 +375,8 @@ void __cdecl MGT_PC_fn_vDestroyUnusedPendingModifs(void)
 }
 
 void __cdecl MGT_PC_fn_vClearMagnetModificationTree(struct HIE_tdstSuperObject_ *p_stSuper);
-unsigned char __cdecl MGT_fn_bComputeInfluenceOnSuperObject(MS_tdxHandleToMSMagnet p_stTarget, int iSubTag, float fRadiusSq, struct HIE_tdstSuperObject_ *p_stSuper);
-void __cdecl MGT_fn_vComputeInfluence(struct HIE_tdstSuperObject_ *hMagnetSO, MS_tdxHandleToMSMagnet p_stTarget, int iSlot)
+unsigned char __cdecl MGT_fn_bComputeInfluenceOnSuperObject(MS_tdxHandleToMSMagnet p_stTarget, short sSubTag, float fRadiusSq, struct HIE_tdstSuperObject_ *p_stSuper);
+void __cdecl MGT_fn_vComputeInfluence(struct HIE_tdstSuperObject_ *hMagnetSO, MS_tdxHandleToMSMagnet p_stTarget, short sMagnetIdx)
 {
     float           fFar, fFarSq;
     struct HIE_tdstSuperObject_ *p_stSector;
@@ -401,7 +391,7 @@ void __cdecl MGT_fn_vComputeInfluence(struct HIE_tdstSuperObject_ *hMagnetSO, MS
     fFarSq = MTH_M_xSqr(fFar);
     MGT_PC_fn_vClearMagnetModificationTree(SECT_hFatherSector);
     p_stSector = fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hMagnetSO, SectInfo));
-    MGT_fn_bComputeInfluenceOnSuperObject(p_stTarget, iSlot, fFarSq, p_stSector);
+    MGT_fn_bComputeInfluenceOnSuperObject(p_stTarget, sMagnetIdx, fFarSq, p_stSector);
 
     lCount         = SECT_fn_iGetNumberOfNodesInCollisionList(p_stSector);
     hCollisionNode = SECT_fn_hGetFirstCollisionNodeInCollisionList(p_stSector);
@@ -409,7 +399,7 @@ void __cdecl MGT_fn_vComputeInfluence(struct HIE_tdstSuperObject_ *hMagnetSO, MS
     if (0 < sSlot) {
         iCount = (int)sSlot;
         do {
-            MGT_fn_bComputeInfluenceOnSuperObject(p_stTarget, iSlot, fFarSq,
+            MGT_fn_bComputeInfluenceOnSuperObject(p_stTarget, sMagnetIdx, fFarSq,
                                         SECT_GetSectorInCollisionList(hCollisionNode));
             hCollisionNode = SECT_fn_hGetNextCollisionNodeInCollisionList(hCollisionNode);
             iCount--;
@@ -421,7 +411,7 @@ void __cdecl MGT_fn_vComputeInfluence(struct HIE_tdstSuperObject_ *hMagnetSO, MS
     if (sSlot == 0x14) {
         if (fn_lMSMagnetGetStatus(p_stTarget) == 3) {
             fn_vMSMagnetSetStatus(p_stTarget, 0);
-            MGT_PC_fn_vClearActiveMagnet((short)iSlot);
+            MGT_PC_fn_vClearActiveMagnet(sMagnetIdx);
         }
     }
 }
@@ -430,10 +420,9 @@ short __cdecl MGT_PC_fn_sFindModifiedObjectSlot(void *p_stGeo);
 unsigned char __cdecl MGT_PC_fn_ucMarkInfluencedPoints(short sSubTag, float fRadiusSq, GEO_tdstGeometricObject *p_stGeo, short *psModIdx, float *p_stPos, struct HIE_tdstSuperObject_ *h_SuperObject);
 
 /* 0x004411B0 */
-unsigned char __cdecl MGT_fn_bComputeInfluenceOnSuperObject(MS_tdxHandleToMSMagnet p_stTarget, int iSubTag,
+unsigned char __cdecl MGT_fn_bComputeInfluenceOnSuperObject(MS_tdxHandleToMSMagnet p_stTarget, short sSubTag,
                                                   float fRadiusSq, struct HIE_tdstSuperObject_ *p_stSuper)
 {
-    unsigned char   ucResult = 0;
     unsigned char   ucModified = 0;
     unsigned char   bGo = 1;
     unsigned char   ucFlags;
@@ -448,46 +437,40 @@ unsigned char __cdecl MGT_fn_bComputeInfluenceOnSuperObject(MS_tdxHandleToMSMagn
     MTH3D_tdstVector stCenter;
     MTH3D_tdstVector stBoxMin;
     MTH3D_tdstVector stBoxMax;
-    float           fFar;
-    float           fRadius;
     void           *p_stGeo;
     short           sModIdx;
 
     p_stGeo = HIE_fn_p_stGetGeometricObjectFromSuperObject(p_stSuper);
     if (p_stGeo != (void *)0) {
-        ucFlags = (unsigned char)p_stSuper->ulFlags;
+        ucFlags = (unsigned char)(p_stSuper->ulFlags & HIE_C_Flag_ulTypeOfBoundingVolume);
         sModIdx = MGT_PC_fn_sFindModifiedObjectSlot(p_stGeo);
         p_stMatrix = (POS_tdstCompletePosition *)p_stSuper->hGlobalMatrix;
+        ucModified = 0;   /* 0x4411F4 */
         p_stOffset = fn_hMSMagnetGetPosition(p_stTarget);
-        if ((ucFlags & HIE_C_Flag_ulTypeOfBoundingVolume) == 0) {
-            POS_fn_vInvertMatrix(&stInv, p_stMatrix);
-            POS_fn_vMulMatrixVertex(&stLocalPos, &stInv, p_stOffset);
-            hSphere = (GEO_tdxHandleToBoundingSphere)p_stSuper->hBoundingVolume;
-            if (hSphere != NULL) {
-                MTH3D_M_vCopyVector(&stCenter, &hSphere->stCenterPoint);
-                fRadius = hSphere->xRadius;
-                fFar = fn_xMSMagnetGetFar(p_stTarget);
-                bGo = (unsigned char)INT_fn_bIntersectSphereWithSphere(
-                          &stLocalPos, fFar, &stCenter, fRadius);
-            }
-        } else {
+        if (ucFlags) {
             hBox = (GEO_tdxHandleToParallelBox)p_stSuper->hBoundingVolume;
             if (hBox != NULL) {
                 p_stPos = &p_stMatrix->stTranslationVectorPriv;
-                MTH3D_M_vAddVector(&stBoxMin, p_stPos, &hBox->stMinPoint);
                 MTH3D_M_vAddVector(&stBoxMax, p_stPos, &hBox->stMaxPoint);
-                fFar = fn_xMSMagnetGetFar(p_stTarget);
-                bGo = (unsigned char)INT_fn_bIntersectSphereWithBox(
-                          p_stOffset, fFar, &stBoxMin, &stBoxMax);
+                MTH3D_M_vAddVector(&stBoxMin, p_stPos, &hBox->stMinPoint);
+                bGo = INT_fn_bIntersectSphereWithBox(p_stOffset, fn_xMSMagnetGetFar(p_stTarget), &stBoxMin, &stBoxMax);
             }
             if (bGo != 0) {
                 POS_fn_vInvertMatrix(&stInv, p_stMatrix);
                 POS_fn_vMulMatrixVertex(&stLocalPos, &stInv, p_stOffset);
             }
+        } else {
+            hSphere = (GEO_tdxHandleToBoundingSphere)p_stSuper->hBoundingVolume;
+            POS_fn_vInvertMatrix(&stInv, p_stMatrix);
+            POS_fn_vMulMatrixVertex(&stLocalPos, &stInv, p_stOffset);
+            if (hSphere != NULL) {
+                MTH3D_M_vCopyVector(&stCenter, &hSphere->stCenterPoint);
+                bGo = INT_fn_bIntersectSphereWithSphere(&stLocalPos, fn_xMSMagnetGetFar(p_stTarget), &stCenter, hSphere->xRadius);
+            }
         }
 
         if (bGo != 0) {
-            ucModified = MGT_PC_fn_ucMarkInfluencedPoints((short)iSubTag, fRadiusSq,
+            ucModified = MGT_PC_fn_ucMarkInfluencedPoints(sSubTag, fRadiusSq,
                                                           (GEO_tdstGeometricObject *)p_stGeo,
                                                           &sModIdx, (float *)&stLocalPos,
                                                           p_stSuper);
@@ -495,22 +478,15 @@ unsigned char __cdecl MGT_fn_bComputeInfluenceOnSuperObject(MS_tdxHandleToMSMagn
                 HIE_fn_vSetMagnetModification(p_stSuper, 1);
         }
         if (sModIdx != -1 && ucModified == 0 && fn_lMSMagnetGetStatus(p_stTarget) == 3)
-            MGT_fn_vDestroySubByTag(sModIdx, (short)iSubTag);
-        ucResult = ucModified;
+            MGT_fn_vDestroySubByTag(sModIdx, sSubTag);
     }
 
-    if (bGo != 0) {
-        p_stChild = p_stSuper->hFirstElementDyn;
-        if (p_stChild != (struct HIE_tdstSuperObject_ *)0) {
-            do {
-                ucResult = (unsigned char)(ucResult | MGT_fn_bComputeInfluenceOnSuperObject(p_stTarget, iSubTag,
-                                                                                  fRadiusSq, p_stChild));
-                p_stChild = p_stChild->hNextBrotherDyn;
-            } while (p_stChild != (struct HIE_tdstSuperObject_ *)0);
-        }
-    }
-    HIE_fn_vSetMagnetModification(p_stSuper, ucResult);
-    return ucResult;
+    if (bGo)
+        for (p_stChild = p_stSuper->hFirstElementDyn; p_stChild != NULL; p_stChild = p_stChild->hNextBrotherDyn)
+            ucModified |= MGT_fn_bComputeInfluenceOnSuperObject(p_stTarget, sSubTag, fRadiusSq, p_stChild);
+
+    HIE_fn_vSetMagnetModification(p_stSuper, ucModified);
+    return ucModified;
 }
 
 /* 0x004413F0 */

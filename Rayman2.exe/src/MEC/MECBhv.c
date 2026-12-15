@@ -1170,6 +1170,7 @@ void __cdecl MEC_fn_vGroundObstacleManagement ( DNM_tdstDynamics *p_stDynamic, H
 	MTH3D_tdstVector stAdjustVector, stAdjustVector1;
 	MTH3D_tdstVector stWallMove;
 	MTH3D_tdstVector stSafeTranslation;
+	MTH3D_tdstVector stNormalizeTangentMove;
 	MTH3D_tdstVector stGroundNormal;
 	MTH3D_tdstVector stContactVector;
 	MTH_tdxReal xCosAngle;
@@ -1267,6 +1268,11 @@ void __cdecl MEC_fn_vGroundObstacleManagement ( DNM_tdstDynamics *p_stDynamic, H
 	MTH3D_M_vSubVector (&stTangentMove,&stMove,&stNormalMove);
 
 	xNormTangentMove = MTH3D_M_xNormVector(&stTangentMove);
+
+	if (MTH_M_bGreater(xNormTangentMove,MTH_C_EpsilonPlus))
+		MTH3D_M_vDivScalarVector ( &stNormalizeTangentMove, &stTangentMove, xNormTangentMove )
+	else
+		MTH3D_M_vNullVector ( &stNormalizeTangentMove );
 
 	if (g_lCallCounter==1)
 	{
