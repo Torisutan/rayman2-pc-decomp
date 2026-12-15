@@ -209,11 +209,11 @@ extern unsigned long GLI_PC_g_ulWaterDepthColorFlags;       /* 0x504080 */
 extern MTH3D_tdstVector GLI_PC_stSinEffectAmp;    /* 0x5040D0 */
 extern float GLI_PC_a64_x2CosTable[64];           /* 0x5040E0 */
 extern long  GLI_PC_a3_lSinEffectFreq[3];         /* 0x5042E0 */
-extern long  GLI_PC_a3_lSinEffectBase[3];         /* 0x5042F0 */
+extern MTH_tdxReal GLI_PC_a3_xSinEffectBase[3];   /* 0x5042F0 */
 #define GLI_M_stSinEffectAmp    GLI_PC_stSinEffectAmp
 #define GLI_M_p2CosTable        GLI_PC_a64_x2CosTable
 #define GLI_M_a3_lSinEffectFreq GLI_PC_a3_lSinEffectFreq
-#define GLI_M_a3_lSinEffectBase GLI_PC_a3_lSinEffectBase
+#define GLI_M_a3_xSinEffectBase GLI_PC_a3_xSinEffectBase
 
 extern MTH_tdxReal a3_lSinRLIAmp[3];    /* 0x504040 */
 extern MTH_tdxReal a3_lSinRLIBase[3];   /* 0x5040A0 */

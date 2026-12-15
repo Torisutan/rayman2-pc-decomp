@@ -5,7 +5,7 @@ the original binary that this decompilation keeps so the build stays byte-identi
 belong after the match (a source port fixes them in its own tree). Source of each row: a
 comment `RETAIL BUG: ...` at the given file:line.
 
-17 entries.
+18 entries.
 
 module | function | retail address | file:line | note
 ---|---|---|---|---
@@ -19,6 +19,7 @@ Rayman2.exe | AGO_ulGetElderOne | 0x00460020 | Rayman2/src/AGO/AGO.c:336 | * RET
 Rayman2.exe | fn_ucGetFieldAbsoluteAxisX | 0x0048D0D0 | Rayman2/src/AI/Fields.c:238 | Retail calls POS_fn_vGetRotationMatrix(matrix,NULL,NULL,NULL) (the out-params are NULL, a retail bug with 0 callers) and then reads the three result words from absolute addresses 0/4/8 (the NULL out-param block). Transcribed literally through a NULL MTH3D_tdstVector pointer so the reads and the NULL pushes match retail bytes.
 Rayman2.exe | FIL_PC_fn_vInitTempPath | 0x00492860 | Rayman2/src/FIL/File.c:242 | RETAIL BUG: buf[len-1] is read with no empty-string guard; when GetTempPathA fails (len 0) it reads the byte before the buffer; kept until match.
 Rayman2.exe | GAM_fn_vReadUbiIniFileForGame | 0x00405A30 | Rayman2/src/GAM/Basic.c:1097 | RETAIL BUG: the ParticuleRate / SoundOnHD / Complete reads pass nSize MAX_PATH (260) for the 256-byte szValue; an ubi.ini value of 256..259 chars overruns the stack buffer; kept until match.
+Rayman2.exe | GAM_PC_fn_szFormatSaveSlotDate | 0x00410DB0 | Rayman2/src/GAM/GamSave.c:487 | RETAIL BUG: the date is formatted into the stack buffer szDir and szDir is returned (0x410DB0): a dangling pointer. Harmless in practice, the sole caller (fn_p_stNamesFunc GetSlotDate) strncpy's it at once; kept until match.
 Rayman2.exe | fn_v_InitInterpol | 0x00406820 | Rayman2/src/GAM/PlayAnim/a3x_mem.c:131 | The 72-char message overflows it on the zero-count path (broken Game.dsc only): a retail bug, kept.
 Rayman2.exe | GLI_vDrawWorldPlanarSprite | 0x00429B20 | Rayman2/src/GLI/u_Draw.c:450 | Retail bug kept: only 5 BYTES of the turned-point table are saved and restored (dword + byte at +0x2C/+0x30), where GLI_vDrawWorldOrthoPlanarSprite saves the 5 vectors.
 Rayman2.exe | INO_PC_ulGetHistoricRecordFirstDword | 0x004960E0 | Rayman2/src/IPT/IPT_Hist.c:205 | RETAIL BUG: j runs IPT_E_PadFirstButton..IPT_E_JoyLastButton-1 (63 values, CPA IPT_Hist.c:112 the same) but IPT_g_ulPadAndJoyButtonFlag has 32 entries, so j >= 42 reads [j - IPT_E_PadFirstButton] = 32..62 past it, into IPT_p_fn_bIsKeyWordValid (retail 0x00430B48: cmp ebp,0x4A0E82; flag [edi+0x4A0E70], edi = 4*j); triggers whenever no pad button matched; near-harmless there (slot 0 is NULL and n...

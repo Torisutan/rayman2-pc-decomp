@@ -34,7 +34,7 @@ MTH3D_tdstVector    stSinEffectAmpSaved;            /* 0x00504030 */
 char                g_cSinusEffectStateSaved;       /* 0x00504020 */
 char                g_cSinusEffectFlagSaved;        /* 0x00504060 */
 
-long                a3_xSinEffectBaseSaved[3];      /* 0x00504050 */
+MTH_tdxReal         a3_xSinEffectBaseSaved[3];      /* 0x00504050 */
 MTH3D_tdstVector    stSinEffectVector;              /* 0x00504010 */
 MTH3D_tdstVector    stSinEffectVectorSaved;         /* 0x005040C0 */
 long                xSinusEffectDepthStart;         /* 0x0050401C */

@@ -147,24 +147,14 @@ void	fn_v_MultMatrix(	tdxMatrix33	_a3a3_xMtxR,
 
 void fn_v_RotDiaInvRot(tdxMatrix33 _a3a3_xMtxD, tdxMatrix33 _a3a3_xMtxS, tdxVector3 _a3_xVecS)
 {
-    float fVar1;
-    float fVar2;
-    float fVar3;
-
     fn_v_DiaByMatrix(MTH_PC_afMatrixTmp, _a3_xVecS, _a3a3_xMtxS);
     _a3a3_xMtxD[0][0] = _a3a3_xMtxS[0][2] * MTH_PC_afMatrixTmp[0][2] + (MTH_PC_afMatrixTmp[0][0] * _a3a3_xMtxS[0][0] + _a3a3_xMtxS[0][1] * MTH_PC_afMatrixTmp[0][1]);
     _a3a3_xMtxD[0][1] = MTH_PC_afMatrixTmp[0][2] * _a3a3_xMtxS[1][2] + (MTH_PC_afMatrixTmp[0][1] * _a3a3_xMtxS[1][1] + MTH_PC_afMatrixTmp[0][0] * _a3a3_xMtxS[1][0]);
-    fVar3 = MTH_PC_afMatrixTmp[0][1] * _a3a3_xMtxS[2][1];
-    fVar1 = MTH_PC_afMatrixTmp[0][0] * _a3a3_xMtxS[2][0];
-    fVar2 = MTH_PC_afMatrixTmp[0][2] * _a3a3_xMtxS[2][2];
+    _a3a3_xMtxD[0][2] = MTH_PC_afMatrixTmp[0][2] * _a3a3_xMtxS[2][2] + (MTH_PC_afMatrixTmp[0][0] * _a3a3_xMtxS[2][0] + MTH_PC_afMatrixTmp[0][1] * _a3a3_xMtxS[2][1]);
     _a3a3_xMtxD[1][0] = _a3a3_xMtxD[0][1];
-    _a3a3_xMtxD[0][2] = fVar2 + fVar1 + fVar3;
     _a3a3_xMtxD[1][1] = MTH_PC_afMatrixTmp[1][2] * _a3a3_xMtxS[1][2] + (MTH_PC_afMatrixTmp[1][0] * _a3a3_xMtxS[1][0] + MTH_PC_afMatrixTmp[1][1] * _a3a3_xMtxS[1][1]);
-    fVar3 = MTH_PC_afMatrixTmp[1][1] * _a3a3_xMtxS[2][1];
-    fVar1 = MTH_PC_afMatrixTmp[1][0] * _a3a3_xMtxS[2][0];
-    fVar2 = MTH_PC_afMatrixTmp[1][2] * _a3a3_xMtxS[2][2];
     _a3a3_xMtxD[2][0] = _a3a3_xMtxD[0][2];
-    _a3a3_xMtxD[1][2] = fVar2 + fVar1 + fVar3;
+    _a3a3_xMtxD[1][2] = MTH_PC_afMatrixTmp[1][2] * _a3a3_xMtxS[2][2] + (MTH_PC_afMatrixTmp[1][0] * _a3a3_xMtxS[2][0] + MTH_PC_afMatrixTmp[1][1] * _a3a3_xMtxS[2][1]);
     _a3a3_xMtxD[2][1] = _a3a3_xMtxD[1][2];
     _a3a3_xMtxD[2][2] = ((_a3_xVecS[2] + _a3_xVecS[1] + _a3_xVecS[0]) - _a3a3_xMtxD[0][0]) - _a3a3_xMtxD[1][1];
 }

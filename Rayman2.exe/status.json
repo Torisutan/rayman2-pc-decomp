@@ -2467,7 +2467,7 @@
 "addr": "0x00410DB0",
 "name": "GAM_PC_fn_szFormatSaveSlotDate",
 "src": "src/GAM/GamSave.c",
-"len": 245,
+"len": 244,
 "verdict": "MISMATCH"
 },
 {
@@ -2601,21 +2601,21 @@
 "name": "RetMicroSonoreDNX",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00411800",
 "name": "RetMicroSonoreDNY",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00411890",
 "name": "RetMicroSonoreDNZ",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00411920",
@@ -4917,7 +4917,7 @@
 "addr": "0x00418E50",
 "name": "fn_v_RotDiaInvRot",
 "src": "src/GAM/PlayAnim/a3x_int.c",
-"len": 294,
+"len": 271,
 "verdict": "MISMATCH"
 },
 {
@@ -6604,8 +6604,8 @@
 "addr": "0x00423AB0",
 "name": "GLI_vInitWaterplaneModule",
 "src": "src/GLI/WatrPlan.c",
-"len": 310,
-"verdict": "MISMATCH"
+"len": 330,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00423C00",

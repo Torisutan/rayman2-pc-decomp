@@ -300,14 +300,12 @@ long __cdecl RetMicroSonoreVZ(long indice)
 /* 0x00411770 */
 long __cdecl RetMicroSonoreDNX(long indice)
 {
-	MTH3D_tdstVector stV2,stV1,stV3,stW1,stW2,stW3;
-	struct tdstEngineObject_ *p_Object;
-	struct HIE_tdstSuperObject_ *hSuperObj;
+	MTH3D_tdstVector stV1,stV2,stV3,stW1,stW2,stW3;
+	HIE_tdxHandleToSuperObject hSuperObj;
 	POS_tdstCompletePosition *pMatrix1,*pMatrix2;
 	MTH_tdxReal xN;
 
-	p_Object = fn_hReturnHandleMicroFromIndex(indice);
-	hSuperObj = M_GetSuperObject( p_Object );
+	hSuperObj = M_GetSuperObject( fn_hReturnHandleMicroFromIndex(indice) );
 	pMatrix1=HIE_fn_hGetSuperObjectGlobalMatrix(hSuperObj);
 	pMatrix2=M_GetMSHandle(hSuperObj,Micro)->hMicroMatrix;
 	POS_fn_vGetRotationMatrix(pMatrix1,&stV1,&stV2,&stV3);
@@ -322,13 +320,11 @@ long __cdecl RetMicroSonoreDNX(long indice)
 long __cdecl RetMicroSonoreDNY(long indice)
 {
 	MTH3D_tdstVector stV1,stV2,stV3,stW1,stW2,stW3;
-	struct tdstEngineObject_ *p_Object;
-	struct HIE_tdstSuperObject_ *hSuperObj;
+	HIE_tdxHandleToSuperObject hSuperObj;
 	POS_tdstCompletePosition *pMatrix1,*pMatrix2;
 	MTH_tdxReal xN;
 
-	p_Object = fn_hReturnHandleMicroFromIndex(indice);
-	hSuperObj = M_GetSuperObject( p_Object );
+	hSuperObj = M_GetSuperObject( fn_hReturnHandleMicroFromIndex(indice) );
 	pMatrix1=HIE_fn_hGetSuperObjectGlobalMatrix(hSuperObj);
 	pMatrix2=M_GetMSHandle(hSuperObj,Micro)->hMicroMatrix;
 	POS_fn_vGetRotationMatrix(pMatrix1,&stV1,&stV2,&stV3);
@@ -342,14 +338,12 @@ long __cdecl RetMicroSonoreDNY(long indice)
 
 long __cdecl RetMicroSonoreDNZ(long indice)
 {
-	MTH3D_tdstVector stV2,stV1,stV3,stW1,stW2,stW3;
-	struct tdstEngineObject_ *p_Object;
-	struct HIE_tdstSuperObject_ *hSuperObj;
+	MTH3D_tdstVector stV1,stV2,stV3,stW1,stW2,stW3;
+	HIE_tdxHandleToSuperObject hSuperObj;
 	POS_tdstCompletePosition *pMatrix1,*pMatrix2;
 	MTH_tdxReal xN;
 
-	p_Object = fn_hReturnHandleMicroFromIndex(indice);
-	hSuperObj = M_GetSuperObject( p_Object );
+	hSuperObj = M_GetSuperObject( fn_hReturnHandleMicroFromIndex(indice) );
 	pMatrix1=HIE_fn_hGetSuperObjectGlobalMatrix(hSuperObj);
 	pMatrix2=M_GetMSHandle(hSuperObj,Micro)->hMicroMatrix;
 	POS_fn_vGetRotationMatrix(pMatrix1,&stV1,&stV2,&stV3);
@@ -364,13 +358,11 @@ long __cdecl RetMicroSonoreDNZ(long indice)
 long __cdecl RetMicroSonoreDTX(long indice)
 {
 	MTH3D_tdstVector stV1,stV2,stV3,stW1,stW2,stW3;
-	struct tdstEngineObject_ *p_Object;
-	struct HIE_tdstSuperObject_ *hSuperObj;
+	HIE_tdxHandleToSuperObject hSuperObj;
 	POS_tdstCompletePosition *pMatrix1,*pMatrix2;
 	MTH_tdxReal xN;
 
-	p_Object = fn_hReturnHandleMicroFromIndex(indice);
-	hSuperObj = M_GetSuperObject( p_Object );
+	hSuperObj = M_GetSuperObject( fn_hReturnHandleMicroFromIndex(indice) );
 	pMatrix1=HIE_fn_hGetSuperObjectGlobalMatrix(hSuperObj);
 	pMatrix2=M_GetMSHandle(hSuperObj,Micro)->hMicroMatrix;
 	POS_fn_vGetRotationMatrix(pMatrix1,&stV1,&stV2,&stV3);
@@ -385,13 +377,11 @@ long __cdecl RetMicroSonoreDTX(long indice)
 long __cdecl RetMicroSonoreDTY(long indice)
 {
 	MTH3D_tdstVector stV1,stV2,stV3,stW1,stW2,stW3;
-	struct tdstEngineObject_ *p_Object;
-	struct HIE_tdstSuperObject_ *hSuperObj;
+	HIE_tdxHandleToSuperObject hSuperObj;
 	POS_tdstCompletePosition *pMatrix1,*pMatrix2;
 	MTH_tdxReal xN;
 
-	p_Object = fn_hReturnHandleMicroFromIndex(indice);
-	hSuperObj = M_GetSuperObject( p_Object );
+	hSuperObj = M_GetSuperObject( fn_hReturnHandleMicroFromIndex(indice) );
 	pMatrix1=HIE_fn_hGetSuperObjectGlobalMatrix(hSuperObj);
 	pMatrix2=M_GetMSHandle(hSuperObj,Micro)->hMicroMatrix;
 	POS_fn_vGetRotationMatrix(pMatrix1,&stV1,&stV2,&stV3);
@@ -406,13 +396,11 @@ long __cdecl RetMicroSonoreDTY(long indice)
 long __cdecl RetMicroSonoreDTZ(long indice)
 {
 	MTH3D_tdstVector stV1,stV2,stV3,stW1,stW2,stW3;
-	struct tdstEngineObject_ *p_Object;
-	struct HIE_tdstSuperObject_ *hSuperObj;
+	HIE_tdxHandleToSuperObject hSuperObj;
 	POS_tdstCompletePosition *pMatrix1,*pMatrix2;
 	MTH_tdxReal xN;
 
-	p_Object = fn_hReturnHandleMicroFromIndex(indice);
-	hSuperObj = M_GetSuperObject( p_Object );
+	hSuperObj = M_GetSuperObject( fn_hReturnHandleMicroFromIndex(indice) );
 	pMatrix1=HIE_fn_hGetSuperObjectGlobalMatrix(hSuperObj);
 	pMatrix2=M_GetMSHandle(hSuperObj,Micro)->hMicroMatrix;
 	POS_fn_vGetRotationMatrix(pMatrix1,&stV1,&stV2,&stV3);

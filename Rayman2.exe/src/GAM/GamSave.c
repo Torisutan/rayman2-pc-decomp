@@ -345,7 +345,6 @@ long __cdecl GAM_PC_fn_lCompareSaveSlotDates(char *pszDirA, char *pszDirB)
 char *__cdecl GAM_PC_fn_szFormatSaveSlotDate(long lSlotId)
 {
 
-    static char        szResult[128];
     char               szDir[128];
     char               szFile[128];
     struct _finddata_t stFind;
@@ -366,11 +365,11 @@ char *__cdecl GAM_PC_fn_szFormatSaveSlotDate(long lSlotId)
         _chmod(szDir, _S_IREAD | _S_IWRITE);
 
     p_stTime = localtime(&stFind.time_write);
-    sprintf(szResult, "%02i;%02i %i=%02i",
+    sprintf(szDir, "%02i;%02i %i=%02i",
             p_stTime->tm_mday, p_stTime->tm_mon + 1,
             p_stTime->tm_hour, p_stTime->tm_min);
     _findclose(hFind);
-    return szResult;
+    return szDir;
 }
 
 /* 0x00410EC0 */
