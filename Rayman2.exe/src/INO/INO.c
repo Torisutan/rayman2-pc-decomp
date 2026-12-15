@@ -15,6 +15,7 @@
 INO_tdhDevice INO_PC_g_a_hDevices[INO_C_wNbMaxDevice];   /* 0x00509DE0 */
 
 #include <stdlib.h>
+#include <string.h>
 #include <time.h>
 
 HWND      INO_PC_g_hWnd;
@@ -151,8 +152,6 @@ INO_tdhDevice __cdecl INO_fn_hCreateDevice(unsigned short uwType, short wHistori
     unsigned int    uCapsSize, uStateSize;
     unsigned int    uiType;
     int             iHistStride, iHistSize;
-    unsigned int    n;
-    unsigned int   *pZero;
     short           wSlot;
 
     if (!INO_PC_bIsInited()) {
@@ -185,13 +184,11 @@ INO_tdhDevice __cdecl INO_fn_hCreateDevice(unsigned short uwType, short wHistori
         TMP_fn_vFree((void **)&pDevice);
         return (INO_tdhDevice)0;
     }
-    pZero = (unsigned int *)pDevice->m_p_stCaps;
-    for (n = uCapsSize >> 2; n != 0; n--) *pZero++ = 0;
+    memset(pDevice->m_p_stCaps, 0, uCapsSize);
 
     pDevice->m_p_stState = (INO_tdstDevState *)TMP_fnp_vMalloc(uStateSize);
     if (pDevice->m_p_stState != (INO_tdstDevState *)0) {
-        pZero = (unsigned int *)pDevice->m_p_stState;
-        for (n = uStateSize >> 2; n != 0; n--) *pZero++ = 0;
+        memset(pDevice->m_p_stState, 0, uStateSize);
 
         iHistSize = iHistStride * (short)wHistoricSize;
         pDevice->m_pvHistoric = TMP_fnp_vMalloc((unsigned int)iHistSize);
@@ -204,8 +201,7 @@ INO_tdhDevice __cdecl INO_fn_hCreateDevice(unsigned short uwType, short wHistori
         pDevice->m_wHistoricSize = wHistoricSize;
         pDevice->m_wHistoricHead = 0;
         pDevice->m_wRecordNumber = 0;
-        pZero = (unsigned int *)pDevice->m_pvHistoric;
-        for (n = (unsigned int)iHistSize >> 2; n != 0; n--) *pZero++ = 0;
+        memset(pDevice->m_pvHistoric, 0, (unsigned int)iHistSize);
         pDevice->m_ulLastTimeCount = 0;
 
         wSlot = INO_PC_wAssignDeviceSlot(pDevice);

@@ -8690,7 +8690,7 @@
 "addr": "0x00430880",
 "name": "IPT_fn_vActualizeHistoric",
 "src": "src/IPT/IPT_Hist.c",
-"len": 1069,
+"len": 1298,
 "verdict": "MISMATCH"
 },
 {
@@ -22410,7 +22410,7 @@
 "addr": "0x00494D90",
 "name": "INO_fn_hCreateDevice",
 "src": "src/INO/INO.c",
-"len": 472,
+"len": 501,
 "verdict": "MISMATCH"
 },
 {
