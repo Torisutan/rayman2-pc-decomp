@@ -48,20 +48,17 @@ void __cdecl MGT_PC_fn_vDestroyModifiedObject(short sModuleIdx)
 /* 0x00442090 */
 void __cdecl MGT_fn_vDestroySubByTag(short sModuleIdx, short sSubTag)
 {
-    MGT_tdstModifiedObject      *p_stObj  = g_aModifiedObjects[sModuleIdx];
-    MGT_tdstMagnetModification **p_pstSlot = p_stObj->aDEF_hMagnet;
-    short                        sIdx     = 0;
+    MGT_tdstMagnetModification **p_pstSlot = g_aModifiedObjects[sModuleIdx]->aDEF_hMagnet;
+    short                        sIdx;
 
-    do {
-        MGT_tdstMagnetModification *p_stMod = *p_pstSlot;
-        if (p_stMod != (MGT_tdstMagnetModification *)0 &&
-            p_stMod->xIndexOfActivatedMagnet == sSubTag) {
+    for (sIdx = 0; sIdx < MGT_MAX_NUMBEROF_MAGNETS; sIdx++, p_pstSlot++)
+    {
+        if (*p_pstSlot != NULL && (*p_pstSlot)->xIndexOfActivatedMagnet == sSubTag)
+        {
             MGT_PC_fn_vDestroyMagnetModification(*p_pstSlot);
             return;
         }
-        sIdx++;
-        p_pstSlot++;
-    } while (sIdx < MGT_MAX_NUMBEROF_MAGNETS);
+    }
 }
 
 /* 0x004420D0 */

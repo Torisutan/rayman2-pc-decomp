@@ -5366,7 +5366,7 @@
 "name": "GEO_xComputeSpriteRadius",
 "src": "src/GEO/GeoBdVol.c",
 "len": 65,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0041BA30",
@@ -9698,15 +9698,15 @@
 "addr": "0x00441450",
 "name": "MGT_fn_vRecurUpdateBoundingVolumeInHierarchy",
 "src": "src/MGT/MGT.c",
-"len": 452,
-"verdict": "MISMATCH"
+"len": 469,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00441630",
 "name": "MGT_PC_fn_ucMarkInfluencedPoints",
 "src": "src/MGT/MGT.c",
-"len": 296,
-"verdict": "MISMATCH"
+"len": 271,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00441740",
@@ -9726,7 +9726,7 @@
 "addr": "0x004417A0",
 "name": "MGT_fn_bMorphMagnetModif",
 "src": "src/MGT/MGT.c",
-"len": 873,
+"len": 875,
 "verdict": "MISMATCH"
 },
 {
@@ -9740,7 +9740,7 @@
 "addr": "0x00441CD0",
 "name": "MGT_PC_fn_vBlendPointDisplacementByRatio",
 "src": "src/MGT/MGT.c",
-"len": 331,
+"len": 330,
 "verdict": "MISMATCH"
 },
 {
@@ -15971,7 +15971,7 @@
 "name": "VIG_fn_vLoadBMPVignette",
 "src": "src/VIG/Vignette.c",
 "len": 781,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0045FB90",

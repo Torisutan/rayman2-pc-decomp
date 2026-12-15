@@ -13,8 +13,6 @@ extern unsigned int *MMG_PC_g_p_ulMMGTable;   /* 0x00510BA4 */
 #define EXTERN
 #endif
 
-EXTERN uint8_t *g_p_d_stCurrentModeInfo;
-
 EXTERN unsigned int g_ucMMGTableSize;
 EXTERN unsigned int g_ul113f0;
 EXTERN int SNA_g_bLoadListsSorted;

@@ -96,6 +96,8 @@ typedef struct tdstBlockInfo_{
 #include "ERM/CpaError.h"
 extern CPA_EXPORT  struct tdstBlockInfoPriv_ *g_a_p_stMmgModuleBlocksInfo[C_ucNbOfMaxModule];
 extern CPA_EXPORT  unsigned char g_a_ucBlocksNbInModule[C_ucNbOfMaxModule];
+/* 0x0050B1E8 */
+extern CPA_EXPORT  struct tdstCurrentModeInfo_ * g_d_stCurrentModeInfo;
 /* 0x0050B1E0 */
 extern CPA_EXPORT tdstGeneralChannelInfo g_stGeneralChannelInfo;
 

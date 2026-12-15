@@ -23,12 +23,13 @@ void __cdecl MGT_PC_fn_vClearModifiedObjectBitmap(MGT_tdstModifiedObject *p_stOb
 void __cdecl MGT_fn_vRecurUpdateBoundingVolumeInHierarchy(struct HIE_tdstSuperObject_ *p_uSprObj); /* 0x00441450 */
 void __cdecl MGT_PC_fn_vAccumulatePointDisplacement(MGT_tdstMagnetModification *p_stUnused, short sPointIdx,
                                                    char *p_cBitmap, unsigned int uCount,
-                                                   float *p_xPosA, float *p_xOut, float *p_xPosB,
-                                                   float xNearDist, float xFarDist,
-                                                   float xFalloff, float xScale);            /* 0x00441B10 */
+                                                   MTH3D_tdstVector *p_stPosA, MTH3D_tdstVector *p_stOut,
+                                                   MTH3D_tdstVector *p_stPosB,
+                                                   MTH_tdxReal xNearDist, MTH_tdxReal xFarDist,
+                                                   MTH_tdxReal xFalloff, MTH_tdxReal xScale);  /* 0x00441B10 */
 void __cdecl MGT_PC_fn_vBlendPointDisplacementByRatio(MGT_tdstMagnetModification *p_stUnused, short sPointIdx,
-                                                     char *p_cBitmap, unsigned int uCount,
-                                                     int iCount2, MTH3D_tdstVector *p_stPosA,
+                                                     char *p_cBitmap, unsigned long ulCount,
+                                                     unsigned long ulDelta, MTH3D_tdstVector *p_stPosA,
                                                      MTH3D_tdstVector *p_stOut);             /* 0x00441CD0 */
 
 #include "GAM/Actions/SectInfo.h"
@@ -417,7 +418,7 @@ void __cdecl MGT_fn_vComputeInfluence(struct HIE_tdstSuperObject_ *hMagnetSO, MS
 }
 
 short __cdecl MGT_PC_fn_sFindModifiedObjectSlot(void *p_stGeo);
-unsigned char __cdecl MGT_PC_fn_ucMarkInfluencedPoints(short sSubTag, float fRadiusSq, GEO_tdstGeometricObject *p_stGeo, short *psModIdx, float *p_stPos, struct HIE_tdstSuperObject_ *h_SuperObject);
+unsigned char __cdecl MGT_PC_fn_ucMarkInfluencedPoints(short sSubTag, float fRadiusSq, GEO_tdstGeometricObject *p_stGeo, short *psModIdx, MTH3D_tdstVector *p_stPos, struct HIE_tdstSuperObject_ *h_SuperObject);
 
 /* 0x004411B0 */
 unsigned char __cdecl MGT_fn_bComputeInfluenceOnSuperObject(MS_tdxHandleToMSMagnet p_stTarget, short sSubTag,
@@ -472,7 +473,7 @@ unsigned char __cdecl MGT_fn_bComputeInfluenceOnSuperObject(MS_tdxHandleToMSMagn
         if (bGo != 0) {
             ucModified = MGT_PC_fn_ucMarkInfluencedPoints(sSubTag, fRadiusSq,
                                                           (GEO_tdstGeometricObject *)p_stGeo,
-                                                          &sModIdx, (float *)&stLocalPos,
+                                                          &sModIdx, &stLocalPos,
                                                           p_stSuper);
             if (ucModified != 0)
                 HIE_fn_vSetMagnetModification(p_stSuper, 1);
@@ -517,67 +518,49 @@ void __cdecl MGT_fn_bUpdateBoundingVolume(void)
 /* 0x00441450 */
 void __cdecl MGT_fn_vRecurUpdateBoundingVolumeInHierarchy(struct HIE_tdstSuperObject_ *p_uSprObj)
 {
-    unsigned char bHasMagnet;
     GEO_tdstGeometricObject *p_stGeo;
     POS_tdstCompletePosition *p_uMat;
     struct HIE_tdstSuperObject_ *p_uChild;
-    float        *pfM;
-    float        *pfOut;
-    float        *pfSrc;
-    float         aCenter[3];
-    float         fRadius;
-    float         aVecA[3];
-    float         aVecB[3];
+    GEO_tdxHandleToBoundingSphere hSphere;
+    GEO_tdxHandleToParallelBox hBox;
+    MTH3D_tdstVector stCenter;
+    MTH_tdxReal      xRadius;
+    MTH3D_tdstVector stVertexMax;
+    MTH3D_tdstVector stVertexMin;
+    MTH3D_tdstVector *p_stMax;
+    MTH3D_tdstVector *p_stMin;
+    MTH3D_tdstVector *p_stPoint;
 
-    bHasMagnet = HIE_fn_bGetMagnetModification(p_uSprObj);
-    if (bHasMagnet != 0) {
+    if (HIE_fn_bGetMagnetModification(p_uSprObj)) {
         p_stGeo = HIE_fn_p_stGetGeometricObjectFromSuperObject(p_uSprObj);
         p_uMat = HIE_fn_hGetSuperObjectGlobalMatrix(p_uSprObj);
-        pfM = (float *)&p_uMat->stTransformMatrixPriv;
-        if ((p_uSprObj->ulFlags & HIE_C_Flag_ulTypeOfBoundingVolume) == 0) {
-            pfOut = (float *)p_uSprObj->hBoundingVolume;
-            if (pfOut != (float *)0) {
-                aCenter[0] = pfOut[0];
-                aCenter[1] = pfOut[1];
-                aCenter[2] = pfOut[2];
-                fRadius = pfOut[3];
-                if (p_stGeo == (void *)0) {
-                    aCenter[0] = 0.0f;
-                    aCenter[1] = 0.0f;
-                    aCenter[2] = 0.0f;
-                    fRadius = 0.0f;
+        if (p_uSprObj->ulFlags & HIE_C_Flag_ulTypeOfBoundingVolume) {
+            hBox = (GEO_tdxHandleToParallelBox)p_uSprObj->hBoundingVolume;
+            if (hBox != NULL) {
+                p_stMax = GEO_fn_pGetMaxPointOfParallelBox(hBox);
+                p_stMin = GEO_fn_pGetMinPointOfParallelBox(hBox);
+                if (p_stGeo != NULL) {
+                    p_stPoint = p_stGeo->d_stListOfPoints;
+                    MTH3D_M_vCopyVector(&stVertexMax, p_stPoint);
+                    MTH3D_M_vCopyVector(&stVertexMin, p_stPoint);
+                    MTH3D_M_vMulMatrixVector(p_stMax, POS_fn_vGetTransformMatrixReadOnly(p_uMat), &stVertexMax);
+                    MTH3D_M_vMulMatrixVector(p_stMin, POS_fn_vGetTransformMatrixReadOnly(p_uMat), &stVertexMin);
+                    GEO_fn_vAddObjectToBox(p_stGeo, p_uMat, p_stMax, p_stMin);
                 } else {
-                    GEO_xComputeObjectSphereBox((GEO_tdstGeometricObject *)p_stGeo,
-                                                (MTH3D_tdstVector *)aCenter, &fRadius);
+                    MTH3D_M_vNullVector(p_stMax);
+                    MTH3D_M_vNullVector(p_stMin);
                 }
             }
         } else {
-            pfOut = (float *)p_uSprObj->hBoundingVolume;
-            if (pfOut != (float *)0) {
-                if (p_stGeo == (void *)0) {
-                    pfOut[3] = 0.0f;
-                    pfOut[4] = 0.0f;
-                    pfOut[5] = 0.0f;
-                    pfOut[0] = 0.0f;
-                    pfOut[1] = 0.0f;
-                    pfOut[2] = 0.0f;
-                } else {
-                    pfSrc = (float *)p_stGeo->d_stListOfPoints;
-                    aVecA[0] = pfSrc[0];
-                    aVecA[1] = pfSrc[1];
-                    aVecA[2] = pfSrc[2];
-                    aVecB[0] = pfSrc[0];
-                    aVecB[1] = pfSrc[1];
-                    aVecB[2] = pfSrc[2];
-                    /* 0x00441450 */
-                    MTH3D_M_vMulMatrixVectorWithoutBuffer((MTH3D_tdstVector *)(pfOut + 3),
-                                                          (MTH3D_tdstMatrix *)pfM,
-                                                          (MTH3D_tdstVector *)aVecA);
-                    MTH3D_M_vMulMatrixVectorWithoutBuffer((MTH3D_tdstVector *)pfOut,
-                                                          (MTH3D_tdstMatrix *)pfM,
-                                                          (MTH3D_tdstVector *)aVecB);
-                    GEO_fn_vAddObjectToBox(p_stGeo, p_uMat,
-                                           (MTH3D_tdstVector *)(pfOut + 3), (MTH3D_tdstVector *)pfOut);
+            hSphere = (GEO_tdxHandleToBoundingSphere)p_uSprObj->hBoundingVolume;
+            if (hSphere != NULL) {
+                MTH3D_M_vCopyVector(&stCenter, GEO_fn_pGetCenterPointOfBoundingSphere(hSphere));
+                xRadius = GEO_fn_xGetRadiusOfBoundingSphere(hSphere);
+                if (p_stGeo != NULL)
+                    GEO_xComputeObjectSphereBox(p_stGeo, &stCenter, &xRadius);
+                else {
+                    MTH3D_M_vNullVector(&stCenter);
+                    xRadius = MTH_C_ZERO;
                 }
             }
         }
@@ -588,55 +571,55 @@ void __cdecl MGT_fn_vRecurUpdateBoundingVolumeInHierarchy(struct HIE_tdstSuperOb
     }
 }
 
-short __cdecl MGT_PC_fn_sAllocModifiedObject(void *p_stGeo);
+short __cdecl MGT_PC_fn_sAllocModifiedObject(GEO_tdstGeometricObject *p_stGeo);
 
 /* 0x00441630 */
 unsigned char __cdecl MGT_PC_fn_ucMarkInfluencedPoints(short sSubTag, float fRadiusSq,
                                                        GEO_tdstGeometricObject *p_stGeo,
-                                                       short *psModIdx, float *p_stPos,
+                                                       short *psModIdx, MTH3D_tdstVector *p_stPos,
                                                        struct HIE_tdstSuperObject_ *h_SuperObject)
 {
     unsigned char               ucResult = 0;
-    MGT_tdstMagnetModification *p_stMod  = (MGT_tdstMagnetModification *)0;
-    short                       sPt      = 0;
-    float                      *p_stVert;
-    float                       aDelta[3];
-    double                      dDist;   /* 0x441630 */
-    unsigned char               ucBit;
+    MGT_tdstMagnetModification *p_stMod  = NULL;
+    short                       sPt;
+    MTH3D_tdstVector           *p_stVertex;
+    MTH3D_tdstVector            stDelta;
+    MTH_tdxReal                 xSqrDist;
 
-    if (0 < p_stGeo->xNbPoints) {
-        p_stVert = (float *)p_stGeo->d_stListOfPoints;
-        do {
-            aDelta[0] = p_stPos[0] - p_stVert[0];
-            aDelta[1] = p_stPos[1] - p_stVert[1];
-            aDelta[2] = p_stPos[2] - p_stVert[2];
-            dDist = (double)aDelta[0] * (double)aDelta[0];
-            if (dDist < (double)fRadiusSq) {
-                dDist = (double)aDelta[1] * (double)aDelta[1] + dDist;
-                if (dDist < (double)fRadiusSq) {
-                    dDist = (double)aDelta[2] * (double)aDelta[2] + dDist;
-                    if (dDist < (double)fRadiusSq) {
-                        if (p_stMod == (MGT_tdstMagnetModification *)0) {
-                            if (*psModIdx == -1)
-                                *psModIdx = MGT_PC_fn_sAllocModifiedObject(p_stGeo);
-                            p_stMod = MGT_PC_fn_p_stFindOrAllocMagnetModification(sSubTag, *psModIdx, p_stGeo);
-                            if (p_stMod != (MGT_tdstMagnetModification *)0) {
-                                p_stMod->h_SuperObject = h_SuperObject;
-                                p_stMod->bUsed = 1;
-                                ucResult = 1;
-                            }
+    p_stVertex = p_stGeo->d_stListOfPoints;
+    for (sPt = 0; sPt < p_stGeo->xNbPoints; sPt++, p_stVertex++)
+    {
+        MTH3D_M_vSubVector(&stDelta, p_stPos, p_stVertex);
+
+        xSqrDist = MTH_M_xSqr(MTH3D_M_xGetXofVector(&stDelta));
+        if (MTH_M_bLess(xSqrDist, fRadiusSq))
+        {
+            xSqrDist = MTH_M_xAdd(MTH_M_xSqr(MTH3D_M_xGetYofVector(&stDelta)), xSqrDist);
+            if (MTH_M_bLess(xSqrDist, fRadiusSq))
+            {
+                xSqrDist = MTH_M_xAdd(MTH_M_xSqr(MTH3D_M_xGetZofVector(&stDelta)), xSqrDist);
+                if (MTH_M_bLess(xSqrDist, fRadiusSq))
+                {
+                    if (p_stMod == NULL)
+                    {
+                        if (*psModIdx == -1)
+                            *psModIdx = MGT_PC_fn_sAllocModifiedObject(p_stGeo);
+                        p_stMod = MGT_PC_fn_p_stFindOrAllocMagnetModification(sSubTag, *psModIdx, p_stGeo);
+                        if (p_stMod != NULL)
+                        {
+                            p_stMod->h_SuperObject = h_SuperObject;
+                            p_stMod->bUsed = 1;
+                            ucResult = 1;
                         }
-                        if (p_stMod != (MGT_tdstMagnetModification *)0) {
-                            ucBit = (unsigned char)(1 << (sPt & 7));
-                            ((unsigned char *)p_stMod->d_cFieldBitsModifiedPoints)[sPt >> 3] |= ucBit;
-                            ((unsigned char *)p_stMod->d_cFieldBitsInfluencedPoints)[sPt >> 3] |= ucBit;
-                        }
+                    }
+                    if (p_stMod != NULL)
+                    {
+                        p_stMod->d_cFieldBitsModifiedPoints[sPt >> 3] |= 1 << (sPt & 7);
+                        p_stMod->d_cFieldBitsInfluencedPoints[sPt >> 3] |= 1 << (sPt & 7);
                     }
                 }
             }
-            sPt++;
-            p_stVert += 3;
-        } while (sPt < p_stGeo->xNbPoints);
+        }
     }
     return ucResult;
 }
@@ -685,7 +668,7 @@ unsigned char __cdecl MGT_fn_bMorphMagnetModif(MGT_tdstMagnetModification *p_stM
     MS_tdxHandleToMSMagnet           hTarget;
     MTH3D_tdstVector                *p_stPosA;
     MTH3D_tdstVector                *p_stOut;
-    float                           *pxOffset;
+    MTH3D_tdstVector                *p_stOffset;
     MTH_tdxReal                      xFar;
     MTH_tdxReal                      xNear;
     MTH_tdxReal                      xStrength;
@@ -694,7 +677,7 @@ unsigned char __cdecl MGT_fn_bMorphMagnetModif(MGT_tdstMagnetModification *p_stM
     MTH3D_tdstVector                 stDisp;
     POS_tdstCompletePosition         stInv;
 
-    if (p_stMod == (MGT_tdstMagnetModification *)0 || MGT_fn_bIsSubBitmapANonZero(p_stMod) == 0)
+    if (p_stMod == NULL || !MGT_fn_bIsSubBitmapANonZero(p_stMod))
         return 0;
 
     p_stObj    = g_aModifiedObjects[p_stMod->xIndexOfModifiedObject];
@@ -708,8 +691,8 @@ unsigned char __cdecl MGT_fn_bMorphMagnetModif(MGT_tdstMagnetModification *p_stM
         p_stOut  = p_stGeo->d_stListOfPoints;
         pulDur   = p_stMod->d_ulCurrentDuration;
         for (; sPt < p_stGeo->xNbPoints; sPt++) {
+            iByte = sPt >> 3;
             iBit = sPt & 7;
-            iByte = (int)sPt >> 3;
             if (((1 << iBit) & p_stMod->d_cFieldBitsModifiedPoints[iByte]) != 0
                 && ((1 << iBit) & p_stMod->d_cFieldBitsInfluencedPoints[iByte]) == 0
                 && *pulDur > 0) {
@@ -718,7 +701,7 @@ unsigned char __cdecl MGT_fn_bMorphMagnetModif(MGT_tdstMagnetModification *p_stM
                     ulAmt = ulDelta;
                 *pulDur -= ulAmt;
                 MGT_PC_fn_vBlendPointDisplacementByRatio(p_stMod, sPt, p_cObjBits,
-                                                         *pulDur, (int)ulDelta, p_stPosA, p_stOut);
+                                                         *pulDur, ulDelta, p_stPosA, p_stOut);
                 ucRet = 1;
                 if (*pulDur == 0) {
                     ucRemoved = 1;
@@ -738,7 +721,7 @@ unsigned char __cdecl MGT_fn_bMorphMagnetModif(MGT_tdstMagnetModification *p_stM
         xFar = fn_xMSMagnetGetFar(hTarget);
         xNear = fn_xMSMagnetGetNear(hTarget);
         xStrength = fn_xMSMagnetGetStrength(hTarget);
-        xFalloff = xFar - xNear;
+        xFalloff = MTH_M_xSub(xFar, xNear);
 
         if (fn_bMSMagnetIsNearFarModified(hTarget) != 0
             || fn_bMSMagnetIsStrengthModified(hTarget) != 0
@@ -749,16 +732,15 @@ unsigned char __cdecl MGT_fn_bMorphMagnetModif(MGT_tdstMagnetModification *p_stM
 
         /* 0x441933 */
         if (MTH_M_bDifferentZero(xFalloff))
-            xFalloff = 1.0f / xFalloff;
+            xFalloff = MTH_M_xInv(xFalloff);
         else
-            xFalloff = 1.0f;
+            xFalloff = MTH_C_ONE;
 
-        xScale = 1.0f / (MTH_tdxReal)hTarget->ulDuration;
+        xScale = MTH_M_xInv((MTH_tdxReal)hTarget->ulDuration);
 
-        POS_fn_vInvertMatrix(&stInv,
-                             (POS_tdstCompletePosition *)p_stMod->h_SuperObject->hGlobalMatrix);
-        pxOffset = (float *)fn_hMSMagnetGetPosition(hTarget);
-        POS_fn_vMulMatrixVertex(&stDisp, &stInv, (MTH3D_tdstVector *)pxOffset);
+        POS_fn_vInvertMatrix(&stInv, HIE_fn_hGetSuperObjectGlobalMatrix(p_stMod->h_SuperObject));
+        p_stOffset = fn_hMSMagnetGetPosition(hTarget);
+        POS_fn_vMulMatrixVertex(&stDisp, &stInv, p_stOffset);
 
         pulDur = p_stMod->d_ulCurrentDuration;
         p_stGeo = p_stObj->p_stMorphedObject;
@@ -767,33 +749,33 @@ unsigned char __cdecl MGT_fn_bMorphMagnetModif(MGT_tdstMagnetModification *p_stM
         p_stOut = p_stGeo->d_stListOfPoints;
         ucRemoved = 0;
         for (; sPt < p_stGeo->xNbPoints; sPt++) {
+            iByte = sPt >> 3;
             iBit = sPt & 7;
-            iByte = (int)sPt >> 3;
             if (((1 << iBit) & p_stMod->d_cFieldBitsModifiedPoints[iByte]) != 0) {
                 ulVal = *pulDur;
-                if (((1 << iBit) & p_stMod->d_cFieldBitsInfluencedPoints[iByte]) == 0) {
-                    if (ulVal > 0) {
-                        ulAmt = ulVal;
-                        if (ulAmt >= ulDelta)
-                            ulAmt = ulDelta;
-                        *pulDur -= ulAmt;
-                        MGT_PC_fn_vBlendPointDisplacementByRatio(p_stMod, sPt, p_cObjBits,
-                                                                 *pulDur, (int)ulDelta, p_stPosA, p_stOut);
+                if ((1 << iBit) & p_stMod->d_cFieldBitsInfluencedPoints[iByte]) {
+                    if (ulVal < hTarget->ulDuration || ucFlag != 0) {
+                        *pulDur = ulVal + ulDelta;
+                        if (ulVal + ulDelta > hTarget->ulDuration)
+                            *pulDur = hTarget->ulDuration;
+                        MGT_PC_fn_vAccumulatePointDisplacement(p_stMod, sPt, p_cObjBits,
+                                                               *pulDur, p_stPosA,
+                                                               p_stOut, p_stOffset,
+                                                               xNear, xStrength, xFalloff, xScale);
                         ucRet = 1;
-                        if (*pulDur == 0) {
-                            ucRemoved = 1;
-                            p_stMod->d_cFieldBitsModifiedPoints[iByte] &= ~(1 << iBit);
-                        }
                     }
-                } else if (ulVal < hTarget->ulDuration || ucFlag != 0) {
-                    *pulDur = ulVal + ulDelta;
-                    if (hTarget->ulDuration < ulVal + ulDelta)
-                        *pulDur = hTarget->ulDuration;
-                    MGT_PC_fn_vAccumulatePointDisplacement(p_stMod, sPt, p_cObjBits,
-                                                           (unsigned int)*pulDur, (float *)p_stPosA,
-                                                           (float *)p_stOut, pxOffset,
-                                                           xNear, xStrength, xFalloff, xScale);
+                } else if (ulVal > 0) {
+                    ulAmt = ulVal;
+                    if (ulAmt >= ulDelta)
+                        ulAmt = ulDelta;
+                    *pulDur -= ulAmt;
+                    MGT_PC_fn_vBlendPointDisplacementByRatio(p_stMod, sPt, p_cObjBits,
+                                                             *pulDur, ulDelta, p_stPosA, p_stOut);
                     ucRet = 1;
+                    if (*pulDur == 0) {
+                        ucRemoved = 1;
+                        p_stMod->d_cFieldBitsModifiedPoints[iByte] &= ~(1 << iBit);
+                    }
                 }
             }
             p_stPosA++;
@@ -810,124 +792,112 @@ unsigned char __cdecl MGT_fn_bMorphMagnetModif(MGT_tdstMagnetModification *p_stM
 /* 0x00441B10 */
 void __cdecl MGT_PC_fn_vAccumulatePointDisplacement(MGT_tdstMagnetModification *p_stUnused, short sPointIdx,
                                                    char *p_cBitmap, unsigned int uCount,
-                                                   float *p_xPosA, float *p_xOut, float *p_xPosB,
-                                                   float xNearDist, float xFarDist,
-                                                   float xFalloff, float xScale)
+                                                   MTH3D_tdstVector *p_stPosA, MTH3D_tdstVector *p_stOut,
+                                                   MTH3D_tdstVector *p_stPosB,
+                                                   MTH_tdxReal xNearDist, MTH_tdxReal xFarDist,
+                                                   MTH_tdxReal xFalloff, MTH_tdxReal xScale)
 {
-    float         fDist, fInvDist, fAmount;
-    float         aDiff[3];
-    float         fDirX, fDirY, fDirZ;
-    float         aAmount[3];
-    float         aTmp[3];
-    unsigned char *pucByte;
-    unsigned char  ucBit;
+    MTH_tdxReal      xDist, xAmount;
+    MTH3D_tdstVector stDiff, stDir, stAmount;
+    char            *p_cByte;
+    int              iBit;
 
-    fAmount = (float)uCount * xScale;
-    MTH3D_M_vSubVector((MTH3D_tdstVector *)aDiff, (MTH3D_tdstVector *)p_xPosB, (MTH3D_tdstVector *)p_xPosA);
-
-    fDist = MTH_M_xSqrt(aDiff[0] * aDiff[0] + aDiff[1] * aDiff[1] + aDiff[2] * aDiff[2]);
-    fInvDist = 1.0f / fDist;
-    if (xNearDist <= fDist) {
-        fAmount = (1.0f - (fDist - xNearDist) * xFalloff) * xFarDist * fAmount;
-    } else if (xFarDist <= fDist) {
-        fAmount = fAmount * xFarDist;
-    } else {
-        fAmount = fAmount * fDist;
+    xAmount = MTH_M_xMul(MTH_M_xLongToReal(uCount), xScale);
+    MTH3D_M_vSubVector(&stDiff, p_stPosB, p_stPosA);
+    xDist = MTH3D_M_xNormVector(&stDiff);
+    MTH3D_M_vMulScalarVector(&stDir, MTH_M_xInv(xDist), &stDiff);
+    if (MTH_M_bLess(xDist, xNearDist))
+    {
+        if (MTH_M_bLess(xDist, xFarDist))
+            xAmount = MTH_M_xMul(xAmount, xDist);
+        else
+            xAmount = MTH_M_xMul(xAmount, xFarDist);
     }
+    else
+        xAmount = MTH_M_xMul(MTH_M_xMul(MTH_M_xSub(MTH_C_ONE, MTH_M_xMul(MTH_M_xSub(xDist, xNearDist), xFalloff)), xFarDist), xAmount);
+    MTH3D_M_vMulScalarVector(&stAmount, xAmount, &stDir);
 
-    fDirX = fInvDist * aDiff[0];
-    fDirY = fInvDist * aDiff[1];
-    fDirZ = fInvDist * aDiff[2];
-    aAmount[0] = fDirX * fAmount;
-    aAmount[1] = fDirY * fAmount;
-    aAmount[2] = fDirZ * fAmount;
+    iBit = sPointIdx & 7;
+    p_cByte = p_cBitmap + (sPointIdx >> 3);
+    if (*p_cByte & (1 << iBit))
+    {
+        MTH3D_tdstVector stTmp;
 
-    ucBit = (unsigned char)(sPointIdx & 7);
-    pucByte = (unsigned char *)(((int)sPointIdx >> 3) + p_cBitmap);
-    if (((int)(char)*pucByte & (1 << ucBit)) != 0) {
-        MTH3D_M_vAddVector((MTH3D_tdstVector *)aTmp, (MTH3D_tdstVector *)p_xPosA, (MTH3D_tdstVector *)aAmount);
-        MTH3D_M_vAddVector((MTH3D_tdstVector *)p_xOut, (MTH3D_tdstVector *)p_xOut, (MTH3D_tdstVector *)aTmp);
-        p_xOut[0] = p_xOut[0] * 0.5f;
-        p_xOut[1] = p_xOut[1] * 0.5f;
-        p_xOut[2] = p_xOut[2] * 0.5f;
+        MTH3D_M_vAddVector(&stTmp, p_stPosA, &stAmount);
+        MTH3D_M_vAddVector(p_stOut, p_stOut, &stTmp);
+        MTH3D_M_vMulScalarVector(p_stOut, MTH_C_Inv2, p_stOut);
         return;
     }
-    MTH3D_M_vAddVector((MTH3D_tdstVector *)p_xOut, (MTH3D_tdstVector *)p_xPosA, (MTH3D_tdstVector *)aAmount);
-    *pucByte = (unsigned char)(*pucByte | (1 << ucBit));
+    MTH3D_M_vAddVector(p_stOut, p_stPosA, &stAmount);
+    *p_cByte |= 1 << iBit;
 }
 
 /* 0x00441CD0 */
 void __cdecl MGT_PC_fn_vBlendPointDisplacementByRatio(MGT_tdstMagnetModification *p_stUnused, short sPointIdx,
-                                                     char *p_cBitmap, unsigned int uCount,
-                                                     int iCount2, MTH3D_tdstVector *p_stPosA,
+                                                     char *p_cBitmap, unsigned long ulCount,
+                                                     unsigned long ulDelta, MTH3D_tdstVector *p_stPosA,
                                                      MTH3D_tdstVector *p_stOut)
 {
-
     MTH3D_tdstVector stDiff, stDelta, stTmp;
-    MTH_tdxReal    xRatio;
-    unsigned char *pucByte;
-    int            iBit;
+    MTH_tdxReal      xRatio;
+    char            *p_cByte;
+    int              iBit;
 
     MTH3D_M_vSubVector(&stDiff, p_stOut, p_stPosA);
-    xRatio = (MTH_tdxReal)uCount / (MTH_tdxReal)(iCount2 + uCount);
-    iBit = sPointIdx & 7;
-    pucByte = (unsigned char *)(((int)sPointIdx >> 3) + p_cBitmap);
+    xRatio = MTH_M_xDiv((MTH_tdxReal)ulCount, (MTH_tdxReal)(ulDelta + ulCount));
     MTH3D_M_vMulScalarVector(&stDelta, xRatio, &stDiff);
-    if (((int)(char)*pucByte & (1 << iBit)) != 0) {
+    iBit = sPointIdx & 7;
+    p_cByte = (sPointIdx >> 3) + p_cBitmap;
+    if (*p_cByte & (1 << iBit))
+    {
         MTH3D_M_vAddVector(&stTmp, p_stPosA, &stDelta);
         MTH3D_M_vAddVector(p_stOut, p_stOut, &stTmp);
-        MTH3D_M_vMulScalarVector(p_stOut, 0.5f, p_stOut);
+        MTH3D_M_vMulScalarVector(p_stOut, MTH_C_Inv2, p_stOut);
         return;
     }
     MTH3D_M_vAddVector(p_stOut, p_stPosA, &stDelta);
-    *pucByte = (unsigned char)(*pucByte | (1 << iBit));
+    *p_cByte |= 1 << iBit;
 }
 
 /* 0x00441E20 */
-short __cdecl MGT_PC_fn_sAllocModifiedObject(void *p_stGeo)
+short __cdecl MGT_PC_fn_sAllocModifiedObject(GEO_tdstGeometricObject *p_stGeo)
 {
-    MGT_tdstModifiedObject *pObj;
-    GEO_tdstGeometricObject *pbGeo;
-    short                   sCount;
-    short                   sIdx;
+    MGT_tdstModifiedObject  *p_stObj;
     MGT_tdstModifiedObject **pp_stSlot;
+    short                    sIdx;
 
-#define MGT_PC_M_xNbPointsOfGeo(pbGeo) ((pbGeo)->xNbPoints)
-    pbGeo = (GEO_tdstGeometricObject *)p_stGeo;
-    pObj = (MGT_tdstModifiedObject *)TMP_fnp_vMalloc(sizeof(MGT_tdstModifiedObject));
-    pObj->p_stMorphedObject = (struct GEO_tdstGeometricObject_ *)p_stGeo;
-    pObj->aDEF_hMagnet[0] = (MGT_tdstMagnetModification *)0;
-    pObj->aDEF_hMagnet[1] = (MGT_tdstMagnetModification *)0;
-    pObj->aDEF_hMagnet[2] = (MGT_tdstMagnetModification *)0;
-    pObj->aDEF_hMagnet[3] = (MGT_tdstMagnetModification *)0;
-    pObj->aDEF_hMagnet[4] = (MGT_tdstMagnetModification *)0;
+    p_stObj = (MGT_tdstModifiedObject *)TMP_fnp_vMalloc(sizeof(MGT_tdstModifiedObject));
+    p_stObj->p_stMorphedObject = p_stGeo;
+    p_stObj->aDEF_hMagnet[0] = NULL;
+    p_stObj->aDEF_hMagnet[1] = NULL;
+    p_stObj->aDEF_hMagnet[2] = NULL;
+    p_stObj->aDEF_hMagnet[3] = NULL;
+    p_stObj->aDEF_hMagnet[4] = NULL;
 
-    pObj->d_cFieldBitsAlreadyInfluencedPoints = (char *)TMP_fnp_vMalloc(
-        (unsigned int)((int)MGT_PC_M_xNbPointsOfGeo(pbGeo) >> 3) +
-        (unsigned int)(((unsigned short)MGT_PC_M_xNbPointsOfGeo(pbGeo) & 7) != 0));
-    MGT_PC_fn_vClearModifiedObjectBitmap(pObj);
+    p_stObj->d_cFieldBitsAlreadyInfluencedPoints =
+        (char *)TMP_fnp_vMalloc((p_stGeo->xNbPoints >> 3) + ((p_stGeo->xNbPoints & 7) != 0));
+    MGT_PC_fn_vClearModifiedObjectBitmap(p_stObj);
 
-    pObj->d_stOriginalPosition = (struct MTH3D_tdstVector_ *)TMP_fnp_vMalloc(
-        MGT_PC_M_xNbPointsOfGeo(pbGeo) * 0x0C);
-    memcpy(pObj->d_stOriginalPosition, pbGeo->d_stListOfPoints, MGT_PC_M_xNbPointsOfGeo(pbGeo) * 0x0C);
-#undef MGT_PC_M_xNbPointsOfGeo
+    p_stObj->d_stOriginalPosition = (MTH3D_tdstVector *)TMP_fnp_vMalloc(p_stGeo->xNbPoints * sizeof(MTH3D_tdstVector));
+    memcpy(p_stObj->d_stOriginalPosition, p_stGeo->d_stListOfPoints, p_stGeo->xNbPoints * sizeof(MTH3D_tdstVector));
 
-    pObj->p_stOctree = (struct COL_tdstOctree_ *)pbGeo->p_stOctree;
-    pbGeo->p_stOctree = NULL;
-    pObj->h_SuperObject = (struct HIE_tdstSuperObject_ *)0;
+    p_stObj->p_stOctree = p_stGeo->p_stOctree;
+    p_stGeo->p_stOctree = NULL;
+    p_stObj->h_SuperObject = NULL;
 
-    sCount = g_lNbPendingMagnets;
     pp_stSlot = g_aModifiedObjects;
-    for (sIdx = 0; sIdx < sCount; sIdx++, pp_stSlot++) {
-        if (*pp_stSlot == (MGT_tdstModifiedObject *)0) {
-            *pp_stSlot = pObj;
+    for (sIdx = 0; sIdx < g_lNbPendingMagnets; sIdx++, pp_stSlot++)
+    {
+        if (*pp_stSlot == NULL)
+        {
+            *pp_stSlot = p_stObj;
             return sIdx;
         }
     }
-    if (sCount < 0x14) {
-        sCount++;
-        *pp_stSlot = pObj;
-        g_lNbPendingMagnets = sCount;
+    if (g_lNbPendingMagnets < MGT_MAX_NUMBEROF_MODIFIEDOBJECTS)
+    {
+        *pp_stSlot = p_stObj;
+        g_lNbPendingMagnets++;
         return sIdx;
     }
     return -1;

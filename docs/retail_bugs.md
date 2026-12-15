@@ -5,7 +5,7 @@ the original binary that this decompilation keeps so the build stays byte-identi
 belong after the match (a source port fixes them in its own tree). Source of each row: a
 comment `RETAIL BUG: ...` at the given file:line.
 
-22 entries.
+23 entries.
 
 module | function | retail address | file:line | note
 ---|---|---|---|---
@@ -28,6 +28,7 @@ Rayman2.exe | IPT_fn_bAButtonPadJustPressed | 0x0042E690 | Rayman2/src/IPT/IPT_M
 Rayman2.exe | ISI_fn_hCreateISILOD | 0x00430E30 | Rayman2/src/ISI/ISI_Func.c:87 | RETAIL BUG: left unset when the LOD has no vertex (retail returns the dead argument slot)
 Rayman2.exe | ISI_hComputeBlendRLI | 0x004315F0 | Rayman2/src/ISI/ISI_Func.c:220 | RETAIL BUG: left unset when the LOD has no vertex (retail returns the dead argument slot)
 Rayman2.exe | MEC_fn_vCollideBaseMechanic | 0x00437E60 | Rayman2/src/MEC/MECBhv.c:336 | RETAIL BUG: it is never nulled, so a null move leaves it unset.
-Rayman2.exe | MGT_fn_vDeleteObjectFromMagnetList | 0x00440C00 | Rayman2/src/MGT/MGT.c:236 | RETAIL BUG: the count only drops while it stays non-zero, so the last magnet never empties the list
-Rayman2.exe | MGT_fn_bMorphMagnetModif | 0x004417A0 | Rayman2/src/MGT/MGT.c:901 | RETAIL BUG, kept (R86, fix after the exe matches): ucRet and ucRemoved are uninitialised on the inactive path. VC5 gives ucRet the dead argument slot ([ebp+0x0B], argument byte 3) because the asm zero test (MTH_M_bDifferentZeroAsm) forces an EBP frame; xFar shares that slot too. The decompiler types the duration/bitmap words as float; the disassembly shows integer compares and subtracts, so the...
-Rayman2.exe | MGT_fn_bMorphMagnetModif | 0x004417A0 | Rayman2/src/MGT/MGT.c:928 | ucRet / ucRemoved are uninitialised on the inactive path: retail bug, kept (R86; VC5 puts ucRet in the dead argument slot, hence the "argument byte 3" return of the banner).
+Rayman2.exe | MGT_fn_vDeleteObjectFromMagnetList | 0x00440C00 | Rayman2/src/MGT/MGT.c:237 | RETAIL BUG: the count only drops while it stays non-zero, so the last magnet never empties the list
+Rayman2.exe | MGT_fn_vRecurUpdateBoundingVolumeInHierarchy | 0x00441450 | Rayman2/src/MGT/MGT.c:722 | RETAIL BUG: the sphere centre/radius are computed into locals and never stored back.
+Rayman2.exe | MGT_fn_bMorphMagnetModif | 0x004417A0 | Rayman2/src/MGT/MGT.c:873 | RETAIL BUG, kept (R86, fix after the exe matches): ucRet and ucRemoved are uninitialised on the inactive path. VC5 gives ucRet the dead argument slot ([ebp+0x0B], argument byte 3) because the asm zero test (MTH_M_bDifferentZeroAsm) forces an EBP frame; xFar shares that slot too. The decompiler types the duration/bitmap words as float; the disassembly shows integer compares and subtracts, so the...
+Rayman2.exe | MGT_fn_bMorphMagnetModif | 0x004417A0 | Rayman2/src/MGT/MGT.c:900 | ucRet / ucRemoved are uninitialised on the inactive path: retail bug, kept (R86; VC5 puts ucRet in the dead argument slot, hence the "argument byte 3" return of the banner).

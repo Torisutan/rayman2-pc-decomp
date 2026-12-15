@@ -40,8 +40,6 @@ CRITICAL_SECTION g_csMmg;   /* 0x50B0C0 */
 
 #define MMG_g_ucErrorContext  g_ucMmgModuleId   /* 0x004A11C4 */
 
-#define MMG_g_pHeapRouteTable (g_p_d_stCurrentModeInfo)
-
 /* 0x004a3fd4 */
 typedef struct MMG_tdstPoolMeta {
     uintptr_t ulConfig;
@@ -60,8 +58,6 @@ typedef struct MMG_tdstPoolMeta {
 #include "MMG/PrivMmg.h"
 
 #define Mmg_g_ucModuleId g_ucMmgModuleId
-
-#define g_d_stCurrentModeInfo ((tdstCurrentModeInfo *)g_p_d_stCurrentModeInfo)  /* 0x50b1e8 */
 
 #include <string.h>
 
@@ -372,7 +368,7 @@ void *__cdecl fn_p_vDynRealloc(void *p_vMemBlock, unsigned long ulSize, unsigned
 /* 0x00442850 */
 void *__cdecl fn_p_vStaAlloc (unsigned long ulSize, unsigned char ucChannel){
 
-        tdstBlockInfoPriv * p_stMyBlockInfo = (tdstBlockInfoPriv *) ((tdstCurrentModeInfo *) g_p_d_stCurrentModeInfo)[ucChannel].p_vTdstBlockInfoOrTdstDynInfo;
+        tdstBlockInfoPriv * p_stMyBlockInfo = (tdstBlockInfoPriv *) g_d_stCurrentModeInfo[ucChannel].p_vTdstBlockInfoOrTdstDynInfo;
 
         if (ulSize == 0){
                 return NULL;
@@ -511,7 +507,7 @@ void *__cdecl fn_p_vStaAlloc (unsigned long ulSize, unsigned char ucChannel){
 
 /* 0x00442A70 */
 void __cdecl fn_vStaFree (void *p_vMemBlock, unsigned char ucChannel){
-        tdstBlockInfoPriv * p_stMyBlockInfo = (tdstBlockInfoPriv *) ((tdstCurrentModeInfo *) g_p_d_stCurrentModeInfo)[ucChannel].p_vTdstBlockInfoOrTdstDynInfo;
+        tdstBlockInfoPriv * p_stMyBlockInfo = (tdstBlockInfoPriv *) g_d_stCurrentModeInfo[ucChannel].p_vTdstBlockInfoOrTdstDynInfo;
         unitAlloc * p_uaNextFree;
         unitAlloc * p_uaSizeMalloc;
         unitAlloc *p_uaAfterFreeSpace;
@@ -1054,11 +1050,10 @@ void __cdecl Mmg_fn_v_SetModeAlloc(uint8_t ucModuleId,
                               uint8_t ucNewMode,
                               unsigned char ucChannel)
 {
-    (((tdstCurrentModeInfo *)g_p_d_stCurrentModeInfo)[ucChannel]).ucMode = ucNewMode;
-    (((tdstCurrentModeInfo *)g_p_d_stCurrentModeInfo)[ucChannel]).ucModuleId = ucModuleId;
-    if (ucNewMode != 0xff) {
-        (((tdstCurrentModeInfo *)g_p_d_stCurrentModeInfo)[ucChannel]).p_vTdstBlockInfoOrTdstDynInfo =
-            (void *)(g_a_p_stMmgModuleBlocksInfo[ucModuleId] + ucNewMode);
+    (g_d_stCurrentModeInfo[ucChannel]).ucMode = (ucNewMode);
+    (g_d_stCurrentModeInfo[ucChannel]).ucModuleId = ucModuleId;
+    if ((ucNewMode) != E_ucDynamic){
+        (g_d_stCurrentModeInfo[ucChannel]).p_vTdstBlockInfoOrTdstDynInfo = (void *) (g_a_p_stMmgModuleBlocksInfo[ucModuleId]+ucNewMode);
     }
 }
 
@@ -1067,8 +1062,7 @@ void __cdecl Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel)
 {
     unsigned char ucI;
 
-    g_p_d_stCurrentModeInfo =
-        (uint8_t *)CPA_MALLOC((unsigned long)ucMaxNbChannel * 8);
+    g_d_stCurrentModeInfo = (struct tdstCurrentModeInfo_ *) CPA_MALLOC (ucMaxNbChannel * sizeof (struct tdstCurrentModeInfo_));
 
     g_stGeneralChannelInfo.d_stTabChannelInfo =
         (struct tdstChannelInfo_ *)CPA_MALLOC(ucMaxNbChannel * sizeof (struct tdstChannelInfo_ ));
@@ -1094,8 +1088,8 @@ void __cdecl Mmg_fn_vStopMmgModule(void)
 
     Mmg_MDeleteCriticalSection();
 
-    CPA_FREE(g_p_d_stCurrentModeInfo);
-    g_p_d_stCurrentModeInfo = NULL;
+    CPA_FREE(g_d_stCurrentModeInfo);
+    g_d_stCurrentModeInfo = NULL;
 
     CPA_FREE(g_stGeneralChannelInfo.d_stTabChannelInfo);
     g_stGeneralChannelInfo.d_stTabChannelInfo = NULL;
