@@ -84,6 +84,8 @@ void SHW_fn_vInitShadow(GLD_tdhDevice _hGLDDevice)
 
 #define SCT_PC_ABS_F(x)        MTH_M_xAbs(x)
 
+#define SHW_C_xMinZValueForShadowedFace  MTH_M_xConstFloatToReal(0.5f)
+
 extern unsigned long  AI_g_ulSpoMask;
 extern float          SCT_PC_g_xMirrorHeightOffset;   /* 0x005040D4 */
 
@@ -200,7 +202,7 @@ void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
     if (M_GetMSHandle(p_ucSO, 3dData)->p_stShadowMaterial != 0
         && (p_ucSO->ulFlags & 0x20UL) == 0
         && (M_GetMSHandle(p_ucSO, StandardGame)->ucMiscFlags & 4) != 0
-        && ((((ulCustomBits = fn_ulStandardGameGetCustomBitsSO(hHandleOfCharacter)) & 0x200000UL) == 0)
+        && ((((ulCustomBits = fn_ulStandardGameGetCustomBitsSO(hHandleOfCharacter)) & GAM_C_CustBitUsesTransparencyZone) == 0)
             || GEO_xGetZFarTransparencyLevel() != 0.0f)
         && M_GetMSHandle(p_ucSO, 3dData)->xShadowQuality != 0
         && g_xIndexOfShadow < SHW_C_xNbMaxOfShadows)
@@ -227,13 +229,13 @@ void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
             {
                 p_ucCand = SECT_GetCharacterInList(hCharacterList);
                 if (p_ucCand != p_ucSO
-                    && (fn_ulStandardGameGetCustomBitsSO(p_ucCand) & 0x200UL) != 0
+                    && (fn_ulStandardGameGetCustomBitsSO(p_ucCand) & GAM_C_CustBitShadowOnMe) != 0
                     && fn_bf1StandardGameGetIsActive(M_GetMSHandle(p_ucCand, StandardGame))
                     && HIE_bIntersectSegmentWithFirstSuperObject(&stOrigin, &stEnd,
                            p_ucCand, &stHit, &stNormal,
                            &hHitSO) != 0)
                 {
-                    bHit = bHit || (stNormal.xZ > 0.5f);
+                    bHit |= MTH_M_bGreater(stNormal.xZ, SHW_C_xMinZValueForShadowedFace);
                 }
             }
 
@@ -242,7 +244,7 @@ void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
                     p_ucSectorSO, &stHit, &stNormal,
                     &hHitSO) != 0)
             {
-                bHit = bHit || (stNormal.xZ > 0.5f);
+                bHit |= MTH_M_bGreater(stNormal.xZ, SHW_C_xMinZValueForShadowedFace);
             }
             AI_g_ulSpoMask = 0;
 
@@ -261,13 +263,13 @@ void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
                     SECT_M_ForEachCharListInSector(hSector, hCharacterList, j)
                     {
                         p_ucCand = SECT_GetCharacterInList(hCharacterList);
-                        if ((fn_ulStandardGameGetCustomBitsSO(p_ucCand) & 0x200UL) != 0
+                        if ((fn_ulStandardGameGetCustomBitsSO(p_ucCand) & GAM_C_CustBitShadowOnMe) != 0
                             && fn_bf1StandardGameGetIsActive(M_GetMSHandle(p_ucCand, StandardGame))
                             && HIE_bIntersectSegmentWithFirstSuperObject(&stOrigin, &stEnd,
                                    p_ucCand, &stHit, &stNormal,
                                    &hHitSO) != 0)
                         {
-                            bHit = bHit || (stNormal.xZ > 0.5f);
+                            bHit |= MTH_M_bGreater(stNormal.xZ, SHW_C_xMinZValueForShadowedFace);
                         }
                     }
                 }
@@ -280,13 +282,13 @@ void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
                         SECT_GetSectorInCollisionList(hCollisionElement), &stHit, &stNormal,
                         &hHitSO) != 0)
                 {
-                    bHit = bHit || (stNormal.xZ > 0.5f);
+                    bHit |= MTH_M_bGreater(stNormal.xZ, SHW_C_xMinZValueForShadowedFace);
                 }
             }
         }
         else {
 
-            if ((fn_ulStandardGameGetCustomBitsSO(p_ucFather) & 0x200UL) != 0
+            if ((fn_ulStandardGameGetCustomBitsSO(p_ucFather) & GAM_C_CustBitShadowOnMe) != 0
                 && (M_GetMSHandle(p_ucFather, StandardGame)->ucMiscFlags & 4) != 0
                 && HIE_bIntersectSegmentWithFirstSuperObject(&stOrigin, &stEnd,
                        p_ucFather, &stHit, &stNormal,
@@ -301,7 +303,7 @@ void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
             }
         }
 
-        if (bHit && 0.5f < stNormal.xZ) {
+        if (bHit && MTH_M_bGreater(stNormal.xZ, SHW_C_xMinZValueForShadowedFace)) {
             xInvZ = 1.0f / stNormal.xZ;
             POS_fn_vGetRotationMatrix(p_stMatrix, &stBoxMin, &stVertex, &stVertex);
             if (SCT_PC_ABS_F(stBoxMin.xX) < 0.1f && SCT_PC_ABS_F(stBoxMin.xY) < 0.1f) {

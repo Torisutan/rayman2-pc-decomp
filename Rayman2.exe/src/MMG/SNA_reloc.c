@@ -268,24 +268,20 @@ void __cdecl SNA_PC_vRawReadGptFile(void *_p_vBuffer, unsigned long _dwBytes)
 unsigned long __cdecl SNA_PC_ulReadAndRelocateLong(void)
 {
     unsigned long ulValue;
-    unsigned long ulResult;
-    unsigned long ulModule;
-    unsigned long ulId;
-    int           iIdx;
+    unsigned char ucModule;
+    unsigned char ucBlock;
 
     SNA_PC_vRawReadGptFile(&ulValue, 4);
-    ulResult = ulValue;
     if (SNA_g_pRelocCursor < SNA_g_pRelocCursorEnd
             && ulValue == SNA_g_pRelocCursor->ulValue) {
-        ulModule = (unsigned long)SNA_g_pRelocCursor->ucModule;
-        ulId     = (unsigned long)SNA_g_pRelocCursor->ucBlock;
-        iIdx     = (int)ulId + (int)ulModule * 10;
-        if (SNA_PC_g_a_ucRelocFlag[iIdx] != 0) {
-            ulResult = ulResult + (unsigned long)SNA_PC_g_a_lRelocDelta[iIdx];
+        ucModule = SNA_g_pRelocCursor->ucModule;
+        ucBlock  = SNA_g_pRelocCursor->ucBlock;
+        if (SNA_PC_g_a_ucRelocFlag[ucBlock + ucModule * 10] != 0) {
+            ulValue += SNA_PC_g_a_lRelocDelta[ucBlock + ucModule * 10];
         }
-        SNA_g_pRelocCursor = SNA_g_pRelocCursor + 1;
+        SNA_g_pRelocCursor++;
     }
-    return ulResult;
+    return ulValue;
 }
 
 /* 0x0044D040 */
@@ -293,17 +289,15 @@ void __cdecl SNA_PC_vRelocateGptSlot(unsigned long *_p_ulSlot)
 {
     unsigned char ucModule;
     unsigned char ucBlock;
-    int           iIdx;
 
     if (SNA_g_pRelocCursor < SNA_g_pRelocCursorEnd
             && *_p_ulSlot == SNA_g_pRelocCursor->ulValue) {
         ucModule = SNA_g_pRelocCursor->ucModule;
         ucBlock  = SNA_g_pRelocCursor->ucBlock;
-        iIdx     = (int)((unsigned long)ucBlock + (unsigned long)ucModule * 10);
-        if (SNA_PC_g_a_ucRelocFlag[iIdx] != 0) {
-            *_p_ulSlot = *_p_ulSlot + (unsigned long)SNA_PC_g_a_lRelocDelta[iIdx];
+        if (SNA_PC_g_a_ucRelocFlag[ucBlock + ucModule * 10] != 0) {
+            *_p_ulSlot += SNA_PC_g_a_lRelocDelta[ucBlock + ucModule * 10];
         }
-        SNA_g_pRelocCursor = SNA_g_pRelocCursor + 1;
+        SNA_g_pRelocCursor++;
     }
 }
 
@@ -311,39 +305,23 @@ void __cdecl SNA_PC_vRelocateGptSlot(unsigned long *_p_ulSlot)
 void __cdecl SNA_PC_vReadAndRelocateBlock(int *_p_iBuffer, unsigned int _uiBytes)
 {
     int          *piEnd;
-    int           iIdx;
-    SNA_PC_tdstRelocSlot *p_stCursor;
-    unsigned int  uiModule;
-    int          *piId;
-    SNA_PC_tdstRelocSlot *p_stScan;
-    int          *piWalk;
-    unsigned int  uiRem;
+    unsigned char ucModule;
+    unsigned char ucBlock;
 
     SNA_PC_vRawReadGptFile(_p_iBuffer, _uiBytes);
-    uiRem = _uiBytes & 3;
-    if (uiRem != 0) {
-        SNA_PC_vRawReadGptFile(&_uiBytes, 4 - uiRem);
-    }
-    piEnd    = (int *)((int)_p_iBuffer + (_uiBytes & 0xfffffffc));
-    p_stScan   = SNA_g_pRelocCursor;
-    p_stCursor = SNA_g_pRelocCursor;
-    for (piWalk = _p_iBuffer; piWalk < piEnd; piWalk = piWalk + 1) {
-        SNA_g_pRelocCursor = p_stCursor;
-        if (p_stScan < SNA_g_pRelocCursorEnd && (unsigned long)*piWalk == p_stScan->ulValue) {
-            uiModule = (unsigned int)p_stScan->ucModule;
-            piId     = (int *)(unsigned int)p_stScan->ucBlock;
-            iIdx     = (int)piId + uiModule * 10;
-            SNA_g_pRelocCursor = p_stScan;
-            if (SNA_PC_g_a_ucRelocFlag[iIdx] != 0) {
-                SNA_g_pRelocCursor = p_stCursor;
-                *piWalk = SNA_PC_g_a_lRelocDelta[iIdx] + *piWalk;
-            }
-            p_stScan = SNA_g_pRelocCursor + 1;
-            SNA_g_pRelocCursor = p_stScan;
+    if ((_uiBytes & 3) != 0)
+        SNA_PC_vRawReadGptFile(&_uiBytes, 4 - (_uiBytes & 3));
+    piEnd = _p_iBuffer + (_uiBytes >> 2);
+    for (; _p_iBuffer < piEnd; _p_iBuffer++) {
+        if (SNA_g_pRelocCursor < SNA_g_pRelocCursorEnd
+                && (unsigned long)*_p_iBuffer == SNA_g_pRelocCursor->ulValue) {
+            ucModule = SNA_g_pRelocCursor->ucModule;
+            ucBlock  = SNA_g_pRelocCursor->ucBlock;
+            if (SNA_PC_g_a_ucRelocFlag[ucBlock + ucModule * 10] != 0)
+                *_p_iBuffer += SNA_PC_g_a_lRelocDelta[ucBlock + ucModule * 10];
+            SNA_g_pRelocCursor++;
         }
-        p_stCursor = SNA_g_pRelocCursor;
     }
-    SNA_g_pRelocCursor = p_stCursor;
 }
 
 /* 0x0044D160 */
@@ -351,9 +329,9 @@ void __cdecl SNA_PC_vReadAndRelocateArray(int *_p_iBuffer, int _iCount,
                                           unsigned int _uiElemSize)
 {
     if (_uiElemSize != 0) {
-        for (; _iCount != 0; _iCount = _iCount - 1) {
+        while (_iCount--) {
             SNA_PC_vReadAndRelocateBlock(_p_iBuffer, _uiElemSize);
-            _p_iBuffer = (int *)((int)_p_iBuffer + _uiElemSize);
+            _p_iBuffer = (int *)((char *)_p_iBuffer + _uiElemSize);
         }
     }
 }
@@ -364,15 +342,14 @@ void __cdecl SNA_PC_vReadRawArray(void *_p_vBuffer, int _iCount,
 {
     unsigned int  uiTotal = _uiElemSize * (unsigned int)_iCount;
     if (uiTotal != 0) {
-        unsigned long ulPadScratch;
-        DWORD         dwPad        = 0;
-        ((unsigned short *)&ulPadScratch)[0] = 0;
-        ((unsigned char *)&ulPadScratch)[2]  = 0;
-        if ((uiTotal & 3) != 0) {
-            dwPad = 4 - (uiTotal & 3);
-        }
+        unsigned char a_ucPad[3];
+        DWORD         dwPad;
+        memset(a_ucPad, 0, 3);
+        dwPad = uiTotal & 3;
+        if (dwPad != 0)
+            dwPad = 4 - dwPad;
         SNA_PC_vRawReadGptFile(_p_vBuffer, uiTotal);
-        SNA_PC_vRawReadGptFile(&ulPadScratch, dwPad);
+        SNA_PC_vRawReadGptFile(a_ucPad, dwPad);
     }
 }
 
@@ -420,10 +397,8 @@ void __cdecl SNA_PC_vReadAndRelocateSnd(char *_szPath)
             || fread(&p_iPtr, 4, 1, SNA_g_pSndFile) == 0)
             break;
         iEvent = SNA_p_pGetBinEvent(ulId);
-        p_iPtr = (int *)((int)p_iPtr
-                 + SNA_PC_g_a_lRelocDelta[(unsigned int)p_stSlot->ucBlock
-                                     + (unsigned int)p_stSlot->ucModule * 10]);
-        p_stSlot = p_stSlot + 1;
+        p_iPtr = (int *)((char *)p_iPtr + SNA_PC_g_a_lRelocDelta[p_stSlot->ucBlock + p_stSlot->ucModule * 10]);
+        p_stSlot++;
         *p_iPtr = iEvent;
     }
     fclose(SNA_g_pSndFile);
@@ -475,18 +450,12 @@ unsigned long __cdecl SNA_PC_bIsBlockInLoadList(unsigned char _ucModuleId,
         p_stEnd   = SNA_C_pLoadList1;
     }
 
-    for (; p_stBegin < p_stEnd && _ucModuleId > *p_stBegin->p_ucModuleId; p_stBegin++) {
-    }
-    if (p_stBegin < p_stEnd) {
-        do {
-            if (_ucModuleId != *p_stBegin->p_ucModuleId) {
-                return 0;
-            }
-            if (_cBlockId == (char)p_stBegin->lBlockId) {
-                return 1;
-            }
-            p_stBegin++;
-        } while (p_stBegin < p_stEnd);
+    while (p_stBegin < p_stEnd && _ucModuleId > *p_stBegin->p_ucModuleId)
+        p_stBegin++;
+    while (p_stBegin < p_stEnd && _ucModuleId == *p_stBegin->p_ucModuleId) {
+        if (_cBlockId == (char)p_stBegin->lBlockId)
+            return 1;
+        p_stBegin++;
     }
     return 0;
 }
@@ -512,16 +481,15 @@ int __cdecl SNA_fn_bReadAllMemoryBlocks(char *_szFile)
     unsigned long  ulMainHeader = 0;
     unsigned long  ulRead = 0;
     int            iReadOk;
-    unsigned long  ulModule;
-    unsigned long  ulBlock;
-    unsigned long  ulThirdByte;
+    unsigned char  ucModule;
+    unsigned char  ucBlock;
+    unsigned char  ucThirdByte;
     unsigned long  ulOldBase;
     char          *p_cSavedEndBlock;
 
     char          *p_cSavedFirstFree;
     char          *p_cSavedMaxMem;
     unsigned long  ulSize;
-    int            iIdx;
 
     SNA_PC_vInitLoadLists();
 
@@ -554,21 +522,20 @@ int __cdecl SNA_fn_bReadAllMemoryBlocks(char *_szFile)
     GLI_AddToProgressBar(1);
 
     while (iReadOk != 0) {
-        if (SNA_fn_ulFRead(&ulModule, 1, 1, &stStream) == 0) {
+        if (SNA_fn_ulFRead(&ucModule, 1, 1, &stStream) == 0) {
             break;
         }
-        SNA_fn_ulFRead(&ulBlock, 1, 1, &stStream);
-        SNA_fn_ulFRead(&ulThirdByte, 1, 1, &stStream);
-        Mmg_fn_vGiveInformationBlock(ulModule, ulBlock, &stBlockInfo);
-        SNA_PC_g_a_ucRelocFlag[(ulModule & 0xFF) * 10 + (ulBlock & 0xFF)] = 0;
+        SNA_fn_ulFRead(&ucBlock, 1, 1, &stStream);
+        SNA_fn_ulFRead(&ucThirdByte, 1, 1, &stStream);
+        Mmg_fn_vGiveInformationBlock(ucModule, ucBlock, &stBlockInfo);
+        SNA_PC_g_a_ucRelocFlag[ucModule * 10 + ucBlock] = 0;
         SNA_fn_ulFRead(&ulOldBase, 4, 1, &stStream);
 
-        iIdx = (ulBlock & 0xFF) + (ulModule & 0xFF) * 10;
         if ((unsigned long)stBlockInfo.p_cBeginBlock == ulOldBase) {
-            SNA_PC_g_a_lRelocDelta[iIdx] = 0;
+            SNA_PC_g_a_lRelocDelta[ucBlock + ucModule * 10] = 0;
         } else {
-            SNA_PC_g_a_ucRelocFlag[iIdx] = 1;
-            SNA_PC_g_a_lRelocDelta[iIdx] =
+            SNA_PC_g_a_ucRelocFlag[ucBlock + ucModule * 10] = 1;
+            SNA_PC_g_a_lRelocDelta[ucBlock + ucModule * 10] =
                 (int)stBlockInfo.p_cBeginBlock - (int)ulOldBase;
         }
 
@@ -579,22 +546,21 @@ int __cdecl SNA_fn_bReadAllMemoryBlocks(char *_szFile)
             SNA_fn_ulFRead(&p_cSavedMaxMem, 4, 1, &stStream);
             SNA_fn_ulFRead(&ulSize, 4, 1, &stStream);
 
-            if (SNA_PC_bIsBlockInLoadList((unsigned char)ulModule,
-                                          (char)ulBlock) == 0) {
+            if (SNA_PC_bIsBlockInLoadList(ucModule, ucBlock) == 0) {
                 if (ulSize != 0) {
                     SNA_PC_ulSeek(&stStream, (long)ulSize, 1);
                 }
             } else if (ulSize != 0) {
 
                 stBlockInfo.p_cMaxMem =
-                    p_cSavedMaxMem + SNA_PC_g_a_lRelocDelta[iIdx];
+                    p_cSavedMaxMem + SNA_PC_g_a_lRelocDelta[ucBlock + ucModule * 10];
                 if (p_cSavedFirstFree != (char *)-1) {
                     stBlockInfo.p_cFirstFree =
-                        p_cSavedFirstFree + SNA_PC_g_a_lRelocDelta[iIdx];
+                        p_cSavedFirstFree + SNA_PC_g_a_lRelocDelta[ucBlock + ucModule * 10];
                 }
 
                 SNA_fn_ulFRead(stBlockInfo.p_cBeginBlock, 1, ulSize, &stStream);
-                Mmg_fn_vSaveInformationBlock(ulModule, ulBlock, &stBlockInfo);
+                Mmg_fn_vSaveInformationBlock(ucModule, ucBlock, &stBlockInfo);
                 GLI_AddToProgressBar(1);
 
                 {
@@ -604,8 +570,8 @@ int __cdecl SNA_fn_bReadAllMemoryBlocks(char *_szFile)
                     if (uCount != 0) {
                         SNA_PC_tdstGptRecord *p_stScan = SNA_g_pGptContext->d_stRecord;
                         do {
-                            if (p_stScan->ucModule == (char)ulModule &&
-                                p_stScan->ucBlock == (char)ulBlock) {
+                            if (p_stScan->ucModule == ucModule &&
+                                p_stScan->ucBlock == ucBlock) {
                                 break;
                             }
                             uRec++;
@@ -623,11 +589,11 @@ int __cdecl SNA_fn_bReadAllMemoryBlocks(char *_szFile)
                                 unsigned char  ucTargetModule = p_stSlot->ucModule;
                                 int           *p_iPtr;
 
-                                if (SNA_PC_g_a_ucRelocFlag[iIdx] == 0) {
-                                    p_iPtr = (int *)p_stSlot->ulValue;
-                                } else {
-                                    p_iPtr = (int *)(SNA_PC_g_a_lRelocDelta[iIdx] +
+                                if (SNA_PC_g_a_ucRelocFlag[ucBlock + ucModule * 10] != 0) {
+                                    p_iPtr = (int *)(SNA_PC_g_a_lRelocDelta[ucBlock + ucModule * 10] +
                                                      (int)p_stSlot->ulValue);
+                                } else {
+                                    p_iPtr = (int *)p_stSlot->ulValue;
                                 }
 
                                 if (ucTargetModule == g_ucTMPModuleId) {
@@ -667,8 +633,7 @@ unsigned char __cdecl SNA_fn_bGetHandleToRelocationTable(void *_p_stFile)
     char        a_cTemp[256];
     char       *p_cName;
     char       *p_cDollar;
-    const char *p_cExt;
-    unsigned char ucOk;
+    BOOL        bOk;
 
     if (SNA_g_lProtectionGate != 0) {
         __asm { mov dword ptr [SNA_g_pOpenErrorFrame1], offset L_body }
@@ -693,35 +658,32 @@ L_body:
         }
     }
 
+    /* 0x44DBCC */
     switch (SNA_PC_g_ucNextRelocationTableKind) {
-    case 0:  p_cExt = SNA_C_szExtRtb; break;
-    case 1:  p_cExt = SNA_C_szExtRtp; break;
-    case 2:  p_cExt = SNA_C_szExtRts; break;
-    case 3:  p_cExt = SNA_C_szExtRtt; break;
-    case 4:  p_cExt = SNA_C_szExtRtl; break;
-    default: p_cExt = (const char *)0; break;
-    }
-    if (p_cExt != (const char *)0) {
-        strcat(a_cPath, p_cExt);
+    case 0: strcat(a_cPath, SNA_C_szExtRtb); break;
+    case 1: strcat(a_cPath, SNA_C_szExtRtp); break;
+    case 3: strcat(a_cPath, SNA_C_szExtRtt); break;
+    case 2: strcat(a_cPath, SNA_C_szExtRts); break;
+    case 4: strcat(a_cPath, SNA_C_szExtRtl); break;
     }
 
-    ucOk = SNA_fn_bFOpen(a_cPath, 2, 0, _p_stFile);
-    if (ucOk == 0) {
+    bOk = SNA_fn_bFOpen(a_cPath, 2, 0, _p_stFile);
+    if (bOk == 0) {
         strcpy(a_cTemp, a_cPath);
         sprintf(a_cPath, SNA_C_szFmtCd, (int)g_cCDROM, a_cTemp);
-        ucOk = SNA_fn_bFOpen(a_cPath, 2, 0, _p_stFile);
-        while (ucOk == 0) {
+        bOk = SNA_fn_bFOpen(a_cPath, 2, 0, _p_stFile);
+        while (bOk == 0) {
             int iResponse = SNA_p_iAskInsertCd(SNA_C_szInsertCd,
                                                SNA_C_szInsertCd, MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL);
             if (iResponse == 2) {
                 GLI_FatalExitOrSleep();
             }
-            ucOk = SNA_fn_bFOpen(a_cPath, 2, 0, _p_stFile);
+            bOk = SNA_fn_bFOpen(a_cPath, 2, 0, _p_stFile);
         }
         strcpy(a_cPath, a_cTemp);
     }
 
-    return ucOk;
+    return (unsigned char)bOk;
 L_epi:;
 }
 
@@ -747,7 +709,6 @@ SNA_PC_tdstGptTable *__cdecl SNA_fn_pLoadRelocationTable(void)
     SNA_PC_tdstStream stStream;
     SNA_PC_tdstGptTable  *p_stHead;
     SNA_PC_tdstGptRecord *d_stRecords;
-    SNA_PC_tdstGptRecord *p_stRec;
     SNA_PC_tdstRelocSlot *d_stSlots;
     unsigned char  ucCount;
     unsigned char  ucModule     = 0xF0;
@@ -755,7 +716,6 @@ SNA_PC_tdstGptTable *__cdecl SNA_fn_pLoadRelocationTable(void)
     unsigned char  ucModulePrev;
     unsigned char  ucBlockPrev;
     unsigned char  ucCounter;
-    unsigned char  ucIndex;
     unsigned long  ulPtrCount;
 
     if (SNA_g_lProtectionGate != 0) {
@@ -779,32 +739,27 @@ L_body:
     SNA_fn_ulFRead(&SNA_g_ulGptHeaderScratch, 4, 1, &stStream);
 
     ucCounter = 0;
-    ucIndex   = 0;
-    if (ucCount != 0) {
-        do {
-            ucModulePrev = ucModule;
-            ucBlockPrev  = ucBlock;
-            SNA_fn_ulFRead(&ucModule, 1, 1, &stStream);
-            SNA_fn_ulFRead(&ucBlock, 1, 1, &stStream);
-            if (ucModule == ucModulePrev && ucBlock == ucBlockPrev) {
-                p_stHead->ucNbRecords -= 1;
-                break;
-            }
-            SNA_fn_ulFRead(&ulPtrCount, 4, 1, &stStream);
-            if (ulPtrCount == 0) {
-                d_stSlots = NULL;
-            } else {
-                d_stSlots = (SNA_PC_tdstRelocSlot *)TMP_fnp_vMalloc(ulPtrCount * sizeof(SNA_PC_tdstRelocSlot));
-                SNA_fn_ulFRead(d_stSlots, ulPtrCount * sizeof(SNA_PC_tdstRelocSlot), 1, &stStream);
-            }
-            p_stRec   = &d_stRecords[ucIndex];
-            ucCounter = (unsigned char)(ucCounter + 1);
-            ucIndex   = ucCounter;
-            p_stRec->ucModule  = ucModule;
-            p_stRec->ucBlock   = ucBlock;
-            p_stRec->ulNbSlots = ulPtrCount;
-            p_stRec->d_stSlot  = d_stSlots;
-        } while (ucCounter < ucCount);
+    while (ucCounter < ucCount) {
+        ucModulePrev = ucModule;
+        ucBlockPrev  = ucBlock;
+        SNA_fn_ulFRead(&ucModule, 1, 1, &stStream);
+        SNA_fn_ulFRead(&ucBlock, 1, 1, &stStream);
+        if (ucModule == ucModulePrev && ucBlock == ucBlockPrev) {
+            p_stHead->ucNbRecords -= 1;
+            break;
+        }
+        SNA_fn_ulFRead(&ulPtrCount, 4, 1, &stStream);
+        if (ulPtrCount != 0) {
+            d_stSlots = (SNA_PC_tdstRelocSlot *)TMP_fnp_vMalloc(ulPtrCount * sizeof(SNA_PC_tdstRelocSlot));
+            SNA_fn_ulFRead(d_stSlots, ulPtrCount * sizeof(SNA_PC_tdstRelocSlot), 1, &stStream);
+        } else {
+            d_stSlots = NULL;
+        }
+        d_stRecords[ucCounter].ucModule  = ucModule;
+        d_stRecords[ucCounter].ucBlock   = ucBlock;
+        d_stRecords[ucCounter].ulNbSlots = ulPtrCount;
+        d_stRecords[ucCounter].d_stSlot  = d_stSlots;
+        ucCounter++;
     }
 
     SNA_PC_bCloseFile(&stStream);

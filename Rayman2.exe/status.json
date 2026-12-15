@@ -11126,7 +11126,7 @@
 "addr": "0x0044C570",
 "name": "SHW_fn_vDrawShadow",
 "src": "src/SHW/ShadDraw.c",
-"len": 2021,
+"len": 2045,
 "verdict": "MISMATCH"
 },
 {
@@ -11168,28 +11168,28 @@
 "addr": "0x0044CFC0",
 "name": "SNA_PC_ulReadAndRelocateLong",
 "src": "src/MMG/SNA_reloc.c",
-"len": 92,
+"len": 117,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0044D040",
 "name": "SNA_PC_vRelocateGptSlot",
 "src": "src/MMG/SNA_reloc.c",
-"len": 82,
+"len": 113,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0044D0B0",
 "name": "SNA_PC_vReadAndRelocateBlock",
 "src": "src/MMG/SNA_reloc.c",
-"len": 167,
+"len": 178,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0044D160",
 "name": "SNA_PC_vReadAndRelocateArray",
 "src": "src/MMG/SNA_reloc.c",
-"len": 42,
+"len": 48,
 "verdict": "MISMATCH"
 },
 {
@@ -11197,7 +11197,7 @@
 "name": "SNA_PC_vReadRawArray",
 "src": "src/MMG/SNA_reloc.c",
 "len": 71,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0044D1E0",
@@ -11238,8 +11238,8 @@
 "addr": "0x0044D430",
 "name": "SNA_PC_bIsBlockInLoadList",
 "src": "src/MMG/SNA_reloc.c",
-"len": 104,
-"verdict": "MISMATCH"
+"len": 98,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0044D4A0",
@@ -11252,15 +11252,15 @@
 "addr": "0x0044D4F0",
 "name": "SNA_fn_bReadAllMemoryBlocks",
 "src": "src/MMG/SNA_reloc.c",
-"len": 1110,
+"len": 1177,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0044D990",
 "name": "SNA_fn_bGetHandleToRelocationTable",
 "src": "src/MMG/SNA_reloc.c",
-"len": 564,
-"verdict": "MISMATCH"
+"len": 592,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0044DBE0",
@@ -11273,8 +11273,8 @@
 "addr": "0x0044DC40",
 "name": "SNA_fn_pLoadRelocationTable",
 "src": "src/MMG/SNA_reloc.c",
-"len": 414,
-"verdict": "MISMATCH"
+"len": 415,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0044DDE0",
