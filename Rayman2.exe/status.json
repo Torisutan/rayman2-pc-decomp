@@ -10188,7 +10188,7 @@
 "addr": "0x00444B80",
 "name": "POS_fn_vInvertIsoMatrix",
 "src": "src/POS/Position.c",
-"len": 465,
+"len": 468,
 "verdict": "MISMATCH"
 },
 {
@@ -10293,7 +10293,7 @@
 "addr": "0x004462A0",
 "name": "POS_fn_vGetScaleMatrix",
 "src": "src/POS/Position.c",
-"len": 452,
+"len": 456,
 "verdict": "MISMATCH"
 },
 {
@@ -10692,8 +10692,8 @@
 "addr": "0x00449DC0",
 "name": "SAI_fn_p_vGetTableValuePointerOf",
 "src": "src/SAI/SAI_Pub.c",
-"len": 136,
-"verdict": "MISMATCH"
+"len": 140,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00449E50",
@@ -10958,14 +10958,14 @@
 "addr": "0x0044B410",
 "name": "SCT_fn_vGetSymMatrixOfCameraInMirror",
 "src": "src/SCT/Sectmir.c",
-"len": 507,
+"len": 501,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0044B610",
 "name": "SCT_PC_fn_vCollectMirrorsOfSectors",
 "src": "src/SCT/Sectmir.c",
-"len": 325,
+"len": 296,
 "verdict": "MISMATCH"
 },
 {

@@ -100,53 +100,35 @@ void __cdecl SHW_fn_vSentToViewPort(void *p_stVpt,
                                                     unsigned long ulDrawModeMask,
                                                     void *hObject)
 {
-    HIE_tdstSuperObject  *p_stSO;
-    struct tdstEngineObject_ *p_stEngObj;
-    unsigned long  ulCustomBits;
-    unsigned long  ulExtraBits;
-    unsigned long  ulMask;
-    float          xSavedAlpha;
-    float          xObjAlpha;
-    int            bRestoreAlpha;
+	register long							lAdditionnalDrawMask = 0;
+	register ACP_tdxBool					bTransparenceSetting = FALSE;
+	register MTH_tdxReal					fGlobalAlphaTemp;
+    MTH_tdxReal xTransparence;
 
-    p_stSO        = (HIE_tdstSuperObject *)p_stSuperObject;
-    ulExtraBits   = 0;
-    ulMask        = ulDrawModeMask;
-    bRestoreAlpha = 0;
-    xSavedAlpha   = 0.0f;
-
-    p_stEngObj  = (struct tdstEngineObject_ *)p_stSO->hLinkedObject.p_Void;
-    g_hShadowPolygonGameMaterial = (GMT_tdxHandleToGameMaterial)((MS_tdxHandleTo3dData)p_stEngObj->h_3dData)->p_stShadowMaterial;
-
-    GEO_vSetGameMaterialOfIndexedTriangles(hObject,
-                                           g_p_hHandleOfElementForShadow[g_xIndexOfShadow],
-                                           (void *)g_hShadowPolygonGameMaterial);
+    g_hShadowPolygonGameMaterial = (GMT_tdxHandleToGameMaterial)((MS_tdxHandleTo3dData)((struct tdstEngineObject_ *)((HIE_tdstSuperObject *)p_stSuperObject)->hLinkedObject.p_Void)->h_3dData)->p_stShadowMaterial;
+    GEO_vSetGameMaterialOfIndexedTriangles(hObject, g_p_hHandleOfElementForShadow[g_xIndexOfShadow], (void *)g_hShadowPolygonGameMaterial);
     HIE_fn_bLoadIdentity();
 
-    ulCustomBits = fn_ulStandardGameGetCustomBitsSO(p_stSuperObject);
-    if ((ulCustomBits & 0x200000UL) == 0) {
-        if ((p_stSO->lDrawModeMask & 8) == 0) {
-            ulMask &= 0xFFFBFFF7UL;
-            xSavedAlpha = GLI_vGetGlobalAlpha();
-            xObjAlpha   = p_stSO->fTransparenceLevel;
-            GLI_vSetGlobalAlpha(xObjAlpha);
-            bRestoreAlpha = 1;
-        } else {
-            ulExtraBits = 0xF7FC0000UL;
-        }
+    if (fn_ulStandardGameGetCustomBitsSO(p_stSuperObject) & 0x200000UL) {
+        fGlobalAlphaTemp = GLI_vGetGlobalAlpha();
+        xTransparence = ((HIE_tdstSuperObject *)p_stSuperObject)->fTransparenceLevel;
+        GLI_vSetGlobalAlpha(GEO_xGetZFarTransparencyLevel() * xTransparence);
+        ulDrawModeMask &= 0xFFFBFFF7UL;
+        bTransparenceSetting = TRUE;
+    } else if ((((HIE_tdstSuperObject *)p_stSuperObject)->lDrawModeMask & 8) == 0) {
+        ulDrawModeMask &= 0xFFFBFFF7UL;
+        fGlobalAlphaTemp = GLI_vGetGlobalAlpha();
+        xTransparence = ((HIE_tdstSuperObject *)p_stSuperObject)->fTransparenceLevel;
+        GLI_vSetGlobalAlpha(xTransparence);
+        bTransparenceSetting = TRUE;
     } else {
-        xSavedAlpha = GLI_vGetGlobalAlpha();
-        xObjAlpha   = p_stSO->fTransparenceLevel;
-        GLI_vSetGlobalAlpha(GEO_xGetZFarTransparencyLevel() * xObjAlpha);
-        ulMask &= 0xFFFBFFF7UL;
-        bRestoreAlpha = 1;
+        lAdditionnalDrawMask = 0xF7FC0000UL;
     }
 
-    GLI_xSendObjectToViewportWithLights(p_stVpt, hObject, (long)(ulExtraBits | ulMask));
+    GLI_xSendObjectToViewportWithLights(p_stVpt, hObject, lAdditionnalDrawMask | ulDrawModeMask);
 
-    if (bRestoreAlpha) {
-        GLI_vSetGlobalAlpha(xSavedAlpha);
-    }
+	if (bTransparenceSetting)
+		GLI_vSetGlobalAlpha(fGlobalAlphaTemp);
     HIE_fn_vPopMatrix();
 }
 

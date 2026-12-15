@@ -54,8 +54,6 @@ void *__cdecl SAI_fn_p_vGetTableValuePointerOf(void *_p_vValue, SAI_tdeFlags _eF
         switch (hListEntry->eFlags & C_TypesFlags)
         {
          case SAI_eType1:
-            p_vReturn = (void *)&hListEntry->uData.ucCharData;
-            break;
          case SAI_eType8:
             p_vReturn = (void *)&hListEntry->uData.ucCharData;
             break;

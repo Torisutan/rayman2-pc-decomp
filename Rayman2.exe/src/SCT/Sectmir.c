@@ -35,45 +35,34 @@ void __cdecl SCT_fn_vGetSymMatrixOfCameraInMirror(POS_tdstCompletePosition *_p_s
                                             MTH3D_tdstVector         *_p_stPlaneNormal,
                                             MTH3D_tdstVector         *_p_stPlanePoint)
 {
-    const float C_xOne      =  1.0f;   /* 0x0049C8E0 */
-    const float C_xMinusTwo = -2.0f;   /* 0x0049C8D8 */
-
     POS_tdstCompletePosition stInvSource;
     POS_tdstCompletePosition stReflection;
     POS_tdstCompletePosition stTmp;
     MTH3D_tdstVector         stI, stJ, stK;
     MTH3D_tdstVector         stTrans;
     MTH3D_tdstVector         stReflected;
-    MTH3D_tdstVector         stD;
-    MTH3D_tdstVector         stNt;
-    float nx = _p_stPlaneNormal->xX;
-    float ny = _p_stPlaneNormal->xY;
-    float nz = _p_stPlaneNormal->xZ;
-    float t;
+    MTH_tdxReal              t;
 
     POS_fn_vSetIdentityMatrix(&stInvSource);
     POS_fn_vInvertMatrix(&stInvSource, _p_stSourceMatrix);
     POS_fn_vSetIdentityMatrix(&stReflection);
 
-    stI.xX = C_xOne - (nx * nx + nx * nx);
-    stI.xY = ny * nx * C_xMinusTwo;
-    stI.xZ = nz * nx * C_xMinusTwo;
+    stI.xY = _p_stPlaneNormal->xY * _p_stPlaneNormal->xX * -2.0f;
+    stI.xZ = _p_stPlaneNormal->xZ * _p_stPlaneNormal->xX * -2.0f;
+    stJ.xZ = _p_stPlaneNormal->xY * _p_stPlaneNormal->xZ * -2.0f;
+    stI.xX = MTH_C_ONE - (_p_stPlaneNormal->xX * _p_stPlaneNormal->xX + _p_stPlaneNormal->xX * _p_stPlaneNormal->xX);
+    stJ.xY = MTH_C_ONE - (_p_stPlaneNormal->xY * _p_stPlaneNormal->xY + _p_stPlaneNormal->xY * _p_stPlaneNormal->xY);
+    stK.xZ = MTH_C_ONE - (_p_stPlaneNormal->xZ * _p_stPlaneNormal->xZ + _p_stPlaneNormal->xZ * _p_stPlaneNormal->xZ);
     stJ.xX = stI.xY;
-    stJ.xY = C_xOne - (ny * ny + ny * ny);
-    stJ.xZ = ny * nz * C_xMinusTwo;
     stK.xX = stI.xZ;
     stK.xY = stJ.xZ;
-    stK.xZ = C_xOne - (nz * nz + nz * nz);
     POS_fn_vSetRotationMatrix(&stReflection, &stI, &stJ, &stK);
 
     POS_fn_vGetTranslationVector(&stInvSource, &stTrans);
-
-    MTH3D_M_vSubVector(&stD, &stTrans, _p_stPlanePoint);
-    t = (ny * stD.xY + nx * stD.xX + nz * stD.xZ) * C_xMinusTwo;
-    stNt.xX = nx * t;
-    stNt.xY = ny * t;
-    stNt.xZ = nz * t;
-    MTH3D_M_vAddVector(&stReflected, &stTrans, &stNt);
+    MTH3D_M_vSubVector(&stReflected, &stTrans, _p_stPlanePoint);
+    t = MTH_M_xMul(MTH3D_M_xDotProductVector(_p_stPlaneNormal, &stReflected), -2.0f);
+    MTH3D_M_vMulScalarVector(&stReflected, t, _p_stPlaneNormal);
+    MTH3D_M_vAddVector(&stReflected, &stReflected, &stTrans);
 
     stTmp = stInvSource;
     POS_fn_vMulMatrixMatrix(&stInvSource, &stReflection, &stTmp);
@@ -93,69 +82,35 @@ void __cdecl SCT_PC_fn_vCollectMirrorsOfSectors(void *_hVpt, HIE_tdstSuperObject
 {
     SECT_tdxHandleOfSectorObject                 hSectorObject;
     SECT_tdxHandleOfElementLstCharacter          hCharacter;
-    HIE_tdstSuperObject                         *hChild;
     SECT_tdxHandleOfElementLstGraphicInteraction hGraphicInteractionChild;
-    HIE_tdstSuperObject                         *hNeighbour;
-    short                shNbNeighbours;
-    short                shLoop;
-    short                shIdx;
-    short                shCountBefore;
+    long  xI;
+    long  xJ;
+    short shIdx;
 
     *_p_shNbOfSectors = 0;
     hSectorObject = (SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
-    if ((_hSprObjSector->lDrawModeMask & GLI_C_lHasNoMirror) == 0) {
-        HIE_fn_hFindAllMirrorsInHierarchy(_hVpt, _hSprObjSector, _p_hHandleOfMirror,
-                                          _p_hHandleOfGeometricMirror, _p_shNbOfSectors, 6);
+    if ((_hSprObjSector->lDrawModeMask & GLI_C_lHasNoMirror) == 0)
+        HIE_fn_hFindAllMirrorsInHierarchy(_hVpt, _hSprObjSector, _p_hHandleOfMirror, _p_hHandleOfGeometricMirror, _p_shNbOfSectors, 6);
+    LST2_M_DynamicForEachElementOf(&(hSectorObject->stListOfCharacters), hCharacter, xI)
+    {
+        if ((hCharacter->hPointerOfCharacter->lDrawModeMask & GLI_C_lHasNoMirror) == 0)
+            HIE_fn_hFindAllMirrorsInHierarchy(_hVpt, hCharacter->hPointerOfCharacter, _p_hHandleOfMirror, _p_hHandleOfGeometricMirror, _p_shNbOfSectors, 6);
     }
-    for (hCharacter = LST2_M_DynamicGetFirstElement(&hSectorObject->stListOfCharacters);
-         hCharacter != NULL;
-         hCharacter = LST2_M_DynamicGetNextElement(hCharacter)) {
-        hChild = hCharacter->hPointerOfCharacter;
-        if ((hChild->lDrawModeMask & GLI_C_lHasNoMirror) == 0) {
-            HIE_fn_hFindAllMirrorsInHierarchy(_hVpt, hChild, _p_hHandleOfMirror,
-                                              _p_hHandleOfGeometricMirror, _p_shNbOfSectors, 6);
+    for (shIdx = 0; shIdx < *_p_shNbOfSectors; shIdx++)
+        _p_hSectorList[shIdx] = _hSprObjSector;
+
+    LST2_M_StaticForEachElementOf(&(hSectorObject->stListOfSectorsInGraphicInteraction), hGraphicInteractionChild, xI)
+    {
+        shIdx = *_p_shNbOfSectors;
+        if ((hGraphicInteractionChild->hPointerOfSectorSO->lDrawModeMask & GLI_C_lHasNoMirror) == 0)
+            HIE_fn_hFindAllMirrorsInHierarchy(_hVpt, hGraphicInteractionChild->hPointerOfSectorSO, _p_hHandleOfMirror, _p_hHandleOfGeometricMirror, _p_shNbOfSectors, 6);
+        LST2_M_DynamicForEachElementOf(&(((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(hGraphicInteractionChild->hPointerOfSectorSO))->stListOfCharacters), hCharacter, xJ)
+        {
+            if ((hCharacter->hPointerOfCharacter->lDrawModeMask & GLI_C_lHasNoMirror) == 0)
+                HIE_fn_hFindAllMirrorsInHierarchy(_hVpt, hCharacter->hPointerOfCharacter, _p_hHandleOfMirror, _p_hHandleOfGeometricMirror, _p_shNbOfSectors, 6);
         }
-    }
-
-    shIdx = 0;
-    if (0 < *_p_shNbOfSectors) {
-        do {
-            _p_hSectorList[shIdx] = _hSprObjSector;
-            shIdx = (short)(shIdx + 1);
-        } while (shIdx < *_p_shNbOfSectors);
-    }
-
-    hGraphicInteractionChild = LST2_M_StaticGetFirstElement(&hSectorObject->stListOfSectorsInGraphicInteraction);
-    shNbNeighbours = (short)LST2_M_StaticGetNumberOfElements(&hSectorObject->stListOfSectorsInGraphicInteraction);
-    if (0 < shNbNeighbours) {
-        shLoop = shNbNeighbours;
-        do {
-            shCountBefore = *_p_shNbOfSectors;
-            shIdx         = shCountBefore;
-            hNeighbour    = hGraphicInteractionChild->hPointerOfSectorSO;
-            if ((hNeighbour->lDrawModeMask & GLI_C_lHasNoMirror) == 0) {
-                HIE_fn_hFindAllMirrorsInHierarchy(_hVpt, hNeighbour, _p_hHandleOfMirror,
-                                                  _p_hHandleOfGeometricMirror, _p_shNbOfSectors, 6);
-            }
-            for (hCharacter = LST2_M_DynamicGetFirstElement(&((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(hNeighbour))->stListOfCharacters);
-                 hCharacter != NULL;
-                 hCharacter = LST2_M_DynamicGetNextElement(hCharacter)) {
-                hChild = hCharacter->hPointerOfCharacter;
-                if ((hChild->lDrawModeMask & GLI_C_lHasNoMirror) == 0) {
-                    HIE_fn_hFindAllMirrorsInHierarchy(_hVpt, hChild, _p_hHandleOfMirror,
-                                                      _p_hHandleOfGeometricMirror,
-                                                      _p_shNbOfSectors, 6);
-                }
-            }
-            if (shCountBefore < *_p_shNbOfSectors) {
-                do {
-                    _p_hSectorList[shIdx] = hNeighbour;
-                    shIdx = (short)(shIdx + 1);
-                } while (shIdx < *_p_shNbOfSectors);
-            }
-            hGraphicInteractionChild = LST2_M_StaticGetNextElement(hGraphicInteractionChild);
-            shLoop   = (short)(shLoop - 1);
-        } while (shLoop != 0);
+        for (; shIdx < *_p_shNbOfSectors; shIdx++)
+            _p_hSectorList[shIdx] = hGraphicInteractionChild->hPointerOfSectorSO;
     }
 }
 
@@ -167,7 +122,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector *p_stAbsolu
                                                     long lDrawMask)
 {
     GLI_tdstCamera stCamCopy;
-    unsigned long  aulDevAttr[24];
+    GLD_tdstDeviceAttributes stDevAttrib;
     POS_tdstCompletePosition stMatrix;
     POS_tdstCompletePosition *a_hMirrorMatrix[SCT_C_xNbMaxOfMirrorsInVisibleSectors];
     void          *apvSectorElem[SCT_C_xNbMaxOfMirrorsInVisibleSectors];
@@ -225,7 +180,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector *p_stAbsolu
         ulMinVpt0E = 0x10000;
         ulMaxVpt0F = 0;
 
-        GLD_bGetDeviceAttributes((unsigned long)(short)hDevice, (void *)aulDevAttr);
+        GLD_bGetDeviceAttributes(hDevice, &stDevAttrib);
 
         for (i = 0; (short)i < shCount; i++) {
             iIdx = (int)(short)i;
@@ -246,7 +201,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector *p_stAbsolu
 
             /* 0x44B90E */
             MTH3D_M_vSubVector(&stI, p_stAbsolutePositionOfCamera, &stWorldPoint);
-            if (stI.xX * stNormal.xX + stI.xY * stNormal.xY + stI.xZ * stNormal.xZ < 0.0f) {
+            if (MTH3D_M_xDotProductVector(&stI, &stNormal) < MTH_C_ZERO) {
                 *pucVisible = 0;
             }
 
@@ -265,7 +220,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector *p_stAbsolu
                     *pucVisible = 0;
                 }
 
-                GLI_xAdjustCameraToViewport2((void *)aulDevAttr, p_stVpt, &stCamCopy);
+                GLI_xAdjustCameraToViewport2(&stDevAttrib, p_stVpt, &stCamCopy);
                 fZFar = fn_xGetSectorZFar(hSprObjSector);
                 GEO_fn_vComputeCameraParametersForCulling(p_stVpt, fZFar);
 
@@ -274,7 +229,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector *p_stAbsolu
 
                     if (((GEO_tdstGeometricObject *)*ppvGeom)->xNbElements == 1) {
                         GLI_vSetWaterplane(p_stVpt, &stNormal,
-                                     stWorldPoint.xX * stNormal.xX + stWorldPoint.xY * stNormal.xY + stWorldPoint.xZ * stNormal.xZ);
+                                     MTH3D_M_xDotProductVector(&stWorldPoint, &stNormal));
                     }
                     else {
                         GLI_vSetWaterplaneOff();
