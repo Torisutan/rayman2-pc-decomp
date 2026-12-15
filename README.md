@@ -6,7 +6,7 @@ MD5 `ef4954015d8b67e3534c9dc40ca3ad6e`). The goal is C source that rebuilds a **
 
 ## Status
 
-**`Rayman2.exe`**: the census of the retail code section (0x00401000..0x0049C000, 2026-12-15) finds **3167 functions**. 65 are library code (C runtime, import thunks) that the linker supplies; the other **3102 are game code, and all of them have C source**. **2733 are byte-exact** (88.1%; 64% of the 599,670 bytes of game code) and 369 are not yet.
+**`Rayman2.exe`**: the census of the retail code section (0x00401000..0x0049C000, 2026-12-15) finds **3167 functions**. 65 are library code (C runtime, import thunks) that the linker supplies; the other **3102 are game code, and all of them have C source**. **2735 are byte-exact** (88.2%; 64% of the 599,695 bytes of game code) and 367 are not yet.
 
 The source holds 3271 C functions (`Rayman2.exe/status.json`): where the linker folded identical functions into one retail function, each C function is listed with that address.
 
@@ -18,7 +18,7 @@ The source holds 3271 C functions (`Rayman2.exe/status.json`): where the linker 
 | AI | 712 | 684 | 706 |
 | SND | 417 | 404 | 406 |
 | GLI | 304 | 221 | 301 |
-| MEC | 118 | 91 | 116 |
+| MEC | 118 | 93 | 116 |
 | MMG | 94 | 54 | 94 |
 | GEO | 82 | 74 | 81 |
 | IPT | 71 | 61 | 70 |
@@ -47,7 +47,7 @@ The source holds 3271 C functions (`Rayman2.exe/status.json`): where the linker 
 | PCS | 1 | 1 | 1 |
 | PIC | 1 | 1 | 1 |
 
-**`GliDX6vf.dll`** (the Direct3D 6 renderer the game loads): every one of its 130 functions has C source; **99 are byte-exact** (42% of its 41,153 code bytes), 1 is a recorded floor (the shipped DLL was patched after linking: the C reproduces the linked original) and 30 are not yet byte-exact (per-function list: `GliDX6vf.dll/status.json`). The DLL builds with the retail toolchain and runs the game. **86 of its 126 linked functions are in retail order** (functions the linker folded into one are left out).
+**`GliDX6vf.dll`** (the Direct3D 6 renderer the game loads): every one of its 130 functions has C source; **98 are byte-exact** (42% of its 41,153 code bytes), 1 is a recorded floor (the shipped DLL was patched after linking: the C reproduces the linked original) and 31 are not yet byte-exact (per-function list: `GliDX6vf.dll/status.json`). The DLL builds with the retail toolchain and runs the game. **126 of its 126 linked functions are in retail order** (functions the linker folded into one are left out).
 
 **`WAVMWBVR.dll`** (the sound driver the game loads on any MMX CPU): every one of its 767 C functions has source and the hand-written MMX mixer is reassembled from MASM; **758 are byte-exact** (88% of 42,930 C code bytes) and 9 are not yet (per-function list: `WAVMWBVR.dll/status.json`). The data layout and headers match the original; the DLL builds with the retail toolchain. **767 of its 767 linked functions are in retail order** (functions the linker folded into one are left out).
 

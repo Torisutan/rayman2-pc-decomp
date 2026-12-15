@@ -110,7 +110,7 @@ MTH_tdxReal __cdecl MEC_fn_xGetSlide (DNM_tdstDynamics *p_stDynamic, DNM_tdstMec
 	if (p_stObstacle == NULL)
 		return MTH_C_ZERO;
 
-	hGameMaterial = (GMT_tdxHandleToGameMaterial)DNM_M_hObstacleGetCollidedMaterial (p_stObstacle);
+	hGameMaterial = DNM_M_hObstacleGetCollidedMaterial (p_stObstacle);
 	if (hGameMaterial != NULL)
 		hMatCharacteristics = MEC_M_hGetMechanicsMaterial(hGameMaterial);
 
@@ -139,7 +139,7 @@ MTH_tdxReal __cdecl MEC_fn_xGetRebound (DNM_tdstDynamics *p_stDynamic, DNM_tdstM
 	if (p_stObstacle == NULL)
 		return MTH_C_ZERO;
 
-	hGameMaterial = (GMT_tdxHandleToGameMaterial)DNM_M_hObstacleGetCollidedMaterial (p_stObstacle);
+	hGameMaterial = DNM_M_hObstacleGetCollidedMaterial (p_stObstacle);
 	if (hGameMaterial != NULL)
 		hMatCharacteristics = MEC_M_hGetMechanicsMaterial(hGameMaterial);
 
@@ -322,21 +322,20 @@ DNM_tdstMecObstacle * __cdecl MEC_fn_pSelectGround (
 					if (MTH_M_bGreater(MTH3D_M_xGetZofVector(&stVector),C_xDNM_ON_GROUND_STEP) &&
 					    MTH_M_bLess(MTH3D_M_xDotProductVector(DNM_M_p_stObstacleGetNorm(p_stTmpObstacle), p_stMove), MTH_M_xConstFloatToReal(0.001f)))
 					{
-						MTH_tdxReal xMoveNorm, xHyp, xRatio;
+						MTH_tdxReal xMoveNorm, xStep, xHyp;
 
 						xMoveNorm = MTH3D_M_xNormVector (p_stMove);
-						xHyp = MTH_M_xSqrt (MTH_M_xAbs (MTH3D_M_xGetZofVector(&stVector)) * MTH_M_xAbs (MTH3D_M_xGetZofVector(&stVector)) + xMoveNorm * xMoveNorm);
-						xRatio = MTH_C_ONE;
-						if (MTH_M_xAbs (xHyp) != MTH_C_ZERO)
-							xRatio = xMoveNorm / xHyp;
-						if (MTH_M_bLess (xRatio, MTH3D_M_xDotProductVector (DNM_M_p_stObstacleGetNorm (p_stGroundObstacle), DNM_M_p_stObstacleGetNorm (p_stTmpObstacle))))
+						xStep = MTH_M_xAbs (MTH3D_M_xGetZofVector(&stVector));
+						xHyp = MTH_M_xSqrt (MTH_M_xAdd (MTH_M_xMul (xMoveNorm, xMoveNorm), MTH_M_xMul (xStep, xStep)));
+						if (MTH_M_bGreater (MTH3D_M_xDotProductVector (DNM_M_p_stObstacleGetNorm (p_stGroundObstacle), DNM_M_p_stObstacleGetNorm (p_stTmpObstacle)),
+						                    MTH_M_bIsNull (xHyp) ? MTH_C_ONE : MTH_M_xDiv (xMoveNorm, xHyp)))
 						{
 							xDeltaRate = MTH_M_xAbs ( MTH_M_xSub ( DNM_M_xObstacleGetRate(p_stTmpObstacle), MTH_M_xConstFloatToReal(0.5f) ) );
 							if (MTH_M_bLess (xDeltaRate, xGroundDeltaRate))
 							{
-								*bFirstGround = FALSE;
-								xGroundDeltaRate = xDeltaRate;
 								p_stGroundObstacle = p_stTmpObstacle;
+								xGroundDeltaRate = xDeltaRate;
+								*bFirstGround = FALSE;
 							}
 						}
 					}

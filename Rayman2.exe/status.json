@@ -9089,8 +9089,8 @@
 "addr": "0x00436610",
 "name": "MEC_fn_pSelectGround",
 "src": "src/MEC/MECTools.c",
-"len": 546,
-"verdict": "MISMATCH"
+"len": 517,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00436820",
@@ -9230,7 +9230,7 @@
 "name": "MEC_fn_vDeleteHangingObstacle",
 "src": "src/MEC/MECTools.c",
 "len": 373,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00437970",
@@ -9313,7 +9313,7 @@
 "addr": "0x00437E60",
 "name": "MEC_fn_vCollideBaseMechanic",
 "src": "src/MEC/MECBhv.c",
-"len": 4630,
+"len": 4684,
 "verdict": "MISMATCH"
 },
 {

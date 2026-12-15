@@ -36,6 +36,7 @@ void __cdecl MEC_fn_vCollideBaseMechanic ( DNM_tdstDynamics *p_stDynamic, HIE_td
 {
 	POS_tdxHandleToPosition hCurrentMatrix, hPreviousMatrix, hAbsolutePreviousMatrix;
 	MTH3D_tdstVector stIncidentVector, stResultantVector;
+	MTH3D_tdstVector stNormalizeResultantVector;
 	MTH3D_tdstVector stNormalizeIncidentVector;
 	MTH3D_tdstVector stPosition;
 	MTH3D_tdstVector *p_stPreviousPosition, *p_stCurrentPosition;
@@ -49,6 +50,7 @@ void __cdecl MEC_fn_vCollideBaseMechanic ( DNM_tdstDynamics *p_stDynamic, HIE_td
 	MTH3D_tdstVector* p_stNormal;
 	MTH_tdxReal xDotProd;
 	MTH_tdxReal xNorm;
+	MTH_tdxReal xResultantNorm;
 	MTH_tdxReal xRate;
 	MTH_tdxReal xZWater;
 	MTH_tdxReal xOneMinusRate;
@@ -255,7 +257,7 @@ void __cdecl MEC_fn_vCollideBaseMechanic ( DNM_tdstDynamics *p_stDynamic, HIE_td
 	xSlide = MEC_fn_xGetSlide (p_stDynamic,p_stObstacle);
 	xRebound = MEC_fn_xGetRebound (p_stDynamic,p_stObstacle);
 
-	MTH3D_M_vNullVector (&stNormalizeIncidentVector);
+	MTH3D_M_vNullVector (&stNormalizeResultantVector);
 	MTH3D_M_vNullVector (&stAdjustVector);
 
 	MTH3D_M_vSetVectorElements (&stVerticalVector, MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE);
@@ -274,6 +276,9 @@ void __cdecl MEC_fn_vCollideBaseMechanic ( DNM_tdstDynamics *p_stDynamic, HIE_td
 	MTH3D_M_vMulScalarVector ( &stResultantVector, xSlide, &stBaseSlide );
 	MTH3D_M_vMulScalarVector ( &stVector, xRebound, &stBaseRebound );
 	MTH3D_M_vAddVector ( &stResultantVector, &stResultantVector, &stVector );
+	xResultantNorm = MTH3D_M_xNormVector ( &stResultantVector );
+	if ((!MEC_fn_bIsNullVector(&stResultantVector)) && (xResultantNorm != MTH_C_ZERO))
+		MTH3D_M_vMulScalarVector(&stNormalizeResultantVector,MTH_M_xInv(xResultantNorm),&stResultantVector);
 	/* 0x004389DB */
 	if (!MEC_fn_bIsNullVector(&stIncidentVector))
 		MTH3D_M_vMulScalarVector(&stNormalizeIncidentVector,MTH_M_xInv(xNorm),&stIncidentVector);
@@ -429,8 +434,6 @@ void __cdecl MEC_fn_vWallObstacleManagement
 	MTH3D_tdstVector *p_stCurrentTranslation;
 	MTH_tdxReal xDotProd1, xDotProd2, xFactor;
 
-	(void)xDT;
-
 	if ( MEC_fn_bIsNullVector(pstMove) )
 	{
 		MTH3D_M_vNullVector (pstResultMove);
@@ -461,8 +464,7 @@ void __cdecl MEC_fn_vWallObstacleManagement
 
 		xFactor = MTH_M_xMul(MTH3D_M_xNormVector(pstMove),MTH_M_xSign(xDotProd1));
 		if (MTH_M_bGreater(xDotProd2,C_xDNM_CLIMB_COS_ANGLE_LIMIT))
-			/* 0x0049C794 */
-			xFactor = MTH_M_xMul ( xFactor, MTH_M_xMul(MTH_M_xSub(MTH_C_ONE,xDotProd2),MTH_M_xConstFloatToReal(13.7324905f)) );
+			xFactor = MTH_M_xMul ( xFactor, MTH_M_xDiv(MTH_M_xSub(MTH_C_ONE,xDotProd2),MTH_M_xSub(MTH_C_ONE,C_xDNM_CLIMB_COS_ANGLE_LIMIT)) );
 	}
 	else
 		xFactor = xDotProd1;
@@ -626,7 +628,7 @@ void __cdecl MEC_fn_vGiObstacleManagement ( DNM_tdstDynamics *p_stDynamic, HIE_t
 			p_stTmpObstacle = g_a_stObstacle + lCounter;
 			if (MEC_fn_bIsObstacleValid(p_stTmpObstacle))
 			{
-				if ( (MEC_fn_bTypeOfGameMaterial((GMT_tdxHandleToGameMaterial)DNM_M_hObstacleGetCollidedMaterial(p_stTmpObstacle), C_xDNM_GI_TYPE_GAME_MATERIAL)) && !(MEC_fn_bTypeOfGameMaterial((GMT_tdxHandleToGameMaterial)DNM_M_hObstacleGetCollidedMaterial(p_stTmpObstacle), C_xDNM_NO_COLLISION_TYPE_GAME_MATERIAL)) && (MEC_fn_bCeilObstacle (p_stDynamic,p_stTmpObstacle)) )
+				if ( (MEC_fn_bTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(p_stTmpObstacle), C_xDNM_GI_TYPE_GAME_MATERIAL)) && !(MEC_fn_bTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(p_stTmpObstacle), C_xDNM_NO_COLLISION_TYPE_GAME_MATERIAL)) && (MEC_fn_bCeilObstacle (p_stDynamic,p_stTmpObstacle)) )
 				{
 					if (!p_stGiObstacle)
 						p_stGiObstacle = p_stTmpObstacle;
@@ -649,8 +651,8 @@ void __cdecl MEC_fn_vGiObstacleManagement ( DNM_tdstDynamics *p_stDynamic, HIE_t
 			{
 				if
 				(
-					!MEC_fn_bTypeOfGameMaterial((GMT_tdxHandleToGameMaterial)DNM_M_hObstacleGetCollidedMaterial(p_stTmpObstacle), C_xDNM_GI_TYPE_GAME_MATERIAL)
-				||	MEC_fn_bTypeOfGameMaterial((GMT_tdxHandleToGameMaterial)DNM_M_hObstacleGetCollidedMaterial(p_stTmpObstacle), C_xDNM_NO_COLLISION_TYPE_GAME_MATERIAL)
+					!MEC_fn_bTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(p_stTmpObstacle), C_xDNM_GI_TYPE_GAME_MATERIAL)
+				||	MEC_fn_bTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(p_stTmpObstacle), C_xDNM_NO_COLLISION_TYPE_GAME_MATERIAL)
 				)
 				{
 					xDotProd = MTH3D_M_xDotProductVector ( DNM_M_p_stObstacleGetNorm(p_stTmpObstacle), p_stGiNormal );
