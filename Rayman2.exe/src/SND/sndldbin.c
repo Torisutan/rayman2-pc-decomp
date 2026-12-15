@@ -397,17 +397,15 @@ int __cdecl fn_bInitBinEvent(SND_tdstBlockEvent *pEvent2)
     {
         case EVT_SON_PLAY:
             if (pEvent2->uParams.stPlay.uResource.Id != SND_INVALID_BINID)
-            {
                 pEvent2->uParams.stPlay.uResource.pstPtr = SND_fn_pGetBinRes(pEvent2->uParams.stPlay.uResource.Id);
-                return 1;
-            }
+            else
+                pEvent2->uParams.stPlay.uResource.pstPtr = NULL;
             break;
         case EVT_SON_STOP:
             if (pEvent2->uParams.stStop.uEvt.Id != SND_INVALID_BINID)
-            {
                 pEvent2->uParams.stStop.uEvt.pstPtr = SND_fn_pGetBinEvent(pEvent2->uParams.stStop.uEvt.Id);
-                return 1;
-            }
+            else
+                pEvent2->uParams.stStop.uEvt.pstPtr = NULL;
             break;
         case EVT_SON_STOP_ALL:
         case EVT_SON_EFFET:
@@ -420,34 +418,28 @@ int __cdecl fn_bInitBinEvent(SND_tdstBlockEvent *pEvent2)
             else
                 pEvent2->uParams.stStopNGo.uEvtStop.pstPtr = NULL;
             if (pEvent2->uParams.stStopNGo.uEvtGo.Id != SND_INVALID_BINID)
-            {
                 pEvent2->uParams.stStopNGo.uEvtGo.pstPtr = SND_fn_pGetBinEvent(pEvent2->uParams.stStopNGo.uEvtGo.Id);
-                return 1;
-            }
-            pEvent2->uParams.stStopNGo.uEvtGo.pstPtr = NULL;
-            return 1;
+            else
+                pEvent2->uParams.stStopNGo.uEvtGo.pstPtr = NULL;
+            break;
         case EVT_SON_PITCH:
         case EVT_SON_VOLUME:
         case EVT_SON_PAN:
             if (pEvent2->uParams.stExtraParam.uResource.Id != SND_INVALID_BINID)
-            {
                 pEvent2->uParams.stExtraParam.uResource.pstPtr = SND_fn_pGetBinRes(pEvent2->uParams.stExtraParam.uResource.Id);
-                return 1;
-            }
+            else
+                pEvent2->uParams.stExtraParam.uResource.pstPtr = NULL;
             break;
         case EVT_SON_EXTRA:
             if (pEvent2->uParams.stExtraAll.uResource.Id != SND_INVALID_BINID)
-            {
                 pEvent2->uParams.stExtraAll.uResource.pstPtr = SND_fn_pGetBinRes(pEvent2->uParams.stExtraAll.uResource.Id);
-                return 1;
-            }
+            else
+                pEvent2->uParams.stExtraAll.uResource.pstPtr = NULL;
             break;
         default:
             SND_RT_fn_vDisplayError(0x13, SND_C_szEmpty);
             return 0;
     }
-
-    pEvent2->uParams.stPlay.uResource.pstPtr = NULL;
     return 1;
 }
 

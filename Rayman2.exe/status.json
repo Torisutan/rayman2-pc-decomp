@@ -11420,8 +11420,8 @@
 "addr": "0x0044FA80",
 "name": "SNA_fn_vReadRandomDescFromFile",
 "src": "src/GAM/pc_external_ctrl.c",
-"len": 218,
-"verdict": "MISMATCH"
+"len": 217,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0044FB60",
@@ -11483,8 +11483,8 @@
 "addr": "0x004508A0",
 "name": "SNA_fn_vReadSectionFromDscFile",
 "src": "src/GAM/pc_external_ctrl.c",
-"len": 321,
-"verdict": "MISMATCH"
+"len": 341,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00450A00",
@@ -12148,8 +12148,8 @@
 "addr": "0x00453DB0",
 "name": "fn_bInitBinEvent",
 "src": "src/SND/sndldbin.c",
-"len": 212,
-"verdict": "MISMATCH"
+"len": 268,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00453EC0",
@@ -12184,7 +12184,7 @@
 "name": "SND_fn_pGetBinEvent",
 "src": "src/SND/sndldbin.c",
 "len": 60,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00453F90",

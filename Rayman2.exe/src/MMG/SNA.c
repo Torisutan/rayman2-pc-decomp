@@ -236,8 +236,8 @@ unsigned long __cdecl SNA_PC_ulSeek(void *_p_stFile, long _lDistance, int _iOrig
 
         if (lDistance > 0) {
             while (lCount--) {
-                p_stStream->uKey.a_ucByte[1] += p_stStream->uKey.a_ucByte[3];
                 p_stStream->uKey.a_ucByte[0] += p_stStream->uKey.a_ucByte[2];
+                p_stStream->uKey.a_ucByte[1] += p_stStream->uKey.a_ucByte[3];
             }
         } else {
             while (lCount--) {

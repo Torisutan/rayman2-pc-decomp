@@ -112,7 +112,7 @@ void __cdecl SNA_fn_vReadLevelDescLevelSoundBanks(void);
 
 #include "GAM/ObjType.h"
 
-void __cdecl SNA_fn_vReadSectionFromDscFile(short nCount);
+void __cdecl SNA_fn_vReadSectionFromDscFile(unsigned short nCount);
 
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"
 
@@ -288,21 +288,20 @@ void __cdecl SNA_fn_vReadRandomDescFromFile(void)
 
     GAM_PC_fn_vReadExternalCtrlDwordInto(&ulSize);
     RND_g_stRandomStructure.ulSizeOfTable = ulSize;
-    Mmg_fn_vInitSpecificBlock(0, (unsigned char)ulSize,
-                              g_a_p_stMmgModuleBlocksInfo[g_ucRNDModuleId],
-                              ulSize * sizeof(unsigned long) + 4, 100000, 1, 0);
+    Mmg_M_InitSpecificBlock(RND, 0, ulSize * sizeof(unsigned long) + 4, 100000, 1, 0);
     Mmg_fn_v_SetModeAlloc(g_ucRNDModuleId, 0, 0);
     RND_g_stRandomStructure.p_ulTable = (unsigned long *)fn_p_vGenAlloc(RND_g_stRandomStructure.ulSizeOfTable * sizeof(unsigned long), 0);
 
     GAM_PC_fn_vReadExternalCtrlDwordInto(&ulTag);
     while (ulTag != 0xffff)
     {
-        if (ulTag == 0x21)
+        switch (ulTag)
         {
+        case 0x21:
             RND_fn_vComputeRandomTable();
             RND_fn_vRemapRandomTable();
-        }
-        else if (ulTag == 0x22)
+            break;
+        case 0x22:
         {
 #ifdef ACP_PC_RETAIL_LAYOUT
             GAM_PC_fn_vReadExternalCtrlBytes(RND_g_stRandomStructure.p_ulTable, RND_g_stRandomStructure.ulSizeOfTable * sizeof(unsigned long));
@@ -315,6 +314,8 @@ void __cdecl SNA_fn_vReadRandomDescFromFile(void)
             }
 #endif
             RND_fn_vRemapRandomTable();
+            break;
+        }
         }
         GAM_PC_fn_vReadExternalCtrlDwordInto(&ulTag);
     }
@@ -728,22 +729,22 @@ void __cdecl GAM_PC_fn_vReadExternalCtrlAlwaysMaxAndBanks(void)
         GAM_PC_fn_vReadExternalCtrlDwordInto(&uCmd);
     }
 }
-void __cdecl SNA_fn_vReadSectionFromDscFile(short nCount)
+void __cdecl SNA_fn_vReadSectionFromDscFile(unsigned short nCount)
 {
-    while (nCount != 0)
+    while (nCount--)
     {
-        nCount = (short)(nCount - 1);
         switch (GAM_PC_fn_ulReadExternalCtrlCmd())
         {
         case 0x00:   SNA_fn_vReadMemoryDescFromFile(); break;
         case 0x1e:   GAM_PC_fn_vReadExternalCtrlLevelNames(); break;
-        case 0x20:   SNA_fn_vReadRandomDescFromFile(); break;
+        /* 0x4508D4 */
         case 0x28:   GAM_PC_fn_vReadExternalCtrlDirectories(); break;
-        case 0x40: SNA_fn_vReadBigFileDescFromFile(); break;       /* 0x00450480 */
+        case 0x20:   SNA_fn_vReadRandomDescFromFile(); break;
         case 0x46: SNA_fn_vReadVignetteDescFromFile(); break;          /* 0x00450230 */
+        case 0x40: SNA_fn_vReadBigFileDescFromFile(); break;       /* 0x00450480 */
         case 0x5a: GAM_PC_fn_vReadExternalCtrlAlwaysMaxAndBanks(); break;   /* 0x00450850 */
-        case 0x5c: SNA_fn_vReadLevelDescLevelSoundBanks(); break;          /* 0x004507b0 */
         case 0x64: GAM_PC_fn_vReadExternalCtrlFileAndGldOptions(); break;   /* 0x004505e0 */
+        case 0x5c: SNA_fn_vReadLevelDescLevelSoundBanks(); break;          /* 0x004507b0 */
         case 0x6e: {
 
             /* 0x450913 */
