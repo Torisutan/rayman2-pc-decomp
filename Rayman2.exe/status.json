@@ -16026,7 +16026,7 @@
 "addr": "0x004600C0",
 "name": "AGO_vCreatePart",
 "src": "src/AGO/AGO.c",
-"len": 959,
+"len": 937,
 "verdict": "MISMATCH"
 },
 {
@@ -16089,7 +16089,7 @@
 "addr": "0x00460A10",
 "name": "AGO_vDisplayPart",
 "src": "src/AGO/AGO.c",
-"len": 1844,
+"len": 1804,
 "verdict": "MISMATCH"
 },
 {
@@ -16103,7 +16103,7 @@
 "addr": "0x00461120",
 "name": "AGO_vProcessPart",
 "src": "src/AGO/AGO.c",
-"len": 2480,
+"len": 2476,
 "verdict": "MISMATCH"
 },
 {
@@ -16159,7 +16159,7 @@
 "addr": "0x004626B0",
 "name": "CreateType35AGO",
 "src": "src/AGO/AGO.c",
-"len": 448,
+"len": 454,
 "verdict": "MISMATCH"
 },
 {
@@ -16236,7 +16236,7 @@
 "addr": "0x00463390",
 "name": "AGO_vAddParticle",
 "src": "src/AGO/AGO.c",
-"len": 5595,
+"len": 5383,
 "verdict": "MISMATCH"
 },
 {

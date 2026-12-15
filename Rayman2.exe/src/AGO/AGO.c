@@ -319,10 +319,11 @@ AGO_Part *AGO_vCreatePart(unsigned long parm_ulType, MTH3D_tdstVector *pPosition
 	if ((parm_ulType & AGO_TYPEMASK) == AGO_GOTO)
 	{
 
+		int j;
+
 		p->fTimeLimit = MTH_C_ZERO;
-		p->vInitialPosition.xX = MTH_M_xMul(MTH_M_xSub(p->vDirection.xX, p->vPosition.xX), MTH_C_ONE / AGO_GOTO_STEP);
-		p->vInitialPosition.xY = MTH_M_xMul(MTH_M_xSub(p->vDirection.xY, p->vPosition.xY), MTH_C_ONE / AGO_GOTO_STEP);
-		p->vInitialPosition.xZ = MTH_M_xMul(MTH_M_xSub(p->vDirection.xZ, p->vPosition.xZ), MTH_C_ONE / AGO_GOTO_STEP);
+		for (j = 0 ; j < 3 ; j++)
+			(&p->vInitialPosition.xX)[j] = MTH_M_xMul(MTH_M_xSub((&p->vDirection.xX)[j], (&p->vPosition.xX)[j]), MTH_C_ONE / AGO_GOTO_STEP);
 	}
 
 	if ((parm_ulType & AGO_TYPEMASK) == AGO_2DSPIRALE)
@@ -682,14 +683,15 @@ void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p
             MTH3D_tdstVector stV1, stV2;
             MTH_tdxReal fNorm;
 
-            stV2.xX = MTH_M_xNeg(p->vDirection.xX);
-            stV2.xY = MTH_M_xNeg(p->vDirection.xY);
+            /* 0x00460A10 */
+            stV2.xX = -(p->vDirection.xX);
+            stV2.xY = -(p->vDirection.xY);
             stV2.xZ = MTH_C_ZERO;
             fNorm = MTH_M_xSqrt(MTH_M_xSqrAddSqr(stV2.xX, stV2.xY));
             if (fNorm >= MTH_M_xConstFloatToReal(0.01f))
             {
                 fNorm = MTH_M_xInv(fNorm);
-                stV1.xX = MTH_M_xMul(MTH_M_xNeg(p->vDirection.xY), fNorm);
+                stV1.xX = -(MTH_M_xMul(p->vDirection.xY, fNorm));
                 stV1.xY = MTH_M_xMul(p->vDirection.xX, fNorm);
                 stV1.xZ = MTH_C_ZERO;
                 stV2.xX = MTH_M_xMul(stV2.xX, fNorm);
@@ -719,11 +721,12 @@ void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p
             if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE3)
                 stV1.xZ = MTH_C_ZERO;
 
-            TempPos.xX = MTH_M_xAdd(p->vInitialPosition.xX, MTH_M_xMul(stV1.xX, MTH_C_Inv2));
-            TempPos.xY = MTH_M_xAdd(p->vInitialPosition.xY, MTH_M_xMul(stV1.xY, MTH_C_Inv2));
-            TempPos.xZ = MTH_M_xAdd(p->vInitialPosition.xZ, MTH_M_xMul(stV1.xZ, MTH_C_Inv2));
+            /* 0x00460DCB */
+            TempPos.xX = MTH_M_xSub(p->vInitialPosition.xX, MTH_M_xMul(stV1.xX, MTH_C_MinusInv2));
+            TempPos.xY = MTH_M_xSub(p->vInitialPosition.xY, MTH_M_xMul(stV1.xY, MTH_C_MinusInv2));
+            TempPos.xZ = MTH_M_xSub(p->vInitialPosition.xZ, MTH_M_xMul(stV1.xZ, MTH_C_MinusInv2));
 
-            stV2.xX = MTH_M_xNeg(stV1.xY);
+            stV2.xX = -(stV1.xY);
             stV2.xY = stV1.xZ;
             stV2.xZ = MTH_C_ZERO;
 
@@ -1846,8 +1849,8 @@ void AGO_vAddParticle(unsigned long PartType,
 				{
 					MTH_tdxReal angle = MTH_M_xDiv(MTH_M_xMul(MTH_M_xLongToReal(i), MTH_M_xConstFloatToReal(6.28f)), MTH_M_xLongToReal(Number));
 
-					cos1 = (float)cos(angle);
-					sin1 = (float)sin(angle);
+					cos1 = COSINUS(angle);
+					sin1 = SINUS(angle);
 					g_AGO_AnimTimeScale=FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.2f), MTH_C_3);
 					Pos.xX = p_stPosition->xX + MTH_M_xMul(fRadius, cos1);
 					Pos.xY = p_stPosition->xY + MTH_M_xMul(fRadius, sin1);
@@ -1917,9 +1920,9 @@ void AGO_vAddParticle(unsigned long PartType,
 
 			scale = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.10f), MTH_M_xConstFloatToReal(0.15f));
 
-			Pos.xX = Direction.xX + FLOAT_RANGED_RANDOM(MTH_C_MinusONE, MTH_C_ONE);
-			Pos.xY = Direction.xY + FLOAT_RANGED_RANDOM(MTH_C_MinusONE, MTH_C_ONE);
-			Pos.xZ = Direction.xZ + FLOAT_RANGED_RANDOM(MTH_C_MinusONE, MTH_C_ONE);
+			/* 0x004639D7 */
+			for (i = 0 ; i < 3 ; i++)
+				(&Pos.xX)[i] = (&Direction.xX)[i] + FLOAT_RANGED_RANDOM(MTH_C_MinusONE, MTH_C_ONE);
 
 			AGO_vCreatePart( AGO_FASEGOINGTO ,  &Pos,  &Direction,  parameter , scale, scale, hVisualMaterial);
 		}
@@ -1993,13 +1996,12 @@ void AGO_vAddParticle(unsigned long PartType,
 
 		case 29:
 			{
-
-				Pos.xX = p_stPosition->xX + MTH_M_xMul(MTH_M_xLongToReal(8), p_stDirection->xX) + FLOAT_RANGED_RANDOM(-MTH_C_4, MTH_C_4);
-				Direction.xX = FLOAT_RANGED_RANDOM(-MTH_C_Inv2, MTH_C_Inv2);
-				Pos.xY = p_stPosition->xY + MTH_M_xMul(MTH_M_xLongToReal(8), p_stDirection->xY) + FLOAT_RANGED_RANDOM(-MTH_C_4, MTH_C_4);
-				Direction.xY = FLOAT_RANGED_RANDOM(-MTH_C_Inv2, MTH_C_Inv2);
-				Pos.xZ = p_stPosition->xZ + MTH_M_xMul(MTH_M_xLongToReal(8), p_stDirection->xZ) + FLOAT_RANGED_RANDOM(-MTH_C_4, MTH_C_4);
-				Direction.xZ = FLOAT_RANGED_RANDOM(-MTH_C_Inv2, MTH_C_Inv2);
+				/* 0x00463E04 */
+				for (i = 0 ; i < 3 ; i++)
+				{
+					(&Pos.xX)[i] = (&p_stPosition->xX)[i] + MTH_M_xMul(MTH_M_xLongToReal(8), (&p_stDirection->xX)[i]) + FLOAT_RANGED_RANDOM(-MTH_C_4, MTH_C_4);
+					(&Direction.xX)[i] = FLOAT_RANGED_RANDOM(-MTH_C_Inv2, MTH_C_Inv2);
+				}
 
 				scale = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.12f), MTH_M_xConstFloatToReal(0.19f));
 				AGO_vCreatePart( AGO_ZELDA |  AGO_MOVINGSINXY |  AGO_APPEAR,  &Pos,  &Direction,  MTH_C_Inv2 , scale, scale, hVisualMaterial );
@@ -2076,11 +2078,12 @@ void AGO_vAddParticle(unsigned long PartType,
 
 		case 45:
 			{
+				/* 0x004642EE */
 				for (i = 9 ; i ; i--)
 				{
-					Direction.xX = FLOAT_RANGED_RANDOM(-MTH_M_xMul(MTH_C_2, parameter), MTH_M_xMul(MTH_C_2, parameter));
-					Direction.xY = FLOAT_RANGED_RANDOM(-MTH_M_xMul(MTH_C_2, parameter), MTH_M_xMul(MTH_C_2, parameter));
-					Direction.xZ = FLOAT_RANGED_RANDOM(-MTH_M_xMul(MTH_M_xConstFloatToReal(0.2f), parameter), MTH_M_xMul(MTH_M_xLongToReal(6), parameter));
+					Direction.xX = FLOAT_RANGED_RANDOM(MTH_M_xMul(MTH_C_Minus2, parameter), MTH_M_xMul(MTH_C_2, parameter));
+					Direction.xY = FLOAT_RANGED_RANDOM(MTH_M_xMul(MTH_C_Minus2, parameter), MTH_M_xMul(MTH_C_2, parameter));
+					Direction.xZ = FLOAT_RANGED_RANDOM(MTH_M_xMul(MTH_M_xConstFloatToReal(-0.2f), parameter), MTH_M_xMul(MTH_M_xLongToReal(6), parameter));
 					scale = FLOAT_RANGED_RANDOM(MTH_M_xMul(MTH_M_xConstFloatToReal(0.8f), parameter), MTH_M_xMul(MTH_M_xConstFloatToReal(0.16f), parameter));
 					AGO_vCreatePart( AGO_FALLING | AGO_SHADE_MID  | AGO_UNSCALING_FAST ,  &Pos,  &Direction,  parameter, scale, scale, hVisualMaterial );
 				}
@@ -2091,8 +2094,9 @@ void AGO_vAddParticle(unsigned long PartType,
 			{
 				g_AGO_AnimTimeScale = MTH_M_xConstFloatToReal(0.7f);
 				AGO_vCreatePart( AGO_STILL | AGO_SCALING_SLOW,  &Pos,  NULL,  MTH_M_xConstFloatToReal(0.01f) , MTH_M_xMul(MTH_C_Inv2, parameter), MTH_M_xMul(MTH_C_Inv2, parameter), hVisualMaterial );
-				Pos.xX += FLOAT_RANGED_RANDOM(-MTH_M_xMul(MTH_C_2, parameter), MTH_M_xMul(MTH_C_2, parameter));
-				Pos.xY += FLOAT_RANGED_RANDOM(-MTH_M_xMul(MTH_C_2, parameter), MTH_M_xMul(MTH_C_2, parameter));
+				/* 0x0046444A */
+				Pos.xX += FLOAT_RANGED_RANDOM(MTH_M_xMul(MTH_C_Minus2, parameter), MTH_M_xMul(MTH_C_2, parameter));
+				Pos.xY += FLOAT_RANGED_RANDOM(MTH_M_xMul(MTH_C_Minus2, parameter), MTH_M_xMul(MTH_C_2, parameter));
 				g_AGO_AnimTimeScale = MTH_M_xConstFloatToReal(1.25f);
 				AGO_vCreatePart( AGO_STILL | AGO_SCALING_SLOW,  &Pos,  NULL,  MTH_M_xConstFloatToReal(0.01f) , MTH_M_xMul(MTH_C_Inv2, parameter), MTH_M_xMul(MTH_C_Inv2, parameter), hVisualMaterial );
 			}
@@ -2154,14 +2158,16 @@ void AGO_vAddParticle(unsigned long PartType,
 
 		case 55:
 			{
+				int j;
+
 				scale = Direction.xX;
 				/* 0x0046469E */
 				i = MTH_M_xRealToLong(Direction.xY) + 1;
 				for ( ; i ; i--)
 				{
-					Direction.xX = FLOAT_RANGED_RANDOM(-parameter, parameter);
-					Direction.xY = FLOAT_RANGED_RANDOM(-parameter, parameter);
-					Direction.xZ = FLOAT_RANGED_RANDOM(-parameter, parameter);
+					/* 0x0046469A */
+					for (j = 0 ; j < 3 ; j++)
+						(&Direction.xX)[j] = FLOAT_RANGED_RANDOM(-parameter, parameter);
 					AGO_vCreatePart( AGO_MOVING |  AGO_SHADE_FAST,  &Pos, &Direction,  MTH_C_ONE , scale, scale, hVisualMaterial );
 				}
 			}
