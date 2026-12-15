@@ -1649,14 +1649,14 @@
 "name": "fn_vTreatDynamicHierarchy",
 "src": "src/GAM/GameEng.c",
 "len": 585,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040AA10",
 "name": "fn_vTreatDynamicHierarchyOfPlatForms",
 "src": "src/GAM/GameEng.c",
 "len": 379,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040AB90",
@@ -9867,7 +9867,7 @@
 "name": "Mmg_fn_vFreeBlock",
 "src": "src/MMG/CpaMmg.c",
 "len": 128,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00442650",
@@ -10020,7 +10020,7 @@
 "addr": "0x004435E0",
 "name": "MOR_fn_xPrepareMorph",
 "src": "src/MOR/u_morph.c",
-"len": 645,
+"len": 688,
 "verdict": "MISMATCH"
 },
 {
@@ -10041,8 +10041,8 @@
 "addr": "0x00443C00",
 "name": "MOR_fn_vMorphTo",
 "src": "src/MOR/u_morph.c",
-"len": 306,
-"verdict": "MISMATCH"
+"len": 342,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00443D60",
@@ -10111,8 +10111,8 @@
 "addr": "0x004444A0",
 "name": "MOR_fn_vDeleteGeometricObject",
 "src": "src/MOR/u_morph.c",
-"len": 119,
-"verdict": "MISMATCH"
+"len": 204,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00444570",

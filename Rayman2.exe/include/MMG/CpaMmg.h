@@ -48,6 +48,8 @@
 
 #define Mmg_M_UpdateLastError(uwMyErr, szPersonalTxt) Erm_M_UpdateLastError (Mmg, C_ucErmDefaultChannel, uwMyErr, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, szPersonalTxt);
 
+#define Mmg_M_UpdateLastErrorWithCurrentModeInfo(uwMyErr, szPersonalTxt, ucChannel) Erm_M_UpdateLastError (Mmg, C_ucErmDefaultChannel, uwMyErr, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, szPersonalTxt);
+
 #define Mmg_MCreateCriticalSection() InitializeCriticalSection (&g_csMmg)
 #define Mmg_MEnterCriticalSection() EnterCriticalSection (&g_csMmg)
 #define Mmg_MLeaveCriticalSection() LeaveCriticalSection (&g_csMmg)

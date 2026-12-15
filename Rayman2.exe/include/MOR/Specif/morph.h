@@ -1,6 +1,8 @@
 #ifndef MOR_SPECIF_MORPH_H
 #define MOR_SPECIF_MORPH_H
 
+#include "PO/POHandl.h"
+
 typedef struct MOR_stMorphStruct_
 {
 	ACP_tdxBool	bInUse;
@@ -14,8 +16,8 @@ typedef struct MOR_stMorphStruct_
 	int                        iStep;
 	int                        iCurrent;
 	unsigned short             xChannelIndex;             /* 0x00443890 */
-	void                      *hOriginalPhysicalObject;
-	void                      *p_stMorphPO;
+	PO_tdxHandleToPhysicalObject hOriginalPhysicalObject;
+	PO_tdxHandleToPhysicalObject p_stMorphPO;
 } MOR_tdstMorphStruct;
 
 #endif

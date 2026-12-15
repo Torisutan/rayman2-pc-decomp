@@ -36,8 +36,6 @@
 unsigned char TMP_g_ucMemoryBlock;
 CRITICAL_SECTION g_csMmg;   /* 0x50B0C0 */
 
-#define MMG_POOL_GUARD_DWORD 0xe123456eu
-
 #define MMG_g_ucErrorContext  g_ucMmgModuleId   /* 0x004A11C4 */
 
 /* 0x004a3fd4 */
@@ -76,34 +74,31 @@ void __cdecl Mmg_fn_cCheckAlignmentValidity(void)
 {
 }
 
-/* 0x00404540 */
-void __cdecl Mmg_fn_vWriteOverflowCheckKey(void *pDst)
-{
-    char *p_cTarget = (char *)pDst;
-    char *p_cScan;
-    char *p_cSource;
-    unsigned long ulOverflowCheckKey = MMG_POOL_GUARD_DWORD;
+/* 0x4423B0 */
+void Mmg_fn_vWriteOverflowCheckKey (char * p_cTarget){
+		char * p_cScan;
+		char * p_cSource;
+		unsigned long ulOverflowCheckKey = C_ulOverflowCheckKey;
 
-    for (p_cScan = p_cTarget, p_cSource = (char *)(&ulOverflowCheckKey);
-         p_cScan < p_cTarget + sizeof(uint32_t);
-         p_cScan++, p_cSource++) {
-        *p_cScan = *p_cSource;
-    }
+		for (p_cScan = p_cTarget, p_cSource = (char*) (&ulOverflowCheckKey);
+				p_cScan < p_cTarget+sizeof (C_TypeOfOverflowCheckKeyForBlockWithoutFree);
+				p_cScan++, p_cSource++){
+			*p_cScan = *p_cSource;
+		}
 }
 
-char __cdecl Mmg_fn_b_cIsItEqualToOverflowCheckKey(const void *pGuard)
-{
-    char *p_cTarget = (char *)pGuard;
-    char *p_cScan;
-    char *p_cSource;
-    unsigned long ulOverflowCheckKey = MMG_POOL_GUARD_DWORD;
+/* 0x4423E0 */
+char Mmg_fn_b_cIsItEqualToOverflowCheckKey (char * p_cTarget){
+		char * p_cScan;
+		char * p_cSource;
+		unsigned long ulOverflowCheckKey = C_ulOverflowCheckKey;
 
-    for (p_cScan = p_cTarget, p_cSource = (char *)(&ulOverflowCheckKey);
-         p_cScan < p_cTarget + sizeof(uint32_t);
-         p_cScan++, p_cSource++) {
-        if (*p_cScan != *p_cSource) break;
-    }
-    return (p_cScan == p_cTarget + sizeof(uint32_t));
+		for (p_cScan = p_cTarget, p_cSource = (char*) (&ulOverflowCheckKey);
+				p_cScan < p_cTarget+sizeof (C_TypeOfOverflowCheckKeyForBlockWithoutFree);
+				p_cScan++, p_cSource++){
+			if (*p_cScan != *p_cSource) break;
+		}
+		return ((char) (p_cScan == p_cTarget+sizeof (C_TypeOfOverflowCheckKeyForBlockWithoutFree)));
 }
 
 /* 0x00442420 */
@@ -251,55 +246,51 @@ void Mmg_fn_vDeleteBlock (unsigned char ucBlockId, unsigned char ucModuleId, str
 {
     struct tdstBlockInfoPriv_ *p_stMyBlockInfo = p_stMyBlocksInfo+ucBlockId;
 
-    (void)ucModuleId;
-
     CPA_FREE(p_stMyBlockInfo->p_cBeginBlock);
     p_stMyBlockInfo->p_cBeginBlock = C_p_cBlockNotValidKey;
 }
 
-void *__cdecl fn_p_vDynAlloc(uint32_t ulSize, unsigned char ucChannel)
-{
-    uint32_t ulDwordCount;
-    uint32_t *pAlloc;
-    uint32_t *pAligned;
+void * fn_p_vDynAlloc (unsigned long ulSize, unsigned char ucChannel){
+        unitAlloc *p_uaMalloc;
+        unsigned long ulMalloc;
 
-    if (ulSize == 0) {
-        return NULL;
-    }
+        if (ulSize == 0){
+                return NULL;
+        }
 
-    Mmg_MEnterCriticalSection();
+		Mmg_MEnterCriticalSection();
 
-    if ((ulSize & 3u) != 0) {
-        ulSize = (ulSize & 0xfffffffcu) + 4u;
-    }
+        Mmg_M_BigBoundSize (ulSize, C_uwAllocSize);
+        ulSize >>= C_uwShiftAllocSize;
+        ulSize += (C_ucMallocHeaderSize + C_ucMallocFooterSize);
 
-    ulDwordCount = (ulSize >> 2) + 1u;
-    pAlloc = (uint32_t *)CPA_MALLOC(ulDwordCount * 4u);
-    pAligned = pAlloc;
-    if (((uintptr_t)pAlloc & 3u) != 0) {
-        pAligned = (uint32_t *)((((uintptr_t)pAlloc) & ~(uintptr_t)3u) + 4u);
-    }
+        p_uaMalloc = (unitAlloc *) CPA_MALLOC (ulSize<<C_uwShiftAllocSize);
+        ulMalloc = (unsigned long) p_uaMalloc;
 
-    if (pAlloc != pAligned) {
-        Erm_M_UpdateLastError(Mmg, C_ucErmDefaultChannel, E_uwMmgPbDynAllacationAlignment, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
-    }
+        Mmg_M_BigBoundSize (ulMalloc, C_uwAllocSize);
+        if (p_uaMalloc != (unitAlloc *) ulMalloc){
+			Mmg_M_UpdateLastErrorWithCurrentModeInfo (E_uwMmgPbDynAllacationAlignment, NULL, ucChannel);
+        }
 
-    if (pAlloc == NULL) {
-        Erm_M_UpdateLastError(Mmg, C_ucErmDefaultChannel, E_uwMmgPbDynAllacateMemory, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
-        Mmg_MLeaveCriticalSection();
-        return NULL;
-    }
+        if (p_uaMalloc == NULL){
+			Mmg_M_UpdateLastErrorWithCurrentModeInfo (E_uwMmgPbDynAllacateMemory, NULL, ucChannel);
+				Mmg_MLeaveCriticalSection();
+                return (NULL);
+        }
 
-    *pAlloc = ulDwordCount;
-    Mmg_MLeaveCriticalSection();
-    return pAlloc + 1;
+        *p_uaMalloc = (unitAlloc)ulSize;
+
+		Mmg_MLeaveCriticalSection();
+        return ( (void *) (p_uaMalloc + C_ucMallocHeaderSize) );
 }
 
-void __cdecl fn_vDynFree(void *pUser, unsigned char ucChannel)
-{
-    Mmg_MEnterCriticalSection();
-    CPA_FREE((uint8_t *)pUser - 4);
-    Mmg_MLeaveCriticalSection();
+void fn_vDynFree (void *p_vMemBlock, unsigned char ucChannel){
+		Mmg_MEnterCriticalSection();
+		{
+
+			CPA_FREE (((unitAlloc *)p_vMemBlock) - C_ucMallocHeaderSize);
+		}
+		Mmg_MLeaveCriticalSection();
 }
 
 /* 0x00442770 */
@@ -998,10 +989,10 @@ void Mmg_fn_vWhereIs (void * p_vPtr, unsigned short *p_uwModuleBlockId, void ** 
 /* 0x00443280 */
 void *__cdecl Mmg_fn_p_vGiveTheBeginingAddress(unsigned short uwModuleBlockId)
 {
-	unsigned char ucModuleId = uwModuleBlockId>>8;
-	unsigned char ucBlockId = uwModuleBlockId & 0xFF;
+	unsigned char ucModuleId = (unsigned char)(uwModuleBlockId>>8);
+	unsigned char ucBlockId = (unsigned char)(uwModuleBlockId & 0xFF);
 
-	return (((tdstBlockInfo *)g_a_p_stMmgModuleBlocksInfo[ucModuleId])[ucBlockId].p_cBeginBlock);
+	return ((g_a_p_stMmgModuleBlocksInfo[ucModuleId])[ucBlockId].p_cBeginBlock);
 }
 
 /* 0x004432B0 */
@@ -1040,9 +1031,11 @@ unsigned char __cdecl Mmg_fn_ucGiveChannelId(unsigned long ulThreadId,
     return ucI;
 }
 
-void __cdecl Mmg_fn_vReleaseChannelId(unsigned char ucChannelId)
-{
-    g_stGeneralChannelInfo.d_stTabChannelInfo[ucChannelId].ucGroupId = C_ucMmgInvalidGroup;
+void Mmg_fn_vReleaseChannelId(unsigned char ucChannelId) {
+
+	tdstChannelInfo * p_stChannelInfo = g_stGeneralChannelInfo.d_stTabChannelInfo+ucChannelId;
+
+	p_stChannelInfo->ucGroupId = C_ucMmgInvalidGroup;
 }
 
 /* 0x00443360 */
