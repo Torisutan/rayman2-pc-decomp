@@ -141,8 +141,8 @@ long SND_fn_lPlaySwitch(tduRefRes num_res,SoundParam* par,long prio,SND_td_pfn_v
 SndBool SND_CALL SND_fn_bSetParamSwitch(long voice,SoundParam* par)
 {
 	switch_voice *pstSwitchVoice=(switch_voice*)voice;
-	tduRefRes	new_res;
 	unsigned char	ucScale=0x7F;
+	tduRefRes	new_res;
 	SndBool		bResult=FALSE;
 	SoundParam	stSoundParam;
 

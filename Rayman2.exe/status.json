@@ -1670,7 +1670,7 @@
 "name": "fn_vSendBackGroundColor",
 "src": "src/GAM/GameEng.c",
 "len": 151,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040ADA0",
@@ -2020,7 +2020,7 @@
 "name": "fn_bIsThisZdeInClashWithCharacterZdeOfTypes",
 "src": "src/GAM/ZdxStuff.c",
 "len": 743,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040D290",
@@ -2601,21 +2601,21 @@
 "name": "RetMicroSonoreDNX",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00411800",
 "name": "RetMicroSonoreDNY",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00411890",
 "name": "RetMicroSonoreDNZ",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00411920",
@@ -8936,7 +8936,7 @@
 "name": "DNM_p_stObstacleCameraObstacle",
 "src": "src/MEC/DNMCame.c",
 "len": 4054,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00435640",
@@ -9230,7 +9230,7 @@
 "name": "MEC_fn_vDeleteHangingObstacle",
 "src": "src/MEC/MECTools.c",
 "len": 373,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00437970",
@@ -9300,7 +9300,7 @@
 "name": "MEC_fn_vNormalMode",
 "src": "src/MEC/MECTools.c",
 "len": 169,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00437DD0",
@@ -9447,7 +9447,7 @@
 "name": "MEC_fn_vAddTiltSpeed",
 "src": "src/MEC/MECOpt.c",
 "len": 431,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0043E250",
@@ -9580,7 +9580,7 @@
 "name": "MTH_fn_vVectorPlaneProjection",
 "src": "src/MEC/DNMMTH.c",
 "len": 231,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x004407A0",
@@ -14746,7 +14746,7 @@
 "name": "raj_next_part",
 "src": "src/SND/sndtheme.c",
 "len": 354,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004595D0",
@@ -14760,7 +14760,7 @@
 "name": "start_new_theme",
 "src": "src/SND/sndtheme.c",
 "len": 109,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004596E0",
@@ -15047,7 +15047,7 @@
 "name": "SND_fn_bSetParamSwitch",
 "src": "src/SND/sndswtch.c",
 "len": 312,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045A830",
@@ -15599,8 +15599,8 @@
 "addr": "0x0045C210",
 "name": "HIE_fn_vSendStaticWorldToViewport",
 "src": "src/HIE/HieDraw.c",
-"len": 328,
-"verdict": "MISMATCH"
+"len": 331,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045C360",
@@ -15613,21 +15613,21 @@
 "addr": "0x0045C450",
 "name": "HIE_fn_vSendCharacterToViewport",
 "src": "src/HIE/HieDraw.c",
-"len": 1023,
+"len": 1027,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0045C850",
 "name": "HIE_fn_hFindAllMirrorsInHierarchy",
 "src": "src/HIE/HieDraw.c",
-"len": 333,
-"verdict": "MISMATCH"
+"len": 475,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045CA30",
 "name": "HIE_fn_vSendSPOToFixViewport",
 "src": "src/HIE/HieDraw.c",
-"len": 606,
+"len": 581,
 "verdict": "MISMATCH"
 },
 {
@@ -15662,8 +15662,8 @@
 "addr": "0x0045D150",
 "name": "HIE_fn_bIsSegmentIntersectedInCameraSector",
 "src": "src/HIE/HiePick.c",
-"len": 232,
-"verdict": "MISMATCH"
+"len": 299,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045D280",
@@ -20801,7 +20801,7 @@
 "name": "fn_p_stEngineGotoKeyWord",
 "src": "src/AI/Keyword.c",
 "len": 400,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x004894D0",

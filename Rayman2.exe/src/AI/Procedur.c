@@ -180,11 +180,6 @@ static const unsigned long AI_3D_xOne_bits       = 0x3F800000u;
 #define AI_3D_M_pEngineObj(so)     HIE_fn_hGetSuperObjectObject((so))
 #define AI_3D_M_hDynam(so)         (((struct tdstEngineObject_ *)AI_3D_M_pEngineObj(so))->h_Dynam)
 
-static __inline ACP_tdxBool HIE_fn_SO_bHasNoTransformationMatrix( struct HIE_tdstSuperObject_ *_hSO )
-{
-    return (ACP_tdxBool) (_hSO->ulFlags & HIE_C_Flag_ulNoTransformationMatrix);
-}
-
 static __inline void fn_v3dDataSetAnimMatrixHasChanged(MS_tdxHandleTo3dData h_3dData)
 {
 	h_3dData->bAnimMatrixChanged = TRUE;

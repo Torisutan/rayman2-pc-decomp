@@ -19,8 +19,8 @@ tduRefRes SND_fn_tdGetEffectiveResourceRandom(tduRefRes res_random)
 	uRes = res_random;
 	pRandomList = &(uRes.pstPtr->uRes.stRandom);
 
-	lPreviousResChoosen = C_NEVER_CHOOSEN;
 	lPreviousElementChoosen = C_NEVER_CHOOSEN;
+	lPreviousResChoosen = C_NEVER_CHOOSEN;
 	if (pRandomList->lLastResChoosen >= 0)
 	{
 		SNDLST2_M_StaticGetElementNumber(pRandomList, pRandomElement, pRandomList->lLastResChoosen,i);

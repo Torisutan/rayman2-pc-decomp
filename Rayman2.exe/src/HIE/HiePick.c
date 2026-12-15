@@ -29,16 +29,6 @@ MTH_tdxReal HiePick_VoidReal;
 #include "GAM/GAM_types.h"
 #include "GAM/Actions/SectInfo.h"
 
-static __inline ACP_tdxBool	HIE_fn_SO_bHasABoxBoundingVolume( struct HIE_tdstSuperObject_ *_hSO )
-{
-	return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulTypeOfBoundingVolume);
-}
-
-static __inline ACP_tdxBool	HIE_fn_SO_bHasNoTransformationMatrix( struct HIE_tdstSuperObject_ *_hSO )
-{
-	return (ACP_tdxBool) (_hSO->ulFlags & HIE_C_Flag_ulNoTransformationMatrix);
-}
-
 #define M_hGetRepositionZoneFromPo(Po) \
     (GLI_vGetVisualSetLOD(PO_fn_hGetVisualSet(Po), 0, &HiePick_VoidReal, &HiePick_GeoHandle), HiePick_GeoHandle)
 
@@ -71,21 +61,21 @@ ACP_tdxBool HIE_fn_bIsSegmentIntersectedInCameraSector(POS_tdstCompletePosition 
     POS_fn_vInvertIsoMatrix(&stInv, p_stMatA);
     POS_fn_vGetTranslationVector(&stInv, &stT1);
     POS_fn_vGetTranslationVector(p_stMatB, &stT2);
-    stAB.xX = stT2.xX - stT1.xX;
-    stAB.xY = stT2.xY - stT1.xY;
-    stAB.xZ = stT2.xZ - stT1.xZ;
+    MTH3D_M_vSubVector(&stAB, &stT2, &stT1);
 
     hEngine = (struct tdstEngineObject_ *)hCamera->hLinkedObject.p_Void;
     hSector = fn_h_SectInfoGetCurrentSector(hEngine->h_SectInfo);
 
-    if (HIE_bIntersectSegmentWithFirstSuperObject(&stT1, &stAB, hSector,
+    MTH3D_M_vCopyVector(&stT2, &stAB);
+    if (HIE_bIntersectSegmentWithFirstSuperObject(&stT1, &stT2, hSector,
                                                   &stHit, &stNormal, &hHitSO))
         return 1;
 
     hSectStruct = (SECT_tdstSector *)hSector->hLinkedObject.p_Void;
     p_stNode = LST2_M_StaticGetFirstElement(&hSectStruct->stListOfSectorsInGraphicInteraction);
     while (p_stNode != NULL) {
-        if (HIE_bIntersectSegmentWithFirstSuperObject(&stT1, &stAB, p_stNode->hPointerOfSectorSO,
+        MTH3D_M_vCopyVector(&stT2, &stAB);
+        if (HIE_bIntersectSegmentWithFirstSuperObject(&stT1, &stT2, p_stNode->hPointerOfSectorSO,
                                                       &stHit, &stNormal, &hHitSO))
             return 1;
         p_stNode = LST2_M_StaticGetNextElement(p_stNode);

@@ -91,9 +91,8 @@ SndBool	raj_next_part(active_theme *theme)
 		}
 		else
 		{
-			hPart=SNDLST2_M_StaticGetFirstElement(&(pstBlock->uRes.stTheme));
+			theme->hNextPart=SNDLST2_M_StaticGetFirstElement(&(pstBlock->uRes.stTheme));
 			theme->lNextPartIndice=0;
-			theme->hNextPart=hPart;
 		}
 	}
 	else
@@ -223,7 +222,6 @@ SndBool change_theme(active_theme *theme,tduRefRes new_theme)
 void start_new_theme(active_theme *theme,tduRefRes theme_res)
 {
     tdstTypeThemeMem     *pstThemeRes;
-    hThemePart           hFirst;
 
     theme->uCurrentThemeRes=theme_res;
     theme->bTransiting=FALSE;
@@ -245,17 +243,16 @@ void start_new_theme(active_theme *theme,tduRefRes theme_res)
 
 	theme->pc_lNbThemeLoops=0;
 	theme->lCurrentPartIndice=0;
-	hFirst=SNDLST2_M_StaticGetFirstElement(pstThemeRes);
+	theme->hCurrentPart=SNDLST2_M_StaticGetFirstElement(pstThemeRes);
 	theme->lNextPartIndice=0;
-	theme->hCurrentPart=hFirst;
-	theme->hNextPart=hFirst;
-	theme->uNextRes=hFirst->uRes;
+	theme->hNextPart=theme->hCurrentPart;
+	theme->uNextRes=theme->hCurrentPart->uRes;
 
-	if (hFirst->bLoopStart)
+	if (theme->hCurrentPart->bLoopStart)
 	{
-		theme->hLoopingPart=hFirst;
-		theme->lLoopingPartIndice=0;
-		theme->lNbLoopLeft=hFirst->lNbLoops;
+		theme->hLoopingPart=theme->hCurrentPart;
+		theme->lLoopingPartIndice=theme->lCurrentPartIndice;
+		theme->lNbLoopLeft=theme->hLoopingPart->lNbLoops;
 	}
 
     raj_next_part(theme);
