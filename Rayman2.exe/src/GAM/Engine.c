@@ -42,15 +42,6 @@
 /* 0x0049F8D4 */
 unsigned char GAM_PC_g_ucMode6SaveFlag = 1;
 
-static unsigned int gam_lcg_step(unsigned int seed)
-{
-    unsigned int s    = seed ^ 0x75bd924u;
-    unsigned int next = s * 0x41a7u + (unsigned int)((int)s / 0x1f31d * -0x7fffffff);
-    if ((int)next < 0)
-        next += 0x7fffffffu;
-    return next;
-}
-
 #include "SND/SND.h"
 
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"
@@ -132,8 +123,6 @@ void fn_vChooseTheGoodInit(void)
 {
 
     /* 0x402710 */
-    unsigned int   uVar;
-
     switch (g_stEngineStructure.eEngineMode)
     {
     case EM_ModeStartingProgram:
@@ -145,19 +134,22 @@ void fn_vChooseTheGoodInit(void)
 
         {
         unsigned char ucRNGCount = g_stEngineStructure.ucNumberOfLevels;
+        unsigned int  ulSeed;
 
+        ulSeed = MMG_g_ulLCGState;
         if (ucRNGCount == 0)
         {
             SNA_g_ucNextRelocationTableToLoad = 0;
         }
         else
         {
-            MMG_g_ulLCGState = gam_lcg_step(MMG_g_ulLCGState);
-            SNA_g_ucNextRelocationTableToLoad = (unsigned char)(MMG_g_ulLCGState % ucRNGCount);
+            MMG_PC_M_vStepLcgSeed(ulSeed);
+            SNA_g_ucNextRelocationTableToLoad = (unsigned char)(ulSeed % ucRNGCount);
         }
-        uVar = gam_lcg_step(MMG_g_ulLCGState);
-        SNA_PC_g_ucNextRelocationTableKind = (unsigned char)(uVar % 3);
-        MMG_g_ulLCGState = gam_lcg_step(uVar);
+        MMG_PC_M_vStepLcgSeed(ulSeed);
+        SNA_PC_g_ucNextRelocationTableKind = (unsigned char)(ulSeed % 3);
+        MMG_g_ulLCGState = ulSeed;
+        MMG_PC_M_vStepLcg();
         SNA_g_ulTableIndex = 0;
         GAM_PC_g_ucAlwaysSpawnCounter = (unsigned char)(MMG_g_ulLCGState % 0x14);
 

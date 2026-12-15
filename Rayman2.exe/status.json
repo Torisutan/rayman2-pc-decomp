@@ -332,7 +332,7 @@
 "addr": "0x00402020",
 "name": "GAM_fn_bCreateMainWindow",
 "src": "src/GAM/GameITF.c",
-"len": 278,
+"len": 270,
 "verdict": "MISMATCH"
 },
 {
@@ -340,7 +340,7 @@
 "name": "fn_bCreateMainDisplayScreen",
 "src": "src/GAM/GameITF.c",
 "len": 375,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004022D0",
@@ -416,7 +416,7 @@
 "addr": "0x00402960",
 "name": "fn_vLoadFix",
 "src": "src/GAM/Initeng.c",
-"len": 912,
+"len": 1653,
 "verdict": "MISMATCH"
 },
 {
@@ -640,7 +640,7 @@
 "addr": "0x00403730",
 "name": "fn_vInitLevelLoop",
 "src": "src/GAM/Initeng.c",
-"len": 2681,
+"len": 3467,
 "verdict": "MISMATCH"
 },
 {
@@ -689,7 +689,7 @@
 "addr": "0x00404700",
 "name": "fn_vChooseTheGoodInit",
 "src": "src/GAM/Engine.c",
-"len": 408,
+"len": 588,
 "verdict": "MISMATCH"
 },
 {

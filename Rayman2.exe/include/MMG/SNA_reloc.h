@@ -38,6 +38,20 @@ typedef struct SNA_PC_tdstGptTable_
 /* 0x004B7358 */
 extern SNA_PC_tdstGptTable *SNA_g_pGptContext;
 
+#define SNA_PC_M_vRekeyRelocationTable()                                                         \
+    {                                                                                            \
+        SNA_g_ucNextRelocationTableToLoad = (unsigned char)(g_stEngineStructure.ucNumberOfLevels \
+            - SNA_g_ucNextRelocationTableToLoad - SNA_PC_g_ucNextRelocationTableKind);           \
+        SNA_PC_g_ucNextRelocationTableKind = (unsigned char)(4 - SNA_PC_g_ucNextRelocationTableKind); \
+        MMG_PC_M_vStepLcg();                                                                     \
+        GAM_PC_g_ucAlwaysSpawnCounter = (unsigned char)(GAM_PC_g_ucAlwaysSpawnCounter            \
+            + (int)(MMG_g_ulLCGState) % 5 + 1);                                                  \
+        if (SNA_g_pGptContext != NULL)                                                           \
+            SNA_PC_vFreeGptTable(SNA_g_pGptContext);                                             \
+        SNA_g_pGptContext = NULL;                                                                \
+        SNA_g_pGptContext = SNA_fn_pLoadRelocationTable();                                       \
+    }
+
 #define SNA_C_lMaxLoadedTables  20
 extern unsigned long SNA_g_ulTableIndex;
 extern unsigned long SNA_PC_g_a_ulTableState[SNA_C_lMaxLoadedTables];

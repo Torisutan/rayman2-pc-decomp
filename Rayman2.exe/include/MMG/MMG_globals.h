@@ -113,13 +113,15 @@ extern MMG_PC_tduLcgPool MMG_PC_g_uLcgPool;   /* 0x00510EA0 */
 #define MMG_PC_C_PoolSlots      0x455
 #define MMG_PC_C_StubSize       15
 
-#define MMG_PC_M_vStepLcg()                                                                    \
+#define MMG_PC_M_vStepLcgSeed(ulSeed)                                                          \
     {                                                                                          \
-        unsigned int ulS_ = MMG_g_ulLCGState ^ 0x75bd924u;                                     \
-        MMG_g_ulLCGState = ulS_ * 0x41a7u + (unsigned int)((int)ulS_ / 0x1f31d * -0x7fffffff); \
-        if ((int)MMG_g_ulLCGState < 0)                                                         \
-            MMG_g_ulLCGState += 0x7fffffffu;                                                   \
+        unsigned int ulS_ = (ulSeed) ^ 0x75bd924u;                                             \
+        (ulSeed) = ulS_ * 0x41a7u + (unsigned int)((int)ulS_ / 0x1f31d * -0x7fffffff);         \
+        if ((int)(ulSeed) < 0)                                                                 \
+            (ulSeed) += 0x7fffffffu;                                                           \
     }
+
+#define MMG_PC_M_vStepLcg()     MMG_PC_M_vStepLcgSeed(MMG_g_ulLCGState)
 
 #define MMG_PC_M_vWriteStub(p, i, ucOp1, ucOp2)                                   \
     {                                                                             \

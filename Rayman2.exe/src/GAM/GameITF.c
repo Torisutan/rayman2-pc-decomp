@@ -1029,9 +1029,7 @@ int GAM_fn_bCreateMainWindow(HINSTANCE hInstance, int iShowCmd)
 
     atomClass = RegisterClassA(&wc);
     if (atomClass == 0)
-    {
-        return 0;
-    }
+        goto fail;
 
     iCxFixedFrame = GetSystemMetrics(SM_CXFRAME);
     iCyFixedFrame = GetSystemMetrics(SM_CYFRAME);
@@ -1047,9 +1045,7 @@ int GAM_fn_bCreateMainWindow(HINSTANCE hInstance, int iShowCmd)
         iCyCaption + 200 + iCyFixedFrame * 2,
         NULL, NULL, hInstance, NULL);
     if (hWnd == NULL)
-    {
-        return 0;
-    }
+        goto fail;
 
     *g_hWnd = (HANDLE)hWnd;
     SetWindowTextA(hWnd, GAM_PC_SZ_WNDTITLE);  /* 0x0049F140 */
@@ -1061,6 +1057,9 @@ int GAM_fn_bCreateMainWindow(HINSTANCE hInstance, int iShowCmd)
     Erm_fn_vSetWndHdl4Request(hWnd);
 
     return fn_bCreateMainDisplayScreen();
+
+fail:
+    return 0;
 }
 
 int __cdecl fn_bCreateMainDisplayScreen(void)
@@ -1102,10 +1101,8 @@ int __cdecl fn_bCreateMainDisplayScreen(void)
     stVpAttrib.iOffsetPosX            = 0;
     stVpAttrib.iOffsetPosY            = 0;
 
-    if (GLD_bCreateViewport(g_hDeviceHandle, &stVpAttrib, &g_hViewport) == 0)
-        goto fail;
-
-    if (GLD_bGiveSpecificAttributesToViewport(g_hDeviceHandle, g_hViewport, (void *)&g_Attributes3D) == 0)
+    if (GLD_bCreateViewport(g_hDeviceHandle, &stVpAttrib, &g_hViewport) == 0
+        || GLD_bGiveSpecificAttributesToViewport(g_hDeviceHandle, g_hViewport, (void *)&g_Attributes3D) == 0)
         goto fail;
 
     if (g_Attributes3D.p_stCam != NULL)
@@ -1129,8 +1126,8 @@ LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam,
     {
         case WM_CLOSE:
             PostMessageA((HWND)*g_hWnd, WM_DESTROY, 0, 0);
-            lResult = 1;
             iHandled = 1;
+            lResult = 1;
             break;
 
         case WM_DESTROY:
@@ -1143,9 +1140,9 @@ LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam,
             if (GAM_PC_g_ulPausePending != 0
                 && GAM_PC_g_ulPauseFlag == 0)
             {
+                iHandled = 1;
                 lResult = 0;
                 SND_PrintUsedStaticMemory();
-                iHandled = 1;
             }
             break;
 

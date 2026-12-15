@@ -70,33 +70,10 @@
 static const char GAM_ENG_szGameName[]       = "Rayman2";
 static const char GAM_ENG_szFixPtxPath[]     = "\\world\\levels\\fix.ptx";
 
-static unsigned int gam_lcg_step(unsigned int seed)
-{
-    unsigned int s    = seed ^ 0x75bd924u;
-    unsigned int next = s * 0x41a7u + (unsigned int)((int)s / 0x1f31d * -0x7fffffff);
-    if ((int)next < 0)
-        next += 0x7fffffffu;
-    return next;
-}
-
 /* 0x004099d0 */
 void         GAM_PC_fn_vCheckMemoryCanary(void);
 #include "AI/AI_Proto.h"
 #include "GAM/GamSave.h"
-
-/* 0x00500588 */
-static void gam_fix_rekey_reloc_table(void)
-{
-    SNA_g_ucNextRelocationTableToLoad = (unsigned char)(g_stEngineStructure.ucNumberOfLevels
-        - SNA_g_ucNextRelocationTableToLoad - SNA_PC_g_ucNextRelocationTableKind);
-    SNA_PC_g_ucNextRelocationTableKind = (unsigned char)(4 - SNA_PC_g_ucNextRelocationTableKind);
-    MMG_g_ulLCGState = gam_lcg_step(MMG_g_ulLCGState);
-    GAM_PC_g_ucAlwaysSpawnCounter = (unsigned char)(GAM_PC_g_ucAlwaysSpawnCounter + (int)(MMG_g_ulLCGState) % 5 + 1);
-    if (SNA_g_pGptContext != NULL)
-        SNA_PC_vFreeGptTable(SNA_g_pGptContext);
-    SNA_g_pGptContext = NULL;
-    SNA_g_pGptContext = SNA_fn_pLoadRelocationTable();
-}
 
 #include "IPT/IPT_Str.h"
 #include "IPT/IPT.h"
@@ -155,14 +132,14 @@ void __cdecl fn_vLoadFix(void)
     hSavedLevelNameList = g_stEngineStructure.hLevelNameList;
     SNA_PC_vVerifyCdLevelsFile();
     if (SNA_PC_fn_bProtectionGate() != 0)
-        gam_fix_rekey_reloc_table();
+        SNA_PC_M_vRekeyRelocationTable();
 
     sprintf(szFixSnaPath, "%s\\Fix.sna", fn_szGetLevelsDataPath());
     SNA_g_ucNextRelocationTableToLoad = 0xff;
     SNA_PC_g_ucNextRelocationTableKind = 0;
     SNA_fn_bReadAllMemoryBlocks(szFixSnaPath);
     if (SNA_PC_fn_bProtectionGate() != 0)
-        gam_fix_rekey_reloc_table();
+        SNA_PC_M_vRekeyRelocationTable();
 
     SNA_g_ucNextRelocationTableToLoad = 0xff;
     SNA_PC_g_ucNextRelocationTableKind = 1;
@@ -241,7 +218,7 @@ void __cdecl fn_vLoadFix(void)
 
     SNA_PC_vCloseGptFile();
     if (SNA_PC_fn_bProtectionGate() != 0)
-        gam_fix_rekey_reloc_table();
+        SNA_PC_M_vRekeyRelocationTable();
 
     sprintf(szFixSnaPath, "%s\\Fix.ptx", fn_szGetLevelsDataPath());
     GLI_PC_fn_vSetTexArchiveFileName(szFixSnaPath);
@@ -256,7 +233,7 @@ void __cdecl fn_vLoadFix(void)
     SNA_PC_vOpenSndFile(szFixGptPath);
     SNA_PC_vReadAndRelocateSnd(szFixGptPath);
     if (SNA_PC_fn_bProtectionGate() != 0)
-        gam_fix_rekey_reloc_table();
+        SNA_PC_M_vRekeyRelocationTable();
 #ifdef RAYMAN2_DREAMCAST_LEVELS
     fn_vDCLoadFix();
 #endif
@@ -575,19 +552,6 @@ static const char GAM_LL_szRegLanguage[] = "Language";   /* 0x0049F318 */
 /* 0x0049F2B4 */
 static unsigned long GAM_PC_g_ulBeforeFirstInitLevelLoop = 1;
 
-static void gam_drm_rekey_reloc_table(void)
-{
-    SNA_g_ucNextRelocationTableToLoad = (unsigned char)(g_stEngineStructure.ucNumberOfLevels
-        - SNA_g_ucNextRelocationTableToLoad - SNA_PC_g_ucNextRelocationTableKind);
-    SNA_PC_g_ucNextRelocationTableKind = (unsigned char)(4 - SNA_PC_g_ucNextRelocationTableKind);
-    MMG_g_ulLCGState = gam_lcg_step(MMG_g_ulLCGState);
-    GAM_PC_g_ucAlwaysSpawnCounter = (unsigned char)(GAM_PC_g_ucAlwaysSpawnCounter + (int)(MMG_g_ulLCGState) % 5 + 1);
-
-    if (SNA_g_pGptContext != NULL)
-        SNA_PC_vFreeGptTable(SNA_g_pGptContext);
-    SNA_g_pGptContext = NULL;
-    SNA_g_pGptContext = SNA_fn_pLoadRelocationTable();
-}
 extern void *g_AlphabetCharacterPointer;
 #include "GAM/Objinit.h"
 #include "GAM/Initeng.h"
@@ -690,13 +654,13 @@ void fn_vInitLevelLoop(void)
         SNA_g_ulTableIndex = 0;
 
         if (SNA_PC_fn_bProtectionGate() != 0)
-            gam_drm_rekey_reloc_table();
+            SNA_PC_M_vRekeyRelocationTable();
         SNA_g_ucNextRelocationTableToLoad = (unsigned char)cTableId;
         SNA_PC_g_ucNextRelocationTableKind = 0;
         SNA_fn_bReadAllMemoryBlocks(szPath208);
 
         if (SNA_PC_fn_bProtectionGate() != 0)
-            gam_drm_rekey_reloc_table();
+            SNA_PC_M_vRekeyRelocationTable();
         SNA_g_ucNextRelocationTableToLoad = (unsigned char)cTableId;
         SNA_PC_g_ucNextRelocationTableKind = 1;
         {
@@ -930,7 +894,7 @@ void fn_vInitLevelLoop(void)
         GLI_vEndofGeometricLoad();
         GLI_AddToProgressBar(1);
         if (SNA_PC_fn_bProtectionGate() != 0)
-            gam_drm_rekey_reloc_table();
+            SNA_PC_M_vRekeyRelocationTable();
 
         SNA_g_ucNextRelocationTableToLoad = (unsigned char)cTableId;
         SNA_PC_g_ucNextRelocationTableKind = 2;
@@ -944,7 +908,7 @@ void fn_vInitLevelLoop(void)
         SNA_vReadAndRelocateSnd(szPath480);
 
         if (SNA_PC_fn_bProtectionGate() != 0)
-            gam_drm_rekey_reloc_table();
+            SNA_PC_M_vRekeyRelocationTable();
 #ifdef RAYMAN2_DREAMCAST_LEVELS
         fn_vDCLoadLevel();
 #endif
@@ -955,7 +919,7 @@ void fn_vInitLevelLoop(void)
         GLI_AddToProgressBar(1);
         CAM_fn_vInitCameras();                        /* 0x40b8d0 */
 
-        MMG_g_ulLCGState = gam_lcg_step(MMG_g_ulLCGState);
+        MMG_PC_M_vStepLcg();
         SNA_g_ulTableIndex = MMG_g_ulLCGState;
         fn_vInitDeadLoop();                       /* 0x403150 */
 
