@@ -198,13 +198,12 @@ void __cdecl GLI_vDoMaterialSelection(
         p_stGlobals->GLI_stColorsMul.xA = 0.0f;
     }
 
-    xTmp = GLI_g_xBrightness - GLI_PRJ_K_xHalf;
-    p_stGlobals->GLI_stColorsAdd.xR = xTmp + p_stGlobals->GLI_stColorsAdd.xR;
-    p_stGlobals->GLI_stColorsAdd.xG = xTmp + p_stGlobals->GLI_stColorsAdd.xG;
-    p_stGlobals->GLI_stColorsAdd.xB = xTmp + p_stGlobals->GLI_stColorsAdd.xB;
-    p_stGlobals->GLI_stColorsMul.xR = xTmp + p_stGlobals->GLI_stColorsMul.xR;
-    p_stGlobals->GLI_stColorsMul.xG = xTmp + p_stGlobals->GLI_stColorsMul.xG;
-    p_stGlobals->GLI_stColorsMul.xB = xTmp + p_stGlobals->GLI_stColorsMul.xB;
+    p_stGlobals->GLI_stColorsAdd.xR = (GLI_g_xBrightness - GLI_PRJ_K_xHalf) + p_stGlobals->GLI_stColorsAdd.xR;
+    p_stGlobals->GLI_stColorsAdd.xG = (GLI_g_xBrightness - GLI_PRJ_K_xHalf) + p_stGlobals->GLI_stColorsAdd.xG;
+    p_stGlobals->GLI_stColorsAdd.xB = (GLI_g_xBrightness - GLI_PRJ_K_xHalf) + p_stGlobals->GLI_stColorsAdd.xB;
+    p_stGlobals->GLI_stColorsMul.xR = (GLI_g_xBrightness - GLI_PRJ_K_xHalf) + p_stGlobals->GLI_stColorsMul.xR;
+    p_stGlobals->GLI_stColorsMul.xG = (GLI_g_xBrightness - GLI_PRJ_K_xHalf) + p_stGlobals->GLI_stColorsMul.xG;
+    p_stGlobals->GLI_stColorsMul.xB = (GLI_g_xBrightness - GLI_PRJ_K_xHalf) + p_stGlobals->GLI_stColorsMul.xB;
 }
 
 void __cdecl GLI_ComputeClippingMask(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stG)

@@ -750,46 +750,46 @@ void __cdecl GLI_vSendObjectToParallelLightOtherType(struct GLI_tdstLight_ *p_st
     }
 }
 
-void __cdecl GLI_vSendObjectToLights(struct GLI_tdstLight_ **p_pstLights, GEO_tdstGeometricObject *p_stVtxBlk,
+void __cdecl GLI_vSendObjectToLights(struct GLI_tdstLight_ **p_stLight, GEO_tdstGeometricObject *p_stObject,
                                      GEO_tdstColor *p_stColorRLID, GEO_tdstColor *p_stColorRLIS,
-                                     GEO_tdstColor *p_stColorRLIA, long lCount, GLI_tdstInternalGlobalValuesFor3dEngine *p_stEngine)
+                                     GEO_tdstColor *p_stColorRLIA, long lNumberOfLights, GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobaleMT)
 {
     int lLight;
 
-    p_stColorRLIA->xR = 0.0f;
-    p_stColorRLIA->xG = 0.0f;
-    p_stColorRLIA->xB = 0.0f;
-    p_stColorRLIA->xA = 0.0f;
+    p_stColorRLIA->xR = MTH_C_ZERO;
+    p_stColorRLIA->xG = MTH_C_ZERO;
+    p_stColorRLIA->xB = MTH_C_ZERO;
+    p_stColorRLIA->xA = MTH_C_ZERO;
 
-    for (lLight = 0; lLight < lCount; lLight++) {
-        struct GLI_tdstLight_ *p_stLight = p_pstLights[lLight];
+    for (lLight = 0; lLight < lNumberOfLights; lLight++) {
+        struct GLI_tdstLight_ *p_stCurrentLight = p_stLight[lLight];
         long lType;
 
-        if (p_stLight == 0) {
+        if (p_stCurrentLight == 0) {
             continue;
         }
-        if (p_stLight->bValid == 0) {
+        if (p_stCurrentLight->bValid == 0) {
             continue;
         }
         if (GLI_PC_g_aucActiveLightForChar[lLight] == 0) {
             continue;
         }
-        lType = p_stLight->lTypeOfLight;
-        if (lType == 4) {
-            GLI_PC_fn_vAccumulateLightColor(p_stLight, p_stVtxBlk, &p_stColorRLIA->xR);
-        } else if (lType == 2) {
-            GLI_PC_fn_vDispatchLightAccumulation(p_stLight, p_stVtxBlk, &p_stColorRLID->xR, p_stEngine);
-        } else if (lType == 1) {
-            GLI_PC_fn_vOffsetVerticesByLightProjection(p_stLight, p_stVtxBlk, &p_stColorRLID->xR, p_stEngine);
-        } else if (lType == 5) {
-            GLI_vSendObjectToParallelLightOtherType(p_stLight, p_stVtxBlk, &p_stColorRLID->xR, p_stEngine);
-        } else if (lType == 3) {
-            if (GLI_PC_fn_ulTestLightRangeVsSphere(p_stLight, p_stEngine) != 0) {
-                GLI_vSendObjectToHotSpotLight(p_stLight, p_stVtxBlk, &p_stColorRLID->xR, p_stEngine);
+        lType = p_stCurrentLight->lTypeOfLight;
+        if (lType == GLI_C_lAmbientLight) {
+            GLI_PC_fn_vAccumulateLightColor(p_stCurrentLight, p_stObject, &p_stColorRLIA->xR);
+        } else if (lType == GLI_C_lSphericalLight) {
+            GLI_PC_fn_vDispatchLightAccumulation(p_stCurrentLight, p_stObject, &p_stColorRLID->xR, p_stGlobaleMT);
+        } else if (lType == GLI_C_lParallelLight) {
+            GLI_PC_fn_vOffsetVerticesByLightProjection(p_stCurrentLight, p_stObject, &p_stColorRLID->xR, p_stGlobaleMT);
+        } else if (lType == GLI_C_lParallelLight_With_Limit) {
+            GLI_vSendObjectToParallelLightOtherType(p_stCurrentLight, p_stObject, &p_stColorRLID->xR, p_stGlobaleMT);
+        } else if (lType == GLI_C_lHotSpotLight) {
+            if (GLI_PC_fn_ulTestLightRangeVsSphere(p_stCurrentLight, p_stGlobaleMT) != 0) {
+                GLI_vSendObjectToHotSpotLight(p_stCurrentLight, p_stObject, &p_stColorRLID->xR, p_stGlobaleMT);
             }
         }
     }
-    GLI_vFogWaterPlaneEffect(p_stEngine, 0L, (long)p_stVtxBlk->xNbPoints);
+    GLI_vFogWaterPlaneEffect(p_stGlobaleMT, 0L, (long)p_stObject->xNbPoints);
 }
 
 /* 0x00428da0 */

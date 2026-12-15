@@ -7718,7 +7718,7 @@
 "name": "GLI_lSendVisualSetToViewport2",
 "src": "src/GLI/VisuaSet.c",
 "len": 118,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042B2B0",
@@ -7857,7 +7857,7 @@
 "addr": "0x0042C370",
 "name": "GLI_PC_fn_vPackColourKeyTexels",
 "src": "src/GLI/cluster3_texture_table.c",
-"len": 309,
+"len": 315,
 "verdict": "MISMATCH"
 },
 {
@@ -7893,7 +7893,7 @@
 "name": "GLI_PC_fn_lSumSizeOfLoadedTextures",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 59,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042C720",
@@ -8515,21 +8515,21 @@
 "addr": "0x0042F390",
 "name": "IPT_fn_bIsKeyWordValid_JoystickAngularValue",
 "src": "src/IPT/IPT_Kwan.c",
-"len": 345,
+"len": 504,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042F590",
 "name": "IPT_fn_bIsKeyWordValid_JoystickTrueNormValue",
 "src": "src/IPT/IPT_Kwan.c",
-"len": 293,
+"len": 452,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042F750",
 "name": "IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue",
 "src": "src/IPT/IPT_Kwan.c",
-"len": 417,
+"len": 564,
 "verdict": "MISMATCH"
 },
 {

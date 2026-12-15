@@ -225,7 +225,7 @@ void GLI_lSendVisualSetToViewport2(struct GLD_tdstViewportAttributes_ *_hVpt, GE
                               _hVpt->p_vSpecificToXD)->p_stCam->stMatrix,
                             &stVector);
     GLI_lSendVisualSetToViewport(_hVpt, _hVS,
-        MTH_M_xSqrt(stVector.xX * stVector.xX + stVector.xY * stVector.xY + stVector.xZ * stVector.xZ),
+        MTH3D_M_xNormVector(&stVector),
         _lDrawMask);
 }
 

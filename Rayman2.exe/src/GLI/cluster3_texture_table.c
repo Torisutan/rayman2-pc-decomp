@@ -84,7 +84,6 @@ void __cdecl GLI_PC_fn_vPackColourKeyTexels(GLI_PC_tdstTexelPackSrc *p_st, unsig
     unsigned long  ulSecond;
     unsigned long  ulPackFirst;
     unsigned long  ulPackSecond;
-    unsigned long  ulCount;
     unsigned long  ulIdx;
     unsigned long *pulPair;
 
@@ -96,10 +95,9 @@ void __cdecl GLI_PC_fn_vPackColourKeyTexels(GLI_PC_tdstTexelPackSrc *p_st, unsig
 
     ulKey       = p_st->ulKeyColour;
     ulKeyPacked = GLI_PC_M_ulPackTexel(ulKey);
-    ulCount     = (unsigned long)(((long)((unsigned long)p_st->usSizeB * (unsigned long)p_st->sSizeA)) >> 1);
     ulIdx       = 0;
 
-    if (ulCount != 0) {
+    if ((((long)((unsigned long)p_st->usSizeB * (unsigned long)p_st->sSizeA)) >> 1) != 0) {
         do {
             pulPair = p_st->pulTexelPairs + ulIdx * 2;
             ulFirst = pulPair[0];
@@ -114,7 +112,7 @@ void __cdecl GLI_PC_fn_vPackColourKeyTexels(GLI_PC_tdstTexelPackSrc *p_st, unsig
             }
             pulOut[ulIdx] = ulPackSecond + (ulPackFirst >> 16);
             ulIdx++;
-        } while (ulIdx < ulCount);
+        } while (ulIdx < (unsigned long)(((long)((unsigned long)p_st->usSizeB * (unsigned long)p_st->sSizeA)) >> 1));
     }
 }
 #define GLI_PC_M_ulPack4444Texel(x) \
@@ -202,11 +200,15 @@ int __cdecl GLI_PC_fn_lSumSizeOfLoadedTextures(void)
 
     for (i = 0; i < 0x400; i++) {
         unsigned long ulKey = GLI_gs_aDEFTableOfTextureMemoryChannels[i];
-        GLI_tdstTexture *p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[i];
 
-        if (ulKey != 0xC0DE0005ul && p_stTex != NULL) {
-            /* 0x00504824 */
-            lTotal += (*GLI_DRV_lGetSizeOfTexture)(p_stTex);
+        if (ulKey != 0xC0DE0005ul) {
+
+            GLI_tdstTexture *p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[i];
+
+            if (p_stTex != NULL) {
+                /* 0x00504824 */
+                lTotal += (*GLI_DRV_lGetSizeOfTexture)(p_stTex);
+            }
         }
     }
     return lTotal;
