@@ -146,50 +146,57 @@ unsigned long __cdecl TMR_PC_fn_ulReadCpuVendorString(void)
 
 int __cdecl TMR_PC_fn_bIsTscUsableForVendor(void)
 {
-    unsigned long ulFamily;
+    int bResult = 0;
 
-    if (TMR_PC_fn_bHasCPUID() == 0) {
-        return 0;
-    }
-    TMR_PC_g_ulCpuSignature = TMR_PC_fn_ulGetCPUSignature();
-    TMR_PC_fn_ulReadCpuVendorString();
+    if (TMR_PC_fn_bHasCPUID())
+    {
+        TMR_PC_g_ulCpuSignature = TMR_PC_fn_ulGetCPUSignature();
+        TMR_PC_fn_ulReadCpuVendorString();
 
-    if (strcmp((const char *)TMR_PC_g_aucCpuVendor, "GenuineIntel") == 0) {
-        ulFamily = (TMR_PC_g_ulCpuSignature >> 8) & 0xf;
-        switch (ulFamily) {
-        case 4:
-            return 0;
-        case 5:
-        case 6:
-            return 1;
-        default:
-            return 0;
+        if (strcmp((const char *)TMR_PC_g_aucCpuVendor, "GenuineIntel") == 0)
+        {
+            switch ((TMR_PC_g_ulCpuSignature >> 8) & 0xf)
+            {
+            case 4:
+                break;
+            case 5:
+                bResult = 1;
+                break;
+            case 6:
+                bResult = 1;
+                break;
+            }
+        }
+        else if (strcmp((const char *)TMR_PC_g_aucCpuVendor, "AuthenticAMD") == 0)
+        {
+            switch (TMR_PC_g_ulCpuSignature & 0xff0)
+            {
+            case 0x500:
+            case 0x510:
+                break;
+            case 0x520:
+            case 0x530:
+            case 0x560:
+            case 0x570:
+            case 0x580:
+            case 0x590:
+                bResult = 1;
+                break;
+            }
+        }
+        else if (strcmp((const char *)TMR_PC_g_aucCpuVendor, "CyrixInstead") == 0)
+        {
+            switch ((TMR_PC_g_ulCpuSignature >> 8) & 0xf)
+            {
+            case 4:
+                break;
+            case 5:
+                break;
+            case 6:
+                bResult = 1;
+                break;
+            }
         }
     }
-
-    if (strcmp((const char *)TMR_PC_g_aucCpuVendor, "AuthenticAMD") == 0) {
-        switch (TMR_PC_g_ulCpuSignature & 0xff0) {
-        case 0x500: case 0x510:
-            return 0;
-        case 0x520: case 0x530: case 0x560:
-        case 0x570: case 0x580: case 0x590:
-            return 1;
-        default:
-            return 0;
-        }
-    }
-
-    if (strcmp((const char *)TMR_PC_g_aucCpuVendor, "CyrixInstead") != 0) {
-        return 0;
-    }
-    ulFamily = (TMR_PC_g_ulCpuSignature >> 8) & 0xf;
-    switch (ulFamily) {
-    case 4:
-    case 5:
-        return 0;
-    case 6:
-        return 1;
-    default:
-        return 0;
-    }
+    return bResult;
 }

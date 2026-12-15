@@ -158,7 +158,6 @@ void __cdecl GLI_RefreshUiSurfaceIfVisible(GLI_PC_tdstProgressUi *p_stUi)
     GLD_tdstViewportAttributes stViewAttr;
     unsigned long ulCurPos;
     unsigned long ulLastPos;
-    void *hSemaphore;
 
     if (_stricmp(p_stUi->szName, GLI_PC_g_stProgressUi.szName) != 0) {
         GLI_PC_fn_vResetAndLoadProgressUiImage(p_stUi, p_stUi->szName, p_stUi->lFormatKind);
@@ -171,15 +170,13 @@ void __cdecl GLI_RefreshUiSurfaceIfVisible(GLI_PC_tdstProgressUi *p_stUi)
     if (ulCurPos <= ulLastPos) {
         return;
     }
-    hSemaphore = GLI_PC_g_hOverlaySemaphore;
-    GAM_PC_M_ulWaitDrawSemaphore(hSemaphore);
+    GAM_PC_M_ulWaitDrawSemaphore(GLI_PC_g_hOverlaySemaphore);
     GLD_bGetViewportAttributes(GLI_PC_g_uwOverlayDevice, GLI_PC_g_uwOverlayViewport, &stViewAttr);
     GLI_PC_fn_vWrite16bBitmapToBackBuffer(p_stUi->p_vBuffer, p_stUi->lBufferDimC, p_stUi->lBufferDim8,
                                           stViewAttr.dwLeftInPixForClip, stViewAttr.dwTopInPixForClip,
                                           stViewAttr.dwRightInPixForClip, stViewAttr.dwBottomInPixForClip);
     GLD_bFlipDeviceWithSynchro(GLI_PC_g_uwOverlayDevice, C_NoSynchro);
-    hSemaphore = GLI_PC_g_hOverlaySemaphore;
-    GAM_PC_M_bReleaseDrawSemaphore(hSemaphore);
+    GAM_PC_M_bReleaseDrawSemaphore(GLI_PC_g_hOverlaySemaphore);
 }
 
 /* 0x0045efb0 */
@@ -371,122 +368,61 @@ void __cdecl GLI_FillProgressBarSpan(GLI_PC_tdstProgressUi *p_stUi,
                                      unsigned int old_progress,
                                      unsigned int new_progress)
 {
-    float (*pxCorner)[4];
+    unsigned long ulWidth, ulHeight;
+    unsigned long ulX, ulY;
+    unsigned long ulP, ulQ, ulRowOff, ulHRem;
+    float xW2P, xW2Q, xPRc, xQRc;
     float a_xDesc[4];
-    float xDiv;
-    float xW2Pf;
-    float xW2Qf;
-    float xQRf;
-    double dDiv;
-    long lXStart;
-    long lXEnd;
-    long lYStart;
-    long lYEnd;
-    long lWidth;
-    long lHeight;
-    long lY;
-    long lRowOff;
-    long lHRem;
-    long lRowW;
-    long lW2;
-    long lX;
-    long lXLimit;
-    long lP;
-    long lQ;
-    long lW2P;
-    long lW2Q;
-    long lPR;
-    long lQR;
 
-    if (old_progress >= new_progress) {
+    if (old_progress >= new_progress)
         return;
-    }
-    pxCorner = p_stUi->a_xCornerBlend;
-    lXStart = p_stUi->lBarXStart;
-    lXEnd = p_stUi->lBarXEnd;
-    lYStart = p_stUi->lBarYStart;
-    lYEnd = p_stUi->lBarYEnd;
-    lWidth = lXEnd - lXStart;
-    lHeight = lYEnd - lYStart;
-    lY = lYStart + 2;
 
-    while ((unsigned long)lY <= (unsigned long)(lYEnd - 2)) {
-        lRowOff = lY - p_stUi->lBarYStart;
-        lHRem = lYEnd - lY;
-        lX = (long)((unsigned long)old_progress + (unsigned long)lXStart + 2u);
-        lXLimit = (long)((unsigned long)new_progress + (unsigned long)lXStart + 1u);
-        if ((unsigned long)lX <= (unsigned long)lXLimit) {
-            lRowW = lHeight - lRowOff;
-            lW2 = lHeight - lHRem;
-            xDiv = (float)(lHeight * lWidth);
-            dDiv = (double)xDiv;
-            do {
-                lXEnd = p_stUi->lBarXEnd;
-                lP = lWidth - (lXEnd - lX);
-                lQ = lWidth - (lX - lXStart);
-                lW2P = lW2 * lP;
-                lW2Q = lW2 * lQ;
-                lPR = lP * lRowW;
-                lQR = lQ * lRowW;
-                xW2Pf = (float)lW2P;
-                xW2Qf = (float)lW2Q;
-                xQRf = (float)lQR;
-
-                a_xDesc[0] = (float)(((((double)lW2P * pxCorner[3][0]) / dDiv
-                                       + ((double)lW2Q * pxCorner[2][0]) / dDiv)
-                                       + ((double)lPR * pxCorner[1][0]) / dDiv)
-                                       + ((double)xQRf * pxCorner[0][0]) / dDiv);
-                a_xDesc[1] = (float)(((((double)xW2Pf * pxCorner[3][1]) / dDiv
-                                       + ((double)xW2Qf * pxCorner[2][1]) / dDiv)
-                                       + ((double)lQR * pxCorner[0][1]) / dDiv)
-                                       + ((double)lPR * pxCorner[1][1]) / dDiv);
-                a_xDesc[2] = (float)(((((double)xW2Qf * pxCorner[2][2]) / dDiv
-                                       + ((double)xW2Pf * pxCorner[3][2]) / dDiv)
-                                       + ((double)xQRf * pxCorner[0][2]) / dDiv)
-                                       + ((double)lPR * pxCorner[1][2]) / dDiv);
-                a_xDesc[3] = (float)(((((double)lPR * pxCorner[1][3]) / dDiv
-                                       + ((double)xQRf * pxCorner[0][3]) / dDiv)
-                                       + ((double)xW2Pf * pxCorner[3][3]) / dDiv)
-                                       + ((double)xW2Qf * pxCorner[2][3]) / dDiv);
-
-                if ((unsigned long)lX <= (unsigned long)(lXEnd - 2)) {
-                    GLI_BlendPixelIntoUiSurface(p_stUi, (int)lX, (int)lY, a_xDesc);
-                }
-                lXStart = p_stUi->lBarXStart;
-                lX++;
-            } while ((unsigned long)lX <= (unsigned long)(new_progress + (unsigned long)lXStart + 1u));
+    ulHeight = p_stUi->lBarYEnd - p_stUi->lBarYStart;
+    ulWidth = p_stUi->lBarXEnd - p_stUi->lBarXStart;
+    for (ulY = p_stUi->lBarYStart + 2; ulY <= (unsigned long)(p_stUi->lBarYEnd - 2); ulY++)
+    {
+        ulRowOff = ulY - p_stUi->lBarYStart;
+        ulHRem = p_stUi->lBarYEnd - ulY;
+        for (ulX = old_progress + p_stUi->lBarXStart + 2; ulX <= new_progress + p_stUi->lBarXStart + 1; ulX++)
+        {
+            ulP = ulWidth - (p_stUi->lBarXEnd - ulX);
+            ulQ = ulWidth - (ulX - p_stUi->lBarXStart);
+            xW2P = (float)((ulHeight - ulHRem) * ulP);
+            xW2Q = (float)((ulHeight - ulHRem) * ulQ);
+            xPRc = (float)(ulP * (ulHeight - ulRowOff));
+            xQRc = (float)(ulQ * (ulHeight - ulRowOff));
+            a_xDesc[0] = xW2P * p_stUi->a_xCornerBlend[3][0] / (float)(ulHeight * ulWidth) + xW2Q * p_stUi->a_xCornerBlend[2][0] / (float)(ulHeight * ulWidth)
+                       + xPRc * p_stUi->a_xCornerBlend[1][0] / (float)(ulHeight * ulWidth) + xQRc * p_stUi->a_xCornerBlend[0][0] / (float)(ulHeight * ulWidth);
+            a_xDesc[1] = xW2P * p_stUi->a_xCornerBlend[3][1] / (float)(ulHeight * ulWidth) + xW2Q * p_stUi->a_xCornerBlend[2][1] / (float)(ulHeight * ulWidth)
+                       + xQRc * p_stUi->a_xCornerBlend[0][1] / (float)(ulHeight * ulWidth) + xPRc * p_stUi->a_xCornerBlend[1][1] / (float)(ulHeight * ulWidth);
+            a_xDesc[2] = xW2Q * p_stUi->a_xCornerBlend[2][2] / (float)(ulHeight * ulWidth) + xW2P * p_stUi->a_xCornerBlend[3][2] / (float)(ulHeight * ulWidth)
+                       + xQRc * p_stUi->a_xCornerBlend[0][2] / (float)(ulHeight * ulWidth) + xPRc * p_stUi->a_xCornerBlend[1][2] / (float)(ulHeight * ulWidth);
+            a_xDesc[3] = xPRc * p_stUi->a_xCornerBlend[1][3] / (float)(ulHeight * ulWidth) + xQRc * p_stUi->a_xCornerBlend[0][3] / (float)(ulHeight * ulWidth)
+                       + xW2P * p_stUi->a_xCornerBlend[3][3] / (float)(ulHeight * ulWidth) + xW2Q * p_stUi->a_xCornerBlend[2][3] / (float)(ulHeight * ulWidth);
+            if (ulX <= (unsigned long)(p_stUi->lBarXEnd - 2))
+                GLI_BlendPixelIntoUiSurface(p_stUi, ulX, ulY, a_xDesc);
         }
-        lYEnd = p_stUi->lBarYEnd;
-        lY++;
     }
 }
 
 /* 0x0045f7e0 */
-unsigned int __cdecl GLI_AddToProgressBar(int lIncrement)
+void __cdecl GLI_AddToProgressBar(long lIncrement)
 {
-    unsigned long ulStart;
-    unsigned char ucEnabled;
     unsigned long ulSpan;
-    unsigned long ulAccum;
-    unsigned long ulNewPos;
-    unsigned long ulLastPos;
 
-    ulStart = GLI_PC_g_lProgressBarStart;
-    ucEnabled = GLI_PC_g_bProgressBarEnabled;
-    ulSpan = GLI_PC_g_lProgressBarEnd - ulStart - 3;
-    if (ucEnabled != 0) {
-        ulLastPos = GLI_PC_g_lProgressBarLastPos;
-        ulAccum = GLI_PC_g_lProgressBarAccum + (unsigned long)lIncrement;
-        ulNewPos = (ulSpan * ulAccum) / GLI_PC_g_lProgressBarDivisor;
-        GLI_PC_g_lProgressBarAccum = ulAccum;
-        GLI_PC_g_lProgressBarCurPos = ulNewPos;
-        if (ulNewPos > ulLastPos && ulNewPos - ulLastPos > (ulSpan / 10) / 5) {
-            GLI_FillProgressBarSpan(&GLI_PC_g_stProgressUi, ulLastPos, ulNewPos);
+    ulSpan = GLI_PC_g_lProgressBarEnd - GLI_PC_g_lProgressBarStart - 3;
+    if (GLI_PC_g_bProgressBarEnabled)
+    {
+        GLI_PC_g_lProgressBarAccum += lIncrement;
+        GLI_PC_g_lProgressBarCurPos = ulSpan * GLI_PC_g_lProgressBarAccum / GLI_PC_g_lProgressBarDivisor;
+        if ((GLI_PC_g_lProgressBarCurPos > GLI_PC_g_lProgressBarLastPos)
+        &&  (GLI_PC_g_lProgressBarCurPos - GLI_PC_g_lProgressBarLastPos > ulSpan / 10 / 5))
+        {
+            GLI_FillProgressBarSpan(&GLI_PC_g_stProgressUi, GLI_PC_g_lProgressBarLastPos, GLI_PC_g_lProgressBarCurPos);
             GLI_RefreshUiSurfaceIfVisible(&GLI_PC_g_stProgressUi);
             GLI_PC_g_lProgressBarLastPos = GLI_PC_g_lProgressBarCurPos;
         }
     }
-    return ulNewPos;
 }
 
 void __cdecl VIG_fn_vLoadBMPVignette(struct GLI_PC_stProgressUi *p_stUiObject, char *p_szName, int iFmt)

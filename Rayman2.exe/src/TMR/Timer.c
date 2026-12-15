@@ -36,23 +36,23 @@ void __cdecl fn_vAddTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)
     stOp1->m_ulHighPart += stOp2->m_ulHighPart;
 }
 
-void __cdecl fn_vSubTimerValues(unsigned int *p_uDst, unsigned int *p_uSrc)
+void __cdecl fn_vSubTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)
 {
-    if (p_uDst[1] == p_uSrc[1]) {
-
-        p_uDst[1] = 0;
-        p_uDst[0] -= p_uSrc[0];
-    } else if (p_uDst[0] >= p_uSrc[0]) {
-
-        p_uDst[0] -= p_uSrc[0];
-        p_uDst[1] -= p_uSrc[1];
-    } else {
-
-        unsigned int uNewLo = p_uDst[0] - p_uSrc[0];
-        unsigned int uHmDec = p_uDst[1] - 1;
-        p_uDst[0]  = uNewLo;
-        p_uDst[1]  = uHmDec;
-        p_uDst[1]  = uHmDec - p_uSrc[1];
+    if ( stOp1->m_ulHighPart == stOp2->m_ulHighPart )
+    {
+        stOp1->m_ulLowPart -= stOp2->m_ulLowPart;
+        stOp1->m_ulHighPart = 0;
+    }
+    else
+    {
+        if ( stOp1->m_ulLowPart >= stOp2->m_ulLowPart )
+            stOp1->m_ulLowPart -= stOp2->m_ulLowPart;
+        else
+        {
+            stOp1->m_ulLowPart += 0xffffffff - stOp2->m_ulLowPart + 1;
+            stOp1->m_ulHighPart--;
+        }
+        stOp1->m_ulHighPart -= stOp2->m_ulHighPart;
     }
 }
 
@@ -293,7 +293,7 @@ short __stdcall TMR_fn_wReadTimer( short wTimerHandle, stTimerCount *p_stTimerCo
         fn_vTimerGetCounter(a_stTimerTab[wTimerHandle].m_wTimerType,p_stTimerCount);
         stValue.m_ulLowPart = a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulLowPart;
         stValue.m_ulHighPart = a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulHighPart;
-        fn_vSubTimerValues((unsigned int *)p_stTimerCount,(unsigned int *)&stValue);
+        fn_vSubTimerValues(p_stTimerCount,&stValue);
         break;
 
     case C_wTimerStop:
@@ -301,7 +301,7 @@ short __stdcall TMR_fn_wReadTimer( short wTimerHandle, stTimerCount *p_stTimerCo
         p_stTimerCount->m_ulHighPart = a_stTimerTab[wTimerHandle].m_stTimerCount_LastValue.m_ulHighPart;
         stValue.m_ulLowPart = a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulLowPart;
         stValue.m_ulHighPart = a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulHighPart;
-        fn_vSubTimerValues((unsigned int *)p_stTimerCount,(unsigned int *)&stValue);
+        fn_vSubTimerValues(p_stTimerCount,&stValue);
         break;
 
     case C_wTimerReady:

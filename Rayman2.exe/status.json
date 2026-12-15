@@ -15613,8 +15613,8 @@
 "addr": "0x0045C450",
 "name": "HIE_fn_vSendCharacterToViewport",
 "src": "src/HIE/HieDraw.c",
-"len": 1027,
-"verdict": "MISMATCH"
+"len": 1022,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045C850",
@@ -15655,7 +15655,7 @@
 "addr": "0x0045CDD0",
 "name": "fn_vSendOneModuleToViewPort",
 "src": "src/HIE/HieDraw.c",
-"len": 901,
+"len": 888,
 "verdict": "MISMATCH"
 },
 {
@@ -15747,7 +15747,7 @@
 "name": "fn_vSubTimerValues",
 "src": "src/TMR/Timer.c",
 "len": 78,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045DDC0",
@@ -15817,7 +15817,7 @@
 "name": "TMR_PC_fn_ulCalibrateTscFreq",
 "src": "src/GLI/timer_sub2.c",
 "len": 478,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045E820",
@@ -15872,7 +15872,7 @@
 "addr": "0x0045EA20",
 "name": "TMR_PC_fn_bIsTscUsableForVendor",
 "src": "src/TMR/U_timer.c",
-"len": 509,
+"len": 501,
 "verdict": "MISMATCH"
 },
 {
@@ -15928,8 +15928,8 @@
 "addr": "0x0045EED0",
 "name": "GLI_RefreshUiSurfaceIfVisible",
 "src": "src/VIG/Vignette.c",
-"len": 205,
-"verdict": "MISMATCH"
+"len": 213,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045EFB0",
@@ -15942,7 +15942,7 @@
 "addr": "0x0045F030",
 "name": "GLI_BlendPixelIntoUiSurface",
 "src": "src/VIG/Vignette.c",
-"len": 915,
+"len": 911,
 "verdict": "MISMATCH"
 },
 {
@@ -15956,22 +15956,22 @@
 "addr": "0x0045F530",
 "name": "GLI_FillProgressBarSpan",
 "src": "src/VIG/Vignette.c",
-"len": 698,
+"len": 651,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0045F7E0",
 "name": "GLI_AddToProgressBar",
 "src": "src/VIG/Vignette.c",
-"len": 161,
-"verdict": "MISMATCH"
+"len": 148,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045F880",
 "name": "VIG_fn_vLoadBMPVignette",
 "src": "src/VIG/Vignette.c",
 "len": 781,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045FB90",

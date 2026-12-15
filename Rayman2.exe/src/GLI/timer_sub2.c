@@ -21,9 +21,6 @@ void __cdecl TMR_PC_fn_vReadTSC(unsigned __int64 *p_uOut)
 
 unsigned long __cdecl TMR_PC_fn_ulCalibrateTscFreq(void)
 {
-    typedef DWORD (__stdcall *pfn_timeGetTime)(void);
-    pfn_timeGetTime pfn_GetTime = timeGetTime;
-
     unsigned __int64 u64Start;
     unsigned __int64 u64End;
     DWORD            ulT0;
@@ -32,17 +29,17 @@ unsigned long __cdecl TMR_PC_fn_ulCalibrateTscFreq(void)
     unsigned long    ulEndLo;
     unsigned long    ulDelta;
 
-    ulT0 = pfn_GetTime();
+    ulT0 = timeGetTime();
     TMR_PC_fn_vReadTSC(&u64Start);
-    ulElapsed = pfn_GetTime() - ulT0;
+    ulElapsed = timeGetTime() - ulT0;
     while (ulElapsed < 1000) {
-        ulElapsed = pfn_GetTime() - ulT0;
+        ulElapsed = timeGetTime() - ulT0;
     }
     TMR_PC_fn_vReadTSC(&u64End);
 
     ulStartLo = (unsigned long)u64Start;
     ulEndLo   = (unsigned long)u64End;
-    if (ulStartLo < ulEndLo) {
+    if (ulEndLo > ulStartLo) {
         ulDelta = ulEndLo - ulStartLo;
     } else {
         ulDelta = (ulEndLo - ulStartLo) - 1;
@@ -54,31 +51,23 @@ unsigned long __cdecl TMR_PC_fn_ulCalibrateTscFreq(void)
     if (ulDelta < 94000000)  return 90000000;
     if (ulDelta < 106000000) return 100000000;
     if (ulDelta < 125000000) return 120000000;
-    if (ulDelta < 138000000) return 0x07f1ff20;
+    if (ulDelta < 138000000) return 133300000;
     if (ulDelta < 155000000) return 150000000;
-    if (ulDelta < 170000000) return 0x09ee1d40;
+    if (ulDelta < 170000000) return 166600000;
     if (ulDelta < 185000000) return 180000000;
     if (ulDelta < 205000000) return 200000000;
-    if (ulDelta < 240000000) return 0x0de7e020;
-    if (ulDelta < 272000000) return 0x0fe3fe40;
+    if (ulDelta < 240000000) return 233300000;
+    if (ulDelta < 272000000) return 266600000;
     if (ulDelta < 310000000) return 300000000;
-    if (339999999 < ulDelta) {
-        if (ulDelta < 356000000) return 350000000;
-        if (ulDelta < 380000000) return 0x15d9df40;
-        if (ulDelta < 425000000) return 400000000;
-        if (474999999 < ulDelta) {
-            if (ulDelta < 525000000) return 500000000;
-            if (574999999 < ulDelta) {
-                if (ulDelta < 625000000) {
-                    ulDelta = 600000000;
-                }
-                return ulDelta;
-            }
-            return 550000000;
-        }
-        return 450000000;
-    }
-    return 0x13ddc120;
+    if (ulDelta < 340000000) return 333300000;
+    if (ulDelta < 356000000) return 350000000;
+    if (ulDelta < 380000000) return 366600000;
+    if (ulDelta < 425000000) return 400000000;
+    if (ulDelta < 475000000) return 450000000;
+    if (ulDelta < 525000000) return 500000000;
+    if (ulDelta < 575000000) return 550000000;
+    if (ulDelta < 625000000) ulDelta = 600000000;
+    return ulDelta;
 }
 
 void __cdecl TMR_PC_fn_vSetupTimerPeriod(void)

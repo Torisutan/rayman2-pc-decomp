@@ -119,7 +119,7 @@ void __cdecl GLI_FillProgressBarSpan(struct GLI_PC_stProgressUi *p_stUi,
 void __cdecl GLI_DrawProgressBarFrameAndFill(struct GLI_PC_stProgressUi *p_stUi);
 
 /* 0x0045f7e0 */
-unsigned int __cdecl GLI_AddToProgressBar(int lIncrement);
+void __cdecl GLI_AddToProgressBar(long lIncrement);
 
 /* 0x0045eed0 */
 void __cdecl GLI_RefreshUiSurfaceIfVisible(struct GLI_PC_stProgressUi *p_stUi);

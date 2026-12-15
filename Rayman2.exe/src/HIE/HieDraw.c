@@ -223,11 +223,9 @@ void HIE_fn_vSendCharacterToViewport
     MTH_tdxReal                         xSphereRadius;
     HIE_tdstSuperObject                 *hFather;
 
-    int                                 cRLIEnabled;
     MTH3D_tdstVector                    stTransformedCenter;
-    MTH_tdxReal                         xScale;
     int                                 iLight;
-    int                                 bInRange;
+    POS_tdxHandleToPosition             hMatrix;
 
     if ( HIE_fn_SO_bIsSuperimposed (_hSprObj) || !M_ObjectIsActive((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(_hSprObj)) )
     {
@@ -328,7 +326,9 @@ void HIE_fn_vSendCharacterToViewport
         ucNbRLIUse = fn_ucGetNumberOfRLIFromCharacter (_hSprObj, &ucIndex1, &ucIndex2, &xPercent) ;
         HIE_vSetCharactereRLI ( ucNbRLIUse, ucIndex1, ucIndex2, xPercent ) ;
 
-        bCanComputeLight = TRUE;
+        /* 0x45C6C1 */
+        fn_v3dDataUpdateLightCounter(_hSprObj);
+        bCanComputeLight = fn_b3dDataCanComputeLight(_hSprObj);
 
         if ( ucNbRLIUse > 0 )
         {
@@ -339,21 +339,19 @@ void HIE_fn_vSendCharacterToViewport
             SPO_M_UpdateLightsBeforeSending(_hSprObj , hLight , _hVpt);
         }
 
-        fn_v3dDataUpdateLightCounter(_hSprObj);
-        cRLIEnabled = fn_b3dDataCanComputeLight(_hSprObj);
-        if (hBoundingSphere == NULL) {
-            GLI_vResetTableOfActiveLightsForChar((char)(cRLIEnabled != 0));
-        } else {
-            xScale = POS_fn_xGetMaxScale(HIE_fn_hGetSuperObjectGlobalMatrix(_hSprObj));
-            xSphereRadius = xScale * xSphereRadius;
-            POS_fn_vMulMatrixVertex(&stTransformedCenter,
-                                    HIE_fn_hGetSuperObjectGlobalMatrix(_hSprObj),
-                                    p_stSphereCenter);
+        if (hBoundingSphere) {
+
+            hMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(_hSprObj);
+            xSphereRadius = MTH_M_xMul(POS_fn_xGetMaxScale(hMatrix), xSphereRadius);
+            POS_fn_vMulMatrixVertex(&stTransformedCenter, hMatrix, p_stSphereCenter);
             for (iLight = 0; iLight < g_lActiveLightCount; iLight++) {
-                bInRange = GLI_bDoesLightAffectBV(GLI_gs_aDEF_p_CurrentListOfLight[iLight],
-                                        &stTransformedCenter, xSphereRadius);
-                GLI_vSetLightActivityForChar(iLight, (unsigned char)((char)bInRange != '\0'));
+                if (GLI_bDoesLightAffectBV(GLI_gs_aDEF_p_CurrentListOfLight[iLight], &stTransformedCenter, xSphereRadius))
+                    GLI_vSetLightActivityForChar(iLight, 1);
+                else
+                    GLI_vSetLightActivityForChar(iLight, 0);
             }
+        } else {
+            GLI_vResetTableOfActiveLightsForChar((char)(bCanComputeLight != 0));
         }
 
         HIE_M_ForEachChildOf(_hSprObj, hChild, i)
@@ -673,10 +671,8 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
     MTH3D_tdstVector stCenter;
     float fRadius;
     void *hVS;
-    void *hPO;
     ACP_tdxHandleToRadiosity hRLI;
     ACP_tdxHandleToRadiosity hBlendRLI;
-    int iLODCount;
 
     GLI_vSetLensFlareRef(_hSprObj);
     fGlobalAlphaTemp = GLI_vGetGlobalAlpha();
@@ -690,8 +686,7 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
         MTH3D_M_vCopyVector(&stCenter, GEO_fn_pGetCenterPointOfBoundingSphere(hBV));
         fRadius = GEO_fn_xGetRadiusOfBoundingSphere(hBV);
         hVS = PO_fn_hGetVisualSet(HIE_fn_hGetSuperObjectObject(_hSprObj));
-        iLODCount = GLI_lGetVisualSetNumbertOfLOD(hVS);
-        if (HIE_g_ucRenderMode == 0 && iLODCount == 1) {
+        if (HIE_g_ucRenderMode == 0 && GLI_lGetVisualSetNumbertOfLOD(hVS) == 1) {
             hRLI = GLI_hGetRLI(hVS, 0);
             GLI_lSendVisualSetToViewportWithRLI2(_hVpt, hVS, &stCenter, _lDrawMask, hRLI);
             GLI_vSetGlobalAlpha(fGlobalAlphaTemp); return;
@@ -709,37 +704,32 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
                 ISI_fn_vFreeISI(hBlendRLI);
                 GLI_vSetGlobalAlpha(fGlobalAlphaTemp); return;
             }
-            if (hBV != NULL) GLI_lSendVisualSetToViewportBV2(_hVpt, hVS, &stCenter, fRadius, _lDrawMask);
-            else              GLI_lSendVisualSetToViewport2(_hVpt, hVS, &stCenter, _lDrawMask);
+            if (hBV == NULL) GLI_lSendVisualSetToViewport2(_hVpt, hVS, &stCenter, _lDrawMask);
+            else              GLI_lSendVisualSetToViewportBV2(_hVpt, hVS, &stCenter, fRadius, _lDrawMask);
             GLI_vSetGlobalAlpha(fGlobalAlphaTemp); return;
         }
 
-        if (hBV != NULL) GLI_lSendVisualSetToViewportBV2(_hVpt, hVS, &stCenter, fRadius, _lDrawMask);
-        else              GLI_lSendVisualSetToViewport2(_hVpt, hVS, &stCenter, _lDrawMask);
+        if (hBV == NULL) GLI_lSendVisualSetToViewport2(_hVpt, hVS, &stCenter, _lDrawMask);
+        else              GLI_lSendVisualSetToViewportBV2(_hVpt, hVS, &stCenter, fRadius, _lDrawMask);
         GLI_vSetGlobalAlpha(fGlobalAlphaTemp); return;
     }
 
     if( ulType == HIE_C_ulIPO )
     {
-        hPO = IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_hSprObj));
-        hBV = (GEO_tdxHandleToBoundingSphere)PO_fn_hGetBoundingVolume(hPO);
+        hBV = (GEO_tdxHandleToBoundingSphere)PO_fn_hGetBoundingVolume(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_hSprObj)));
         MTH3D_M_vCopyVector(&stCenter, GEO_fn_pGetCenterPointOfBoundingSphere(hBV));
-        hRLI = IPO_fn_hGetRadiosity(HIE_fn_hGetSuperObjectObject(_hSprObj));
-        hVS = PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_hSprObj)));
-        GLI_lSendVisualSetToViewportWithRLI2(_hVpt, hVS, &stCenter, _lDrawMask, hRLI);
+        GLI_lSendVisualSetToViewportWithRLI2(_hVpt, PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_hSprObj))), &stCenter, _lDrawMask, IPO_fn_hGetRadiosity(HIE_fn_hGetSuperObjectObject(_hSprObj)));
         GLI_vSetGlobalAlpha(fGlobalAlphaTemp); return;
     }
 
     if( ulType == HIE_C_ulIPO_Mirror )
     {
         if (bViewingInMirror) {
-            hPO = IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_hSprObj));
-            hBV = (GEO_tdxHandleToBoundingSphere)PO_fn_hGetBoundingVolume(hPO);
+            hBV = (GEO_tdxHandleToBoundingSphere)PO_fn_hGetBoundingVolume(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_hSprObj)));
             MTH3D_M_vCopyVector(&stCenter, GEO_fn_pGetCenterPointOfBoundingSphere(hBV));
             hRLI = IPO_fn_hGetRadiosity(HIE_fn_hGetSuperObjectObject(_hSprObj));
             GLI_PC_fn_vSetAMirrorIsDetected(1);
-            hVS = PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_hSprObj)));
-            GLI_lSendVisualSetToViewportWithRLI2(_hVpt, hVS, &stCenter, _lDrawMask, hRLI);
+            GLI_lSendVisualSetToViewportWithRLI2(_hVpt, PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_hSprObj))), &stCenter, _lDrawMask, hRLI);
             GLI_PC_fn_vSetAMirrorIsDetected(0);
             GLI_vSetGlobalAlpha(fGlobalAlphaTemp); return;
         }
