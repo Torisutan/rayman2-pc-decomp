@@ -9,27 +9,17 @@
 /* 0x00430DE0 */
 static short IPT_PC_fn_wConvertKey(short swKey)
 {
-    short  sCurKey;
-    struct IPT_tdstConvertValue_ *hPair;
-    short  sKey = swKey;
-    int    iIndex = 0;
+    long i = 0;
 
-    sCurKey = IPT_g_ConvertAZERTYtoQWERTY[0].swAZERTYKeyValue;
-    if (sCurKey != -1) {
-        hPair = IPT_g_ConvertAZERTYtoQWERTY;
-        do {
-            if (sCurKey == sKey) {
-                break;
-            }
-            sCurKey = hPair[1].swAZERTYKeyValue;
-            hPair++;
-            iIndex++;
-        } while (sCurKey != -1);
+    while (IPT_g_ConvertAZERTYtoQWERTY[i].swAZERTYKeyValue != -1
+        && IPT_g_ConvertAZERTYtoQWERTY[i].swAZERTYKeyValue != swKey)
+    {
+        i++;
     }
-    if (IPT_g_ConvertAZERTYtoQWERTY[iIndex].swAZERTYKeyValue != -1) {
-        sKey = IPT_g_ConvertAZERTYtoQWERTY[iIndex].swQWERTYKeyValue;
-    }
-    return sKey;
+    if (IPT_g_ConvertAZERTYtoQWERTY[i].swAZERTYKeyValue != -1)
+        return IPT_g_ConvertAZERTYtoQWERTY[i].swQWERTYKeyValue;
+
+    return swKey;
 }
 
 #define IPT_PC_pfnJoyReadDirs(pDev, n) \
@@ -63,8 +53,7 @@ void __cdecl IPT_fn_vActualizeHistoric(void)
                 stElement.bf2State      = IPT_E_InProgress;
                 stElement.bf6DeviceType = IPT_E_KeyboardDeviceEvent;
                 stElement.ucCounter     = 0;
-
-                stElement.swDeviceValue = (IPT_g_hInputStructure.ucKeyboardType == 1)
+                stElement.swDeviceValue = (IPT_g_hInputStructure.ucKeyboardType == IPT_C_AZERTYKeyBoardType)
                                           ? swKey : IPT_PC_fn_wConvertKey(swKey);
                 IPT_g_hInputStructure.p_ucKeyboardCounter[swKey] = 0;
             }

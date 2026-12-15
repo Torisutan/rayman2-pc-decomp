@@ -243,7 +243,7 @@ ACP_tdxHandleToRadiosity GLI_hGetRLI ( GEO_tdxHandleToVisualSet hVisualSet, unsi
 ACP_tdxHandleToRadiosity GLI_hComputeBlendRLI (GEO_tdxHandleToVisualSet hVisualSet,
 																							 unsigned char ucIndex1,
 																							 unsigned char ucIndex2,
-																							 void *xNumISILOD,
+																							 ACP_tdxIndex xNumISILOD,
 																							 MTH_tdxReal xPercent) {
 	ACP_tdxHandleToRadiosity hRLI1, hRLI2 ;
 

@@ -6,11 +6,6 @@ struct tdstBlockInfoPriv_;
 
 extern unsigned int *MMG_PC_g_p_ulMMGTable;   /* 0x00510BA4 */
 
-/* 0x00501530 */
-struct tdstBlockInfo_;
-extern struct tdstBlockInfo_ MMG_g_stGmtPalBlockInfo;
-#define MMG_g_p_GmtPalBlockInfo (&MMG_g_stGmtPalBlockInfo)
-
 #undef EXTERN
 #if !defined(D_MMG_VariableDefine)
 #define EXTERN extern

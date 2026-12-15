@@ -19,12 +19,12 @@ typedef struct ISI_tdstRLI_
 #define ISI_M_p_stGetRLI(_hRLI)	((ISI_tdstRLI *)(_hRLI))
 
 ACP_tdxHandleToRadiosity ISI_fn_hCreateISI(ACP_tdxIndex xNbLOD);
-ISI_tdstColor *ISI_fn_hCreateISILOD(ACP_tdxHandleToRadiosity hRLI, ACP_tdxIndex xLOD, long lNbVertices);
+ISI_tdstColor *ISI_fn_hCreateISILOD(ACP_tdxHandleToRadiosity hRLI, ACP_tdxIndex xLOD, ACP_tdxIndex xNbVertices);
 ISI_tdstColor *ISI_fn_dGetVertexRLILOD(ACP_tdxHandleToRadiosity hRLI, ACP_tdxIndex xLOD);
 ACP_tdxIndex __cdecl ISI_fn_xGetNbVertexRLILOD(ACP_tdxHandleToRadiosity hRLI, ACP_tdxIndex xLOD);
 void ISI_ColISIToGEO(float *pfDst, const short *psSrc, long lCount);   /* 0x00431400 */
 void ISI_ColGEOToISI(short *psDst, const float *pfSrc, long lCount);
 /* 0x004315F0 */
-ACP_tdxHandleToRadiosity ISI_hComputeBlendRLI(ACP_tdxHandleToRadiosity psSrcA, ACP_tdxHandleToRadiosity psSrcB, void *p_vIndex, float xBlend);
+ACP_tdxHandleToRadiosity ISI_hComputeBlendRLI(ACP_tdxHandleToRadiosity hRLI1, ACP_tdxHandleToRadiosity hRLI2, ACP_tdxIndex xNumISILOD, float xPercent);
 
 #endif

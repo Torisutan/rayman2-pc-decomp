@@ -49,7 +49,7 @@ void __cdecl RAY_vComputeAllIPOInSector(HIE_tdstSuperObject *p_stNode)
                 do
                 {
                     GLI_vGetVisualSetLOD(hVisualSet, (long)sIndex, &xThreshold, &hObject);
-                    ISI_fn_hCreateISILOD(hRLI, sIndex, (long)hObject->xNbPoints);
+                    ISI_fn_hCreateISILOD(hRLI, sIndex, hObject->xNbPoints);
                     sIndex++;
                 } while ((int)sIndex < (int)sCount);
             }

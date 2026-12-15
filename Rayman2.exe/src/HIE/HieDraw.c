@@ -686,7 +686,7 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
             GLI_vSetGlobalAlpha(fGlobalAlphaTemp); return;
         }
         if (HIE_g_ucRenderMode == 2) {
-            hBlendRLI = GLI_hComputeBlendRLI(hVS, HIE_g_ucShadowIdx, HIE_g_ucMirrorIdx, NULL,
+            hBlendRLI = GLI_hComputeBlendRLI(hVS, HIE_g_ucShadowIdx, HIE_g_ucMirrorIdx, 0,
                                              HIE_g_xMirrorBlend);
             if (hBlendRLI != NULL) {
                 GLI_lSendVisualSetToViewportWithRLI2(_hVpt, hVS, &stCenter, _lDrawMask, hBlendRLI);

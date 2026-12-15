@@ -217,29 +217,11 @@ static void GEO_fn_vDestroyMatrix(void *hMatrix)
     GMT_fn_vDestroyFor3DOS((GMT_tdxHandleToGameMaterial)hMatrix);
 }
 
-#define HIE_g_p_MmgPoolRangeLo (MMG_g_p_GmtPalBlockInfo->p_cBeginBlock)
-#define HIE_g_p_MmgPoolRangeHi (MMG_g_p_GmtPalBlockInfo->p_cEndBlock)
-
+/* 0x00443160 */
 void HIE_fn_vDestroySuperObject(HIE_tdstSuperObject *hOldSuperObject)
 {
     GEO_fn_vDestroyMatrix(hOldSuperObject->hGlobalMatrix);
-
-    M_GEOInitMem();
-    if (GEO_g_bDynamicAllocation != '\0') {
-        /* 0x501530 */
-        Mmg_fn_vGiveInformationBlock(g_ucGEOModuleId, g_ucGEOMMemMallocMode, (void *)MMG_g_p_GmtPalBlockInfo);
-        if ((char *)hOldSuperObject < HIE_g_p_MmgPoolRangeLo ||
-            (char *)hOldSuperObject > HIE_g_p_MmgPoolRangeHi) {
-            Mmg_fn_v_SetModeAlloc(g_ucGEOModuleId, 0xff, 0);
-        }
-    }
-    fn_vGenFree(hOldSuperObject, 0);
-
-    /* 0x45bce3 */
-    if (Erm_fn_uwCheckError(g_ucMmgModuleId, 0)) {
-        Erm_fn_ClearLastError(0);
-        Erm_M_UpdateLastError(GEO, C_ucErmDefaultChannel, E_uwGEOCanNotFree, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
-    }
+    GEO_M_CPAFree(hOldSuperObject);
 }
 
 HIE_tdstSuperObject *HIE_fn_p_stCreateSuperObjectTab(long _lSize)

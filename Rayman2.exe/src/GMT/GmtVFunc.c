@@ -8,22 +8,9 @@
 #include "GLI/Material.h"
 
 #include "MMG/MMG_alloc.h"
-#include "MMG/MMG_pubaccess.h"
 #include "GEO/GEO_globals.h"
 #include "GEO/GeoMem.h"
-
-#define ERM_fn_ucInitErrMsg_call     Erm_fn_ucInitErrMsg
-#define ERM_fn_uwCheckError_call     Erm_fn_uwCheckError
-#define ERM_fn_vClearLastError_call  Erm_fn_ClearLastError
-#define ERM_fn_vUpdateLastError_call Erm_fn_v_UpdateLastError
-
-#define gmt_pal_ch        g_ucGEOModuleId        /* 0x0049FBBC */
-#define gmt_pal_mode      g_ucGEOMMemMallocMode  /* 0x0049FBC0 */
-#define gmt_pal_dbg_flag  GEO_g_bDynamicAllocation  /* 0x00501524 */
-
-#define gmt_pal_bounds_lo (MMG_g_p_GmtPalBlockInfo->p_cBeginBlock)
-#define gmt_pal_bounds_hi (MMG_g_p_GmtPalBlockInfo->p_cEndBlock)
-#define gmt_erm_diag_flag g_ucMmgModuleId   /* 0x004A11C4 */
+#include "MMG/MMG_globals.h"
 
 #include "MEC/hMecMatC.h"
 
@@ -63,34 +50,7 @@ void __cdecl GMT_fn_vCopyFor3DOS(GMT_tdxHandleToGameMaterial _hDst,
 /* 0x0042DD10 */
 void __cdecl GMT_fn_vDestroyFor3DOS(GMT_tdxHandleToGameMaterial _hOld)
 {
-
-    Mmg_fn_v_SetModeAlloc(gmt_pal_ch, gmt_pal_mode, 0);
-
-    if (gmt_pal_dbg_flag != 0)
-    {
-        Mmg_fn_vGiveInformationBlock(gmt_pal_ch, gmt_pal_mode, (void *)MMG_g_p_GmtPalBlockInfo);
-
-        if ((char *)_hOld <  (char *)gmt_pal_bounds_lo ||
-            (char *)_hOld >  (char *)gmt_pal_bounds_hi)
-        {
-            Mmg_fn_v_SetModeAlloc(gmt_pal_ch, 0xff, 0);
-        }
-    }
-
-    fn_vGenFree((void *)_hOld, 0);
-
-    if (ERM_fn_uwCheckError_call(gmt_erm_diag_flag, 0) != 0)
-    {
-        ERM_fn_vClearLastError_call(0);
-        ERM_fn_vUpdateLastError_call(  4,
-                                       gmt_pal_ch,
-                                       0,
-                                       5,
-                                       (long)C_lErmNoDebugData,
-                                       0xff,
-                                       0xff,
-                                       (char *)0);
-    }
+    GEO_M_CPAFree(_hOld);
 }
 
 ACP_tdxHandleOfMaterial __cdecl GMT_fn_hGetVisualMaterial(GMT_tdxHandleToGameMaterial _hGameMat);

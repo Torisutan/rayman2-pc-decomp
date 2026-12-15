@@ -12,9 +12,6 @@ unsigned char g_a_ucBlocksNbInModule[255];
 tdstGeneralChannelInfo g_stGeneralChannelInfo;
 tdstGeneralChannelInfo *const g_p_stMmgGeneralChannelInfo = &g_stGeneralChannelInfo;
 
-/* 0x00501530 */
-tdstBlockInfo MMG_g_stGmtPalBlockInfo;
-
 /* 0x004A11C4 */
 unsigned char g_ucMmgModuleId = 0xFF;
 

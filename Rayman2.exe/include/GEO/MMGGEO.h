@@ -29,6 +29,9 @@ typedef enum e_ucGEOStaticBlocks_{
 
 #define M_GEOInitMem() Mmg_M_SetModeAlloc4Ch( GEO , g_ucGEOMMemMallocMode ,C_ucMmgDefaultChannel)
 
+/* 0x00501530 */
+extern struct tdstBlockInfo_ GEO_g_stMyBlockInfo;
+
 #if !defined(U64) && !defined(NITRO)
 
 #define GEO_M_CPAMalloc( Var, cast, ulSize, error) \
@@ -59,6 +62,24 @@ typedef enum e_ucGEOStaticBlocks_{
     }\
     memset((Var),0,ulSize);\
   }\
+}
+
+#define GEO_M_CPAFree( Var ) \
+{\
+  M_GEOInitMem();\
+  if (GEO_g_bDynamicAllocation!=GEO_C_CanNotUseDynamic)\
+  {\
+   Mmg_fn_vGiveInformationBlock(Erm_M_ucGiveModuleId(GEO),(unsigned char)g_ucGEOMMemMallocMode,&GEO_g_stMyBlockInfo);\
+   if ((void*)(Var)<(void*)GEO_g_stMyBlockInfo.p_cBeginBlock||(void*)(Var)>(void*)GEO_g_stMyBlockInfo.p_cEndBlock)\
+    Mmg_M_SetModeAlloc4Ch(GEO,E_ucDynamic,C_ucMmgDefaultChannel);\
+  }\
+  Mmg_fn_vFree4Ch((void*)(Var),C_ucMmgDefaultChannel);\
+  if ( Erm_M_uwCheckError(Mmg, C_ucErmDefaultChannel) )\
+  {\
+		 Erm_M_ClearLastError(C_ucErmDefaultChannel);\
+		 Erm_M_UpdateLastError(GEO, C_ucErmDefaultChannel, E_uwGEOCanNotFree , C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);\
+  }\
+  (Var) = NULL;\
 }
 
 #endif

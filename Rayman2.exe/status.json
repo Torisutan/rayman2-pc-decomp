@@ -2307,7 +2307,7 @@
 "name": "PLA_fn_vSetCurrFrame",
 "src": "src/GAM/PlayAnim/PlayAnim.c",
 "len": 277,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040FE50",
@@ -5366,7 +5366,7 @@
 "name": "GEO_xComputeSpriteRadius",
 "src": "src/GEO/GeoBdVol.c",
 "len": 65,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0041BA30",
@@ -8690,50 +8690,50 @@
 "addr": "0x00430880",
 "name": "IPT_fn_vActualizeHistoric",
 "src": "src/IPT/IPT_Hist.c",
-"len": 1298,
+"len": 1295,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00430DE0",
 "name": "IPT_PC_fn_wConvertKey",
 "src": "src/IPT/IPT_Hist.c",
-"len": 68,
-"verdict": "MISMATCH"
+"len": 66,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00430E30",
 "name": "ISI_fn_hCreateISILOD",
 "src": "src/ISI/ISI_Func.c",
-"len": 326,
+"len": 349,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00430F90",
 "name": "ISI_fn_hCreateISI",
 "src": "src/ISI/ISI_Func.c",
-"len": 561,
-"verdict": "MISMATCH"
+"len": 535,
+"verdict": "EXACT"
 },
 {
 "addr": "0x004311B0",
 "name": "ISI_fn_vFreeISI",
 "src": "src/ISI/ISI_Func.c",
-"len": 606,
-"verdict": "MISMATCH"
+"len": 589,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00431400",
 "name": "ISI_ColISIToGEO",
 "src": "src/ISI/ISI_Func.c",
 "len": 135,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00431490",
 "name": "ISI_ColGEOToISI",
 "src": "src/ISI/ISI_Func.c",
-"len": 259,
-"verdict": "MISMATCH"
+"len": 263,
+"verdict": "EXACT"
 },
 {
 "addr": "0x004315A0",
@@ -8760,7 +8760,7 @@
 "addr": "0x004315F0",
 "name": "ISI_hComputeBlendRLI",
 "src": "src/ISI/ISI_Func.c",
-"len": 626,
+"len": 647,
 "verdict": "MISMATCH"
 },
 {
