@@ -419,6 +419,7 @@ void CAM_fn_vComputeMovePos(CAM_tdstUpdateCamera *_p_stStruct)
 	MTH3D_tdstVector		stDir;
 	MTH3D_tdstVector		stCamTargetVector;
 	MTH_tdxReal				xNorm;
+	MTH_tdxReal				xDistMin;
 	MTH_tdxReal				xDistMax;
 	MTH_tdxReal				xAlphaAngle, xThetaAngle;
 
@@ -471,14 +472,18 @@ void CAM_fn_vComputeMovePos(CAM_tdstUpdateCamera *_p_stStruct)
 
 		CAM_fn_vRotateCameraAxis(&stDir, xAlphaAngle, xThetaAngle, &_p_stStruct->stCptPos.stRefAxisZ);
 
-		xNorm = MTH3D_M_xNormVector(&stCamTargetVector);
+		/* 0x00484A2D */
+		xNorm = MTH3D_M_xSqrVector(&stCamTargetVector);
 
+		xDistMin = _p_stStruct->hCineinfoWork->xDistMin;
 		xDistMax = _p_stStruct->hCineinfoWork->xDistMax;
 
-		if (MTH_M_bLess( xNorm, _p_stStruct->hCineinfoWork->xDistMin))
-			xNorm = _p_stStruct->hCineinfoWork->xDistMin;
-		else if (MTH_M_bGreater(xNorm, xDistMax))
+		if (MTH_M_bLess(xNorm, MTH_M_xSqr(xDistMin)))
+			xNorm = xDistMin;
+		else if (MTH_M_bGreater(xNorm, MTH_M_xSqr(xDistMax)))
 			xNorm = xDistMax;
+		else
+			xNorm = MTH_M_xSqrt(xNorm);
 
 		if (MTH_M_bLessEqual(xNorm,  MTH_M_xConstFloatToReal(0.01f)))
 			xNorm = MTH_M_xConstFloatToReal(0.01f);

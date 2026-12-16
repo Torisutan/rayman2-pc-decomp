@@ -2054,8 +2054,8 @@
 "addr": "0x0040D570",
 "name": "fn_bThisTypeFromOneVsThisTypeFromTwo",
 "src": "src/GAM/ZdxStuff.c",
-"len": 548,
-"verdict": "MISMATCH"
+"len": 549,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040D7A0",
@@ -2069,7 +2069,7 @@
 "name": "fn_bIsCharacterTWODetectedByCharacterOne",
 "src": "src/GAM/ZdxStuff.c",
 "len": 352,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040D940",
@@ -3336,7 +3336,7 @@
 "name": "CAM_fn_vAveragePosition",
 "src": "src/GAM/Actions/cineinfo.c",
 "len": 304,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00414680",
@@ -5218,7 +5218,7 @@
 "addr": "0x0041A610",
 "name": "fn_vUpdateFrameMatrix",
 "src": "src/GAM/PlayAnim/a3x_intn.c",
-"len": 485,
+"len": 503,
 "verdict": "MISMATCH"
 },
 {
@@ -5541,7 +5541,7 @@
 "name": "GEO_fn_hTransformTableOfObjectInOneObjectForGAM",
 "src": "src/GEO/GeoObj.c",
 "len": 772,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0041D5E0",
@@ -6996,7 +6996,7 @@
 "addr": "0x00425240",
 "name": "GLI_PC_fn_vColorKeyNeighborhoodPassB",
 "src": "src/GLI/Texture.c",
-"len": 665,
+"len": 679,
 "verdict": "MISMATCH"
 },
 {
@@ -7052,7 +7052,7 @@
 "addr": "0x00425D10",
 "name": "GLI_vDivideBitmapSurfaceBy2NonZero",
 "src": "src/GLI/Texture.c",
-"len": 544,
+"len": 527,
 "verdict": "MISMATCH"
 },
 {
@@ -9313,7 +9313,7 @@
 "addr": "0x00437E60",
 "name": "MEC_fn_vCollideBaseMechanic",
 "src": "src/MEC/MECBhv.c",
-"len": 4684,
+"len": 4683,
 "verdict": "MISMATCH"
 },
 {
@@ -9447,7 +9447,7 @@
 "name": "MEC_fn_vAddTiltSpeed",
 "src": "src/MEC/MECOpt.c",
 "len": 431,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0043E250",
@@ -9559,7 +9559,7 @@
 "name": "MEC_fn_vEdgeAnalysis",
 "src": "src/MEC/MECCol.c",
 "len": 1707,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004405D0",
@@ -9733,7 +9733,7 @@
 "addr": "0x00441B10",
 "name": "MGT_PC_fn_vAccumulatePointDisplacement",
 "src": "src/MGT/MGT.c",
-"len": 443,
+"len": 437,
 "verdict": "MISMATCH"
 },
 {
@@ -9747,7 +9747,7 @@
 "addr": "0x00441E20",
 "name": "MGT_PC_fn_sAllocModifiedObject",
 "src": "src/MGT/MGT.c",
-"len": 227,
+"len": 219,
 "verdict": "MISMATCH"
 },
 {
@@ -10034,7 +10034,7 @@
 "addr": "0x00443990",
 "name": "MOR_fn_xMorphing",
 "src": "src/MOR/u_morph.c",
-"len": 577,
+"len": 619,
 "verdict": "MISMATCH"
 },
 {
@@ -20051,8 +20051,8 @@
 "addr": "0x004847D0",
 "name": "CAM_fn_vComputeMovePos",
 "src": "src/AI/CAM_Base.c",
-"len": 806,
-"verdict": "MISMATCH"
+"len": 816,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00484B00",
@@ -20066,7 +20066,7 @@
 "name": "CAM_fn_vComputeSpeed",
 "src": "src/AI/CAM_Base.c",
 "len": 1580,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00485180",
@@ -20836,7 +20836,7 @@
 "name": "fn_p_stBooleanCondition",
 "src": "src/AI/Cond.c",
 "len": 320,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00489C80",
@@ -21472,15 +21472,15 @@
 "addr": "0x0048D6B0",
 "name": "SAI_PC_fn_vEncodeBlockDictionary",
 "src": "src/SAI/SAI_Codec.c",
-"len": 483,
+"len": 471,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0048D890",
 "name": "SAI_PC_fn_vDecodeBlockDictionary",
 "src": "src/SAI/SAI_Codec.c",
-"len": 498,
-"verdict": "MISMATCH"
+"len": 500,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0048DA90",
@@ -21578,7 +21578,7 @@
 "name": "AddString",
 "src": "src/SAI/SAI_Codec.c",
 "len": 215,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0048E120",
@@ -22032,7 +22032,7 @@
 "addr": "0x00492A10",
 "name": "FIL_fn_bValidatePath",
 "src": "src/FIL/File.c",
-"len": 467,
+"len": 480,
 "verdict": "MISMATCH"
 },
 {
@@ -22046,7 +22046,7 @@
 "addr": "0x00492C30",
 "name": "FIL_fn_vSaveBMPInFile",
 "src": "src/FIL/File.c",
-"len": 318,
+"len": 314,
 "verdict": "MISMATCH"
 },
 {
@@ -22082,7 +22082,7 @@
 "name": "FIL_fn_bSetConcatFileElement",
 "src": "src/FIL/File.c",
 "len": 97,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00492F60",

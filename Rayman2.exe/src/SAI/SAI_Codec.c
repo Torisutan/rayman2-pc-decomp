@@ -250,25 +250,20 @@ void SAI_PC_fn_vEncodeBlockDictionary(FILE *in, FILE *out)
             continue;
         }
         best_score = -1;
-        idx = 0;
-        p = &SAI_PC_g_a256_a8_cBlockDictionary[0][0];
-        do {
+        for (idx = 0, p = &SAI_PC_g_a256_a8_cBlockDictionary[0][0]; idx < 256; idx++, p += 8) {
             score = 0;
-            k = 0;
             q = p;
-            if (0 < n) {
-                do {
-                    if (*q == SAI_PC_g_a8_cCurrentBlock[k])
-                        score++;
-                    k++;
-                    q++;
-                } while (k < n);
+            for (k = 0; k < n; k++) {
+                if (*q++ == SAI_PC_g_a8_cCurrentBlock[k])
+                    score++;
             }
-            if (best_score < score && (best_score = score, best_idx = idx, score == n))
-                break;
-            p += 8;
-            idx++;
-        } while (p < &SAI_PC_g_a256_a8_cBlockDictionary[256][0]);
+            if (score > best_score) {
+                best_score = score;
+                best_idx = idx;
+                if (score == n)
+                    break;
+            }
+        }
         SAI_PC_fn_lScrambledPutc(best_idx, out);
         for (blk = 0; blk < 1; blk++) {
             lo = blk * 8;
@@ -304,6 +299,8 @@ void SAI_PC_fn_vDecodeBlockDictionary(FILE *in, FILE *out)
 {
     int idx;
     int i;
+    int blk;
+    int lo;
     int hi;
     int mask;
 
@@ -339,18 +336,18 @@ void SAI_PC_fn_vDecodeBlockDictionary(FILE *in, FILE *out)
         }
         if (SAI_PC_g_cEndOfStream)
             break;
-        i = 0;
-        do {
-            if (0 < i)
+        for (blk = 0; blk < 1; blk++) {
+            lo = blk * 8;
+            if (blk > 0)
                 mask = SAI_PC_fn_lScrambledGetc(in);
-            hi = i + 8;
-            for (; i < hi; i++) {
+            hi = lo + 8;
+            for (i = lo; i < hi; i++) {
                 if (mask % 2 == 1)
                     SAI_PC_g_a256_a8_cBlockDictionary[idx][i] = (char)SAI_PC_fn_lScrambledGetc(in);
                 SAI_PC_g_a8_cCurrentBlock[i] = SAI_PC_g_a256_a8_cBlockDictionary[idx][i];
                 mask /= 2;
             }
-        } while (i < 8);
+        }
     }
     if (SAI_PC_g_lDataLength == 0) {
         if (SAI_PC_g_cChecksum != 0) {

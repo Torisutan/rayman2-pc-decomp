@@ -82,8 +82,8 @@ typedef struct
     unsigned long  ulReserved;
     unsigned long  ulOffBits;
 } FIL_tdstPcBmpFileHeader;
-#pragma pack(pop)
 
+/* 0x00492C8C */
 typedef struct
 {
     unsigned long  ulSize;
@@ -98,6 +98,13 @@ typedef struct
     unsigned long  ulClrUsed;
     unsigned long  ulClrImportant;
 } FIL_tdstPcBmpInfoHeader;
+
+typedef struct
+{
+    FIL_tdstPcBmpFileHeader stFileHeader;
+    FIL_tdstPcBmpInfoHeader stInfoHeader;
+} FIL_tdstPcBmpHeader;
+#pragma pack(pop)
 
 long __cdecl fn_lCheckForFileinAVI(FILE *pFile, const char *szSectionName, const char *szExtension);
 
@@ -234,7 +241,7 @@ unsigned char __cdecl FIL_fn_bValidatePath(char *_p_szStartPath, char *_p_szFile
     int   iVar;
     char *pcComp;
     size_t uLen;
-    volatile unsigned char ucResult;
+    unsigned char ucResult;
     unsigned char ucSavedDrv2;
     unsigned char ucSavedDrv3;
     char szFullPath[260];
@@ -266,9 +273,7 @@ unsigned char __cdecl FIL_fn_bValidatePath(char *_p_szStartPath, char *_p_szFile
     pcVar = strrchr(szFullPath, '\\');
     *pcVar = '\0';
 
-    if (_access(szFullPath, 0) != -1) {
-        return ucResult;
-    }
+    if (_access(szFullPath, 0) == -1) {
 
     *pcVar = '\\';
     pcComp = szFullPath;
@@ -280,23 +285,15 @@ unsigned char __cdecl FIL_fn_bValidatePath(char *_p_szStartPath, char *_p_szFile
         szFullPath[2] = '\\';
         szFullPath[3] = '\0';
         iVar = _chdir(szFullPath);
-        ucResult = (unsigned char)(iVar != -1);
+        if (iVar == -1)
+            ucResult = 0;
         szFullPath[2] = (char)ucSavedDrv2;
         szFullPath[3] = (char)ucSavedDrv3;
     }
 
     while (ucResult && (pcVar = strchr(pcComp, '\\')) != NULL) {
         *pcVar = '\0';
-        if (*pcComp == '\0') {
-
-            _chdir("\\");
-#if defined(RAYMAN2_USER_FOLDER)
-
-            *pcVar = '\\';
-            pcComp = pcVar + 1;
-#endif
-
-        } else {
+        if (*pcComp != '\0') {
             iVar = _chdir(pcComp);
             if (iVar == -1) {
                 _mkdir(pcComp);
@@ -305,15 +302,24 @@ unsigned char __cdecl FIL_fn_bValidatePath(char *_p_szStartPath, char *_p_szFile
                     ucResult = 0;
                 }
             }
-            *pcVar  = '\\';
-            pcComp  = pcVar + 1;
 
+            pcComp += strlen(pcComp) + 1;
+            *pcVar = '\\';
+        } else {
+
+            _chdir("\\");
+#if defined(RAYMAN2_USER_FOLDER)
+
+            *pcVar = '\\';
+            pcComp = pcVar + 1;
+#endif
         }
     }
 
     iVar = _chdir(szSavedCwd);
     if (iVar == -1) {
         ucResult = 0;
+    }
     }
 
     return ucResult;
@@ -336,53 +342,42 @@ unsigned long __cdecl FIL_fn_ulGetFileSize(char *szFileName)
 void FIL_fn_vSaveBMPInFile(char *p_szFileName,unsigned char *p_ucSource,unsigned long ulWidth,unsigned long ulHeight,unsigned char ucNumberOfBytesInFile,unsigned char ucNumberOfBytesInSource)
 {
     FILE                    *pFile;
-    unsigned long            ulRowOffset;
-    unsigned long            ulPixelOffset;
-    unsigned long            ulCount;
+    long                     lX;
+    long                     lY;
     unsigned long            ulImageSize;
-    FIL_tdstPcBmpFileHeader  stFileHeader;
-    FIL_tdstPcBmpInfoHeader  stInfoHeader;
+    FIL_tdstPcBmpHeader      stHeader;
 
     ulImageSize = ulHeight * ulWidth * ucNumberOfBytesInFile;
 
-    stFileHeader.usType     = 0x4d42;
-    stFileHeader.ulSize     = ulImageSize + (sizeof(stFileHeader) + sizeof(stInfoHeader));
-    stFileHeader.ulReserved = 0;
-    stFileHeader.ulOffBits  = sizeof(stFileHeader) + sizeof(stInfoHeader);
+    stHeader.stFileHeader.usType     = 0x4d42;
+    stHeader.stFileHeader.ulSize     = ulImageSize + sizeof(stHeader);
+    stHeader.stFileHeader.ulReserved = 0;
+    stHeader.stFileHeader.ulOffBits  = sizeof(stHeader);
 
-    stInfoHeader.ulSize          = sizeof(stInfoHeader);
-    stInfoHeader.lWidth          = ulWidth;
-    stInfoHeader.lHeight         = ulHeight;
-    stInfoHeader.usPlanes        = 1;
-    stInfoHeader.usBitCount      = (unsigned short)(ucNumberOfBytesInFile << 3);
-    stInfoHeader.ulCompression   = 0;
-    stInfoHeader.ulSizeImage     = ulImageSize;
-    stInfoHeader.ulXPelsPerMeter = 0;
-    stInfoHeader.ulYPelsPerMeter = 0;
-    stInfoHeader.ulClrUsed       = 0;
-    stInfoHeader.ulClrImportant  = 0;
+    stHeader.stInfoHeader.ulSize          = sizeof(stHeader.stInfoHeader);
+    stHeader.stInfoHeader.lWidth          = ulWidth;
+    stHeader.stInfoHeader.lHeight         = ulHeight;
+    stHeader.stInfoHeader.usPlanes        = 1;
+    stHeader.stInfoHeader.usBitCount      = (unsigned short)(ucNumberOfBytesInFile << 3);
+    stHeader.stInfoHeader.ulCompression   = 0;
+    stHeader.stInfoHeader.ulSizeImage     = ulImageSize;
+    stHeader.stInfoHeader.ulXPelsPerMeter = 0;
+    stHeader.stInfoHeader.ulYPelsPerMeter = 0;
+    stHeader.stInfoHeader.ulClrUsed       = 0;
+    stHeader.stInfoHeader.ulClrImportant  = 0;
 
     FIL_fn_bValidatePath(FIL_g_szSearchPathPrefix, p_szFileName);
 
     pFile = fopen(p_szFileName, "wb");
     if (pFile != NULL) {
-        fwrite(&stFileHeader, sizeof(stFileHeader), 1, pFile);
-        fwrite(&stInfoHeader, sizeof(stInfoHeader), 1, pFile);
-        if (ulHeight != 0) {
-            ulRowOffset = (ulHeight - 1) * ulWidth;
-            do {
-                if (ulWidth != 0) {
-                    ulPixelOffset = ulRowOffset * ucNumberOfBytesInSource;
-                    ulCount = ulWidth;
-                    do {
-                        fwrite(p_ucSource + ulPixelOffset, 1, ucNumberOfBytesInFile, pFile);
-                        ulPixelOffset += ucNumberOfBytesInSource;
-                        ulCount--;
-                    } while (ulCount != 0);
-                }
-                ulRowOffset -= ulWidth;
-                ulHeight--;
-            } while (ulHeight != 0);
+        fwrite(&stHeader.stFileHeader, sizeof(stHeader.stFileHeader), 1, pFile);
+        fwrite(&stHeader.stInfoHeader, sizeof(stHeader.stInfoHeader), 1, pFile);
+        for (lY = (long)ulHeight - 1; lY >= 0; lY--)
+        {
+            for (lX = 0; lX < (long)ulWidth; lX++)
+            {
+                fwrite(&p_ucSource[(lY * ulWidth + lX) * ucNumberOfBytesInSource], 1, ucNumberOfBytesInFile, pFile);
+            }
         }
         fclose(pFile);
     }
@@ -461,19 +456,12 @@ unsigned char __cdecl FIL_fn_bSetConcatFileElement(FIL_tdxHandleToConcatFile hCo
                                                     unsigned long ulFileNumber,
                                                     char *p_szFileName)
 {
-    FIL_tdstConcatFile *pConcat;
-    unsigned long ulOffset;
-    char *pDst;
     unsigned char bResult;
 
-    pConcat = (FIL_tdstConcatFile *)hConcatFile;
     bResult = 0;
-    if (ulFileNumber < pConcat->ulNumberOfFile) {
-        ulOffset = ulFileNumber * sizeof(FIL_tdstConcatFileElement);
-        pDst = (char *)TMP_fnp_vMalloc(strlen(p_szFileName) + 1);
-        ((FIL_tdstConcatFileElement *)((char *)pConcat->d_stConcatFileElement + ulOffset))->p_szFileName = pDst;
-        strcpy(((FIL_tdstConcatFileElement *)((char *)pConcat->d_stConcatFileElement + ulOffset))->p_szFileName,
-               p_szFileName);
+    if (ulFileNumber < hConcatFile->ulNumberOfFile) {
+        hConcatFile->d_stConcatFileElement[ulFileNumber].p_szFileName = (char *)TMP_fnp_vMalloc(strlen(p_szFileName) + 1);
+        strcpy(hConcatFile->d_stConcatFileElement[ulFileNumber].p_szFileName, p_szFileName);
         bResult = 1;
     }
     return bResult;

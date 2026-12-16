@@ -1600,54 +1600,49 @@ tdstNodeInterpret *__cdecl fn_p_stAJoypadIsConnected(
 tdstNodeInterpret *__cdecl fn_p_stAKeyJustPressed(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-    (void)p_SuperObjPerso;
-    *p_lValue = (long)IPT_fn_bAKeyJustPressed();
-    return p_stTree;
+	/* 0x0048BB30 */
+	*p_lValue= IPT_fn_bAKeyJustPressed();
+	return(p_stTree);
 }
 
 /* 0x0048BB50 */
 tdstNodeInterpret *__cdecl fn_p_stAButtonPadJustPressed(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-    (void)p_SuperObjPerso;
-    *p_lValue = (long)IPT_fn_bAButtonPadJustPressed();
-    return p_stTree;
+	*p_lValue= IPT_fn_bAButtonPadJustPressed();
+	return(p_stTree);
 }
 
 /* 0x0048BB70 */
 tdstNodeInterpret *__cdecl fn_p_stDemoCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-    (void)p_SuperObjPerso;
-    *p_lValue = g_stEngineStructure.xDemoMode;
-    return p_stTree;
+	*p_lValue=g_stEngineStructure.xDemoMode;
+	return(p_stTree);
 }
 
 /* 0x0048BB90 */
 tdstNodeInterpret *__cdecl fn_p_stIsInStereoMode(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-    (void)p_SuperObjPerso;
-    *p_lValue = (long)SND_fn_bGetStereoSound();
-    return p_stTree;
+	*p_lValue = SND_fn_bGetStereoSound();
+	return(p_stTree);
 }
 
 /* 0x0048BBA0 */
 tdstNodeInterpret *__cdecl fn_p_stIsMusicPlaying(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-    (void)p_SuperObjPerso;
-    *p_lValue = (long)SND_fn_bIsMusicPlayingSound();
-    return p_stTree;
+	*p_lValue = SND_fn_bIsMusicPlayingSound();
+	return(p_stTree);
 }
 
 /* 0x0048BBB0 */
 tdstNodeInterpret *__cdecl fn_p_stIsIsShapnessMax(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-    (void)p_SuperObjPerso;
-    *p_lValue = 1;
-    return p_stTree;
+	*p_lValue = 1;
+	return(p_stTree);
 }
 
 #include "AI/ActParam.h"
