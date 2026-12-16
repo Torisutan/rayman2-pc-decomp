@@ -504,7 +504,7 @@ void GAM_PC_fn_vInitEngineModules(void)
     GEO_xInitGEOError();
     IPT_fn_vFirstInitInput();
     RND_fn_vFirstInitRandom();
-    SAI_PC_fn_vInitCodecErrMsg();
+    CMP_fn_vFirstInit();
     SAI_fn_vFirstInit();
     TMP_fn_vFirstInit();
     FIL_fn_vFirstInit();

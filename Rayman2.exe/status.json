@@ -6218,231 +6218,231 @@
 {
 "addr": "0x00421880",
 "name": "GLI_fnl_InitDll",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DllInterface.c",
 "len": 1491,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00421E60",
 "name": "GLI_fnv_SetDllFileName",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DllInterface.c",
 "len": 29,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00421E80",
 "name": "GLI_fnv_SetDllName",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DllInterface.c",
 "len": 41,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00421EB0",
 "name": "GLI_fnv_SetDriverName",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DllInterface.c",
 "len": 41,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00421EE0",
 "name": "GLI_fnv_SetDeviceName",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DllInterface.c",
 "len": 41,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00421F10",
 "name": "GLI_fnv_SetModeByString",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DllInterface.c",
 "len": 114,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00421F90",
 "name": "GLI_xClearViewingList",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DllInterface.c",
 "len": 6,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00421FA0",
 "name": "GLI_xSendListToViewport",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DllInterface.c",
 "len": 15,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00421FB0",
 "name": "GLI_ClearZBufferRegion",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DllInterface.c",
 "len": 30,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00421FD0",
 "name": "GLI_PC_fn_vWrite16bBitmapToBackBuffer",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DllInterface.c",
 "len": 45,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422000",
 "name": "GLI_PC_fn_vSetAMirrorIsDetected",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DllInterface.c",
 "len": 24,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422020",
 "name": "GLI_fn_cWindowedModeIsOptimized",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DllInterface.c",
 "len": 13,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422030",
 "name": "GLI_fn_vOptimizedWindowedMode",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DllInterface.c",
 "len": 6,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422040",
 "name": "GLI_fn_vNonOptimizedWindowedMode",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DllInterface.c",
 "len": 6,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422050",
 "name": "GLI_PC_fn_p_vTmpMallocSlot",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DllInterface.c",
 "len": 14,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422060",
 "name": "GLI_fn_lIsFullScreenMode",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DisplayMode.c",
 "len": 15,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422070",
 "name": "GLI_fn_lDisplayModeWidth",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DisplayMode.c",
 "len": 15,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422080",
 "name": "GLI_fn_lDisplayModeHeight",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DisplayMode.c",
 "len": 15,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422090",
 "name": "GLI_PC_fn_ulDisplayModeBpp",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DisplayMode.c",
 "len": 15,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004220A0",
 "name": "GLI_PC_fn_vAddDisplayMode",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DisplayMode.c",
 "len": 322,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x004221D0",
 "name": "pc_GLI_lIsResolutionAvailable",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DisplayMode.c",
 "len": 25,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004221F0",
 "name": "pc_GLI_lGetNbResolutions",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DisplayMode.c",
 "len": 6,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422200",
 "name": "pc_GLI_lGetCurrentResolution",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DisplayMode.c",
 "len": 44,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422230",
 "name": "pc_GLI_bGetResolutionSize",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DisplayMode.c",
 "len": 52,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422270",
 "name": "GLI_fn_lGetDisplayModeDescription",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DisplayMode.c",
 "len": 65,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004222C0",
 "name": "GLI_fn_lRequestNewDisplayMode",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DisplayMode.c",
 "len": 58,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422300",
 "name": "GLI_PC_fn_bApplyDeferredMode",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DisplayMode.c",
 "len": 87,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422360",
 "name": "GLI_fn_iSaveCurrentDisplayMode",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DisplayMode.c",
 "len": 77,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004223B0",
 "name": "GLI_PC_lFindDisplayMode",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DisplayMode.c",
 "len": 77,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422400",
 "name": "GLI_fn_lChooseDisplayMode",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DisplayMode.c",
 "len": 94,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422460",
 "name": "GLI_PC_bInitDisplayModes",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DisplayMode.c",
 "len": 257,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00422570",
 "name": "GLI_fn_vSetBrightness",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DisplayMode.c",
 "len": 63,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004225B0",
 "name": "GLI_fn_lGetBrightness",
-"src": "src/GLI/Init_Gli.c",
+"src": "src/GLI/Specif/PC_DisplayMode.c",
 "len": 17,
 "verdict": "EXACT"
 },
@@ -21379,7 +21379,7 @@
 },
 {
 "addr": "0x0048D2A0",
-"name": "SAI_PC_fn_vInitCodecErrMsg",
+"name": "CMP_fn_vFirstInit",
 "src": "src/SAI/SAI_Codec.c",
 "len": 20,
 "verdict": "EXACT"
@@ -21401,196 +21401,196 @@
 {
 "addr": "0x0048D420",
 "name": "SAI_PC_fn_ucReverseBits",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_Diff.c",
 "len": 39,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D450",
 "name": "SAI_PC_fn_ucReadScrambledByte",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_Diff.c",
 "len": 29,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D470",
 "name": "SAI_PC_fn_vWriteScrambledByteAtStart",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_Diff.c",
 "len": 49,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D4B0",
 "name": "SAI_PC_fn_ulReadScrambledLong",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_Diff.c",
 "len": 32,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D4D0",
 "name": "SAI_PC_fn_vWriteScrambledLong",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_Diff.c",
 "len": 36,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D500",
 "name": "SAI_PC_fn_lCountedGetc",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_Diff.c",
 "len": 45,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D530",
 "name": "SAI_PC_fn_lScrambledPutc",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_Diff.c",
 "len": 105,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D5A0",
 "name": "SAI_PC_fn_lScrambledGetc",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_Diff.c",
 "len": 109,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D610",
 "name": "SAI_PC_fn_lCountedPutc",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_Diff.c",
 "len": 67,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D660",
 "name": "SAI_PC_fn_vResetBlockDictionary",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_Diff.c",
 "len": 68,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048D6B0",
 "name": "SAI_PC_fn_vEncodeBlockDictionary",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_Diff.c",
 "len": 471,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0048D890",
 "name": "SAI_PC_fn_vDecodeBlockDictionary",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_Diff.c",
 "len": 500,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048DA90",
 "name": "OpenOutputBitFile",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_BitIO.c",
 "len": 71,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048DAE0",
 "name": "OpenInputBitFile",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_BitIO.c",
 "len": 71,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048DB30",
 "name": "CloseOutputBitFile",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_BitIO.c",
 "len": 133,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048DBC0",
 "name": "CloseInputBitFile",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_BitIO.c",
 "len": 27,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048DBE0",
 "name": "OutputBit",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_BitIO.c",
 "len": 150,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048DC80",
 "name": "OutputBits",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_BitIO.c",
 "len": 179,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048DD40",
 "name": "InputBit",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_BitIO.c",
 "len": 139,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048DDD0",
 "name": "InputBits",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_BitIO.c",
 "len": 165,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048DE80",
 "name": "InitTree",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_Lzss.c",
 "len": 40,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048DEB0",
 "name": "ContractNode",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_Lzss.c",
 "len": 91,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048DF10",
 "name": "ReplaceNode",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_Lzss.c",
 "len": 134,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048DFA0",
 "name": "FindNextNode",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_Lzss.c",
 "len": 45,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048DFD0",
 "name": "DeleteString",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_Lzss.c",
 "len": 107,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048E040",
 "name": "AddString",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_Lzss.c",
 "len": 215,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0048E120",
 "name": "CompressFile",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_Lzss.c",
 "len": 358,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0048E290",
 "name": "ExpandFile",
-"src": "src/SAI/SAI_Codec.c",
+"src": "src/CMP/Specif/PC_Lzss.c",
 "len": 236,
 "verdict": "EXACT"
 },

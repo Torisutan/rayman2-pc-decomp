@@ -1,14 +1,18 @@
 #include "MTH/MTH_flt.h"
+#include "MTH/MTH3D.h"
+
 #include "GAM/PlayAnim/Interpol/a3x_glob.h"
 #define	A3X_INT_C
 #include "GAM/PlayAnim/Interpol/a3x_int.h"
 
 #include <math.h>
 
-/* 0x004FB660 */
+/* 0x0049FAA8 */
+signed long		slNext[3]=	{ eQY, eQZ, eQX };
 signed short	ax_SinTab[lNbSin];
-
-#include "MTH/MTH3D.h"
+tdxQuater4		a4_xQuater1=	{ xZero, xZero, xZero, xOne };
+SEB_xReal xEps = (SEB_xReal)1e-7;
+SEB_xReal xOneSubEps = (SEB_xReal)0.9999999;
 
 static tdxMatrix33 MTH_PC_afMatrixTmp;   /* 0x004A70B0 */
 

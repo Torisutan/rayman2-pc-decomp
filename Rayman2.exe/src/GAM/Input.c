@@ -74,6 +74,10 @@ void __cdecl fn_vEngineReadInput(void)
 	}
 }
 
+#include "GAM/Specif/PC_EngineClock.h"
+/* 0x0049F9EC */
+void (*GAM_PC_g_pfn_ActualizeClockHook)(void) = GAM_PC_fn_vRewindEngineClock;
+
 /* 0x0049F9F0 */
 void (__cdecl *AI_PC_g_a2_pfnPadCheat[2])(void) =
 {

@@ -5,6 +5,7 @@
 
 #define	SEB_Invalid	0xFFFF
 
+#define xZero		MTH_C_ZERO
 #define xOne		MTH_C_ONE
 
 #define	xTwoPi		((SEB_xReal) 6.28318530718)

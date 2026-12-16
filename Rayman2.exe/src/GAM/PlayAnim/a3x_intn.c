@@ -8,8 +8,8 @@
 static const unsigned long A3X_xInterpParamScale_bits = 0x39000000u;
 #define A3X_xInterpParamScale (*(const float *)&A3X_xInterpParamScale_bits)
 
-static const unsigned long xEps_bits = 0x33D6BF95u;   /* 0x0049FAC8 */
-#define A3X_xEps                (*(const float *)&xEps_bits)
+/* 0x0049FAC8 */
+extern SEB_xReal xEps;
 
 #define A3X_xScaleEqualEps      0.01
 #define A3X_FX_SinIdx(x)        (ax_SinTab[(unsigned long)(x) & 0x1fffUL])
@@ -163,7 +163,7 @@ void __cdecl fn_v_InterpolBetweenKeys(tdstKeyFrame *_p_stKey1, tdstKeyFrame *_p_
         else
         {
 
-            if (MTH_M_bGreater(_p_stKey1->xDistMaster, A3X_xEps) || MTH_M_bGreater(_p_stKey2->xDistMaster, A3X_xEps))
+            if (MTH_M_bGreater(_p_stKey1->xDistMaster, xEps) || MTH_M_bGreater(_p_stKey2->xDistMaster, xEps))
             {
                 p_Vect1 = &p_a3_xVectors[_p_stKey1->uwNumOfPosition];
 

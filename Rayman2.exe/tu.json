@@ -309,6 +309,20 @@
    "toolchain": "vc5sp3"
   },
   {
+   "src": "src/GLI/Specif/PC_DllInterface.c",
+   "flags": [
+    "G6"
+   ],
+   "toolchain": "vc5sp3"
+  },
+  {
+   "src": "src/GLI/Specif/PC_DisplayMode.c",
+   "flags": [
+    "G6"
+   ],
+   "toolchain": "vc5sp3"
+  },
+  {
    "src": "src/GLI/Camera.c",
    "flags": [
     "G6"
@@ -1044,6 +1058,21 @@
   },
   {
    "src": "src/SAI/SAI_Codec.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
+   "src": "src/CMP/Specif/PC_Diff.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
+   "src": "src/CMP/Specif/PC_BitIO.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
+   "src": "src/CMP/Specif/PC_Lzss.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },

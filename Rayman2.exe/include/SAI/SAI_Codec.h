@@ -11,10 +11,10 @@ typedef struct bit_file {
 } BIT_FILE;
 
 /* 0x004A6784 */
-extern unsigned char SAI_PC_g_ucCodecModuleId;
+extern unsigned char g_ucCMPModuleId;
 
 /* 0x0048D2A0 */
-void SAI_PC_fn_vInitCodecErrMsg(void);
+void CMP_fn_vFirstInit(void);
 
 /* 0x0048D2C0 */
 void SAI_PC_fn_vEncodeFile(char *src, char *dst, char mode);

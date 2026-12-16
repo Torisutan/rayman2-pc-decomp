@@ -6,6 +6,7 @@
 #include "HIE/HieSpObj.h"
 #include "GAM/GAM_globals.h"
 #include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_EngineClock.h"
 #if defined(RAYMAN2_USER_FOLDER)
 #include "GAM/GAM_userdir.h"
 #endif
@@ -22,9 +23,6 @@
 #include "GAM/Macros.h"
 
 #include "TMR/TimerPrv.h"
-
-/* 0x0049F9EC */
-void (*GAM_PC_g_pfn_ActualizeClockHook)(void) = GAM_PC_fn_vRewindEngineClock;
 
 #include "GAM/PlayAnim.h"
 
