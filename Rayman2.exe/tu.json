@@ -472,6 +472,13 @@
    "toolchain": "vc5sp3"
   },
   {
+   "src": "src/IPT/IPT_Save.c",
+   "flags": [
+    "MD"
+   ],
+   "toolchain": "vc5sp3"
+  },
+  {
    "src": "src/IPT/IPT_Kwan.c",
    "flags": [],
    "toolchain": "vc5sp3"
@@ -852,11 +859,6 @@
   },
   {
    "src": "src/AI/Function.c",
-   "flags": [],
-   "toolchain": "vc5sp3"
-  },
-  {
-   "src": "src/INO/u_demo.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },

@@ -8402,28 +8402,28 @@
 {
 "addr": "0x0042E8F0",
 "name": "IPT_fn_bSaveOptionsInFile",
-"src": "src/IPT/IPT_Anal.c",
+"src": "src/IPT/IPT_Save.c",
 "len": 262,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042EA10",
 "name": "IPT_fn_bLoadOptionsFromFile",
-"src": "src/IPT/IPT_Anal.c",
+"src": "src/IPT/IPT_Save.c",
 "len": 175,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042EAC0",
 "name": "IPT_fn_bIsEntryActionValid",
-"src": "src/IPT/IPT_Anal.c",
+"src": "src/IPT/IPT_Kwan.c",
 "len": 38,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042EAF0",
 "name": "IPT_fn_bIsKeyWordValid",
-"src": "src/IPT/IPT_Anal.c",
+"src": "src/IPT/IPT_Kwan.c",
 "len": 84,
 "verdict": "EXACT"
 },
@@ -18393,7 +18393,7 @@
 "name": "fn_p_stVectorFunction",
 "src": "src/AI/Function.c",
 "len": 1208,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0047C810",
@@ -18545,14 +18545,14 @@
 {
 "addr": "0x0047D9C0",
 "name": "AI_PC_fn_vReinitAIInDynamicWorlds",
-"src": "src/INO/u_demo.c",
+"src": "src/AI/Function.c",
 "len": 30,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0047D9E0",
 "name": "fn_vReinitActors",
-"src": "src/INO/u_demo.c",
+"src": "src/AI/Function.c",
 "len": 84,
 "verdict": "EXACT"
 },

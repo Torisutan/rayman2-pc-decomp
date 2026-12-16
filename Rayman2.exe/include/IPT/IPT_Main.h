@@ -52,6 +52,8 @@ extern CPA_EXPORT void IPT_fn_vResetInputEntry(void);                  /* 0x0042
 void __cdecl IPT_PC_fn_vCreateMouseDevice(long _lParam);
 
 extern CPA_EXPORT IPT_tdxHandleToEntryElement IPT_fn_hGetEntryActionHandleForOptions(char *_szKeyActionName);
+/* 0x0042E0C0 */
+IPT_tdxHandleToEntryElement __cdecl IPT_PC_fn_p_stFindEntryByName(char *szName);
 extern CPA_EXPORT char *IPT_fn_szGetEntryActionName(IPT_tdxHandleToEntryElement hKeyActionHandle);   /* 0x0042E110 */
 extern CPA_EXPORT unsigned char IPT_fn_bIsAValidEntryActionHandle(IPT_tdxHandleToEntryElement hKeyActionHandle);
 

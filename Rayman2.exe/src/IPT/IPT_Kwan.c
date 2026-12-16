@@ -68,6 +68,40 @@ float IPT_KW_a_xCorrectionTable[46] = {
 enum { IPT_C_lAxisCapsRangeOffset = offsetof(INO_PC_tdstAxisDeviceCaps, a_stAxis)
                                   + offsetof(INO_tdstAxisCaps, m_lRange) };
 
+/* 0x0042EAC0 */
+unsigned char __cdecl IPT_fn_bIsEntryActionValid(IPT_tdstEntryElement *_hEntryElement)
+{
+    unsigned char ucIsValid = IPT_C_FALSE;
+
+    IPT_g_h_ActualEntryInput = _hEntryElement;
+    _hEntryElement->xAnalogicValue = 0.0f;
+
+    IPT_g_hNextParameter = _hEntryElement->d_stKeyWordElementArray;
+
+    if (IPT_g_hNextParameter != NULL)
+        ucIsValid = IPT_fn_bIsKeyWordValid(IPT_g_hNextParameter);
+    return ucIsValid;
+}
+#include "ERM/CpaError.h"
+
+unsigned char __cdecl IPT_fn_bIsKeyWordValid(IPT_tdstKeyWordElement *hKeyWordElement)
+{
+
+    unsigned char ucReturn = IPT_C_FALSE;
+    IPT_tdfn_bIsKeyWordValid *p_fn_bFunction;
+
+    if ((p_fn_bFunction = IPT_p_fn_bIsKeyWordValid[(hKeyWordElement->u_ElementUnion.swKeyWord)&0x00ff]) != NULL)
+        ucReturn = p_fn_bFunction(hKeyWordElement);
+    else
+    {
+
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(0x0E, (unsigned char)g_ucIPTModuleId,
+                                0, 0x0C, -1, 0xFF, 0xFF, 0);
+    }
+    return ucReturn;
+}
+
 /* 0x0042EAF0 */
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_And(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
