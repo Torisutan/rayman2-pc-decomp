@@ -8522,14 +8522,14 @@
 "addr": "0x0042F590",
 "name": "IPT_fn_bIsKeyWordValid_JoystickTrueNormValue",
 "src": "src/IPT/IPT_Kwan.c",
-"len": 452,
-"verdict": "MISMATCH"
+"len": 448,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042F750",
 "name": "IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue",
 "src": "src/IPT/IPT_Kwan.c",
-"len": 564,
+"len": 592,
 "verdict": "MISMATCH"
 },
 {
@@ -15940,9 +15940,9 @@
 },
 {
 "addr": "0x0045F030",
-"name": "GLI_BlendPixelIntoUiSurface",
+"name": "VIG_fn_vSetPointToMemoryBuffer",
 "src": "src/VIG/Vignette.c",
-"len": 911,
+"len": 943,
 "verdict": "MISMATCH"
 },
 {
@@ -15956,7 +15956,7 @@
 "addr": "0x0045F530",
 "name": "GLI_FillProgressBarSpan",
 "src": "src/VIG/Vignette.c",
-"len": 651,
+"len": 659,
 "verdict": "MISMATCH"
 },
 {

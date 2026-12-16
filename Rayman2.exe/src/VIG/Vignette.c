@@ -20,23 +20,12 @@
 #include "GLI/cluster3_texture_table.h"
 #include "GLI/Memory.h"
 #include "GLI/Texture.h"
+#include "GLI/Gli_Vig.h"
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
 
-static const unsigned long  k_xBP_One_bits      = 0x3F800000UL;       /* 0x0049c9a8 */
-
-#define M_U64(hi, lo) (((unsigned __int64)(hi) << 32) | (unsigned __int64)(lo))
-static const unsigned __int64 k_dBP_RecipFF_bits = M_U64(0x3F701010UL, 0x10101010UL); /* 0x0049c9b0 */
-static const unsigned long  k_xBP_255_bits      = 0x437F0000UL;       /* 0x0049c9b8 */
-static const unsigned __int64 k_dBP_One_bits    = M_U64(0x3FF00000UL, 0x00000000UL); /* 0x0049c9c0 */
-static const unsigned __int64 k_dBP_Neg255_bits = M_U64(0xC06FE000UL, 0x00000000UL); /* 0x0049c9c8 */
-#define GLI_BP_K_xOne     (*(const float  *)&k_xBP_One_bits)
-#define GLI_BP_K_dRecipFF (*(const double *)&k_dBP_RecipFF_bits)
-#define GLI_BP_K_x255     (*(const float  *)&k_xBP_255_bits)
-#define GLI_BP_K_dOne     (*(const double *)&k_dBP_One_bits)
-#define GLI_BP_K_dNeg255  (*(const double *)&k_dBP_Neg255_bits)
 #include "GAM/GAM_globals.h"
 #define GLI_PC_p_hCdFallbackFile (&GLI_PC_g_hCdFallbackFile)
 #include "GLI/Init_Gli.h"
@@ -192,113 +181,62 @@ void __cdecl GLI_RefreshUiSurfaceUnsynchronized(GLI_PC_tdstProgressUi *p_stUi)
                                           stViewAttr.dwLeftInPixForClip, stViewAttr.dwTopInPixForClip,
                                           stViewAttr.dwRightInPixForClip, stViewAttr.dwBottomInPixForClip);
 }
-void __cdecl GLI_BlendPixelIntoUiSurface(GLI_PC_tdstProgressUi *p_stUi,
+void __cdecl VIG_fn_vSetPointToMemoryBuffer(GLI_PC_tdstProgressUi *p_stUi,
                                          int x,
                                          int y,
                                          float *p_xBlendDesc)
 {
-    GLD_tdstPixelFormat   *p_stPf;
-    unsigned char         *pucBuf;
-    unsigned char         *pucPix;
-    unsigned short        *pusPix;
-    unsigned long          ulIdx;
-    unsigned long          ulPix;
-    unsigned long          ulOut;
-    long                   lWidth;
-    long                   lFormat;
-    long                   lOld;
-    long                   lT1;
-    long                   lG8;
-    long                   lB8;
-    unsigned char          ucTerm0;
-    unsigned char          ucTerm1;
-    unsigned char          ucTerm2;
-    float                  xA0;
-    float                  xA1;
-    float                  xA2;
-    float                  xA3;
-    float                  xOneMinusA3f;
-    float                  xTerm2f;
-    double                 dOneMinusA3;
-    double                 dRecipFF;
-    double                 dTerm0;
-    double                 dTerm1;
-    double                 dTerm2;
 
-    if (x < 0 || x >= p_stUi->lBufferDimC || y < 0 || y >= p_stUi->lBufferDim8) {
-        return;
-    }
-    lWidth = p_stUi->lBufferDimC;
-    lFormat = p_stUi->lFormatKind;
-    pucBuf = (unsigned char *)p_stUi->p_vBuffer;
-    ulIdx = (unsigned long)(y * lWidth + x);
-    xA0 = p_xBlendDesc[0];
-    xA1 = p_xBlendDesc[1];
-    xA2 = p_xBlendDesc[2];
-    xA3 = p_xBlendDesc[3];
+    unsigned short usPixel;
+    long           lRedLoss, lGreenLoss, lBlueLoss;
+    float          xRed, xGreen, xBlue;
 
-    if (lFormat == 1) {
-        pucPix = pucBuf + ulIdx * 4;
-        dOneMinusA3 = (double)GLI_BP_K_xOne - (double)xA3;
-        dRecipFF = GLI_BP_K_dRecipFF;
-        dTerm0 = (double)xA0 * dOneMinusA3 + ((double)pucPix[0] * dRecipFF) * (double)xA3;
-        dTerm1 = (double)xA1 * dOneMinusA3 + ((double)pucPix[1] * dRecipFF) * (double)xA3;
-        dTerm2 = (double)xA2 * dOneMinusA3 + ((double)pucPix[2] * dRecipFF) * (double)xA3;
-        xTerm2f = (float)dTerm2;
-        pucPix[0] = (unsigned char)(long)(dTerm0 * GLI_BP_K_x255);
-        pucPix[1] = (unsigned char)(long)(dTerm1 * GLI_BP_K_x255);
-        pucPix[2] = (unsigned char)(long)((double)xTerm2f * GLI_BP_K_x255);
-        return;
-    }
-
-    if (lFormat == 2) {
-        p_stPf = &p_stUi->stPixelFormat;
-        pusPix = (unsigned short *)pucBuf + ulIdx;
-        ulPix = (unsigned long)*pusPix;
-        dOneMinusA3 = GLI_BP_K_dOne - (double)xA3;
-
-        lOld = (long)(((ulPix & p_stPf->ulBlueMask) >> p_stPf->lBlueShift)
-                      << (8 - p_stPf->lBlueNbBits));
-        ucTerm2 = (unsigned char)(long)((double)lOld * (double)xA3
-                                        - ((double)xA2 * dOneMinusA3) * GLI_BP_K_dNeg255);
-
-        lOld = (long)(((ulPix & p_stPf->ulGreenMask) >> p_stPf->lGreenShift)
-                      << (8 - p_stPf->lGreenNbBits));
-        ucTerm1 = (unsigned char)(long)((double)lOld * (double)xA3
-                                        - ((double)xA1 * dOneMinusA3) * GLI_BP_K_dNeg255);
-
-        lOld = (long)(((ulPix & p_stPf->ulRedMask) >> p_stPf->lRedShift)
-                      << (8 - p_stPf->lRedNbBits));
-        ucTerm0 = (unsigned char)(long)((double)lOld * (double)xA3
-                                        - ((double)xA0 * dOneMinusA3) * GLI_BP_K_dNeg255);
-
-        ulOut = (((unsigned long)ucTerm0 >> (8 - p_stPf->lRedNbBits)) << p_stPf->lRedShift)
-              | (((unsigned long)ucTerm1 >> (8 - p_stPf->lGreenNbBits)) << p_stPf->lGreenShift)
-              | (((unsigned long)ucTerm2 >> (8 - p_stPf->lBlueNbBits)) << p_stPf->lBlueShift);
-        *pusPix = (unsigned short)(ulOut & 0xffffu);
-        return;
-    }
-
-    if (lFormat == 3) {
-        pucPix = pucBuf + ulIdx * 2;
-        ulPix = (unsigned long)pucPix[0] | ((unsigned long)pucPix[1] << 8);
-        lT1 = (long)((ulPix >> 7) & 0xf8u);
-        lG8 = (long)((ulPix >> 3) & 0x7cu);
-        lB8 = (long)((ulPix & 0x1fu) << 3);
-        xOneMinusA3f = (float)((double)GLI_BP_K_xOne - (double)xA3);
-        dRecipFF = GLI_BP_K_dRecipFF;
-        dTerm0 = ((double)lB8 * dRecipFF) * (double)xA3 + (double)xA0 * (double)xOneMinusA3f;
-        dTerm1 = ((double)lG8 * dRecipFF) * (double)xA3 + (double)xA1 * (double)xOneMinusA3f;
-        dTerm2 = ((double)lT1 * dRecipFF) * (double)xA3 + (double)xA2 * (double)xOneMinusA3f;
-        ucTerm2 = (unsigned char)(long)(dTerm2 * GLI_BP_K_x255);
-        ucTerm1 = (unsigned char)(long)(dTerm1 * GLI_BP_K_x255);
-        ucTerm0 = (unsigned char)(long)(dTerm0 * GLI_BP_K_x255);
-        ulOut = ((((unsigned long)ucTerm2 & 0xf8u) << 5)
-                 + ((unsigned long)ucTerm1 & 0xf8u)) * 4u
-              + ((unsigned long)ucTerm0 >> 3);
-        pucPix[0] = (unsigned char)(ulOut & 0xffu);
-        pucPix[1] = (unsigned char)((ulOut >> 8) & 0xffu);
-        return;
+    if (x >= 0 && x < p_stUi->lBufferDimC && y >= 0 && y < p_stUi->lBufferDim8)
+    {
+        if (p_stUi->lFormatKind == GLI_EVF_BGRA8888_UL)
+        {
+            xRed   = ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 4];
+            xGreen = ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 4 + 1];
+            xBlue  = ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 4 + 2];
+            /* 0x0049C9B8 */
+            xRed   = p_xBlendDesc[0] * (1.0f - p_xBlendDesc[3]) + (xRed   / 255.0) * p_xBlendDesc[3];
+            xGreen = p_xBlendDesc[1] * (1.0f - p_xBlendDesc[3]) + (xGreen / 255.0) * p_xBlendDesc[3];
+            xBlue  = p_xBlendDesc[2] * (1.0f - p_xBlendDesc[3]) + (xBlue  / 255.0) * p_xBlendDesc[3];
+            ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 4]     = (unsigned char)(xRed   * 255.0f);
+            ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 4 + 1] = (unsigned char)(xGreen * 255.0f);
+            ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 4 + 2] = (unsigned char)(xBlue  * 255.0f);
+        }
+        else if (p_stUi->lFormatKind == GLI_EVF_BGR565_UL)
+        {
+            lRedLoss   = 8 - p_stUi->stPixelFormat.lRedNbBits;
+            lGreenLoss = 8 - p_stUi->stPixelFormat.lGreenNbBits;
+            lBlueLoss  = 8 - p_stUi->stPixelFormat.lBlueNbBits;
+            usPixel = ((unsigned short *)p_stUi->p_vBuffer)[p_stUi->lBufferDimC * y + x];
+            xRed   = (unsigned short)(((usPixel & (unsigned short)p_stUi->stPixelFormat.ulRedMask) >> p_stUi->stPixelFormat.lRedShift) << lRedLoss);
+            xGreen = (unsigned short)(((usPixel & (unsigned short)p_stUi->stPixelFormat.ulGreenMask) >> p_stUi->stPixelFormat.lGreenShift) << lGreenLoss);
+            xBlue  = (unsigned short)(((usPixel & (unsigned short)p_stUi->stPixelFormat.ulBlueMask) >> p_stUi->stPixelFormat.lBlueShift) << lBlueLoss);
+            /* 0x0049C9C8 */
+            ((unsigned short *)p_stUi->p_vBuffer)[p_stUi->lBufferDimC * y + x] =
+                  (((unsigned short)(xRed   * p_xBlendDesc[3] - p_xBlendDesc[0] * (1.0 - p_xBlendDesc[3]) * -255.0) >> lRedLoss)   << p_stUi->stPixelFormat.lRedShift)
+                | (((unsigned short)(xGreen * p_xBlendDesc[3] - p_xBlendDesc[1] * (1.0 - p_xBlendDesc[3]) * -255.0) >> lGreenLoss) << p_stUi->stPixelFormat.lGreenShift)
+                | (((unsigned short)(xBlue  * p_xBlendDesc[3] - p_xBlendDesc[2] * (1.0 - p_xBlendDesc[3]) * -255.0) >> lBlueLoss)  << p_stUi->stPixelFormat.lBlueShift);
+        }
+        else if (p_stUi->lFormatKind == GLI_EVF_BGR1555_UL)
+        {
+            ((unsigned char *)&usPixel)[0] = ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 2];
+            ((unsigned char *)&usPixel)[1] = ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 2 + 1];
+            xRed   = (usPixel & 0x7c00) >> 7;
+            xGreen = (usPixel & 0x03e0) >> 3;
+            xBlue  = (usPixel & 0x001f) << 3;
+            xRed   = (xRed   / 255.0) * p_xBlendDesc[3] + p_xBlendDesc[2] * (1.0f - p_xBlendDesc[3]);
+            xGreen = (xGreen / 255.0) * p_xBlendDesc[3] + p_xBlendDesc[1] * (1.0f - p_xBlendDesc[3]);
+            xBlue  = (xBlue  / 255.0) * p_xBlendDesc[3] + p_xBlendDesc[0] * (1.0f - p_xBlendDesc[3]);
+            usPixel = ((((unsigned char)(xRed   * 255.0f)) & 0xf8) << 7)
+                    | ((((unsigned char)(xGreen * 255.0f)) & 0xf8) << 2)
+                    | (((unsigned char)(xBlue  * 255.0f)) >> 3);
+            ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 2]     = ((unsigned char *)&usPixel)[0];
+            ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 2 + 1] = ((unsigned char *)&usPixel)[1];
+        }
     }
 }
 
@@ -325,7 +263,7 @@ void __cdecl GLI_DrawProgressBarFrameAndFill(GLI_PC_tdstProgressUi *p_stUi)
             if (ulX <= ulXEnd) {
                 p_xBlend = p_stUi->a_xBackgroundBlend;
                 do {
-                    GLI_BlendPixelIntoUiSurface(p_stUi, (int)ulX, (int)ulY, p_xBlend);
+                    VIG_fn_vSetPointToMemoryBuffer(p_stUi, (int)ulX, (int)ulY, p_xBlend);
                     ulXEnd = (unsigned long)p_stUi->lBarXEnd;
                     ulX++;
                 } while (ulX <= ulXEnd);
@@ -340,9 +278,9 @@ void __cdecl GLI_DrawProgressBarFrameAndFill(GLI_PC_tdstProgressUi *p_stUi)
         p_xBlend = p_stUi->a_xBorderBlend;
         do {
             lYTop = p_stUi->lBarYStart;
-            GLI_BlendPixelIntoUiSurface(p_stUi, (int)ulX, lYTop, p_xBlend);
+            VIG_fn_vSetPointToMemoryBuffer(p_stUi, (int)ulX, lYTop, p_xBlend);
             lYBottom = p_stUi->lBarYEnd;
-            GLI_BlendPixelIntoUiSurface(p_stUi, (int)ulX, lYBottom, p_xBlend);
+            VIG_fn_vSetPointToMemoryBuffer(p_stUi, (int)ulX, lYBottom, p_xBlend);
             ulXEnd = (unsigned long)p_stUi->lBarXEnd - 1;
             ulX++;
         } while (ulX <= ulXEnd);
@@ -353,9 +291,9 @@ void __cdecl GLI_DrawProgressBarFrameAndFill(GLI_PC_tdstProgressUi *p_stUi)
         p_xBlend = p_stUi->a_xBorderBlend;
         do {
             lYTop = p_stUi->lBarXStart;
-            GLI_BlendPixelIntoUiSurface(p_stUi, lYTop, (int)ulY, p_xBlend);
+            VIG_fn_vSetPointToMemoryBuffer(p_stUi, lYTop, (int)ulY, p_xBlend);
             lYBottom = p_stUi->lBarXEnd;
-            GLI_BlendPixelIntoUiSurface(p_stUi, lYBottom, (int)ulY, p_xBlend);
+            VIG_fn_vSetPointToMemoryBuffer(p_stUi, lYBottom, (int)ulY, p_xBlend);
             ulYEnd = (unsigned long)p_stUi->lBarYEnd;
             ulY++;
         } while (ulY <= ulYEnd);
@@ -400,7 +338,7 @@ void __cdecl GLI_FillProgressBarSpan(GLI_PC_tdstProgressUi *p_stUi,
             a_xDesc[3] = xPRc * p_stUi->a_xCornerBlend[1][3] / (float)(ulHeight * ulWidth) + xQRc * p_stUi->a_xCornerBlend[0][3] / (float)(ulHeight * ulWidth)
                        + xW2P * p_stUi->a_xCornerBlend[3][3] / (float)(ulHeight * ulWidth) + xW2Q * p_stUi->a_xCornerBlend[2][3] / (float)(ulHeight * ulWidth);
             if (ulX <= (unsigned long)(p_stUi->lBarXEnd - 2))
-                GLI_BlendPixelIntoUiSurface(p_stUi, ulX, ulY, a_xDesc);
+                VIG_fn_vSetPointToMemoryBuffer(p_stUi, ulX, ulY, a_xDesc);
         }
     }
 }

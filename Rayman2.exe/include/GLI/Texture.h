@@ -105,7 +105,7 @@ void __cdecl FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(void     *hConcatF
 
 /* 0x0045f030 */
 struct GLI_PC_stProgressUi;
-void __cdecl GLI_BlendPixelIntoUiSurface(struct GLI_PC_stProgressUi *p_stUi,
+void __cdecl VIG_fn_vSetPointToMemoryBuffer(struct GLI_PC_stProgressUi *p_stUi,
                                          int x,
                                          int y,
                                          float *p_xBlendDesc);
