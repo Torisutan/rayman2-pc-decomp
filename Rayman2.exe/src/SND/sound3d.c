@@ -144,6 +144,9 @@ void __cdecl SND_pc_fn_vSetUnitVecX(long lUnused, long *pVec);
 void __cdecl SND_pc_fn_vSetUnitVecY(long lUnused, long *pVec);
 void __cdecl SND_pc_fn_vSetUnitVecZ(long lUnused, long *pVec);
 
+/* 0x004A2438 */
+unsigned long SND_PC_g_ulSoundFixedValueUsed = 1;
+
 /* 0x004A2480 */
 static tdstAllRetObjectSound g_astTypeObjectSoundInfosDefault =
 {

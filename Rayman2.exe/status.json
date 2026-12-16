@@ -4910,7 +4910,7 @@
 "addr": "0x00418D20",
 "name": "fn_v_MultMatrix",
 "src": "src/GAM/PlayAnim/a3x_int.c",
-"len": 303,
+"len": 299,
 "verdict": "MISMATCH"
 },
 {
@@ -7752,7 +7752,7 @@
 "addr": "0x0042B480",
 "name": "GLI_PC_fn_vBlendScanlineRGB",
 "src": "src/GLI/PixFmt.c",
-"len": 548,
+"len": 546,
 "verdict": "MISMATCH"
 },
 {
@@ -7844,7 +7844,7 @@
 "name": "GLI_PC_ulVerifyTextureIsReallyAlpha",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 42,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042C280",
@@ -7900,7 +7900,7 @@
 "name": "GLI_PC_fn_vTrackMaxTextureBytes",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 87,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042C780",
@@ -10188,15 +10188,15 @@
 "addr": "0x00444B80",
 "name": "POS_fn_vInvertIsoMatrix",
 "src": "src/POS/Position.c",
-"len": 468,
-"verdict": "MISMATCH"
+"len": 465,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00444D60",
 "name": "POS_fn_vInvertMatrix",
 "src": "src/POS/Position.c",
 "len": 552,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00444F90",
@@ -10293,8 +10293,8 @@
 "addr": "0x004462A0",
 "name": "POS_fn_vGetScaleMatrix",
 "src": "src/POS/Position.c",
-"len": 456,
-"verdict": "MISMATCH"
+"len": 452,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00446470",
@@ -12184,7 +12184,7 @@
 "name": "SND_fn_pGetBinEvent",
 "src": "src/SND/sndldbin.c",
 "len": 60,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00453F90",
@@ -14949,7 +14949,7 @@
 "name": "SND_fn_tdGetResourceChoosenRandom",
 "src": "src/SND/sndrndom.c",
 "len": 33,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045A1E0",
@@ -15047,7 +15047,7 @@
 "name": "SND_fn_bSetParamSwitch",
 "src": "src/SND/sndswtch.c",
 "len": 312,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0045A830",
@@ -15942,7 +15942,7 @@
 "addr": "0x0045F030",
 "name": "VIG_fn_vSetPointToMemoryBuffer",
 "src": "src/VIG/Vignette.c",
-"len": 943,
+"len": 952,
 "verdict": "MISMATCH"
 },
 {
@@ -15956,7 +15956,7 @@
 "addr": "0x0045F530",
 "name": "VIG_fn_vRefreshBarToVignette",
 "src": "src/VIG/Vignette.c",
-"len": 688,
+"len": 678,
 "verdict": "MISMATCH"
 },
 {
@@ -15978,7 +15978,7 @@
 "name": "GLI_PC_fn_szStristr",
 "src": "src/VIG/Vignette.c",
 "len": 92,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045FBF0",

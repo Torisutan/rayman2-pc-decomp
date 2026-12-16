@@ -20,4 +20,4 @@
 #endif
 
 EXTERN long SND_pc_g_lSoundFixedValue;   /* 0x004B74A4 */
-EXTERN unsigned long SND_PC_g_ulSoundFixedValueUsed;  /* 0x004A2438 */
+extern unsigned long SND_PC_g_ulSoundFixedValueUsed;  /* 0x004A2438 */
