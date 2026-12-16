@@ -50,7 +50,7 @@ HANDLE GAM_PC_g_hEngineThread = INVALID_HANDLE_VALUE;
 HANDLE GAM_PC_g_hEngineEventExeFrame, GAM_PC_g_hEngineEventExit,
        GAM_PC_g_hEngineEventIsDead, GAM_PC_g_hEngineEventIsPaused;
 
-static unsigned long GAM_PC_g_ulDisplayWidth, GAM_PC_g_ulDisplayHeight;
+unsigned long g_ulDeviceWidth,g_ulDeviceHeight;
 
 static unsigned long GAM_PC_g_ulHwndGoneFlag;   /* 0x004A6AA8 */
 
@@ -310,21 +310,21 @@ char *__cdecl GAM_PC_fn_szGetCmdLine(void)
 }
 
 /* 0x004013a0 */
-void __cdecl GAM_PC_fn_vSetDisplaySize(unsigned long ulWidth,
+void __cdecl MAIN_fn_vSetDeviceWidth(unsigned long ulWidth,
                                         unsigned long ulHeight)
 {
-    GAM_PC_g_ulDisplayWidth  = ulWidth;
-    GAM_PC_g_ulDisplayHeight = ulHeight;
+    g_ulDeviceWidth  = ulWidth;
+    g_ulDeviceHeight = ulHeight;
 }
 
 unsigned long GAM_PC_fn_ulGetDisplayWidth(void)
 {
-    return GAM_PC_g_ulDisplayWidth;
+    return g_ulDeviceWidth;
 }
 
 unsigned long GAM_PC_fn_ulGetDisplayHeight(void)
 {
-    return GAM_PC_g_ulDisplayHeight;
+    return g_ulDeviceHeight;
 }
 
 /* 0x004013b0 */
@@ -580,7 +580,7 @@ unsigned long __cdecl GAM_PC_fn_vHandleActivateEnterFullScreen(int bRebuildMode)
 
     if ((char)GLI_fn_cWindowedModeIsOptimized())
     {
-        GAM_PC_fn_vSetDisplaySize(0x140, 200);
+        MAIN_fn_vSetDeviceWidth(0x140, 200);
     }
 
     if (GLD_bSetFullScreenModeForDevice(g_hDeviceHandle,
@@ -608,7 +608,7 @@ unsigned long __cdecl GAM_PC_fn_vHandleActivateEnterFullScreen(int bRebuildMode)
         }
     }
 
-    GAM_PC_fn_vSetDisplaySize(GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight());
+    MAIN_fn_vSetDeviceWidth(GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight());
     ReleaseSemaphore(GAM_PC_g_hSemDraw, 1, NULL);
     return 0;
 }
@@ -621,7 +621,7 @@ unsigned long __cdecl GAM_PC_fn_vHandleActivateExitToWindowed(int bRebuildMode)
         return 0;
     }
 
-    GAM_PC_fn_vSetDisplaySize(GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight());
+    MAIN_fn_vSetDeviceWidth(GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight());
 
     if (GLD_bSetFullScreenModeForDevice(g_hDeviceHandle,
                                     GAM_PC_fn_ulGetDisplayWidth(),
@@ -715,7 +715,7 @@ void GAM_PC_fn_vResumeAfterFocusReturn(void)
     if (WaitForSingleObject(GAM_PC_g_hSemDraw, 500) == WAIT_OBJECT_0)
     {
         GLI_PC_fn_bApplyDeferredMode();
-        GAM_PC_fn_vSetDisplaySize(GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight());
+        MAIN_fn_vSetDeviceWidth(GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight());
         ReleaseSemaphore(GAM_PC_g_hSemDraw, 1, NULL);
     }
 
@@ -1056,7 +1056,7 @@ int __cdecl fn_bCreateMainDisplayScreen(void)
         exit(-1);
 
     /* 0x422080 */
-    GAM_PC_fn_vSetDisplaySize(GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight());
+    MAIN_fn_vSetDeviceWidth(GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight());
 
     GAM_PC_fn_vSetDisplayFullScreen(GLI_fn_lIsFullScreenMode());
 

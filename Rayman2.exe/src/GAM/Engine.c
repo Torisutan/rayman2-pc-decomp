@@ -39,9 +39,6 @@
 #include "SND/sndfile.h"
 #include "GAM/Clock.h"
 
-/* 0x0049F8D4 */
-unsigned char GAM_PC_g_ucMode6SaveFlag = 1;
-
 #include "SND/SND.h"
 
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"
@@ -201,14 +198,14 @@ void fn_vChooseTheGoodDesInit(void)
 
     case EM_ModeChangeLevel:
 
-        if (GAM_PC_g_ucMode6SaveFlag != 0)
+        if (GAM_g_ucSaveGameBeforeChangeLevel != 0)
         {
             fn_bPlayerSaveGameAll();                 /* 0x00410360 */
             fn_bLevelSaveGameAll();                 /* 0x004103a0 */
         }
         else
         {
-            GAM_PC_g_ucMode6SaveFlag = 1;
+            GAM_g_ucSaveGameBeforeChangeLevel = 1;
         }
         fn_vDesInitLevelLoop();         /* 0x004044a0 */
         fn_vSetLevelName(fn_p_szGetNextLevelName());

@@ -21,15 +21,9 @@
 long  GAM_PC_g_lNbSaveSlots;                     /* 0x4A7064 */
 GAM_tdstSaveSlot *GAM_PC_g_p_stSaveSlotHead;     /* 0x4A706C */
 
-static const char GAM_PC_C_szDefaultSlotName[] = "007";   /* 0x0049F77C */
-char              GAM_g_szSlotNameWork[4] = "\\";
-
 #include "FIL/File.h"
 
 #define GAM_RT_pvAllocZeroed(n) TMP_fnp_vMalloc(n)
-
-/* 0x0049F780 */
-static const char GAM_g_szSlotScoreTail_storage[] = "\\";
 
 #define GAM_SS_pszEmptyPrefix  ("")
 
@@ -329,7 +323,7 @@ int __cdecl GAM_PC_fn_lEnsureDefaultSaveSlot(void)
     char              szPath[260];
     int               bResult = 0;
 
-    memcpy(GAM_g_szSlotNameWork, GAM_PC_C_szDefaultSlotName, 4);
+    strcpy(GAM_g_szSlotNameWork, "007");
 
     p_stOldHead = GAM_PC_g_p_stSaveSlotHead;
     if (GAM_PC_g_lNbSaveSlots < 1) {
@@ -422,7 +416,7 @@ unsigned char __cdecl GAM_PC_fn_ucGrowSaveSlotList(long lCount)
             GAM_PC_g_lNbSaveSlots = GAM_PC_g_lNbSaveSlots + 1;
             GAM_PC_g_p_stSaveSlotHead->lSlotId = GAM_PC_g_lNbSaveSlots;
             strncpy(GAM_PC_g_p_stSaveSlotHead->szNameScore, GAM_g_szSlotNameWork, 3);
-            memcpy(GAM_PC_g_p_stSaveSlotHead->szScoreTail, GAM_g_szSlotScoreTail_storage, 2);
+            strcpy(GAM_PC_g_p_stSaveSlotHead->szScoreTail, "\\");
         } while (lCount > GAM_PC_g_lNbSaveSlots);
     }
 

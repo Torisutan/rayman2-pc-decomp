@@ -20,8 +20,8 @@ void fn_vInitSoundStruct(unsigned long *p_aContext);
 HINSTANCE GAM_PC_fn_hGetAppInstance(void);
 
 /* 0x00401370 */
-void __cdecl GAM_PC_fn_vSetDisplaySize(unsigned long ulWidth,
-                                        unsigned long ulHeight);
+void __cdecl MAIN_fn_vSetDeviceWidth(unsigned long ulWidth,
+                                     unsigned long ulHeight);
 
 /* 0x00401390 */
 unsigned long GAM_PC_fn_ulGetDisplayWidth(void);
@@ -179,13 +179,10 @@ extern unsigned long     GAM_PC_g_ulSaveSlotCount2;
 extern GAM_tdstSaveSlot *GAM_PC_g_p_stSaveSlotHead;
 
 /* 0x0049F8C0 */
-extern char *GAM_PC_g_szHiddenSlot;
+extern char *GAM_PC_g_a_szSlotDirName[4];
 
 /* 0x0049F8D0 */
 extern char GAM_g_szSlotNameWork[4];
-
-/* 0x0049F8D4 */
-extern unsigned char GAM_PC_g_ucMode6SaveFlag;
 
 /* 0x004106A0 */
 int   __cdecl GAM_PC_fn_bDeleteDirectoryTree(char *pszDir);

@@ -6,7 +6,7 @@ MD5 `ef4954015d8b67e3534c9dc40ca3ad6e`). The goal is C source that rebuilds a **
 
 ## Status
 
-**`Rayman2.exe`**: the census of the retail code section (0x00401000..0x0049C000, 2026-12-16) finds **3167 functions**. 65 are library code (C runtime, import thunks) that the linker supplies; the other **3102 are game code, and all of them have C source**. **2776 are byte-exact** (89.5%; 67% of the 600,387 bytes of game code) and 326 are not yet.
+**`Rayman2.exe`**: the census of the retail code section (0x00401000..0x0049C000, 2026-12-16) finds **3167 functions**. 65 are library code (C runtime, import thunks) that the linker supplies; the other **3102 are game code, and all of them have C source**. **2786 are byte-exact** (89.8%; 68% of the 600,393 bytes of game code) and 316 are not yet.
 
 The source holds 3271 C functions (`Rayman2.exe/status.json`): where the linker folded identical functions into one retail function, each C function is listed with that address.
 
@@ -14,11 +14,11 @@ The source holds 3271 C functions (`Rayman2.exe/status.json`): where the linker 
 
 | Module | Functions | Byte-exact | In retail order |
 |---|---:|---:|---:|
-| GAM | 774 | 729 | 765 |
+| GAM | 774 | 734 | 765 |
 | AI | 712 | 692 | 706 |
 | SND | 417 | 407 | 406 |
 | GLI | 304 | 222 | 301 |
-| MEC | 118 | 91 | 116 |
+| MEC | 118 | 95 | 116 |
 | MMG | 94 | 57 | 94 |
 | GEO | 82 | 75 | 81 |
 | IPT | 71 | 62 | 70 |
@@ -35,7 +35,7 @@ The source holds 3271 C functions (`Rayman2.exe/status.json`): where the linker 
 | VIG | 18 | 16 | 18 |
 | TMR | 17 | 16 | 17 |
 | GMT | 16 | 16 | 13 |
-| MOR | 15 | 11 | 15 |
+| MOR | 15 | 12 | 15 |
 | PRT | 10 | 8 | 10 |
 | ISI | 9 | 7 | 9 |
 | ERM | 8 | 8 | 8 |

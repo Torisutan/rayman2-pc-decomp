@@ -37,10 +37,6 @@
 #include "SND/sndfile.h"
 #include "GAM/Clock.h"
 
-/* 0x0049F8C0 */
-static const char GAM_ENG_szHiddenSlot[]     = "HiddenSlot";
-char *GAM_PC_g_szHiddenSlot = (char *)GAM_ENG_szHiddenSlot;  /* 0x0049F8C0 */
-
 #include "SND/SND.h"
 
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"

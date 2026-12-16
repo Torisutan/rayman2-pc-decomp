@@ -68,11 +68,6 @@
 #include "MGT/MGTProto.h"
 #include "GLI/Object.h"
 
-static const char GAM_ENG_szGameName[]       = "Rayman2";
-static const char GAM_ENG_szFixPtxPath[]     = "\\world\\levels\\fix.ptx";
-
-/* 0x004099d0 */
-void         GAM_PC_fn_vCheckMemoryCanary(void);
 #include "AI/AI_Proto.h"
 #include "GAM/GamSave.h"
 
@@ -402,21 +397,19 @@ void fn_vReinitTheStaticHierarchie(HIE_tdstSuperObject *hSuperObject)
     }
 }
 
-/* 0x0049F618 */
-static const unsigned long GAM_g_aulMemoryCanary[6] = {1, 2, 3, 4, 5, 6};
-
-void GAM_PC_fn_vCheckMemoryCanary(void)
+void fn_vVerifySomeProgramVariables()
 {
-    if (GAM_g_aulMemoryCanary[0] != 1 ||
-        GAM_g_aulMemoryCanary[1] != 2 ||
-        GAM_g_aulMemoryCanary[2] != 3 ||
-        GAM_g_aulMemoryCanary[3] != 4 ||
-        GAM_g_aulMemoryCanary[4] != 5 ||
-        GAM_g_aulMemoryCanary[5] != 6)
-    {
-        Erm_fn_ClearLastError(0);
-        Erm_M_UpdateLastError(Game, C_ucErmDefaultChannel, E_uwGameVerifySomeProgramVariableHandleFunction, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
-    }
+
+	if (  (g_a_stStructureHandleFunction[(long)(sizeof(tdstEngineObject)/sizeof(void*))].p_fn_vCopyCloneMSFunction!=(tdfn_vCopyCloneMSFunction *)0x00000001)
+		||(g_a_stStructureHandleFunction[(long)(sizeof(tdstEngineObject)/sizeof(void*))].p_fn_ulSizeOfFunction!=(tdfn_ulSizeofHandleFunction *)0x00000002)
+		||(g_a_stStructureHandleFunction[(long)(sizeof(tdstEngineObject)/sizeof(void*))].p_fn_vAllocFunction!=(tdfn_vAllocHandleFunction *)0x00000003)
+		||(g_a_stStructureHandleFunction[(long)(sizeof(tdstEngineObject)/sizeof(void*))].p_fn_vFreeFunction!=(tdfn_vAllocHandleFunction *)0x00000004)
+		||(g_a_stStructureHandleFunction[(long)(sizeof(tdstEngineObject)/sizeof(void*))].p_fn_vInitFunction!=(tdfn_vInitHandleFunction *)0x00000005)
+		||(g_a_stStructureHandleFunction[(long)(sizeof(tdstEngineObject)/sizeof(void*))].p_fn_vDesinitFunction!=(tdfn_vInitHandleFunction *)0x00000006)
+		)
+	{
+		M_GameFatalError(E_uwGameVerifySomeProgramVariableHandleFunction);
+	}
 }
 
 void fn_vFirstInitEngine(void)
@@ -429,7 +422,7 @@ void fn_vFirstInitEngine(void)
 
     /* 0x423610 */
     strcpy(szPath, FIL_PC_fn_szGetDataDir());
-    strcat(szPath, (char *)GAM_ENG_szFixPtxPath);
+    strcat(szPath, "\\world\\levels\\fix.ptx");
     GLI_PC_fn_vSetTexArchiveFileName(szPath);
 
     g_stEngineStructure.hGLDDevice = fn_hGetGLDDevice(0);
@@ -447,7 +440,7 @@ void fn_vFirstInitEngine(void)
     MTH_fn_vInit();
     g_ucIsEdInGhostMode = 0;
     fn_vFirstInitEngineClock();
-    GAM_PC_fn_vCheckMemoryCanary();
+    fn_vVerifySomeProgramVariables();
     GLI_xInitGli();
     fn_vInitFrameLenght();
     GAM_fn_vCreateGameDeviceAndViewPorts();
@@ -464,7 +457,7 @@ void fn_vFirstInitEngine(void)
     fn_vInitSoundStruct((void*)&SndInit);
     SND_fn_iInitSound(&SndInit);
     SND_fn_vSetDopplerFactorSound(0);   /* 0x452a90 */
-    SND_fn_bInitDataLoadSnd((char *)GAM_ENG_szGameName);
+    SND_fn_bInitDataLoadSnd("Rayman2");
     if (SNA_PC_fn_ucGetLoadDscType() == 1)
     {
         SNA_fn_vReadSectionFromDscFile(0xffff);

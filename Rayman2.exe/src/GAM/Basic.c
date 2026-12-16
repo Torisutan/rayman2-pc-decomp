@@ -21,6 +21,7 @@ struct GLI_tdstCamera_;
 #include "AI/CAM_Tool.h"
 #include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
+#include "GAM/GamSave.h"
 #include "GAM/Macros.h"
 
 #include "TMR/TimerPrv.h"
@@ -40,17 +41,7 @@ void fn_vReinitEngineClock(void)
 #include "SAI/SAI.h"
 #include "FIL/File.h"
 
-/* 0x45fe70 */
-static const char GAM_INIT_szGlobFmt[]      = "%s/*";
-
-static const char GAM_INIT_szGlobFmtDrive[] = "%c\\\\%s/*";
-
-static const char GAM_INIT_szPathFmt[]      = "%s/%s/%s.%s";
-
-static const char GAM_INIT_szPathFmtDrive[] = "%c\\\\%s/%s/%s.%s";
-
-static const char GAM_INIT_szDscExt[]       = "dsc";
-
+/* 0x0049F394 */
 void GAM_fn_vCreateListOfLevel(void)
 {
     char  szPath[260];
@@ -58,7 +49,7 @@ void GAM_fn_vCreateListOfLevel(void)
     FIL_tdxHandleToFileNameListElement hFileNameListElement, hNextFileNameListElement;
     long i;
 
-    sprintf(szPath, GAM_INIT_szGlobFmt, fn_szGetLevelsDataPath());
+    sprintf(szPath, "%s/*", fn_szGetLevelsDataPath());
     hFileNameList = FIL_fn_hSearchFile(szPath, FILE_ATTRIBUTE_DIRECTORY);
     g_stEngineStructure.hLevelNameList = hFileNameList;
 
@@ -66,8 +57,8 @@ void GAM_fn_vCreateListOfLevel(void)
     {
         LST2_M_DynamicForEachMovingElementOf(&hFileNameList->hFileNameListAnchor, hFileNameListElement, hNextFileNameListElement, i)
         {
-            sprintf(szPath, GAM_INIT_szPathFmt,
-                    fn_szGetLevelsDataPath(), hFileNameListElement->szFileName, hFileNameListElement->szFileName, (char *)GAM_INIT_szDscExt);
+            sprintf(szPath, "%s/%s/%s.%s",
+                    fn_szGetLevelsDataPath(), hFileNameListElement->szFileName, hFileNameListElement->szFileName, "dsc");
             if (FIL_fn_bIsFileExist(szPath) == 0)
                 FIL_fn_vDestroyOnElementInFileNameList(hFileNameListElement);
         }
@@ -75,15 +66,15 @@ void GAM_fn_vCreateListOfLevel(void)
     else
     {
 
-        sprintf(szPath, GAM_INIT_szGlobFmtDrive,
+        sprintf(szPath, "%c\\\\%s/*",
                 g_cCDROM, fn_szGetLevelsDataPath());
         hFileNameList = FIL_fn_hSearchFile(szPath, FILE_ATTRIBUTE_DIRECTORY);
         g_stEngineStructure.hLevelNameList = hFileNameList;
         LST2_M_DynamicForEachMovingElementOf(&hFileNameList->hFileNameListAnchor, hFileNameListElement, hNextFileNameListElement, i)
         {
-            sprintf(szPath, GAM_INIT_szPathFmtDrive,
+            sprintf(szPath, "%c\\\\%s/%s/%s.%s",
                     g_cCDROM, fn_szGetLevelsDataPath(), hFileNameListElement->szFileName, hFileNameListElement->szFileName,
-                    (char *)GAM_INIT_szDscExt);
+                    "dsc");
             if (FIL_fn_bIsFileExist(szPath) == 0)
                 FIL_fn_vDestroyOnElementInFileNameList(hFileNameListElement);
         }
@@ -486,14 +477,14 @@ void __cdecl GAM_fn_vAskToChangeLevel(char *szNewLevelName, ACP_tdxBool _bAskFor
     if (p_szSep == NULL)
     {
 
-        GAM_PC_g_ucMode6SaveFlag = _bAskForAutosave;
+        GAM_g_ucSaveGameBeforeChangeLevel = _bAskForAutosave;
         goto LAB_SetNextLevel;
     }
 
     *p_szSep++ = '\0';
     if (_stricmp(szLevelPart, fn_p_szGetLevelName()) != 0)
     {
-        GAM_PC_g_ucMode6SaveFlag = _bAskForAutosave;
+        GAM_g_ucSaveGameBeforeChangeLevel = _bAskForAutosave;
         goto LAB_SetNextLevel;
     }
     {

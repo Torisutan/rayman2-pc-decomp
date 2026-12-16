@@ -40,9 +40,6 @@ void fn_vVerifySomeProgramVariables(void);
 
 unsigned char GetCurrentLanguage();
 
-/* 0x004033C0 */
-void GAM_PC_fn_vCheckMemoryCanary(void);
-
 extern unsigned int *GAM_PC_g_p_ulFixInfo;
 extern int           GAM_PC_g_lFixInfoAnchor1;
 extern int           GAM_PC_g_lFixInfoAnchor2;

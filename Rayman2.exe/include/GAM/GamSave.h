@@ -22,4 +22,7 @@ unsigned long __cdecl GAM_PC_fn_ulEraseSaveSlotDir(long lSlotIndex);
 /* 0x00410A80 */
 unsigned char __cdecl GAM_PC_fn_ucSortSaveSlotsByDate(void);
 
+/* 0x0049F8D4 */
+extern unsigned char GAM_g_ucSaveGameBeforeChangeLevel;
+
 #endif
