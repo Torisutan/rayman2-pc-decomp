@@ -825,7 +825,6 @@ tdstNodeInterpret *__cdecl fn_p_stListZDDZDEProcedure(
         else
         {
             GMT_tdxMask xMask;
-            int         iZdx;
 
             if ( (eProcedureId==eProc_ListAffectPersoZDE)
                  ||
@@ -840,19 +839,22 @@ tdstNodeInterpret *__cdecl fn_p_stListZDDZDEProcedure(
                 xMask=M_GetSetParam_xMaskValue(&stValue);
             }
 
-            /* 0x468243 */
-            if ( (eProcedureId==eProc_ListAffectPersoZDE)
-                 ||
-                 (eProcedureId==eProc_ListAffectPersoTypeZDE)
-               )
+            if (
+                    (eProcedureId==eProc_ListAffectPersoZDE)
+                    ||
+                    (eProcedureId==eProc_ListAffectPersoTypeZDE)
+                )
             {
-                iZdx = AI_ZDX_CHARACTER;
+                fn_vAffectZdeInList(p_stList, p_SuperObjPerso, AI_ZDX_CHARACTER, xIndex, xMask);
             }
             else
+            if ( (eProcedureId==eProc_ListAffectModuleZDE)
+                 ||
+                 (eProcedureId==eProc_ListAffectModuleTypeZDE)
+               )
             {
-                iZdx = AI_ZDX_MODULE;
+                fn_vAffectZdeInList(p_stList, p_SuperObjPerso, AI_ZDX_MODULE, xIndex, xMask);
             }
-            fn_vAffectZdeInList(p_stList, p_SuperObjPerso, iZdx, xIndex, xMask);
         }
     }
     return(p_stTree);
@@ -1051,31 +1053,47 @@ tdstNodeInterpret *__cdecl fn_p_stListProcedure(HIE_tdstSuperObject *p_SuperObjP
 tdstNodeInterpret *__cdecl fn_p_stListEnsembleProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    enum tdeProcedureId_  eProcedureId   = M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam    stValue;
-    tdstNodeInterpret *p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-    void                 *p_stListA = stValue.uParam.p_stEngObjValue;
-    void                 *p_stListB, *p_stListC;
+    AI_tdstGetSetParam stValue;
+    enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
+    tdstList *p_stListA,*p_stListB,*p_stListC;
 
-    p_stNext  = fn_p_stEvalTree(p_SuperObjPerso, p_stNext, &stValue);
-    p_stListB = stValue.uParam.p_stEngObjValue;
+    M_EvalNextParameter(&stValue);
+    p_stListA=(tdstList *) M_GetSetParam_Dsg_List(&stValue);
 
-    if (eProcedureId == eProc_ListAdd)
+    M_EvalNextParameter(&stValue);
+    p_stListB=(tdstList *) M_GetSetParam_Dsg_List(&stValue);
+
+    if (eProcedureId==eProc_ListAdd)
     {
-        fn_vAddList(p_stListA, p_stListB);
-        return p_stNext;
+        fn_vAddList(p_stListA,p_stListB);
     }
-
-    p_stNext  = fn_p_stEvalTree(p_SuperObjPerso, p_stNext, &stValue);
-    p_stListC = stValue.uParam.p_stEngObjValue;
-    switch (eProcedureId)
+    else
     {
-    case eProc_ListUnion: fn_vUnionList(p_stListA, p_stListB, p_stListC); break;
-    case eProc_ListInter: fn_vInterList(p_stListA, p_stListB, p_stListC); break;
-    case eProc_ListDiff:  fn_vDiffList (p_stListA, p_stListB, p_stListC); break;
-    default:   break;
+        M_EvalNextParameter(&stValue);
+        p_stListC=(tdstList *) M_GetSetParam_Dsg_List(&stValue);
+
+        switch(eProcedureId)
+        {
+        case eProc_ListUnion :
+            fn_vUnionList(p_stListA,p_stListB,p_stListC);
+            return(p_stTree);
+            break;
+
+        case eProc_ListInter :
+            fn_vInterList(p_stListA,p_stListB,p_stListC);
+            return(p_stTree);
+            break;
+
+        case eProc_ListDiff :
+            fn_vDiffList(p_stListA,p_stListB,p_stListC);
+            return(p_stTree);
+            break;
+
+        default:
+            break;
+        }
     }
-    return p_stNext;
+    return(p_stTree);
 }
 
 /* 0x00468730 */

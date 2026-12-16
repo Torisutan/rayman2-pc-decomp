@@ -891,26 +891,24 @@ void AGO_vProcessPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *p_
                 MTH_tdxReal Val1, Val2;
                 int Finished = 0;
                 int i;
-                MTH_tdxReal *pPos = &p->vPosition.xX;
-                MTH_tdxReal *pDir = &p->vDirection.xX;
-                MTH_tdxReal *pInitPos = &p->vInitialPosition.xX;
 
+                /* 0x004611A4 */
                 for (i = 0 ; i < 3 ; i++)
                 {
-                    Val1 = pDir[i] - pPos[i];
+                    Val1 = (&p->vDirection.xX)[i] - (&p->vPosition.xX)[i];
                     if (MTH_M_xAbs(Val1) <= MTH_M_xConstFloatToReal(0.1f))
                         Finished++;
                     else
                     {
-                        pInitPos[i] = pPos[i];
+                        (&p->vInitialPosition.xX)[i] = (&p->vPosition.xX)[i];
                         Val2 = MTH_M_xMul(MTH_M_xMul(MTH_M_xConstFloatToReal(6.5f), Val1), g_fTimeDifference);
                         if (MTH_M_xAbs(Val2) >= MTH_M_xAbs(Val1))
                         {
                             Finished++;
-                            pPos[i] = pDir[i];
+                            (&p->vPosition.xX)[i] = (&p->vDirection.xX)[i];
                         }
                         else
-                            pPos[i] += Val2;
+                            (&p->vPosition.xX)[i] += Val2;
                     }
                 }
                 if (Finished)
@@ -923,26 +921,23 @@ void AGO_vProcessPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *p_
                 MTH_tdxReal Val1, Val2;
                 int Finished = 0;
                 int i;
-                MTH_tdxReal *pPos = &p->vPosition.xX;
-                MTH_tdxReal *pDir = &p->vDirection.xX;
-                MTH_tdxReal *pInitPos = &p->vInitialPosition.xX;
 
                 for (i = 0 ; i < 3 ; i++)
                 {
-                    Val1 = pDir[i] - pPos[i];
+                    Val1 = (&p->vDirection.xX)[i] - (&p->vPosition.xX)[i];
                     if (MTH_M_xAbs(Val1) <= MTH_M_xConstFloatToReal(0.1f))
                         Finished++;
                     else
                     {
-                        pInitPos[i] = pPos[i];
+                        (&p->vInitialPosition.xX)[i] = (&p->vPosition.xX)[i];
                         Val2 = MTH_M_xMul3(MTH_M_xConstFloatToReal(1.5f), Val1, g_fTimeDifference);
                         if (MTH_M_xAbs(Val2) >= MTH_M_xAbs(Val1))
                         {
                             Finished++;
-                            pPos[i] = pDir[i];
+                            (&p->vPosition.xX)[i] = (&p->vDirection.xX)[i];
                         }
                         else
-                            pPos[i] += Val2;
+                            (&p->vPosition.xX)[i] += Val2;
                     }
                 }
                 if (Finished)
@@ -952,7 +947,8 @@ void AGO_vProcessPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *p_
 
         case AGO_GOTO:
             {
-                MTH3D_M_vAddVector(&p->vPosition, &p->vPosition, &p->vInitialPosition);
+                /* 0x00461120 */
+                MTH3D_M_vAddVectorORG(&p->vPosition, &p->vPosition, &p->vInitialPosition);
                 p->fTimeLimit += MTH_C_ONE;
                 if (p->fTimeLimit >= MTH_M_xSub(AGO_GOTO_STEP, MTH_C_ONE))
                     p->ulType |= AGO_MUSTDIE;
@@ -2240,12 +2236,11 @@ void AGO_vAddParticleContd(unsigned long PartType,
 
             AGO_vTransformHandVector(&Pos.xX, &Direction.xX);
 
-            /* 0x004649FE */
             for (j = 0; j < 3; j++)
             {
-                Direction.xX = Pos.xX + FLOAT_RANGED_RANDOM(-MTH_M_xConstFloatToReal(1.5f), MTH_M_xConstFloatToReal(1.5f));
-                Direction.xY = Pos.xY + FLOAT_RANGED_RANDOM(-MTH_M_xConstFloatToReal(1.5f), MTH_M_xConstFloatToReal(1.5f));
-                Direction.xZ = Pos.xZ + FLOAT_RANGED_RANDOM(-MTH_M_xConstFloatToReal(1.5f), MTH_M_xConstFloatToReal(1.5f));
+                /* 0x004649FE */
+                for (i = 0 ; i < 3 ; i++)
+                    (&Direction.xX)[i] = (&Pos.xX)[i] + FLOAT_RANGED_RANDOM(-MTH_M_xConstFloatToReal(1.5f), MTH_M_xConstFloatToReal(1.5f));
                 p = AGO_vCreatePart(AGO_STILL | AGO_REMANANCE2 | AGO_SHADE_TWOFRAMES,  &Pos,  NULL,  MTH_M_xConstFloatToReal(0.1f), MTH_C_5, MTH_C_5, hVisualMaterial );
                 if (p)
                     MTH3D_M_vCopyVector(&p->vInitialPosition, &Direction);
@@ -2308,12 +2303,11 @@ void AGO_vAddParticleContd(unsigned long PartType,
             scale = Direction.xX;
             i = MTH_M_xRealToLong(Direction.xY) + 1;
 
-            /* 0x00464CB5 */
             for ( ; i ; i--)
             {
-                Direction.xX = FLOAT_RANGED_RANDOM(-parameter, parameter);
-                Direction.xY = FLOAT_RANGED_RANDOM(-parameter, parameter);
-                Direction.xZ = FLOAT_RANGED_RANDOM(-parameter, parameter);
+                /* 0x00464CB5 */
+                for (j = 0 ; j < 3 ; j++)
+                    (&Direction.xX)[j] = FLOAT_RANGED_RANDOM(-parameter, parameter);
                 AGO_vCreatePart( AGO_FALLING_MEGAFAST | AGO_BIG_RANDOM_SCALE | AGO_SHADE_FAST,  &Pos, &Direction,  MTH_C_ONE , scale, scale, hVisualMaterial );
             }
         }
@@ -2383,13 +2377,14 @@ void AGO_vAddParticleContd(unsigned long PartType,
 
         case 155:
         {
+            int j;
             scale = Direction.xX;
             i = MTH_M_xRealToLong(Direction.xY) + 1;
             for ( ; i ; i--)
             {
-                Direction.xX = FLOAT_RANGED_RANDOM(-parameter, parameter);
-                Direction.xY = FLOAT_RANGED_RANDOM(-parameter, parameter);
-                Direction.xZ = FLOAT_RANGED_RANDOM(-parameter, parameter);
+                /* 0x004650BB */
+                for (j = 0 ; j < 3 ; j++)
+                    (&Direction.xX)[j] = FLOAT_RANGED_RANDOM(-parameter, parameter);
                 AGO_vCreatePart( AGO_MOVING |  AGO_SHADE_MEGAFAST,  &Pos, &Direction,  MTH_C_ONE , scale, scale, hVisualMaterial );
             }
         }
@@ -2466,13 +2461,18 @@ void AGO_vAddParticleContd(unsigned long PartType,
 
             parameter = MTH_M_xMul(parameter, MTH_C_Inv2);
 
-            MTH3D_M_vCopyVector(&V4, &Direction);
-            MTH3D_M_vSubVector(&Direction, &Direction, &Pos);
-            fNorm1 = MTH3D_M_xSqrVector(&Direction);
+            /* 0x00465304 */
+            for (i = 0 ; i < 3 ; i++)
+            {
+                (&V4.xX)[i] = (&Direction.xX)[i];
+                (&Direction.xX)[i] = MTH_M_xSub((&Direction.xX)[i], (&Pos.xX)[i]);
+                fNorm1 += MTH_M_xSqr((&Direction.xX)[i]);
+            }
 
             if (fNorm1 != MTH_C_ZERO)
             {
-                MTH3D_M_vNormalizeVector(&Direction, &Direction);
+                /* 0x0046532E */
+                MTH3D_M_vMulScalarVector(&Direction, MTH_M_xInvSqrt(fNorm1), &Direction);
 
                 AGO_Define_OrthogonalVectors(&Direction, &V2, &V1);
 
@@ -2480,15 +2480,16 @@ void AGO_vAddParticleContd(unsigned long PartType,
                 {
                     fNorm1 = MTH_C_ZERO;
 
-                    V3.xX = MTH_M_xMul(V1.xX, FLOAT_RANGED_RANDOM(-MTH_M_xLongToReal(8), MTH_M_xLongToReal(8))) + MTH_M_xMul(V2.xX, FLOAT_RANGED_RANDOM(-MTH_M_xLongToReal(8), MTH_M_xLongToReal(8)));
-                    V3.xY = MTH_M_xMul(V1.xY, FLOAT_RANGED_RANDOM(-MTH_M_xLongToReal(8), MTH_M_xLongToReal(8))) + MTH_M_xMul(V2.xY, FLOAT_RANGED_RANDOM(-MTH_M_xLongToReal(8), MTH_M_xLongToReal(8)));
-                    V3.xZ = MTH_M_xMul(V1.xZ, FLOAT_RANGED_RANDOM(-MTH_M_xLongToReal(8), MTH_M_xLongToReal(8))) + MTH_M_xMul(V2.xZ, FLOAT_RANGED_RANDOM(-MTH_M_xLongToReal(8), MTH_M_xLongToReal(8)));
+                    /* 0x00465389 */
+                    for (i = 0 ; i < 3 ; i++)
+                        (&V3.xX)[i] = MTH_M_xMul((&V1.xX)[i], FLOAT_RANGED_RANDOM(-MTH_M_xLongToReal(8), MTH_M_xLongToReal(8))) + MTH_M_xMul((&V2.xX)[i], FLOAT_RANGED_RANDOM(-MTH_M_xLongToReal(8), MTH_M_xLongToReal(8)));
                     fNorm1 = MTH3D_M_xSqrVector(&V3);
 
                     if (fNorm1 != MTH_C_ZERO)
                     {
                         fNorm1 = MTH_M_xMul(MTH_M_xInvSqrt(fNorm1), parameter);
-                        MTH3D_M_vMulAddVector(&V3, fNorm1, &V3, &V4);
+                        /* 0x004648B0 */
+                        MTH3D_M_vMulAddVectorORG(&V3, fNorm1, &V3, &V4);
                     }
 
                     scale = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.05f), MTH_M_xConstFloatToReal(0.3f));
