@@ -7366,119 +7366,119 @@
 {
 "addr": "0x00427120",
 "name": "GLI_PC_fn_ulClassifyLightVsSphere",
-"src": "src/GLI/pc_light_pipeline.c",
+"src": "src/GLI/Light.c",
 "len": 217,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00427200",
 "name": "GLI_PC_fn_vAccumulateLightNormalGated",
-"src": "src/GLI/pc_light_pipeline.c",
+"src": "src/GLI/Light.c",
 "len": 509,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00427400",
 "name": "GLI_PC_fn_vAccumulateLightScaledNormalGated",
-"src": "src/GLI/pc_light_pipeline.c",
+"src": "src/GLI/Light.c",
 "len": 782,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00427720",
 "name": "GLI_PC_fn_vAccumulateLightAttenuatedColor",
-"src": "src/GLI/pc_light_pipeline.c",
+"src": "src/GLI/Light.c",
 "len": 448,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x004278D0",
 "name": "GLI_PC_fn_vDispatchLightAccumulation",
-"src": "src/GLI/pc_light_pipeline.c",
+"src": "src/GLI/Light.c",
 "len": 343,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00427A30",
 "name": "GLI_PC_fn_vBlendLightColorRGBA",
-"src": "src/GLI/pc_light_pipeline.c",
+"src": "src/GLI/Light.c",
 "len": 101,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00427AA0",
 "name": "GLI_PC_fn_vBlendLightColorRGB",
-"src": "src/GLI/pc_light_pipeline.c",
+"src": "src/GLI/Light.c",
 "len": 75,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00427AF0",
 "name": "GLI_PC_fn_vBlendLightAlpha",
-"src": "src/GLI/pc_light_pipeline.c",
+"src": "src/GLI/Light.c",
 "len": 27,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00427B10",
 "name": "GLI_PC_fn_ulTestLightRangeVsSphere",
-"src": "src/GLI/pc_light_pipeline.c",
+"src": "src/GLI/Light.c",
 "len": 215,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00427BF0",
 "name": "GLI_vSendObjectToHotSpotLight",
-"src": "src/GLI/pc_light_pipeline.c",
+"src": "src/GLI/Light.c",
 "len": 1443,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00428460",
 "name": "GLI_PC_fn_vAccumulateLightColor",
-"src": "src/GLI/pc_light_pipeline.c",
+"src": "src/GLI/Light.c",
 "len": 91,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004284C0",
 "name": "GLI_PC_fn_vOffsetVerticesByLightProjection",
-"src": "src/GLI/pc_light_pipeline.c",
-"len": 454,
+"src": "src/GLI/Light.c",
+"len": 453,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x004286B0",
 "name": "GLI_PC_fn_xLightRampFactor",
-"src": "src/GLI/pc_light_pipeline.c",
+"src": "src/GLI/Light.c",
 "len": 255,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x004287C0",
 "name": "GLI_PC_fn_xLightBoxAttenuation",
-"src": "src/GLI/pc_light_pipeline.c",
+"src": "src/GLI/Light.c",
 "len": 397,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00428970",
 "name": "GLI_vSendObjectToParallelLightOtherType",
-"src": "src/GLI/pc_light_pipeline.c",
+"src": "src/GLI/Light.c",
 "len": 689,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00428CB0",
 "name": "GLI_vSendObjectToLights",
-"src": "src/GLI/pc_light_pipeline.c",
+"src": "src/GLI/Light.c",
 "len": 250,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00428DA0",
 "name": "GLI_PC_fn_vLoadColorsRLID",
-"src": "src/GLI/pc_light_pipeline.c",
+"src": "src/GLI/Light.c",
 "len": 38,
 "verdict": "EXACT"
 },
@@ -8936,7 +8936,7 @@
 "name": "DNM_p_stObstacleCameraObstacle",
 "src": "src/MEC/DNMCame.c",
 "len": 4054,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00435640",

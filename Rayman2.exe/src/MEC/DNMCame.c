@@ -160,7 +160,6 @@ void __cdecl DNM_fn_vDynamicsTakeCareOfLastMove (MTH3D_tdstVector *_p_stShifting
 	MTH3D_tdstVector stTempVector, stTempVector1;
 	MTH_tdstRotation stRotation;
 	MTH_tdxReal xNormShiftingResult, xNormLastShiftingResult;
-	static MTH_tdxReal xOneOverTen = MTH_M_xConstFloatToReal(0.1f); /* 0x0049C708 */
 
 	if(_xCutAngleFactor == MTH_C_ONE)
 		return;
@@ -168,8 +167,8 @@ void __cdecl DNM_fn_vDynamicsTakeCareOfLastMove (MTH3D_tdstVector *_p_stShifting
 	xNormShiftingResult = MTH3D_M_xNormVector(_p_stShiftingResult);
 	xNormLastShiftingResult = MTH3D_M_xNormVector(_p_stLastShifting);
 
-	if ((MTH_M_bGreater(xNormShiftingResult, xOneOverTen)) &&
-	    (MTH_M_bGreater(xNormLastShiftingResult, xOneOverTen)))
+	if ((MTH_M_bGreater(xNormShiftingResult, MTH_M_xConstFloatToReal(0.1f))) &&
+	    (MTH_M_bGreater(xNormLastShiftingResult, MTH_M_xConstFloatToReal(0.1f))))
 	{
 		/* 0x4339EF */
 		MTH3D_M_vDivScalarVector(&stTempVector, _p_stShiftingResult, xNormShiftingResult);
@@ -787,7 +786,6 @@ DNM_tdstMecObstacle * __cdecl DNM_p_stObstacleCameraObstacle (
 void __cdecl CAM_fn_vComputeCameraSystemAxis (DNM_tdstDynamics *_p_stDynamics, HIE_tdxHandleToSuperObject _h_SupObj, MTH3D_tdstVector *_p_stNewPosition, MTH3D_tdstVector *_p_stNewTarget, MTH3D_tdstVector *_p_stAxisX, MTH3D_tdstVector *_p_stAxisY, MTH3D_tdstVector *_p_stAxisZ)
 {
 	MTH3D_tdstVector stXVector, stYVector;
-	static MTH_tdxReal xOneOverFive = MTH_M_xConstFloatToReal(0.2f);
 
 	MTH3D_M_vSubVector(_p_stAxisY, _p_stNewPosition, _p_stNewTarget);
 	SAF_M_AssertWithMsg(!MEC_fn_bIsNullVector(_p_stAxisY), "Position = Target impossible !");
@@ -799,7 +797,7 @@ void __cdecl CAM_fn_vComputeCameraSystemAxis (DNM_tdstDynamics *_p_stDynamics, H
 
 	MTH_fn_vVectorPlaneProjection(&stYVector, &stYVector, _p_stAxisZ, _p_stAxisZ);
 
-	if (MTH_M_bLess(MTH3D_M_xNormVector(&stYVector), xOneOverFive))
+	if (MTH_M_bLess(MTH3D_M_xNormVector(&stYVector), MTH_M_xConstFloatToReal(0.2f)))
 		POS_fn_vGetRotationMatrix(HIE_fn_hGetSuperObjectGlobalMatrix(_h_SupObj), &stXVector, &stYVector, _p_stAxisZ);
 
 	MTH3D_M_vCrossProductVectorWithoutBuffer(_p_stAxisX, _p_stAxisY, _p_stAxisZ);

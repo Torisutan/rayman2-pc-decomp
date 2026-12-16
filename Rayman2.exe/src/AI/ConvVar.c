@@ -2,6 +2,8 @@
 #include "AI/AI_Struc.h"
 #include "AI/DsgVarTable.h"
 #include "AI/DsgMem.h"
+#include "SAI/SAI_Enum.h"
+#include "GAM/InitEnum.h"
 
 #define fn_ucGetDsgVar_128To127         fn_ucGetDsgVarBoolean
 #define fn_ucGetDsgVarPositiveInteger   fn_ucGetDsgVarInteger
@@ -43,3 +45,33 @@ enum tdeVariableType_ fn_GetDsgVarType(enum tdeDsgVarTypeId_ eDsgVarTypeId)
 {
    return(a_stDsgVarTypeTable[eDsgVarTypeId].eVariableType);
 }
+
+#define MAX_LENGTH_SAVE_TYPE_EDITOR_NAME 20
+#define MAX_LENGTH_SAVE_TYPE_SCRIPT_NAME 20
+
+typedef struct tdstSaveTypeEntry_
+{
+  SAI_tdeFlags eFlags;
+} tdstSaveTypeEntry;
+
+tdstSaveTypeEntry a_st_SaveTypeTable[] =
+{
+			#define M_DEFINE_DSGVAR_SAVE_TYPE(a,b,c) {c},
+	#include "AI/DefSAI.h"
+	#undef M_DEFINE_DSGVAR_SAVE_TYPE
+};
+
+#define MAX_LENGTH_INIT_TYPE_EDITOR_NAME 20
+#define MAX_LENGTH_INIT_TYPE_SCRIPT_NAME 20
+
+typedef struct tdstInitTypeEntry_
+{
+  tdeObjectTreeInit eFlags;
+} tdstInitTypeEntry;
+
+tdstInitTypeEntry a_st_InitTypeTable[] =
+{
+			#define M_DEFINE_DSGVAR_INIT_TYPE(a,b,c) {c},
+	#include "AI/DefOTI.h"
+	#undef M_DEFINE_DSGVAR_INIT_TYPE
+};

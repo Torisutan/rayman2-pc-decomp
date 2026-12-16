@@ -384,13 +384,6 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/GLI/pc_light_pipeline.c",
-   "flags": [
-    "G6"
-   ],
-   "toolchain": "vc5sp3"
-  },
-  {
    "src": "src/GLI/sprite.c",
    "flags": [
     "G6"
