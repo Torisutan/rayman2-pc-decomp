@@ -45,26 +45,6 @@ extern void __cdecl fn_vBuildVectorForAffectOperator(unsigned char ucXYZflag, AI
 static const unsigned long AI_OPER_xZero_bits = 0x00000000u;
 #define AI_OPER_xZero        (*(const float *)&AI_OPER_xZero_bits)
 
-#define AI_MTH_M_lAdd(A,B) ( (A)+(B) )
-#define AI_MTH_M_lSub(A,B) ( (A)-(B) )
-#define AI_MTH_M_lMul(A,B) ( (A)*(B) )
-#define AI_MTH_M_lDiv(A,B) ( (A)/(B) )
-#define AI_MTH_M_xAdd(A,B) MTH_M_xAdd(A,B)
-#define AI_MTH_M_xSub(A,B) MTH_M_xSub(A,B)
-#define AI_MTH_M_xMul(A,B) MTH_M_xMul(A,B)
-#define AI_MTH_M_xDiv(A,B) MTH_M_xDiv(A,B)
-#define AI_M_Operator_Arith(ucIsThereFloat,Func,p_stParam1,p_stParam2,p_stValue) \
-    if ((ucIsThereFloat)) \
-    { \
-        M_Full_GetSetParam_Float(p_stValue, \
-          AI_MTH_M_x##Func( (p_stParam1)->uParam.xValue, (p_stParam2)->uParam.xValue ) ); \
-    } \
-    else \
-    { \
-        M_Full_GetSetParam_Integer(p_stValue, \
-          AI_MTH_M_l##Func( (p_stParam1)->uParam.lValue, (p_stParam2)->uParam.lValue ) ); \
-    }
-
 #include <stddef.h>
 
 #include "AI/AI_types.h"
@@ -134,7 +114,7 @@ tdstNodeInterpret *__cdecl fn_p_stScalarOperator(
     else
     {
 
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        M_EvalNextParameter(p_stValue);
 
         if ((eOperatorId == eOperator_ScalarMulScalar) || (eOperatorId == eOperator_ScalarDivScalar))
         {
@@ -147,30 +127,30 @@ tdstNodeInterpret *__cdecl fn_p_stScalarOperator(
         }
     }
 
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
+    M_EvalNextParameter(&stParam2);
 
     ucIsThereFloat = fn_ucAreThereFloatIfYesConvertThem(p_stValue, &stParam2);
 
     switch (eOperatorId)
     {
     case eOperator_ScalarPlusScalar:
-        AI_M_Operator_Arith(ucIsThereFloat, Add, p_stValue, &stParam2, p_stValue);
+        M_Operator_Arith(ucIsThereFloat, Add, p_stValue, &stParam2, p_stValue);
         return p_stTree;
 
     case eOperator_ScalarUnaryMinus:
     case eOperator_ScalarMinusScalar:
-        AI_M_Operator_Arith(ucIsThereFloat, Sub, p_stValue, &stParam2, p_stValue);
+        M_Operator_Arith(ucIsThereFloat, Sub, p_stValue, &stParam2, p_stValue);
         return p_stTree;
 
     case eOperator_ScalarMulScalar:
-        AI_M_Operator_Arith(ucIsThereFloat, Mul, p_stValue, &stParam2, p_stValue);
+        M_Operator_Arith(ucIsThereFloat, Mul, p_stValue, &stParam2, p_stValue);
         return p_stTree;
 
     case eOperator_ScalarDivScalar:
-        if (((ucIsThereFloat) && (MTH_M_bDifferentWithEpsilon(stParam2.uParam.xValue, MTH_C_ZERO, MTH_C_EpsilonPlus)))
-            || ((!ucIsThereFloat) && (stParam2.uParam.lValue != 0)))
+        if (((ucIsThereFloat) && (MTH_M_bDifferentWithEpsilon(M_GetSetParam_xValue(&stParam2), MTH_C_ZERO, MTH_C_EpsilonPlus)))
+            || ((!ucIsThereFloat) && (M_GetSetParam_lValue(&stParam2) != 0)))
         {
-            AI_M_Operator_Arith(ucIsThereFloat, Div, p_stValue, &stParam2, p_stValue);
+            M_Operator_Arith(ucIsThereFloat, Div, p_stValue, &stParam2, p_stValue);
         }
         else
         {

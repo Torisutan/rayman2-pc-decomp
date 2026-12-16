@@ -17860,8 +17860,8 @@
 "addr": "0x00476960",
 "name": "fn_p_stCode4PersoLePlusProche",
 "src": "src/AI/Function.c",
-"len": 1476,
-"verdict": "MISMATCH"
+"len": 1472,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00476F20",
@@ -18042,8 +18042,8 @@
 "addr": "0x00478E10",
 "name": "fn_p_stNamesFunc",
 "src": "src/AI/Function.c",
-"len": 1036,
-"verdict": "MISMATCH"
+"len": 1040,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00479220",
@@ -18372,7 +18372,7 @@
 "name": "fn_p_stMathFunctionReal",
 "src": "src/AI/Function.c",
 "len": 988,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0047C1A0",
@@ -18392,7 +18392,7 @@
 "addr": "0x0047C350",
 "name": "fn_p_stVectorFunction",
 "src": "src/AI/Function.c",
-"len": 1264,
+"len": 1208,
 "verdict": "MISMATCH"
 },
 {

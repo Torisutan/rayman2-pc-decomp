@@ -185,5 +185,5 @@ tdstNodeInterpret *__cdecl fn_p_stGetTableAction(AI_tdstIntelligence *p_stIntell
 {
     g_ucUseDefaultActionReturn = M_ActionTableUseActionReturn(p_stIntelligence, ucNEntry);
     g_ucNewActionReturn        = M_ActionTableNewActionReturn(p_stIntelligence, ucNEntry);
-    return (tdstNodeInterpret *)M_ActionTableNumNode(p_stIntelligence, ucNEntry);
+    return M_ActionTableNumNode(p_stIntelligence, ucNEntry);
 }

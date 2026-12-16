@@ -5,7 +5,7 @@ the original binary that this decompilation keeps so the build stays byte-identi
 belong after the match (a source port fixes them in its own tree). Source of each row: a
 comment `RETAIL BUG: ...` at the given file:line.
 
-23 entries.
+24 entries.
 
 module | function | retail address | file:line | note
 ---|---|---|---|---
@@ -17,6 +17,7 @@ GliVd1vf.dll | GLI_DRV_vFlipDevice | 0x10009820 | GliVd1vf/src/device/GLI_DRV_vF
 GliVd1vf.dll | GLI_lOpenGlideWindow | 0x100095A0 | GliVd1vf/src/driver/GLI_lOpenGlideWindow.c:3 | RETAIL BUG: with no Glide resolution of that size, it returns lHeight (non zero: "opened")
 Rayman2.exe | AGO_ulGetElderOne | 0x00460020 | Rayman2/src/AGO/AGO.c:336 | * RETAIL BUG (verified from the 0x460020 listing): the scan condition compiled as `(ulType != AGO_STILL) \| AGO_REMANANCE3` (CPA operator-precedence error — `!=` binds tighter than `\|`). `\| 0x60000000` is always nonzero, so the search loop always runs to AGO_MAX_NUMBER_OF_AGOS and the function ALWAYS returns -1 — particle recycling at the pool cap never triggers, and the comparison/ `0x100000...
 Rayman2.exe | fn_ucGetFieldAbsoluteAxisX | 0x0048D0D0 | Rayman2/src/AI/Fields.c:238 | Retail calls POS_fn_vGetRotationMatrix(matrix,NULL,NULL,NULL) (the out-params are NULL, a retail bug with 0 callers) and then reads the three result words from absolute addresses 0/4/8 (the NULL out-param block). Transcribed literally through a NULL MTH3D_tdstVector pointer so the reads and the NULL pushes match retail bytes.
+Rayman2.exe | fn_p_stCode4PersoLePlusProche | 0x00476960 | Rayman2/src/AI/Function.c:2598 | PC: no CPA "p_stActorSighting = NULL;" here: retail 0x00476960 never stores to its slot, so PersoLePlusProche (0x6c) passes it uninitialised (retail bug, kept).
 Rayman2.exe | FIL_PC_fn_vInitTempPath | 0x00492860 | Rayman2/src/FIL/File.c:242 | RETAIL BUG: buf[len-1] is read with no empty-string guard; when GetTempPathA fails (len 0) it reads the byte before the buffer; kept until match.
 Rayman2.exe | GAM_fn_vReadUbiIniFileForGame | 0x00405A30 | Rayman2/src/GAM/Basic.c:1097 | RETAIL BUG: the ParticuleRate / SoundOnHD / Complete reads pass nSize MAX_PATH (260) for the 256-byte szValue; an ubi.ini value of 256..259 chars overruns the stack buffer; kept until match.
 Rayman2.exe | GAM_PC_fn_szFormatSaveSlotDate | 0x00410DB0 | Rayman2/src/GAM/GamSave.c:487 | RETAIL BUG: the date is formatted into the stack buffer szDir and szDir is returned (0x410DB0): a dangling pointer. Harmless in practice, the sole caller (fn_p_stNamesFunc GetSlotDate) strncpy's it at once; kept until match.

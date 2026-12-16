@@ -1892,9 +1892,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4PersoLePlusProche(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
     AI_tdstGetSetParam    stParam;
-    HIE_tdstSuperObject  *hCurrentSectorPerso;
-    HIE_tdstSuperObject  *hGraphicSectorSO;
-    int                  *hCloserSO = (int *)0;
+    HIE_tdstSuperObject  *hCurrentSectorPerso, *hGraphicSectorSO, *hCloserSO = NULL;
     SECT_tdxHandleOfElementLstGraphicInteraction hGraphicElement;
     MTH3D_tdstVector      stMyVector;
     POS_tdstCompletePosition stGlobToPerso;
@@ -1902,8 +1900,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4PersoLePlusProche(
     unsigned long         ulCustomBitValue;
     float                 xXWeight = 0.0f, x2DWeight = 0.0f, x3DWeight = 0.0f;
     float                 xPrevWeight = AI_FR2_xInfinitMinus;
-    MTH3D_tdstVector      stDirection;
-    MTH3D_tdstVector     *p_stActorSighting;
+    MTH3D_tdstVector     *p_stActorSighting, stDirection;
     MTH3D_tdstVector     *p_stTmpVector1, *p_stTmpVector2;
     unsigned long         xMask = 0;
     float                 xCosXoY = 0.8944f, xSinYoZ = 0.4473f;
@@ -1918,8 +1915,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4PersoLePlusProche(
 
     ulCustomBitValue = M_ReturnParam_lValue(&stParam);
 
-    p_stActorSighting = NULL;
-
+    /* 0x00476960 */
     switch (eFuncId)
     {
     case eFunc_CibleLaPlusProcheAvecAngles:
@@ -2001,8 +1997,8 @@ tdstNodeInterpret *__cdecl fn_p_stCode4PersoLePlusProche(
                 POS_fn_vInvertIsoMatrix(&stGlobToPerso,&stGlobPerso);
             }
 
-            hCloserSO = (int *)fn_hGetClosestPersoInSector(
-                (HIE_tdstSuperObject *)hCloserSO, &xBestDist, &xPrevWeight, hNewSuperObjPerso, &stMyVector,
+            hCloserSO = fn_hGetClosestPersoInSector(
+                hCloserSO, &xBestDist, &xPrevWeight, hNewSuperObjPerso, &stMyVector,
                 p_stActorSighting, &stGlobToPerso, hCurrentSectorPerso, ulCustomBitValue,
                 xXWeight, x2DWeight, x3DWeight, xMask, xCosXoY, xSinYoZ, eFuncId);
 
@@ -2010,14 +2006,14 @@ tdstNodeInterpret *__cdecl fn_p_stCode4PersoLePlusProche(
             {
                 hGraphicSectorSO = SECT_GetSectorInGraphicList( hGraphicElement );
 
-                hCloserSO = (int *)fn_hGetClosestPersoInSector(
-                    (HIE_tdstSuperObject *)hCloserSO, &xBestDist, &xPrevWeight, hNewSuperObjPerso, &stMyVector,
+                hCloserSO = fn_hGetClosestPersoInSector(
+                    hCloserSO, &xBestDist, &xPrevWeight, hNewSuperObjPerso, &stMyVector,
                     p_stActorSighting, &stGlobToPerso, hGraphicSectorSO, ulCustomBitValue,
                     xXWeight, x2DWeight, x3DWeight, xMask, xCosXoY, xSinYoZ, eFuncId);
             }
         }
 
-        M_Full_GetSetParam_Perso(p_stValue, (HIE_tdstSuperObject *)hCloserSO);
+        M_Full_GetSetParam_Perso(p_stValue, hCloserSO);
         return(p_stTree);
 
     default:
@@ -3559,15 +3555,13 @@ tdstNodeInterpret *__cdecl fn_p_stNamesFunc(
     case AI_eFunc_GetSlotName:
         {
             long  lSlotId;
-            char *pszSlot;
 
             M_EvalNextParameter(p_stValue);
             lSlotId = M_ReturnParam_lValue(p_stValue);
 
             if (lSlotId == 0) { GAM_PC_fn_lEnsureDefaultSaveSlot(); lSlotId = 1; }
 
-            pszSlot = GAM_PC_fn_p_szGetSaveSlotNameScore(lSlotId);
-            strncpy(AI_PC_szSlotNameBuf, pszSlot, 3);
+            strncpy(AI_PC_szSlotNameBuf, GAM_PC_fn_p_szGetSaveSlotNameScore(lSlotId), 3);
             AI_PC_szSlotNameBuf[3] = '\0';
             M_Full_GetSetParam_String(p_stValue, AI_PC_szSlotNameBuf);
         }
@@ -3577,15 +3571,13 @@ tdstNodeInterpret *__cdecl fn_p_stNamesFunc(
     case AI_eFunc_GetSlotScore:
         {
             long  lSlotId;
-            char *pszSlot;
 
             M_EvalNextParameter(p_stValue);
             lSlotId = M_ReturnParam_lValue(p_stValue);
 
             if (lSlotId == 0) { GAM_PC_fn_lEnsureDefaultSaveSlot(); lSlotId = 1; }
 
-            pszSlot = GAM_PC_fn_p_szGetSaveSlotNameScore(lSlotId);
-            strcpy(AI_PC_szSlotScoreBuf, pszSlot + 3);
+            strcpy(AI_PC_szSlotScoreBuf, GAM_PC_fn_p_szGetSaveSlotNameScore(lSlotId) + 3);
             AI_PC_szSlotScoreBuf[5] = '\0';
             M_Full_GetSetParam_String(p_stValue, AI_PC_szSlotScoreBuf);
         }
@@ -3595,15 +3587,13 @@ tdstNodeInterpret *__cdecl fn_p_stNamesFunc(
     case AI_eFunc_GetSlotDate:
         {
             long  lSlotId;
-            char *pszDate;
 
             M_EvalNextParameter(p_stValue);
             lSlotId = M_ReturnParam_lValue(p_stValue);
 
             if (lSlotId == 0) { GAM_PC_fn_lEnsureDefaultSaveSlot(); lSlotId = 1; }
 
-            pszDate = GAM_PC_fn_szFormatSaveSlotDate(GAM_PC_fn_lGetSaveSlotId(lSlotId));
-            strncpy(AI_PC_szSlotDateBuf, pszDate, 0x0B);
+            strncpy(AI_PC_szSlotDateBuf, GAM_PC_fn_szFormatSaveSlotDate(GAM_PC_fn_lGetSaveSlotId(lSlotId)), 0x0B);
             AI_PC_szSlotDateBuf[0x0B] = '\0';
             M_Full_GetSetParam_String(p_stValue, AI_PC_szSlotDateBuf);
         }
@@ -5162,8 +5152,7 @@ tdstNodeInterpret *__cdecl fn_p_stDistanceToPerso(
     MTH3D_M_vSubVector(&stVect,
         POS_fn_vGetTranslationVectorReadOnly(p_SuperObjTarget->hGlobalMatrix),
         POS_fn_vGetTranslationVectorReadOnly(hNewSuperObjPerso->hGlobalMatrix));
-
-    M_Full_GetSetParam_Float(p_stValue, MTH_fn_fSquareRootOpt(MTH3D_M_xSqrVector(&stVect)));
+    M_Full_GetSetParam_Float(p_stValue, MTH3D_M_xQuickNormVector(&stVect));
     return(p_stTree);
 }
 
@@ -5416,7 +5405,7 @@ tdstNodeInterpret *__cdecl fn_p_stMathFunctionReal(
     enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
     MTH_tdxReal xFirstReal;
 
-    p_stTree   = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    M_EvalNextParameter(p_stValue);
     xFirstReal = M_ReturnParam_xValue(p_stValue);
 
     switch (eFuncId)
@@ -5437,14 +5426,14 @@ tdstNodeInterpret *__cdecl fn_p_stMathFunctionReal(
         break;
 
     case eFunc_SquareRoot:
-        xFirstReal = MTH_fn_fSquareRootOpt(xFirstReal);
+        xFirstReal = MTH_M_xQuickSqrt(xFirstReal);
         break;
 
     case eFunc_RandomReal:
         {
             MTH_tdxReal xMax;
 
-            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+            M_EvalNextParameter(p_stValue);
             xMax = M_ReturnParam_xValue(p_stValue);
 
             xFirstReal = RND_fn_xGetRealRandomValue(0, xFirstReal, xMax);
@@ -5465,9 +5454,9 @@ tdstNodeInterpret *__cdecl fn_p_stMathFunctionReal(
         {
             MTH_tdxReal xMin, xMax, xModulo;
 
-            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+            M_EvalNextParameter(p_stValue);
             xMin = M_ReturnParam_xValue(p_stValue);
-            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+            M_EvalNextParameter(p_stValue);
             xMax = M_ReturnParam_xValue(p_stValue);
 
             xModulo = MTH_M_xSub(xMax, xMin);
@@ -5483,7 +5472,7 @@ tdstNodeInterpret *__cdecl fn_p_stMathFunctionReal(
         {
             MTH_tdxReal xMax;
 
-            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+            M_EvalNextParameter(p_stValue);
             xMax = M_ReturnParam_xValue(p_stValue);
 
             xFirstReal = MTH_M_xMin(xFirstReal, xMax);
@@ -5494,7 +5483,7 @@ tdstNodeInterpret *__cdecl fn_p_stMathFunctionReal(
         {
             MTH_tdxReal xMax;
 
-            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+            M_EvalNextParameter(p_stValue);
             xMax = M_ReturnParam_xValue(p_stValue);
             xFirstReal = MTH_M_xMax(xFirstReal, xMax);
         }
@@ -5512,7 +5501,7 @@ tdstNodeInterpret *__cdecl fn_p_stMathFunctionReal(
         {
             MTH_tdxReal xMin, xMax;
 
-            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+            M_EvalNextParameter(p_stValue);
             xMin = M_ReturnParam_xValue(p_stValue);
             if (MTH_M_bLess(xFirstReal, xMin))
             {
@@ -5522,7 +5511,7 @@ tdstNodeInterpret *__cdecl fn_p_stMathFunctionReal(
             }
             else
             {
-                p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+                M_EvalNextParameter(p_stValue);
                 xMax = M_ReturnParam_xValue(p_stValue);
 
                 if (MTH_M_bGreater(xFirstReal, xMax))
@@ -5625,21 +5614,11 @@ tdstNodeInterpret *__cdecl fn_p_stVectorFunction(HIE_tdstSuperObject *p_SuperObj
         {
             MTH_tdxReal xScalar, xTmp;
             MTH3D_tdstVector stVCurrent = *p_stVector;
-            MTH3D_tdstVector stVSecond;
 
             M_EvalNextParameter(p_stValue);
             xTmp = M_ReturnParam_xValue(p_stValue);
 
-            M_EvalNextParameter(p_stValue);
-            stVSecond = *p_stVector;
-
-            if ((xTmp < MTH_C_ZERO) || (xTmp > MTH_C_ONE))
-            {
-
-                if (xTmp < MTH_C_ZERO) xTmp = MTH_C_ZERO;
-                if (xTmp > MTH_C_ONE) xTmp = MTH_C_ONE;
-            }
-
+            /* 0x0047C350 */
             if ( (eFuncId == eFunc_VectorCombination) || MTH_M_bEqualZero(xTmp) )
                 xScalar = xTmp;
             else
@@ -5686,13 +5665,8 @@ tdstNodeInterpret *__cdecl fn_p_stVectorFunction(HIE_tdstSuperObject *p_SuperObj
                     xScalar = MTH_M_xMul(MTH_M_xMul(xScalar, xScalar), xTmp);
                     break;
 
-                case 6:
-                    xScalar = MTH_M_xMul(MTH_M_xMul(xTmp, xTmp), xTmp);
-                    xScalar = MTH_M_xMul(xScalar, xScalar);
-                    break;
-
                 default:
-                    /* 0x0047C350 */
+                    /* 0x0047C55C */
                     xScalar = MTH_M_xMul(MTH_M_xMul(xTmp, xTmp), xTmp);
                     xScalar = MTH_M_xMul(xScalar, xScalar);
                     break;
@@ -5700,7 +5674,11 @@ tdstNodeInterpret *__cdecl fn_p_stVectorFunction(HIE_tdstSuperObject *p_SuperObj
 #endif
             }
 
-            MTH3D_M_vLinearInterpolVector(p_stVector, &stVSecond, &stVCurrent, xScalar);
+            /* 0x0047C5CB */
+            M_EvalNextParameter(p_stValue);
+            MTH3D_M_vSubVector(&stVCurrent, &stVCurrent, p_stVector);
+            MTH3D_M_vMulScalarVector(&stVCurrent, xScalar, &stVCurrent);
+            MTH3D_M_vAddVector(p_stVector, &stVCurrent, p_stVector);
         }
         return p_stTree;
         break;
