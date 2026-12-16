@@ -22662,8 +22662,8 @@
 "addr": "0x00496DE0",
 "name": "INO_PC_wReadJoystickDI",
 "src": "src/INO/INO.c",
-"len": 630,
-"verdict": "MISMATCH"
+"len": 621,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00497050",
@@ -22697,8 +22697,8 @@
 "addr": "0x00497260",
 "name": "RAY_vComputeAllIPOInSector",
 "src": "src/RAY/RAY_Light.c",
-"len": 304,
-"verdict": "MISMATCH"
+"len": 309,
+"verdict": "EXACT"
 },
 {
 "addr": "0x004973A0",

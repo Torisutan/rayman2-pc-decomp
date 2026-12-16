@@ -1435,106 +1435,94 @@ short __cdecl INO_PC_wReadJoystickDemo(INO_tdstDevice *pDevice)
 short __cdecl INO_PC_wReadJoystickDI(INO_tdstDevice *pDevice)
 {
     INO_PC_tdstJoyState *pstJoy;
-    INO_PC_tdstAxisDeviceCaps *pstCaps;
+    INO_tdstAxisCaps    *pstAxis;
     short                sSlot;
-    int                  hr;
+    short                sButton;
+    HRESULT              hr;
     DIJOYSTATE           stState;
-    int                  i;
 
     pstJoy = (INO_PC_tdstJoyState *)pDevice->m_p_stState;
-    if ((pstJoy->m_ucStatus & INO_C_ucConnected) == 0) {
+    pstAxis = ((INO_PC_tdstAxisDeviceCaps *)pDevice->m_p_stCaps)->a_stAxis;
+    if (!INO_M_bIsConnected(pDevice)) {
         return 0;
     }
 
-    sSlot = 0;
-    while (INO_PC_SLOT_RECORD(sSlot) != pDevice) {
-        sSlot++;
-        if (sSlot >= INO_C_wNbMaxDevice) {
-            return 0;
+    for (sSlot = 0; sSlot < INO_C_wNbMaxDevice; sSlot++) {
+        if (INO_PC_SLOT_RECORD(sSlot) == pDevice) {
+            break;
         }
+    }
+    if (sSlot == INO_C_wNbMaxDevice) {
+        return 0;
     }
 
     if (((pstJoy->m_ucStatus & INO_C_ucAcquired) == 0) || ((pstJoy->m_ucStatus & INO_C_ucAccessError) != 0)) {
         if (INO_PC_SLOT_SELECTOR(sSlot) != 0) {
-            hr = (int)IDirectInputDevice2_Acquire(INO_PC_SLOT_DIDEV_B(sSlot));
+            hr = IDirectInputDevice2_Acquire(INO_PC_SLOT_DIDEV_B(sSlot));
         } else {
-            hr = (int)IDirectInputDevice_Acquire(INO_PC_SLOT_DIDEV_A(sSlot));
+            hr = IDirectInputDevice_Acquire(INO_PC_SLOT_DIDEV_A(sSlot));
         }
-        if (hr < -0x7ff8fff3) {
-            if ((unsigned int)hr != DIERR_NOTACQUIRED && (unsigned int)hr != E_ACCESSDENIED) {
-                pstJoy->m_ucStatus = (unsigned char)((pstJoy->m_ucStatus & (unsigned char)~INO_C_ucAcquired) | INO_C_ucAccessError);
-            }
+        switch (hr) {
+        case DI_OK:
+        case DI_NOEFFECT:
+            pstJoy->m_ucStatus = (unsigned char)((pstJoy->m_ucStatus & ~INO_C_ucAccessError) | INO_C_ucAcquired);
+            break;
+        case DIERR_NOTACQUIRED:
+        case DIERR_OTHERAPPHASPRIO:
+        case DIERR_INPUTLOST:
             return 0;
-        }
-        if ((unsigned int)hr == DIERR_INPUTLOST) {
-            return 0;
-        }
-        if (hr < 0 || 1 < hr) {
-            pstJoy->m_ucStatus = (unsigned char)((pstJoy->m_ucStatus & (unsigned char)~INO_C_ucAcquired) | INO_C_ucAccessError);
-            return 0;
-        }
-        pstJoy->m_ucStatus = (unsigned char)((pstJoy->m_ucStatus & (unsigned char)~INO_C_ucAccessError) | INO_C_ucAcquired);
-    }
-
-    if (INO_PC_SLOT_SELECTOR(sSlot) != 0) {
-        hr = (int)IDirectInputDevice2_Poll(INO_PC_SLOT_DIDEV_B(sSlot));
-        if (hr > DIERR_INPUTLOST) {
-            if (hr < 0 || 1 < hr) {
-                pstJoy->m_ucStatus = (unsigned char)((pstJoy->m_ucStatus & (unsigned char)~INO_C_ucAcquired) | INO_C_ucAccessError);
-                return 0;
-            }
-        } else if (hr == DIERR_INPUTLOST || hr == DIERR_NOTACQUIRED) {
-            pstJoy->m_ucStatus &= (unsigned char)~INO_C_ucAcquired;
-            return 0;
-        } else {
-            pstJoy->m_ucStatus = (unsigned char)((pstJoy->m_ucStatus & (unsigned char)~INO_C_ucAcquired) | INO_C_ucAccessError);
+        default:
+            pstJoy->m_ucStatus = (unsigned char)((pstJoy->m_ucStatus & ~INO_C_ucAcquired) | INO_C_ucAccessError);
             return 0;
         }
     }
 
     if (INO_PC_SLOT_SELECTOR(sSlot) != 0) {
-        hr = (int)IDirectInputDevice2_GetDeviceState(INO_PC_SLOT_DIDEV_B(sSlot), sizeof(DIJOYSTATE), &stState);
-    } else {
-        hr = (int)IDirectInputDevice_GetDeviceState(INO_PC_SLOT_DIDEV_A(sSlot), sizeof(DIJOYSTATE), &stState);
-    }
-
-    if (hr < -0x7ff8fff3) {
-        if (hr == DIERR_NOTACQUIRED) {
-            pstJoy->m_ucStatus &= (unsigned char)~INO_C_ucAcquired;
+        hr = IDirectInputDevice2_Poll(INO_PC_SLOT_DIDEV_B(sSlot));
+        switch (hr) {
+        case DI_OK:
+        case DI_NOEFFECT:
+            break;
+        case DIERR_NOTACQUIRED:
+        case DIERR_INPUTLOST:
+            pstJoy->m_ucStatus &= ~INO_C_ucAcquired;
             return 0;
-        }
-        if (hr != E_PENDING) {
-            pstJoy->m_ucStatus = (unsigned char)((pstJoy->m_ucStatus & (unsigned char)~INO_C_ucAcquired) | INO_C_ucAccessError);
-            return 0;
-        }
-    } else {
-        if (hr == DIERR_INPUTLOST) {
-            pstJoy->m_ucStatus &= (unsigned char)~INO_C_ucAcquired;
-            return 0;
-        }
-        if (hr != 0) {
-            pstJoy->m_ucStatus = (unsigned char)((pstJoy->m_ucStatus & (unsigned char)~INO_C_ucAcquired) | INO_C_ucAccessError);
+        default:
+            pstJoy->m_ucStatus = (unsigned char)((pstJoy->m_ucStatus & ~INO_C_ucAcquired) | INO_C_ucAccessError);
             return 0;
         }
     }
 
-    pstCaps = (INO_PC_tdstAxisDeviceCaps *)pDevice->m_p_stCaps;
-    pstJoy->a_lAxis[0] = stState.lX - pstCaps->a_stAxis[0].m_lCenter;
-    pstJoy->a_lAxis[1] = stState.lY - pstCaps->a_stAxis[1].m_lCenter;
-    pstJoy->a_lAxis[2] = stState.lZ - pstCaps->a_stAxis[2].m_lCenter;
-    pstJoy->a_lAxis[3] = stState.lRx - pstCaps->a_stAxis[3].m_lCenter;
-    pstJoy->a_lAxis[4] = stState.lRy - pstCaps->a_stAxis[4].m_lCenter;
-    pstJoy->a_lAxis[5] = stState.lRz - pstCaps->a_stAxis[5].m_lCenter;
+    if (INO_PC_SLOT_SELECTOR(sSlot) != 0) {
+        hr = IDirectInputDevice2_GetDeviceState(INO_PC_SLOT_DIDEV_B(sSlot), sizeof(DIJOYSTATE), &stState);
+    } else {
+        hr = IDirectInputDevice_GetDeviceState(INO_PC_SLOT_DIDEV_A(sSlot), sizeof(DIJOYSTATE), &stState);
+    }
+    switch (hr) {
+    case DI_OK:
+    case E_PENDING:
+        break;
+    case DIERR_NOTACQUIRED:
+    case DIERR_INPUTLOST:
+        pstJoy->m_ucStatus &= ~INO_C_ucAcquired;
+        return 0;
+    default:
+        pstJoy->m_ucStatus = (unsigned char)((pstJoy->m_ucStatus & ~INO_C_ucAcquired) | INO_C_ucAccessError);
+        return 0;
+    }
 
-    pstJoy->ulButtons = 0UL;
-    i = 0;
-    if (pDevice->m_p_stCaps->m_ucNbButtons != 0) {
-        do {
-            if ((stState.rgbButtons[(short)i] & INO_C_ucButtonDown) != 0) {
-                pstJoy->ulButtons |= 1UL << i;
-            }
-            i++;
-        } while ((short)i < (short)pDevice->m_p_stCaps->m_ucNbButtons);
+    pstJoy->a_lAxis[0] = stState.lX - pstAxis[0].m_lCenter;
+    pstJoy->a_lAxis[1] = stState.lY - pstAxis[1].m_lCenter;
+    pstJoy->a_lAxis[2] = stState.lZ - pstAxis[2].m_lCenter;
+    pstJoy->a_lAxis[3] = stState.lRx - pstAxis[3].m_lCenter;
+    pstJoy->a_lAxis[4] = stState.lRy - pstAxis[4].m_lCenter;
+    pstJoy->a_lAxis[5] = stState.lRz - pstAxis[5].m_lCenter;
+
+    pstJoy->ulButtons = 0;
+    for (sButton = 0; sButton < INO_M_ucNbButtons(pDevice); sButton++) {
+        if (stState.rgbButtons[sButton] & INO_C_ucButtonDown) {
+            pstJoy->ulButtons |= 1 << sButton;
+        }
     }
     if ((pstJoy->uwDirection & C_ulJoyZDown) == C_ulJoyZDown) {
         pstJoy->ulButtons |= 0x10UL;

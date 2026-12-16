@@ -485,10 +485,7 @@
   },
   {
    "src": "src/IPT/IPT_Hist.c",
-   "flags": [
-    "G6",
-    "MD"
-   ],
+   "flags": [],
    "toolchain": "vc5sp3"
   },
   {

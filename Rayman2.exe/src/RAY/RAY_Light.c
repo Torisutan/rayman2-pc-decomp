@@ -20,12 +20,10 @@ static GEO_tdstColor AI_PC_s_a_stTabColor[10000];
 /* 0x00497260 */
 void __cdecl RAY_vComputeAllIPOInSector(HIE_tdstSuperObject *p_stNode)
 {
-    IPO_tdxHandleToInstanciatedPhysicalObject hIPO;
-    void          *hPO;
     void          *hVisualSet;
-    short          sCount;
-    short          sIndex;
-    long           lIndex;
+    long           lNbLOD;
+    short          sLOD;
+    ACP_tdxIndex   xNbVertex;
     ACP_tdxHandleToRadiosity hRLI;
     float          xThreshold;
     GEO_tdstGeometricObject *hObject;
@@ -35,39 +33,27 @@ void __cdecl RAY_vComputeAllIPOInSector(HIE_tdstSuperObject *p_stNode)
     HIE_fn_vPushMatrix(p_stNode);
     if ((p_stNode->ulTypeOfLinkedObject & (HIE_C_ulIPO | HIE_C_ulIPO_Mirror)) != 0)
     {
-        hIPO = p_stNode->hLinkedObject.p_Void;
-        hPO = IPO_fn_hGetPhysicalObject(hIPO);
-        hVisualSet = PO_fn_hGetVisualSet(hPO);
-        sCount = (short)GLI_lGetVisualSetNumbertOfLOD(hVisualSet);
-        hRLI = IPO_fn_hGetRadiosity(hIPO);
+        hVisualSet = PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(p_stNode)));
+        lNbLOD = GLI_lGetVisualSetNumbertOfLOD(hVisualSet);
+        hRLI = IPO_fn_hGetRadiosity(HIE_fn_hGetSuperObjectObject(p_stNode));
         if (hRLI == NULL)
         {
-            hRLI = ISI_fn_hCreateISI(sCount);
-            if (0 < (int)sCount)
+            hRLI = ISI_fn_hCreateISI((ACP_tdxIndex)lNbLOD);
+            for (sLOD = 0; sLOD < lNbLOD; sLOD++)
             {
-                sIndex = 0;
-                do
-                {
-                    GLI_vGetVisualSetLOD(hVisualSet, (long)sIndex, &xThreshold, &hObject);
-                    ISI_fn_hCreateISILOD(hRLI, sIndex, hObject->xNbPoints);
-                    sIndex++;
-                } while ((int)sIndex < (int)sCount);
+                GLI_vGetVisualSetLOD(hVisualSet, sLOD, &xThreshold, &hObject);
+                ISI_fn_hCreateISILOD(hRLI, sLOD, hObject->xNbPoints);
             }
-            IPO_fn_vSetRadiosity(hIPO, hRLI);
+            IPO_fn_vSetRadiosity(HIE_fn_hGetSuperObjectObject(p_stNode), hRLI);
         }
 
-        if (0 < (int)sCount)
+        for (sLOD = 0; sLOD < lNbLOD; sLOD++)
         {
-            lIndex = 0;
-            do
-            {
-                GLI_vGetVisualSetLOD(hVisualSet, lIndex, &xThreshold, &hObject);
-                GLI_xComputeLightForObject(hObject, AI_PC_s_a_stTabColor);
-                sIndex = ISI_fn_xGetNbVertexRLILOD(hRLI, (short)lIndex);
-                d_stVertexColor = ISI_fn_dGetVertexRLILOD(hRLI, (short)lIndex);
-                ISI_ColGEOToISI((short *)d_stVertexColor, &AI_PC_s_a_stTabColor[0].xR, (long)sIndex);
-                lIndex++;
-            } while (lIndex < (long)sCount);
+            GLI_vGetVisualSetLOD(hVisualSet, sLOD, &xThreshold, &hObject);
+            GLI_xComputeLightForObject(hObject, AI_PC_s_a_stTabColor);
+            xNbVertex = ISI_fn_xGetNbVertexRLILOD(hRLI, sLOD);
+            d_stVertexColor = ISI_fn_dGetVertexRLILOD(hRLI, sLOD);
+            ISI_ColGEOToISI((short *)d_stVertexColor, &AI_PC_s_a_stTabColor[0].xR, xNbVertex);
         }
     }
     for (p_stChild = p_stNode->hFirstElementDyn; p_stChild != NULL; p_stChild = p_stChild->hNextBrotherDyn)
