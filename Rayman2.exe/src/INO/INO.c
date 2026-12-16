@@ -1287,16 +1287,15 @@ short __cdecl INO_PC_fn_wReadKeyboardFrame(INO_tdstDevice *pDevice)
 short __cdecl INO_PC_wSetupJoystickDI(INO_tdstDevice *pDevice)
 {
     short                    wSlot;
-    short                    wType;
+    long                     lType;
     short                    wAxis;
     unsigned long            aulObj[6];
     INO_PC_tdstAxisDeviceCaps *pCaps;
     LPDIRECTINPUTDEVICEA     pDIDev;
-    IDirectInputDeviceAVtbl *pVtbl;
     DIPROPRANGE              stRange;
-    long                     hr;
-    long                     lCenter;
+    HRESULT                  hr;
 
+    pCaps = (INO_PC_tdstAxisDeviceCaps *)pDevice->m_p_stCaps;
     aulObj[0] = DIJOFS_X;
     aulObj[1] = DIJOFS_Y;
     aulObj[2] = DIJOFS_Z;
@@ -1313,12 +1312,12 @@ short __cdecl INO_PC_wSetupJoystickDI(INO_tdstDevice *pDevice)
         return 0;
     }
 
-    wType = (short)INO_PC_wAcquireDeviceAndGetCaps(pDevice);
-    if (wType == 0) {
+    lType = INO_PC_wAcquireDeviceAndGetCaps(pDevice);
+    if (lType == 0) {
         return 0;
     }
 
-    switch ((int)wType) {
+    switch (lType) {
     case 2:
     case 4:
         pDevice->m_uwType |= 0x0200;
@@ -1334,28 +1333,31 @@ short __cdecl INO_PC_wSetupJoystickDI(INO_tdstDevice *pDevice)
         break;
     }
 
-    pCaps = (INO_PC_tdstAxisDeviceCaps *)pDevice->m_p_stCaps;
-
-    pDIDev = (INO_PC_SLOT_SELECTOR(wSlot) != 0) ? (LPDIRECTINPUTDEVICEA)INO_PC_SLOT_DIDEV_B(wSlot)
-                                                : INO_PC_SLOT_DIDEV_A(wSlot);
-    pVtbl = pDIDev->lpVtbl;
     for (wAxis = 0; wAxis < 6; wAxis++) {
         stRange.diph.dwSize       = sizeof(DIPROPRANGE);
         stRange.diph.dwHeaderSize = sizeof(DIPROPHEADER);
-        stRange.diph.dwHow        = DIPH_BYOFFSET;
         stRange.diph.dwObj        = aulObj[wAxis];
-        stRange.lMin         = 0;
-        stRange.lMax         = 0;
-        hr = pVtbl->GetProperty(pDIDev, DIPROP_RANGE, &stRange.diph);
-        if ((unsigned long)hr != DIERR_OBJECTNOTFOUND) {
-            if (hr != 0) {
-                return 0;
-            }
-            lCenter = (stRange.lMin + stRange.lMax) >> 1;
-            pCaps->a_stAxis[wAxis].m_lCenter    = lCenter;
+        stRange.diph.dwHow        = DIPH_BYOFFSET;
+
+        if (INO_PC_SLOT_SELECTOR(wSlot) != 0) {
+            pDIDev = (LPDIRECTINPUTDEVICEA)INO_PC_SLOT_DIDEV_B(wSlot);
+        } else {
+            pDIDev = INO_PC_SLOT_DIDEV_A(wSlot);
+        }
+        hr = IDirectInputDevice_GetProperty(pDIDev, DIPROP_RANGE, &stRange.diph);
+        switch (hr) {
+        case DIERR_OBJECTNOTFOUND:
+            break;
+        case DI_OK:
+            pCaps->a_stAxis[wAxis].m_lCenter    = (stRange.lMax + stRange.lMin) >> 1;
             pCaps->a_stAxis[wAxis].m_lRange     = (stRange.lMax - stRange.lMin) >> 1;
-            pCaps->a_stAxis[wAxis].m_lThreshold = (stRange.lMax - stRange.lMin) >> 2;
-            pCaps->stDev.m_ulCapsFlags |= 1UL << wAxis;
+            pCaps->a_stAxis[wAxis].m_lThreshold = pCaps->a_stAxis[wAxis].m_lRange >> 1;
+            pCaps->stDev.m_ulCapsFlags |= 1 << wAxis;
+            break;
+        case DIERR_INVALIDPARAM:
+            return 0;
+        default:
+            return 0;
         }
     }
     return 1;
@@ -1389,22 +1391,20 @@ short __cdecl INO_PC_wReadJoystickDemo(INO_tdstDevice *pDevice)
     unsigned char  ucValue;
     long           lRange;
     float          xRand;
-    int (__cdecl *pfnRand)(void);
 
     (void)INO_PC_lGetInputProduced();
     pstJoy = (INO_PC_tdstJoyState *)pDevice->m_p_stState;
 
     pstAxis = ((INO_PC_tdstAxisDeviceCaps *)pDevice->m_p_stCaps)->a_stAxis;
-    pfnRand = rand;
     pstJoy->m_ucStatus = (unsigned char)((pstJoy->m_ucStatus & (unsigned char)~INO_C_ucAccessError) | INO_C_ucAcquired);
 
 #define INO_PC_M_DemoAxis(n)                                                              \
-    xRand = (float)pfnRand() * INO_PC_C_fDemoScale;                                         \
+    xRand = (float)rand() * INO_PC_C_fDemoScale;                                            \
     ucValue = (unsigned char)(long)(xRand * 130.0f);                                        \
     if (ucValue > 0x7D)                                                                     \
     {                                                                                       \
         lRange = pstAxis->m_lRange;                                                         \
-        pstJoy->a_lAxis[n] = (long)((float)pfnRand() * INO_PC_C_fDemoScale                  \
+        pstJoy->a_lAxis[n] = (long)((float)rand() * INO_PC_C_fDemoScale                     \
                                     * (float)(lRange * 2) - (float)lRange);                 \
     }                                                                                       \
     else if (ucValue > 0x7A)                                                                \
@@ -1418,11 +1418,11 @@ short __cdecl INO_PC_wReadJoystickDemo(INO_tdstDevice *pDevice)
     INO_PC_M_DemoAxis(5)
 #undef INO_PC_M_DemoAxis
 
-    xRand = (float)pfnRand() * INO_PC_C_fDemoScale;
+    xRand = (float)rand() * INO_PC_C_fDemoScale;
     ucValue = (unsigned char)(long)(xRand * 130.0f);
     if (ucValue > 0x7D)
     {
-        xRand = (float)pfnRand() * INO_PC_C_fDemoScale;
+        xRand = (float)rand() * INO_PC_C_fDemoScale;
         pstJoy->ulButtons = (long)(xRand * 255.0f);
     }
     else if (ucValue > 0x7A)
