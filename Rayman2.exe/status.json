@@ -7430,7 +7430,7 @@
 "addr": "0x00427BF0",
 "name": "GLI_vSendObjectToHotSpotLight",
 "src": "src/GLI/Light.c",
-"len": 1443,
+"len": 2142,
 "verdict": "MISMATCH"
 },
 {

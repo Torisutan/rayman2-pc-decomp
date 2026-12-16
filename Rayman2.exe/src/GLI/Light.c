@@ -624,25 +624,46 @@ void __cdecl GLI_vSendObjectToHotSpotLight(struct GLI_tdstLight_ *p_stLight, GEO
     float axT[3];
     GLI_tdstAligned3DVector *p_xVtx;
     MTH3D_tdstVector *p_xNrmBase;
-    float *p_xCell;
-    float xFar;
-    float xNear;
+    float *p_xV;
+    float *p_xN;
+    float *p_xO;
     float xFarSq;
     float xNearSq;
     float xInvFarNear;
-    float xInner;
-    float xOuter;
     float xInvRange;
     float xVR;
     float xVQ;
     float xVS;
-    float xPP;
-    float xSqrtPP;
-    int   bGrid;
-    short wCount;
+    float xDx;
+    float xDy;
+    float xDz;
+    float xSq;
+    float xSum;
+    float xRatio;
+    float xDist2;
+    float xAtt;
+    float xW;
+    float xInv;
+    float xAbs;
+    long  lCellX;
+    long  lCellY;
+    long  lHalf;
     int   iVtx;
-    int   lW;
-    int   lH;
+
+    /* 0x427C0D */
+    xFarSq = p_stLight->xFar * p_stLight->xFar;
+    xNearSq = p_stLight->xNear * p_stLight->xNear;
+    if (p_stLight->xFar - p_stLight->xNear == 0.0f) {
+        xInvFarNear = 1.0f;
+    } else {
+        xInvFarNear = 1.0f / (xFarSq - xNearSq);
+    }
+    xInvRange = p_stLight->xBigTangent - p_stLight->xLittleTangent;
+    if (xInvRange == 0.0f) {
+        xInvRange = 1.0f;
+    } else {
+        xInvRange = 1.0f / xInvRange;
+    }
 
     POS_fn_vInvertIsoMatrix(&stMat, p_stEngine->gs_st_CurrentMatrix);
     POS_fn_vMulMatrixMatrix(&stMat, &stMat, &p_stLight->stMatrix);
@@ -653,142 +674,160 @@ void __cdecl GLI_vSendObjectToHotSpotLight(struct GLI_tdstLight_ *p_stLight, GEO
     POS_fn_vGetRotationMatrix(&stMat, (MTH3D_tdstVector *)axR, (MTH3D_tdstVector *)axQ,
                               (MTH3D_tdstVector *)axS);
 
+    GLI_PC_fn_vDotVertexArrayWithVector((long)p_stVtxBlk->xNbPoints,
+                                        p_stEngine->GLI_TurnedScaledDisplecedPoint, axDepth, axR);
+
     xVR = axR[0] * axT[0] + axR[1] * axT[1] + axR[2] * axT[2];
     xVQ = axQ[0] * axT[0] + axQ[1] * axT[1] + axQ[2] * axT[2];
     xVS = axS[0] * axT[0] + axS[1] * axT[1] + axS[2] * axT[2];
 
-    wCount = p_stVtxBlk->xNbPoints;
-    GLI_PC_fn_vDotVertexArrayWithVector((long)wCount, p_stEngine->GLI_TurnedScaledDisplecedPoint,
-                                        axDepth, axR);
-
-    xFar = p_stLight->xFar;
-    xNear = p_stLight->xNear;
-    xFarSq = xFar * xFar;
-    xNearSq = xNear * xNear;
-    if (xFar - xNear == 0.0f) {
-        xInvFarNear = 1.0f;
-    } else {
-        xInvFarNear = 1.0f / (xFarSq - xNearSq);
-    }
-    xInner = p_stLight->xLittleTangent;
-    xOuter = p_stLight->xBigTangent;
-    if (xOuter - xInner == 0.0f) {
-        xInvRange = 1.0f;
-    } else {
-        xInvRange = 1.0f / (xOuter - xInner);
-    }
-
-    xPP = axP[0] * axP[0] + axP[1] * axP[1] + axP[2] * axP[2];
-    xSqrtPP = MTH_fn_fSquareRootOpt(xPP);
-
-    bGrid = (p_stLight->stZBuffer.p_xZBufferMap != NULL);
     p_xVtx = p_stEngine->GLI_TurnedScaledDisplecedPoint;
     p_xNrmBase = p_stVtxBlk->d_stListOfPointsNormals;
-    p_xCell = p_stLight->stZBuffer.p_xMiddleZBufferMap;
-    lW = p_stLight->stZBuffer.lSizeX;
-    lH = p_stLight->stZBuffer.lSizeY;
 
-    for (iVtx = 0; iVtx < (int)wCount; iVtx++) {
-        float *p_xV = &p_xVtx[iVtx].xX;
-        float *p_xN = &p_xNrmBase[iVtx].xX;
-        float *p_xO = p_xOut + 4 * iVtx;
-        float xDx;
-        float xDy;
-        float xDz;
-        float xSq;
-        float xSum;
-        float xRatio;
-        float xDist2;
-        float xAtt;
-        float xW;
-        float xWgt;
-        float xInv;
-        float xAbs;
-        int   lCellX;
-        int   lCellY;
-        int   lHalf;
-        unsigned char ucMode;
-
-        xDx = xVR - axDepth[iVtx];
-        axDepth[iVtx] = 0.0f;
-        if (!((xDx < xFar) && (0.0f < xDx))) {
-            continue;
-        }
-        xDy = xVQ - (p_xV[0] * axQ[0] + p_xV[1] * axQ[1] + p_xV[2] * axQ[2]);
-        if (!(xDy < xFar)) {
-            continue;
-        }
-        xDz = xVS - (p_xV[0] * axS[0] + p_xV[1] * axS[1] + p_xV[2] * axS[2]);
-        if (!((-xFar < xDy) && (xDz < xFar) && (-xFar < xDz))) {
-            continue;
-        }
-        xSq = xDx * xDx;
-        if (xSq == 0.0f) {
-            continue;
-        }
-        xSum = xDz * xDz + xDy * xDy;
-        xRatio = GLI_PC_xFastRecip(xSq) * xSum;
-        if (!(xRatio < xOuter)) {
-            continue;
-        }
-        xDist2 = xSq + xSum;
-        if (!(xDist2 <= xFarSq)) {
-            continue;
-        }
-        if (xNearSq <= xDist2) {
-            xAtt = -((xDist2 - xFarSq) * xInvFarNear);
-        } else {
-            xAtt = 1.0f;
-        }
-        if (xInner < xRatio) {
-            xAtt = -((xRatio - xOuter) * xInvRange * xAtt);
-        }
-
-        if (p_stLight->bIsPainting == 0) {
-            if (xDist2 == 0.0f) {
+    /* 0x427D2D */
+    if (p_stLight->stZBuffer.p_xZBufferMap != NULL) {
+        for (iVtx = 0; iVtx < p_stVtxBlk->xNbPoints; iVtx++) {
+            p_xV = &p_xVtx[iVtx].xX;
+            p_xN = &p_xNrmBase[iVtx].xX;
+            p_xO = p_xOut + 4 * iVtx;
+            xDx = xVR - axDepth[iVtx];
+            axDepth[iVtx] = 0.0f;
+            if (!((xDx < p_stLight->xFar) && (0.0f < xDx))) {
+                continue;
+            }
+            xDy = xVQ - (p_xV[0] * axQ[0] + p_xV[1] * axQ[1] + p_xV[2] * axQ[2]);
+            if (!((xDy < p_stLight->xFar) && (-p_stLight->xFar < xDy))) {
+                continue;
+            }
+            xDz = xVS - (p_xV[0] * axS[0] + p_xV[1] * axS[1] + p_xV[2] * axS[2]);
+            if (!((xDz < p_stLight->xFar) && (-p_stLight->xFar < xDz))) {
+                continue;
+            }
+            xSq = xDx * xDx;
+            if (xSq == 0.0f) {
+                continue;
+            }
+            xSum = xDz * xDz + xDy * xDy;
+            xRatio = GLI_PC_xFastRecip(xSq) * xSum;
+            if (!(xRatio < p_stLight->xBigTangent)) {
+                continue;
+            }
+            xDist2 = xSq + xSum;
+            if (!(xDist2 <= xFarSq)) {
+                continue;
+            }
+            if (xNearSq <= xDist2) {
+                xAtt = -((xDist2 - xFarSq) * xInvFarNear);
+            } else {
+                xAtt = 1.0f;
+            }
+            if (p_stLight->xLittleTangent < xRatio) {
+                xAtt = -((xRatio - p_stLight->xBigTangent) * xInvRange * xAtt);
+            }
+            if (p_stLight->bIsPainting == 0) {
+                if (xDist2 == 0.0f) {
+                    xW = 1.0f;
+                } else {
+                    xW = (p_xN[1] * axP[1] + p_xN[0] * axP[0] + p_xN[2] * axP[2] + 1.0f) * 0.5f;
+                }
+            } else if (xDist2 == 0.0f) {
                 xW = 1.0f;
             } else {
-                xW = (p_xN[1] * axP[1] + p_xN[0] * axP[0] + p_xN[2] * axP[2] + 1.0f) * 0.5f;
+                xAbs = (xDist2 < 0.0f) ? -xDist2 : xDist2;
+                xW = MTH_fn_fSquareRootOpt(axP[0] * axP[0] + axP[1] * axP[1] + axP[2] * axP[2]) * xAbs;
             }
-        } else if (xDist2 == 0.0f) {
-            xW = 1.0f;
-        } else {
-            xAbs = (xDist2 < 0.0f) ? -xDist2 : xDist2;
-            xW = xSqrtPP * xAbs;
+            if (0.0f < xW) {
+                xInv = GLI_PC_xFastRecip(xDx);
+                lCellX = (long)(p_stLight->stZBuffer.xCoefX * xDy * xInv);
+                lCellY = (long)(p_stLight->stZBuffer.xCoefY * xDz * xInv);
+                lHalf = p_stLight->stZBuffer.lSizeX >> 1;
+                if (!((-lHalf < lCellX) && (lCellX < lHalf))) {
+                    continue;
+                }
+                lHalf = p_stLight->stZBuffer.lSizeY >> 1;
+                if (!((-lHalf < lCellY) && (lCellY < lHalf))) {
+                    continue;
+                }
+                if (!(p_stLight->stZBuffer.p_xMiddleZBufferMap[lCellY * p_stLight->stZBuffer.lSizeX + lCellX] <= xInv)) {
+                    continue;
+                }
+                xW = xW * xW * xAtt;
+                axDepth[iVtx] = xDist2;
+                if (p_stLight->ucIsAlpha != 1) {
+                    p_xO[0] = p_stLight->stColor.xR * xW + p_xO[0];
+                    p_xO[1] = p_stLight->stColor.xG * xW + p_xO[1];
+                    p_xO[2] = p_stLight->stColor.xB * xW + p_xO[2];
+                    if (p_stLight->ucIsAlpha != 0) {
+                        continue;
+                    }
+                }
+                p_xO[3] = p_stLight->stColor.xA * xW + p_xO[3];
+            }
         }
-        if (!(0.0f < xW)) {
-            continue;
-        }
-
-        if (bGrid) {
-            xInv = GLI_PC_xFastRecip(xDx);
-            lCellX = (long)(p_stLight->stZBuffer.xCoefX * xDy * xInv);
-            lCellY = (long)(p_stLight->stZBuffer.xCoefY * xDz * xInv);
-            lHalf = lW >> 1;
-            if (!((-lHalf < lCellX) && (lCellX < lHalf))) {
+    } else {
+        for (iVtx = 0; iVtx < p_stVtxBlk->xNbPoints; iVtx++) {
+            p_xV = &p_xVtx[iVtx].xX;
+            p_xN = &p_xNrmBase[iVtx].xX;
+            p_xO = p_xOut + 4 * iVtx;
+            xDx = xVR - axDepth[iVtx];
+            axDepth[iVtx] = 0.0f;
+            if (!((xDx < p_stLight->xFar) && (0.0f < xDx))) {
                 continue;
             }
-            lHalf = lH >> 1;
-            if (!((-lHalf < lCellY) && (lCellY < lHalf))) {
+            xDy = xVQ - (p_xV[0] * axQ[0] + p_xV[1] * axQ[1] + p_xV[2] * axQ[2]);
+            if (!((xDy < p_stLight->xFar) && (-p_stLight->xFar < xDy))) {
                 continue;
             }
-            if (!(p_xCell[lCellY * lW + lCellX] <= xInv)) {
+            xDz = xVS - (p_xV[0] * axS[0] + p_xV[1] * axS[1] + p_xV[2] * axS[2]);
+            if (!((xDz < p_stLight->xFar) && (-p_stLight->xFar < xDz))) {
                 continue;
             }
-            xWgt = xW * (xW * xAtt);
-        } else {
-            xWgt = xW * xAtt;
-        }
-
-        axDepth[iVtx] = xDist2;
-        ucMode = p_stLight->ucIsAlpha;
-        if (ucMode != 1) {
-            p_xO[0] = p_stLight->stColor.xR * xWgt + p_xO[0];
-            p_xO[1] = p_stLight->stColor.xG * xWgt + p_xO[1];
-            p_xO[2] = p_stLight->stColor.xB * xWgt + p_xO[2];
-        }
-        if (ucMode == 0 || ucMode == 1) {
-            p_xO[3] = p_stLight->stColor.xA * xWgt + p_xO[3];
+            xSq = xDx * xDx;
+            if (xSq == 0.0f) {
+                continue;
+            }
+            xSum = xDz * xDz + xDy * xDy;
+            xRatio = GLI_PC_xFastRecip(xSq) * xSum;
+            if (!(xRatio < p_stLight->xBigTangent)) {
+                continue;
+            }
+            xDist2 = xSq + xSum;
+            if (!(xDist2 <= xFarSq)) {
+                continue;
+            }
+            if (xNearSq <= xDist2) {
+                xAtt = -((xDist2 - xFarSq) * xInvFarNear);
+            } else {
+                xAtt = 1.0f;
+            }
+            if (p_stLight->xLittleTangent < xRatio) {
+                xAtt = -((xRatio - p_stLight->xBigTangent) * xInvRange * xAtt);
+            }
+            if (p_stLight->bIsPainting == 0) {
+                if (xDist2 == 0.0f) {
+                    xW = 1.0f;
+                } else {
+                    xW = (p_xN[1] * axP[1] + p_xN[0] * axP[0] + p_xN[2] * axP[2] + 1.0f) * 0.5f;
+                }
+            } else if (xDist2 == 0.0f) {
+                xW = 1.0f;
+            } else {
+                xAbs = (xDist2 < 0.0f) ? -xDist2 : xDist2;
+                xW = MTH_fn_fSquareRootOpt(axP[0] * axP[0] + axP[1] * axP[1] + axP[2] * axP[2]) * xAbs;
+            }
+            if (0.0f < xW) {
+                xW = xW * xAtt;
+                axDepth[iVtx] = xDist2;
+                if (p_stLight->ucIsAlpha != 1) {
+                    p_xO[0] = p_stLight->stColor.xR * xW + p_xO[0];
+                    p_xO[1] = p_stLight->stColor.xG * xW + p_xO[1];
+                    p_xO[2] = p_stLight->stColor.xB * xW + p_xO[2];
+                    if (p_stLight->ucIsAlpha != 0) {
+                        continue;
+                    }
+                }
+                p_xO[3] = p_stLight->stColor.xA * xW + p_xO[3];
+            }
         }
     }
 }
