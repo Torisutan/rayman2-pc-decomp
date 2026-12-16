@@ -47,10 +47,6 @@ unsigned long GAM_g_ulSkipStackAlloc;
 
 #include "GEO/GeoMem.h"
 
-/* 0x0049F654 */
-static const char GAM_AS_szStackSizeErr[] =
-    "To Load Animation All stacks must be sized, correct Game.dsc for stack %d";
-
 #include "GAM/PlayAnim/Interpol/a3x_int.h"
 
 void fn_v_UnclearPreviousLoadedAnims( void )
@@ -94,7 +90,7 @@ void fn_v_InitInterpol(void)
     iRemaining = 12;
     do {
         if (*pulCount == 0) {
-            sprintf(szMsg, (char *)GAM_AS_szStackSizeErr, iStack);
+            sprintf(szMsg, "To Load Animation All stacks must be sized, correct Game.dsc for stack %d", iStack);
             Erm_M_UpdateLastError(Game, C_ucErmDefaultChannel, E_uwGameErrorWhileLoadingAnimation, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, szMsg);
         }
         iStack++;

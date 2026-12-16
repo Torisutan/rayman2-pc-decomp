@@ -7,11 +7,10 @@ enum	{ eQX, eQY, eQZ, eQW };
 
 #ifndef	A3X_INT_C
 
-extern	tdxQuater4		a4_xQuater1;
-/* 0x004FB660 */
-extern	short			GAM_PC_a_wSinTable[8192];
 /* 0x00418AB0 */
 extern	void	fn_v_InitSinTab( void );
+extern	signed short	ax_SinTab[];
+extern	tdxQuater4		a4_xQuater1;
 
 extern	unsigned short	fn_uw_IsDiagonale(		tdxMatrix33	_a3a3_xMtx );
 extern	unsigned short	fn_uw_IsOrthogonale(	tdxMatrix33 _a3a3_xMtx );

@@ -6,9 +6,6 @@
 #include <string.h>
 #include <stdio.h>
 
-/* 0x004A06C0 */
-static const char GLI_CD_szInsertMsg[] = "Please insert the CD";
-
 #include "ERM/CpaError.h"
 #include "GLI/Init_Gli.h"
 #include "GLI/misc_trivial.h"
@@ -102,8 +99,8 @@ void __cdecl GLI_fn_vOpenBigFileTextures(char *p_szArchivePath)
         GLI_g_hConcatTexturesFile = FIL_fn_vOpenConcatFile(p_szArchivePath);
         while (GLI_g_hConcatTexturesFile == NULL) {
             int iResult = Erm_fn_iMessageBox(
-                (char *)GLI_CD_szInsertMsg,
-                (char *)GLI_CD_szInsertMsg,
+                "Please insert the CD",
+                "Please insert the CD",
                 0x40035);
             if (iResult == 2) {
                 GLI_FatalExitOrSleep();

@@ -62,8 +62,6 @@ void GLI_vDraw2DSprite(struct GLD_tdstViewportAttributes_ *p_stVpt,
 extern unsigned char g_GLI_bForceAAAColor;
 extern unsigned char g_GLI_ForcedAAAColor[3];
 
-static const float GLI_gs_xOnePercent = 0.01f;   /* 0x0049c618 */
-
 void __cdecl GLI_vDraw2DSpriteWithPercent(
     GLD_tdstViewportAttributes *p_stViewport,
     MTH_tdxReal XMin, MTH_tdxReal YMin,
@@ -77,11 +75,11 @@ void __cdecl GLI_vDraw2DSpriteWithPercent(
     float fWidth, fHeight;
     float fXMinScaled, fXMaxScaled, fYMinScaled, fYMaxScaled;
     fWidth  = MTH_M_xLongToReal(ulRightInPix);
-    fXMinScaled = XMin * GLI_gs_xOnePercent * fWidth;
-    fXMaxScaled = XMax * GLI_gs_xOnePercent * fWidth;
+    fXMinScaled = XMin * 0.01f * fWidth;
+    fXMaxScaled = XMax * 0.01f * fWidth;
     fHeight = MTH_M_xLongToReal(ulBottomInPix);
-    fYMinScaled = YMin * GLI_gs_xOnePercent * fHeight;
-    fYMaxScaled = YMax * GLI_gs_xOnePercent * fHeight;
+    fYMinScaled = YMin * 0.01f * fHeight;
+    fYMaxScaled = YMax * 0.01f * fHeight;
 
     {
 
@@ -165,10 +163,6 @@ void GLI_vDisplayFrame(MTH3D_tdstVector *pPosition,
     GLI_vSetGlobalAlpha(xSavedAlpha);
 }
 #define GLI_SPRITE_MATERIAL_MASK   0xFFFFFBF7UL
-
-static const float GLI_gs_xSpriteNearClip = 0.0f;   /* 0x0049c614 */
-
-static const float GLI_gs_xSpriteFarClip  = 4.0f;   /* 0x0049c61c */
 
 unsigned char __cdecl GLI_vDrawWorldSprite(
     MTH3D_tdstVector           *pPosition,
@@ -254,8 +248,8 @@ unsigned char __cdecl GLI_vDrawWorldSprite(
         p_stGlobals = GLI_BIG_GLOBALS;
         p_stGlobals->xWaterPlaneDistance = 0;
 
-        if (aProjCenter[2] > GLI_gs_xSpriteNearClip &&
-            aProjCenter[2] <= GLI_gs_xSpriteFarClip)
+        if (aProjCenter[2] > 0.0f &&
+            aProjCenter[2] <= 4.0f)
         {
             p_stGlobals = GLI_BIG_GLOBALS;
             (*GLI_DRV_vSendSpriteToClip_)(
@@ -422,8 +416,6 @@ int GLI_vDrawWorldOrthoPlanarSprite(MTH3D_tdstVector *pPosition,
 #include "HIE/HieSpObj.h"
 
 /* 0x00429F70 */
-static const double GLI_PC_dInvPi = 0.3183098861837907;
-
 unsigned char __cdecl fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt)
 {
     struct GLD_tdstViewportAttributes_ *p_stVptAttr;
@@ -449,7 +441,7 @@ unsigned char __cdecl fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_st
         dfAlpha = 0.0f;
     } else {
         dfAlpha = (float)-(atan2(MTH3D_M_xGetYofVector(&a3_stVector[0]),
-                                 MTH3D_M_xGetXofVector(&a3_stVector[0])) * GLI_PC_dInvPi);
+                                 MTH3D_M_xGetXofVector(&a3_stVector[0])) * 0.3183098861837907);
     }
 
     aVert[0]  = (float)p_stVptAttr->dwClipLeftInPix;

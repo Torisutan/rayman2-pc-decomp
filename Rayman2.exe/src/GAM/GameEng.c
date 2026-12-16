@@ -56,7 +56,7 @@ void fn_vDesinitInactivePerso();
 #define GAM_g_hGLDFixViewport       (g_stEngineStructure.hGLDFixViewport)        /* 0x5004D0 */
 #define GAM_g_hDrawSemaphore        (g_stEngineStructure.hDrawSem)               /* 0x5004CC */
 /* 0x0049F81C */
-static const unsigned char gc_EraseBackground = 1;
+char gc_EraseBackground=1;
 #define GAM_g_ucMirrorDisplayMode   GAM_g_bInGameMenu   /* 0x004B9BC8 */
 
 __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void *hHandle, unsigned long dwMilliseconds);

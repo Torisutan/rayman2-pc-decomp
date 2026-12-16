@@ -107,16 +107,6 @@ static long GLI_PC_gs_lDeferredModeSentinel = -1;
 
 #  define GLI_PC_UBIINI_NAME  "\\Ubi.ini"
 
-static const char GLI_PC_C_szDllFmt[]         = "dll/%s%s.dll";
-static const char GLI_PC_C_szDllSuffix[]      = "vf";
-static const char GLI_PC_C_szErrTitle[]       = "%s setup error";
-static const char GLI_PC_C_szErrBodyProblem[] =
-    "Display initialisation error : problem during resolutions enumeration."
-    "\n\nDriver : %s\nDevice : %s\n\nPlease run install.";
-static const char GLI_PC_C_szErrBodyCould[]   =
-    "Display initialisation error : could not find any resolution."
-    "\n\nDriver : %s\nDevice : %s\n\nPlease run install.";
-
 #include "ERM/CpaError.h"
 
 #include "GLI/Init_Gli.h"
@@ -349,9 +339,9 @@ long __cdecl GLI_fnl_InitDll(void)
 void __cdecl GLI_fnv_SetDllFileName(const char *szBaseName)
 {
     sprintf((char *)GLI_PC_g_szDllFileName,
-            GLI_PC_C_szDllFmt,
+            "dll/%s%s.dll",
             szBaseName,
-            GLI_PC_C_szDllSuffix);
+            "vf");
 }
 
 /* 0x00421e80 */
@@ -656,9 +646,10 @@ long __cdecl GLI_PC_bInitDisplayModes(void)
     if (!(*GLI_DRV_fnl_EnumModes)(
             (char *)GLI_PC_g_szEnumModesDriver, (char *)GLI_PC_g_szEnumModesDevice)) {
 
-        sprintf(acTitle, GLI_PC_C_szErrTitle,
+        sprintf(acTitle, "%s setup error",
                 (const char *)GLI_PC_g_szConfiguredDllName);
-        sprintf(acBody, GLI_PC_C_szErrBodyProblem,
+        sprintf(acBody, "Display initialisation error : problem during resolutions enumeration."
+                        "\n\nDriver : %s\nDevice : %s\n\nPlease run install.",
                 (const char *)GLI_PC_g_szEnumModesDriver, (const char *)GLI_PC_g_szEnumModesDevice);
         Erm_fn_iMessageBox(acBody, acTitle, 0x40010);
         return 0;
@@ -666,9 +657,10 @@ long __cdecl GLI_PC_bInitDisplayModes(void)
 
     if (GLI_PC_g_ulNbDisplayModes == 0) {   /* 0x004A7238 */
 
-        sprintf(acTitle, GLI_PC_C_szErrTitle,
+        sprintf(acTitle, "%s setup error",
                 (const char *)GLI_PC_g_szConfiguredDllName);
-        sprintf(acBody, GLI_PC_C_szErrBodyCould,
+        sprintf(acBody, "Display initialisation error : could not find any resolution."
+                        "\n\nDriver : %s\nDevice : %s\n\nPlease run install.",
                 (const char *)GLI_PC_g_szEnumModesDriver, (const char *)GLI_PC_g_szEnumModesDevice);
         Erm_fn_iMessageBox(acBody, acTitle, 0x40010);
         return 0;

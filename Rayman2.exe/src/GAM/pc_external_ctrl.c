@@ -30,8 +30,6 @@
 #include "GAM/GAM_userdir.h"
 #endif
 
-static const char GAM_INIT_szRbMode[]      = "rb";
-
 #include "MMG/CpaMmg.h"
 #include "GMT/GMT_types.h"
 
@@ -54,9 +52,6 @@ unsigned char GAM_PC_g_ucLevelMemInitPasses = 2;
 
 #include "GLI/Memory.h"
 #include "FON/FonPub.h"
-
-/* 0x0044f530 */
-static const char GAM_PC_szPleaseInsertCD[] = "Please insert the CD";
 
 #include "GLI/Init_Gli.h"
 
@@ -188,8 +183,8 @@ void __cdecl SNA_fn_vOpenDscFile(int lMode, const char *szOpenMode)
         sprintf(szPath, "%c\\\\%s", g_cCDROM, szOrig);   /* 0x004A06D8 */
         while (SNA_fn_bFOpen(szPath, cMode, 2, &GAM_PC_g_stExternalCtrlFile) == 0)
         {
-            if (Erm_fn_iMessageBox((char *)GAM_PC_szPleaseInsertCD,
-                                   (char *)GAM_PC_szPleaseInsertCD, MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL) == 2)
+            if (Erm_fn_iMessageBox("Please insert the CD",
+                                   "Please insert the CD", MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL) == 2)
             {
                 GLI_FatalExitOrSleep();
             }
@@ -202,7 +197,7 @@ void __cdecl SNA_fn_vOpenDscFile(int lMode, const char *szOpenMode)
 void GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg)
 {
     /* 0x0044f530 */
-    SNA_fn_vOpenDscFile((int)ulArg, GAM_INIT_szRbMode);
+    SNA_fn_vOpenDscFile((int)ulArg, "rb");
     GAM_PC_g_stExternalCtrlFile.ulValid =
         (unsigned long)SNA_PC_M_bReadFile(GAM_PC_g_stExternalCtrlFile.hFile,
                                           &GAM_PC_g_stExternalCtrlFile.uKey.ulState,

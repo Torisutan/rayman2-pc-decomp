@@ -4,42 +4,22 @@
 #include "GAM/PlayAnim/Interpol/a3x_int.h"
 
 #include <math.h>
-#include <stdint.h>
 
-short GAM_PC_a_wSinTable[8192];   /* 0x004FB660 */
-
-/* 0x0049C3B8 */
-static const unsigned long GAM_PC_C_xTwoPiBits  = 0x40C90FDBu;
-static const unsigned long GAM_PC_C_xInvStepBits = 0x39000000u;
-#define GAM_PC_C_xTwoPi    (*(const float *)&GAM_PC_C_xTwoPiBits)
-#define GAM_PC_C_xInvStep  (*(const float *)&GAM_PC_C_xInvStepBits)
-
-static const double GAM_PC_C_xNegHalf = -0.5;
+/* 0x004FB660 */
+signed short	ax_SinTab[lNbSin];
 
 #include "MTH/MTH3D.h"
 
 static tdxMatrix33 MTH_PC_afMatrixTmp;   /* 0x004A70B0 */
 
 /* 0x00418AB0 */
-void __cdecl fn_v_InitSinTab(void)
-{
-    long   lIndex;
-    short *pwCur;
+void	fn_v_InitSinTab( void )
+{	register signed long	slCnt1;
 
-    lIndex = 0;
-    pwCur  = GAM_PC_a_wSinTable;
-    do {
-        *pwCur = (short)(long)(sin((double)((float)lIndex * GAM_PC_C_xTwoPi) * GAM_PC_C_xInvStep) * 32767.0 - GAM_PC_C_xNegHalf);
-        pwCur++;
-        lIndex++;
-    } while ((intptr_t)pwCur < (intptr_t)&GAM_PC_a_wSinTable[4096]);
-    lIndex = 4096;
-    pwCur  = &GAM_PC_a_wSinTable[4096];
-    do {
-        *pwCur = (short)(long)(sin((double)((float)lIndex * GAM_PC_C_xTwoPi) * GAM_PC_C_xInvStep) * 32767.0 - 0.5);
-        pwCur++;
-        lIndex++;
-    } while ((intptr_t)pwCur < (intptr_t)&GAM_PC_a_wSinTable[8192]);
+	for	( slCnt1=0 ; slCnt1<lNbSinDiv2 ; slCnt1++ )
+		ax_SinTab[slCnt1]=	(short) ((32767.0 * sin((xTwoPi * slCnt1) / lNbSin )) + 0.5);
+	for	( slCnt1=lNbSinDiv2 ; slCnt1<lNbSin ; slCnt1++ )
+		ax_SinTab[slCnt1]=	(short) ((32767.0 * sin((xTwoPi * slCnt1) / lNbSin )) - 0.5);
 }
 
 void __cdecl fn_v_ExpandQuat(tdxQuater4 _a4_xQuatD, tdxSShortQuater4 _a4_xQuatS)
@@ -216,7 +196,7 @@ void	fn_v_InterpolQuatWithOmega(	tdxQuater4				_a4_xQuatD,
 
 	fn_v_CopyQuat( a4_xQuatTmp, _a4_xQuatS2 );
 
-	swCosOmega=	GAM_PC_a_wSinTable[ (_swOmega + lNbSinDiv4) & lMaskNbSin ];
+	swCosOmega=	ax_SinTab[ (_swOmega + lNbSinDiv4) & lMaskNbSin ];
 
 	if	( swCosOmega < 0 )
 	{	swCosOmega=	-swCosOmega;
@@ -228,12 +208,12 @@ void	fn_v_InterpolQuatWithOmega(	tdxQuater4				_a4_xQuatD,
 	}
 
 	if	( swCosOmega > -lOneSubEps )
-	{	swCosOmega=	GAM_PC_a_wSinTable[ _swOmega & lMaskNbSin ];
+	{	swCosOmega=	ax_SinTab[ _swOmega & lMaskNbSin ];
 		if	( swCosOmega != 0 )
 		{	xSinOmega=	xOne / swCosOmega;
 			swTbyOmega=	(signed short) (_xT * _swOmega);
-			xCoef1=		GAM_PC_a_wSinTable[ (_swOmega - swTbyOmega) & lMaskNbSin ] * xSinOmega;
-			xCoef2=		GAM_PC_a_wSinTable[ swTbyOmega & lMaskNbSin ] * xSinOmega;
+			xCoef1=		ax_SinTab[ (_swOmega - swTbyOmega) & lMaskNbSin ] * xSinOmega;
+			xCoef2=		ax_SinTab[ swTbyOmega & lMaskNbSin ] * xSinOmega;
 		}
 		else
 		{	xCoef1=		xOne - _xT;
@@ -246,8 +226,8 @@ void	fn_v_InterpolQuatWithOmega(	tdxQuater4				_a4_xQuatD,
 	}
 	else
 	{	swTbyOmega=	(signed short) (_xT * lNbSinDiv4);
-		xCoef1=		GAM_PC_a_wSinTable[ (lNbSinDiv4 - swTbyOmega) & lMaskNbSin ];
-		xCoef2=		GAM_PC_a_wSinTable[ swTbyOmega & lMaskNbSin ];
+		xCoef1=		ax_SinTab[ (lNbSinDiv4 - swTbyOmega) & lMaskNbSin ];
+		xCoef2=		ax_SinTab[ swTbyOmega & lMaskNbSin ];
 		_a4_xQuatD[eQX]= xCoef1 * _a4_xQuatS1[eQX] - xCoef2 * a4_xQuatTmp[eQY];
 		_a4_xQuatD[eQY]= xCoef1 * _a4_xQuatS1[eQY] + xCoef2 * a4_xQuatTmp[eQX];
 		_a4_xQuatD[eQZ]= xCoef1 * _a4_xQuatS1[eQZ] - xCoef2 * a4_xQuatTmp[eQW];

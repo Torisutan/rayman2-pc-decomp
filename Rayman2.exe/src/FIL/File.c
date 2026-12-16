@@ -57,7 +57,6 @@ static const char FIL_PC_C_szAviFourCc[]  = "AVI ";   /* 0x004A6914 */
 static const char FIL_PC_C_szRiffFourCc[] = "RIFF";   /* 0x004A691C */
 
 static const char FIL_PC_C_szCntExt[] = ".CNT";   /* 0x004A6924 */
-static const char FIL_PC_C_szModeRb[] = "rb";     /* 0x0049F75C */
 
 #include "FIL/FIL_Pub.h"
 
@@ -219,7 +218,7 @@ unsigned char __cdecl FIL_fn_bIsFileExist(char *_szFileName)
     unsigned char bExists;
 
     bExists = 0;
-    p_stFile = fopen(_szFileName, FIL_PC_C_szModeRb);
+    p_stFile = fopen(_szFileName, "rb");
     if (p_stFile != NULL) {
         fclose(p_stFile);
         bExists = 1;
@@ -564,7 +563,7 @@ FILE * __cdecl fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lO
     _strupr(szSection);
     _strupr(szExtension);
 
-    pFile = s_fopen(szFilePath, FIL_PC_C_szModeRb);
+    pFile = s_fopen(szFilePath, "rb");
     if (pFile != NULL) {
         lOffset = fn_lCheckForFileinAVI(pFile, szSection, szExtension);
         *p_lOffset = lOffset;

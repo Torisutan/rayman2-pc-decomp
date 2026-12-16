@@ -24,8 +24,6 @@
 #include "GLI/Cache.h"
 #include "ERM/CpaError.h"
 
-static const char GLI_CD_szInsertMsg[] = "Please insert the CD";
-
 #include "GLI/GLI_BigGlobals.h"
 
 #pragma intrinsic(memcpy)
@@ -57,7 +55,7 @@ void __cdecl GLI_PC_fn_vLoadTexGlobalsTail(void)
         pFile = fopen(GLI_PC_g_aszTexArchiveFileName, "rb");
         while (pFile == NULL)
         {
-            iDialog = Erm_fn_iMessageBox((char *)GLI_CD_szInsertMsg, (char *)GLI_CD_szInsertMsg, 0x40035);
+            iDialog = Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", 0x40035);
             if (iDialog == 2)
             {
                 GLI_FatalExitOrSleep();
@@ -108,7 +106,7 @@ void __cdecl GLI_PC_fn_vLoadTexGlobalsFull(void)
         pFile = fopen(GLI_PC_g_aszTexArchiveFileName, "rb");
         while (pFile == NULL)
         {
-            iDialog = Erm_fn_iMessageBox((char *)GLI_CD_szInsertMsg, (char *)GLI_CD_szInsertMsg, 0x40035);
+            iDialog = Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", 0x40035);
             if (iDialog == 2)
             {
                 GLI_FatalExitOrSleep();

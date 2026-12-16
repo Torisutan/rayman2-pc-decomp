@@ -109,8 +109,6 @@
 #include "GAM/ChanList.h"
 
 #define AI_C_EM_ModeStoppingProgram  2
-#define AI_xDegToRad            (*(const float *)&AI_xDegToRad_bits)
-#define AI_x0_001               (*(const float *)&AI_x0_001_bits)
 
 #include "AI/ActConst.h"
 #define AI_C_VALID_GET  1
@@ -124,10 +122,6 @@
 
 #define AI_M_g_h_StdCamCaracter    (g_stEngineStructure.h_StdCamCaracter)
 
-#define AI_3D_xDegToRad  AI_xDegToRad   /* 0x0049CBF0 */
-#define AI_3D_xEpsilon   AI_x0_001      /* 0x0049CBF4 */
-#define AI_3D_xOne       (*(const float *)&AI_3D_xOne_bits)
-
 #define AI_3D_M_pGlobalMatrix(so)  HIE_fn_hGetSuperObjectGlobalMatrix((so))
 #define AI_3D_M_pEngineObj(so)     HIE_fn_hGetSuperObjectObject((so))
 #define AI_3D_M_hDynam(so)         (((struct tdstEngineObject_ *)AI_3D_M_pEngineObj(so))->h_Dynam)
@@ -139,14 +133,10 @@
 #include "GAM/Basic.h"
 
 #define AI_SPO_g_p_stMainActor                 GAM_PC_g_hMainCharacterSO
-#define AI_SPO_x0_001  (*(const float *)&AI_SPO_x0_001_bits)
-#define AI_SPO_x0_01   (*(const float *)&AI_SPO_x0_01_bits)
-#define AI_SPO_x0_001565                       (*(const float *)&AI_SPO_x0_001565_bits)
 #include "GAM/Actions/SectInfo.h"
 #include "GLD/GLD_Pub.h"
 
 #include "GEO/Element.h"
-#define AI_ZDX_xDegToRad   AI_xDegToRad   /* 0x0049CBF0 */
 
 #include "AI/AI_Struc.h"
 #include "AI/List.h"
@@ -191,9 +181,6 @@ extern void (__cdecl *AI_PC_g_a2_pfnPadCheat[2])(void);
 
 #include "GAM/GAM_pc.h"
 #include "GLI/Memory.h"
-
-#define AI_C_xDegToRad   AI_xDegToRad   /* 0x0049CBF0 */
-#define AI_C_xMilli      AI_x0_001      /* 0x0049CBF4 */
 
 #include "GAM/STRUCTUR/Engmode.h"
 

@@ -154,11 +154,6 @@ static __inline void fn_v3dDataSetDrawMask(MS_tdxHandleTo3dData _h3dData,long _l
 
 extern void fn_vAskToDisplayVignette(char *szName);
 
-static const unsigned long AI_xDegToRad_bits = 0x3C8EFA35u;
-static const unsigned long AI_x0_001_bits    = 0x3A83126Fu;
-#define AI_xDegToRad            (*(const float *)&AI_xDegToRad_bits)
-#define AI_x0_001               (*(const float *)&AI_x0_001_bits)
-
 #include "AI/ActConst.h"
 #define AI_C_VALID_GET  1
 #include "AI/DsgMem.h"
@@ -170,11 +165,6 @@ static const unsigned long AI_x0_001_bits    = 0x3A83126Fu;
 #include "GAM/GamOpt.h"
 
 #define AI_M_g_h_StdCamCaracter    (g_stEngineStructure.h_StdCamCaracter)
-
-#define AI_3D_xDegToRad  AI_xDegToRad   /* 0x0049CBF0 */
-#define AI_3D_xEpsilon   AI_x0_001      /* 0x0049CBF4 */
-static const unsigned long AI_3D_xOne_bits       = 0x3F800000u;
-#define AI_3D_xOne       (*(const float *)&AI_3D_xOne_bits)
 
 #define AI_3D_M_pGlobalMatrix(so)  HIE_fn_hGetSuperObjectGlobalMatrix((so))
 #define AI_3D_M_pEngineObj(so)     HIE_fn_hGetSuperObjectObject((so))
@@ -195,18 +185,10 @@ static long AI_PC_s_lCheat2Enable;   /* 0x004A7088 */
 #include "GAM/Basic.h"
 
 #define AI_SPO_g_p_stMainActor                 GAM_PC_g_hMainCharacterSO
-static const unsigned long AI_SPO_x0_001_bits = 0x3A83126Fu;
-static const unsigned long AI_SPO_x0_01_bits  = 0x3C23D70Au;
-#define AI_SPO_x0_001  (*(const float *)&AI_SPO_x0_001_bits)
-#define AI_SPO_x0_01   (*(const float *)&AI_SPO_x0_01_bits)
-/* 0x0049CC58 */
-static const unsigned long AI_SPO_x0_001565_bits = 0x3ACCCCCDu;
-#define AI_SPO_x0_001565                       (*(const float *)&AI_SPO_x0_001565_bits)
 #include "GAM/Actions/SectInfo.h"
 #include "GLD/GLD_Pub.h"
 
 #include "GEO/Element.h"
-#define AI_ZDX_xDegToRad   AI_xDegToRad   /* 0x0049CBF0 */
 
 #include "AI/AI_Struc.h"
 #include "AI/List.h"
@@ -262,9 +244,6 @@ char	TEXT_gc_ViewportFixed = 1;
 
 #include "GAM/GAM_pc.h"
 #include "GLI/Memory.h"
-
-#define AI_C_xDegToRad   AI_xDegToRad   /* 0x0049CBF0 */
-#define AI_C_xMilli      AI_x0_001      /* 0x0049CBF4 */
 
 /* 0x004675A0 */
 tdstNodeInterpret *__cdecl fn_p_stMiscUltraProcedure(
@@ -2853,12 +2832,13 @@ tdstNodeInterpret *__cdecl fn_p_st3DProc(
 					MTH3D_M_vNormalizeVector(&stJ, &stPositionToReach);
 				}
 
-				if (MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetXofVector(&stJ), AI_3D_xEpsilon) &&
-					MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetYofVector(&stJ), AI_3D_xEpsilon))
+				/* 0x0049CBF4 */
+				if (MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetXofVector(&stJ), MTH_M_xConstFloatToReal(0.001f)) &&
+					MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetYofVector(&stJ), MTH_M_xConstFloatToReal(0.001f)))
 				{
 
-					if (MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetXofVector(&stTempVector), AI_3D_xEpsilon) &&
-						MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetYofVector(&stTempVector), AI_3D_xEpsilon))
+					if (MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetXofVector(&stTempVector), MTH_M_xConstFloatToReal(0.001f)) &&
+						MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetYofVector(&stTempVector), MTH_M_xConstFloatToReal(0.001f)))
 
 						stTempVector = stK;
 
@@ -4687,7 +4667,7 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
     M_EvalNextParameter(&stParam);
     xCenterValue = M_ReturnParam_xValue(&stParam);
     M_EvalNextParameter(&stParam);
-    xMinimumAngle = M_ReturnParam_xValue(&stParam) * AI_3D_xDegToRad;
+    xMinimumAngle = MTH_M_xDegToRad(M_ReturnParam_xValue(&stParam));
     M_EvalNextParameter(&stParam);
     xRotationSpeed = M_ReturnParam_xValue(&stParam);
     M_EvalNextParameter(&stParam);
@@ -6226,16 +6206,16 @@ tdstNodeInterpret *__cdecl fn_p_stSPOSuperimpoed(
 			M_EvalNextParameter(&stParam);
 			lZ = M_GetSetParam_lValue(&stParam);
 
-			xX = MTH_M_xMul( MTH_M_xLongToReal(lX), AI_SPO_x0_001 ) ;
-			xY = MTH_M_xMul( MTH_M_xLongToReal(lY), AI_SPO_x0_001 ) ;
-			xZ = MTH_M_xMul( MTH_M_xLongToReal(lZ), AI_SPO_x0_001 ) ;
+			xX = MTH_M_xMul( MTH_M_xLongToReal(lX), MTH_M_xConstFloatToReal(0.001f) ) ;
+			xY = MTH_M_xMul( MTH_M_xLongToReal(lY), MTH_M_xConstFloatToReal(0.001f) ) ;
+			xZ = MTH_M_xMul( MTH_M_xLongToReal(lZ), MTH_M_xConstFloatToReal(0.001f) ) ;
 
 			GLI_vGet3DVertexFromScreenPos(&g_stEngineStructure.stFixViewportAttr, &stVertex, xX, xY, xZ);
 			POS_fn_vSetTranslationVector(hPersoGlobalMatrix,&stVertex);
 
 			hPersoGlobalMatrix->ulType = 4;
 			hPersoGlobalMatrix->stTransformMatrixPriv.stCol_2.xZ = hPersoGlobalMatrix->stTransformMatrixPriv.stCol_0.xX =
-				MTH_M_xMul(MTH_M_xLongToReal(g_stEngineStructure.stFixViewportAttr.dwWidth), AI_SPO_x0_001565);
+				MTH_M_xMul(MTH_M_xLongToReal(g_stEngineStructure.stFixViewportAttr.dwWidth), MTH_M_xConstFloatToReal(1.0f/640.0f));
 
 			if ( h_Dynam )
 			{
@@ -6460,7 +6440,7 @@ tdstNodeInterpret *__cdecl fn_p_stTurnToPosition(
     xAngle = MTH_M_xACos(xAngle);
 
     if (eProcId == eProc_TurnToPositionSpeed)
-        xMaxAngle = MTH_M_xMul(xMaxAngle, MTH_M_xMul(MTH_M_xLongToReal(g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime), AI_C_xMilli));
+        xMaxAngle = MTH_M_xMul(xMaxAngle, MTH_M_xMul(MTH_M_xLongToReal(g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime), MTH_M_xConstFloatToReal(0.001f)));
 
     xAngle = MTH_M_xMin(xAngle, xMaxAngle);
 
@@ -6525,10 +6505,10 @@ tdstNodeInterpret *__cdecl fn_p_stFixePositionFade(
     lZ = M_GetSetParam_lValue(&stParam);
 
     GLI_vGet3DVertexFromScreenPos(&g_stEngineStructure.stFixViewportAttr, &stVertex,
-        (float)lX * AI_SPO_x0_01, (float)lY * AI_SPO_x0_01, (float)lZ * AI_SPO_x0_001);
+        (float)lX * 0.01f, (float)lY * 0.01f, (float)lZ * 0.001f);
     POS_fn_vSetTranslationVector(p_stLocal, &stVertex);
     p_stLocal->ulType = 4;
-    fScale = (float)g_stEngineStructure.stFixViewportAttr.dwWidth * AI_SPO_x0_001565;
+    fScale = (float)g_stEngineStructure.stFixViewportAttr.dwWidth * (1.0f/640.0f);
     p_stLocal->stTransformMatrixPriv.stCol_0.xX = fScale;
     p_stLocal->stTransformMatrixPriv.stCol_2.xZ = fScale;
     return(p_stTree);

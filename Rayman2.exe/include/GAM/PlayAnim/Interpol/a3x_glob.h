@@ -7,6 +7,8 @@
 
 #define xOne		MTH_C_ONE
 
+#define	xTwoPi		((SEB_xReal) 6.28318530718)
+
 #define	xExpandValue	((SEB_xReal)3.05185094759971922971282082583e-5)
 
 #define	lOneSubEps	32766

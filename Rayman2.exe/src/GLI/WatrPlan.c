@@ -4,9 +4,8 @@
 
 #include <math.h>
 
-static float               GLI_PC_s_xCosPhaseCoef;
-static const unsigned long GLI_PC_ulCosPhaseTimeScaleBits = 0x3C51B717u;
-#define GLI_M_xCosPhaseTimeScale  (*(const float *)&GLI_PC_ulCosPhaseTimeScaleBits)
+/* 0x0050403C */
+MTH_tdxReal gs_xFactor;
 
 float                GLI_PC_g_xFloatToIntMagic;          /* 0x004A7244 */
 static unsigned char GLI_PC_s_bCosTableNotInit = 1;      /* 0x004A06FC */
@@ -45,8 +44,6 @@ void __cdecl GLI_vWaterplaneDisable2DSinus(void)
     GLI_M_WaterDepthColorFlags |= GLI_C_lWaterPlaneNoSinusMoves;
 }
 
-static const float GLI_PC_xNegOneConst = -1.0f;
-
 void __cdecl GLI_vFogWaterPlaneEffect(GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals,
                                                     long   lFirstVertex,
                                                     long   lNbVertices)
@@ -58,7 +55,7 @@ void __cdecl GLI_vFogWaterPlaneEffect(GLI_tdstInternalGlobalValuesFor3dEngine *p
     GEO_tdstColor *p_stLastColor;
 
     if (((GLI_M_WaterDepthColorFlags & 1UL) != 0) && ((GLI_M_WaterDepthColorFlags & GLI_C_lWaterPlaneNoFog) == 0)) {
-        fVar1 = GLI_PC_xNegOneConst / GLI_PC_g_xWaterDepthColorRange;
+        fVar1 = -1.0f / GLI_PC_g_xWaterDepthColorRange;
         p_stColor = p_stGlobals->GLI_aDEF_stColorsRLID + lFirstVertex;
         p_stLastColor = p_stColor + lNbVertices;
         p_xDepth = p_stGlobals->GLI_aDEF_xWaterPlaneDepth + lFirstVertex;
@@ -177,7 +174,7 @@ void __cdecl GLI_vUpdateEffectData(unsigned long ulDeltaTime)
 
     MTH_tdxReal xFactor;
 
-    GLI_PC_s_xCosPhaseCoef = xFactor = (float)ulDeltaTime * GLI_M_xCosPhaseTimeScale;
+    gs_xFactor = xFactor = MTH_M_xMul( (float)ulDeltaTime, 0.0128f );
     GLI_M_a3_xSinEffectBase[0] += GLI_M_a3_lSinEffectFreq[0] * xFactor;
     GLI_M_a3_xSinEffectBase[1] += GLI_M_a3_lSinEffectFreq[1] * xFactor;
     GLI_M_a3_xSinEffectBase[2] += GLI_M_a3_lSinEffectFreq[2] * xFactor;

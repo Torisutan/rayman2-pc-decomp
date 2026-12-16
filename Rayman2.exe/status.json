@@ -4890,7 +4890,7 @@
 "name": "fn_v_MatrixByVector",
 "src": "src/GAM/PlayAnim/a3x_int.c",
 "len": 107,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00418C40",
@@ -6737,7 +6737,7 @@
 "addr": "0x004241C0",
 "name": "GLI_fn_vComputeColorsForMenuBackground",
 "src": "src/GLI/pc_magic_mirror.c",
-"len": 630,
+"len": 636,
 "verdict": "MISMATCH"
 },
 {
@@ -17062,7 +17062,7 @@
 "addr": "0x0046E450",
 "name": "fn_p_stReadAnalogJoystickMario",
 "src": "src/AI/Procedur.c",
-"len": 5084,
+"len": 5080,
 "verdict": "MISMATCH"
 },
 {

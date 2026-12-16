@@ -30,10 +30,6 @@
 #define GLI_PC_p_hCdFallbackFile (&GLI_PC_g_hCdFallbackFile)
 #include "GLI/Init_Gli.h"
 
-static const char GLI_CD_szInsertMsg[] = "Please insert the CD";
-
-static const char GLI_CD_szPathFmt[]   = "%c\\\\%s";
-
 #include "GLI/CdFileLoader.h"
 
 void __cdecl GLI_PC_fn_vResetAndLoadProgressUiImage(struct GLI_PC_stProgressUi *p_stUiObject, char *p_szName, int iFmt);
@@ -81,7 +77,7 @@ void __cdecl GLI_PC_fn_vOpenFileWithCdFallback(char *path)
     if (pHandle == NULL) {
         strcpy(szSaved, path);
         sprintf(path,
-                GLI_CD_szPathFmt,
+                "%c\\\\%s",
                 (int)g_cCDROM,
                 szSaved);
         pHandle = FIL_fn_vOpenConcatFile(path);
@@ -89,8 +85,8 @@ void __cdecl GLI_PC_fn_vOpenFileWithCdFallback(char *path)
 
         while (pHandle == NULL) {
             int iRc = Erm_fn_iMessageBox(
-                (char *)GLI_CD_szInsertMsg,
-                (char *)GLI_CD_szInsertMsg,
+                "Please insert the CD",
+                "Please insert the CD",
                 0x40035u);
             if (iRc == 2) {
                 GLI_FatalExitOrSleep();

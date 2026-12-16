@@ -23,15 +23,6 @@ static unsigned long       SND_pc_g_ulThreadInitDone;     /* 0x004B85B8 */
 static SND_pc_tdhEvent     SND_pc_g_hErrDispBusyEvent;    /* 0x004B85BC */
 static SND_pc_tdstMouchard SND_pc_g_stErrDispMouchard;    /* 0x004B85C0 */
 
-static const char SND_C_szLastCallFmt[] =
-    "Last call by thread %x (line %d of %s)";
-static const char SND_C_szDeadLockMsg[] =
-    "DeadLock occured when waiting for Sound Mutex !\n"
-    "Program will continue although";
-static const char SND_C_szSndThrdSrcFile[] =
-    "..\\..\\..\\src\\Win95\\sndthrd.c";
-static const char SND_C_szEmptyThrd[] = "";
-
 typedef const char * (*tdpfnResNameCallback)(unsigned long);
 
 #include "SND/sndtheme.h"
@@ -87,7 +78,7 @@ void __stdcall SND_fn_vEnterCriticalSectionThreadSnd_(void)
     char szBuffer[256];
 
     if (SND_pc_g_ulThreadInitDone == 0) {
-        SND_fn_vDisplayError(E_uwSndInitNotDoneError, (char *)SND_C_szEmptyThrd);
+        SND_fn_vDisplayError(E_uwSndInitNotDoneError, "");
     }
     if (SND_pc_g_hSoundMutex != NULL) {
         unsigned long ulResult;
@@ -98,7 +89,7 @@ void __stdcall SND_fn_vEnterCriticalSectionThreadSnd_(void)
             SND_pc_g_ulMutexLocked = 1;
         } else {
             SND_pc_M_ulGetLastError();
-            sprintf(szBuffer, SND_C_szLastCallFmt,
+            sprintf(szBuffer, "Last call by thread %x (line %d of %s)",
                     (unsigned int)SND_pc_g_stMutexMouchard.ulThreadId,
                     (int)SND_pc_g_stMutexMouchard.lLine,
                     SND_pc_g_stMutexMouchard.szFile);
@@ -114,12 +105,12 @@ int __stdcall SND_fn_bTryToEnterCriticalSectionThreadSnd(void)
     char szBuffer[256];
 
     if (SND_pc_g_ulThreadInitDone == 0) {
-        SND_fn_vDisplayError(E_uwSndInitNotDoneError, (char *)SND_C_szEmptyThrd);
+        SND_fn_vDisplayError(E_uwSndInitNotDoneError, "");
     }
     if (SND_pc_g_hSoundMutex != NULL) {
         unsigned long ulResult;
 
-        sprintf(szBuffer, SND_C_szLastCallFmt,
+        sprintf(szBuffer, "Last call by thread %x (line %d of %s)",
                 (unsigned int)SND_pc_g_stMutexMouchard.ulThreadId,
                 (int)SND_pc_g_stMutexMouchard.lLine,
                 SND_pc_g_stMutexMouchard.szFile);
@@ -130,7 +121,8 @@ int __stdcall SND_fn_bTryToEnterCriticalSectionThreadSnd(void)
             return 1;
         }
         SND_pc_M_ulGetLastError();
-        SND_fn_vDisplayError(E_uwSndSystemError, (char *)SND_C_szDeadLockMsg);
+        SND_fn_vDisplayError(E_uwSndSystemError, "DeadLock occured when waiting for Sound Mutex !\n"
+                                                 "Program will continue although");
         return 0;
     }
     SND_fn_vDisplayError(E_uwSndThreadMultiThreadDetectedError, szBuffer);
@@ -154,7 +146,7 @@ void __stdcall SND_fn_vWaitForValueThreadSnd(unsigned long *p_ulValue,
     }
     if (*p_ulValue != ulExpected) {
         SND_fn_vDisplayError(E_uwSndThreadDeadLockError,
-                             (char *)SND_C_szEmptyThrd);
+                             "");
     }
 }
 
@@ -179,7 +171,7 @@ void __stdcall SND_fn_vEnterCriticalSectionForErrorDisplay(void)
 {
     SND_pc_M_vEnterCriticalSection(&SND_pc_g_stErrDispCs);
     SND_pc_M_bSetEvent(SND_pc_g_hErrDispBusyEvent);
-    SND_pc_fn_vMouchardErrorDisplay((char *)SND_C_szSndThrdSrcFile, 0x13A);
+    SND_pc_fn_vMouchardErrorDisplay("..\\..\\..\\src\\Win95\\sndthrd.c", 0x13A);
 }
 
 void __stdcall SND_fn_vQuitCriticalSectionForErrorDisplay(void)
@@ -194,10 +186,10 @@ int __stdcall SND_fn_bEnterCriticalSectionForDriverThreadSnd(void)
     char   szBuffer[256];
 
     if (SND_pc_g_ulThreadInitDone == 0) {
-        SND_fn_vDisplayError(E_uwSndInitNotDoneError, (char *)SND_C_szEmptyThrd);
+        SND_fn_vDisplayError(E_uwSndInitNotDoneError, "");
     }
     if (SND_pc_g_hSoundMutex != NULL && SND_pc_g_hErrDispBusyEvent != NULL) {
-        sprintf(szBuffer, SND_C_szLastCallFmt,
+        sprintf(szBuffer, "Last call by thread %x (line %d of %s)",
                 (unsigned int)SND_pc_g_stMutexMouchard.ulThreadId,
                 (int)SND_pc_g_stMutexMouchard.lLine,
                 SND_pc_g_stMutexMouchard.szFile);

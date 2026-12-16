@@ -10,12 +10,6 @@
 /* 0x004A0730 */
 static float GLI_PC_g_afColourGridParams[11];
 static float GLI_PC_g_afColourGridAngle[5];
-/* 0x0049C52C */
-static const float GLI_PC_g_afColourGridConst[15] =
-{
-    8.0f, -14.0f, -6.0f, -1.0471976f, -1.5707964f, -2.0943952f, 10.0f, -12.0f,
-    -0.9424778f, -0.012271847f, -0.03681554f, -0.024543693f, -0.03365992f, -0.01682996f, -0.01923077f
-};
 
 void __cdecl GLI_fn_vComputeColorsForMenuBackground(void)
 {
@@ -33,29 +27,29 @@ void __cdecl GLI_fn_vComputeColorsForMenuBackground(void)
     xC = GLI_PC_g_afColourGridAngle[2];
     for (i = 0; i < 6; i++)
     {
-        a_cColumnSample[i] = (signed char)(long)(sin(xB) * GLI_PC_g_afColourGridConst[0]
-                                           - sin(xA) * GLI_PC_g_afColourGridConst[1]
-                                           - sin(xC) * GLI_PC_g_afColourGridConst[2]);
-        xA = xA - GLI_PC_g_afColourGridConst[3];
-        xB = xB - GLI_PC_g_afColourGridConst[4];
-        xC = xC - GLI_PC_g_afColourGridConst[5];
+        a_cColumnSample[i] = (signed char)(long)(sin(xB) * 8.0f
+                                           - sin(xA) * (-14.0f)
+                                           - sin(xC) * (-6.0f));
+        xA = xA + 1.0471976f;
+        xB = xB + 1.5707964f;
+        xC = xC + 2.0943952f;
     }
 
     xD = GLI_PC_g_afColourGridAngle[3];
     xE = GLI_PC_g_afColourGridAngle[4];
     for (i = 0; i < 5; i++)
     {
-        a_cRowSample[i] = (signed char)(long)(sin(xE) * GLI_PC_g_afColourGridConst[6]
-                                            - sin(xD) * GLI_PC_g_afColourGridConst[7]);
-        xD = xD - GLI_PC_g_afColourGridConst[4];
-        xE = xE - GLI_PC_g_afColourGridConst[8];
+        a_cRowSample[i] = (signed char)(long)(sin(xE) * 10.0f
+                                            - sin(xD) * (-12.0f));
+        xD = xD + 1.5707964f;
+        xE = xE + 0.9424778f;
     }
 
-    GLI_PC_g_afColourGridAngle[0] = GLI_PC_g_afColourGridAngle[0] - GLI_PC_g_afColourGridConst[9];
-    GLI_PC_g_afColourGridAngle[1] = GLI_PC_g_afColourGridAngle[1] - GLI_PC_g_afColourGridConst[10];
-    GLI_PC_g_afColourGridAngle[2] = GLI_PC_g_afColourGridAngle[2] - GLI_PC_g_afColourGridConst[11];
-    GLI_PC_g_afColourGridAngle[3] = GLI_PC_g_afColourGridAngle[3] - GLI_PC_g_afColourGridConst[12];
-    GLI_PC_g_afColourGridAngle[4] = GLI_PC_g_afColourGridAngle[4] - GLI_PC_g_afColourGridConst[13];
+    GLI_PC_g_afColourGridAngle[0] = GLI_PC_g_afColourGridAngle[0] + 0.012271847f;
+    GLI_PC_g_afColourGridAngle[1] = GLI_PC_g_afColourGridAngle[1] + 0.03681554f;
+    GLI_PC_g_afColourGridAngle[2] = GLI_PC_g_afColourGridAngle[2] + 0.024543693f;
+    GLI_PC_g_afColourGridAngle[3] = GLI_PC_g_afColourGridAngle[3] + 0.03365992f;
+    GLI_PC_g_afColourGridAngle[4] = GLI_PC_g_afColourGridAngle[4] + 0.01682996f;
 
     pstCell = GLI_BIG_GLOBALS->GLI_ScreenPoint;
     for (i = 0; i < 5; i++)
@@ -69,28 +63,28 @@ void __cdecl GLI_fn_vComputeColorsForMenuBackground(void)
             if (lSum >= 0)
             {
                 lR1 = (long)(GLI_PC_g_afColourGridParams[4]
-                             - ((GLI_PC_g_afColourGridParams[8] - GLI_PC_g_afColourGridParams[4]) * xS) * GLI_PC_g_afColourGridConst[14]);
+                             - ((GLI_PC_g_afColourGridParams[8] - GLI_PC_g_afColourGridParams[4]) * xS) * (-0.01923077f));
                 ulEdi = ((unsigned long)lR1 | 0xffffff00UL) << 16;
                 pstCell->ulPackedColor =ulEdi;
                 lR2 = (long)(GLI_PC_g_afColourGridParams[5]
-                             - ((GLI_PC_g_afColourGridParams[9] - GLI_PC_g_afColourGridParams[5]) * xS) * GLI_PC_g_afColourGridConst[14]);
+                             - ((GLI_PC_g_afColourGridParams[9] - GLI_PC_g_afColourGridParams[5]) * xS) * (-0.01923077f));
                 ulEbx = ((unsigned long)lR2 << 8) | ulEdi;
                 pstCell->ulPackedColor =ulEbx;
                 lR3 = (long)(GLI_PC_g_afColourGridParams[6]
-                             - ((GLI_PC_g_afColourGridParams[10] - GLI_PC_g_afColourGridParams[6]) * xS) * GLI_PC_g_afColourGridConst[14]);
+                             - ((GLI_PC_g_afColourGridParams[10] - GLI_PC_g_afColourGridParams[6]) * xS) * (-0.01923077f));
             }
             else
             {
                 lR1 = (long)(GLI_PC_g_afColourGridParams[4]
-                             - ((GLI_PC_g_afColourGridParams[4] - GLI_PC_g_afColourGridParams[0]) * xS) * GLI_PC_g_afColourGridConst[14]);
+                             - ((GLI_PC_g_afColourGridParams[4] - GLI_PC_g_afColourGridParams[0]) * xS) * (-0.01923077f));
                 ulEdi = ((unsigned long)lR1 | 0xffffff00UL) << 16;
                 pstCell->ulPackedColor =ulEdi;
                 lR2 = (long)(GLI_PC_g_afColourGridParams[5]
-                             - ((GLI_PC_g_afColourGridParams[5] - GLI_PC_g_afColourGridParams[1]) * xS) * GLI_PC_g_afColourGridConst[14]);
+                             - ((GLI_PC_g_afColourGridParams[5] - GLI_PC_g_afColourGridParams[1]) * xS) * (-0.01923077f));
                 ulEbx = ((unsigned long)lR2 << 8) | ulEdi;
                 pstCell->ulPackedColor =ulEbx;
                 lR3 = (long)(GLI_PC_g_afColourGridParams[6]
-                             - ((GLI_PC_g_afColourGridParams[6] - GLI_PC_g_afColourGridParams[2]) * xS) * GLI_PC_g_afColourGridConst[14]);
+                             - ((GLI_PC_g_afColourGridParams[6] - GLI_PC_g_afColourGridParams[2]) * xS) * (-0.01923077f));
             }
             pstCell->ulPackedColor =(unsigned long)lR3 | ulEbx;
             pstCell++;

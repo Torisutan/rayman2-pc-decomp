@@ -12,7 +12,7 @@ static const unsigned long xEps_bits = 0x33D6BF95u;   /* 0x0049FAC8 */
 #define A3X_xEps                (*(const float *)&xEps_bits)
 
 #define A3X_xScaleEqualEps      0.01
-#define A3X_FX_SinIdx(x)        (GAM_PC_a_wSinTable[(unsigned long)(x) & 0x1fffUL])
+#define A3X_FX_SinIdx(x)        (ax_SinTab[(unsigned long)(x) & 0x1fffUL])
 
 /* 0x00419BD0 */
 void __cdecl fn_v_InterpolBetweenKeys(tdstKeyFrame *_p_stKey1, tdstKeyFrame *_p_stKey2,
