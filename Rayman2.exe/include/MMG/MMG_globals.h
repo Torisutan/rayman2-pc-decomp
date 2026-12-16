@@ -18,8 +18,7 @@ EXTERN unsigned int g_ul113f0;
 EXTERN int SNA_g_bLoadListsSorted;
 EXTERN unsigned long SNA_g_ulGptHeaderScratch;
 
-/* 0x004A11C4 */
-extern unsigned char g_ucMmgModuleId;
+#include "MMG/ErrMmg.h"
 
 #undef EXTERN
 #if !defined(D_MMG_VariableDefine)

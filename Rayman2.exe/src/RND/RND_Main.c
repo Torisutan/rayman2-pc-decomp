@@ -4,10 +4,13 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "ERM/CpaError.h"
+
 #define D_RND_Input_StructureDefine
+#define D_RND_Input_VariableDefine
 #include "RND/RND.h"
 #undef D_RND_Input_StructureDefine
-#include "ERM/CpaError.h"
+#undef D_RND_Input_VariableDefine
 #include "MTH/MTH_flt.h"
 #include "MMG/MMG_alloc.h"
 

@@ -1859,7 +1859,7 @@
 "name": "fn_p_stAllocateAlways",
 "src": "src/GAM/Always.c",
 "len": 1022,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040C0C0",
@@ -10819,7 +10819,7 @@
 "name": "SAI_fn_bInsertAnElementInList",
 "src": "src/SAI/SAI_Priv.c",
 "len": 696,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0044A500",
@@ -11252,7 +11252,7 @@
 "addr": "0x0044D4F0",
 "name": "SNA_fn_bReadAllMemoryBlocks",
 "src": "src/MMG/SNA_reloc.c",
-"len": 1170,
+"len": 1177,
 "verdict": "MISMATCH"
 },
 {
@@ -18294,14 +18294,14 @@
 "addr": "0x0047B170",
 "name": "fn_p_stComputeXor",
 "src": "src/AI/Function.c",
-"len": 520,
+"len": 516,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0047B340",
 "name": "AI_PC_fn_p_stComputeNotU",
 "src": "src/AI/Function.c",
-"len": 349,
+"len": 347,
 "verdict": "MISMATCH"
 },
 {
@@ -18393,7 +18393,7 @@
 "name": "fn_p_stVectorFunction",
 "src": "src/AI/Function.c",
 "len": 1208,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0047C810",
@@ -22045,147 +22045,147 @@
 {
 "addr": "0x00492C30",
 "name": "FIL_fn_vSaveBMPInFile",
-"src": "src/FIL/File.c",
+"src": "src/FIL/Specif/PC_ConcatFile.c",
 "len": 314,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00492D80",
 "name": "GLI_PC_fn_vFreeIfNotNull",
-"src": "src/FIL/File.c",
+"src": "src/FIL/Specif/PC_ConcatFile.c",
 "len": 27,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00492DA0",
 "name": "FIL_fn_hCreateConcatFileHandle",
-"src": "src/FIL/File.c",
+"src": "src/FIL/Specif/PC_ConcatFile.c",
 "len": 79,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00492DF0",
 "name": "fn_vDestroyConcatFileHandle",
-"src": "src/FIL/File.c",
+"src": "src/FIL/Specif/PC_ConcatFile.c",
 "len": 136,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00492E80",
 "name": "FIL_fn_bSetConcatPathElement",
-"src": "src/FIL/File.c",
+"src": "src/FIL/Specif/PC_ConcatFile.c",
 "len": 98,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00492EF0",
 "name": "FIL_fn_bSetConcatFileElement",
-"src": "src/FIL/File.c",
+"src": "src/FIL/Specif/PC_ConcatFile.c",
 "len": 97,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00492F60",
 "name": "FIL_fn_vBuildConcatCompleteFileName",
-"src": "src/FIL/File.c",
+"src": "src/FIL/Specif/PC_ConcatFile.c",
 "len": 91,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00492FC0",
 "name": "fn_lCheckForFileinAVI",
-"src": "src/FIL/File.c",
+"src": "src/FIL/Specif/PC_ConcatFile.c",
 "len": 419,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00493170",
 "name": "fn_p_stExtendedFopenForCNTinAVI",
-"src": "src/FIL/File.c",
+"src": "src/FIL/Specif/PC_ConcatFile.c",
 "len": 392,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00493300",
 "name": "FIL_fn_vOpenConcatFile",
-"src": "src/FIL/File.c",
+"src": "src/FIL/Specif/PC_ConcatFile.c",
 "len": 650,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00493590",
 "name": "FIL_fn_vCloseConcatFile",
-"src": "src/FIL/File.c",
+"src": "src/FIL/Specif/PC_ConcatFile.c",
 "len": 41,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004935C0",
 "name": "FIL_fn_hOpenFileInConcatFile",
-"src": "src/FIL/File.c",
+"src": "src/FIL/Specif/PC_ConcatFile.c",
 "len": 593,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00493820",
 "name": "FIL_vFillCacheFromFile",
-"src": "src/FIL/File.c",
+"src": "src/FIL/Specif/PC_ConcatFile.c",
 "len": 166,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x004938D0",
 "name": "FIL_fn_vCloseFileInConcatFile",
-"src": "src/FIL/File.c",
+"src": "src/FIL/Specif/PC_ConcatFile.c",
 "len": 133,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00493960",
 "name": "FIL_fn_lReadFileInConcatFile",
-"src": "src/FIL/File.c",
+"src": "src/FIL/Specif/PC_ConcatFile.c",
 "len": 217,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00493A40",
 "name": "FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture",
-"src": "src/FIL/File.c",
+"src": "src/FIL/Specif/PC_ConcatFile.c",
 "len": 473,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00493C20",
 "name": "FIL_fn_vInitGlobalHandleToFileInConcatFile",
-"src": "src/FIL/File.c",
+"src": "src/FIL/Specif/PC_ConcatFile.c",
 "len": 86,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00493C80",
 "name": "FIL_fn_vFreeGlobalHandleToFileInConcatFile",
-"src": "src/FIL/File.c",
+"src": "src/FIL/Specif/PC_ConcatFile.c",
 "len": 53,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00493CC0",
-"name": "FIL_fn_bDestroyFileOrDirectory_impl",
-"src": "src/FIL/File.c",
+"name": "FIL_PC_fn_bDestroyFileOrDirectory",
+"src": "src/FIL/Specif/PC_Directory.c",
 "len": 896,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00494040",
-"name": "FIL_vAddMatchToFileNameList",
-"src": "src/FIL/File.c",
+"name": "FIL_PC_fn_vAddMatchToFileNameList",
+"src": "src/FIL/Specif/PC_Directory.c",
 "len": 394,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004941D0",
-"name": "FIL_vSearchOneDirectory",
-"src": "src/FIL/File.c",
+"name": "FIL_PC_fn_vSearchOneDirectory",
+"src": "src/FIL/Specif/PC_Directory.c",
 "len": 145,
 "verdict": "EXACT"
 },

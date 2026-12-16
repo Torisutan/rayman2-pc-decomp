@@ -38,6 +38,11 @@
    "toolchain": "vc5sp3"
   },
   {
+   "src": "src/GAM/GameMain.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
    "src": "src/GAM/Objinit.c",
    "flags": [],
    "toolchain": "vc5sp3"
@@ -1109,6 +1114,16 @@
    "toolchain": "vc5sp3"
   },
   {
+   "src": "src/FIL/Specif/PC_ConcatFile.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
+   "src": "src/FIL/Specif/PC_Directory.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
    "src": "src/GAM/Collisio.c",
    "flags": [],
    "toolchain": "vc5sp3"
@@ -1289,11 +1304,6 @@
   },
   {
    "src": "src/PO/PhObjs.c",
-   "flags": [],
-   "toolchain": "vc5sp3"
-  },
-  {
-   "src": "src/RND/RND_globals.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },

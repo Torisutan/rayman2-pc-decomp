@@ -3,10 +3,15 @@
 #endif
 #include <stdint.h>
 
+#include "ERM/CpaError.h"
+
+#define __DeclareGlobalVariableErrMmg_h__
+#include "MMG/ErrMmg.h"
+#undef __DeclareGlobalVariableErrMmg_h__
+
 #include "MMG/MMG_globals.h"
 #include "MMG/CpaMmg.h"
 #include "MMG/MMG_alloc.h"
-#include "ERM/CpaError.h"
 #include "MMG/PrivMmg.h"
 
 #if !defined(U64) && !defined(NITRO)
@@ -18,10 +23,6 @@
 #endif
 
 #define C_SizeOfOverflowCheckKey            4
-
-#include "MMG/ErrMmg.h"
-#define Mmg_g_ucModuleId                    g_ucMmgModuleId
-#define g_ucMmgModuleId                     Mmg_g_ucModuleId
 
 #include <string.h>
 #include <stdint.h>
@@ -35,8 +36,6 @@
 #include "TMP/TmpMem.h"
 unsigned char TMP_g_ucMemoryBlock;
 CRITICAL_SECTION g_csMmg;   /* 0x50B0C0 */
-
-#define MMG_g_ucErrorContext  g_ucMmgModuleId   /* 0x004A11C4 */
 
 /* 0x004a3fd4 */
 typedef struct MMG_tdstPoolMeta {
@@ -54,8 +53,6 @@ typedef struct MMG_tdstPoolMeta {
 #include "ERM/CpaError.h"
 #include "MMG/CpaMmg.h"
 #include "MMG/PrivMmg.h"
-
-#define Mmg_g_ucModuleId g_ucMmgModuleId
 
 #include <string.h>
 

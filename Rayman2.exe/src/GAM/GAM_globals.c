@@ -13,9 +13,6 @@ HANDLE g_hWnd_storage = (HANDLE)-1;
 /* 0x004A1234 */
 float GAM_PC_g_xParticuleRate = 1.0f;
 
-/* 0x0049F630 */
-unsigned char g_ucGameModuleId = 0xFF;
-
 /* 0x004A6A90 */
 unsigned long GAM_g_ulQuitFlag;
 
@@ -27,49 +24,3 @@ GAM_tdstEngineStructure g_stEngineStructure;
 
 SND_tduRefEvt g_stBeginMapSoundEvent;           /* 0x005013CC */
 ACP_tdxBool g_bBeginMapSoundEventFlag = FALSE;  /* 0x004A6ACC */
-
-#include "GAM/Actions/3dData.h"
-#include "GAM/Actions/Dynam.h"
-#include "GAM/Actions/Brain.h"
-#include "GAM/Actions/cineinfo.h"
-#include "GAM/Actions/CollSet.h"
-#include "GAM/Actions/MSWay.h"
-#include "GAM/Actions/MSlight.h"
-#include "GAM/Actions/SectInfo.h"
-#include "GAM/Actions/MS_Micro.h"
-#include "GAM/Actions/MSPrtSrc.h"
-#include "GAM/Actions/MSSound.h"
-#include "GAM/Actions/AnimFx.h"
-#include "GAM/Actions/MSMag.h"
-
-#define GAM_M_SHF(a, b, c, d, e, f) { \
-    (tdfn_vCopyCloneMSFunction *)(a), \
-    (tdfn_ulSizeofHandleFunction *)(b), \
-    (tdfn_vAllocHandleFunction *)(c), \
-    (tdfn_vAllocHandleFunction *)(d), \
-    (tdfn_vInitHandleFunction *)(e), \
-    (tdfn_vInitHandleFunction *)(f) }
-
-tdstStructureHandleFunction g_a_stStructureHandleFunction[15] =   /* 0x0049F4C8 */
-{
-           GAM_M_SHF(fn_v3dDataCopyClone, fn_ul3dDataSizeOf, fn_v3dDataAlloc, fn_v3dDataFree, fn_v3dDataInit, fn_v3dDataDesinit),
-     GAM_M_SHF(fn_vStdGameCopyClone, fn_ulStdGameSizeOf, fn_vStdGameAlloc, fn_vStdGameFree, fn_vStdGameInit, fn_vStdGameDesinit),
-
-                        GAM_M_SHF(fn_vDynamCopyClone, fn_ulBrainSizeOf, fn_vDynamAlloc, fn_vDynamFree, fn_vDynamInit, fn_vDynamDesinit),
-            GAM_M_SHF(fn_vBrainCopyClone, fn_ulBrainSizeOf, fn_vBrainAlloc, fn_vBrainFree, fn_vBrainInit, fn_vBrainDesinit),
-         GAM_M_SHF(CAM_fn_vCineinfoCopyClone, CAM_fn_ulCineinfoSizeOf, CAM_fn_vCineinfoAlloc, CAM_fn_vCineinfoFree, CAM_fn_vCineinfoInit, CAM_fn_vCineinfoDesinit),
-          GAM_M_SHF(fn_vCollSetCopyClone, fn_ulCollSetSizeOf, fn_vCollSetAlloc, fn_vCollSetFree, fn_vCollSetInit, fn_vCollSetDesinit),
-
-                        GAM_M_SHF(fn_vMSWayCopyClone, fn_ulBrainSizeOf, fn_vMSWayAlloc, fn_vMSWayFree, fn_vMSWayInit, fn_vMSWayDesinit),
-            GAM_M_SHF(fn_vLightCopyClone, fn_ulLightSizeOf, fn_vLightAlloc, fn_vLightFree, fn_vLightInit, fn_vLightDesinit),
-    /* 0x00403290 */
-                        GAM_M_SHF(fn_vSectInfoCopyClone, fn_ulSectInfoSizeOf, fn_vSectInfoAlloc, fn_vSectInfoFree, fn_vSectInfoInit, fn_vSectInfoDesinit),
-            GAM_M_SHF(fn_vMicroCopyClone, fn_ulMicroSizeOf, fn_vMicroAlloc, fn_vMicroFree, fn_vMicroInit, fn_vMicroDesinit),
-         GAM_M_SHF(fn_vMSPrtSrcCopyClone, fn_ulMSPrtSrcSizeOf, fn_vMSPrtSrcAlloc, fn_vMSPrtSrcFree, fn_vMSPrtSrcInit, fn_vMSPrtSrcDesinit),
-
-                        GAM_M_SHF(fn_vMSSoundCopyClone, fn_ulMicroSizeOf, fn_vMSSoundAlloc, fn_vMSSoundFree, fn_vMSSoundInit, fn_vMSSoundDesinit),
-
-                        GAM_M_SHF(fn_vAnimEffectCopyClone, fn_ulAnimEffectSizeOf, fn_vAnimEffectAlloc, fn_vAnimEffectFree, fn_vAnimEffectDesinit, fn_vAnimEffectDesinit),
-         GAM_M_SHF(fn_vMSMagnetCopyClone, fn_ulMSMagnetSizeOf, fn_vMSMagnetAlloc, fn_vMSMagnetFree, fn_vMSMagnetInit, fn_vMSMagnetDesinit),
-      GAM_M_SHF(1, 2, 3, 4, 5, 6)
-};
