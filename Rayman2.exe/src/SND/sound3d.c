@@ -138,6 +138,35 @@ static tdstTypeObjectInfos *g_d_pstTypeObjectSoundInfos;   /* 0x004B749C */
 
 static tdstAllRetMicroSound g_st_pfnRetMicroSound;   /* 0x004B74B8 */
 
+static unsigned char fn_ucRetObjectSoundREVERBDefault(long indice);
+void __cdecl SND_pc_fn_vSetThreeRealsToOne(long lUnused0, long lUnused1, long *pA, long *pB, long *pC);
+void __cdecl SND_pc_fn_vSetUnitVecX(long lUnused, long *pVec);
+void __cdecl SND_pc_fn_vSetUnitVecY(long lUnused, long *pVec);
+void __cdecl SND_pc_fn_vSetUnitVecZ(long lUnused, long *pVec);
+
+/* 0x004A2480 */
+static tdstAllRetObjectSound g_astTypeObjectSoundInfosDefault =
+{
+    (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0, (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0,
+    (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0, (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0,
+    (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0, (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0,
+    fn_ucRetObjectSoundREVERBDefault,
+    (td_pfn_vRetSoundExtraCoef)SND_pc_fn_vSetThreeRealsToOne,
+    (td_pfn_lRetSoundSwitch)SND_pc_fn_bNop0,
+    (td_pfn_bRetSoundLink)SND_fn_bCanSetOptions,
+    (td_pc_pfn_vRetSoundAxis)SND_pc_fn_vSetUnitVecX, (td_pc_pfn_vRetSoundAxis)SND_pc_fn_vSetUnitVecY,
+    (td_pc_pfn_vRetSoundAxis)SND_pc_fn_vSetUnitVecZ
+};
+
+static SND_pc_tdstAllRetObjectSoundKey SND_pc_g_stRetObjectSoundKeyDefault =   /* 0x004A24B8 */
+{
+    (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0, (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0,
+    (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0, (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0,
+    (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0, (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0,
+    (td_pfn_lRetSoundSwitch)SND_fn_bCanSetOptions,
+    1
+};
+
 static long HandleCallback=1;   /* 0x004A24D8 */
 
 static SndBool g_bDopplerActive=TRUE;   /* 0x004A24DC */
@@ -179,8 +208,6 @@ void __cdecl associe_sound(pASSOCIATION_DESCRIPTION asso, long lPcExtra,
                            SND_tduRefEvt evt, tduRefRes res_hi, SndReal rDeTune, long lHandle);
 
 typedef void *(__stdcall *t_SND_fn_pvMallocSndEx)(unsigned char, long);
-
-static tdstAllRetObjectSound g_astTypeObjectSoundInfosDefault;
 
 typedef void (__stdcall *t_SND_fn_vSetDopplerFactorSxd)(long);
 typedef void (__cdecl *t_SND_fn_vSetDopplerFactorSnd)(long);
@@ -241,9 +268,7 @@ typedef void (__stdcall *t_SND_fn_vSetVolumeLine)(void *pLine, long lNewVolume);
 /* 0x00455C90 */
 typedef void (__stdcall *t_SND_fn_vAddVolumeLine)(void *pLine);
 
-static LISTE_MICRO micros_sound;   /* 0x004B7490 *//* 0x004A24B8 */
-
-static SND_pc_tdstAllRetObjectSoundKey SND_pc_g_stRetObjectSoundKeyDefault;
+static LISTE_MICRO micros_sound;   /* 0x004B7490 */
 
 SndBool __stdcall SND_fn_bTestSnd_Win32(void);
 
@@ -436,34 +461,6 @@ static unsigned char fn_ucRetObjectSoundREVERBDefault(long indice)
     (void)indice;
     return 0;
 }
-
-void __cdecl SND_pc_fn_vSetThreeRealsToOne(long lUnused0, long lUnused1, long *pA, long *pB, long *pC);
-void __cdecl SND_pc_fn_vSetUnitVecX(long lUnused, long *pVec);
-void __cdecl SND_pc_fn_vSetUnitVecY(long lUnused, long *pVec);
-void __cdecl SND_pc_fn_vSetUnitVecZ(long lUnused, long *pVec);
-
-/* 0x004A2480 */
-static tdstAllRetObjectSound g_astTypeObjectSoundInfosDefault =
-{
-    (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0, (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0,
-    (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0, (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0,
-    (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0, (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0,
-    fn_ucRetObjectSoundREVERBDefault,
-    (td_pfn_vRetSoundExtraCoef)SND_pc_fn_vSetThreeRealsToOne,
-    (td_pfn_lRetSoundSwitch)SND_pc_fn_bNop0,
-    (td_pfn_bRetSoundLink)SND_fn_bCanSetOptions,
-    (td_pc_pfn_vRetSoundAxis)SND_pc_fn_vSetUnitVecX, (td_pc_pfn_vRetSoundAxis)SND_pc_fn_vSetUnitVecY,
-    (td_pc_pfn_vRetSoundAxis)SND_pc_fn_vSetUnitVecZ
-};
-
-static SND_pc_tdstAllRetObjectSoundKey SND_pc_g_stRetObjectSoundKeyDefault =   /* 0x004A24B8 */
-{
-    (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0, (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0,
-    (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0, (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0,
-    (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0, (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0,
-    (td_pfn_lRetSoundSwitch)SND_fn_bCanSetOptions,
-    1
-};
 
 void SND_CALL SND_fn_vInitErrorSnd(SND_tdstInitStruct *pInitStruct);
 

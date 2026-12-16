@@ -1,13 +1,21 @@
-#include "GEO/GeoMem.h"
+#include "cpa_std.h"
+#include "acp_base.h"
 #include "ERM/CpaError.h"
+
+#define __DeclareGlobalVariableErrGEO_h__
+#include "GEO/ErrGEO.h"
+#undef __DeclareGlobalVariableErrGEO_h__
+#define __DeclareGlobalVariableMmgGEO_h__
+#include "GEO/MMGGEO.h"
+#undef __DeclareGlobalVariableMmgGEO_h__
+
+#include "GEO/GeoMem.h"
 #include "MMG/MMG_globals.h"
 #include "MMG/MMG_alloc.h"
 #include "MMG/CpaMmg.h"
 
 #include "GLI/Init_Gli.h"
 #include "GLI/misc_trivial.h"
-
-unsigned char g_ucGEOModuleId = 0xFF;
 
 /* 0x0041BBE0 */
 void __cdecl GEO_xInitGEOError(void)

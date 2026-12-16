@@ -2,6 +2,9 @@
 #include <string.h>
 #include <stdio.h>
 
+#define __DeclareGlobalVariableErrSnd_h__
+#include "SNX/errSnd.h"
+
 #include "SND/SND.h"
 #include "SND/SND_globals.h"
 #include "SND/snderr.h"

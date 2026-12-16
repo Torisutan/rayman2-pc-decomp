@@ -8,8 +8,7 @@
 #define EXTERN
 #endif
 
-/* 0x004A22DC */
-extern unsigned char g_ucSndModuleId;
+#include "SNX/errSnd.h"
 
 #endif
 

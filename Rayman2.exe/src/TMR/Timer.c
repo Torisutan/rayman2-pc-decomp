@@ -1,7 +1,11 @@
 #include "GLI/int64_arithmetic.h"
 
-#include "TMR/TMR.h"
 #include "ERM/CpaError.h"
+
+#define __DeclareGlobalVariableErrTmr_h__
+#include "TMR/errTmr.h"
+#undef __DeclareGlobalVariableErrTmr_h__
+#include "TMR/TMR.h"
 #include "GLI/int64_arithmetic.h"
 #include "acp_base.h"
 
@@ -14,7 +18,6 @@ typedef void  (__cdecl *TMR_PC_tdfn_vTimerGetCounter)(short wType, void *out);  
 #include "GLI/cpu_timer.h"
 
 #include "TMR/TMR_globals.h"
-#include "TMR/errTmr.h"
 
 unsigned long a3_ulTimerFrequency[3];
 unsigned long a3_ulEventFrequency[3];
