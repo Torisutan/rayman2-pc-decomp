@@ -561,7 +561,7 @@ short __cdecl INO_PC_wAcquireDeviceAndGetCaps(INO_tdstDevice *pDevice)
                     pDevice->m_p_stState->m_ucStatus |= INO_C_ucConnected;
                 }
                 pCaps->stDev.m_ucNbButtons = (unsigned char)INO_PC_stDevCapsDX3.dwButtons;
-                switch (pDevice->m_uwType & 0xFF) {
+                switch (INO_M_uwType(pDevice)) {
                 case INO_C_uwJoystick:
                     pCaps->ucNbPOVs = (unsigned char)INO_PC_stDevCapsDX3.dwPOVs;
 
@@ -661,20 +661,16 @@ short __cdecl INO_PC_wInitMouseState(INO_tdstDevice *pDevice, short hDev)
 short __cdecl INO_PC_wSetupMouseDI(INO_tdstDevice *pDevice)
 {
     short                    wSlot;
-    short                    wType;
+    long                     lType;
     short                    wAxis;
-    unsigned long            aulObj[3];
+
+    unsigned long            aulObj[6] = { DIMOFS_X, DIMOFS_Y, DIMOFS_Z };
     INO_PC_tdstAxisDeviceCaps *pCaps;
-    INO_tdstDevState        *pState;
-    LPDIRECTINPUTDEVICEA     pDIDev;
-    IDirectInputDeviceAVtbl *pVtbl;
     DIPROPRANGE              stRange;
     long                     hr;
     long                     lCenter;
 
-    aulObj[0] = DIMOFS_X;
-    aulObj[1] = DIMOFS_Y;
-    aulObj[2] = DIMOFS_Z;
+    pCaps = (INO_PC_tdstAxisDeviceCaps *)pDevice->m_p_stCaps;
 
     for (wSlot = 0; wSlot < INO_C_wNbMaxDevice; wSlot++) {
         if (INO_PC_SLOT_RECORD(wSlot) == pDevice) {
@@ -685,12 +681,12 @@ short __cdecl INO_PC_wSetupMouseDI(INO_tdstDevice *pDevice)
         return 0;
     }
 
-    wType = (short)INO_PC_wAcquireDeviceAndGetCaps(pDevice);
-    if (wType == 0) {
+    lType = INO_PC_wAcquireDeviceAndGetCaps(pDevice);
+    if (lType == 0) {
         return 0;
     }
 
-    switch ((int)wType) {
+    switch (lType) {
     case 2:
         pDevice->m_uwType |= 0x0400;
         break;
@@ -703,25 +699,22 @@ short __cdecl INO_PC_wSetupMouseDI(INO_tdstDevice *pDevice)
     case 3:
         pDevice->m_uwType |= 0x0600;
         break;
-    default:
-        break;
     }
 
-    pCaps = (INO_PC_tdstAxisDeviceCaps *)pDevice->m_p_stCaps;
-    pState = pDevice->m_p_stState;
-
-    pDIDev = (INO_PC_SLOT_SELECTOR(wSlot) != 0) ? (LPDIRECTINPUTDEVICEA)INO_PC_SLOT_DIDEV_B(wSlot)
-                                                : INO_PC_SLOT_DIDEV_A(wSlot);
-    pVtbl = pDIDev->lpVtbl;
     for (wAxis = 0; wAxis < 3; wAxis++) {
         stRange.diph.dwSize       = sizeof(DIPROPRANGE);
         stRange.diph.dwHeaderSize = sizeof(DIPROPHEADER);
         stRange.diph.dwHow        = DIPH_BYOFFSET;
         stRange.diph.dwObj        = aulObj[wAxis];
-        stRange.lMin         = 0;
-        stRange.lMax         = 0;
-        hr = pVtbl->GetProperty(pDIDev, DIPROP_RANGE, &stRange.diph);
-        if ((unsigned long)hr != DIERR_OBJECTNOTFOUND) {
+        if (INO_PC_SLOT_SELECTOR(wSlot) != 0) {
+            hr = IDirectInputDevice2_GetProperty(INO_PC_SLOT_DIDEV_B(wSlot), DIPROP_RANGE, &stRange.diph);
+        } else {
+            hr = IDirectInputDevice_GetProperty(INO_PC_SLOT_DIDEV_A(wSlot), DIPROP_RANGE, &stRange.diph);
+        }
+        if (hr != DIERR_OBJECTNOTFOUND) {
+            if (hr == DIERR_INVALIDPARAM) {
+                return 0;
+            }
             if (hr != 0) {
                 return 0;
             }
@@ -731,7 +724,7 @@ short __cdecl INO_PC_wSetupMouseDI(INO_tdstDevice *pDevice)
             pCaps->stDev.m_ulCapsFlags |= 1UL << wAxis;
         }
     }
-    pState->m_ucStatus &= (unsigned char)~INO_C_ucGLDLink;
+    pDevice->m_p_stState->m_ucStatus &= (unsigned char)~INO_C_ucGLDLink;
     return 1;
 }
 
@@ -823,69 +816,61 @@ short __cdecl INO_PC_wReadMouseDI(INO_tdstDevice *hDevice)
 {
     INO_PC_tdstMouseState *pstMouse;
     short          sSlot;
-    int            hr;
-    LPDIRECTINPUTDEVICEA pDIDev;
+    HRESULT        hr;
     DIMOUSESTATE   stState;
-    int            i;
+    short          i;
 
     pstMouse = (INO_PC_tdstMouseState *)hDevice->m_p_stState;
-    if ((pstMouse->m_ucStatus & INO_C_ucConnected) == 0) {
+    if ((hDevice->m_p_stState->m_ucStatus & INO_C_ucConnected) == 0) {
         return 0;
     }
 
-    sSlot = 0;
-    while (INO_PC_SLOT_RECORD(sSlot) != hDevice) {
-        sSlot++;
-        if (sSlot >= INO_C_wNbMaxDevice) {
-            return 0;
+    for (sSlot = 0; sSlot < INO_C_wNbMaxDevice; sSlot++) {
+        if (INO_PC_SLOT_RECORD(sSlot) == hDevice) {
+            break;
         }
+    }
+    if (sSlot == INO_C_wNbMaxDevice) {
+        return 0;
     }
 
     if (((pstMouse->m_ucStatus & INO_C_ucAcquired) == 0) || ((pstMouse->m_ucStatus & INO_C_ucAccessError) != 0)) {
         if (INO_PC_SLOT_SELECTOR(sSlot) != 0) {
-            hr = (int)IDirectInputDevice2_Acquire(INO_PC_SLOT_DIDEV_B(sSlot));
+            hr = IDirectInputDevice2_Acquire(INO_PC_SLOT_DIDEV_B(sSlot));
         } else {
-            hr = (int)IDirectInputDevice_Acquire(INO_PC_SLOT_DIDEV_A(sSlot));
+            hr = IDirectInputDevice_Acquire(INO_PC_SLOT_DIDEV_A(sSlot));
         }
-        if (hr < -0x7ff8fff3) {
-            if ((unsigned int)hr != DIERR_NOTACQUIRED && (unsigned int)hr != E_ACCESSDENIED) {
-                pstMouse->m_ucStatus = (unsigned char)((pstMouse->m_ucStatus & (unsigned char)~INO_C_ucAcquired) | INO_C_ucAccessError);
-                return 0;
-            }
+        switch (hr) {
+        case DI_OK:
+        case DI_NOEFFECT:
+            pstMouse->m_ucStatus = (unsigned char)((pstMouse->m_ucStatus & (unsigned char)~INO_C_ucAccessError) | INO_C_ucAcquired);
+            break;
+        case DIERR_NOTACQUIRED:
+        case DIERR_OTHERAPPHASPRIO:
+        case DIERR_INPUTLOST:
             return 0;
-        }
-        if ((unsigned int)hr == DIERR_INPUTLOST) {
-            return 0;
-        }
-        if (hr < 0 || 1 < hr) {
+        default:
             pstMouse->m_ucStatus = (unsigned char)((pstMouse->m_ucStatus & (unsigned char)~INO_C_ucAcquired) | INO_C_ucAccessError);
             return 0;
         }
-        pstMouse->m_ucStatus = (unsigned char)((pstMouse->m_ucStatus & (unsigned char)~INO_C_ucAccessError) | INO_C_ucAcquired);
     }
 
-    pDIDev = (INO_PC_SLOT_SELECTOR(sSlot) == 0) ? INO_PC_SLOT_DIDEV_A(sSlot)
-                                                : (LPDIRECTINPUTDEVICEA)INO_PC_SLOT_DIDEV_B(sSlot);
-    hr = (int)IDirectInputDevice_GetDeviceState(pDIDev, sizeof(DIMOUSESTATE), &stState);
-
-    if (hr < -0x7ff8fff3) {
-        if (hr == DIERR_NOTACQUIRED) {
-            pstMouse->m_ucStatus &= (unsigned char)~INO_C_ucAcquired;
-            return 0;
-        }
-        if (hr != E_PENDING) {
-            pstMouse->m_ucStatus = (unsigned char)((pstMouse->m_ucStatus & (unsigned char)~INO_C_ucAcquired) | INO_C_ucAccessError);
-            return 0;
-        }
+    if (INO_PC_SLOT_SELECTOR(sSlot) != 0) {
+        hr = IDirectInputDevice2_GetDeviceState(INO_PC_SLOT_DIDEV_B(sSlot), sizeof(DIMOUSESTATE), &stState);
     } else {
-        if (hr == DIERR_INPUTLOST) {
-            pstMouse->m_ucStatus &= (unsigned char)~INO_C_ucAcquired;
-            return 0;
-        }
-        if (hr != 0) {
-            pstMouse->m_ucStatus = (unsigned char)((pstMouse->m_ucStatus & (unsigned char)~INO_C_ucAcquired) | INO_C_ucAccessError);
-            return 0;
-        }
+        hr = IDirectInputDevice_GetDeviceState(INO_PC_SLOT_DIDEV_A(sSlot), sizeof(DIMOUSESTATE), &stState);
+    }
+    switch (hr) {
+    case DI_OK:
+    case E_PENDING:
+        break;
+    case DIERR_NOTACQUIRED:
+    case DIERR_INPUTLOST:
+        pstMouse->m_ucStatus &= (unsigned char)~INO_C_ucAcquired;
+        return 0;
+    default:
+        pstMouse->m_ucStatus = (unsigned char)((pstMouse->m_ucStatus & (unsigned char)~INO_C_ucAcquired) | INO_C_ucAccessError);
+        return 0;
     }
 
     pstMouse->lRawX = INO_PC_M_lClampMouseAxis(hDevice, stState.lX);
@@ -893,14 +878,10 @@ short __cdecl INO_PC_wReadMouseDI(INO_tdstDevice *hDevice)
     pstMouse->lRawZ = INO_PC_M_lClampMouseAxis(hDevice, stState.lZ);
 
     pstMouse->ulButtons = 0;
-    i = 0;
-    if (hDevice->m_p_stCaps->m_ucNbButtons != 0) {
-        do {
-            if ((stState.rgbButtons[(short)i] & INO_C_ucButtonDown) != 0) {
-                pstMouse->ulButtons |= 1u << (unsigned char)i;
-            }
-            i++;
-        } while ((short)i < (short)(unsigned short)hDevice->m_p_stCaps->m_ucNbButtons);
+    for (i = 0; i < hDevice->m_p_stCaps->m_ucNbButtons; i++) {
+        if (stState.rgbButtons[i] & INO_C_ucButtonDown) {
+            pstMouse->ulButtons |= 1 << i;
+        }
     }
     return 1;
 }
@@ -982,19 +963,15 @@ unsigned long __cdecl INO_PC_ulGetHistoricRecordFirstDword(INO_tdstDevice *pDevi
 }
 
 /* 0x00496110 */
-unsigned int __cdecl INO_PC_ulTranslateScanCodeToAscii(unsigned int uiScanCode, INO_tdstDevice *pDevice)
+short __cdecl INO_PC_wTranslateScanCodeToAscii(short sScan, INO_tdstDevice *pDevice)
 {
-    short           sScan;
     unsigned int    uVirtKey;
-    INO_tdstKeyboardState *pState;
-    unsigned char  *pKeys;
     WORD            wChar;
     int             iResult;
 
-    sScan = (short)uiScanCode;
-    if ((((sScan < DIK_NUMPAD7) || (DIK_DECIMAL < sScan)) && (sScan != DIK_DIVIDE)) ||
-        ((GetKeyState(VK_NUMLOCK) & 1) == 0)) {
-        uVirtKey = MapVirtualKeyExA((UINT)sScan, 1, INO_PC_g_hKeyboardLayout);
+    if ((((sScan < DIK_NUMPAD7) || (sScan > DIK_DECIMAL)) && (sScan != DIK_DIVIDE)) ||
+        !(GetKeyState(VK_NUMLOCK) & 1)) {
+        uVirtKey = MapVirtualKeyExA(sScan, 1, INO_PC_g_hKeyboardLayout);
     } else {
         uVirtKey = INO_PC_aucScanToVK[sScan];
     }
@@ -1002,24 +979,25 @@ unsigned int __cdecl INO_PC_ulTranslateScanCodeToAscii(unsigned int uiScanCode, 
     if (uVirtKey != 0 && uVirtKey != VK_CAPITAL && uVirtKey != VK_SCROLL && uVirtKey != VK_NUMLOCK &&
         uVirtKey != VK_SHIFT && uVirtKey != VK_CONTROL && uVirtKey != VK_MENU &&
         (uVirtKey < VK_F1 || uVirtKey > VK_F24)) {
-        pState = (INO_tdstKeyboardState *)pDevice->m_p_stState;
-        pKeys = pState->a_ucTabKey[pState->wCurrentTab];
-        INO_PC_ucShiftDown = (unsigned char)((pKeys[DIK_LSHIFT] | pKeys[DIK_RSHIFT]) & INO_C_ucKeyDown);
-        INO_PC_ucCtrlDown  = (unsigned char)((pKeys[DIK_RCONTROL] | pKeys[DIK_LCONTROL]) & INO_C_ucKeyDown);
-        INO_PC_ucAltDown   = (unsigned char)((pKeys[DIK_RMENU] | pKeys[DIK_LMENU]) & INO_C_ucKeyDown);
+
+        INO_PC_ucShiftDown = (unsigned char)((INO_PC_M_pKeyboardState(pDevice)->a_ucTabKey[INO_PC_M_pKeyboardState(pDevice)->wCurrentTab][DIK_LSHIFT]
+                                            | INO_PC_M_pKeyboardState(pDevice)->a_ucTabKey[INO_PC_M_pKeyboardState(pDevice)->wCurrentTab][DIK_RSHIFT]) & INO_C_ucKeyDown);
+        INO_PC_ucCtrlDown  = (unsigned char)((INO_PC_M_pKeyboardState(pDevice)->a_ucTabKey[INO_PC_M_pKeyboardState(pDevice)->wCurrentTab][DIK_RCONTROL]
+                                            | INO_PC_M_pKeyboardState(pDevice)->a_ucTabKey[INO_PC_M_pKeyboardState(pDevice)->wCurrentTab][DIK_LCONTROL]) & INO_C_ucKeyDown);
+        INO_PC_ucAltDown   = (unsigned char)((INO_PC_M_pKeyboardState(pDevice)->a_ucTabKey[INO_PC_M_pKeyboardState(pDevice)->wCurrentTab][DIK_RMENU]
+                                            | INO_PC_M_pKeyboardState(pDevice)->a_ucTabKey[INO_PC_M_pKeyboardState(pDevice)->wCurrentTab][DIK_LMENU]) & INO_C_ucKeyDown);
         INO_PC_ucCapsOn    = (unsigned char)(GetKeyState(VK_CAPITAL) & 1);
 
-        iResult = ToAsciiEx(uVirtKey, (UINT)sScan, INO_PC_aucToAsciiKeyState,
-                            &wChar, 0, INO_PC_g_hKeyboardLayout);
-        if (iResult != 0) {
-            switch (iResult) {
-            case 1:
-                return (unsigned int)(wChar & 0xFF);
-            case 2:
-                return 0;
-            default:
-                return (unsigned int)iResult;
-            }
+        iResult = ToAsciiEx(uVirtKey, sScan, INO_PC_aucToAsciiKeyState, &wChar, 0, INO_PC_g_hKeyboardLayout);
+        switch (iResult) {
+        case 0:
+            return 0;
+        case 1:
+            return wChar & 0xFF;
+        case 2:
+            return 0;
+        default:
+            return iResult;
         }
     }
     return 0;
@@ -1050,8 +1028,8 @@ short __cdecl INO_PC_wSetupKeyboardDI(INO_tdstDevice *pDevice)
     short           wSlot;
     unsigned int    uiIndex;
     short           wKey;
-    unsigned char   ucProbe;
-    unsigned short *pwAzerty;
+    long            lType;
+    short           wProbe;
 
     for (wSlot = 0; wSlot < INO_C_wNbMaxDevice; wSlot++) {
         if (INO_PC_SLOT_RECORD(wSlot) == pDevice) {
@@ -1061,7 +1039,8 @@ short __cdecl INO_PC_wSetupKeyboardDI(INO_tdstDevice *pDevice)
     if (wSlot == INO_C_wNbMaxDevice) {
         return 0;
     }
-    if (INO_PC_wAcquireDeviceAndGetCaps(pDevice) == 0) {
+    lType = INO_PC_wAcquireDeviceAndGetCaps(pDevice);
+    if (lType == 0) {
         return 0;
     }
 
@@ -1112,13 +1091,12 @@ short __cdecl INO_PC_wSetupKeyboardDI(INO_tdstDevice *pDevice)
     INO_PC_aucScanToVK[DIK_ADD]      = VK_ADD;
     INO_PC_aucScanToVK[DIK_DECIMAL]  = VK_DECIMAL;
 
-    ucProbe = (unsigned char)INO_PC_ulTranslateScanCodeToAscii(DIK_Q, pDevice);
-    pwAzerty = &((INO_tdstKeyboardCaps *)pDevice->m_p_stCaps)->wIsAzerty;
-    if (ucProbe != 'a' && ucProbe != 'A') {
-        *pwAzerty = 0;
-        return 1;
+    wProbe = INO_PC_wTranslateScanCodeToAscii(DIK_Q, pDevice) & 0xFF;
+    if (wProbe == 'a' || wProbe == 'A') {
+        INO_PC_M_pKeyboardCaps(pDevice)->wIsAzerty = 1;
+    } else {
+        INO_PC_M_pKeyboardCaps(pDevice)->wIsAzerty = 0;
     }
-    *pwAzerty = 1;
     return 1;
 }
 
@@ -1150,7 +1128,7 @@ short __cdecl INO_PC_wFlipBufferIndex(INO_tdstDevice *pDevice)
     pstKbd->m_ucStatus = (unsigned char)(pstKbd->m_ucStatus | INO_C_ucAcquired);
     pDevice->m_p_stState->m_ucStatus = (unsigned char)(pDevice->m_p_stState->m_ucStatus & (unsigned char)~INO_C_ucAccessError);
     pDevice->m_ulLastTimeCount = pDevice->m_ulLastTimeCount + 1;
-    pstKbd->wCurrentTab = (unsigned short)(1 - pstKbd->wCurrentTab);
+    pstKbd->wCurrentTab = 1 - pstKbd->wCurrentTab;
     return 1;
 }
 
@@ -1181,8 +1159,8 @@ short __cdecl INO_fn_wReadKeyboard(INO_tdstDevice *hDevice)
     }
 
     hDevice->m_ulLastTimeCount += 1;
-    sTab = (short)pState->wCurrentTab;
-    pState->wCurrentTab = (unsigned short)(1 - sTab);
+    sTab = pState->wCurrentTab;
+    pState->wCurrentTab = 1 - sTab;
 
     if (((pState->m_ucStatus & INO_C_ucAcquired) == 0) ||
         ((pState->m_ucStatus & INO_C_ucAccessError) != 0)) {
@@ -1261,7 +1239,7 @@ int __cdecl INO_PC_fn_iReadKeyboardFrame(INO_tdstDevice *pDevice)
 
     pState = (INO_tdstKeyboardState *)pDevice->m_p_stState;
     pRec = (INO_tdstKeyboardRecord *)pDevice->m_pvHistoric;
-    sTab = (short)pState->wCurrentTab;
+    sTab = pState->wCurrentTab;
     pbCur = pState->a_ucTabKey[sTab];
     pbOther = pState->a_ucTabKey[1 - sTab];
 
@@ -1288,7 +1266,7 @@ int __cdecl INO_PC_fn_iReadKeyboardFrame(INO_tdstDevice *pDevice)
     }
 
     if (bPressed != 0) {
-        uiAscii = INO_PC_ulTranslateScanCodeToAscii((unsigned int)pState->wLastKey, pDevice);
+        uiAscii = INO_PC_wTranslateScanCodeToAscii(pState->wLastKey, pDevice);
         pState->wLastASCII = (unsigned short)uiAscii;
         if ((short)uiAscii != 0) {
             if (pState->wCurrentStringLength == INO_C_wStringMaxLength) {

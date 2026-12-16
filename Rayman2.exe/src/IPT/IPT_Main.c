@@ -597,7 +597,7 @@ unsigned char __cdecl IPT_fn_bAKeyJustPressed(void)
     if (hKeyList->swKeyValue == -1)
         return IPT_C_FALSE;
     pState   = (INO_tdstKeyboardState *)((INO_tdstDevice *)IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent])->m_p_stState;
-    swTab    = (short)pState->wCurrentTab;
+    swTab    = pState->wCurrentTab;
     pTabDown = pState->a_ucTabKey[swTab];
     pTabUp   = pState->a_ucTabKey[1 - swTab];
     do

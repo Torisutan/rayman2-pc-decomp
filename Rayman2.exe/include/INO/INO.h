@@ -18,13 +18,16 @@ typedef struct INO_tdstKeyboardCaps_ {
 typedef struct INO_tdstKeyboardState_ {
     unsigned char  m_ucStatus;
     unsigned char  a_ucTabKey[2][256];
-    unsigned short wCurrentTab;
+    short          wCurrentTab;
     unsigned short wLastKey;
     unsigned short wLastASCII;
     unsigned short wStateHasChanged;
     char           szCurrentString[INO_C_wStringMaxLength];
     unsigned short wCurrentStringLength;
 } INO_tdstKeyboardState;
+
+#define INO_PC_M_pKeyboardCaps(hDev)   ((INO_tdstKeyboardCaps *)(hDev)->m_p_stCaps)
+#define INO_PC_M_pKeyboardState(hDev)  ((INO_tdstKeyboardState *)(hDev)->m_p_stState)
 
 typedef struct INO_tdstKeyboardRecord_ {
     unsigned short wNbKeyDown;

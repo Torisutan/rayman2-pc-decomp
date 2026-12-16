@@ -39,7 +39,7 @@ void __cdecl IPT_fn_vActualizeHistoric(void)
     long                    i;
 
     pKb         = (INO_tdstKeyboardState *)IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent]->m_p_stState;
-    wCurrentTab = (short)pKb->wCurrentTab;
+    wCurrentTab = pKb->wCurrentTab;
 
     hKeyList = IPT_g_hScriptKeyValue;
     swKey    = hKeyList->swKeyValue;
@@ -193,7 +193,7 @@ void __cdecl IPT_fn_vActualizeHistoric(void)
         if (ucType == IPT_E_KeyboardDeviceEvent && pEl->bf2State == IPT_E_InProgress)
         {
             INO_tdstKeyboardState *pKbState = (INO_tdstKeyboardState *)IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent]->m_p_stState;
-            short                  wTab      = (short)pKbState->wCurrentTab;
+            short                  wTab      = pKbState->wCurrentTab;
             if (pKbState->a_ucTabKey[wTab][pEl->swDeviceValue] != 0)
                 bActive = 1;
         }

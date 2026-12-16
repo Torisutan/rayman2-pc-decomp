@@ -8326,7 +8326,7 @@
 "addr": "0x0042E310",
 "name": "IPT_fn_bChangeIPTValue",
 "src": "src/IPT/IPT_Main.c",
-"len": 551,
+"len": 549,
 "verdict": "MISMATCH"
 },
 {
@@ -22529,7 +22529,7 @@
 "addr": "0x00495900",
 "name": "INO_PC_wSetupMouseDI",
 "src": "src/INO/INO.c",
-"len": 404,
+"len": 376,
 "verdict": "MISMATCH"
 },
 {
@@ -22550,8 +22550,8 @@
 "addr": "0x00495C60",
 "name": "INO_PC_wReadMouseDI",
 "src": "src/INO/INO.c",
-"len": 785,
-"verdict": "MISMATCH"
+"len": 779,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00495F70",
@@ -22590,9 +22590,9 @@
 },
 {
 "addr": "0x00496110",
-"name": "INO_PC_ulTranslateScanCodeToAscii",
+"name": "INO_PC_wTranslateScanCodeToAscii",
 "src": "src/INO/INO.c",
-"len": 311,
+"len": 350,
 "verdict": "MISMATCH"
 },
 {
@@ -22606,8 +22606,8 @@
 "addr": "0x004962D0",
 "name": "INO_PC_wSetupKeyboardDI",
 "src": "src/INO/INO.c",
-"len": 551,
-"verdict": "MISMATCH"
+"len": 567,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00496510",
@@ -22634,7 +22634,7 @@
 "addr": "0x00496710",
 "name": "INO_PC_fn_iReadKeyboardFrame",
 "src": "src/INO/INO.c",
-"len": 530,
+"len": 531,
 "verdict": "MISMATCH"
 },
 {

@@ -5,7 +5,7 @@
 #include "INO/INO.h"
 
 #define IPT_PC_M_pKbState(hDev)       ((INO_tdstKeyboardState *)(hDev)->m_p_stState)
-#define IPT_PC_M_wKbTab(hDev)         ((short)IPT_PC_M_pKbState(hDev)->wCurrentTab)
+#define IPT_PC_M_wKbTab(hDev)         (IPT_PC_M_pKbState(hDev)->wCurrentTab)
 #define IPT_PC_M_ucKbKey(hDev, wTab)  \
     (IPT_PC_M_pKbState(hDev)->a_ucTabKey[wTab][IPT_g_hNextParameter->u_ElementUnion.swKey])
 #define IPT_PC_M_ucKbKeyNow(hDev)     IPT_PC_M_ucKbKey(hDev, IPT_PC_M_wKbTab(hDev))
