@@ -833,16 +833,6 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/GLI/timer_sub2.c",
-   "flags": [],
-   "toolchain": "vc5sp3"
-  },
-  {
-   "src": "src/TMR/U_timer.c",
-   "flags": [],
-   "toolchain": "vc5sp3"
-  },
-  {
    "src": "src/VIG/Vignette.c",
    "flags": [],
    "toolchain": "vc5sp3"

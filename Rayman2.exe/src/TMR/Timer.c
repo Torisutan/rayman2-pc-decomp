@@ -1,5 +1,6 @@
 #include "GLI/int64_arithmetic.h"
 
+#include "acp_base.h"
 #include "ERM/CpaError.h"
 
 #define __DeclareGlobalVariableErrTmr_h__
@@ -7,7 +8,6 @@
 #undef __DeclareGlobalVariableErrTmr_h__
 #include "TMR/TMR.h"
 #include "GLI/int64_arithmetic.h"
-#include "acp_base.h"
 
 #ifdef ACP_PC_RETAIL_LAYOUT
 typedef int _tmr_size_check[(sizeof(tdstTimer) == 0x24) ? 1 : -1];
@@ -26,6 +26,26 @@ tdstTimer   a_stTimerTab[C_uwTimerMaxCount];
 short       wTimerCount;
 short       TimerLibOk;
 short       TMR_g_wErmOK;
+
+#include "GLI/cpu_timer.h"
+#include "TMR/TMR_globals.h"
+#include "GLI/timer_sub2.h"
+#include "GLI/int64_arithmetic.h"
+
+#include <string.h>
+#include "ERM/CpaError.h"
+#include "TMR/errTmr.h"
+
+__declspec(dllimport) DWORD __stdcall timeGetTime(void);
+
+#include "GLI/timer_sub2.h"
+#include "TMR/TMR_globals.h"
+
+#ifdef WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <mmsystem.h>
+#endif
 
 void __cdecl fn_vAddTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)
 {
@@ -378,4 +398,293 @@ short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p
         *p_ulFrequency = a3_ulEventFrequency[a_stTimerTab[wTimerHandle].m_wTimerType - C_wTimerEvent];
 
     return (0);
+}
+
+void __cdecl TMR_PC_fn_vReadTSC(unsigned __int64 *p_uOut)
+{
+
+    __asm {
+        _emit 0x0f
+        _emit 0x31
+        mov   ebx, p_uOut
+        mov   dword ptr [ebx], eax
+        mov   dword ptr [ebx + 4], edx
+    }
+}
+
+unsigned long __cdecl TMR_PC_fn_ulCalibrateTscFreq(void)
+{
+    unsigned __int64 u64Start;
+    unsigned __int64 u64End;
+    DWORD            ulT0;
+    DWORD            ulElapsed;
+    unsigned long    ulStartLo;
+    unsigned long    ulEndLo;
+    unsigned long    ulDelta;
+
+    ulT0 = timeGetTime();
+    TMR_PC_fn_vReadTSC(&u64Start);
+    ulElapsed = timeGetTime() - ulT0;
+    while (ulElapsed < 1000) {
+        ulElapsed = timeGetTime() - ulT0;
+    }
+    TMR_PC_fn_vReadTSC(&u64End);
+
+    ulStartLo = (unsigned long)u64Start;
+    ulEndLo   = (unsigned long)u64End;
+    if (ulEndLo > ulStartLo) {
+        ulDelta = ulEndLo - ulStartLo;
+    } else {
+        ulDelta = (ulEndLo - ulStartLo) - 1;
+    }
+
+    if (ulDelta < 63000000)  return 60000000;
+    if (ulDelta < 68000000)  return 66600000;
+    if (ulDelta < 80000000)  return 75000000;
+    if (ulDelta < 94000000)  return 90000000;
+    if (ulDelta < 106000000) return 100000000;
+    if (ulDelta < 125000000) return 120000000;
+    if (ulDelta < 138000000) return 133300000;
+    if (ulDelta < 155000000) return 150000000;
+    if (ulDelta < 170000000) return 166600000;
+    if (ulDelta < 185000000) return 180000000;
+    if (ulDelta < 205000000) return 200000000;
+    if (ulDelta < 240000000) return 233300000;
+    if (ulDelta < 272000000) return 266600000;
+    if (ulDelta < 310000000) return 300000000;
+    if (ulDelta < 340000000) return 333300000;
+    if (ulDelta < 356000000) return 350000000;
+    if (ulDelta < 380000000) return 366600000;
+    if (ulDelta < 425000000) return 400000000;
+    if (ulDelta < 475000000) return 450000000;
+    if (ulDelta < 525000000) return 500000000;
+    if (ulDelta < 575000000) return 550000000;
+    if (ulDelta < 625000000) ulDelta = 600000000;
+    return ulDelta;
+}
+
+void __cdecl TMR_PC_fn_vSetupTimerPeriod(void)
+{
+    typedef MMRESULT (__stdcall *pfn_timeGetDevCaps)(LPTIMECAPS, UINT);
+    typedef MMRESULT (__stdcall *pfn_timeBeginPeriod)(UINT);
+
+    {
+        TIMECAPS tc;
+        pfn_timeGetDevCaps  pfn_GetCaps;
+        pfn_timeBeginPeriod pfn_BeginPeriod;
+        unsigned int uChosen;
+
+        if (TMR_PC_g_bTimerPeriodSet != 0) {
+            return;
+        }
+
+        pfn_GetCaps     = timeGetDevCaps;
+        pfn_BeginPeriod = timeBeginPeriod;
+
+        if (pfn_GetCaps(&tc, sizeof(tc)) != TIMERR_NOERROR) {
+            TMR_PC_g_ulTimerPeriod   = 0;
+            TMR_PC_g_bTimerPeriodSet = 1;
+            return;
+        }
+
+        uChosen = (((tc.wPeriodMin > 1) ? tc.wPeriodMin : 1u) < tc.wPeriodMax)
+                  ? ((tc.wPeriodMin > 1) ? tc.wPeriodMin : 1u)
+                  : tc.wPeriodMax;
+
+        TMR_PC_g_ulTimerPeriod = uChosen;
+        pfn_BeginPeriod(uChosen);
+        TMR_PC_g_bTimerPeriodSet = 1;
+    }
+}
+
+unsigned long __cdecl fn_ulTimerTickPerSecond(short sChannel)
+{
+    int iCh = (int)sChannel;
+    LARGE_INTEGER liFreq;
+    BOOL bOk;
+
+    switch (iCh) {
+    case 2:
+        if (TMR_PC_fn_bIsTscUsableForVendor() != 0) {
+            return TMR_PC_fn_ulCalibrateTscFreq();
+        }
+        return 0ul;
+    case 1:
+        bOk = QueryPerformanceFrequency(&liFreq);
+        return (bOk == 1) ? (unsigned long)liFreq.LowPart : 0ul;
+    case 0:
+        TMR_PC_fn_vSetupTimerPeriod();
+        return 1000ul;
+    default:
+        return 0ul;
+    }
+}
+
+unsigned long __cdecl fn_ulTimerEventTickPerSecond(short channel)
+{
+    unsigned long ulFreq;
+    switch (channel) {
+    case 0:
+        TMR_PC_fn_vSetupTimerPeriod();
+        return 1000ul;
+    case 1:
+        ulFreq = 0;
+        break;
+    case 2:
+        ulFreq = 0;
+        break;
+    default:
+        return 0ul;
+    }
+
+    return ulFreq;
+}
+
+void __cdecl fn_vTimerGetCounter(short channel, void *p_vTarget)
+{
+
+    switch (channel) {
+    case 0:
+        {
+            stTimerCount *pCount = (stTimerCount *)p_vTarget;
+            pCount->m_ulLowPart  = timeGetTime();
+            pCount->m_ulHighPart = 0;
+        }
+        break;
+    case 1:
+        QueryPerformanceCounter((LARGE_INTEGER *)p_vTarget);
+        break;
+    case 2:
+        TMR_PC_fn_vReadTSC((unsigned __int64 *)p_vTarget);
+        break;
+    }
+
+}
+
+unsigned long __cdecl TMR_PC_fn_bHasCPUID(void)
+{
+    unsigned long ulResult;
+
+    __asm {
+        pushfd
+        pop  eax
+        test eax, 0x200000
+        jz   try_set
+
+        and  eax, 0xffdfffff
+        push eax
+        popfd
+        pushfd
+        pop  eax
+        test eax, 0x200000
+        jz   supported
+        jmp  not_supported
+    try_set:
+        or   eax, 0x200000
+        push eax
+        popfd
+        pushfd
+        pop  eax
+        test eax, 0x200000
+        jnz  supported
+        jmp  not_supported
+    supported:
+        mov  eax, 1
+        jmp  done
+    not_supported:
+        mov  eax, 0
+    done:
+        mov  ulResult, eax
+    }
+
+    return ulResult;
+}
+
+unsigned long __cdecl TMR_PC_fn_ulGetCPUSignature(void)
+{
+    unsigned long ulSig;
+
+    __asm {
+        mov   eax, 1
+        _emit 0x0f
+        _emit 0xa2
+        mov   ulSig, eax
+    }
+    return ulSig;
+}
+
+unsigned long __cdecl TMR_PC_fn_ulReadCpuVendorString(void)
+{
+
+    __asm {
+        mov   eax, 0
+        _emit 0x0f
+        _emit 0xa2
+        mov   word ptr [TMR_PC_g_aucCpuVendor + 0], bx
+        shr   ebx, 16
+        mov   word ptr [TMR_PC_g_aucCpuVendor + 2], bx
+        mov   word ptr [TMR_PC_g_aucCpuVendor + 4], dx
+        shr   edx, 16
+        mov   word ptr [TMR_PC_g_aucCpuVendor + 6], dx
+        mov   word ptr [TMR_PC_g_aucCpuVendor + 8], cx
+        shr   ecx, 16
+        mov   word ptr [TMR_PC_g_aucCpuVendor + 10], cx
+    }
+}
+
+int __cdecl TMR_PC_fn_bIsTscUsableForVendor(void)
+{
+    int bResult = 0;
+
+    if (TMR_PC_fn_bHasCPUID())
+    {
+        TMR_PC_g_ulCpuSignature = TMR_PC_fn_ulGetCPUSignature();
+        TMR_PC_fn_ulReadCpuVendorString();
+
+        if (strcmp((const char *)TMR_PC_g_aucCpuVendor, "GenuineIntel") == 0)
+        {
+            switch ((TMR_PC_g_ulCpuSignature >> 8) & 0xf)
+            {
+            case 4:
+                break;
+            case 5:
+                bResult = 1;
+                break;
+            case 6:
+                bResult = 1;
+                break;
+            }
+        }
+        else if (strcmp((const char *)TMR_PC_g_aucCpuVendor, "AuthenticAMD") == 0)
+        {
+            switch (TMR_PC_g_ulCpuSignature & 0xff0)
+            {
+            case 0x500:
+            case 0x510:
+                break;
+            case 0x520:
+            case 0x530:
+            case 0x560:
+            case 0x570:
+            case 0x580:
+            case 0x590:
+                bResult = 1;
+                break;
+            }
+        }
+        else if (strcmp((const char *)TMR_PC_g_aucCpuVendor, "CyrixInstead") == 0)
+        {
+            switch ((TMR_PC_g_ulCpuSignature >> 8) & 0xf)
+            {
+            case 4:
+                break;
+            case 5:
+                break;
+            case 6:
+                bResult = 1;
+                break;
+            }
+        }
+    }
+    return bResult;
 }

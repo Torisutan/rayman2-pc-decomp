@@ -57,7 +57,8 @@ void GLI_vDraw2DSprite(struct GLD_tdstViewportAttributes_ *p_stVpt,
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     (*GLI_DRV_g_vSendSpriteToClip)(a4_st2DVertex, MTH_C_ONE, GLI_BIG_GLOBALS);
 }
-#include "AGO/AGO_pub.h"
+/* 0x004A07D4 */
+MTH_tdxReal GLI_g_fZValueForSprite = MTH_C_ONE;
 #define GLI_SPRITE_MATERIAL_MASK   (GLI_C_lAllIsEnable - GLI_C_lIsTestingBackface - GLI_C_lIsNotGrided)
 extern unsigned char g_GLI_bForceAAAColor;
 extern unsigned char g_GLI_ForcedAAAColor[3];
@@ -125,11 +126,11 @@ void __cdecl GLI_vDraw2DSpriteWithPercent(
         aColors[2] = ulForcedColor;
         aColors[3] = ulForcedColor;
 
-        (*GLI_DRV_vSendSpriteToClipWithColors_)(aQuad, aColors, AGO_g_xZValueForSprite,
+        (*GLI_DRV_vSendSpriteToClipWithColors_)(aQuad, aColors, GLI_g_fZValueForSprite,
                                                 GLI_BIG_GLOBALS);
     } else {
 
-        (*GLI_DRV_vSendSpriteToClip_)(aQuad, AGO_g_xZValueForSprite, GLI_BIG_GLOBALS);
+        (*GLI_DRV_vSendSpriteToClip_)(aQuad, GLI_g_fZValueForSprite, GLI_BIG_GLOBALS);
     }
 
     }

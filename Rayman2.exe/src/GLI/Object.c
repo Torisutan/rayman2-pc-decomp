@@ -26,8 +26,6 @@ void __cdecl GLI_PC_fn_vDrawSpriteQuadsOfElement(
 void __cdecl GLI_PC_fn_vSendTriangleElement(
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals, short sIndex);
 
-#include "AGO/AGO_pub.h"
-
 #include "GLI/Brightness.h"
 static const float GLI_OBJ_K_xHalf = 0.5f;    /* 0x49c64c */
 

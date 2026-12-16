@@ -25,10 +25,8 @@ typedef struct AGO_JFFTXT_
     char          _pad19[0x03];
 } AGO_JFFTXT;
 AGO_JFFTXT AGO_g_JFFTXT[MAX_JFFTXT];     /* 0x004E1080 */
-/* 0x004A07D4 */
-float AGO_g_xZValueForSprite = 1.0f;
 
-#define M_vSetZValueForSprites(Z) (AGO_g_xZValueForSprite = (Z))
+#define M_vSetZValueForSprites(Z) (GLI_g_fZValueForSprite = (Z))
 
 extern float gs_fCoefOfMultiplicationForAnimatedTexture;
 
