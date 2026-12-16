@@ -5,7 +5,7 @@ the original binary that this decompilation keeps so the build stays byte-identi
 belong after the match (a source port fixes them in its own tree). Source of each row: a
 comment `RETAIL BUG: ...` at the given file:line.
 
-25 entries.
+26 entries.
 
 module | function | retail address | file:line | note
 ---|---|---|---|---
@@ -24,6 +24,7 @@ Rayman2.exe | GAM_fn_vReadUbiIniFileForGame | 0x00405A30 | Rayman2/src/GAM/Basic
 Rayman2.exe | GAM_PC_fn_szFormatSaveSlotDate | 0x00410DB0 | Rayman2/src/GAM/GamSave.c:487 | RETAIL BUG: the date is formatted into the stack buffer szDir and szDir is returned (0x410DB0): a dangling pointer. Harmless in practice, the sole caller (fn_p_stNamesFunc GetSlotDate) strncpy's it at once; kept until match.
 Rayman2.exe | fn_v_InitInterpol | 0x00406820 | Rayman2/src/GAM/PlayAnim/a3x_mem.c:131 | The 72-char message overflows it on the zero-count path (broken Game.dsc only): a retail bug, kept.
 Rayman2.exe | GLI_vDrawWorldPlanarSprite | 0x00429B20 | Rayman2/src/GLI/u_Draw.c:450 | Retail bug kept: only 5 BYTES of the turned-point table are saved and restored (dword + byte at +0x2C/+0x30), where GLI_vDrawWorldOrthoPlanarSprite saves the 5 vectors.
+Rayman2.exe | INO_fn_hCreateDevice | 0x00494D90 | Rayman2/src/INO/INO.c:369 | retail bug kept: leaks pDevice
 Rayman2.exe | INO_PC_ulGetHistoricRecordFirstDword | 0x004960E0 | Rayman2/src/IPT/IPT_Hist.c:194 | RETAIL BUG: j runs IPT_E_PadFirstButton..IPT_E_JoyLastButton-1 (63 values, CPA IPT_Hist.c:112 the same) but IPT_g_ulPadAndJoyButtonFlag has 32 entries, so j >= 42 reads [j - IPT_E_PadFirstButton] = 32..62 past it, into IPT_p_fn_bIsKeyWordValid (retail 0x00430B48: cmp ebp,0x4A0E82; flag [edi+0x4A0E70], edi = 4*j); triggers whenever no pad button matched; near-harmless there (slot 0 is NULL and n...
 Rayman2.exe | IPT_fn_bAButtonPadJustPressed | 0x0042E690 | Rayman2/src/IPT/IPT_Main.c:777 | for ulId = 2..17 (pad device slots a_hINODevice[ulId], base+0x14+4*id): flag = IPT_g_ulPadAndJoyButtonFlag[ulId - IPT_E_PadFirstButton] (retail bug, see the body); for 32 passes (counter IPT_E_PadFirstButton..IPT_E_PadLastButton, body independent of it): if ((state+4 & flag) == flag && (INO_PC_ulGetHistoricRecordFirstDword(dev,1) & flag) != flag) return TRUE; (pressed now, not in the previous r...
 Rayman2.exe | IPT_fn_bAButtonPadJustPressed | 0x0042E690 | Rayman2/src/IPT/IPT_Main.c:805 | Retail bug kept: the flag index is the device slot ulId (2..17), not the button counter (CPA IPT_g_ulPadAndJoyButtonFlag[i - IPT_E_PadFirstButton]): retail [EBX*4+0x4A0E70] with EBX = ulId, i.e. IPT_g_ulPadAndJoyButtonFlag[ulId - IPT_E_PadFirstButton] = elements -8..7, the first eight read the tail of IPT_g_hScriptPadValue (defined right before it in IPT_Main.c). Retail re-reads the flag at eac...

@@ -1043,27 +1043,22 @@ void __cdecl FIL_vAddMatchToFileNameList(FIL_tdxHandleToFileNameList hFileNameLi
 {
     FIL_tdxHandleToFileNameListElement p_stElem;
 
-    if ((p_stFindData->attrib & ulAttribMask) == 0)
-        return;
-
-    if (strcmp(p_stFindData->name, ".") == 0 ||
-        strcmp(p_stFindData->name, "..") == 0)
-        return;
-
-    p_stElem = (FIL_tdxHandleToFileNameListElement)TMP_fnp_vMalloc(sizeof(struct FIL_tdstFileNameListElement_));
-
-    if (*szBase == '\0') {
-        p_stElem->szFileName =
-            (char *)TMP_fnp_vMalloc(strlen(p_stFindData->name) + 1);
-        sprintf(p_stElem->szFileName, "%s", p_stFindData->name);
-    } else {
-        p_stElem->szFileName =
-            (char *)TMP_fnp_vMalloc((strlen(szBase) + 1) +
-                                     (strlen(p_stFindData->name) + 1));
-        sprintf(p_stElem->szFileName, "%s\\%s", szBase, p_stFindData->name);
+    if ((p_stFindData->attrib & ulAttribMask) && strcmp(p_stFindData->name, ".") && strcmp(p_stFindData->name, ".."))
+    {
+        p_stElem = (FIL_tdxHandleToFileNameListElement)TMP_fnp_vMalloc(sizeof(struct FIL_tdstFileNameListElement_));
+        LST2_M_DynamicInitElement(p_stElem);
+        if (*szBase != '\0')
+        {
+            p_stElem->szFileName = (char *)TMP_fnp_vMalloc(strlen(szBase) + strlen(p_stFindData->name) + 2);
+            sprintf(p_stElem->szFileName, "%s\\%s", szBase, p_stFindData->name);
+        }
+        else
+        {
+            p_stElem->szFileName = (char *)TMP_fnp_vMalloc(strlen(p_stFindData->name) + 1);
+            sprintf(p_stElem->szFileName, "%s", p_stFindData->name);
+        }
+        LST2_M_DynamicAddTail(&hFileNameList->hFileNameListAnchor, p_stElem);
     }
-
-    LST2_M_DynamicAddTail(&hFileNameList->hFileNameListAnchor, p_stElem);
 }
 
 /* 0x004941d0 */

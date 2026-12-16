@@ -11,7 +11,7 @@
 EXTERN short INO_PC_g_bInited;
 EXTERN int INO_PC_g_bInputProduced;
 EXTERN short INO_PC_g_wDeviceCount;
-EXTERN int INO_PC_g_lEnumDeviceCount;
+EXTERN short INO_PC_g_wEnumDeviceCount;
 EXTERN int INO_PC_g_lDInputVersion;
 EXTERN unsigned short INO_PC_g_uwActiveKeyCount;
 

@@ -22179,7 +22179,7 @@
 "addr": "0x00494040",
 "name": "FIL_vAddMatchToFileNameList",
 "src": "src/FIL/File.c",
-"len": 383,
+"len": 394,
 "verdict": "MISMATCH"
 },
 {
@@ -22410,7 +22410,7 @@
 "addr": "0x00494D90",
 "name": "INO_fn_hCreateDevice",
 "src": "src/INO/INO.c",
-"len": 501,
+"len": 518,
 "verdict": "MISMATCH"
 },
 {
@@ -22459,7 +22459,7 @@
 "addr": "0x00495170",
 "name": "INO_PC_bEnumDeviceCallback",
 "src": "src/INO/INO.c",
-"len": 312,
+"len": 344,
 "verdict": "MISMATCH"
 },
 {
@@ -22494,15 +22494,15 @@
 "addr": "0x004955B0",
 "name": "INO_fn_wGetNbDevices",
 "src": "src/INO/INO.c",
-"len": 65,
-"verdict": "MISMATCH"
+"len": 66,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00495600",
 "name": "INO_PC_wAcquireDeviceAndGetCaps",
 "src": "src/INO/INO.c",
-"len": 414,
-"verdict": "MISMATCH"
+"len": 441,
+"verdict": "EXACT"
 },
 {
 "addr": "0x004957C0",
