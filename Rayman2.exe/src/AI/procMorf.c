@@ -173,10 +173,6 @@
 #define C_Pad_DefaultYMinCalibration -50
 #define C_Pad_DefaultYMaxCalibration 50
 
-/* 0x4A708C */
-extern void (__cdecl *AI_PC_g_a2_pfnPadCheat[2])(void);
-#define AI_PAD_pfnCheat          (AI_PC_g_a2_pfnPadCheat[1])
-
 #include "MTH/MTH_Real.h"
 
 #include "GAM/GAM_pc.h"

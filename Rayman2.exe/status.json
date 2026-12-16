@@ -1656,7 +1656,7 @@
 "name": "fn_vTreatDynamicHierarchyOfPlatForms",
 "src": "src/GAM/GameEng.c",
 "len": 379,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040AB90",
@@ -2020,7 +2020,7 @@
 "name": "fn_bIsThisZdeInClashWithCharacterZdeOfTypes",
 "src": "src/GAM/ZdxStuff.c",
 "len": 743,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040D290",
@@ -2111,7 +2111,7 @@
 "name": "fn_hMakeOneObjectFromManyOthers",
 "src": "src/GAM/ZdxStuff.c",
 "len": 353,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040DD40",
@@ -2601,21 +2601,21 @@
 "name": "RetMicroSonoreDNX",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00411800",
 "name": "RetMicroSonoreDNY",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00411890",
 "name": "RetMicroSonoreDNZ",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00411920",
@@ -3088,9 +3088,9 @@
 },
 {
 "addr": "0x00413800",
-"name": "GAM_PC_fn_vRewindEngineClock",
+"name": "fnIncDeltaTime",
 "src": "src/GAM/Input.c",
-"len": 83,
+"len": 85,
 "verdict": "MISMATCH"
 },
 {
@@ -8936,7 +8936,7 @@
 "name": "DNM_p_stObstacleCameraObstacle",
 "src": "src/MEC/DNMCame.c",
 "len": 4054,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00435640",
@@ -9216,7 +9216,7 @@
 "name": "MEC_fn_vDeleteBaseBackFace",
 "src": "src/MEC/MECTools.c",
 "len": 598,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00437780",
@@ -9230,7 +9230,7 @@
 "name": "MEC_fn_vDeleteHangingObstacle",
 "src": "src/MEC/MECTools.c",
 "len": 373,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00437970",
@@ -9559,7 +9559,7 @@
 "name": "MEC_fn_vEdgeAnalysis",
 "src": "src/MEC/MECCol.c",
 "len": 1707,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x004405D0",
@@ -9580,7 +9580,7 @@
 "name": "MTH_fn_vVectorPlaneProjection",
 "src": "src/MEC/DNMMTH.c",
 "len": 231,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004407A0",
@@ -10035,7 +10035,7 @@
 "name": "MOR_fn_xMorphing",
 "src": "src/MOR/u_morph.c",
 "len": 619,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00443C00",
@@ -10937,7 +10937,7 @@
 "addr": "0x0044AF30",
 "name": "SCT_fn_lSendSectorToViewportStatic",
 "src": "src/SCT/Sectdraw.c",
-"len": 640,
+"len": 638,
 "verdict": "MISMATCH"
 },
 {
@@ -16026,7 +16026,7 @@
 "addr": "0x004600C0",
 "name": "AGO_vCreatePart",
 "src": "src/AGO/AGO.c",
-"len": 937,
+"len": 923,
 "verdict": "MISMATCH"
 },
 {
@@ -18512,7 +18512,7 @@
 "name": "fn_lAddColor",
 "src": "src/AI/Function.c",
 "len": 200,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0047D6A0",

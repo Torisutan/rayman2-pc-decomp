@@ -6,7 +6,17 @@
 #include "HIE/HieSpObj.h"
 #include "GAM/GAM_globals.h"
 #include "GAM/GAM_pc.h"
-#include "GAM/Specif/PC_EngineClock.h"
+
+#ifndef CHEAT_CODE_DELTA_TIME
+	 #define	CHEAT_CODE_DELTA_TIME	1
+#endif
+#ifndef PRF_C_lMaxNbCheatCodeVariable
+	 #define	PRF_C_lMaxNbCheatCodeVariable 3
+#endif
+
+	extern	BOOL a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable];
+	extern	void (*a_p_fnCheatCodeFonction[PRF_C_lMaxNbCheatCodeVariable])(void);
+
 #if defined(RAYMAN2_USER_FOLDER)
 #include "GAM/GAM_userdir.h"
 #endif
@@ -126,9 +136,9 @@ void fn_vActualizeEngineClock(void)
 
     g_stEngineStructure.stEngineTimer.ulTrameNumber++;
 
-    if (GAM_PC_g_ulActualizeClockHookGate != 0)
+    if (a_lCheatCodeVariable[CHEAT_CODE_DELTA_TIME])
     {
-        (*GAM_PC_g_pfn_ActualizeClockHook)();
+        (*a_p_fnCheatCodeFonction[CHEAT_CODE_DELTA_TIME])();
     }
 
     TMR_fn_wReadTimer(GAM_g_sTimerHandle, &stCurrentTimerCount);

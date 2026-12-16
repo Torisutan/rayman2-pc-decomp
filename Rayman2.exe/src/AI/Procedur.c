@@ -177,9 +177,6 @@ static __inline void fn_v3dDataSetAnimMatrixHasChanged(MS_tdxHandleTo3dData h_3d
 
 #include "AI/GSParam.h"
 
-static long AI_PC_s_lCheat1Enable;   /* 0x004A708C */
-static long AI_PC_s_lCheat2Enable;   /* 0x004A7088 */
-
 #include "SND/sound3D.h"
 
 #include "GAM/Basic.h"
@@ -233,9 +230,20 @@ signed char g_cJoystickXmax = C_Pad_DefaultXMaxCalibration;   /* 0x4A40A8 */
 signed char g_cJoystickYmin = C_Pad_DefaultYMinCalibration;   /* 0x4A40AC */
 signed char g_cJoystickYmax = C_Pad_DefaultYMaxCalibration;   /* 0x4A40B0 */
 
-/* 0x4A708C */
-extern void (__cdecl *AI_PC_g_a2_pfnPadCheat[2])(void);
-#define AI_PAD_pfnCheat          (AI_PC_g_a2_pfnPadCheat[1])
+#ifndef CHEAT_CODE_DELTA_TIME
+	 #define	CHEAT_CODE_DELTA_TIME	1
+#endif
+#ifndef PRF_C_lMaxNbCheatCodeVariable
+	 #define	PRF_C_lMaxNbCheatCodeVariable 3
+#endif
+#ifndef CHEAT_CODE_INVERT_PAD
+	 #define	CHEAT_CODE_INVERT_PAD	2
+#endif
+#ifndef CHEAT_CODE_RANDOM_PAD
+	 #define	CHEAT_CODE_RANDOM_PAD	3
+#endif
+		extern	void (*a_p_fnCheatCodeFonction[PRF_C_lMaxNbCheatCodeVariable] )(void);
+		extern	BOOL a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable];
 
 #include "MTH/MTH_Real.h"
 
@@ -4785,8 +4793,9 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
             AI_PAD_lCurXValue = iXValue;
             AI_PAD_lCurYValue = iYValue;
 
-            if (AI_PC_s_lCheat1Enable != 0) AI_PAD_pfnCheat();
-            if (AI_PC_s_lCheat2Enable != 0) AI_PAD_pfnCheat();
+            if (a_lCheatCodeVariable[CHEAT_CODE_RANDOM_PAD]) (*a_p_fnCheatCodeFonction[CHEAT_CODE_RANDOM_PAD])();
+            /* 0x46E8C9 */
+            if (a_lCheatCodeVariable[CHEAT_CODE_INVERT_PAD]) (*a_p_fnCheatCodeFonction[CHEAT_CODE_RANDOM_PAD])();
             if (AI_PAD_lCurXValue != iXValue) iXValue = AI_PAD_lCurXValue;
             if (AI_PAD_lCurYValue != iYValue) iYValue = AI_PAD_lCurYValue;
 
@@ -7710,15 +7719,15 @@ tdstNodeInterpret *__cdecl AI_fn_p_stSetPcEngineFlags(
     {
     case AI_PC_C_SetActualizeClockHookGate:
         p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        GAM_PC_g_ulActualizeClockHookGate = (unsigned long)(stParam.uParam.lValue != 0);
+        a_lCheatCodeVariable[CHEAT_CODE_DELTA_TIME] = (stParam.uParam.lValue != 0);
         return p_stNext;
     case AI_PC_C_SetCheat2Enable:
         p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        AI_PC_s_lCheat2Enable = (stParam.uParam.lValue != 0);
+        a_lCheatCodeVariable[CHEAT_CODE_INVERT_PAD] = (stParam.uParam.lValue != 0);
         return p_stNext;
     case AI_PC_C_SetCheat1Enable:
         p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        AI_PC_s_lCheat1Enable = (stParam.uParam.lValue != 0);
+        a_lCheatCodeVariable[CHEAT_CODE_RANDOM_PAD] = (stParam.uParam.lValue != 0);
         return p_stNext;
     case AI_PC_C_SetRandomPickEnabled:
         p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);

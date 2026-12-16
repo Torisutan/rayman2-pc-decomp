@@ -23,7 +23,8 @@ void __cdecl fnRandomPad(void)
 #include "GAM/GAM_types.h"
 #include "GAM/PlayAnim.h"
 
-void GAM_PC_fn_vRewindEngineClock(void)
+/* 0x00413800 */
+void fnIncDeltaTime(void)
 {
     unsigned long ulDelta;
     stTimerCount  stNow;
@@ -74,13 +75,14 @@ void __cdecl fn_vEngineReadInput(void)
 	}
 }
 
-#include "GAM/Specif/PC_EngineClock.h"
-/* 0x0049F9EC */
-void (*GAM_PC_g_pfn_ActualizeClockHook)(void) = GAM_PC_fn_vRewindEngineClock;
+unsigned char g_ucDisplayWaypoints = 0;   /* 0x0049F9E4 */
 
-/* 0x0049F9F0 */
-void (__cdecl *AI_PC_g_a2_pfnPadCheat[2])(void) =
-{
-    fnInvertPad,
-    fnRandomPad
-};
+#define				PRF_C_lMaxNbCheatCodeVariable 4
+#define				CHEAT_CODE0	0
+#define				CHEAT_CODE_DELTA_TIME	1
+#define				CHEAT_CODE_INVERT_PAD	2
+#define				CHEAT_CODE_RANDOM_PAD 3
+
+/* 0x004A7080 */
+BOOL				a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable];
+void				(*a_p_fnCheatCodeFonction[PRF_C_lMaxNbCheatCodeVariable] )(void)= {NULL, fnIncDeltaTime, fnInvertPad, fnRandomPad};

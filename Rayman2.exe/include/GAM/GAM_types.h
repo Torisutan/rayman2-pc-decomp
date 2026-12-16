@@ -201,8 +201,6 @@ extern unsigned long GAM_g_ulQuitFlag;
 
 extern long GAM_g_lCurrentFrameSave;
 
-extern unsigned long GAM_PC_g_ulActualizeClockHookGate;
-
 extern unsigned char g_ucGameModuleId;
 
 #define GAM_g_ulEngineTrameNumber   (g_stEngineStructure.stEngineTimer.ulTrameNumber) /* 0x5003e4 */
@@ -242,7 +240,7 @@ unsigned char       fn_bLoadPlayerSaveGameAfterLoadLevel(void);            /* 0x
 unsigned char       SNA_PC_fn_ucGetLoadType(void);
 void __cdecl        GAM_PC_fn_vCloseExternalCtrlFile(void);                   /* 0x0044F510 */
 void                GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg); /* 0x0044F870 */
-void                GAM_PC_fn_vRewindEngineClock(void);
+void                fnIncDeltaTime(void);
 void                GAM_PC_fn_vInitEngineModules(void);  /* 0x00403690 */
 void __cdecl        GAM_PC_fn_vCreateEngineGameMaterial(void);  /* 0x0041B4E0 */
 
