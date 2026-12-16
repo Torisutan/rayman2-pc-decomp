@@ -22627,15 +22627,15 @@
 "addr": "0x00496590",
 "name": "INO_fn_wReadKeyboard",
 "src": "src/INO/INO.c",
-"len": 397,
-"verdict": "MISMATCH"
+"len": 370,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00496710",
-"name": "INO_PC_fn_iReadKeyboardFrame",
+"name": "INO_PC_fn_wReadKeyboardFrame",
 "src": "src/INO/INO.c",
-"len": 531,
-"verdict": "MISMATCH"
+"len": 515,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00496920",

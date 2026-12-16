@@ -1100,7 +1100,7 @@ short __cdecl INO_PC_wSetupKeyboardDI(INO_tdstDevice *pDevice)
     return 1;
 }
 
-int __cdecl INO_PC_fn_iReadKeyboardFrame(INO_tdstDevice *pDevice);
+short __cdecl INO_PC_fn_wReadKeyboardFrame(INO_tdstDevice *pDevice);
 short __cdecl INO_PC_wFlipBufferIndex(INO_tdstDevice *pDevice);
 
 /* 0x00496510 */
@@ -1114,7 +1114,7 @@ short __cdecl INO_PC_ReadKeyboard(INO_tdstDevice *pDevice)
         sRead = INO_fn_wReadKeyboard(pDevice);
     }
     if (sRead != 0) {
-        INO_PC_fn_iReadKeyboardFrame(pDevice);
+        INO_PC_fn_wReadKeyboardFrame(pDevice);
     }
     return sRead;
 }
@@ -1124,10 +1124,10 @@ short __cdecl INO_PC_wFlipBufferIndex(INO_tdstDevice *pDevice)
 {
     INO_tdstKeyboardState *pstKbd;
 
-    pstKbd = (INO_tdstKeyboardState *)pDevice->m_p_stState;
-    pstKbd->m_ucStatus = (unsigned char)(pstKbd->m_ucStatus | INO_C_ucAcquired);
-    pDevice->m_p_stState->m_ucStatus = (unsigned char)(pDevice->m_p_stState->m_ucStatus & (unsigned char)~INO_C_ucAccessError);
-    pDevice->m_ulLastTimeCount = pDevice->m_ulLastTimeCount + 1;
+    pstKbd = INO_PC_M_pKeyboardState(pDevice);
+    pstKbd->m_ucStatus |= INO_C_ucAcquired;
+    pDevice->m_p_stState->m_ucStatus &= ~INO_C_ucAccessError;
+    pDevice->m_ulLastTimeCount++;
     pstKbd->wCurrentTab = 1 - pstKbd->wCurrentTab;
     return 1;
 }
@@ -1138,19 +1138,16 @@ short __cdecl INO_fn_wReadKeyboard(INO_tdstDevice *hDevice)
     INO_tdstKeyboardState *pState;
     short                  sSlot;
     short                  sTab;
-    int                    hrAcq;
-    unsigned int           hrRead;
     unsigned char         *pBuf;
+    HRESULT                hr;
 
-    pState = (INO_tdstKeyboardState *)hDevice->m_p_stState;
+    pState = INO_PC_M_pKeyboardState(hDevice);
     if ((pState->m_ucStatus & INO_C_ucConnected) == 0) {
         return 0;
     }
 
-    sSlot = 0;
-    while (INO_PC_SLOT_RECORD(sSlot) != hDevice) {
-        sSlot++;
-        if (sSlot >= INO_C_wNbMaxDevice) {
+    for (sSlot = 0; sSlot < INO_C_wNbMaxDevice; sSlot++) {
+        if (INO_PC_SLOT_RECORD(sSlot) == hDevice) {
             break;
         }
     }
@@ -1158,125 +1155,103 @@ short __cdecl INO_fn_wReadKeyboard(INO_tdstDevice *hDevice)
         return 0;
     }
 
-    hDevice->m_ulLastTimeCount += 1;
-    sTab = pState->wCurrentTab;
-    pState->wCurrentTab = 1 - sTab;
+    hDevice->m_ulLastTimeCount++;
+    sTab = 1 - pState->wCurrentTab;
+    pState->wCurrentTab = sTab;
+    pBuf = pState->a_ucTabKey[sTab];
 
     if (((pState->m_ucStatus & INO_C_ucAcquired) == 0) ||
         ((pState->m_ucStatus & INO_C_ucAccessError) != 0)) {
-        if (INO_PC_SLOT_SELECTOR(sSlot) == 0) {
-            hrAcq = (int)IDirectInputDevice_Acquire(INO_PC_SLOT_DIDEV_A(sSlot));
+        if (INO_PC_SLOT_SELECTOR(sSlot) != 0) {
+            hr = IDirectInputDevice2_Acquire(INO_PC_SLOT_DIDEV_B(sSlot));
         } else {
-            hrAcq = (int)IDirectInputDevice2_Acquire(INO_PC_SLOT_DIDEV_B(sSlot));
+            hr = IDirectInputDevice_Acquire(INO_PC_SLOT_DIDEV_A(sSlot));
         }
+        switch (hr) {
+        case DI_OK:
+        case DI_NOEFFECT:
+            hDevice->m_p_stState->m_ucStatus |= INO_C_ucAcquired;
+            hDevice->m_p_stState->m_ucStatus &= ~INO_C_ucAccessError;
+            break;
+        case DIERR_NOTACQUIRED:
+        case DIERR_OTHERAPPHASPRIO:
+        case DIERR_INPUTLOST:
+            return 0;
+        default:
+            hDevice->m_p_stState->m_ucStatus &= ~INO_C_ucAcquired;
+            hDevice->m_p_stState->m_ucStatus |= INO_C_ucAccessError;
+            return 0;
+        }
+    }
 
-        if (hrAcq <= DIERR_NOTACQUIRED) {
-            if ((unsigned int)hrAcq == DIERR_NOTACQUIRED || (unsigned int)hrAcq == E_ACCESSDENIED) {
-                return 0;
-            }
-        } else {
-            if ((unsigned int)hrAcq == DIERR_INPUTLOST) {
-                return 0;
-            }
-            if (-1 < hrAcq && hrAcq < 2) {
-                pState->m_ucStatus |= INO_C_ucAcquired;
-                pState->m_ucStatus &= (unsigned char)~INO_C_ucAccessError;
-                goto do_read;
-            }
-        }
-        pState->m_ucStatus &= (unsigned char)~INO_C_ucAcquired;
-        pState->m_ucStatus |= INO_C_ucAccessError;
+    if (INO_PC_SLOT_SELECTOR(sSlot) != 0) {
+        hr = IDirectInputDevice2_GetDeviceState(INO_PC_SLOT_DIDEV_B(sSlot), sizeof(pState->a_ucTabKey[0]), pBuf);
+    } else {
+        hr = IDirectInputDevice_GetDeviceState(INO_PC_SLOT_DIDEV_A(sSlot), sizeof(pState->a_ucTabKey[0]), pBuf);
+    }
+    switch (hr) {
+    case DI_OK:
+    case E_PENDING:
+        return 1;
+    case DIERR_NOTACQUIRED:
+    case DIERR_INPUTLOST:
+        hDevice->m_p_stState->m_ucStatus &= ~INO_C_ucAcquired;
+        return 0;
+    default:
+        hDevice->m_p_stState->m_ucStatus |= INO_C_ucAccessError;
+        hDevice->m_p_stState->m_ucStatus &= ~INO_C_ucAcquired;
         return 0;
     }
-
-do_read:
-    pBuf = pState->a_ucTabKey[(short)(1 - sTab)];
-    if (INO_PC_SLOT_SELECTOR(sSlot) == 0) {
-        hrRead = (unsigned int)IDirectInputDevice_GetDeviceState(INO_PC_SLOT_DIDEV_A(sSlot), sizeof(pState->a_ucTabKey[0]), pBuf);
-    } else {
-        hrRead = (unsigned int)IDirectInputDevice2_GetDeviceState(INO_PC_SLOT_DIDEV_B(sSlot), sizeof(pState->a_ucTabKey[0]), pBuf);
-    }
-
-    if ((int)hrRead <= DIERR_NOTACQUIRED) {
-        if (hrRead == DIERR_NOTACQUIRED) {
-            pState->m_ucStatus &= (unsigned char)~INO_C_ucAcquired;
-            return 0;
-        }
-        if (hrRead == E_PENDING) {
-            return 1;
-        }
-    } else {
-        if (hrRead == DIERR_INPUTLOST) {
-            pState->m_ucStatus &= (unsigned char)~INO_C_ucAcquired;
-            return 0;
-        }
-        if (hrRead == 0) {
-            return 1;
-        }
-    }
-    pState->m_ucStatus |= INO_C_ucAccessError;
-    pState->m_ucStatus &= (unsigned char)~INO_C_ucAcquired;
-    return 0;
 }
 
 /* 0x00496710 */
-int __cdecl INO_PC_fn_iReadKeyboardFrame(INO_tdstDevice *pDevice)
+short __cdecl INO_PC_fn_wReadKeyboardFrame(INO_tdstDevice *pDevice)
 {
-    INO_tdstKeyboardState *pState;
+    INO_tdstKeyboardState  *pState;
     INO_tdstKeyboardRecord *pRec;
-    unsigned char         *pbCur;
-    unsigned char         *pbOther;
-    unsigned short         auPressed[8];
-    unsigned short         uwKey;
-    unsigned short         uwIndex;
-    unsigned int           uiAscii;
-    unsigned int           uiI;
-    short                  sTab;
-    short                  sChanged;
-    short                  sCount;
-    short                  sRecord;
-    int                    bPressed;
+    unsigned char          *pbCur;
+    unsigned char          *pbOther;
+    unsigned short          auPressed[INO_C_wMaxKeyDown];
+    unsigned short          uwKey;
+    unsigned short          uwIndex;
+    short                   sChanged;
+    short                   sPressed;
+    short                   sCount;
+    short                   sRecord;
 
-    pState = (INO_tdstKeyboardState *)pDevice->m_p_stState;
+    pState = INO_PC_M_pKeyboardState(pDevice);
     pRec = (INO_tdstKeyboardRecord *)pDevice->m_pvHistoric;
-    sTab = pState->wCurrentTab;
-    pbCur = pState->a_ucTabKey[sTab];
-    pbOther = pState->a_ucTabKey[1 - sTab];
+    pbCur = pState->a_ucTabKey[pState->wCurrentTab];
+    pbOther = pState->a_ucTabKey[1 - pState->wCurrentTab];
 
     sChanged = 0;
+    sPressed = 0;
     sCount = 0;
-    bPressed = 0;
-    uwIndex = 0;
-    if (INO_PC_g_uwActiveKeyCount != 0) {
-        do {
-            uwKey = INO_g_a_wActiveKey[uwIndex];
-            if (pbCur[uwKey] != pbOther[uwKey]) {
-                sChanged = 1;
-                if (pbCur[uwKey] != 0) {
-                    bPressed = 1;
-                    pState->wLastKey = uwKey;
-                }
+    for (uwIndex = 0; uwIndex < INO_PC_g_uwActiveKeyCount; uwIndex++) {
+        uwKey = INO_g_a_wActiveKey[uwIndex];
+        if (pbCur[uwKey] != pbOther[uwKey]) {
+            sChanged = 1;
+            if (pbCur[uwKey] != 0) {
+                sPressed = 1;
+                pState->wLastKey = uwKey;
             }
-            if (sCount < 8 && pbCur[uwKey] != 0) {
-                auPressed[sCount] = uwKey;
-                sCount++;
-            }
-            uwIndex++;
-        } while (uwIndex < INO_PC_g_uwActiveKeyCount);
+        }
+        if (sCount < INO_C_wMaxKeyDown && pbCur[uwKey] != 0) {
+            auPressed[sCount++] = uwKey;
+        }
     }
 
-    if (bPressed != 0) {
-        uiAscii = INO_PC_wTranslateScanCodeToAscii(pState->wLastKey, pDevice);
-        pState->wLastASCII = (unsigned short)uiAscii;
-        if ((short)uiAscii != 0) {
+    if (sPressed) {
+        pState->wLastASCII = INO_PC_wTranslateScanCodeToAscii(pState->wLastKey, pDevice);
+        if (pState->wLastASCII != 0) {
             if (pState->wCurrentStringLength == INO_C_wStringMaxLength) {
-                for (uiI = 0; uiI < INO_C_wStringMaxLength - 1; uiI++) {
-                    pState->szCurrentString[uiI] = pState->szCurrentString[uiI + 1];
+                for (uwIndex = 0; uwIndex < INO_C_wStringMaxLength - 1; uwIndex++) {
+                    pState->szCurrentString[uwIndex] = pState->szCurrentString[uwIndex + 1];
                 }
                 pState->szCurrentString[INO_C_wStringMaxLength - 1] = (char)pState->wLastASCII;
             } else {
                 pState->szCurrentString[pState->wCurrentStringLength] = (char)pState->wLastASCII;
-                pState->wCurrentStringLength = (unsigned short)(pState->wCurrentStringLength + 1);
+                pState->wCurrentStringLength++;
             }
         }
     } else {
@@ -1285,26 +1260,26 @@ int __cdecl INO_PC_fn_iReadKeyboardFrame(INO_tdstDevice *pDevice)
 
     sRecord = pDevice->m_wRecordNumber;
     if (sRecord == 0) {
-        pRec[0].wNbKeyDown = 0;
         pRec[0].ulDate = pDevice->m_ulLastTimeCount;
+        pRec[0].wNbKeyDown = 0;
         pDevice->m_wRecordNumber = 1;
         sChanged = 0;
-    } else if (sChanged != 0) {
-        pDevice->m_wHistoricHead = (short)(pDevice->m_wHistoricHead + 1);
+    } else if (sChanged) {
+        pDevice->m_wHistoricHead++;
         if (pDevice->m_wHistoricHead == pDevice->m_wHistoricSize) {
             pDevice->m_wHistoricHead = 0;
         }
         if (sRecord != pDevice->m_wHistoricSize) {
-            pDevice->m_wRecordNumber = (short)(sRecord + 1);
+            pDevice->m_wRecordNumber = sRecord + 1;
         }
         pRec[pDevice->m_wHistoricHead].ulDate = pDevice->m_ulLastTimeCount;
         pRec[pDevice->m_wHistoricHead].wNbKeyDown = 0;
-        for (uiI = 0; uiI < (unsigned int)sCount; uiI++) {
-            pRec[pDevice->m_wHistoricHead].a_wKeyDown[uiI] = auPressed[uiI];
+        for (uwIndex = 0; uwIndex < sCount; uwIndex++) {
+            pRec[pDevice->m_wHistoricHead].a_wKeyDown[uwIndex] = auPressed[uwIndex];
         }
-        pRec[pDevice->m_wHistoricHead].wNbKeyDown = (unsigned short)sCount;
+        pRec[pDevice->m_wHistoricHead].wNbKeyDown = sCount;
     }
-    pState->wStateHasChanged = (unsigned short)sChanged;
+    pState->wStateHasChanged = sChanged;
     return 1;
 }
 

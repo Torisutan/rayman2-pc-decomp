@@ -23,7 +23,7 @@ typedef struct INO_tdstKeyboardState_ {
     unsigned short wLastASCII;
     unsigned short wStateHasChanged;
     char           szCurrentString[INO_C_wStringMaxLength];
-    unsigned short wCurrentStringLength;
+    short          wCurrentStringLength;
 } INO_tdstKeyboardState;
 
 #define INO_PC_M_pKeyboardCaps(hDev)   ((INO_tdstKeyboardCaps *)(hDev)->m_p_stCaps)
