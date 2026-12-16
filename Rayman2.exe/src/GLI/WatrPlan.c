@@ -8,11 +8,11 @@
 MTH_tdxReal gs_xFactor;
 
 float                GLI_PC_g_xFloatToIntMagic;          /* 0x004A7244 */
+static MTH_tdxReal   GLI_PC_s_xWaterUnusedCoef1 = 0.6f;  /* 0x004A06EC */
+static MTH_tdxReal   GLI_PC_s_xWaterUnusedCoef2 = 2.0f;  /* 0x004A06F0 */
+static MTH_tdxReal   GLI_PC_s_xWaterUnusedCoef3 = -1.0f; /* 0x004A06F4 */
+MTH_tdxReal          GLI_PC_g_xWaterDepthColorRange = 2.0f;   /* 0x004A06F8 */
 static unsigned char GLI_PC_s_bCosTableNotInit = 1;      /* 0x004A06FC */
-static long          GLI_PC_s_lWaterUnusedCoef1;         /* 0x004A06EC */
-static long          GLI_PC_s_lWaterUnusedCoef2;         /* 0x004A06F0 */
-static long          GLI_PC_s_lWaterUnusedCoef3;         /* 0x004A06F4 */
-MTH_tdxReal          GLI_PC_g_xWaterDepthColorRange;     /* 0x004A06F8 */
 extern long xSinusEffectDepthStart;     /* 0x0050401C */
 static long GLI_PC_s_lWaterUnused1;     /* 0x0050405C */
 static long GLI_PC_s_lWaterUnused2;     /* 0x00504084 */
@@ -102,9 +102,9 @@ void __cdecl GLI_vInitWaterplaneModule(void)
     GLI_M_pWaterDepthColorCoef[0] = -0.6f;   /* 0x504070 */
     GLI_M_pWaterDepthColorCoef[1] = -0.3f;   /* 0x504074 */
     GLI_M_pWaterDepthColorCoef[2] = -0.4f;   /* 0x504078 */
-    GLI_PC_s_lWaterUnusedCoef1 = 0x3f333333;
-    GLI_PC_s_lWaterUnusedCoef2 = 0x3fb33333;
-    GLI_PC_s_lWaterUnusedCoef3 = 0xc0a00000;
+    GLI_PC_s_xWaterUnusedCoef1 = 0.7f;
+    GLI_PC_s_xWaterUnusedCoef2 = 1.4f;
+    GLI_PC_s_xWaterUnusedCoef3 = -5.0f;
     GLI_PC_g_xWaterDepthColorRange = 7.0f;
     GLI_PC_g_a3_xMirrorPlaneNormal[0] = 0;
     GLI_PC_g_a3_xMirrorPlaneNormal[2] = 0;

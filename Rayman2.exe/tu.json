@@ -370,13 +370,6 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/GLI/Cache.c",
-   "flags": [
-    "G6"
-   ],
-   "toolchain": "vc5sp3"
-  },
-  {
    "src": "src/GLI/Texture.c",
    "flags": [
     "G6"

@@ -6925,56 +6925,56 @@
 {
 "addr": "0x00424EF0",
 "name": "GLI_PC_fn_vParseTexturesMemIni",
-"src": "src/GLI/Cache.c",
+"src": "src/GLI/Texture.c",
 "len": 210,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00424FD0",
 "name": "GLI_PC_fn_lGetTexturesMemMode",
-"src": "src/GLI/Cache.c",
+"src": "src/GLI/Texture.c",
 "len": 6,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00424FE0",
 "name": "GLI_PC_fn_vSetCurrentTextureMemoryChannel",
-"src": "src/GLI/Cache.c",
+"src": "src/GLI/Texture.c",
 "len": 15,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00424FF0",
 "name": "GLI_PC_fn_vUnloadTexturesOfKey",
-"src": "src/GLI/Cache.c",
+"src": "src/GLI/Texture.c",
 "len": 19,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00425010",
 "name": "GLI_PC_fn_lGetLodLevelFromSize",
-"src": "src/GLI/Cache.c",
+"src": "src/GLI/Texture.c",
 "len": 161,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004250C0",
 "name": "GLI_PC_fn_vEmptyTextureCache",
-"src": "src/GLI/Cache.c",
+"src": "src/GLI/Texture.c",
 "len": 16,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004250D0",
 "name": "GLI_fn_vOpenBigFileTextures",
-"src": "src/GLI/Cache.c",
+"src": "src/GLI/Texture.c",
 "len": 210,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004251B0",
 "name": "GLI_fn_vCloseBigFileTextures",
-"src": "src/GLI/Cache.c",
+"src": "src/GLI/Texture.c",
 "len": 14,
 "verdict": "EXACT"
 },
@@ -7052,7 +7052,7 @@
 "addr": "0x00425D10",
 "name": "GLI_vDivideBitmapSurfaceBy2NonZero",
 "src": "src/GLI/Texture.c",
-"len": 544,
+"len": 527,
 "verdict": "MISMATCH"
 },
 {
@@ -7101,7 +7101,7 @@
 "addr": "0x004268D0",
 "name": "GLI_PC_fn_vSetTextureLodFromMinSide",
 "src": "src/GLI/Texture.c",
-"len": 106,
+"len": 104,
 "verdict": "MISMATCH"
 },
 {

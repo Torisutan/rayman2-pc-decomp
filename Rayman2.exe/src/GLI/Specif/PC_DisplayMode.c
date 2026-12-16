@@ -41,6 +41,9 @@ typedef long (__cdecl *pfn_SetCommonFct_t)(char const *, void *);
 
 #include "GLI/Brightness.h"
 
+/* 0x004A0484 */
+static long GLI_PC_gs_lDeferredModeSentinel = -1;
+
 MTH_tdxReal GLI_g_xBrightness = 0.5f;            /* 0x4A0488 */
 static const unsigned long GLI_K_xOneOver100_bits = 0x3C23D70Au;
 #define GLI_K_xOneOver100  (*(const float *)&GLI_K_xOneOver100_bits)
@@ -84,9 +87,6 @@ static long          GLI_PC_g_lCurrentModeIndex;
 static GLI_PC_tdstStandardDisplayMode GLI_PC_a_stStandardDisplayMode[3];   /* 0x00504300 */
 
 static GLI_PC_tdstDisplayMode GLI_PC_a_stDisplayMode[36];   /* 0x00504320 */
-
-/* 0x004A0484 */
-static long GLI_PC_gs_lDeferredModeSentinel = -1;
 
 #include "ACP/ACP_types.h"
 #include "GLI/VisuS_st.h"
