@@ -1352,9 +1352,11 @@ tdstNodeInterpret *__cdecl fn_p_stFogProcedure(
 
             GLI_xFogFar = xDist;
 
-            /* 0x503DA4 */
             M_EvalNextParameter(&stParam);
-            GLI_xFogInfinite = M_ReturnParam_xValue(&stParam);
+            xDist=M_ReturnParam_xValue(&stParam);
+
+            /* 0x00468CC2 */
+            GLI_xFogInfinite = xDist;
         }
         return(p_stTree);
         break;
@@ -4660,8 +4662,6 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
     enum tdeProcedureId_  eProcedureId  = M_eProcedureIdInterpret(p_stTree-1);
     HIE_tdstSuperObject  *hCamera;
     AI_tdstGetSetParam    stParam;
-    tdstNodeInterpret *p_stNode;
-    tdstNodeInterpret *p_stRet;
 
     float xCenterValue, xMinimumAngle, xRotationSpeed, xJoystickInertia;
     long  iMovementPlane, iRotationAsked, iComputeStrafeSector;
@@ -4677,28 +4677,26 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
     MTH_tdxReal xDt;
     float xPow, xCoeff;
 
-    MTH3D_tdstVector stJoyVector = {0.0f, 0.0f, 0.0f};
+    MTH3D_tdstVector stJoyVector;
     MTH3D_tdstVector stSightVector;
-    MTH3D_tdstVector stI, stJ, stK;
-    MTH3D_tdstVector *pPersoV0 = 0, *pPersoV1 = 0, *pPersoV2 = 0;
-    MTH3D_tdstVector *pCamV0 = 0,   *pCamV1 = 0,   *pCamV2 = 0;
+    MTH3D_tdstVector *p_stTmpV0,*p_stTmpV1,*p_stTmpV2;
     POS_tdstCompletePosition *pPersoGlobal;
     void *hDynam;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
-    p_stNode = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    M_EvalNextParameter(&stParam);
     xCenterValue = M_ReturnParam_xValue(&stParam);
-    p_stNode = fn_p_stEvalTree(p_SuperObjPerso, p_stNode, &stParam);
+    M_EvalNextParameter(&stParam);
     xMinimumAngle = M_ReturnParam_xValue(&stParam) * AI_3D_xDegToRad;
-    p_stNode = fn_p_stEvalTree(p_SuperObjPerso, p_stNode, &stParam);
+    M_EvalNextParameter(&stParam);
     xRotationSpeed = M_ReturnParam_xValue(&stParam);
-    p_stNode = fn_p_stEvalTree(p_SuperObjPerso, p_stNode, &stParam);
+    M_EvalNextParameter(&stParam);
     xJoystickInertia = M_ReturnParam_xValue(&stParam);
-    p_stNode = fn_p_stEvalTree(p_SuperObjPerso, p_stNode, &stParam);
+    M_EvalNextParameter(&stParam);
     iMovementPlane = M_ReturnParam_lValue(&stParam);
-    p_stNode = fn_p_stEvalTree(p_SuperObjPerso, p_stNode, &stParam);
+    M_EvalNextParameter(&stParam);
     iRotationAsked = M_GetSetParam_lValue(&stParam);
-    p_stRet = fn_p_stEvalTree(p_SuperObjPerso, p_stNode, &stParam);
+    M_EvalNextParameter(&stParam);
     iComputeStrafeSector = M_GetSetParam_lValue(&stParam);
 
     if (iMovementPlane == 0)
@@ -4764,8 +4762,9 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
                 xPow = MTH_M_xMul(xPow, xPow);
                 break;
             }
-            xKbdY = MTH_M_xAdd(MTH_M_xMul(MTH_M_xSub(AI_PAD_xPrevY, xKbdY), xPow), xKbdY);
+            /* 0x0046E70B */
             xKbdX = MTH_M_xAdd(MTH_M_xMul(MTH_M_xSub(AI_PAD_xPrevX, xKbdX), xPow), xKbdX);
+            xKbdY = MTH_M_xAdd(MTH_M_xMul(MTH_M_xSub(AI_PAD_xPrevY, xKbdY), xPow), xKbdY);
         }
         iXValue = (int)xKbdX;
         iYValue = (int)xKbdY;
@@ -4895,6 +4894,7 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
 
         MTH3D_tdstVector stV1, stV2;
         MTH_tdxReal xDotX, xDotZ;
+        MTH3D_tdstVector *p_stCamV0,*p_stCamV1,*p_stCamV2;
 
         if ( ! MTH3D_M_bIsNullVector(&stJoyVector) )
         {
@@ -4902,9 +4902,9 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
             MTH3D_M_vMulScalarVector(&stJoyVector, xAnalogForce, &stJoyVector);
         }
 
-        POS_fn_vGetRotationVector(pPersoGlobal, &pPersoV0, &pPersoV1, &pPersoV2);
-        POS_fn_vGetRotationVector(AI_3D_M_pGlobalMatrix(hCamera), &pCamV0, &pCamV1, &pCamV2);
-        xDotX = MTH3D_M_xDotProductVector(pPersoV0, pCamV0);
+        POS_fn_vGetRotationVector(pPersoGlobal, &p_stTmpV0, &p_stTmpV1, &p_stTmpV2);
+        POS_fn_vGetRotationVector(AI_3D_M_pGlobalMatrix(hCamera), &p_stCamV0, &p_stCamV1, &p_stCamV2);
+        xDotX = MTH3D_M_xDotProductVector(p_stTmpV0, p_stCamV0);
         xDotX = MTH_M_xMul(
             MTH_M_xSign(xDotX),
             MTH_M_xMin(
@@ -4918,7 +4918,7 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
                 )
             )
         ));
-        xDotZ = MTH3D_M_xDotProductVector(pPersoV2, pCamV2);
+        xDotZ = MTH3D_M_xDotProductVector(p_stTmpV2, p_stCamV2);
         xDotZ = MTH_M_xMul(
             MTH_M_xSign(xDotZ),
             MTH_M_xMin(
@@ -4933,8 +4933,8 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
             )
         ));
 
-        MTH3D_M_vMulScalarVector(&stV1, MTH_M_xMul(xDotX, stJoyVector.xX), pPersoV0);
-        MTH3D_M_vMulScalarVector(&stV2, MTH_M_xMul(xDotZ, stJoyVector.xZ), pPersoV2);
+        MTH3D_M_vMulScalarVector(&stV1, MTH_M_xMul(xDotX, stJoyVector.xX), p_stTmpV0);
+        MTH3D_M_vMulScalarVector(&stV2, MTH_M_xMul(xDotZ, stJoyVector.xZ), p_stTmpV2);
         MTH3D_M_vAddVector(&stJoyVector, &stV1, &stV2);
 
         xAngleRotation = 0.0f;
@@ -4942,9 +4942,10 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
     else
     {
 
+        MTH3D_tdstVector stI, stJ, stK;
+        MTH3D_tdstMatrix stSystem;
         ACP_tdxBool bVectorToTargetIsNull;
         MTH_tdxReal xDotProd, xDynamicRotation;
-        MTH3D_tdstMatrix stSystem;
 
         stK.xX = MTH_C_ZERO; stK.xY = MTH_C_ZERO; stK.xZ = MTH_C_ONE;
 
@@ -4965,12 +4966,12 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
         if (bVectorToTargetIsNull || (iYValue < 0) || MTH_M_bGreater(MTH_M_xAbs(stJ.xZ), MTH_M_xFloatToReal(0.8f)))
         {
 
-            POS_fn_vGetRotationVector(AI_3D_M_pGlobalMatrix(hCamera), &pCamV0, &pCamV1, &pCamV2);
-            stJ = *pCamV1;
+            POS_fn_vGetRotationVector(AI_3D_M_pGlobalMatrix(hCamera), &p_stTmpV0, &p_stTmpV1, &p_stTmpV2);
+            stJ = *p_stTmpV1;
             stJ.xZ = MTH_C_ZERO;
             if (MTH3D_M_bIsNullVector(&stJ))
             {
-                stJ = *pCamV2;
+                stJ = *p_stTmpV2;
                 stJ.xZ = MTH_C_ZERO;
             }
             MTH3D_M_vNormalizeVector(&stJ, &stJ);
@@ -4985,8 +4986,8 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
 
             if (MTH3D_M_bIsNullVector(&stJ))
             {
-                POS_fn_vGetRotationVector(AI_3D_M_pGlobalMatrix(hCamera), &pCamV0, &pCamV1, &pCamV2);
-                stJ = *pCamV2;
+                POS_fn_vGetRotationVector(AI_3D_M_pGlobalMatrix(hCamera), &p_stTmpV0, &p_stTmpV1, &p_stTmpV2);
+                stJ = *p_stTmpV2;
                 stJ.xZ = MTH_C_ZERO;
                 if (MTH3D_M_bIsNullVector(&stJ))
                 {
@@ -5005,8 +5006,8 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
         }
         MTH3D_M_vNormalizeVector(&stJoyVector, &stJoyVector);
 
-        POS_fn_vGetRotationVector(pPersoGlobal, &pPersoV0, &pPersoV1, &pPersoV2);
-        MTH3D_M_vNegVector(&stSightVector, pPersoV1);
+        POS_fn_vGetRotationVector(pPersoGlobal, &p_stTmpV0, &p_stTmpV1, &p_stTmpV2);
+        MTH3D_M_vNegVector(&stSightVector, p_stTmpV1);
         stSightVector.xZ = MTH_C_ZERO;
         if (MTH3D_M_bIsNullVector(&stSightVector))
         {
@@ -5111,7 +5112,7 @@ fin:
     IPT_g_FieldPadSector           = iComputeStrafeSector;
     IPT_g_FieldPadAnalogForce      = xAnalogForce;
     IPT_g_FieldPadTrueAnalogForce  = xTrueAnalogForce;
-    return p_stRet;
+    return p_stTree;
 }
 
 /* 0x0046F830 */
@@ -5542,20 +5543,18 @@ tdstNodeInterpret *__cdecl fn_p_stCode4ValideNomDuSlot(
 {
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
     AI_tdstGetSetParam    stParam;
-    tdstNodeInterpret *p_stNext;
     long                  lSlot;
     long                  lScore;
     long                  lWalk;
     char                 *pName;
     GAM_tdstSaveSlot     *pNode;
-    GAM_tdstSaveSlot     *pOldHead;
 
-    p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    lSlot = stParam.uParam.lValue;
-    p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stNext, &stParam);
+    M_EvalNextParameter(&stParam);
+    lSlot = M_GetSetParam_lValue(&stParam);
+    M_EvalNextParameter(&stParam);
     pName = fn_szGetStringFromTextOrStringParam(&stParam);
-    p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stNext, &stParam);
-    lScore = stParam.uParam.lValue;
+    M_EvalNextParameter(&stParam);
+    lScore = M_GetSetParam_lValue(&stParam);
     if (lScore < 0)
     {
         lScore = 0;
@@ -5568,60 +5567,48 @@ tdstNodeInterpret *__cdecl fn_p_stCode4ValideNomDuSlot(
     if (pName == NULL)
     {
         g_stGameOptions.a_szSlotNames[lSlot - 1][C_ucSaveGameSlotNameLength] = 0;
-        return p_stNext;
+        return p_stTree;
     }
 
-    if (eProcedureId != eProc_ValideNomDuSlot)
+    if (eProcedureId == eProc_ValideNomDuSlot)
     {
-        return p_stNext;
-    }
-
-    if (lSlot == 0)
-    {
-        GAM_PC_fn_lEnsureDefaultSaveSlot();
-        return p_stNext;
-    }
-
-    while (*pName == '/')
-    {
-        pName++;
-        while (*pName != ':')
+        if (lSlot == 0)
         {
-            pName++;
+            GAM_PC_fn_lEnsureDefaultSaveSlot();
+            return p_stTree;
         }
-        pName++;
-    }
-    pName[3] = '\0';
 
-    pNode = GAM_PC_g_p_stSaveSlotHead;
-    if (GAM_PC_g_lNbSaveSlots < lSlot)
-    {
-        pOldHead = GAM_PC_g_p_stSaveSlotHead;
-        pNode = (GAM_tdstSaveSlot *)TMP_fnp_vMalloc(sizeof(GAM_tdstSaveSlot));
-        GAM_PC_g_p_stSaveSlotHead = pNode;
-        pNode->pNext = pOldHead;
-        GAM_PC_g_lNbSaveSlots = GAM_PC_g_lNbSaveSlots + 1;
-        pNode->lSlotId = GAM_PC_g_lNbSaveSlots;
-        GAM_PC_g_ulSaveSlotCount2 = 0;
-    }
-    else
-    {
-        GAM_PC_g_ulSaveSlotCount2 = 1;
-        if (lSlot > 1)
+        /* 0x00470362 */
+        while (*pName++ == '/')
+            while (*pName++ != ':')
+                ;
+        pName[2] = '\0';
+
+        pNode = GAM_PC_g_p_stSaveSlotHead;
+        if (lSlot > GAM_PC_g_lNbSaveSlots)
         {
-            lWalk = lSlot - 1;
-            do {
+            GAM_PC_g_p_stSaveSlotHead = (GAM_tdstSaveSlot *)TMP_fnp_vMalloc(sizeof(GAM_tdstSaveSlot));
+            GAM_PC_g_p_stSaveSlotHead->pNext = pNode;
+            GAM_PC_g_lNbSaveSlots++;
+            GAM_PC_g_p_stSaveSlotHead->lSlotId = GAM_PC_g_lNbSaveSlots;
+            pNode = GAM_PC_g_p_stSaveSlotHead;
+            GAM_PC_g_ulSaveSlotCount2 = 0;
+        }
+        else
+        {
+            GAM_PC_g_ulSaveSlotCount2 = 1;
+            for (lWalk = 1 ; lWalk < lSlot ; lWalk++)
                 pNode = pNode->pNext;
-                lWalk--;
-            } while (lWalk != 0);
         }
+
+        strcpy(pNode->szScoreTail, pNode->szNameScore);
+
+        if (lScore < 100)
+            sprintf(pNode->szNameScore, "%3s 0%2.1f", GAM_g_szSlotNameWork, (float)lScore * 0.1f);
+        else
+            sprintf(pNode->szNameScore, "%3s %2.1f", GAM_g_szSlotNameWork, (float)lScore * 0.1f);
     }
-
-    strcpy(pNode->szScoreTail, pNode->szNameScore);
-
-    sprintf(pNode->szNameScore,(lScore < 100) ? "%3s 0%2.1f" : "%3s %2.1f", GAM_g_szSlotNameWork,(double)((float)lScore * 0.1f));
-
-    return p_stNext;
+    return p_stTree;
 }
 tdstNodeInterpret *__cdecl fn_p_stCode4RestoreNomDuSlot(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
@@ -6809,7 +6796,6 @@ tdstNodeInterpret *__cdecl fn_p_stPlayDemo(
     char               szMapName[40];
     char              *p_cMapName;
     char              *p_cDollar;
-    char               cNext;
 
     M_EvalNextParameter(&stParam);
     p_cMapName = fn_szGetStringFromTextOrStringParam(&stParam);
@@ -6818,23 +6804,25 @@ tdstNodeInterpret *__cdecl fn_p_stPlayDemo(
     {
         strcpy(szMapName, fn_p_szGetLevelName());
         p_cDollar = strchr(p_cMapName, '$');
-        if (p_cDollar == NULL)
-            goto l_NextParams;
-        cNext = p_cDollar[1];
+        if (p_cDollar != NULL)
+        {
+            p_cDollar++;
+            if (*p_cDollar != '*')
+                atol(p_cDollar);
+        }
     }
     else
     {
         strcpy(szMapName, p_cMapName);
         p_cDollar = strchr(szMapName, '$');
-        if (p_cDollar == NULL)
-            goto l_NextParams;
-        cNext = p_cDollar[1];
-        *p_cDollar = '\0';
+        if (p_cDollar != NULL)
+        {
+            *p_cDollar = '\0';
+            p_cDollar++;
+            if (*p_cDollar != '*')
+                atol(p_cDollar);
+        }
     }
-    if (cNext != '*')
-        atol(p_cDollar + 1);
-
-l_NextParams:
 
     M_EvalNextParameter(&stParam);
     fn_szGetStringFromTextOrStringParam(&stParam);

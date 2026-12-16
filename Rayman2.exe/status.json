@@ -16741,7 +16741,7 @@
 "name": "fn_p_stFogProcedure",
 "src": "src/AI/Procedur.c",
 "len": 756,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00468E90",
@@ -17062,7 +17062,7 @@
 "addr": "0x0046E450",
 "name": "fn_p_stReadAnalogJoystickMario",
 "src": "src/AI/Procedur.c",
-"len": 5133,
+"len": 5041,
 "verdict": "MISMATCH"
 },
 {
@@ -17181,7 +17181,7 @@
 "addr": "0x004702A0",
 "name": "fn_p_stCode4ValideNomDuSlot",
 "src": "src/AI/Procedur.c",
-"len": 410,
+"len": 430,
 "verdict": "MISMATCH"
 },
 {
@@ -17405,7 +17405,7 @@
 "addr": "0x00471E80",
 "name": "fn_p_stPlayDemo",
 "src": "src/AI/Procedur.c",
-"len": 288,
+"len": 290,
 "verdict": "MISMATCH"
 },
 {
