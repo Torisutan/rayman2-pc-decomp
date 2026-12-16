@@ -17,8 +17,6 @@
 
 #include "MEC/ParsData.h"
 
-typedef int CAM_tdxCtxKnob0, CAM_tdxCtxKnob1, CAM_tdxCtxKnob2;
-
 #include "GAM/Actions/SectInfo.h"
 
 #include "MEC/macdpid.h"
