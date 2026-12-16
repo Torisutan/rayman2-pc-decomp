@@ -5,8 +5,6 @@
 #include "IPT/IPT_Def.h"
 #include "IPT/IPT_Main.h"
 
-extern const float IPT_g_xDefaultAnalogicValue;
-
 /* 0x004B9C68 */
 extern int IPT_PC_g_bMouseEnabled;
 

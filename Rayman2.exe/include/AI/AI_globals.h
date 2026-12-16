@@ -15,9 +15,6 @@ EXTERN char gcGlobAleat;   /* 0x004A7070 */
 /* 0x004A544C */
 EXTERN char AI_CAM_gs_cCanTestStatic;
 
-/* 0x0049CCE4 */
-extern const float AI_K_xRadToDeg;
-
 EXTERN char gcSimulateNotU64;   /* 0x004B9C34 */
 EXTERN char AI_CAM_c_RefAxisIsAlreadyComputed;
 EXTERN char AI_CAM_c_NoDynChangeTheta;

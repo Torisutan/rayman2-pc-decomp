@@ -2,6 +2,9 @@
 #include "GAM/GAM_types.h"
 #include "FON/fontext.h"
 #include "RND/RND.h"
+
+#define FON_MainFile
+#include "FON/fonerm.h"
 #if defined(RAYMAN2_ADVANCED_SETTINGS)
 #include "GAM/GAM_advset.h"
 #endif

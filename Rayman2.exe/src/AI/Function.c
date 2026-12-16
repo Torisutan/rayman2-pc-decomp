@@ -326,12 +326,8 @@ static void AI_fn_vStorePersoPosition(HIE_tdstSuperObject *p_SuperObj, AI_tdstGe
     p_stValue->eType = E_vt_Vector;
 }
 
-static const unsigned long AI_FUNC_xDegToRad_bits = 0x3C8EFA35u;
-
 #define _WP_D_WAYPOINT_FRIEND_
 #include "AI/WPWayPt.h"
-#define AI_FUNC_xDegToRad   (*(const float *)&AI_FUNC_xDegToRad_bits)
-#define AI_FUNC_xRadToDeg   AI_K_xRadToDeg   /* 0x0049CCE4 *//* 0x004809B0 */
 
 #define AI_FUNC_xReadReal(v)  ((v)->eType == 8 ? (v)->uParam.xValue : (float)(v)->uParam.lValue)
 
@@ -5256,7 +5252,7 @@ tdstNodeInterpret *__cdecl fn_p_stDistanceFunction(
             xAngleEnd = fn_xComputeDirectionAngle(&stVector2);
             xAngleEnd = fn_xRealModuloAround(MTH_C_ZERO, MTH_C_2Pi, xAngleEnd);
 
-            xDeltaAngle = fn_xComputeBestEcartDirectionAngle(xAngleStart, xAngleEnd) * AI_FUNC_xRadToDeg;
+            xDeltaAngle = MTH_M_xRadToDeg(fn_xComputeBestEcartDirectionAngle(xAngleStart, xAngleEnd));
 
             M_Full_GetSetParam_Float(p_stValue, xDeltaAngle);
             return (p_stTree);

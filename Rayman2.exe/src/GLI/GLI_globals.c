@@ -106,11 +106,6 @@ char GLI_PC_g_aszTexArchiveFileName[0x100] = "BINARY_TEX_GLOBALS.BIN";
 unsigned char GLI_PC_g_aucErrorChannelId = 0xff;
 unsigned char GLI_PC_g_aucRandomPickEnabled;
 
-const float GLI_K_xOne = 1.0f;   /* 0x0049C63C */
-
-const float GLI_K_xOneOver255 = (float)(1.0 / 255.0);   /* 0x0049C638 */
-const float GLI_PRJ_K_xHalf   = 0.5f;                    /* 0x0049C64C */
-
 unsigned long GLI_PC_g_ulRequestedWidth;
 unsigned long GLI_PC_g_ulRequestedHeight;
 unsigned long GLI_PC_g_ulRequestedBpp;

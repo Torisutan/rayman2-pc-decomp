@@ -51,30 +51,24 @@ extern POS_tdstCompletePosition *g_p_stCurrentInCamCoordsMatrix;
 
 #define GLI_SPRITE_MATERIAL_MASK   (GLI_C_lAllIsEnable - GLI_C_lIsTestingBackface - GLI_C_lIsNotGrided)
 
-#define GLI_PRJ_K_xNegOne (-1.0f)
-
-#define GLI_PRJ_K_xOne    GLI_K_xOne   /* 0x0049c63c */
-
 #include "GLI/u_Draw.h"
 
 #define GLI_g_xInternalAlpha (GLI_BIG_GLOBALS->xGlobalAlpha)
-#define GLI_K_xZero          (0.0f)
-#define GLI_K_x255           (255.0f)
 
 void __cdecl GLI_vSetGlobalAlpha(float xAlpha)
 {
-    GLI_g_xInternalAlpha = xAlpha * GLI_K_xOneOver255;
+    GLI_g_xInternalAlpha = xAlpha * (1.0f / 255.0f);
     if (GLI_g_xInternalAlpha > 1.0f) {
         GLI_g_xInternalAlpha = 1.0f;
     }
-    if (GLI_g_xInternalAlpha < GLI_K_xZero) {
-        GLI_g_xInternalAlpha = GLI_K_xZero;
+    if (GLI_g_xInternalAlpha < 0.0f) {
+        GLI_g_xInternalAlpha = 0.0f;
     }
 }
 
 MTH_tdxReal GLI_vGetGlobalAlpha(void)
 {
-    return GLI_g_xInternalAlpha * GLI_K_x255;
+    return GLI_g_xInternalAlpha * 255.0f;
 }
 
 void __cdecl GLI_PC_vProjectVerticesToScreen(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals)
@@ -92,11 +86,11 @@ void __cdecl GLI_PC_vProjectVerticesToScreen(struct GLI_tdstInternalGlobalValues
             p_xDest += 2;
             p_xDest[-2] = ((p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_2.xX * p_xSrc[-1] +
                             p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_1.xX * p_xSrc[-2] +
-                            p_xSrc[-3] * p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_0.xX) - GLI_PRJ_K_xNegOne) * GLI_PRJ_K_xHalf;
-            p_xDest[-1] = (GLI_PRJ_K_xOne -
+                            p_xSrc[-3] * p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_0.xX) - (-1.0f)) * 0.5f;
+            p_xDest[-1] = (1.0f -
                            (p_xSrc[-3] * p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_0.xY +
                             p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_1.xY * p_xSrc[-2] +
-                            p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_2.xY * p_xSrc[-1])) * GLI_PRJ_K_xHalf;
+                            p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_2.xY * p_xSrc[-1])) * 0.5f;
         } while (p_xSrc < p_xSrcEnd);
     }
 }
@@ -129,12 +123,12 @@ void __cdecl GLI_vDoMaterialSelection(
     ulFlatMode = p_stGlobals->lCurrentDrawMask & 8;
     if (ulFlatMode != 0)
     {
-        xVar11 = GLI_K_xOne;
+        xVar11 = 1.0f;
         ulColor = 0xffffffff;
     }
     else if (p_stGlobals->xGlobalAlpha == 1.0)
     {
-        xVar11 = GLI_PRJ_K_xHalf;
+        xVar11 = 0.5f;
         ulColor = 0xffffffff;
     }
     else
@@ -146,7 +140,7 @@ void __cdecl GLI_vDoMaterialSelection(
         lB = (long)(p_stGlobals->hCurrentMaterial->stAmbient.xB * 255.0f);
         ulColor = (((ulBits << 8) | ((unsigned long)lR & 0xff)) << 8 | ((unsigned long)lG & 0xff)) << 8
                 | ((unsigned long)lB & 0xff);
-        xVar11 = p_stGlobals->xGlobalAlpha * GLI_PRJ_K_xHalf;
+        xVar11 = p_stGlobals->xGlobalAlpha * 0.5f;
     }
 
     p_stTexture = p_stGlobals->p_stCurrentTexture;
@@ -198,12 +192,12 @@ void __cdecl GLI_vDoMaterialSelection(
         p_stGlobals->GLI_stColorsMul.xA = 0.0f;
     }
 
-    p_stGlobals->GLI_stColorsAdd.xR = (GLI_g_xBrightness - GLI_PRJ_K_xHalf) + p_stGlobals->GLI_stColorsAdd.xR;
-    p_stGlobals->GLI_stColorsAdd.xG = (GLI_g_xBrightness - GLI_PRJ_K_xHalf) + p_stGlobals->GLI_stColorsAdd.xG;
-    p_stGlobals->GLI_stColorsAdd.xB = (GLI_g_xBrightness - GLI_PRJ_K_xHalf) + p_stGlobals->GLI_stColorsAdd.xB;
-    p_stGlobals->GLI_stColorsMul.xR = (GLI_g_xBrightness - GLI_PRJ_K_xHalf) + p_stGlobals->GLI_stColorsMul.xR;
-    p_stGlobals->GLI_stColorsMul.xG = (GLI_g_xBrightness - GLI_PRJ_K_xHalf) + p_stGlobals->GLI_stColorsMul.xG;
-    p_stGlobals->GLI_stColorsMul.xB = (GLI_g_xBrightness - GLI_PRJ_K_xHalf) + p_stGlobals->GLI_stColorsMul.xB;
+    p_stGlobals->GLI_stColorsAdd.xR = (GLI_g_xBrightness - 0.5f) + p_stGlobals->GLI_stColorsAdd.xR;
+    p_stGlobals->GLI_stColorsAdd.xG = (GLI_g_xBrightness - 0.5f) + p_stGlobals->GLI_stColorsAdd.xG;
+    p_stGlobals->GLI_stColorsAdd.xB = (GLI_g_xBrightness - 0.5f) + p_stGlobals->GLI_stColorsAdd.xB;
+    p_stGlobals->GLI_stColorsMul.xR = (GLI_g_xBrightness - 0.5f) + p_stGlobals->GLI_stColorsMul.xR;
+    p_stGlobals->GLI_stColorsMul.xG = (GLI_g_xBrightness - 0.5f) + p_stGlobals->GLI_stColorsMul.xG;
+    p_stGlobals->GLI_stColorsMul.xB = (GLI_g_xBrightness - 0.5f) + p_stGlobals->GLI_stColorsMul.xB;
 }
 
 void __cdecl GLI_ComputeClippingMask(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stG)

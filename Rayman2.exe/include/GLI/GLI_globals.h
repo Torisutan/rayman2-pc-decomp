@@ -183,13 +183,6 @@ extern unsigned char GLI_PC_g_aucRandomPickEnabled;
 extern char GLI_PC_g_aszTexArchiveFileName[0x100];
 #define GLI_PC_g_szTexArchiveFileName (GLI_PC_g_aszTexArchiveFileName)
 
-/* 0x0049C63C */
-extern const float GLI_K_xOne;
-
-/* 0x0049C638 */
-extern const float GLI_K_xOneOver255;
-extern const float GLI_PRJ_K_xHalf;
-
 extern unsigned long GLI_PC_g_ulRequestedWidth;   /* 0x005047FC */
 extern unsigned long GLI_PC_g_ulRequestedHeight;  /* 0x00504800 */
 extern unsigned long GLI_PC_g_ulRequestedBpp;     /* 0x00504808 */

@@ -54,16 +54,13 @@
 /* 0x0045FEB0 */
 extern long __cdecl _ftol(void);
 
-/* 0x004A0FE0 */
-const unsigned long IPT_KW_aulCorrectionTable[46] = {
-    0x3F800000, 0x3F800818, 0x3F802058, 0x3F8048BF, 0x3F808134, 0x3F80C9A7,
-    0x3F8121FF, 0x3F818A11, 0x3F8201CD, 0x3F8288F0, 0x3F831F58, 0x3F83C4CA,
-    0x3F847914, 0x3F853BF3, 0x3F860D2C, 0x3F86EC85, 0x3F87D9A1, 0x3F88D44E,
-    0x3F89DC38, 0x3F8AF113, 0x3F8C129D, 0x3F8D4079, 0x3F8E7A5B, 0x3F8FC001,
-    0x3F91110E, 0x3F926D40, 0x3F93D439, 0x3F9545B7, 0x3F96C16E, 0x3F984702,
-    0x3F99D639, 0x3F9B6EC6, 0x3F9D1056, 0x3F9EBAAE, 0x3FA06D7A, 0x3FA22889,
-    0x3FA3EB85, 0x3FA5B635, 0x3FA7885D, 0x3FA961C3, 0x3FAB421C, 0x3FAD293D,
-    0x3FAF16E3, 0x3FB10ADD, 0x3FB304EE, 0x3FB504F7
+float IPT_KW_a_xCorrectionTable[46] = {
+    1.0f, 1.000247f, 1.000987f, 1.00222f, 1.003943f, 1.006154f, 1.00885f, 1.012026f,
+    1.01568f, 1.019804f, 1.024394f, 1.029443f, 1.034945f, 1.040892f, 1.047277f, 1.054093f,
+    1.061329f, 1.068979f, 1.077033f, 1.085482f, 1.094318f, 1.10353f, 1.113109f, 1.123047f,
+    1.133333f, 1.143959f, 1.154914f, 1.16619f, 1.177778f, 1.189667f, 1.20185f, 1.214318f,
+    1.227061f, 1.240072f, 1.253341f, 1.266862f, 1.280625f, 1.294623f, 1.308849f, 1.323296f,
+    1.337955f, 1.352821f, 1.367886f, 1.383144f, 1.398588f, 1.414214f
 };
 
 #define IPT_C_KeyWordElementSize 8
@@ -570,7 +567,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue(IPT_tdst
         /* 0x49C6C0 */
         xAngle = 7.853981633974482E-1 - fabs(dAngle - 7.853981633974482E-1);
         lIndex = (long)(xAngle * -MTH_C_180ByPi);
-        xValue = xNorm / *((const float *)IPT_KW_aulCorrectionTable - lIndex);
+        xValue = xNorm / IPT_KW_a_xCorrectionTable[-lIndex];
 
         xValue = (MTH_C_ZERO > xValue) ? MTH_C_ZERO : xValue;
         if (100.0f < xValue)

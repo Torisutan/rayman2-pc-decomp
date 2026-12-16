@@ -121,7 +121,7 @@ float __cdecl IPT_fn_lGetAnalogicValue(IPT_tdstEntryElement *_hEntryElement)
 
     if (_hEntryElement != NULL)
         return _hEntryElement->xAnalogicValue;
-    return IPT_g_xDefaultAnalogicValue;
+    return MTH_C_ZERO;
 }
 
 #define IPT_C_swKeyWordKeyPressed   ((short)0xf006)

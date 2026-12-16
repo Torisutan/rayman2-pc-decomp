@@ -24,7 +24,7 @@
 #include "IPT/IPT.h"
 #include "TMP/ErmTmp.h"
 #include "SND/SND_globals.h"
-unsigned char g_ucFONModuleId = 0xFF;   /* 0x0049F6AC */
+#include "FON/fonerm.h"
 static SNA_tdstLoadListEntry SNA_gs_aLoadList[10] = {
     { &g_ucGameModuleId,          1 },  /* 0x4A2028 */
     { &g_ucGEOModuleId,           2 },

@@ -1649,7 +1649,7 @@
 "name": "fn_vTreatDynamicHierarchy",
 "src": "src/GAM/GameEng.c",
 "len": 585,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040AA10",
@@ -1670,7 +1670,7 @@
 "name": "fn_vSendBackGroundColor",
 "src": "src/GAM/GameEng.c",
 "len": 151,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040ADA0",
@@ -7613,7 +7613,7 @@
 "name": "GLI_vDoMaterialSelection",
 "src": "src/GLI/Object.c",
 "len": 780,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042A720",
@@ -7752,7 +7752,7 @@
 "addr": "0x0042B480",
 "name": "GLI_PC_fn_vBlendScanlineRGB",
 "src": "src/GLI/PixFmt.c",
-"len": 546,
+"len": 548,
 "verdict": "MISMATCH"
 },
 {
@@ -7900,7 +7900,7 @@
 "name": "GLI_PC_fn_vTrackMaxTextureBytes",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 87,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042C780",
@@ -8760,7 +8760,7 @@
 "addr": "0x004315F0",
 "name": "ISI_hComputeBlendRLI",
 "src": "src/ISI/ISI_Func.c",
-"len": 647,
+"len": 653,
 "verdict": "MISMATCH"
 },
 {
@@ -9559,7 +9559,7 @@
 "name": "MEC_fn_vEdgeAnalysis",
 "src": "src/MEC/MECCol.c",
 "len": 1707,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x004405D0",
@@ -11252,7 +11252,7 @@
 "addr": "0x0044D4F0",
 "name": "SNA_fn_bReadAllMemoryBlocks",
 "src": "src/MMG/SNA_reloc.c",
-"len": 1177,
+"len": 1170,
 "verdict": "MISMATCH"
 },
 {
@@ -15956,7 +15956,7 @@
 "addr": "0x0045F530",
 "name": "VIG_fn_vRefreshBarToVignette",
 "src": "src/VIG/Vignette.c",
-"len": 688,
+"len": 678,
 "verdict": "MISMATCH"
 },
 {
@@ -15971,14 +15971,14 @@
 "name": "VIG_fn_vLoadBMPVignette",
 "src": "src/VIG/Vignette.c",
 "len": 781,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0045FB90",
 "name": "GLI_PC_fn_szStristr",
 "src": "src/VIG/Vignette.c",
 "len": 92,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0045FBF0",
@@ -16159,7 +16159,7 @@
 "addr": "0x004626B0",
 "name": "CreateType35AGO",
 "src": "src/AGO/AGO.c",
-"len": 454,
+"len": 448,
 "verdict": "MISMATCH"
 },
 {

@@ -10,7 +10,6 @@ unsigned char g_a_ucBlocksNbInModule[255];
 
 /* 0x0050b1e0 */
 tdstGeneralChannelInfo g_stGeneralChannelInfo;
-tdstGeneralChannelInfo *const g_p_stMmgGeneralChannelInfo = &g_stGeneralChannelInfo;
 
 /* 0x0050b1e8 */
 struct tdstCurrentModeInfo_ * g_d_stCurrentModeInfo;

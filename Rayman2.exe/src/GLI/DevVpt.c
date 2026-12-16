@@ -12,6 +12,7 @@
 
 #include "GLD/GLD_Pub.h"
 #include "GLD/Specif/DevVpt.h"
+#include "GLD/Specif/MacroGLD.h"
 #include "GAM/GAM_PC_DrawLock.h"
 #include "GLI/Init_Gli_helpers.h"
 
@@ -23,8 +24,6 @@ static unsigned short GLD_PC_s_wTimerHandle = 0xBEEFu;   /* 0x0049FC50 */
 static float         GLD_PC_s_xTickToMsScale;           /* 0x004A7228 */
 static unsigned long GLD_PC_s_bSmoothWaitArmed;         /* 0x004A722C */
 static unsigned long GLD_PC_s_ulSmoothWaitFrames;       /* 0x004A7230 */
-
-static const char GLD_PC_s_szDriverVersion[] = "V5.9.0 - August 11th 1997";   /* 0x0049FC54 */
 
 static unsigned long GLD_PC_g_bSwapingDevice;      /* 0x4A720C */
 static unsigned long GLD_PC_g_bBlockSwaping;       /* 0x4A7210 */
@@ -74,7 +73,7 @@ long __cdecl GLD_fn_bInitGLD(void)
     }
 
     if ((short)TMR_fn_wInitLibrary() == C_wTimerError) {
-        Erm_M_UpdateLastError(GLD, C_ucErmDefaultChannel, E_uwGLD_CD_InitTimerLibFailed, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, (char *)GLD_PC_s_szDriverVersion);
+        Erm_M_UpdateLastError(GLD, C_ucErmDefaultChannel, E_uwGLD_CD_InitTimerLibFailed, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, _szPersonalMsg_);
         return 0;
     }
 
@@ -365,7 +364,7 @@ BOOL GLD_bCreateViewport(GLD_tdhDevice  hDev,
     if (!fn_bGetVPHandle(hDev, &hOldVP)) {
         *p_hVP = -1;
         memset(pstViewAttrib, 0xCC, sizeof(GLD_tdstViewportAttributes));
-        Erm_M_UpdateLastError(GLD, C_ucErmDefaultChannel, E_uwGLD_CRV_MaxNumberReached, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, (char *)GLD_PC_s_szDriverVersion);   /* 0x49FC54 */
+        Erm_M_UpdateLastError(GLD, C_ucErmDefaultChannel, E_uwGLD_CRV_MaxNumberReached, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, _szPersonalMsg_);   /* 0x49FC54 */
         return 0;
     }
 
@@ -772,7 +771,7 @@ long __cdecl GLD_PC_bRecreateDevice(GLD_tdhDevice hDev, GLD_tdpstDevice p_stDev)
 
     if (GLD_bDeleteDevice(hDev) == 0) {
         GLD_PC_g_bSwapingDevice = 0;
-        Erm_M_UpdateLastError(GLD, C_ucErmDefaultChannel, E_uwGLD_SDM_DeleteDeviceFailed, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, (char *)GLD_PC_s_szDriverVersion);
+        Erm_M_UpdateLastError(GLD, C_ucErmDefaultChannel, E_uwGLD_SDM_DeleteDeviceFailed, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, _szPersonalMsg_);
         GLD_PC_fn_vDebugReport("GLD - DevVpt", " GLD_bSwapDeviceMode",
                                "GLD_bDeleteDevice failed");
         return 0;
@@ -893,7 +892,7 @@ BOOL __cdecl GLD_fn_bChangeDeviceDisplayMode(GLD_tdhDevice hDev)
 
     if (GLD_bDeleteDevice(hDev) == 0) {
         GLD_PC_g_bSwapingDevice = 0;
-        Erm_M_UpdateLastError(GLD, C_ucErmDefaultChannel, E_uwGLD_SDM_DeleteDeviceFailed, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, (char *)GLD_PC_s_szDriverVersion);
+        Erm_M_UpdateLastError(GLD, C_ucErmDefaultChannel, E_uwGLD_SDM_DeleteDeviceFailed, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, _szPersonalMsg_);
         GLD_PC_fn_vDebugReport("GLD - DevVpt", " GLD_fn_bChangeDeviceDisplayMode",
                                "GLD_bDeleteDevice failed");
         return 0;
