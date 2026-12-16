@@ -3,7 +3,7 @@
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH_xNeg.h"
 #include "GEO/Element.h"
-#include "GAM/GAM_globals.h"
+#include "PRT/PrtSrc.h"
 
 /* 0x00447040 */
 void PRT_fn_vGenerateSpriteParticle
@@ -121,7 +121,7 @@ void PRT_fn_vSourceGenerateSpriteParticle
 
 	if ( PRT_fn_bComputeParticlesGeneration ( _p_stParticlesSource ) )
 	{
-		xNbParticlesToInject = (ACP_tdxIndex) MTH_M_xRealToLong ( MTH_M_xMul ( MTH_M_xLongToReal ( PRT_fn_xComputeNbParticlesToInject ( _p_stParticlesSource ) ), GAM_PC_g_xParticuleRate ) );
+		xNbParticlesToInject = (ACP_tdxIndex) MTH_M_xRealToLong ( MTH_M_xMul ( MTH_M_xLongToReal ( PRT_fn_xComputeNbParticlesToInject ( _p_stParticlesSource ) ), PRT_g_xNbParticlesFactor ) );
 
 		if ( xNbParticlesToInject > 0 )
 		{

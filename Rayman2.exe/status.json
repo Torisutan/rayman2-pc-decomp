@@ -7900,7 +7900,7 @@
 "name": "GLI_PC_fn_vTrackMaxTextureBytes",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 87,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0042C780",
@@ -8936,7 +8936,7 @@
 "name": "DNM_p_stObstacleCameraObstacle",
 "src": "src/MEC/DNMCame.c",
 "len": 4054,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00435640",
@@ -9216,7 +9216,7 @@
 "name": "MEC_fn_vDeleteBaseBackFace",
 "src": "src/MEC/MECTools.c",
 "len": 598,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00437780",
@@ -9230,7 +9230,7 @@
 "name": "MEC_fn_vDeleteHangingObstacle",
 "src": "src/MEC/MECTools.c",
 "len": 373,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00437970",
@@ -9559,7 +9559,7 @@
 "name": "MEC_fn_vEdgeAnalysis",
 "src": "src/MEC/MECCol.c",
 "len": 1707,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004405D0",
@@ -9580,7 +9580,7 @@
 "name": "MTH_fn_vVectorPlaneProjection",
 "src": "src/MEC/DNMMTH.c",
 "len": 231,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x004407A0",
@@ -10035,7 +10035,7 @@
 "name": "MOR_fn_xMorphing",
 "src": "src/MOR/u_morph.c",
 "len": 619,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00443C00",
@@ -10368,7 +10368,7 @@
 },
 {
 "addr": "0x004468D0",
-"name": "GAM_PC_fn_vSetParticuleRate",
+"name": "PRT_fn_vSetNbParticlesFactor",
 "src": "src/PRT/PrtSrc.c",
 "len": 10,
 "verdict": "EXACT"
@@ -10378,7 +10378,7 @@
 "name": "PRT_fn_vGeneratePointParticle",
 "src": "src/PRT/PointPrt.c",
 "len": 670,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00446B80",
@@ -10391,7 +10391,7 @@
 "addr": "0x00446C40",
 "name": "PRT_fn_vGenerateSegmentParticle",
 "src": "src/PRT/SegmtPrt.c",
-"len": 803,
+"len": 816,
 "verdict": "MISMATCH"
 },
 {
@@ -10405,7 +10405,7 @@
 "addr": "0x00447040",
 "name": "PRT_fn_vGenerateSpriteParticle",
 "src": "src/PRT/SprtPrt.c",
-"len": 758,
+"len": 771,
 "verdict": "MISMATCH"
 },
 {
@@ -15877,7 +15877,7 @@
 },
 {
 "addr": "0x0045EC20",
-"name": "GLI_PC_fn_vFirstInitUiState",
+"name": "VIG_fn_vFirstInit",
 "src": "src/VIG/Vignette.c",
 "len": 27,
 "verdict": "EXACT"
@@ -15956,7 +15956,7 @@
 "addr": "0x0045F530",
 "name": "VIG_fn_vRefreshBarToVignette",
 "src": "src/VIG/Vignette.c",
-"len": 678,
+"len": 688,
 "verdict": "MISMATCH"
 },
 {
@@ -15971,7 +15971,7 @@
 "name": "VIG_fn_vLoadBMPVignette",
 "src": "src/VIG/Vignette.c",
 "len": 781,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045FB90",

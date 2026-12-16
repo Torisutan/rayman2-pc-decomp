@@ -508,7 +508,7 @@ void GAM_PC_fn_vInitEngineModules(void)
     SAI_fn_vFirstInit();
     TMP_fn_vFirstInit();
     FIL_fn_vFirstInit();
-    GLI_PC_fn_vFirstInitUiState();
+    VIG_fn_vFirstInit();
     fn_vFirstInitAIMemory();
     fn_vFirstInitGameMemory();
     SND_PrintUsedStaticMemory();

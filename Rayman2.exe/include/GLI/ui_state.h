@@ -1,6 +1,9 @@
 #pragma once
 
-void __cdecl GLI_PC_fn_vFirstInitUiState(void);                        /* 0x0045EC20 */
+/* 0x004A4024 */
+extern unsigned char g_ucVIGModuleId;
+
+void __cdecl VIG_fn_vFirstInit(void);                        /* 0x0045EC20 */
 void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short p_uArg1,
                               unsigned short p_uArg2,
                               void *h_pGdiHandle);

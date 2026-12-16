@@ -1,6 +1,9 @@
+#define D_TMP_VariableDefine
+
+#include "ERM/CpaError.h"
+
 #include "TMP/Tmp_Ext.h"
 #include "TMP/ErmTmp.h"
-#include "ERM/CpaError.h"
 #include "MMG/MMG_alloc.h"
 #include "MMG/CpaMmg.h"
 

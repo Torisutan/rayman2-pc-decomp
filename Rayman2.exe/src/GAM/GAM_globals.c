@@ -10,9 +10,6 @@ unsigned char SNA_PC_g_ucMemorySnapshot;    /* 0x005116EC */
 /* 0x0049f080 */
 HANDLE g_hWnd_storage = (HANDLE)-1;
 
-/* 0x004A1234 */
-float GAM_PC_g_xParticuleRate = 1.0f;
-
 /* 0x004A6A90 */
 unsigned long GAM_g_ulQuitFlag;
 

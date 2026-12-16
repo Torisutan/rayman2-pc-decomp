@@ -13,7 +13,7 @@ EXTERN unsigned char AI_g_ucProcedureActionReturn;
 EXTERN char gcGlobAleat;   /* 0x004A7070 */
 
 /* 0x004A544C */
-EXTERN char AI_CAM_gs_cCanTestStatic;
+extern char AI_CAM_gs_cCanTestStatic;
 
 EXTERN char gcSimulateNotU64;   /* 0x004B9C34 */
 EXTERN char AI_CAM_c_RefAxisIsAlreadyComputed;

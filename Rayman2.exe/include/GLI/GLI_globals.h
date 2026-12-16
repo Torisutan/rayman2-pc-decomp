@@ -173,10 +173,8 @@ extern char GLI_PC_g_aszEnumModesDevice[0x20];
 #define GLI_PC_g_szEnumModesDriver (GLI_PC_g_aszEnumModesDriver)
 #define GLI_PC_g_szEnumModesDevice (GLI_PC_g_aszEnumModesDevice)
 
-/* 0x004A4024 */
-extern unsigned char GLI_PC_g_aucErrorChannelId;
+/* 0x005166C0 */
 extern unsigned char GLI_PC_g_aucRandomPickEnabled;
-#define GLI_PC_g_ucErrorChannelId    GLI_PC_g_aucErrorChannelId
 #define GLI_PC_g_ucRandomPickEnabled GLI_PC_g_aucRandomPickEnabled
 
 /* 0x004A05C0 */

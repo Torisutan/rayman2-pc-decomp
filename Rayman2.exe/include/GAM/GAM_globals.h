@@ -51,7 +51,6 @@ char g_cCDROM;
 #endif
 
 #include "GAM/Header.h"
-EXTERN float GAM_PC_g_xParticuleRate;
 
 #include "GAM/Header.h"
 EXTERN char g_cIsLevelOk;   /* 0x00500371 */

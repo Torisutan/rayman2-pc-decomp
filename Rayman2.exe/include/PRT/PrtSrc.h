@@ -53,6 +53,9 @@ typedef struct PRT_tdstParticlesSource_
 }
   PRT_tdstParticlesSource;
 
+/* 0x004A1234 */
+extern MTH_tdxReal PRT_g_xNbParticlesFactor;
+
 #define PRT_M_vCopyCloneParticlesSource( _p_stDstParticlesSource, _p_stSrcParticlesSource )\
   memcpy ( _p_stDstParticlesSource, _p_stSrcParticlesSource, sizeof ( PRT_tdstParticlesSource ) )
 
@@ -118,6 +121,6 @@ extern ACP_tdxBool PRT_fn_bComputeParticlesGeneration ( PRT_tdstParticlesSource 
 extern ACP_tdxIndex PRT_fn_xComputeNbParticlesToInject ( PRT_tdstParticlesSource *_p_stParticlesSource );
 
 /* 0x004468D0 */
-void __cdecl GAM_PC_fn_vSetParticuleRate(float xRate);
+extern void PRT_fn_vSetNbParticlesFactor ( MTH_tdxReal _xNbParticlesFactor );
 
 #endif

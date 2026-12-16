@@ -1,8 +1,5 @@
 #include "GLI/GLI_globals.h"
 #include "GLI/watrplan.h"
-#include "TMP/ErmTmp.h"
-
-unsigned char g_ucTMPModuleId = 0xFF;
 
 /* 0x004a7280 */
 struct FIL_tdstConcatFile_                    *GLI_g_hConcatTexturesFile;
@@ -99,11 +96,7 @@ char GLI_PC_g_aszDllFileName[0x104];
 char GLI_PC_g_aszEnumModesDriver[0x20];
 char GLI_PC_g_aszEnumModesDevice[0x20];
 
-/* 0x004A05C0 */
-char GLI_PC_g_aszTexArchiveFileName[0x100] = "BINARY_TEX_GLOBALS.BIN";
-
-/* 0x004A4024 */
-unsigned char GLI_PC_g_aucErrorChannelId = 0xff;
+/* 0x005166C0 */
 unsigned char GLI_PC_g_aucRandomPickEnabled;
 
 unsigned long GLI_PC_g_ulRequestedWidth;

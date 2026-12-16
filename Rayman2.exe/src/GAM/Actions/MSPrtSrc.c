@@ -501,7 +501,7 @@ void __cdecl fn_vMSPrtSrcSetParticlesProbabilistLifeTime(MS_tdxHandleToMSPrtSrc 
 /* 0x00414e70 */
 void __cdecl GAM_PC_fn_vMSPrtSrcSetParticuleRate(float xRate)
 {
-    GAM_PC_fn_vSetParticuleRate(xRate);
+    PRT_fn_vSetNbParticlesFactor(xRate);
 }
 
 void __cdecl fn_vMSPrtSrcSavedValueSAI(void *h_MSPrtSrc)

@@ -34,6 +34,9 @@ MTH3D_tdstVector     AI_g_stCollideParameterVector;  /* 0x004E93B0 */
 MTH3D_tdstVector     AI_g_stCollideResultPoint;      /* 0x004E9400 */
 MTH3D_tdstVector     AI_g_stCollideResultVector;     /* 0x004E93A0 */
 HIE_tdstSuperObject *AI_g_hSuperObjectHit;           /* 0x004E93F8 */
+unsigned long AI_g_ulMode=0xFFFFFFFF;                 /* 0x004A40E4 */
+
+unsigned long AI_g_ulOverRideRayTraceSpoMask = HIE_C_Flag_ulNotHitByRayTrace;   /* 0x004A40E8 */
 
 char                 AI_PC_szSlotScoreBuf[16];        /* 0x004E93C0 */
 char                 AI_PC_szSlotDateBuf[16];         /* 0x004E93E0 */
@@ -152,7 +155,6 @@ AI_fn_b_PersoIsRayTarget(HIE_tdstSuperObject *hCurrentPerso,
 #define AI_VPA_xReadReal(v)  ((v)->eType == 8 ? (v)->uParam.xValue : (float)(v)->uParam.lValue)
 
 #define AI_GCM_ulCurrentTimerCount GAM_g_ulAccumulatedTime  /* 0x5003EC */
-#define AI_C_HIE_Flag_ulNotHitByRayTrace  ((unsigned long)0x40)
 
 #include "GAM/ia_dnm.h"
 
@@ -3960,7 +3962,7 @@ tdstNodeInterpret *__cdecl fn_p_stGetCollision(
 break;
 	}
 
-	AI_g_ulOverRideRayTraceSpoMask = AI_C_HIE_Flag_ulNotHitByRayTrace;
+	AI_g_ulOverRideRayTraceSpoMask = HIE_C_Flag_ulNotHitByRayTrace;
 
 	return(p_stTree);
 }
@@ -4013,7 +4015,7 @@ tdstNodeInterpret *__cdecl fn_p_stGetCollisionWithCollideMaterial(
 		AI_g_xMask = 0;
 	}
 
-	AI_g_ulOverRideRayTraceSpoMask = AI_C_HIE_Flag_ulNotHitByRayTrace;
+	AI_g_ulOverRideRayTraceSpoMask = HIE_C_Flag_ulNotHitByRayTrace;
 
 	M_Full_GetSetParam_p_stVertex(p_stValue,&AI_g_stCollideResultPoint);
 	return(p_stTree);

@@ -36,6 +36,9 @@
 /* 0x004E9280 */
 struct tdstInternalStructurCineinfo_		gst_Ideal;
 
+/* 0x004A544C */
+char	cCanTestStatic = 1;
+
 unsigned short		guw_NbVectorArrayCpt = 0;
 typedef struct
 {

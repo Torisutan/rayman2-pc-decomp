@@ -30,16 +30,19 @@
 #define GLI_PC_p_hCdFallbackFile (&GLI_PC_g_hCdFallbackFile)
 #include "GLI/Init_Gli.h"
 
+/* 0x004A4024 */
+unsigned char g_ucVIGModuleId = C_ucModuleNotInitialized;
+
 #include "GLI/CdFileLoader.h"
 
 void __cdecl GLI_PC_fn_vResetAndLoadProgressUiImage(struct GLI_PC_stProgressUi *p_stUiObject, char *p_szName, int iFmt);
 
-void __cdecl GLI_PC_fn_vFirstInitUiState(void)
+void __cdecl VIG_fn_vFirstInit(void)
 {
     GLI_PC_g_ucRandomPickEnabled = 0;
 
-    if (GLI_PC_g_ucErrorChannelId == 0xff) {
-        GLI_PC_g_ucErrorChannelId = Erm_fn_ucInitErrMsg();
+    if (g_ucVIGModuleId == 0xff) {
+        g_ucVIGModuleId = Erm_fn_ucInitErrMsg();
     }
 }
 
@@ -380,7 +383,7 @@ void __cdecl VIG_fn_vLoadBMPVignette(struct GLI_PC_stProgressUi *p_stUiObject, c
     if (iFmt != 1 && iFmt != 2 && iFmt != 3)
     {
         Erm_fn_ClearLastError(0);
-        Erm_fn_v_UpdateLastError(10, GLI_PC_g_ucErrorChannelId, 0, 6, -1, 0xff, 0xff, NULL);
+        Erm_fn_v_UpdateLastError(10, g_ucVIGModuleId, 0, 6, -1, 0xff, 0xff, NULL);
     }
     if (GLI_PC_fn_szStristr(p_szName, "Random") != NULL)
     {
