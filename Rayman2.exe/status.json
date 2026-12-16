@@ -5336,7 +5336,7 @@
 {
 "addr": "0x0041B4E0",
 "name": "GAM_PC_fn_vCreateEngineGameMaterial",
-"src": "src/GAM/EngGMat.c",
+"src": "src/GAM/ToolMatr.c",
 "len": 11,
 "verdict": "EXACT"
 },
@@ -7485,49 +7485,49 @@
 {
 "addr": "0x00428DD0",
 "name": "GLI_vSetLensFlareRef",
-"src": "src/GLI/sprite.c",
+"src": "src/GLI/u_Draw.c",
 "len": 10,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00428DE0",
 "name": "GLI_cRegisterLensFlare",
-"src": "src/GLI/sprite.c",
+"src": "src/GLI/u_Draw.c",
 "len": 115,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00428E60",
 "name": "GLI_vUnregisterLensFlare",
-"src": "src/GLI/sprite.c",
+"src": "src/GLI/u_Draw.c",
 "len": 98,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00428ED0",
 "name": "GLI_lLensFlareExist",
-"src": "src/GLI/sprite.c",
+"src": "src/GLI/u_Draw.c",
 "len": 43,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00428F00",
 "name": "GLI_vInitLensFlare",
-"src": "src/GLI/sprite.c",
+"src": "src/GLI/u_Draw.c",
 "len": 11,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00428F10",
 "name": "GLI_vDrawLensFlare",
-"src": "src/GLI/sprite.c",
+"src": "src/GLI/u_Draw.c",
 "len": 787,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x004291E0",
 "name": "GLI_vDrawIndexedSprite",
-"src": "src/GLI/sprite.c",
+"src": "src/GLI/u_Draw.c",
 "len": 755,
 "verdict": "MISMATCH"
 },
@@ -12184,7 +12184,7 @@
 "name": "SND_fn_pGetBinEvent",
 "src": "src/SND/sndldbin.c",
 "len": 60,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00453F90",
@@ -14949,7 +14949,7 @@
 "name": "SND_fn_tdGetResourceChoosenRandom",
 "src": "src/SND/sndrndom.c",
 "len": 33,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0045A1E0",

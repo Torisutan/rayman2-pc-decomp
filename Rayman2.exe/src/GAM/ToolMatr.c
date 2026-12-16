@@ -6,6 +6,12 @@ extern POS_tdstCompletePosition *POS_g_p_stIdentityMatrix;
 
 #define CAM_C_xAngleEpsilon  ((MTH_tdxReal)1.0e-4f)
 
+#include "GMT/GMT_types.h"
+#include "GAM/GAM_types.h"
+
+/* 0x004A71A4 */
+GMT_tdxHandleToGameMaterial GAM_PC_g_hEngineGameMaterial;
+
 void fn_vTurnMatrixX(POS_tdstCompletePosition *_p_stMatrix, MTH_tdxReal _xAngle)
 {
     POS_tdstCompletePosition TmpMatrix;
@@ -64,4 +70,10 @@ void fn_vTurnMatrixZ(POS_tdstCompletePosition *_p_stMatrix, MTH_tdxReal _xAngle)
     MTH3D_M_vSetBaseKVector(&K);
     POS_fn_vSetRotationMatrix(&TmpMatrix, &I, &J, &K);
     POS_fn_vMulMatrixMatrix(_p_stMatrix, &TmpMatrix, _p_stMatrix);
+}
+
+/* 0x00403430 */
+void __cdecl GAM_PC_fn_vCreateEngineGameMaterial(void)
+{
+    GAM_PC_g_hEngineGameMaterial = GMT_fn_hCreateGameMaterial();
 }

@@ -1,8 +1,6 @@
 #ifndef SND_SNDRES_H
 #define SND_SNDRES_H
 
-#include "acp_base.h"
-
 #include "SND/sndtype.h"
 
 #include "SND/sndlst2.h"

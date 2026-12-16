@@ -265,11 +265,6 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/GAM/EngGMat.c",
-   "flags": [],
-   "toolchain": "vc5sp3"
-  },
-  {
    "src": "src/GEO/GeoBdVol.c",
    "flags": [],
    "toolchain": "vc5sp3"
@@ -378,13 +373,6 @@
   },
   {
    "src": "src/GLI/Light.c",
-   "flags": [
-    "G6"
-   ],
-   "toolchain": "vc5sp3"
-  },
-  {
-   "src": "src/GLI/sprite.c",
    "flags": [
     "G6"
    ],
