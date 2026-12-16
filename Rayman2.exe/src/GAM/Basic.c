@@ -588,9 +588,9 @@ void GAM_PC_fn_vInitDataDirAndLoadTypes(void);
 #include "GLI/Init_Gli.h"
 #include "GAM/Basic.h"
 
-static const char GAM_PC_c_szGliLoadErrMsg[]   = GLILOAD_ERR_MSG;     /* 0x0049F3C8 */
+static char GAM_PC_c_szGliLoadErrMsg[]   = GLILOAD_ERR_MSG;     /* 0x0049F3C8 */
 
-static const char GAM_PC_c_szGliLoadErrTitle[] = GLILOAD_ERR_TITLE;   /* 0x0049F3EC */
+static char GAM_PC_c_szGliLoadErrTitle[] = GLILOAD_ERR_TITLE;   /* 0x0049F3EC */
 
 __declspec(naked) void __cdecl GAM_PC_fn_vLoadGliDll(void)
 {

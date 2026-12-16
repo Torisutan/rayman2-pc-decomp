@@ -532,18 +532,6 @@ void GAM_PC_fn_vInitEngineModules(void)
 /* 0x004A6AD4 */
 static unsigned char GAM_PC_g_ucFirstLevelLoadDone = 0;
 
-static const char GAM_LL_szPtxPathFmt[] = "%s\\%s\\%s.ptx";   /* 0x0049F354 */
-
-static const char GAM_LL_szSnaPathFmt[] = "%s\\%s\\%s.sna";   /* 0x0049F344 */
-
-static const char GAM_LL_szGptPathFmt[] = "%s\\%s\\%s.gpt";   /* 0x0049F334 */
-
-static const char GAM_LL_szSndPathFmt[] = "%s\\%s\\%s.snd";   /* 0x0049F324 */
-
-static const char GAM_LL_szRegSection[]  = "RAYMAN2";    /* 0x0049F310 */
-
-static const char GAM_LL_szRegLanguage[] = "Language";   /* 0x0049F318 */
-
 /* 0x0049F2B4 */
 static unsigned long GAM_PC_g_ulBeforeFirstInitLevelLoop = 1;
 
@@ -612,10 +600,10 @@ void fn_vInitLevelLoop(void)
         SNA_PC_g_eFileCurrentlyOpened = 0;
     }
 
-    sprintf(szPath480, GAM_LL_szPtxPathFmt, fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());   /* 0x4037c3 */
+    sprintf(szPath480, "%s\\%s\\%s.ptx",fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());   /* 0x4037c3 */
     GLI_PC_fn_vSetTexArchiveFileName(szPath480);
 
-    sprintf(szPath208, GAM_LL_szSnaPathFmt, fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());   /* 0x4037f4 */
+    sprintf(szPath208, "%s\\%s\\%s.sna",fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());   /* 0x4037f4 */
 
     if (SNA_PC_fn_ucGetLoadType() == 1)
     {
@@ -647,7 +635,7 @@ void fn_vInitLevelLoop(void)
             SNA_PC_M_vRekeyRelocationTable();
         SNA_g_ucNextRelocationTableToLoad = (unsigned char)cTableId;
         SNA_PC_g_ucNextRelocationTableKind = 1;
-        sprintf(szPath480, GAM_LL_szGptPathFmt, fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());
+        sprintf(szPath480, "%s\\%s\\%s.gpt",fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());
         SNA_vOpenGptFile(szPath480);
 
         uReadCount = SNA_ulReadAndRelocateLong();
@@ -877,7 +865,7 @@ void fn_vInitLevelLoop(void)
 
         SNA_g_ucNextRelocationTableToLoad = (unsigned char)cTableId;
         SNA_PC_g_ucNextRelocationTableKind = 2;
-        sprintf(szPath480, GAM_LL_szSndPathFmt, fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());
+        sprintf(szPath480, "%s\\%s\\%s.snd",fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());
         SNA_vOpenSndFile(szPath480);
         SNA_vReadAndRelocateSnd(szPath480);
 
@@ -944,7 +932,7 @@ void fn_vInitLevelLoop(void)
 #endif
 
     szSaveFirstName[0] = '\0';
-    GLI_PC_fn_vReadIniString((char *)GAM_LL_szRegSection, (char *)GAM_LL_szRegLanguage, sizeof(szSaveFirstName), szSaveFirstName);
+    GLI_PC_fn_vReadIniString("RAYMAN2", "Language",sizeof(szSaveFirstName), szSaveFirstName);
     for (GAM_g_ucCurrentLanguage = 0, iIndex = 0; iIndex < g_stEngineStructure.ucNbLanguages; iIndex++)
     {
         if (_stricmp(szSaveFirstName, ((tdstLanguageStructure *)g_stEngineStructure.p_stLanguageTable)[iIndex].szLanguageCode) == 0)

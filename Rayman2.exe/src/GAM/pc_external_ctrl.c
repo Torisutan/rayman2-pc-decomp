@@ -55,34 +55,6 @@ unsigned char GAM_PC_g_ucLevelMemInitPasses = 2;
 
 #include "GLI/Init_Gli.h"
 
-#  define GLILOAD_ERR_MSG    "Graphics Dll not found, run install"  /* 0x0049f3c8 */
-#  define GLILOAD_ERR_TITLE  "Setup problem"                        /* 0x0049f3ec */
-
-#define GAM_PC_M_vNop8 \
-    __asm _emit 0x90 __asm _emit 0x90 __asm _emit 0x90 __asm _emit 0x90 \
-    __asm _emit 0x90 __asm _emit 0x90 __asm _emit 0x90 __asm _emit 0x90
-
-#  define UBIINI_FILE        "\\Ubi.ini"        /* 0x0049f40c */
-#  define UBIINI_SEC_GLI     "Rayman2"          /* 0x0049f2f0 */
-#  define UBIINI_SEC_GAME    "RAYMAN2"          /* 0x0049f310 */
-#  define UBIINI_EMPTY       ""                 /* 0x004a6abc */
-#  define UBIINI_K_DLLFILE   "GLI_DllFile"      /* 0x0049f4ac */
-#  define UBIINI_K_DLL       "GLI_Dll"          /* 0x0049f4a4 */
-#  define UBIINI_K_DRIVER    "GLI_Driver"       /* 0x0049f498 */
-#  define UBIINI_K_DEVICE    "GLI_Device"       /* 0x0049f48c */
-#  define UBIINI_K_MODE      "GLI_Mode"         /* 0x0049f480 */
-#  define UBIINI_K_TEXMEM    "TexturesMem"      /* 0x0049f470 */
-#  define UBIINI_D_AGP       "Agp"              /* 0x0049f47c */
-#  define UBIINI_K_PARTRATE  "ParticuleRate"    /* 0x0049f458 */
-#  define UBIINI_D_MEDIUM    "Medium"           /* 0x0049f468 */
-#  define UBIINI_V_NULL      "Null"             /* 0x0049f450 */
-#  define UBIINI_V_LOW       "Low"              /* 0x0049f44c */
-#  define UBIINI_V_HIGH      "High"             /* 0x0049f444 */
-#  define UBIINI_K_SOUNDHD   "SoundOnHD"        /* 0x0049f434 */
-#  define UBIINI_D_ZERO      "0"                /* 0x0049f440 */
-#  define UBIINI_K_COMPLETE  "Complete"         /* 0x0049f420 */
-#  define UBIINI_D_ONE       "1"                /* 0x0049f42c */
-
 void __cdecl SNA_fn_vReadLevelDescLevelSoundBanks(void);
 
 #include "GAM/GamOpt.h"
