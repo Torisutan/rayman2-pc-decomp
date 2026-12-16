@@ -217,9 +217,10 @@ void GLI_xAdjustCameraToViewport2 ( GLD_tdstDeviceAttributes *p_stDev,
     switch (p_stCam->lCameraMode)
     {
     case GLI_C_lIsoCamWithoutDistorsion:
+        xAlpha = p_stCam->xAlphaX;
         p_stCam->xAlphaY = p_stCam->xAlphaX;
         p_stCam->xScreen = 0.0f;
-        xScaleX = MTH_M_xNeg(MTH_C_ONE / (p_stDev->xInvPixelDimensionX * p_stCam->xAlphaX));
+        xScaleX = MTH_M_xNeg(MTH_C_ONE / (p_stDev->xInvPixelDimensionX * xAlpha));
         p_stCam->stScale.xX = xScaleX;
         p_stCam->stNormPlaneUp.xZ    = 0.0f;
         p_stCam->stNormPlaneDown.xZ  = 0.0f;
@@ -231,7 +232,7 @@ void GLI_xAdjustCameraToViewport2 ( GLD_tdstDeviceAttributes *p_stDev,
         p_stCam->stNormPlaneUp.xX    = 0.0f;
         p_stCam->stNormPlaneLeft.xX  = -1.0f;
         p_stCam->stNormPlaneUp.xY    = -1.0f;
-        xScaleY = MTH_M_xNeg(MTH_C_ONE / (p_stDev->xInvPixelDimensionY * p_stCam->xAlphaX));
+        xScaleY = MTH_M_xNeg(MTH_C_ONE / (p_stDev->xInvPixelDimensionY * xAlpha));
         p_stCam->stScale.xY = xScaleY;
         p_stCam->stNormPlaneRight.xX = 1.0f;
         p_stCam->stNormPlaneDown.xY  = 1.0f;
@@ -243,8 +244,9 @@ void GLI_xAdjustCameraToViewport2 ( GLD_tdstDeviceAttributes *p_stDev,
 
     case GLI_C_lIsoCamWithDistorsion:
         p_stCam->xScreen = 0.0f;
-        xScaleX = MTH_M_xNeg(xWidth / (p_stCam->xAlphaX * MTH_M_xLongToReal(p_stVpt->dwWidth)
-                                       * p_stDev->xInvPixelDimensionX));
+
+        xScaleX = MTH_M_xNeg(xWidth / (p_stDev->xInvPixelDimensionX
+                                       * (p_stCam->xAlphaX * MTH_M_xLongToReal(p_stVpt->dwWidth))));
         p_stCam->stScale.xX = xScaleX;
         p_stCam->stNormPlaneUp.xZ    = 0.0f;
         p_stCam->stNormPlaneDown.xZ  = 0.0f;
@@ -256,8 +258,8 @@ void GLI_xAdjustCameraToViewport2 ( GLD_tdstDeviceAttributes *p_stDev,
         p_stCam->stNormPlaneUp.xX    = 0.0f;
         p_stCam->stNormPlaneLeft.xX  = -1.0f;
         p_stCam->stNormPlaneUp.xY    = -1.0f;
-        xScaleY = MTH_M_xNeg(xHeight / (p_stCam->xAlphaY * MTH_M_xLongToReal(p_stVpt->dwHeight)
-                                        * p_stDev->xInvPixelDimensionY));
+        xScaleY = MTH_M_xNeg(xHeight / (p_stDev->xInvPixelDimensionY
+                                        * (p_stCam->xAlphaY * MTH_M_xLongToReal(p_stVpt->dwHeight))));
         p_stCam->stScale.xY = xScaleY;
         p_stCam->stNormPlaneRight.xX = 1.0f;
         p_stCam->stNormPlaneDown.xY  = 1.0f;

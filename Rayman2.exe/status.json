@@ -332,7 +332,7 @@
 "addr": "0x00402020",
 "name": "GAM_fn_bCreateMainWindow",
 "src": "src/GAM/GameITF.c",
-"len": 270,
+"len": 289,
 "verdict": "MISMATCH"
 },
 {
@@ -5372,8 +5372,8 @@
 "addr": "0x0041BA30",
 "name": "GEO_xComputeObjectSphereBox",
 "src": "src/GEO/GeoBdVol.c",
-"len": 387,
-"verdict": "MISMATCH"
+"len": 426,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0041BBE0",
@@ -6534,7 +6534,7 @@
 "addr": "0x00422AB0",
 "name": "GLI_xAdjustCameraToViewport2",
 "src": "src/GLI/Camera.c",
-"len": 1356,
+"len": 1432,
 "verdict": "MISMATCH"
 },
 {

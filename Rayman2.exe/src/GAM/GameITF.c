@@ -1012,8 +1012,7 @@ int __stdcall GAM_PC_fn_WinMain(HINSTANCE hInstance,
 int GAM_fn_bCreateMainWindow(HINSTANCE hInstance, int iShowCmd)
 {
     WNDCLASSA wc;
-    ATOM      atomClass;
-    int       iCxFixedFrame, iCyFixedFrame, iCyCaption;
+    int       iWidth, iHeight;
     HWND      hWnd;
 
     wc.style         = CS_HREDRAW | CS_VREDRAW | CS_BYTEALIGNCLIENT | CS_BYTEALIGNWINDOW;
@@ -1027,38 +1026,24 @@ int GAM_fn_bCreateMainWindow(HINSTANCE hInstance, int iShowCmd)
     wc.lpszMenuName  = NULL;
     wc.lpszClassName = GAM_PC_SZ_WNDCLASS;  /* 0x0049F0A0 */
 
-    atomClass = RegisterClassA(&wc);
-    if (atomClass == 0)
-        goto fail;
-
-    iCxFixedFrame = GetSystemMetrics(SM_CXFRAME);
-    iCyFixedFrame = GetSystemMetrics(SM_CYFRAME);
-    iCyCaption    = GetSystemMetrics(SM_CYCAPTION);
-
-    hWnd = CreateWindowExA(
-        0,
-        GAM_PC_SZ_WNDCLASS,  /* 0x0049F0A0 */
-        GAM_PC_SZ_WNDCLASS,
-        WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME | WS_MINIMIZEBOX | WS_MAXIMIZEBOX,
-        1, 1,
-        iCxFixedFrame * 2 + 0x140,
-        iCyCaption + 200 + iCyFixedFrame * 2,
-        NULL, NULL, hInstance, NULL);
-    if (hWnd == NULL)
-        goto fail;
-
-    *g_hWnd = (HANDLE)hWnd;
-    SetWindowTextA(hWnd, GAM_PC_SZ_WNDTITLE);  /* 0x0049F140 */
+    if (RegisterClassA(&wc) != 0)
     {
-        int iCmdShow = (GAM_PC_g_ulHwndGoneFlag == 0) ? iShowCmd : 6  ;
-        ShowWindow(hWnd, iCmdShow);
+
+        iWidth  = GetSystemMetrics(SM_CXFRAME) * 2 + 320;
+        iHeight = GetSystemMetrics(SM_CYCAPTION) + GetSystemMetrics(SM_CYFRAME) * 2 + 200;
+        hWnd = CreateWindowExA(0, GAM_PC_SZ_WNDCLASS, GAM_PC_SZ_WNDCLASS,   /* 0x0049F0A0 */
+                               WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME | WS_MINIMIZEBOX | WS_MAXIMIZEBOX,
+                               1, 1, iWidth, iHeight, NULL, NULL, hInstance, NULL);
+        if (hWnd != NULL)
+        {
+            *g_hWnd = (HANDLE)hWnd;
+            SetWindowTextA(hWnd, GAM_PC_SZ_WNDTITLE);  /* 0x0049F140 */
+            ShowWindow(hWnd, GAM_PC_g_ulHwndGoneFlag ? SW_MINIMIZE : iShowCmd);
+            UpdateWindow(hWnd);
+            Erm_fn_vSetWndHdl4Request(hWnd);
+            return fn_bCreateMainDisplayScreen();
+        }
     }
-    UpdateWindow(hWnd);
-    Erm_fn_vSetWndHdl4Request(hWnd);
-
-    return fn_bCreateMainDisplayScreen();
-
-fail:
     return 0;
 }
 
