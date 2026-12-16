@@ -5,7 +5,7 @@ the original binary that this decompilation keeps so the build stays byte-identi
 belong after the match (a source port fixes them in its own tree). Source of each row: a
 comment `RETAIL BUG: ...` at the given file:line.
 
-24 entries.
+25 entries.
 
 module | function | retail address | file:line | note
 ---|---|---|---|---
@@ -19,6 +19,7 @@ Rayman2.exe | AGO_ulGetElderOne | 0x00460020 | Rayman2/src/AGO/AGO.c:336 | * RET
 Rayman2.exe | fn_ucGetFieldAbsoluteAxisX | 0x0048D0D0 | Rayman2/src/AI/Fields.c:238 | Retail calls POS_fn_vGetRotationMatrix(matrix,NULL,NULL,NULL) (the out-params are NULL, a retail bug with 0 callers) and then reads the three result words from absolute addresses 0/4/8 (the NULL out-param block). Transcribed literally through a NULL MTH3D_tdstVector pointer so the reads and the NULL pushes match retail bytes.
 Rayman2.exe | fn_p_stCode4PersoLePlusProche | 0x00476960 | Rayman2/src/AI/Function.c:2598 | PC: no CPA "p_stActorSighting = NULL;" here: retail 0x00476960 never stores to its slot, so PersoLePlusProche (0x6c) passes it uninitialised (retail bug, kept).
 Rayman2.exe | FIL_PC_fn_vInitTempPath | 0x00492860 | Rayman2/src/FIL/File.c:250 | RETAIL BUG: buf[len-1] is read with no empty-string guard; when GetTempPathA fails (len 0) it reads the byte before the buffer; kept until match.
+Rayman2.exe | FIL_fn_bDestroyFileOrDirectory_impl | 0x00493CC0 | Rayman2/src/FIL/File.c:1239 | Retail bug (0x00493DB3): the '/' strrchr is not NULL-checked, so a wildcard path without '/' writes through NULL. Internal paths always carry one.
 Rayman2.exe | GAM_fn_vReadUbiIniFileForGame | 0x00405A30 | Rayman2/src/GAM/Basic.c:1097 | RETAIL BUG: the ParticuleRate / SoundOnHD / Complete reads pass nSize MAX_PATH (260) for the 256-byte szValue; an ubi.ini value of 256..259 chars overruns the stack buffer; kept until match.
 Rayman2.exe | GAM_PC_fn_szFormatSaveSlotDate | 0x00410DB0 | Rayman2/src/GAM/GamSave.c:487 | RETAIL BUG: the date is formatted into the stack buffer szDir and szDir is returned (0x410DB0): a dangling pointer. Harmless in practice, the sole caller (fn_p_stNamesFunc GetSlotDate) strncpy's it at once; kept until match.
 Rayman2.exe | fn_v_InitInterpol | 0x00406820 | Rayman2/src/GAM/PlayAnim/a3x_mem.c:131 | The 72-char message overflows it on the zero-count path (broken Game.dsc only): a retail bug, kept.

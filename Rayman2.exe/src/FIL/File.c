@@ -488,64 +488,39 @@ long __cdecl fn_lCheckForFileinAVI(FILE *pFile,
                               const char *szSectionName,
                               const char *szExtension)
 {
-    uint32_t ulNameLength;
+    long lResult;
     long lScanEnd;
     long lPos;
+    unsigned char ucNameLength;
     char szRecordName[260];
 
-    if (s_fseek(pFile, 0, SEEK_SET) != 0) {
-        return -1;
-    }
-
-    if (s_fread(FIL_g_aucRiffHeaderScratch, 1, sizeof(FIL_g_stRiffHeaderScratch), pFile) != sizeof(FIL_g_stRiffHeaderScratch)) {
-        return -1;
-    }
-
-    if (strncmp(FIL_g_aucRiffHeaderScratch, FIL_PC_C_szRiffFourCc, 4) != 0) {
-        return -1;
-    }
-
-    if (strncmp(FIL_g_aucRiffTypeScratch, FIL_PC_C_szAviFourCc, 4) != 0) {
-        return -1;
-    }
-
-    lScanEnd = (long)(FIL_g_ulRiffPayloadSize + 8u);
-    lPos = s_ftell(pFile);
-    if (lPos == -1) {
-        return -1;
-    }
-
-    while (lPos < lScanEnd) {
-        if (s_fread(FIL_g_aucRiffChunkScratch, 1, 8, pFile) != 8) {
-            return -1;
-        }
-
-        if (strncmp(FIL_g_aucRiffChunkScratch, szExtension, 4) == 0) {
-            ulNameLength = 0;
-            if (s_fread(&ulNameLength, 1, 1, pFile) == 1 &&
-                s_fread(szRecordName, 1, ulNameLength & UCHAR_MAX, pFile) ==
-                    (ulNameLength & UCHAR_MAX)) {
-                if (szSectionName[0] == '\0' ||
-                    _stricmp(szRecordName, szSectionName) == 0) {
-                    return s_ftell(pFile);
-                }
-            }
-        }
-
-        if (s_fseek(pFile,
-                    (long)((FIL_g_ulRiffChunkSize & 1u) +
-                           FIL_g_ulRiffChunkSize),
-                    SEEK_CUR) != 0) {
-            return -1;
-        }
-
+    lResult = -1;
+    if ((s_fseek(pFile, 0, SEEK_SET) == 0) &&
+        (s_fread(FIL_g_aucRiffHeaderScratch, 1, sizeof(FIL_g_stRiffHeaderScratch), pFile) == sizeof(FIL_g_stRiffHeaderScratch)) &&
+        (strncmp(FIL_g_aucRiffHeaderScratch, FIL_PC_C_szRiffFourCc, 4) == 0) &&
+        (strncmp(FIL_g_aucRiffTypeScratch, FIL_PC_C_szAviFourCc, 4) == 0))
+    {
+        lScanEnd = (long)(FIL_g_ulRiffPayloadSize + 8);
+        ucNameLength = 0;
         lPos = s_ftell(pFile);
-        if (lPos == -1) {
-            return -1;
+        while ((lPos != -1) && (lPos < lScanEnd))
+        {
+            if (s_fread(FIL_g_aucRiffChunkScratch, 1, 8, pFile) != 8)
+                break;
+            if ((strncmp(FIL_g_aucRiffChunkScratch, szExtension, 4) == 0) &&
+                (s_fread(&ucNameLength, 1, 1, pFile) == 1) &&
+                (s_fread(szRecordName, 1, ucNameLength, pFile) == ucNameLength) &&
+                ((strlen(szSectionName) == 0) || (_stricmp(szRecordName, szSectionName) == 0)))
+            {
+                lResult = s_ftell(pFile);
+                break;
+            }
+            if (s_fseek(pFile, (long)((FIL_g_ulRiffChunkSize & 1) + FIL_g_ulRiffChunkSize), SEEK_CUR) != 0)
+                break;
+            lPos = s_ftell(pFile);
         }
     }
-
-    return -1;
+    return lResult;
 }
 
 /* 0x00493170 */
@@ -563,28 +538,27 @@ FILE * __cdecl fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lO
     *p_lOffset = 0;
 
     pcAt = strrchr(szSectionAtPath, '@');
-    if (pcAt == NULL) {
-
-        strcpy(szFilePath, szSectionAtPath);
-        szSection[0] = '\0';
-
-        memcpy(szExtension, FIL_PC_C_szCntExt, 5);
-    } else {
+    if (pcAt != NULL) {
 
         strcpy(szFilePath, pcAt + 1);
-        memcpy(szSection, szSectionAtPath, (size_t)(pcAt - szSectionAtPath));
+        strcpy(szSection, szSectionAtPath);
         szSection[pcAt - szSectionAtPath] = '\0';
 
         pcDot = strrchr(szSection, '.');
-        if (pcDot == NULL) {
-
-            memcpy(szExtension, FIL_PC_C_szCntExt, 5);
-        } else {
+        if (pcDot != NULL) {
 
             memset(szExtension, 0, 5);
             strncpy(szExtension, pcDot, 4);
             *pcDot = '\0';
+        } else {
+
+            memcpy(szExtension, FIL_PC_C_szCntExt, 5);
         }
+    } else {
+
+        strcpy(szFilePath, szSectionAtPath);
+        szSection[0] = '\0';
+        memcpy(szExtension, FIL_PC_C_szCntExt, 5);
     }
 
     _strupr(szSection);
@@ -611,85 +585,71 @@ FIL_tdxHandleToConcatFile __cdecl FIL_fn_vOpenConcatFile(char *p_szFilename)
     unsigned long       ulNumberOfPath;
     unsigned long       ulNumberOfFile;
     FIL_tdxHandleToConcatFile hConcatFile;
-    FIL_tdstConcatFile *pConcat;
     unsigned char       ucComputedCheckSum;
-    unsigned long       i;
-    long                lNameLen;
+    unsigned long       i, j;
+    unsigned long       ulNameLen;
     char                szNameBuf[260];
-    long                lPathNumber;
-    unsigned long       ulXorCode;
-    unsigned long       ulCheckSum;
-    long                lOffset;
-    unsigned long       ulFileLength;
 
+    hConcatFile = NULL;
+    lSectionBase = 0;
     pFile = fn_p_stExtendedFopenForCNTinAVI(p_szFilename, &lSectionBase);
-    if (pFile == NULL)
-        return NULL;
+    if (pFile != NULL)
+    {
+        s_fread(&ulNumberOfPath, 4, 1, pFile);
+        s_fread(&ulNumberOfFile, 4, 1, pFile);
+        hConcatFile = FIL_fn_hCreateConcatFileHandle(ulNumberOfPath, ulNumberOfFile);
+        s_fread(&hConcatFile->bUseXorCode,   1, 1, pFile);
+        s_fread(&hConcatFile->bUseCheckSum,  1, 1, pFile);
+        hConcatFile->p_stFile = pFile;
+        s_fread(&hConcatFile->ucPathXorCode, 1, 1, pFile);
 
-    s_fread(&ulNumberOfPath, 4, 1, pFile);
-    s_fread(&ulNumberOfFile, 4, 1, pFile);
-
-    hConcatFile = FIL_fn_hCreateConcatFileHandle(ulNumberOfPath, ulNumberOfFile);
-    pConcat     = (FIL_tdstConcatFile *)hConcatFile;
-
-    s_fread(&pConcat->bUseXorCode,   1, 1, pFile);
-    s_fread(&pConcat->bUseCheckSum,  1, 1, pFile);
-    s_fread(&pConcat->ucPathXorCode, 1, 1, pFile);
-
-    ucComputedCheckSum = 0;
-    for (i = 0; i < ulNumberOfPath; i++) {
-        long j;
-        s_fread(&lNameLen, 4, 1, pFile);
-        s_fread(szNameBuf, 1, (size_t)lNameLen, pFile);
-        szNameBuf[lNameLen] = '\0';
-        if (pConcat->bUseXorCode) {
-            for (j = 0; j < lNameLen; j++)
-                ((unsigned char *)szNameBuf)[j] ^= pConcat->ucPathXorCode;
+        ucComputedCheckSum = 0;
+        for (i = 0; i < hConcatFile->ulNumberOfPath; i++)
+        {
+            s_fread(&ulNameLen, 4, 1, pFile);
+            s_fread(szNameBuf, 1, ulNameLen, pFile);
+            szNameBuf[ulNameLen] = '\0';
+            if (hConcatFile->bUseXorCode || hConcatFile->bUseCheckSum)
+            {
+                for (j = 0; j < ulNameLen; j++)
+                {
+                    if (hConcatFile->bUseXorCode)
+                        szNameBuf[j] ^= hConcatFile->ucPathXorCode;
+                    if (hConcatFile->bUseCheckSum)
+                        ucComputedCheckSum += szNameBuf[j];
+                }
+            }
+            FIL_fn_bSetConcatPathElement(hConcatFile, i, szNameBuf);
         }
-        if (pConcat->bUseCheckSum) {
-            for (j = 0; j < lNameLen; j++)
-                ucComputedCheckSum += ((unsigned char *)szNameBuf)[j];
+
+        s_fread(&hConcatFile->ucPathCheckSum, 1, 1, pFile);
+
+        if (hConcatFile->ucPathCheckSum != ucComputedCheckSum)
+        {
+            Erm_fn_ClearLastError(0);
+            Erm_fn_v_UpdateLastError(6, FIL_g_ucFILModuleId, 0, 4,
+                                    (long)-1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, p_szFilename);
         }
-        FIL_fn_bSetConcatPathElement(hConcatFile, i, szNameBuf);
-    }
 
-    s_fread(&pConcat->ucPathCheckSum, 1, 1, pFile);
-
-    if (pConcat->ucPathCheckSum != ucComputedCheckSum) {
-        Erm_fn_ClearLastError(0);
-        Erm_fn_v_UpdateLastError(6, FIL_g_ucFILModuleId, 0, 4,
-                                (long)-1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, p_szFilename);
-    }
-
-    for (i = 0; i < ulNumberOfFile; i++) {
-        FIL_tdstConcatFileElement *pElem = &pConcat->d_stConcatFileElement[i];
-
-        s_fread(&lPathNumber, 4, 1, pFile);
-
-        s_fread(&lNameLen, 4, 1, pFile);
-        s_fread(szNameBuf, 1, (size_t)lNameLen, pFile);
-        szNameBuf[lNameLen] = '\0';
-        if (pConcat->bUseXorCode) {
-            long j;
-            for (j = 0; j < lNameLen; j++)
-                ((unsigned char *)szNameBuf)[j] ^= pConcat->ucPathXorCode;
+        for (i = 0; i < hConcatFile->ulNumberOfFile; i++)
+        {
+            s_fread(&hConcatFile->d_stConcatFileElement[i].lPathNumber, 4, 1, pFile);
+            s_fread(&ulNameLen, 4, 1, pFile);
+            s_fread(szNameBuf, 1, ulNameLen, pFile);
+            szNameBuf[ulNameLen] = '\0';
+            if (hConcatFile->bUseXorCode)
+            {
+                for (j = 0; j < ulNameLen; j++)
+                    szNameBuf[j] ^= hConcatFile->ucPathXorCode;
+            }
+            FIL_fn_bSetConcatFileElement(hConcatFile, i, szNameBuf);
+            s_fread(&hConcatFile->d_stConcatFileElement[i].ulXorCode,    4, 1, pFile);
+            s_fread(&hConcatFile->d_stConcatFileElement[i].ulCheckSum,   4, 1, pFile);
+            s_fread(&hConcatFile->d_stConcatFileElement[i].lOffset,      4, 1, pFile);
+            s_fread(&hConcatFile->d_stConcatFileElement[i].ulFileLength, 4, 1, pFile);
+            hConcatFile->d_stConcatFileElement[i].lOffset += lSectionBase;
         }
-        FIL_fn_bSetConcatFileElement(hConcatFile, i, szNameBuf);
-
-        s_fread(&ulXorCode,    4, 1, pFile);
-        s_fread(&ulCheckSum,   4, 1, pFile);
-        s_fread(&lOffset,      4, 1, pFile);
-        s_fread(&ulFileLength, 4, 1, pFile);
-
-        pElem->lPathNumber  = lPathNumber;
-        pElem->ulXorCode    = ulXorCode;
-        pElem->ulCheckSum   = ulCheckSum;
-        pElem->lOffset      = lOffset + lSectionBase;
-        pElem->ulFileLength = ulFileLength;
     }
-
-    pConcat->p_stFile = pFile;
-
     return hConcatFile;
 }
 
@@ -709,75 +669,68 @@ FIL_tdxHandleToFileInConcatFile __cdecl FIL_fn_hOpenFileInConcatFile(
     char *p_szPath,
     char *p_szFilename)
 {
-    int bFound;
+    unsigned char bFound;
     char *pcBasename;
     char *pcSlash;
-    int iCmp;
     FIL_tdstFileInConcatFile *pHandle;
     unsigned long uLen;
     FILE *pFile;
-    FIL_tdstConcatFile *pConcat;
-    FIL_tdstConcatFileElement *pElem;
     unsigned long ulIdx;
     char szCompleteName[260];
 
     pHandle = NULL;
     bFound  = 0;
 
-    pcSlash = strchr(p_szFilename, '/');
-    while (pcSlash != NULL) {
+    while ((pcSlash = strchr(p_szFilename, '/')) != NULL)
         *pcSlash = '\\';
-        pcSlash  = strchr(p_szFilename, '/');
-    }
 
-    pcBasename = p_szFilename;
-    pcSlash    = strrchr(p_szFilename, '\\');
-    if (pcSlash != NULL) {
-        pcBasename = pcSlash + 1;
-    }
+    pcBasename = strrchr(p_szFilename, '\\');
+    if (pcBasename == NULL)
+        pcBasename = p_szFilename;
+    else
+        pcBasename++;
 
-    pConcat = (FIL_tdstConcatFile *)hConcatFile;
-    if (pConcat != NULL && pConcat->ulNumberOfFile != 0) {
-        ulIdx = 0;
-        do {
-            if (bFound) break;
-            pElem = pConcat->d_stConcatFileElement + ulIdx;
-            iCmp  = _stricmp(pcBasename, pElem->p_szFileName);
-            if (iCmp == 0) {
+    if (hConcatFile != NULL)
+    {
+        for (ulIdx = 0; (ulIdx < hConcatFile->ulNumberOfFile) && !bFound; ulIdx++)
+        {
+            if (_stricmp(pcBasename, hConcatFile->d_stConcatFileElement[ulIdx].p_szFileName) == 0)
+            {
 
                 FIL_fn_vBuildConcatCompleteFileName(szCompleteName, hConcatFile, ulIdx);
-                iCmp = _stricmp(p_szFilename, szCompleteName);
-                if (iCmp == 0) {
+                if (_stricmp(p_szFilename, szCompleteName) == 0)
+                {
                     bFound  = 1;
                     pHandle = (FIL_tdstFileInConcatFile *)TMP_fnp_vMalloc(sizeof(FIL_tdstFileInConcatFile));
                     pHandle->bUseConcatFile   = 1;
-                    pHandle->p_stFile         = pConcat->p_stFile;
-                    pHandle->ulFileActualSeek = (unsigned long)pElem->lOffset;
-                    pHandle->ulFileEndSeek    = (unsigned long)(pElem->lOffset +
-                                                               (long)pElem->ulFileLength);
-
-                    if (pConcat->bUseXorCode == 0 && pConcat->bUseCheckSum == 0) {
+                    pHandle->p_stFile         = hConcatFile->p_stFile;
+                    pHandle->ulFileActualSeek = hConcatFile->d_stConcatFileElement[ulIdx].lOffset;
+                    pHandle->ulFileEndSeek    = hConcatFile->d_stConcatFileElement[ulIdx].lOffset + hConcatFile->d_stConcatFileElement[ulIdx].ulFileLength;
+                    if (hConcatFile->bUseXorCode == 0 && hConcatFile->bUseCheckSum == 0)
+                    {
                         pHandle->ulFileXorCode  = 0;
                         pHandle->ulFileCheckSum = 0;
-                    } else {
-                        pHandle->ulFileXorCode  = pElem->ulXorCode;
-                        pHandle->ulFileCheckSum = pElem->ulCheckSum;
+                    }
+                    else
+                    {
+                        pHandle->ulFileXorCode  = hConcatFile->d_stConcatFileElement[ulIdx].ulXorCode;
+                        pHandle->ulFileCheckSum = hConcatFile->d_stConcatFileElement[ulIdx].ulCheckSum;
                     }
                     pHandle->ulCacheCheckSum = 0;
-
-                    uLen = pElem->ulFileLength;
-                    if (uLen < 0x40001) {
-                        pHandle->p_ucCache  = (unsigned char *)TMP_fnp_vMalloc(uLen);
-                        pHandle->ulCacheSize = uLen;
-                    } else {
-                        pHandle->p_ucCache  = (unsigned char *)TMP_fnp_vMalloc(0x40000);
+                    if (hConcatFile->d_stConcatFileElement[ulIdx].ulFileLength > 0x40000)
+                    {
+                        pHandle->p_ucCache   = (unsigned char *)TMP_fnp_vMalloc(0x40000);
                         pHandle->ulCacheSize = 0x40000;
+                    }
+                    else
+                    {
+                        pHandle->p_ucCache   = (unsigned char *)TMP_fnp_vMalloc(hConcatFile->d_stConcatFileElement[ulIdx].ulFileLength);
+                        pHandle->ulCacheSize = hConcatFile->d_stConcatFileElement[ulIdx].ulFileLength;
                     }
                     pHandle->ulCacheSeek = pHandle->ulCacheSize;
                 }
             }
-            ulIdx++;
-        } while (ulIdx < pConcat->ulNumberOfFile);
+        }
     }
 
     if (!bFound) {
@@ -793,16 +746,17 @@ FIL_tdxHandleToFileInConcatFile __cdecl FIL_fn_hOpenFileInConcatFile(
             pHandle->ulFileXorCode    = 0;
             pHandle->ulFileCheckSum   = 0;
             pHandle->ulCacheCheckSum  = 0;
-
-            if (0x40000 < uLen) {
-                pHandle->p_ucCache  = (unsigned char *)TMP_fnp_vMalloc(0x40000);
+            if (uLen > 0x40000)
+            {
+                pHandle->p_ucCache   = (unsigned char *)TMP_fnp_vMalloc(0x40000);
                 pHandle->ulCacheSize = 0x40000;
-                pHandle->ulCacheSeek = pHandle->ulCacheSize;
-                return pHandle;
             }
-            pHandle->p_ucCache  = (unsigned char *)TMP_fnp_vMalloc(uLen);
-            pHandle->ulCacheSize = uLen;
-            pHandle->ulCacheSeek = uLen;
+            else
+            {
+                pHandle->p_ucCache   = (unsigned char *)TMP_fnp_vMalloc(uLen);
+                pHandle->ulCacheSize = uLen;
+            }
+            pHandle->ulCacheSeek = pHandle->ulCacheSize;
         }
     }
 
@@ -812,40 +766,27 @@ FIL_tdxHandleToFileInConcatFile __cdecl FIL_fn_hOpenFileInConcatFile(
 /* 0x00493820 */
 void __cdecl FIL_vFillCacheFromFile(FIL_tdstFileInConcatFile *hHandleToFile)
 {
-    size_t ulBytesToRead;
-    size_t ulBytesRead;
-    size_t ulIdx;
-    size_t ulDwords;
-    unsigned long *pul;
+    unsigned long ulBytesRead;
+    unsigned long ulIdx;
 
-    fseek(hHandleToFile->p_stFile, (long)hHandleToFile->ulFileActualSeek, SEEK_SET);
+    fseek(hHandleToFile->p_stFile, hHandleToFile->ulFileActualSeek, SEEK_SET);
 
-    ulBytesToRead = hHandleToFile->ulCacheSize;
-    if (hHandleToFile->ulFileEndSeek <
-            (unsigned long)(ulBytesToRead + hHandleToFile->ulFileActualSeek)) {
-        ulBytesToRead = hHandleToFile->ulFileEndSeek - hHandleToFile->ulFileActualSeek;
-    }
+    if (hHandleToFile->ulCacheSize + hHandleToFile->ulFileActualSeek > hHandleToFile->ulFileEndSeek)
+        ulBytesRead = fread(hHandleToFile->p_ucCache, 1, hHandleToFile->ulFileEndSeek - hHandleToFile->ulFileActualSeek, hHandleToFile->p_stFile);
+    else
+        ulBytesRead = fread(hHandleToFile->p_ucCache, 1, hHandleToFile->ulCacheSize, hHandleToFile->p_stFile);
+    hHandleToFile->ulFileActualSeek += ulBytesRead;
+    hHandleToFile->ulCacheSeek = 0;
+    hHandleToFile->ulCacheSize = ulBytesRead;
 
-    ulBytesRead = fread(hHandleToFile->p_ucCache, 1, ulBytesToRead, hHandleToFile->p_stFile);
-
-    hHandleToFile->ulFileActualSeek += (unsigned long)ulBytesRead;
-    hHandleToFile->ulCacheSeek       = 0;
-    hHandleToFile->ulCacheSize       = (unsigned long)ulBytesRead;
-
-    if ((hHandleToFile->ulFileXorCode != 0) || (hHandleToFile->ulFileCheckSum != 0)) {
-        pul = (unsigned long *)hHandleToFile->p_ucCache;
-        ulIdx = 0;
-        ulDwords = ulBytesRead >> 2;
-        if (ulDwords != 0) {
-            do {
-                if (hHandleToFile->ulFileXorCode != 0) {
-                    pul[ulIdx] ^= hHandleToFile->ulFileXorCode;
-                }
-                if (hHandleToFile->ulFileCheckSum != 0) {
-                    hHandleToFile->ulCacheCheckSum += pul[ulIdx];
-                }
-                ulIdx++;
-            } while (ulIdx < ulDwords);
+    if (hHandleToFile->ulFileXorCode || hHandleToFile->ulFileCheckSum)
+    {
+        for (ulIdx = 0; ulIdx < (ulBytesRead >> 2); ulIdx++)
+        {
+            if (hHandleToFile->ulFileXorCode)
+                ((unsigned long *)hHandleToFile->p_ucCache)[ulIdx] ^= hHandleToFile->ulFileXorCode;
+            if (hHandleToFile->ulFileCheckSum)
+                hHandleToFile->ulCacheCheckSum += ((unsigned long *)hHandleToFile->p_ucCache)[ulIdx];
         }
     }
 }
@@ -882,62 +823,43 @@ long __cdecl FIL_fn_lReadFileInConcatFile(void *p_vBuffer, long lSize, long lNum
     unsigned long ulBytesNeeded;
     unsigned long ulAvailable;
     long          lItemsRead;
-    unsigned long ulCacheSeek;
-    unsigned long ulCacheSize;
-    unsigned long ulBytesInCache;
     unsigned char *pOut;
-    unsigned char *pCache;
 
     lItemsRead = 0;
-    if (hHandleToFile == NULL) {
-        return 0;
-    }
-    ulBytesNeeded = (unsigned long)(lSize * lNumber);
-    if ((int)ulBytesNeeded <= 0) {
-        return 0;
-    }
+    if (hHandleToFile != NULL)
+    {
+        ulBytesNeeded = lSize * lNumber;
+        if ((long)ulBytesNeeded > 0)
+        {
 
-    ulAvailable = (hHandleToFile->ulFileEndSeek   - hHandleToFile->ulFileActualSeek
-                 + hHandleToFile->ulCacheSize)     - hHandleToFile->ulCacheSeek;
+            ulAvailable = hHandleToFile->ulFileEndSeek - hHandleToFile->ulFileActualSeek + hHandleToFile->ulCacheSize - hHandleToFile->ulCacheSeek;
+            if (ulBytesNeeded > ulAvailable)
+                ulBytesNeeded = ulAvailable;
+            lItemsRead = (long)ulBytesNeeded / lSize;
+            pOut = (unsigned char *)p_vBuffer;
+            while (ulBytesNeeded)
+            {
+                if (ulBytesNeeded + hHandleToFile->ulCacheSeek <= hHandleToFile->ulCacheSize)
+                {
 
-    if (ulAvailable < ulBytesNeeded) {
-        ulBytesNeeded = ulAvailable;
-    }
-    lItemsRead = (long)ulBytesNeeded / lSize;
+                    memcpy(pOut, hHandleToFile->p_ucCache + hHandleToFile->ulCacheSeek, ulBytesNeeded);
+                    hHandleToFile->ulCacheSeek += ulBytesNeeded;
+                    pOut += ulBytesNeeded;
+                    ulBytesNeeded = 0;
+                }
+                else if (hHandleToFile->ulCacheSeek < hHandleToFile->ulCacheSize)
+                {
 
-    pOut = (unsigned char *)p_vBuffer;
-
-    while (ulBytesNeeded != 0) {
-        ulCacheSeek = hHandleToFile->ulCacheSeek;
-        ulCacheSize = hHandleToFile->ulCacheSize;
-
-        if (ulCacheSize < ulBytesNeeded + ulCacheSeek) {
-
-            if (ulCacheSeek < ulCacheSize) {
-
-                ulBytesInCache = ulCacheSize - ulCacheSeek;
-                pCache = hHandleToFile->p_ucCache + ulCacheSeek;
-
-                memcpy(pOut, pCache, ulBytesInCache);
-                pOut += ulBytesInCache;
-
-                hHandleToFile->ulCacheSeek = ulCacheSize;
-                ulBytesNeeded -= ulBytesInCache;
-            } else {
-
-                FIL_vFillCacheFromFile(hHandleToFile);
+                    memcpy(pOut, hHandleToFile->p_ucCache + hHandleToFile->ulCacheSeek, hHandleToFile->ulCacheSize - hHandleToFile->ulCacheSeek);
+                    ulBytesNeeded -= hHandleToFile->ulCacheSize - hHandleToFile->ulCacheSeek;
+                    pOut += hHandleToFile->ulCacheSize - hHandleToFile->ulCacheSeek;
+                    hHandleToFile->ulCacheSeek = hHandleToFile->ulCacheSize;
+                }
+                else
+                    FIL_vFillCacheFromFile(hHandleToFile);
             }
-        } else {
-
-            pCache = hHandleToFile->p_ucCache + ulCacheSeek;
-
-            memcpy(pOut, pCache, ulBytesNeeded);
-
-            hHandleToFile->ulCacheSeek += ulBytesNeeded;
-            ulBytesNeeded = 0;
         }
     }
-
     return lItemsRead;
 }
 
@@ -949,7 +871,6 @@ void __cdecl FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(void       *hConca
 {
     struct FIL_tdstFileInConcatFile_ *hStream;
     FIL_tdstRealGFFileHeader hdr;
-    unsigned char *pBitMap;
     unsigned long  uPlane, uPixel, k;
     unsigned char  ucByte, ucRepeatVal, ucRepeatCount;
 
@@ -978,7 +899,7 @@ void __cdecl FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(void       *hConca
     pGF->stFileHeader.ucRLECode   = hdr.ucRLECode;
     pGF->stFileHeader.ucVersion   = 1;
 
-    if (hdr.ucBpp == 1) {
+    if (pGF->stFileHeader.ucBpp == 1) {
         pGF->stFileHeader.uwNbColorInPalette = 0x100;
         pGF->stFileHeader.ucBpcInPalette     = 4;
     }
@@ -990,15 +911,11 @@ void __cdecl FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(void       *hConca
     }
 
     pGF->p_ucBitMap = (unsigned char *)TMP_fnp_vMalloc(
-        (unsigned long)hdr.ucBpp *
-        hdr.ulWidth *
-        hdr.ulHeight);
+        pGF->stFileHeader.ucBpp * pGF->stFileHeader.ulImageSize);
 
     if (pGF->stFileHeader.uwNbColorInPalette != 0 &&
         pGF->stFileHeader.ucBpcInPalette     != 0) {
-        pGF->p_ucPalette = (unsigned char *)TMP_fnp_vMalloc(
-            (unsigned long)pGF->stFileHeader.uwNbColorInPalette *
-            (unsigned long)pGF->stFileHeader.ucBpcInPalette);
+        pGF->p_ucPalette = (unsigned char *)TMP_fnp_vMalloc(pGF->stFileHeader.uwNbColorInPalette * pGF->stFileHeader.ucBpcInPalette);
         FIL_fn_lReadFileInConcatFile(
             pGF->p_ucPalette,
             (long)pGF->stFileHeader.ucBpcInPalette,
@@ -1006,24 +923,24 @@ void __cdecl FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(void       *hConca
             hStream);
     }
 
-    pBitMap = pGF->p_ucBitMap;
-    if (pGF->stFileHeader.ucBpp != 0) {
-        for (uPlane = 0; uPlane < (unsigned long)pGF->stFileHeader.ucBpp; uPlane++) {
-            uPixel = 0;
-            while (uPixel < (unsigned long)pGF->stFileHeader.ulImageSize) {
-                FIL_fn_lReadFileInConcatFile(&ucByte, 1, 1, hStream);
-                if (ucByte == pGF->stFileHeader.ucRLECode) {
-                    FIL_fn_lReadFileInConcatFile(&ucRepeatVal,   1, 1, hStream);
-                    FIL_fn_lReadFileInConcatFile(&ucRepeatCount, 1, 1, hStream);
-                    for (k = 0; k < (unsigned long)ucRepeatCount; k++) {
-                        pBitMap[(uPixel + k) *
-                                (unsigned long)pGF->stFileHeader.ucBpp + uPlane] = ucRepeatVal;
-                    }
-                    uPixel += (unsigned long)ucRepeatCount;
-                } else {
-                    pBitMap[uPixel * (unsigned long)pGF->stFileHeader.ucBpp + uPlane] = ucByte;
-                    uPixel++;
-                }
+    for (uPlane = 0; uPlane < pGF->stFileHeader.ucBpp; uPlane++)
+    {
+        uPixel = 0;
+        while (uPixel < pGF->stFileHeader.ulImageSize)
+        {
+            FIL_fn_lReadFileInConcatFile(&ucByte, 1, 1, hStream);
+            if (ucByte == pGF->stFileHeader.ucRLECode)
+            {
+                FIL_fn_lReadFileInConcatFile(&ucRepeatVal,   1, 1, hStream);
+                FIL_fn_lReadFileInConcatFile(&ucRepeatCount, 1, 1, hStream);
+                for (k = 0; k < ucRepeatCount; k++)
+                    pGF->p_ucBitMap[(uPixel + k) * pGF->stFileHeader.ucBpp + uPlane] = ucRepeatVal;
+                uPixel += ucRepeatCount;
+            }
+            else
+            {
+                pGF->p_ucBitMap[uPixel * pGF->stFileHeader.ucBpp + uPlane] = ucByte;
+                uPixel++;
             }
         }
     }
@@ -1065,81 +982,57 @@ void __cdecl FIL_fn_vFreeGlobalHandleToFileInConcatFile(void)
 /* 0x00493cc0 */
 static unsigned char __cdecl FIL_fn_bDestroyFileOrDirectory_impl(char *szPath)
 {
-    intptr_t          _FindHandle;
-    int               iNext;
+    intptr_t           _FindHandle;
     FIL_tdstFindData32 finddata;
-    char             *pcStar;
-    char             *pcSlash;
-    unsigned char     bResult;
-    char              szSubPath[260];
+    char               szSubPath[260];
 
-    bResult = 1;
     _FindHandle = s_findfirst(szPath, &finddata);
-    if (_FindHandle != -1) {
+    if (_FindHandle != -1)
+    {
 
-    if ((finddata.attrib & _A_SUBDIR) != 0) {
+        if (finddata.attrib & _A_SUBDIR)
+        {
+            if (strcmp(finddata.name, ".") && strcmp(finddata.name, ".."))
+            {
 
-        if (strcmp(finddata.name, ".") != 0 &&
-            strcmp(finddata.name, "..") != 0) {
-
-            strcpy(szSubPath, szPath);
-            pcStar = strrchr(szSubPath, '*');
-            if (pcStar != NULL) {
-                pcSlash = strrchr(szSubPath, '/');
-
-                if (pcSlash != NULL)
-                    *pcSlash = '\0';
-            }
-
-            strcat(szSubPath, "/*");
-            FIL_fn_bDestroyFileOrDirectory_impl(szSubPath);
-            _rmdir(szPath);
-        }
-    } else {
-
-        _unlink(szPath);
-    }
-
-    iNext = s_findnext(_FindHandle, &finddata);
-    while (iNext != -1) {
-
-        if ((finddata.attrib & _A_SUBDIR) == 0) {
-
-            strcpy(szSubPath, szPath);
-            pcStar = strrchr(szSubPath, '*');
-            if (pcStar != NULL) {
-                pcSlash = strrchr(szSubPath, '/');
-
-                if (pcSlash != NULL)
-                    *pcSlash = '\0';
-            }
-
-            strcat(szSubPath, "/");
-            strcat(szSubPath, finddata.name);
-            _unlink(szSubPath);
-        } else {
-
-            if (strcmp(finddata.name, ".") != 0 &&
-                strcmp(finddata.name, "..") != 0) {
                 strcpy(szSubPath, szPath);
-                pcStar = strrchr(szSubPath, '*');
-                if (pcStar != NULL) {
-                    pcSlash = strrchr(szSubPath, '/');
-                    if (pcSlash != NULL)
-                        *pcSlash = '\0';
+                if (strrchr(szSubPath, '*'))
+                    *strrchr(szSubPath, '/') = '\0';
+                strcat(szSubPath, "/*");
+                FIL_fn_bDestroyFileOrDirectory_impl(szSubPath);
+                _rmdir(szPath);
+            }
+        }
+        else
+            _unlink(szPath);
+
+        while (s_findnext(_FindHandle, &finddata) != -1)
+        {
+            if (finddata.attrib & _A_SUBDIR)
+            {
+                if (strcmp(finddata.name, ".") && strcmp(finddata.name, ".."))
+                {
+                    strcpy(szSubPath, szPath);
+                    if (strrchr(szSubPath, '*'))
+                        *strrchr(szSubPath, '/') = '\0';
+                    strcat(szSubPath, "/");
+                    strcat(szSubPath, finddata.name);
+                    FIL_fn_bDestroyFileOrDirectory_impl(szSubPath);
                 }
+            }
+            else
+            {
+                strcpy(szSubPath, szPath);
+                if (strrchr(szSubPath, '*'))
+                    *strrchr(szSubPath, '/') = '\0';
                 strcat(szSubPath, "/");
                 strcat(szSubPath, finddata.name);
-                FIL_fn_bDestroyFileOrDirectory_impl(szSubPath);
+                _unlink(szSubPath);
             }
         }
-
-        iNext = s_findnext(_FindHandle, &finddata);
+        s_findclose(_FindHandle);
     }
-    s_findclose(_FindHandle);
-    }
-
-    return bResult;
+    return 1;
 }
 
 /* 0x00494040 */

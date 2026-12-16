@@ -22095,22 +22095,22 @@
 "addr": "0x00492FC0",
 "name": "fn_lCheckForFileinAVI",
 "src": "src/FIL/File.c",
-"len": 405,
-"verdict": "MISMATCH"
+"len": 419,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00493170",
 "name": "fn_p_stExtendedFopenForCNTinAVI",
 "src": "src/FIL/File.c",
-"len": 373,
-"verdict": "MISMATCH"
+"len": 392,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00493300",
 "name": "FIL_fn_vOpenConcatFile",
 "src": "src/FIL/File.c",
-"len": 696,
-"verdict": "MISMATCH"
+"len": 650,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00493590",
@@ -22123,14 +22123,14 @@
 "addr": "0x004935C0",
 "name": "FIL_fn_hOpenFileInConcatFile",
 "src": "src/FIL/File.c",
-"len": 554,
-"verdict": "MISMATCH"
+"len": 593,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00493820",
 "name": "FIL_vFillCacheFromFile",
 "src": "src/FIL/File.c",
-"len": 146,
+"len": 166,
 "verdict": "MISMATCH"
 },
 {
@@ -22144,14 +22144,14 @@
 "addr": "0x00493960",
 "name": "FIL_fn_lReadFileInConcatFile",
 "src": "src/FIL/File.c",
-"len": 214,
-"verdict": "MISMATCH"
+"len": 217,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00493A40",
 "name": "FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture",
 "src": "src/FIL/File.c",
-"len": 482,
+"len": 473,
 "verdict": "MISMATCH"
 },
 {
@@ -22172,8 +22172,8 @@
 "addr": "0x00493CC0",
 "name": "FIL_fn_bDestroyFileOrDirectory_impl",
 "src": "src/FIL/File.c",
-"len": 908,
-"verdict": "MISMATCH"
+"len": 896,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00494040",
