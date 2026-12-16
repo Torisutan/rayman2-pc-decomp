@@ -289,7 +289,7 @@ long __cdecl GLI_fnl_InitDll(void)
     pfn_SetCommonFct("WriteIniString",                   (void *)&GLI_PC_fn_vWriteIniString);
     pfn_SetCommonFct("TimerGetCounter",                  (void *)&fn_vTimerGetCounter);
     pfn_SetCommonFct("TimerTickPerSecond",               (void *)&fn_ulTimerTickPerSecond);
-    pfn_SetCommonFct("AddToProgressBar",                 (void *)&GLI_AddToProgressBar);
+    pfn_SetCommonFct("AddToProgressBar",                 (void *)&VIG_fn_vAddToProgressBar);
 
     *GLI_DRV_vDoOpaqueTextureSelection_PTR = (void (*)(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *))
                                              GLI_PC_M_pfnGetDriverProc(GLI_g_hDll,"GLI_DRV_vDoOpaqueTextureSelection");

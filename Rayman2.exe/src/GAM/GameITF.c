@@ -41,11 +41,7 @@ HINSTANCE GAM_PC_g_hInstance = (HINSTANCE)-1;
 static HANDLE GAM_PC_g_hSemDraw, GAM_PC_g_hEventMsgBox, GAM_PC_g_hEventExeFrame,
               GAM_PC_g_hEventExit, GAM_PC_g_hEventIsDead, GAM_PC_g_hEventIsPaused;
 
-/* 0x0049f0a8 */
-static const char GAM_PC_g_szPauseTitle[]   = "Rayman2 - pause";
-static const char GAM_PC_g_szRestoreTitle[] = "Rayman2 - restoring data... please wait";
-#define GAM_PC_SZ_PAUSE_TITLE    GAM_PC_g_szPauseTitle
-#define GAM_PC_SZ_RESTORE_TITLE  GAM_PC_g_szRestoreTitle
+#define GAM_PC_SZ_PAUSE_TITLE    "Rayman2 - pause"
 
 /* 0x0049F084 */
 HANDLE GAM_PC_g_hEngineThread = INVALID_HANDLE_VALUE;

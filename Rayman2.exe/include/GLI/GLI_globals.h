@@ -249,7 +249,7 @@ typedef struct GLI_PC_stProgressUi
     float               a_xBackgroundBlend[4];
     float               a_xCornerBlend[4][4];
 } GLI_PC_tdstProgressUi;
-extern GLI_PC_tdstProgressUi GLI_PC_g_stProgressUi;   /* 0x005163E0 */
+extern GLI_PC_tdstProgressUi VIG_g_stActualVignette;   /* 0x005163E0 */
 
 extern unsigned char *GLI_PC_g_p_ucLoadingScreenBitmap;    /* 0x004B9AB8 */
 extern struct FIL_tdstConcatFile_ *GLI_PC_g_hCdFallbackFile; /* 0x004B9ABC */
@@ -284,18 +284,18 @@ extern unsigned long GLI_PC_g_lProgressBarLastPos;
 extern unsigned long GLI_PC_g_lProgressBarCurPos;
 extern unsigned long GLI_PC_g_lProgressBarStart;
 extern unsigned long GLI_PC_g_lProgressBarEnd;
-#define GLI_PC_g_bProgressBarEnabled  (GLI_PC_g_stProgressUi.ucProgressBarEnabled)
-#define GLI_PC_g_lProgressBarDivisor  (GLI_PC_g_stProgressUi.ulProgressBarDivisor)
-#define GLI_PC_g_lProgressBarAccum    (GLI_PC_g_stProgressUi.ulProgressBarAccum)
-#define GLI_PC_g_lProgressBarLastPos  (GLI_PC_g_stProgressUi.ulProgressBarLastPos)
-#define GLI_PC_g_lProgressBarCurPos   (GLI_PC_g_stProgressUi.ulProgressBarCurPos)
-#define GLI_PC_g_lProgressBarStart    (GLI_PC_g_stProgressUi.lBarXStart)
-#define GLI_PC_g_lProgressBarEnd      (GLI_PC_g_stProgressUi.lBarXEnd)
+#define GLI_PC_g_bProgressBarEnabled  (VIG_g_stActualVignette.ucProgressBarEnabled)
+#define GLI_PC_g_lProgressBarDivisor  (VIG_g_stActualVignette.ulProgressBarDivisor)
+#define GLI_PC_g_lProgressBarAccum    (VIG_g_stActualVignette.ulProgressBarAccum)
+#define GLI_PC_g_lProgressBarLastPos  (VIG_g_stActualVignette.ulProgressBarLastPos)
+#define GLI_PC_g_lProgressBarCurPos   (VIG_g_stActualVignette.ulProgressBarCurPos)
+#define GLI_PC_g_lProgressBarStart    (VIG_g_stActualVignette.lBarXStart)
+#define GLI_PC_g_lProgressBarEnd      (VIG_g_stActualVignette.lBarXEnd)
 
-#define GLI_AA_ProgressBarEnabled  GLI_PC_g_stProgressUi.ucProgressBarEnabled
-#define GLI_AA_ProgressBarDivisor  GLI_PC_g_stProgressUi.ulProgressBarDivisor
-#define GLI_AA_ProgressBarAccum    GLI_PC_g_stProgressUi.ulProgressBarAccum
-#define GLI_AA_ProgressBarLastPos  GLI_PC_g_stProgressUi.ulProgressBarLastPos
-#define GLI_AA_ProgressBarCurPos   GLI_PC_g_stProgressUi.ulProgressBarCurPos
-#define GLI_AA_ProgressBarStart    GLI_PC_g_stProgressUi.lBarXStart
-#define GLI_AA_ProgressBarEnd      GLI_PC_g_stProgressUi.lBarXEnd
+#define GLI_AA_ProgressBarEnabled  VIG_g_stActualVignette.ucProgressBarEnabled
+#define GLI_AA_ProgressBarDivisor  VIG_g_stActualVignette.ulProgressBarDivisor
+#define GLI_AA_ProgressBarAccum    VIG_g_stActualVignette.ulProgressBarAccum
+#define GLI_AA_ProgressBarLastPos  VIG_g_stActualVignette.ulProgressBarLastPos
+#define GLI_AA_ProgressBarCurPos   VIG_g_stActualVignette.ulProgressBarCurPos
+#define GLI_AA_ProgressBarStart    VIG_g_stActualVignette.lBarXStart
+#define GLI_AA_ProgressBarEnd      VIG_g_stActualVignette.lBarXEnd

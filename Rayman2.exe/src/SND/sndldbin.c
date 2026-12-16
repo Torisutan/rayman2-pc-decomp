@@ -613,7 +613,7 @@ SndBool SND_CALL SND_fn_bEndLoadBanks(void)
         {
         case 1:
             iVar2 = SND_pc_g_iBankLoadProgress / SND_pc_g_iBankLoadCount;
-            GLI_AddToProgressBar(iVar2);
+            VIG_fn_vAddToProgressBar(iVar2);
             lProgressSum += iVar2;
             SND_pc_g_iBankLoadProgress = SND_pc_g_iBankLoadProgress + (10 - iVar2 * SND_pc_g_iBankLoadCount);
             break;
@@ -637,7 +637,7 @@ SndBool SND_CALL SND_fn_bEndLoadBanks(void)
             else
             {
                 iVar2 = SND_pc_g_iBankLoadProgress / SND_pc_g_iBankLoadCount;
-                GLI_AddToProgressBar(iVar2);
+                VIG_fn_vAddToProgressBar(iVar2);
                 lProgressSum += iVar2;
                 SND_pc_g_iBankLoadProgress = SND_pc_g_iBankLoadProgress + (10 - iVar2 * SND_pc_g_iBankLoadCount);
             }

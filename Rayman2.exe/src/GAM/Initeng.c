@@ -878,7 +878,7 @@ void fn_vInitLevelLoop(void)
         SNA_PC_g_ucNextRelocationTableKind = 3;
         GAM_fn_vActualizeAllGameViewportSize();
         GLI_vEndofGeometricLoad();
-        GLI_AddToProgressBar(1);
+        VIG_fn_vAddToProgressBar(1);
         if (SNA_PC_fn_bProtectionGate() != 0)
             SNA_PC_M_vRekeyRelocationTable();
 
@@ -897,7 +897,7 @@ void fn_vInitLevelLoop(void)
         SNA_PC_fn_vSetLoadType(4);
         GAM_PC_fn_vReseedLoadTables();
         fn_vInitAllObjectsWhenMapJustLoaded();   /* 0x4062f0 */
-        GLI_AddToProgressBar(1);
+        VIG_fn_vAddToProgressBar(1);
         CAM_fn_vInitCameras();                        /* 0x40b8d0 */
 
         MMG_PC_M_vStepLcg();
@@ -932,9 +932,9 @@ void fn_vInitLevelLoop(void)
     IPT_fn_vResetInputEntry();      /* 0x42e090 */
     PLA_fn_vInitHeaps();
     GAM_PC_g_ulBeforeFirstInitLevelLoop = 0;
-    GLI_AddToProgressBar(1);
+    VIG_fn_vAddToProgressBar(1);
     GLI_PC_fn_vShowProgressUiIfOverlay();
-    GLI_PC_fn_vDisableProgressUiAndClearName(&GLI_PC_g_stProgressUi);
+    GLI_PC_fn_vDisableProgressUiAndClearName(&VIG_g_stActualVignette);
     GLI_cGlobalFogIsOn = 0;
     GLI_vInitWaterplaneModule();
     IPT_fn_vActivateAllEntryElements();

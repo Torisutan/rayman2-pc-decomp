@@ -111,18 +111,18 @@ void __cdecl VIG_fn_vSetPointToMemoryBuffer(struct GLI_PC_stProgressUi *p_stUi,
                                          float *p_xBlendDesc);
 
 /* 0x0045f530 */
-void __cdecl GLI_FillProgressBarSpan(struct GLI_PC_stProgressUi *p_stUi,
+void __cdecl VIG_fn_vRefreshBarToVignette(struct GLI_PC_stProgressUi *p_stUi,
                                      unsigned int old_progress,
                                      unsigned int new_progress);
 
 /* 0x0045f420 */
-void __cdecl GLI_DrawProgressBarFrameAndFill(struct GLI_PC_stProgressUi *p_stUi);
+void __cdecl VIG_fn_vAddBarToVignette(struct GLI_PC_stProgressUi *p_stUi);
 
 /* 0x0045f7e0 */
-void __cdecl GLI_AddToProgressBar(long lIncrement);
+void __cdecl VIG_fn_vAddToProgressBar(long lIncrement);
 
 /* 0x0045eed0 */
-void __cdecl GLI_RefreshUiSurfaceIfVisible(struct GLI_PC_stProgressUi *p_stUi);
+void __cdecl VIG_fn_vDisplayBarToVignette(struct GLI_PC_stProgressUi *p_stUi);
 
 /* 0x0045efb0 */
 void __cdecl GLI_RefreshUiSurfaceUnsynchronized(struct GLI_PC_stProgressUi *p_stUi);

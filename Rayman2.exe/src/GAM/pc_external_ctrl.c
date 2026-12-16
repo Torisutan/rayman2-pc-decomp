@@ -501,48 +501,48 @@ void __cdecl SNA_fn_vReadVignetteDescFromFile(void)
         {
         case 0x48:
             GAM_PC_fn_vReadExternalCtrlLengthPrefixedBytes(szName);
-            strcpy(GLI_PC_g_stProgressUi.szName + 0x104, szName);
-            GLI_PC_fn_vResetAndLoadProgressUiImage(&GLI_PC_g_stProgressUi, szName, 2);
+            strcpy(VIG_g_stActualVignette.szName + 0x104, szName);
+            GLI_PC_fn_vResetAndLoadProgressUiImage(&VIG_g_stActualVignette, szName, 2);
             break;
         case 0x47:
             GAM_PC_fn_vReadExternalCtrlLengthPrefixedBytes(szName);
-            GLI_PC_fn_vDisableProgressUiAndClearName(&GLI_PC_g_stProgressUi);
-            GLI_PC_fn_vResetAndLoadProgressUiImage(&GLI_PC_g_stProgressUi, szName, 2);
+            GLI_PC_fn_vDisableProgressUiAndClearName(&VIG_g_stActualVignette);
+            GLI_PC_fn_vResetAndLoadProgressUiImage(&VIG_g_stActualVignette, szName, 2);
             break;
         case 0x49:
             VIG_fn_vInitVignette();
             break;
         case 0x4b:
-            GLI_PC_fn_vShowProgressUiImage(&GLI_PC_g_stProgressUi);
-            GLI_PC_fn_vShowProgressUiImage(&GLI_PC_g_stProgressUi);
+            GLI_PC_fn_vShowProgressUiImage(&VIG_g_stActualVignette);
+            GLI_PC_fn_vShowProgressUiImage(&VIG_g_stActualVignette);
             break;
         case 0x4c:
-            GAM_PC_fn_vReadExternalCtrlBytes(GLI_PC_g_stProgressUi.a_xBorderBlend, sizeof(GLI_PC_g_stProgressUi.a_xBorderBlend));
+            GAM_PC_fn_vReadExternalCtrlBytes(VIG_g_stActualVignette.a_xBorderBlend, sizeof(VIG_g_stActualVignette.a_xBorderBlend));
             break;
         case 0x4d:
-            GAM_PC_fn_vReadExternalCtrlBytes(GLI_PC_g_stProgressUi.a_xBackgroundBlend, sizeof(GLI_PC_g_stProgressUi.a_xBackgroundBlend));
+            GAM_PC_fn_vReadExternalCtrlBytes(VIG_g_stActualVignette.a_xBackgroundBlend, sizeof(VIG_g_stActualVignette.a_xBackgroundBlend));
             break;
         case 0x4e:
-            GAM_PC_fn_vReadExternalCtrlBytes(GLI_PC_g_stProgressUi.a_xCornerBlend[0], sizeof(GLI_PC_g_stProgressUi.a_xCornerBlend[0]));
-            GAM_PC_fn_vReadExternalCtrlBytes(GLI_PC_g_stProgressUi.a_xCornerBlend[1], sizeof(GLI_PC_g_stProgressUi.a_xCornerBlend[1]));
-            GAM_PC_fn_vReadExternalCtrlBytes(GLI_PC_g_stProgressUi.a_xCornerBlend[2], sizeof(GLI_PC_g_stProgressUi.a_xCornerBlend[2]));
-            GAM_PC_fn_vReadExternalCtrlBytes(GLI_PC_g_stProgressUi.a_xCornerBlend[3], sizeof(GLI_PC_g_stProgressUi.a_xCornerBlend[3]));
+            GAM_PC_fn_vReadExternalCtrlBytes(VIG_g_stActualVignette.a_xCornerBlend[0], sizeof(VIG_g_stActualVignette.a_xCornerBlend[0]));
+            GAM_PC_fn_vReadExternalCtrlBytes(VIG_g_stActualVignette.a_xCornerBlend[1], sizeof(VIG_g_stActualVignette.a_xCornerBlend[1]));
+            GAM_PC_fn_vReadExternalCtrlBytes(VIG_g_stActualVignette.a_xCornerBlend[2], sizeof(VIG_g_stActualVignette.a_xCornerBlend[2]));
+            GAM_PC_fn_vReadExternalCtrlBytes(VIG_g_stActualVignette.a_xCornerBlend[3], sizeof(VIG_g_stActualVignette.a_xCornerBlend[3]));
             break;
         case 0x4f:
             GLI_PC_g_lProgressBarLastPos = 0;
             GLI_PC_g_lProgressBarCurPos = 0;
 
             GLI_PC_g_lProgressBarStart =
-                (long)(GAM_PC_fn_ulReadExternalCtrlDword() * (unsigned long)GLI_PC_g_stProgressUi.lBufferDimC / 0x280);
-            GLI_PC_g_stProgressUi.lBarYStart =
-                (long)(GAM_PC_fn_ulReadExternalCtrlDword() * (unsigned long)GLI_PC_g_stProgressUi.lBufferDim8 / 0x1e0);
+                (long)(GAM_PC_fn_ulReadExternalCtrlDword() * (unsigned long)VIG_g_stActualVignette.lBufferDimC / 0x280);
+            VIG_g_stActualVignette.lBarYStart =
+                (long)(GAM_PC_fn_ulReadExternalCtrlDword() * (unsigned long)VIG_g_stActualVignette.lBufferDim8 / 0x1e0);
             GLI_PC_g_lProgressBarEnd =
-                (long)(GAM_PC_fn_ulReadExternalCtrlDword() * (unsigned long)GLI_PC_g_stProgressUi.lBufferDimC / 0x280);
-            GLI_PC_g_stProgressUi.lBarYEnd =
-                (long)(GAM_PC_fn_ulReadExternalCtrlDword() * (unsigned long)GLI_PC_g_stProgressUi.lBufferDim8 / 0x1e0);
+                (long)(GAM_PC_fn_ulReadExternalCtrlDword() * (unsigned long)VIG_g_stActualVignette.lBufferDimC / 0x280);
+            VIG_g_stActualVignette.lBarYEnd =
+                (long)(GAM_PC_fn_ulReadExternalCtrlDword() * (unsigned long)VIG_g_stActualVignette.lBufferDim8 / 0x1e0);
             break;
         case 0x50:
-            GLI_DrawProgressBarFrameAndFill(&GLI_PC_g_stProgressUi);
+            VIG_fn_vAddBarToVignette(&VIG_g_stActualVignette);
             GLI_PC_g_bProgressBarEnabled = 1;
             break;
         case 0x51:

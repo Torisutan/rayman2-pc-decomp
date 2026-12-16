@@ -852,7 +852,7 @@ void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
     if (bHideProgress == 0
             && SNA_PC_fn_ucGetLoadType() != 1
             && GLI_g_ulNumberOfLoadedTexture % 0x14u == 0) {
-        GLI_AddToProgressBar(1);
+        VIG_fn_vAddToProgressBar(1);
     }
 
     uwSavedHeight = pTex->uwHeight;

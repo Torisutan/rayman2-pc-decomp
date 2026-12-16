@@ -15926,7 +15926,7 @@
 },
 {
 "addr": "0x0045EED0",
-"name": "GLI_RefreshUiSurfaceIfVisible",
+"name": "VIG_fn_vDisplayBarToVignette",
 "src": "src/VIG/Vignette.c",
 "len": 213,
 "verdict": "EXACT"
@@ -15947,21 +15947,21 @@
 },
 {
 "addr": "0x0045F420",
-"name": "GLI_DrawProgressBarFrameAndFill",
+"name": "VIG_fn_vAddBarToVignette",
 "src": "src/VIG/Vignette.c",
 "len": 266,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0045F530",
-"name": "GLI_FillProgressBarSpan",
+"name": "VIG_fn_vRefreshBarToVignette",
 "src": "src/VIG/Vignette.c",
-"len": 659,
+"len": 688,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0045F7E0",
-"name": "GLI_AddToProgressBar",
+"name": "VIG_fn_vAddToProgressBar",
 "src": "src/VIG/Vignette.c",
 "len": 148,
 "verdict": "EXACT"

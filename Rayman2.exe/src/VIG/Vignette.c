@@ -10,10 +10,10 @@
 #include "GLI/ui_reset_redraw.h"
 #include "GLI/misc_trivial.h"
 
-#define GLI_PC_g_lOverlayBufferSize  (GLI_PC_g_stProgressUi.lBufferSize)
-#define GLI_PC_g_p_vOverlayBuffer    (GLI_PC_g_stProgressUi.p_vBuffer)
-#define GLI_PC_g_lOverlayBufferDimC  (GLI_PC_g_stProgressUi.lBufferDimC)
-#define GLI_PC_g_lOverlayBufferDim8  (GLI_PC_g_stProgressUi.lBufferDim8)
+#define GLI_PC_g_lOverlayBufferSize  (VIG_g_stActualVignette.lBufferSize)
+#define GLI_PC_g_p_vOverlayBuffer    (VIG_g_stActualVignette.p_vBuffer)
+#define GLI_PC_g_lOverlayBufferDimC  (VIG_g_stActualVignette.lBufferDimC)
+#define GLI_PC_g_lOverlayBufferDim8  (VIG_g_stActualVignette.lBufferDim8)
 
 #include "GLI/PixFmt.h"
 #include "GLI/Init_Gli_helpers.h"
@@ -118,7 +118,7 @@ void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short p_uArg1, unsigned short 
 void __cdecl GLI_PC_fn_vShowProgressUiIfOverlay(void)
 {
     if (GLI_PC_g_p_vOverlayBuffer != (void *)0) {
-        GLI_PC_fn_vShowProgressUiImage(&GLI_PC_g_stProgressUi);
+        GLI_PC_fn_vShowProgressUiImage(&VIG_g_stActualVignette);
     }
 }
 
@@ -127,7 +127,7 @@ void __cdecl GLI_PC_fn_vShowProgressUiImage(struct GLI_PC_stProgressUi *p_stUiOb
 {
     GLD_tdstViewportAttributes stViewAttrib;
 
-    if (_stricmp(p_stUiObject->szName, GLI_PC_g_stProgressUi.szName) != 0) {
+    if (_stricmp(p_stUiObject->szName, VIG_g_stActualVignette.szName) != 0) {
         GLI_PC_fn_vResetAndLoadProgressUiImage(p_stUiObject, p_stUiObject->szName, p_stUiObject->lFormatKind);
     }
     GAM_PC_M_ulWaitDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
@@ -142,13 +142,13 @@ void __cdecl GLI_PC_fn_vShowProgressUiImage(struct GLI_PC_stProgressUi *p_stUiOb
 }
 
 /* 0x0045eed0 */
-void __cdecl GLI_RefreshUiSurfaceIfVisible(GLI_PC_tdstProgressUi *p_stUi)
+void __cdecl VIG_fn_vDisplayBarToVignette(GLI_PC_tdstProgressUi *p_stUi)
 {
     GLD_tdstViewportAttributes stViewAttr;
     unsigned long ulCurPos;
     unsigned long ulLastPos;
 
-    if (_stricmp(p_stUi->szName, GLI_PC_g_stProgressUi.szName) != 0) {
+    if (_stricmp(p_stUi->szName, VIG_g_stActualVignette.szName) != 0) {
         GLI_PC_fn_vResetAndLoadProgressUiImage(p_stUi, p_stUi->szName, p_stUi->lFormatKind);
     }
     if (p_stUi->ucProgressBarEnabled == 0) {
@@ -173,7 +173,7 @@ void __cdecl GLI_RefreshUiSurfaceUnsynchronized(GLI_PC_tdstProgressUi *p_stUi)
 {
     GLD_tdstViewportAttributes stViewAttr;
 
-    if (_stricmp(p_stUi->szName, GLI_PC_g_stProgressUi.szName) != 0) {
+    if (_stricmp(p_stUi->szName, VIG_g_stActualVignette.szName) != 0) {
         GLI_PC_fn_vResetAndLoadProgressUiImage(p_stUi, p_stUi->szName, p_stUi->lFormatKind);
     }
     GLD_bGetViewportAttributes(GLI_PC_g_uwOverlayDevice, GLI_PC_g_uwOverlayViewport, &stViewAttr);
@@ -241,7 +241,7 @@ void __cdecl VIG_fn_vSetPointToMemoryBuffer(GLI_PC_tdstProgressUi *p_stUi,
 }
 
 /* 0x0045f420 */
-void __cdecl GLI_DrawProgressBarFrameAndFill(GLI_PC_tdstProgressUi *p_stUi)
+void __cdecl VIG_fn_vAddBarToVignette(GLI_PC_tdstProgressUi *p_stUi)
 {
     float *p_xBlend;
     unsigned long ulX;
@@ -298,53 +298,56 @@ void __cdecl GLI_DrawProgressBarFrameAndFill(GLI_PC_tdstProgressUi *p_stUi)
             ulY++;
         } while (ulY <= ulYEnd);
     }
-    GLI_FillProgressBarSpan(&GLI_PC_g_stProgressUi, 0, GLI_PC_g_lProgressBarCurPos);
+    VIG_fn_vRefreshBarToVignette(&VIG_g_stActualVignette, 0, GLI_PC_g_lProgressBarCurPos);
 }
 
 /* 0x0045f530 */
-void __cdecl GLI_FillProgressBarSpan(GLI_PC_tdstProgressUi *p_stUi,
+void __cdecl VIG_fn_vRefreshBarToVignette(GLI_PC_tdstProgressUi *p_stUi,
                                      unsigned int old_progress,
                                      unsigned int new_progress)
 {
     unsigned long ulWidth, ulHeight;
     unsigned long ulX, ulY;
-    unsigned long ulP, ulQ, ulRowOff, ulHRem;
-    float xW2P, xW2Q, xPRc, xQRc;
-    float a_xDesc[4];
+    unsigned long ulYUp, ulYDown, ulXLeft, ulXRight;
+    float         a_xColor[4];
 
-    if (old_progress >= new_progress)
-        return;
-
-    ulHeight = p_stUi->lBarYEnd - p_stUi->lBarYStart;
-    ulWidth = p_stUi->lBarXEnd - p_stUi->lBarXStart;
-    for (ulY = p_stUi->lBarYStart + 2; ulY <= (unsigned long)(p_stUi->lBarYEnd - 2); ulY++)
+    if (old_progress < new_progress)
     {
-        ulRowOff = ulY - p_stUi->lBarYStart;
-        ulHRem = p_stUi->lBarYEnd - ulY;
-        for (ulX = old_progress + p_stUi->lBarXStart + 2; ulX <= new_progress + p_stUi->lBarXStart + 1; ulX++)
+        ulWidth  = p_stUi->lBarXEnd - p_stUi->lBarXStart;
+        ulHeight = p_stUi->lBarYEnd - p_stUi->lBarYStart;
+        for (ulY = p_stUi->lBarYStart + 2; ulY <= p_stUi->lBarYEnd - 2U; ulY++)
         {
-            ulP = ulWidth - (p_stUi->lBarXEnd - ulX);
-            ulQ = ulWidth - (ulX - p_stUi->lBarXStart);
-            xW2P = (float)((ulHeight - ulHRem) * ulP);
-            xW2Q = (float)((ulHeight - ulHRem) * ulQ);
-            xPRc = (float)(ulP * (ulHeight - ulRowOff));
-            xQRc = (float)(ulQ * (ulHeight - ulRowOff));
-            a_xDesc[0] = xW2P * p_stUi->a_xCornerBlend[3][0] / (float)(ulHeight * ulWidth) + xW2Q * p_stUi->a_xCornerBlend[2][0] / (float)(ulHeight * ulWidth)
-                       + xPRc * p_stUi->a_xCornerBlend[1][0] / (float)(ulHeight * ulWidth) + xQRc * p_stUi->a_xCornerBlend[0][0] / (float)(ulHeight * ulWidth);
-            a_xDesc[1] = xW2P * p_stUi->a_xCornerBlend[3][1] / (float)(ulHeight * ulWidth) + xW2Q * p_stUi->a_xCornerBlend[2][1] / (float)(ulHeight * ulWidth)
-                       + xQRc * p_stUi->a_xCornerBlend[0][1] / (float)(ulHeight * ulWidth) + xPRc * p_stUi->a_xCornerBlend[1][1] / (float)(ulHeight * ulWidth);
-            a_xDesc[2] = xW2Q * p_stUi->a_xCornerBlend[2][2] / (float)(ulHeight * ulWidth) + xW2P * p_stUi->a_xCornerBlend[3][2] / (float)(ulHeight * ulWidth)
-                       + xQRc * p_stUi->a_xCornerBlend[0][2] / (float)(ulHeight * ulWidth) + xPRc * p_stUi->a_xCornerBlend[1][2] / (float)(ulHeight * ulWidth);
-            a_xDesc[3] = xPRc * p_stUi->a_xCornerBlend[1][3] / (float)(ulHeight * ulWidth) + xQRc * p_stUi->a_xCornerBlend[0][3] / (float)(ulHeight * ulWidth)
-                       + xW2P * p_stUi->a_xCornerBlend[3][3] / (float)(ulHeight * ulWidth) + xW2Q * p_stUi->a_xCornerBlend[2][3] / (float)(ulHeight * ulWidth);
-            if (ulX <= (unsigned long)(p_stUi->lBarXEnd - 2))
-                VIG_fn_vSetPointToMemoryBuffer(p_stUi, ulX, ulY, a_xDesc);
+            ulYUp   = ulY - p_stUi->lBarYStart;
+            ulYDown = p_stUi->lBarYEnd - ulY;
+            for (ulX = p_stUi->lBarXStart + old_progress + 2; ulX <= p_stUi->lBarXStart + new_progress + 1; ulX++)
+            {
+                ulXLeft  = ulX - p_stUi->lBarXStart;
+                ulXRight = p_stUi->lBarXEnd - ulX;
+                a_xColor[0] = p_stUi->a_xCornerBlend[0][0] * (float)((ulWidth - ulXLeft) * (ulHeight - ulYUp)) / (float)(ulWidth * ulHeight)
+                            + p_stUi->a_xCornerBlend[1][0] * (float)((ulWidth - ulXRight) * (ulHeight - ulYUp)) / (float)(ulWidth * ulHeight)
+                            + p_stUi->a_xCornerBlend[2][0] * (float)((ulWidth - ulXLeft) * (ulHeight - ulYDown)) / (float)(ulWidth * ulHeight)
+                            + p_stUi->a_xCornerBlend[3][0] * (float)((ulWidth - ulXRight) * (ulHeight - ulYDown)) / (float)(ulWidth * ulHeight);
+                a_xColor[1] = p_stUi->a_xCornerBlend[0][1] * (float)((ulWidth - ulXLeft) * (ulHeight - ulYUp)) / (float)(ulWidth * ulHeight)
+                            + p_stUi->a_xCornerBlend[1][1] * (float)((ulWidth - ulXRight) * (ulHeight - ulYUp)) / (float)(ulWidth * ulHeight)
+                            + p_stUi->a_xCornerBlend[2][1] * (float)((ulWidth - ulXLeft) * (ulHeight - ulYDown)) / (float)(ulWidth * ulHeight)
+                            + p_stUi->a_xCornerBlend[3][1] * (float)((ulWidth - ulXRight) * (ulHeight - ulYDown)) / (float)(ulWidth * ulHeight);
+                a_xColor[2] = p_stUi->a_xCornerBlend[0][2] * (float)((ulWidth - ulXLeft) * (ulHeight - ulYUp)) / (float)(ulWidth * ulHeight)
+                            + p_stUi->a_xCornerBlend[1][2] * (float)((ulWidth - ulXRight) * (ulHeight - ulYUp)) / (float)(ulWidth * ulHeight)
+                            + p_stUi->a_xCornerBlend[2][2] * (float)((ulWidth - ulXLeft) * (ulHeight - ulYDown)) / (float)(ulWidth * ulHeight)
+                            + p_stUi->a_xCornerBlend[3][2] * (float)((ulWidth - ulXRight) * (ulHeight - ulYDown)) / (float)(ulWidth * ulHeight);
+                a_xColor[3] = p_stUi->a_xCornerBlend[0][3] * (float)((ulWidth - ulXLeft) * (ulHeight - ulYUp)) / (float)(ulWidth * ulHeight)
+                            + p_stUi->a_xCornerBlend[1][3] * (float)((ulWidth - ulXRight) * (ulHeight - ulYUp)) / (float)(ulWidth * ulHeight)
+                            + p_stUi->a_xCornerBlend[2][3] * (float)((ulWidth - ulXLeft) * (ulHeight - ulYDown)) / (float)(ulWidth * ulHeight)
+                            + p_stUi->a_xCornerBlend[3][3] * (float)((ulWidth - ulXRight) * (ulHeight - ulYDown)) / (float)(ulWidth * ulHeight);
+                if (ulX <= p_stUi->lBarXEnd - 2U)
+                    VIG_fn_vSetPointToMemoryBuffer(p_stUi, ulX, ulY, a_xColor);
+            }
         }
     }
 }
 
 /* 0x0045f7e0 */
-void __cdecl GLI_AddToProgressBar(long lIncrement)
+void __cdecl VIG_fn_vAddToProgressBar(long lIncrement)
 {
     unsigned long ulSpan;
 
@@ -356,8 +359,8 @@ void __cdecl GLI_AddToProgressBar(long lIncrement)
         if ((GLI_PC_g_lProgressBarCurPos > GLI_PC_g_lProgressBarLastPos)
         &&  (GLI_PC_g_lProgressBarCurPos - GLI_PC_g_lProgressBarLastPos > ulSpan / 10 / 5))
         {
-            GLI_FillProgressBarSpan(&GLI_PC_g_stProgressUi, GLI_PC_g_lProgressBarLastPos, GLI_PC_g_lProgressBarCurPos);
-            GLI_RefreshUiSurfaceIfVisible(&GLI_PC_g_stProgressUi);
+            VIG_fn_vRefreshBarToVignette(&VIG_g_stActualVignette, GLI_PC_g_lProgressBarLastPos, GLI_PC_g_lProgressBarCurPos);
+            VIG_fn_vDisplayBarToVignette(&VIG_g_stActualVignette);
             GLI_PC_g_lProgressBarLastPos = GLI_PC_g_lProgressBarCurPos;
         }
     }
@@ -410,35 +413,35 @@ void __cdecl VIG_fn_vLoadBMPVignette(struct GLI_PC_stProgressUi *p_stUiObject, c
     FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(GLI_PC_g_hCdFallbackFile, FIL_PC_fn_szGetDirectoryOfVignettes(), p_szOut, &stGF);
     if (stGF.p_ucBitMap != NULL)
         GLI_PC_g_p_ucLoadingScreenBitmap = stGF.p_ucBitMap;
-    p_stUiObject->p_vBuffer = GLI_PC_g_stProgressUi.p_vBuffer;
-    strcpy(GLI_PC_g_stProgressUi.szName, p_szOut);
+    p_stUiObject->p_vBuffer = VIG_g_stActualVignette.p_vBuffer;
+    strcpy(VIG_g_stActualVignette.szName, p_szOut);
     GLD_vYInvertBitmap24b(GLI_PC_g_p_ucLoadingScreenBitmap, 0x280, 0x1e0);
     GLD_bGetPixelFormatOfDevice(&stDevFmt, (short)GLI_PC_g_uwOverlayDevice, (short)GLI_PC_g_uwOverlayViewport);
     if (stDevFmt.lPixelNbBits == 0x20)
     {
-        GLI_PC_g_stProgressUi.lFormatKind = 0;
-        GLD_vSetDefinedPixelFormat(&GLI_PC_g_stProgressUi.stPixelFormat, 5);
-        memcpy(GLI_PC_g_stProgressUi.p_vBuffer, GLI_PC_g_p_ucLoadingScreenBitmap,
-               (size_t)GLI_PC_g_stProgressUi.lBufferSize);
+        VIG_g_stActualVignette.lFormatKind = 0;
+        GLD_vSetDefinedPixelFormat(&VIG_g_stActualVignette.stPixelFormat, 5);
+        memcpy(VIG_g_stActualVignette.p_vBuffer, GLI_PC_g_p_ucLoadingScreenBitmap,
+               (size_t)VIG_g_stActualVignette.lBufferSize);
     }
     else if (stDevFmt.lPixelNbBits == 0x10)
     {
-        if (GLI_PC_g_stProgressUi.lBufferDimC == 0x280 && GLI_PC_g_stProgressUi.lBufferDim8 == 0x1e0)
-            GLD_vBitmapConvert24bTo16bPixelFormat((unsigned short *)GLI_PC_g_stProgressUi.p_vBuffer,
+        if (VIG_g_stActualVignette.lBufferDimC == 0x280 && VIG_g_stActualVignette.lBufferDim8 == 0x1e0)
+            GLD_vBitmapConvert24bTo16bPixelFormat((unsigned short *)VIG_g_stActualVignette.p_vBuffer,
                                                   GLI_PC_g_p_ucLoadingScreenBitmap, 0x280, 0x1e0);
         else
-            GLD_vBitmapConvert24bTo16bPixelFormatAndFiltre((unsigned short *)GLI_PC_g_stProgressUi.p_vBuffer,
-                                                           GLI_PC_g_stProgressUi.lBufferDimC,
-                                                           GLI_PC_g_stProgressUi.lBufferDim8,
+            GLD_vBitmapConvert24bTo16bPixelFormatAndFiltre((unsigned short *)VIG_g_stActualVignette.p_vBuffer,
+                                                           VIG_g_stActualVignette.lBufferDimC,
+                                                           VIG_g_stActualVignette.lBufferDim8,
                                                            GLI_PC_g_p_ucLoadingScreenBitmap, 0x280, 0x1e0);
-        GLI_PC_g_stProgressUi.lFormatKind = 2;
-        GLD_vSetDefinedPixelFormat(&GLI_PC_g_stProgressUi.stPixelFormat, 7);
-        GLD_vBitmapConvert16bPixelFormat(&stDevFmt, &GLI_PC_g_stProgressUi.stPixelFormat,
-                                         (unsigned short *)GLI_PC_g_stProgressUi.p_vBuffer,
-                                         GLI_PC_g_stProgressUi.lBufferSize);
+        VIG_g_stActualVignette.lFormatKind = 2;
+        GLD_vSetDefinedPixelFormat(&VIG_g_stActualVignette.stPixelFormat, 7);
+        GLD_vBitmapConvert16bPixelFormat(&stDevFmt, &VIG_g_stActualVignette.stPixelFormat,
+                                         (unsigned short *)VIG_g_stActualVignette.p_vBuffer,
+                                         VIG_g_stActualVignette.lBufferSize);
     }
-    GLD_vCopyPixelFormat(&GLI_PC_g_stProgressUi.stPixelFormat, &stDevFmt);
-    *p_stUiObject = GLI_PC_g_stProgressUi;
+    GLD_vCopyPixelFormat(&VIG_g_stActualVignette.stPixelFormat, &stDevFmt);
+    *p_stUiObject = VIG_g_stActualVignette;
     GLI_PC_fn_vFreeIfNotNull((void **)&GLI_PC_g_p_ucLoadingScreenBitmap);
 }
 
@@ -493,5 +496,5 @@ void __cdecl GLI_PC_fn_vSetProgressUiNameAndFormat(struct GLI_PC_stProgressUi *p
 void __cdecl GLI_PC_fn_vDisableProgressUiAndClearName(struct GLI_PC_stProgressUi *p_stUiObject)
 {
     p_stUiObject->ucProgressBarEnabled = 0;
-    GLI_PC_g_stProgressUi.szName[0] = 0;
+    VIG_g_stActualVignette.szName[0] = 0;
 }
