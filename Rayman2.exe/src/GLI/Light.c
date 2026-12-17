@@ -943,36 +943,37 @@ float __cdecl GLI_PC_fn_xLightBoxAttenuation(struct GLI_tdstLight_ *p_stLight, M
     float xF3;
     float xRes;
 
+    /* 0x4287C6 */
+    xSgnA = p_stPos->xZ;
+    xSgnB = p_stRef->xZ;
     if (p_stLight->bIsPainting == 0) {
-        /* 0x4287D9 */
-        xSgnA = MTH_M_xSign(p_stPos->xZ);
-        xSgnB = MTH_M_xSign(p_stRef->xZ);
+        /* 0x4287E1 */
+        xSgnA = MTH_M_xSign(xSgnA);
+        xSgnB = MTH_M_xSign(xSgnB);
         if (xSgnA == xSgnB) {
             return 0.0f;
         }
     }
 
+    /* 0x428873 */
     xF1 = GLI_PC_fn_xLightRampFactor(p_stPos->xX, p_stLight->xExter_Min_Pos.xX, p_stLight->xInter_Min_Pos.xX,
                                   p_stLight->xInter_Max_Pos.xX, p_stLight->xExter_Max_Pos.xX);
-    if (xF1 == 0.0f) {
+    if (MTH_M_bEqualZero(xF1)) {
         return 0.0f;
     }
     xF2 = GLI_PC_fn_xLightRampFactor(p_stPos->xY, p_stLight->xExter_Min_Pos.xY, p_stLight->xInter_Min_Pos.xY,
                                   p_stLight->xInter_Max_Pos.xY, p_stLight->xExter_Max_Pos.xY);
-    if (xF2 == 0.0f) {
+    if (MTH_M_bEqualZero(xF2)) {
         return 0.0f;
     }
     xF3 = GLI_PC_fn_xLightRampFactor(p_stPos->xZ, p_stLight->xExter_Min_Pos.xZ, p_stLight->xInter_Min_Pos.xZ,
                                   p_stLight->xInter_Max_Pos.xZ, p_stLight->xExter_Max_Pos.xZ);
-    if (xF3 == 0.0f) {
+    if (MTH_M_bEqualZero(xF3)) {
         return 0.0f;
     }
-    if (xF2 < xF1) {
-        xF2 = xF1;
-    }
-    xRes = ((1.0f - xF3) * p_stLight->xIntensity_Min
-            + (p_stLight->xIntensity_Max * xF2
-               + (1.0f - xF2) * p_stLight->xIntensity_Min) * xF3);
+    xRes = MTH_M_xMax(xF1, xF2);
+    xRes = ((1.0f - xRes) * p_stLight->xIntensity_Min + p_stLight->xIntensity_Max * xRes) * xF3
+           + (1.0f - xF3) * p_stLight->xIntensity_Min;
     return xRes;
 }
 

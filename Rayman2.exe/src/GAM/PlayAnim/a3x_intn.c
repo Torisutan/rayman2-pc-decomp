@@ -268,10 +268,10 @@ void fn_vUpdateFrame(void * _p_stSuperObject,tdstFrame3d * _p_stFrame,tdstAnim3d
     else
         _p_stFrame->p_stLinearSpeedVector = (MTH3D_tdstVector *) &p_a3_xVectors[p_stCurrentOnlyFrame->uwNumOfSpeedVector];
 
-    if (p_stCurrentOnlyFrame->uwHierarchyNbCouples == 0)
-        _p_stFrame->stHierarchy.d_stCouples = NULL;
-    else
+    if (p_stCurrentOnlyFrame->uwHierarchyNbCouples)
         _p_stFrame->stHierarchy.d_stCouples = (tdstCouple *)&p_stHierarchies[p_stCurrentOnlyFrame->uwNumOfFirstHierarchyCouple];
+    else
+        _p_stFrame->stHierarchy.d_stCouples = NULL;
     _p_stFrame->stHierarchy.ulNbOfCouples = p_stCurrentOnlyFrame->uwHierarchyNbCouples;
 
     p_stCurrentElement3d = _p_stFrame->p_stArrayOfElts3d;
@@ -281,12 +281,12 @@ void fn_vUpdateFrame(void * _p_stSuperObject,tdstFrame3d * _p_stFrame,tdstAnim3d
 
         if (p_stCurrentFrame->uwNumOfNTTO != (unsigned short)0xFFFF)
         {
-            tdstNTTO *p_stTheNTTO = &p_stNTTO[p_stCurrentFrame->uwNumOfNTTO];
-            p_stCurrentElement3d->wElement = p_stTheNTTO->ucNumberInTable;
-            p_stCurrentElement3d->ucChannelNumber = (unsigned char)p_stCurrentChannel->uwChannelNumber;
+            /* 0x41A576 */
+            p_stCurrentElement3d->wElement = p_stNTTO[p_stCurrentFrame->uwNumOfNTTO].ucNumberInTable;
+            p_stCurrentElement3d->ucChannelNumber = (unsigned char)(p_stCurrentChannel->uwChannelNumber);
             p_stCurrentElement3d->bf1ActiveStatus = TRUE;
-            p_stCurrentElement3d->eTypeOfElement = (unsigned char)(p_stTheNTTO->uwTypeOfObject & 0x00FF);
-            p_stCurrentElement3d->ucTransparency = p_stTheNTTO->ucTransparency;
+            p_stCurrentElement3d->eTypeOfElement = (tdeTypeOfElement)(p_stNTTO[p_stCurrentFrame->uwNumOfNTTO].uwTypeOfObject & 0x00FF);
+            p_stCurrentElement3d->ucTransparency = p_stNTTO[p_stCurrentFrame->uwNumOfNTTO].ucTransparency;
         }
         else
         {
@@ -309,8 +309,9 @@ void fn_vUpdateFrameMatrix(void * _p_stSuperObject,tdstFrame3d * _p_stFrame,tdst
 {
     tdstA3dGENERAL *p_stCurrentA3dGENERAL;
     tdstChannel *p_stCurrentChannel;
+    unsigned short  uwT_NTTO;
     unsigned short  uwCnt1;
-    unsigned short  uwStartFrame;
+    unsigned short  uwCorrectedFrame;
 
     fn_vUpdateFrame(_p_stSuperObject, _p_stFrame, _p_stAnim3d, _uwFrame);
 
@@ -319,41 +320,49 @@ void fn_vUpdateFrameMatrix(void * _p_stSuperObject,tdstFrame3d * _p_stFrame,tdst
     _p_stFrame->ucMatrixUpdated = TRUE;
 
     p_stCurrentA3dGENERAL = fn_p_GetA3dGENERAL(_p_stAnim3d->uwNumOfA3dGENERAL, _uwFrame);
-    uwStartFrame = p_stCurrentA3dGENERAL->uwStartFrame;
-    p_stCurrentChannel = &p_stChannels[p_stCurrentA3dGENERAL->uwNumOfFirstChannel];
+
+    uwCorrectedFrame = (unsigned short) (_uwFrame - p_stCurrentA3dGENERAL->uwStartFrame);
+
+    /* 0x41A66D */
+    p_stCurrentChannel = &p_stChannels [p_stCurrentA3dGENERAL->uwNumOfFirstChannel];
+    uwT_NTTO = p_stOnlyFrames[p_stCurrentA3dGENERAL->uwNumOfFirstOnlyFrame + uwCorrectedFrame].uwNumOfSavedFrame;
 
     for (uwCnt1 = 0; uwCnt1 < p_stCurrentA3dGENERAL->uwNumberOfChannels; uwCnt1++)
     {
-        if (p_stCurrentChannel->uwChannelNumber != SEB_Invalid &&
-            !d_stChannelArray[p_stCurrentChannel->uwChannelNumber].bControlledChannel)
+        if ((p_stCurrentChannel->uwChannelNumber != SEB_Invalid) &&
+            (!d_stChannelArray[p_stCurrentChannel->uwChannelNumber].bControlledChannel))
         {
-            tdstKeyFrame *p_stOldKeyFrame;
-            tdstKeyFrame *p_stCurrentKeyFrame;
+            tdstFrame    *p_stCurrentFrame;
+            tdstFrameKF  *p_stCurrentFrameKF;
+            tdstKeyFrame *p_stCurrentKeyFrame, *p_stOldKeyFrame;
             float         xDT;
 
-            p_stOldKeyFrame = &p_stKeyFrames[p_stFramesKF[
-                (unsigned short)(_uwFrame - uwStartFrame) + p_stCurrentChannel->ulNumOfFirstFrameKF].ulNumOfKeyFrame];
+            p_stCurrentFrame = &p_stFrames[p_stCurrentChannel->uwNumOfFirstFrame + uwT_NTTO];
+            p_stCurrentFrameKF = &p_stFramesKF[p_stCurrentChannel->ulNumOfFirstFrameKF + uwCorrectedFrame];
+            p_stOldKeyFrame = &p_stKeyFrames[p_stCurrentFrameKF->ulNumOfKeyFrame];
 
-            if ((p_stOldKeyFrame->uwMask & SEB_xMaskLastKey) == 0)
+            if ((p_stOldKeyFrame->uwMask & SEB_xMaskLastKey) != 0x0000)
             {
-                p_stCurrentKeyFrame = p_stOldKeyFrame + 1;
-                if (p_stCurrentKeyFrame->uwFrameNumber != p_stOldKeyFrame->uwFrameNumber)
-                    xDT = (float)(int)(_uwFrame - p_stOldKeyFrame->uwFrameNumber)
-                        / (float)(int)(p_stCurrentKeyFrame->uwFrameNumber - p_stOldKeyFrame->uwFrameNumber);
+                if ((p_stOldKeyFrame->uwMask & SEB_xTypeWrapLastKey) != 0x0000)
+                {
+                    p_stCurrentKeyFrame = &p_stKeyFrames[p_stFramesKF[p_stCurrentChannel->ulNumOfFirstFrameKF].ulNumOfKeyFrame];
+                    xDT = MTH_M_xDiv(MTH_M_xLongToReal(_uwFrame - p_stOldKeyFrame->uwFrameNumber),
+                        MTH_M_xLongToReal(p_stCurrentA3dGENERAL->uwNumberOfFrames + p_stCurrentKeyFrame->uwFrameNumber - p_stOldKeyFrame->uwFrameNumber));
+                }
                 else
+                {
+                    p_stCurrentKeyFrame = p_stOldKeyFrame;
                     xDT = MTH_C_ZERO;
-            }
-            else if ((p_stOldKeyFrame->uwMask & SEB_xTypeWrapLastKey) == 0)
-            {
-                xDT = MTH_C_ZERO;
-                p_stCurrentKeyFrame = p_stOldKeyFrame;
+                }
             }
             else
             {
-                p_stCurrentKeyFrame = &p_stKeyFrames[p_stFramesKF[p_stCurrentChannel->ulNumOfFirstFrameKF].ulNumOfKeyFrame];
-                xDT = (float)(int)(_uwFrame - p_stOldKeyFrame->uwFrameNumber)
-                    / (float)(int)(p_stCurrentA3dGENERAL->uwNumberOfFrames
-                                   + p_stCurrentKeyFrame->uwFrameNumber - p_stOldKeyFrame->uwFrameNumber);
+                p_stCurrentKeyFrame = p_stOldKeyFrame + 1;
+                if (p_stCurrentKeyFrame->uwFrameNumber == p_stOldKeyFrame->uwFrameNumber)
+                    xDT = MTH_C_ZERO;
+                else
+                    xDT = MTH_M_xDiv(MTH_M_xLongToReal(_uwFrame - p_stOldKeyFrame->uwFrameNumber),
+                        MTH_M_xLongToReal(p_stCurrentKeyFrame->uwFrameNumber - p_stOldKeyFrame->uwFrameNumber));
             }
 
             if (p_stOldKeyFrame->swInterpolationParameter != 0 && xDT != MTH_C_ZERO)

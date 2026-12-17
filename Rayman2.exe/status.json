@@ -5211,14 +5211,14 @@
 "addr": "0x0041A400",
 "name": "fn_vUpdateFrame",
 "src": "src/GAM/PlayAnim/a3x_intn.c",
-"len": 491,
-"verdict": "MISMATCH"
+"len": 523,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0041A610",
 "name": "fn_vUpdateFrameMatrix",
 "src": "src/GAM/PlayAnim/a3x_intn.c",
-"len": 503,
+"len": 478,
 "verdict": "MISMATCH"
 },
 {
@@ -7458,8 +7458,8 @@
 "addr": "0x004287C0",
 "name": "GLI_PC_fn_xLightBoxAttenuation",
 "src": "src/GLI/Light.c",
-"len": 397,
-"verdict": "MISMATCH"
+"len": 423,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00428970",
@@ -7934,7 +7934,7 @@
 "addr": "0x0042CA40",
 "name": "GLI_PC_vTransformPointsByObject",
 "src": "src/GLI/Proj.c",
-"len": 178,
+"len": 228,
 "verdict": "MISMATCH"
 },
 {
