@@ -6912,7 +6912,7 @@
 "addr": "0x00424C00",
 "name": "GLI_PC_vRefreshOneCyclingTexture",
 "src": "src/GLI/Material.c",
-"len": 605,
+"len": 626,
 "verdict": "MISMATCH"
 },
 {
@@ -7171,7 +7171,7 @@
 "addr": "0x00426A80",
 "name": "GLI_bDoesLightAffectBV",
 "src": "src/GLI/Light.c",
-"len": 220,
+"len": 232,
 "verdict": "MISMATCH"
 },
 {
@@ -7465,7 +7465,7 @@
 "addr": "0x00428970",
 "name": "GLI_vSendObjectToParallelLightOtherType",
 "src": "src/GLI/Light.c",
-"len": 689,
+"len": 804,
 "verdict": "MISMATCH"
 },
 {

@@ -89,23 +89,20 @@ void __cdecl GLI_vSetLightActivityForChar(int iNum, unsigned char ucState)
 unsigned char __cdecl GLI_bDoesLightAffectBV(struct GLI_tdstLight_ *p_stLight, MTH3D_tdstVector *p_stCenter, MTH_tdxReal xRadius)
 {
     MTH3D_tdstVector stDist;
-    MTH3D_tdstVector *p_stPos;
     MTH_tdxReal xDist;
 
     switch (p_stLight->lTypeOfLight)
     {
     case GLI_C_lSphericalLight:
     case GLI_C_lHotSpotLight:
-        p_stPos = &p_stLight->stMatrix.stTranslationVectorPriv;
         xRadius = MTH_M_xAdd(p_stLight->xFar, xRadius);
-        MTH3D_M_vSubVector(&stDist, p_stCenter, p_stPos);
+        MTH3D_M_vSubVector(&stDist, p_stCenter, &p_stLight->stMatrix.stTranslationVectorPriv);
         xDist = MTH3D_M_xSqrVector(&stDist);
         xRadius = MTH_M_xSqr(xRadius);
         break;
     case GLI_C_lParallelLight_With_Limit:
-        p_stPos = &p_stLight->stMatrix.stTranslationVectorPriv;
         xRadius = MTH_M_xAdd(p_stLight->xRadius, xRadius);
-        MTH3D_M_vSubVector(&stDist, p_stCenter, p_stPos);
+        MTH3D_M_vSubVector(&stDist, p_stCenter, &p_stLight->stMatrix.stTranslationVectorPriv);
         xDist = MTH3D_M_xSqrVector(&stDist);
         xRadius = MTH_M_xSqr(xRadius);
         break;
@@ -116,9 +113,7 @@ unsigned char __cdecl GLI_bDoesLightAffectBV(struct GLI_tdstLight_ *p_stLight, M
         return 1;
     }
 
-    if (MTH_M_bGreater(xRadius, xDist))
-        return 1;
-    return 0;
+    return MTH_M_bGreater(xRadius, xDist);
 }
 
 void __cdecl GLI_vAddLightToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt,
@@ -993,19 +988,15 @@ void __cdecl GLI_vSendObjectToParallelLightOtherType(struct GLI_tdstLight_ *p_st
     MTH3D_tdstVector         stVtxEng;
     MTH3D_tdstVector         stVtxLocal;
     MTH3D_tdstVector         stNrmLocal;
-    float                    xDiff[3];
+    MTH3D_tdstVector         stDiff;
     float                    xR2;
     float                    xRsq;
-    float                    xAtt;
     float                    xW;
-    float                    xInvAbs;
-    unsigned long            ulAbsBits;
     long                     lInit;
     long                     lVtx;
-    long                     lCount;
     GLI_tdstAligned3DVector *p_xEng;
-    MTH3D_tdstVector        *p_xNrm;
 
+    lInit = 0;
     POS_fn_vMulMatrixMatrix(&stLightEng, p_stEngine->gs_st_CameraMatrix, &p_stLight->stMatrix);
     POS_fn_vMulMatrixVertex(&stLightPos, &stLightEng, &p_stLight->xCenterBox);
     POS_fn_vMulMatrixVertex(&stCentre, p_stEngine->gs_st_CameraMatrix,
@@ -1013,31 +1004,26 @@ void __cdecl GLI_vSendObjectToParallelLightOtherType(struct GLI_tdstLight_ *p_st
     POS_fn_xGetMaxScale(p_stEngine->gs_st_CurrentMatrix);
     xR2 = p_stLight->xRadius * p_stLight->xRadius;
 
-    lInit = 0;
-
-    if ((*(unsigned long *)&p_stEngine->stRadiusOfCurrentBoundingSphere & 0x7FFFFFFFUL) != 0) {
-        xDiff[0] = stLightPos.xX - stCentre.xX;
-        xDiff[1] = stLightPos.xY - stCentre.xY;
-        xDiff[2] = stLightPos.xZ - stCentre.xZ;
-        xRsq = xDiff[1] * xDiff[1] + xDiff[0] * xDiff[0];
-        xRsq = xDiff[2] * xDiff[2] + xRsq;
+    /* 0x4289FE */
+    if (MTH_M_bDifferentZero(p_stEngine->stRadiusOfCurrentBoundingSphere)) {
+        stDiff.xX = stLightPos.xX - stCentre.xX;
+        stDiff.xY = stLightPos.xY - stCentre.xY;
+        stDiff.xZ = stLightPos.xZ - stCentre.xZ;
+        xRsq = stDiff.xY * stDiff.xY + stDiff.xX * stDiff.xX;
+        xRsq = stDiff.xZ * stDiff.xZ + xRsq;
         if (MTH_fn_fSquareRootOpt(xRsq) < p_stEngine->stRadiusOfCurrentBoundingSphere + p_stLight->xRadius) {
             return;
         }
     }
 
     lVtx = 0;
-    lCount = p_stVtxBlk->xNbPoints;
-    if (lCount > 0) {
+    if (p_stVtxBlk->xNbPoints > 0) {
         p_xEng = p_stEngine->GLI_TurnedScaledDisplecedPoint;
-        p_xNrm = p_stVtxBlk->d_stListOfPointsNormals;
         do {
-            xDiff[0] = stLightPos.xX - p_xEng->xX;
-            xDiff[1] = stLightPos.xY - p_xEng->xY;
-            xDiff[2] = stLightPos.xZ - p_xEng->xZ;
-            if ((xDiff[0] * xDiff[0] < xR2)
-                && ((xRsq = xDiff[1] * xDiff[1] + xDiff[0] * xDiff[0]) < xR2)
-                && ((xDiff[2] * xDiff[2] + xRsq) < xR2)) {
+            MTH3D_M_vSubVector(&stDiff, &stLightPos, (MTH3D_tdstVector *)p_xEng);
+            if ((stDiff.xX * stDiff.xX < xR2)
+                && ((xRsq = stDiff.xY * stDiff.xY + stDiff.xX * stDiff.xX) < xR2)
+                && ((stDiff.xZ * stDiff.xZ + xRsq) < xR2)) {
                 if (lInit == 0) {
                     POS_fn_vInvertMatrix(&stLightEngInv, &stLightEng);
                     POS_fn_vInvertMatrix(&stLightInv, &p_stLight->stMatrix);
@@ -1048,17 +1034,17 @@ void __cdecl GLI_vSendObjectToParallelLightOtherType(struct GLI_tdstLight_ *p_st
                 stVtxEng.xY = p_xEng->xY;
                 stVtxEng.xZ = p_xEng->xZ;
                 POS_fn_vMulMatrixVertex(&stVtxLocal, &stLightEngInv, &stVtxEng);
-                POS_fn_vMulMatrixVector(&stNrmLocal, &stEngLightInv, p_xNrm);
-                xAtt = GLI_PC_fn_xLightBoxAttenuation(p_stLight, (MTH3D_tdstVector *)&stVtxLocal,
-                                                      (MTH3D_tdstVector *)&stNrmLocal);
+                POS_fn_vMulMatrixVector(&stNrmLocal, &stEngLightInv,
+                                        &p_stVtxBlk->d_stListOfPointsNormals[lVtx]);
+                xW = GLI_PC_fn_xLightBoxAttenuation(p_stLight, (MTH3D_tdstVector *)&stVtxLocal,
+                                                    (MTH3D_tdstVector *)&stNrmLocal);
+                /* 0x428BF3 */
                 if (p_stLight->bIsPainting == 0) {
-                    ulAbsBits = *(unsigned long *)&stNrmLocal.xZ & 0x7FFFFFFFUL;
-                    xInvAbs = *(float *)&ulAbsBits;
-                    xW = xInvAbs * xAtt;
-                } else {
-                    xW = xAtt;
+                    xW = MTH_M_xAbs(stNrmLocal.xZ) * xW;
+                } else if (MTH_M_bLessZero(xW)) {
+                    xW = MTH_M_xNeg(xW);
                 }
-                if (*(unsigned long *)&xW - 1UL < 0x7FFFFFFFUL) {
+                if (MTH_M_bGreaterZero(xW)) {
                     p_xOut[0] = p_stLight->stColor.xR * xW + p_xOut[0];
                     p_xOut[1] = p_stLight->stColor.xG * xW + p_xOut[1];
                     p_xOut[2] = p_stLight->stColor.xB * xW + p_xOut[2];
@@ -1068,8 +1054,7 @@ void __cdecl GLI_vSendObjectToParallelLightOtherType(struct GLI_tdstLight_ *p_st
             lVtx++;
             p_xEng++;
             p_xOut += 4;
-            p_xNrm++;
-        } while (lVtx < lCount);
+        } while (lVtx < p_stVtxBlk->xNbPoints);
     }
 }
 

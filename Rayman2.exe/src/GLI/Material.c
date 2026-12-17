@@ -293,31 +293,29 @@ void __cdecl GLI_PC_vRefreshOneCyclingTexture( ACP_tdxHandleOfMaterial hMaterial
     if (p_stTexture == 0)
         goto set_refresh_number;
 
-    if (p_stMat->lIncrementIsEnable == 0) {
-        p_stTexture->lIncrementIsEnable = 0;
-    } else {
+    if (p_stMat->lIncrementIsEnable != 0) {
         p_stTexture->lIncrementIsEnable = 1;
         if (p_stMat->lIncrementIsEnable == 1 &&
             p_stMat->dwActualRefreshNumber != gs_lActualRefreshNumberForScolledTextures) {
-            float xAddU, xAddV;
             p_stMat->fAddU =
                 p_stMat->fConstantAddU * GLI_M_gs_fCoefMulScrolledTex + p_stMat->fAddU;
             p_stMat->fAddV =
                 p_stMat->fConstantAddV * GLI_M_gs_fCoefMulScrolledTex + p_stMat->fAddV;
-            xAddU = p_stMat->fAddU;
-            if (xAddU < GLI_M_xUVScrollThreshold)
-                p_stMat->fAddU = -((-xAddU) - (float)(long)(-xAddU));
+
+            if (p_stMat->fAddU >= GLI_M_xUVScrollThreshold)
+                p_stMat->fAddU = p_stMat->fAddU - (float)(long)p_stMat->fAddU;
             else
-                p_stMat->fAddU = xAddU - (float)(long)xAddU;
-            xAddV = p_stMat->fAddV;
-            if (xAddV < GLI_M_xUVScrollThreshold)
-                p_stMat->fAddV = -((-xAddV) - (float)(long)(-xAddV));
+                p_stMat->fAddU = -((-p_stMat->fAddU) - (float)(long)(-p_stMat->fAddU));
+            if (p_stMat->fAddV >= GLI_M_xUVScrollThreshold)
+                p_stMat->fAddV = p_stMat->fAddV - (float)(long)p_stMat->fAddV;
             else
-                p_stMat->fAddV = xAddV - (float)(long)xAddV;
+                p_stMat->fAddV = -((-p_stMat->fAddV) - (float)(long)(-p_stMat->fAddV));
         }
 
         *(long *)&p_stMat->p_stTexture->xAddU = *(long *)&p_stMat->fAddU;
         *(long *)&p_stMat->p_stTexture->xAddV = *(long *)&p_stMat->fAddV;
+    } else {
+        p_stTexture->lIncrementIsEnable = 0;
     }
 
     if (p_stMat->lNumberOfDisplayNode <= 1)
@@ -349,7 +347,8 @@ void __cdecl GLI_PC_vRefreshOneCyclingTexture( ACP_tdxHandleOfMaterial hMaterial
     } else {
 
         p_stNode = p_stMat->p_stActualAnimatedTExtureNode;
-        if ((unsigned long)(*(unsigned long *)&p_stNode->xDisplayTime - 1) >= 0x7fffffff)
+        /* 0x424DAF */
+        if (!MTH_M_bGreaterZero(p_stNode->xDisplayTime))
             goto swap_texture;
         while (GLI_M_gs_fCoefMulAnimatedTex - p_stMat->xActualDisplayTimeSinceStartOfLastTexture
                > p_stNode->xDisplayTime * GLI_PC_g_stGliCaps.xRefreshRate) {
