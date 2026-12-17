@@ -257,7 +257,7 @@ void fn_vUpdateFrame(void * _p_stSuperObject,tdstFrame3d * _p_stFrame,tdstAnim3d
     {
         float a4_xQuat[4];
         if (_p_stFrame->p_stAngularSpeedMatrix == NULL)
-            _p_stFrame->p_stAngularSpeedMatrix = TMP_M_p_Malloc(0x24);
+            _p_stFrame->p_stAngularSpeedMatrix = TMP_M_p_Malloc(sizeof(MTH3D_tdstMatrix));
         fn_v_ExpandQuat(a4_xQuat,
             p_a4_xQuaternions[p_stCurrentOnlyFrame->uwNumOfAngularSpeedQuat]);
         fn_v_QuatToMatrix((float (*)[3])_p_stFrame->p_stAngularSpeedMatrix, a4_xQuat);

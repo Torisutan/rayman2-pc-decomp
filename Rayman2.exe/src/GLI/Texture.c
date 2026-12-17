@@ -119,7 +119,7 @@ void __cdecl GLI_fn_vOpenBigFileTextures(char *p_szArchivePath)
             int iResult = Erm_fn_iMessageBox(
                 "Please insert the CD",
                 "Please insert the CD",
-                0x40035);
+                MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL);
             if (iResult == 2) {
                 GLI_FatalExitOrSleep();
             }
@@ -1114,7 +1114,7 @@ void __cdecl TEX_fn_vComputeLODForAllTextures(void)
 
     lIdx = 0;
     do {
-        if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != 0xc0de0005 &&
+        if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != GLI_TEXIsUnallocated &&
             GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->lNumberOfLod != 0) {
             GLI_vRealyComputeLod(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
         }

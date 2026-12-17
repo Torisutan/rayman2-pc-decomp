@@ -25,6 +25,9 @@ extern "C"
 #define GLI_C_lMirrorUV	                12
 #define GLI_C_lSpecialMirrorForShadow   16
 
+#define C_lMaxNumberOfTexture 1024
+#define GLI_TEXIsUnallocated 0xC0DE0005
+
 /* 0x0042D1A0 */
 struct GLI_tdstTexture_;
 extern CPA_EXPORT void              TEX_vSetTextureQualityLevel     (struct GLI_tdstTexture_ *p_stTexture , char ucTextQuality);
