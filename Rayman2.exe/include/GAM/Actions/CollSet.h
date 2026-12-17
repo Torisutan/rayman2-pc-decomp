@@ -5,6 +5,7 @@
 #include "MTH/MTH3D.h"
 #include "SPO/HieHand.h"
 #include "GAM/InitEnum.h"
+#include "GAM/Macros.h"
 struct tdstEngineObject_;
 
 #define C_wCollsetNbCollisionVectors 2
@@ -48,6 +49,13 @@ typedef struct tdstCollSet_
 	} stColliderInfo;
 
 } tdstCollSet;
+
+M_BeginDeclareEnumerate(tdeCollSetPrivilegedActivation)
+ edmPriviligedDefault		= 0x00,
+ edmPriviligedActivated		= 0x01,
+ edmPriviligedDisactivated	= 0x02,
+ edmNumberOfPrivilegedActivation
+M_EndDeclareEnumerate(tdeCollSetPrivilegedActivation,unsigned char)
 
 typedef struct tdstCollSet_ * MS_tdxHandleToCollSet;
 

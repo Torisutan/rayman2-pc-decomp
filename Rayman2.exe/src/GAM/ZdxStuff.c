@@ -74,7 +74,7 @@ ACP_tdxHandleOfObject fn_hIsThisZoneActive(HIE_tdstSuperObject *_hCharacter,
                                            unsigned char _ucZoneNumber)
 {
     tdstGeometricZdxList *p_stGeoZdxList;
-    unsigned char  ePrivilege;
+    tdeCollSetPrivilegedActivation ePrivilege;
     tdstZoneSetList *p_stZoneSet;
     tdstZdxList    *p_stZdxList = NULL;
     tdstZdxIndexList *p_stZdxIndex;
@@ -82,7 +82,7 @@ ACP_tdxHandleOfObject fn_hIsThisZoneActive(HIE_tdstSuperObject *_hCharacter,
     ACP_tdxIndex   xI;
 
     ePrivilege = fn_eGetPrivilegedActivationZoneOfCharacter(_ucZoneType, _hCharacter, _ucZoneNumber);
-    if (ePrivilege == 1)
+    if (ePrivilege == edmPriviligedActivated)
     {
         p_stZdxList    = (tdstZdxList *)CS_fn_hGetZdxList(_ucZoneType, _hCharacter);
         p_stGeoZdxList = LST2_M_StaticGetFirstElement(&p_stZdxList->hGeoZdxList);
@@ -90,7 +90,7 @@ ACP_tdxHandleOfObject fn_hIsThisZoneActive(HIE_tdstSuperObject *_hCharacter,
             p_stGeoZdxList = LST2_M_StaticGetNextElement(p_stGeoZdxList);
         return (ACP_tdxHandleOfObject)p_stGeoZdxList->hGeoObj;
     }
-    else if (ePrivilege == 0)
+    else if (ePrivilege == edmPriviligedDefault)
     {
 
         p_stZoneSet = (tdstZoneSetList *)fn_p_stGetCurrentZoneSetOfType2(_ucZoneType, _hCharacter);
@@ -509,7 +509,7 @@ ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(ACP_tdxHandleOfObject _h
                                                         HIE_tdstSuperObject *_hCharacter,
                                                         GMT_tdxMask _wMaterialMask)
 {
-    unsigned char ePrivilege;
+    tdeCollSetPrivilegedActivation ePrivilege;
     unsigned short uwCurrentIndexInActivation;
     ACP_tdxIndex xI;
     tdstZdxIndexList *p_stZdxIndex;
@@ -566,8 +566,8 @@ ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(ACP_tdxHandleOfObject _h
         while (xI < fn_lGetZdxListNumberOfElements(C_ucTypeZde, _hCharacter))
         {
             ePrivilege = fn_eGetPrivilegedActivationZoneOfCharacter(C_ucTypeZde, _hCharacter, xI);
-            if ((ePrivilege == 1) ||
-                ((ePrivilege == 0) && (uwCurrentIndexInActivation == xI)))
+            if ((ePrivilege == edmPriviligedActivated) ||
+                ((ePrivilege == edmPriviligedDefault) && (uwCurrentIndexInActivation == xI)))
             {
                 hStaticGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(C_ucTypeZde, xI, _hCharacter);
 
@@ -809,7 +809,7 @@ ACP_tdxBool fn_bThisTypeFromOneVsThisTypeFromTwo(
     long lType;
     HIE_tdstSuperObject *hModule;
 
-    unsigned char ePrivilege;
+    tdeCollSetPrivilegedActivation ePrivilege;
     unsigned short uwCurrentIndexInActivation;
 
     hGeoObj1 = NULL;
@@ -844,8 +844,8 @@ ACP_tdxBool fn_bThisTypeFromOneVsThisTypeFromTwo(
         while (xI < fn_lGetZdxListNumberOfElements(C_ucTypeZde, _hCharacterONE))
         {
             ePrivilege = fn_eGetPrivilegedActivationZoneOfCharacter(C_ucTypeZde, _hCharacterONE, xI);
-            if ((ePrivilege == 1) ||
-                ((ePrivilege == 0) && (uwCurrentIndexInActivation == xI)))
+            if ((ePrivilege == edmPriviligedActivated) ||
+                ((ePrivilege == edmPriviligedDefault) && (uwCurrentIndexInActivation == xI)))
             {
                 hGeoObj1 = fn_hGetGeometricZdxOfTypeAtIndex(C_ucTypeZde, xI, _hCharacterONE);
                 if (hGeoObj1 && fn_hIsTypeExistsInGeoObj(hGeoObj1, _wMaterialMaskOfONE))
@@ -924,7 +924,7 @@ ACP_tdxBool fn_bIsCharacterTWODetectedByCharacterOne(
 	HIE_tdstSuperObject *hModule;
 	long lType;
 
-	unsigned char ePrivilege;
+	tdeCollSetPrivilegedActivation ePrivilege;
 	unsigned short uwCurrentIndexInActivation;
 
 	hGeoObj1					= NULL;
@@ -941,8 +941,8 @@ ACP_tdxBool fn_bIsCharacterTWODetectedByCharacterOne(
 	while( xI < fn_lGetZdxListNumberOfElements(C_ucTypeZdd,_hCharacterONE) )
 	{
 		ePrivilege = fn_eGetPrivilegedActivationZoneOfCharacter(C_ucTypeZdd,_hCharacterONE,xI);
-		if( (ePrivilege == 1) ||
-			((ePrivilege == 0) && (uwCurrentIndexInActivation == xI)) )
+		if( (ePrivilege == edmPriviligedActivated) ||
+			((ePrivilege == edmPriviligedDefault) && (uwCurrentIndexInActivation == xI)) )
 		{
 			hGeoObj1 = fn_hGetGeometricZdxOfTypeAtIndex(C_ucTypeZdd,xI,_hCharacterONE);
 			if( hGeoObj1 )
@@ -1137,7 +1137,7 @@ ACP_tdxHandleOfObject fn_hMakeOneObjectFromManyOthers(unsigned char _ucZoneType,
     short                 xI;
     tdstZdxIndexList     *p_stZdxIndex;
     tdstZoneSetList      *p_stZoneSet;
-    unsigned char         ePrivilege;
+    tdeCollSetPrivilegedActivation ePrivilege;
     unsigned short        uwCurrentIndexInActivation;
 
     xIndex      = 0;
@@ -1170,8 +1170,8 @@ ACP_tdxHandleOfObject fn_hMakeOneObjectFromManyOthers(unsigned char _ucZoneType,
         while (xI < fn_lGetZdxListNumberOfElements(_ucZoneType, _hCharacter))
         {
             ePrivilege = fn_eGetPrivilegedActivationZoneOfCharacter(_ucZoneType, _hCharacter, xI);
-            if ((ePrivilege == 1) ||
-                ((ePrivilege == 0) && (uwCurrentIndexInActivation == xI)))
+            if ((ePrivilege == edmPriviligedActivated) ||
+                ((ePrivilege == edmPriviligedDefault) && (uwCurrentIndexInActivation == xI)))
             {
                 hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(_ucZoneType, xI, _hCharacter);
                 if (hGeoObj)

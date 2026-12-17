@@ -354,13 +354,15 @@ void GEO_vComputeObjectListOfPointsMaterial(ACP_tdxHandleOfObject hObject)
                  xDataElementIndex < p_stElementFaceMapDescriptors->xNbFaces;
                  xDataElementIndex++)
             {
-                GEO_tdstFaceMapTriangle *p_stFace =
-                    p_stElementFaceMapDescriptors->d_stListOfFacesQuadrupled + xDataElementIndex;
                 GMT_tdxHandleToGameMaterial hMaterial;
-                GEO_xGetFaceMapDescriptorGameMaterial(p_stFace->hFaceMapDescriptor, &hMaterial);
+                GEO_xGetFaceMapDescriptorGameMaterial(
+                    (p_stElementFaceMapDescriptors->d_stListOfFacesQuadrupled + xDataElementIndex)->hFaceMapDescriptor,
+                    &hMaterial);
                 for (xPointIndex = 0; xPointIndex < 3; xPointIndex++)
                 {
-                    xGlobalPointIndex = p_stFace->stFaceTripled.a3_xIndex[xPointIndex];
+                    xGlobalPointIndex =
+                        (p_stElementFaceMapDescriptors->d_stListOfFacesQuadrupled + xDataElementIndex)
+                            ->stFaceTripled.a3_xIndex[xPointIndex];
                     if (hObject->d_hListOfPointsMaterial)
                         *((GMT_tdxHandleToGameMaterial *)hObject->d_hListOfPointsMaterial + xGlobalPointIndex) = hMaterial;
                 }
@@ -797,18 +799,17 @@ void GEO_vTurnLookAt ( GEO_tdstGeometricObject *p_stObj,
 {
     struct GLD_tdstViewportAttributes_ *p_stVptAttrib = hVpt;
     POS_tdstCompletePosition stCamInv;
-    MTH3D_tdstVector stDir, stUp, stRight, stNewDir;
-    float fScale;
+    MTH3D_tdstVector stUp, stDir, stRight;
+    MTH_tdxReal xNorm;
 
     POS_fn_vInvertIsoMatrix(&stCamInv,
         &((GLI_tdstSpecificAttributesFor3D *) p_stVptAttrib->p_vSpecificToXD)->p_stCam->stMatrix);
 
-    MTH3D_M_vSubVector(&stDir, &stCamInv.stTranslationVectorPriv, &p_stCurrentMatrix->stTranslationVectorPriv);
+    /* 0x41DAF3 */
+    MTH3D_M_vSubVectorORG(&stDir, &stCamInv.stTranslationVectorPriv, &p_stCurrentMatrix->stTranslationVectorPriv);
+    MTH3D_M_vNormalizeVector(&stDir, &stDir);
 
-    fScale = MTH_M_xInvSqrt(MTH3D_M_xDotProductVector(&stDir, &stDir));
-    MTH3D_M_vMulScalarVector(&stDir, fScale, &stDir);
-
-    if (p_stObj->ulType & 2) {
+    if (p_stObj->ulType & GEO_C_SemiLookAt) {
         POS_fn_vGetRotationMatrixCol2(p_stCurrentMatrix, &stUp);
     } else {
         stUp.xX = stCamInv.stTransformMatrixPriv.stCol_1.xX;
@@ -816,21 +817,14 @@ void GEO_vTurnLookAt ( GEO_tdstGeometricObject *p_stObj,
         stUp.xZ = stCamInv.stTransformMatrixPriv.stCol_1.xZ;
     }
 
-    stRight.xX = stUp.xY * stDir.xZ - stUp.xZ * stDir.xY;
-    stRight.xY = stUp.xZ * stDir.xX - stUp.xX * stDir.xZ;
-    stRight.xZ = stUp.xX * stDir.xY - stUp.xY * stDir.xX;
+    /* 0x41DB80 */
+    MTH3D_M_vCrossProductVector(&stRight, &stUp, &stDir);
 
-    fScale = MTH_M_xSqrt(stRight.xX*stRight.xX + stRight.xY*stRight.xY + stRight.xZ*stRight.xZ);
-    if (MTH_C_ZERO < fScale) {
-        fScale = MTH_C_ONE / fScale;
-        stRight.xX *= fScale;
-        stRight.xY *= fScale;
-        stRight.xZ *= fScale;
-
-        stNewDir.xX = stRight.xY * stUp.xZ - stRight.xZ * stUp.xY;
-        stNewDir.xY = stRight.xZ * stUp.xX - stRight.xX * stUp.xZ;
-        stNewDir.xZ = stRight.xX * stUp.xY - stRight.xY * stUp.xX;
-
-        POS_fn_vSetRotationMatrix(p_stCurrentMatrix, &stNewDir, &stRight, &stUp);
+    xNorm = MTH3D_M_xNormVector(&stRight);
+    if (xNorm > MTH_C_ZERO) {
+        xNorm = MTH_C_ONE / xNorm;
+        MTH3D_M_vMulScalarVector(&stRight, xNorm, &stRight);
+        MTH3D_M_vCrossProductVector(&stDir, &stRight, &stUp);
+        POS_fn_vSetRotationMatrix(p_stCurrentMatrix, &stDir, &stRight, &stUp);
     }
 }

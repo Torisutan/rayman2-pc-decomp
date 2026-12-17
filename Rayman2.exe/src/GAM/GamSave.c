@@ -448,19 +448,15 @@ unsigned long __cdecl GAM_PC_fn_ulEraseSaveSlotDir(long lSlotIndex)
     unsigned long        ulResult;
     unsigned char        ucResult;
 
-    lWalk = 1;
     p_stNode = GAM_PC_g_p_stSaveSlotHead;
-    if (lSlotIndex != 1)
+    /* 0x4110FF */
+    for (lWalk = 1; lWalk != lSlotIndex; lWalk++)
     {
-        do
+        if (GAM_PC_g_ulSaveSlotCount2 == 0)
         {
-            if (GAM_PC_g_ulSaveSlotCount2 == 0)
-            {
-                break;
-            }
-            p_stNode = p_stNode->pNext;
-            lWalk = lWalk + 1;
-        } while (lWalk != lSlotIndex);
+            break;
+        }
+        p_stNode = p_stNode->pNext;
     }
     if ((unsigned char)GAM_PC_fn_bBuildSaveSlotPath(szPath, p_stNode->lSlotId) == 0)
     {
