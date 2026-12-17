@@ -88,7 +88,7 @@ unsigned char __cdecl SNA_fn_bFOpen(const char *_szPath, char _cMode,
         MMG_PC_M_vFlushPool(hProcess);
         hFile = ((HANDLE (__stdcall *)(LPCSTR, DWORD, DWORD, LPSECURITY_ATTRIBUTES, DWORD, DWORD, HANDLE))
                  p_ucStub)(_szPath, ulAccess, 0, NULL, ulCreation,
-                           0x80  , NULL);
+                           SNA_PC_C_ulAttributeNormal, NULL);
         for (p_ucEnd = p_ucStub + MMG_PC_C_StubSize; p_ucStub < p_ucEnd; p_ucStub++) {
             MMG_PC_M_vStepLcg();
             *p_ucStub = (unsigned char)((int)MMG_g_ulLCGState % 0xff);

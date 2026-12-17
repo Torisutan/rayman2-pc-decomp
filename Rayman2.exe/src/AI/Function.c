@@ -1941,7 +1941,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4PersoLePlusProche(
         stDirection = M_GetSetParam_stVectorValue(&stParam);
         xMask = (unsigned long) 0x0001;
 
-        if (0x71 == eFuncId)
+        if (eFunc_CibleLaPlusProcheAvecAngles == eFuncId)
         {
             M_EvalNextParameter(&stParam);
             xCosXoY = M_ReturnParam_xValue(&stParam);
@@ -2259,11 +2259,11 @@ tdstNodeInterpret *__cdecl fn_p_stWayFunction(
         {
         case eFunc_ReseauLitWPAIndex:
             p_stValue->uParam.ulValue = 0;
-            p_stValue->eType          = 0x0a;
+            p_stValue->eType          = E_vt_WayPoint;
             break;
         case eFunc_ReseauLitCapaciteLiaisonAIndex:
             p_stValue->uParam.ulValue = 0;
-            p_stValue->eType          = 0x2b;
+            p_stValue->eType          = E_vt_Caps;
             break;
         default:
             break;
@@ -2317,14 +2317,14 @@ tdstNodeInterpret *__cdecl fn_p_stWayFunction(
     case eFunc_ReseauLitWPAIndex:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         p_stValue->uParam.ulValue = (unsigned long)MSWay_fn_hGetWayPointOfPath(h_MSWay, p_stValue->uParam.lValue);
-        p_stValue->eType          = 0x0a;
+        p_stValue->eType          = E_vt_WayPoint;
         return p_stTree;
 
     case eFunc_ReseauLitCapaciteLiaisonAIndex:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         ulNewCaps = MSWay_fn_ulGetCapsForNextWayPointOfPath(h_MSWay, p_stValue->uParam.lValue);
         p_stValue->uParam.ulValue = ulNewCaps;
-        p_stValue->eType          = 0x2b;
+        p_stValue->eType          = E_vt_Caps;
         return p_stTree;
 
     case eFunc_ReseauChangeCapaciteLiaisonAIndex:
@@ -2436,7 +2436,7 @@ tdstNodeInterpret *__cdecl fn_p_stCloserWPInGraph(HIE_tdstSuperObject *p_SuperOb
 				hWayPoint = WPG_fn_hGetWaypointOfGraph(hGraph, lIndex, &lTypeOfWP);
 				if
 					(
-					(eFuncId != 0x73)
+					(eFuncId != eFunc_NetworkCloserWPOfType)
 					||
 					(
 					(hWayPoint != hWayPoint1)
@@ -2527,7 +2527,7 @@ tdstNodeInterpret *__cdecl fn_p_stCloserWPInGraph(HIE_tdstSuperObject *p_SuperOb
 				hWayPoint = WPG_fn_hGetWaypointOfGraph(hGraph, lIndex, &lTypeOfWP);
 
 				if (
-					(eFuncId != 0x75) ||
+					(eFuncId != eFunc_ReseauWPLePlusDansLAxe2) ||
 					( (hWayPoint != hWayPoint1)	&& (hWayPoint != hWayPoint2) &&
 					((lTypeOfWPToTest & lTypeOfWP) == lTypeOfWPToTest) )
 					)
@@ -2575,7 +2575,7 @@ tdstNodeInterpret *__cdecl fn_p_stCloserWPInGraph(HIE_tdstSuperObject *p_SuperOb
 		break;
   }
 
-  M_AIFatalError(0x27  );
+  M_AIFatalError(E_uwAIFatalNotValidFunction);
 
   return(p_stTree);
 }
@@ -2681,7 +2681,7 @@ tdstNodeInterpret *__cdecl fn_p_stTravelOnAGraph(
                 WP_tdHandleOfArc hElement;
                 LST2_M_DynamicForEachElementOf(&hListOfArc->m_hArc, hElement, lIndex) {
 
-                    if ((eFuncId != 0x78)
+                    if ((eFuncId != eFunc_NetworkAffectTypeOfConnectedWPWithCapa)
                         || (hElement->m_ulCapability & ulCapaToTest)) {
                         lNbOfConnectedWP++;
 
@@ -2844,7 +2844,7 @@ tdstNodeInterpret *__cdecl fn_p_stPersoCapabilityFunction(
 
     hEngineObj = M_GetEngineObject(hNewSuperObjPerso);
     p_stValue->uParam.lValue = (long)fn_ulGetCapabilities(hEngineObj);
-    p_stValue->eType         = 0x2b;
+    p_stValue->eType         = E_vt_Caps;
     return p_stTree;
 }
 
@@ -2888,7 +2888,7 @@ tdstNodeInterpret *__cdecl fn_p_stGetScrollSpeed(
         fn_vGetScrollSpeedMatCollided(p_SuperObjPerso, &stVector, ulObstacleType);
 
         MTH3D_M_vCopyVector((MTH3D_tdstVector *)p_stValue->uParam.a_xVectorValue, &stVector);
-        p_stValue->eType = 0x15;
+        p_stValue->eType = E_vt_Vector;
         return p_stTree;
     }
 
@@ -3059,7 +3059,7 @@ tdstNodeInterpret *__cdecl fn_p_stGetZDxCenter(
     default:   ucZoneType = 0xff; break;
     }
 
-    p_stValue->eType = 0x15;
+    p_stValue->eType = E_vt_Vector;
     fn_vInternGetZDxCenter(hCharacter, xMask, ucZoneType, 0,
                            (MTH3D_tdstVector *)p_stValue->uParam.a_xVectorValue);
     return p_stNode;
@@ -3350,11 +3350,7 @@ tdstNodeInterpret *__cdecl fn_p_stGetPersoSighting(
     POS_fn_vGetRotationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso),
                               &p_stTmpV0, &p_stTmpV1, &p_stTmpV2);
 
-    {   long register NegMask = 0x80000000;
-        *((long*) &((p_stResultVector)->xX)) = *((long*) &((p_stTmpV1)->xX )) ^ NegMask;
-        *((long*) &((p_stResultVector)->xY)) = *((long*) &((p_stTmpV1)->xY )) ^ NegMask;
-        *((long*) &((p_stResultVector)->xZ)) = *((long*) &((p_stTmpV1)->xZ )) ^ NegMask;
-    }
+    MTH3D_M_vNegVector(p_stResultVector, p_stTmpV1);
     M_GetSetParam_Type(p_stValue) = E_vt_Vector;
     return p_stTree;
 }
@@ -4057,7 +4053,7 @@ tdstNodeInterpret *__cdecl fn_p_stComputeRebondVector(
 
     MTH3D_M_vMulScalarVector(&stReactionVector, xCoefAbsorption, &stReactionVector);
 
-    p_stValue->eType = 0x15;
+    p_stValue->eType = E_vt_Vector;
     M_GetSetParam_stVectorValue(p_stValue) = stReactionVector;
     return p_stTree;
 }

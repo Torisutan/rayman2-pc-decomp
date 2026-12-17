@@ -21,6 +21,7 @@
 #include "GLI/Memory.h"
 #include "GLI/Texture.h"
 #include "GLI/Gli_Vig.h"
+#include "VIG/Specif/PC_Vignette.h"
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -41,7 +42,7 @@ void __cdecl VIG_fn_vFirstInit(void)
 {
     GLI_PC_g_ucRandomPickEnabled = 0;
 
-    if (g_ucVIGModuleId == 0xff) {
+    if (g_ucVIGModuleId == C_ucModuleNotInitialized) {
         g_ucVIGModuleId = Erm_fn_ucInitErrMsg();
     }
 }
@@ -90,7 +91,7 @@ void __cdecl VIG_fn_vOpenBigFileVignette(char *path)
             int iRc = Erm_fn_iMessageBox(
                 "Please insert the CD",
                 "Please insert the CD",
-                0x40035u);
+                MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL);
             if (iRc == 2) {
                 GLI_FatalExitOrSleep();
             }
@@ -136,7 +137,7 @@ void __cdecl VIG_fn_vDisplayVignette(struct GLI_PC_stProgressUi *p_stUiObject)
                                           p_stUiObject->lBufferDim8,
                                           stViewAttrib.dwLeftInPixForClip, stViewAttrib.dwTopInPixForClip,
                                           stViewAttrib.dwRightInPixForClip, stViewAttrib.dwBottomInPixForClip);
-    GLD_bFlipDeviceWithSynchro(GLI_PC_g_uwOverlayDevice, 0xff);
+    GLD_bFlipDeviceWithSynchro(GLI_PC_g_uwOverlayDevice, C_NoSynchro);
     GAM_PC_M_bReleaseDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
 }
 
@@ -383,7 +384,7 @@ void __cdecl VIG_fn_vLoadBMPVignette(struct GLI_PC_stProgressUi *p_stUiObject, c
     if (iFmt != 1 && iFmt != 2 && iFmt != 3)
     {
         Erm_fn_ClearLastError(0);
-        Erm_fn_v_UpdateLastError(10, g_ucVIGModuleId, 0, 6, -1, 0xff, 0xff, NULL);
+        Erm_fn_v_UpdateLastError(10, g_ucVIGModuleId, 0, 6, -1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
     }
     if (GLI_PC_fn_szStristr(p_szName, "Random") != NULL)
     {
@@ -399,7 +400,7 @@ void __cdecl VIG_fn_vLoadBMPVignette(struct GLI_PC_stProgressUi *p_stUiObject, c
         if (sHi != sLo)
         {
             srand((unsigned int)time(NULL));
-            sPick = (short)((rand() * (sHi - sLo)) / 0x7fff + sLo);
+            sPick = (short)((rand() * (sHi - sLo)) / RAND_MAX + sLo);
         }
         sprintf(p_szOut, "%s%02d.gf", p_szOut, sPick);
     }
@@ -414,7 +415,7 @@ void __cdecl VIG_fn_vLoadBMPVignette(struct GLI_PC_stProgressUi *p_stUiObject, c
         GLI_PC_g_p_ucLoadingScreenBitmap = stGF.p_ucBitMap;
     p_stUiObject->p_vBuffer = VIG_g_stActualVignette.p_vBuffer;
     strcpy(VIG_g_stActualVignette.szName, p_szOut);
-    GLD_vYInvertBitmap24b(GLI_PC_g_p_ucLoadingScreenBitmap, 0x280, 0x1e0);
+    GLD_vYInvertBitmap24b(GLI_PC_g_p_ucLoadingScreenBitmap, VIG_PC_C_lVignetteWidth, VIG_PC_C_lVignetteHeight);
     GLD_bGetPixelFormatOfDevice(&stDevFmt, (short)GLI_PC_g_uwOverlayDevice, (short)GLI_PC_g_uwOverlayViewport);
     if (stDevFmt.lPixelNbBits == 0x20)
     {
@@ -425,14 +426,14 @@ void __cdecl VIG_fn_vLoadBMPVignette(struct GLI_PC_stProgressUi *p_stUiObject, c
     }
     else if (stDevFmt.lPixelNbBits == 0x10)
     {
-        if (VIG_g_stActualVignette.lBufferDimC == 0x280 && VIG_g_stActualVignette.lBufferDim8 == 0x1e0)
+        if (VIG_g_stActualVignette.lBufferDimC == VIG_PC_C_lVignetteWidth && VIG_g_stActualVignette.lBufferDim8 == VIG_PC_C_lVignetteHeight)
             GLD_vBitmapConvert24bTo16bPixelFormat((unsigned short *)VIG_g_stActualVignette.p_vBuffer,
-                                                  GLI_PC_g_p_ucLoadingScreenBitmap, 0x280, 0x1e0);
+                                                  GLI_PC_g_p_ucLoadingScreenBitmap, VIG_PC_C_lVignetteWidth, VIG_PC_C_lVignetteHeight);
         else
             GLD_vBitmapConvert24bTo16bPixelFormatAndFiltre((unsigned short *)VIG_g_stActualVignette.p_vBuffer,
                                                            VIG_g_stActualVignette.lBufferDimC,
                                                            VIG_g_stActualVignette.lBufferDim8,
-                                                           GLI_PC_g_p_ucLoadingScreenBitmap, 0x280, 0x1e0);
+                                                           GLI_PC_g_p_ucLoadingScreenBitmap, VIG_PC_C_lVignetteWidth, VIG_PC_C_lVignetteHeight);
         VIG_g_stActualVignette.lFormatKind = 2;
         GLD_vSetDefinedPixelFormat(&VIG_g_stActualVignette.stPixelFormat, 7);
         GLD_vBitmapConvert16bPixelFormat(&stDevFmt, &VIG_g_stActualVignette.stPixelFormat,
