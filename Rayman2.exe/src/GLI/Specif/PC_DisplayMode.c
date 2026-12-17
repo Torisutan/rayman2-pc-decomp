@@ -311,7 +311,7 @@ long __cdecl GLI_PC_bInitDisplayModes(void)
         sprintf(acBody, "Display initialisation error : problem during resolutions enumeration."
                         "\n\nDriver : %s\nDevice : %s\n\nPlease run install.",
                 (const char *)GLI_PC_g_szEnumModesDriver, (const char *)GLI_PC_g_szEnumModesDevice);
-        Erm_fn_iMessageBox(acBody, acTitle, 0x40010);
+        Erm_fn_iMessageBox(acBody, acTitle, MB_TOPMOST | MB_ICONSTOP | MB_OK);
         return 0;
     }
 
@@ -322,7 +322,7 @@ long __cdecl GLI_PC_bInitDisplayModes(void)
         sprintf(acBody, "Display initialisation error : could not find any resolution."
                         "\n\nDriver : %s\nDevice : %s\n\nPlease run install.",
                 (const char *)GLI_PC_g_szEnumModesDriver, (const char *)GLI_PC_g_szEnumModesDevice);
-        Erm_fn_iMessageBox(acBody, acTitle, 0x40010);
+        Erm_fn_iMessageBox(acBody, acTitle, MB_TOPMOST | MB_ICONSTOP | MB_OK);
         return 0;
     }
 

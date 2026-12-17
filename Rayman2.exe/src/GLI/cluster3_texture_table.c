@@ -173,9 +173,9 @@ void __cdecl GLI_PC_fn_vReleaseTextureSlotsOfKey(unsigned char ucChannel)
 {
     int i;
 
-    for (i = 0; i < 0x400; i++) {
+    for (i = 0; i < C_lMaxNumberOfTexture; i++) {
         if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] == ucChannel) {
-            GLI_gs_aDEFTableOfTextureMemoryChannels[i] = 0xc0de0005;
+            GLI_gs_aDEFTableOfTextureMemoryChannels[i] = GLI_TEXIsUnallocated;
             GLI_gs_aDEFTableOfTextureAlreadyRead[i] = NULL;
         }
     }
@@ -185,11 +185,11 @@ void __cdecl GLI_PC_fn_vResetTextureSlotTables(void)
 {
     int i;
 
-    for (i = 0; i < 0x400; i++) {
+    for (i = 0; i < C_lMaxNumberOfTexture; i++) {
         GLI_gs_aDEFTableOfTextureAlreadyRead[i] = NULL;
     }
-    for (i = 0; i < 0x400; i++) {
-        GLI_gs_aDEFTableOfTextureMemoryChannels[i] = 0xc0de0005;
+    for (i = 0; i < C_lMaxNumberOfTexture; i++) {
+        GLI_gs_aDEFTableOfTextureMemoryChannels[i] = GLI_TEXIsUnallocated;
     }
 }
 
@@ -198,10 +198,10 @@ int __cdecl GLI_PC_fn_lSumSizeOfLoadedTextures(void)
     int   lTotal = 0;
     int   i;
 
-    for (i = 0; i < 0x400; i++) {
+    for (i = 0; i < C_lMaxNumberOfTexture; i++) {
         unsigned long ulKey = GLI_gs_aDEFTableOfTextureMemoryChannels[i];
 
-        if (ulKey != 0xC0DE0005ul) {
+        if (ulKey != GLI_TEXIsUnallocated) {
 
             GLI_tdstTexture *p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[i];
 
@@ -218,8 +218,8 @@ unsigned long __cdecl GLI_PC_fn_vTrackMaxTextureBytes(void)
     int i;
     int lMax = 0;
 
-    for (i = 0; i < 0x400; i++) {
-        if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] != 0xC0DE0005ul) {
+    for (i = 0; i < C_lMaxNumberOfTexture; i++) {
+        if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] != GLI_TEXIsUnallocated) {
             GLI_tdstTexture *p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[i];
 
             if (p_stTex != NULL) {
@@ -241,11 +241,11 @@ unsigned long __cdecl GLI_PC_fn_vTrackMaxTextureBytes(void)
 void __cdecl GLI_PC_fn_vResetAllTexturesToFullSize(void)
 {
     int i;
-    for (i = 0; i < 0x400; i++) {
+    for (i = 0; i < C_lMaxNumberOfTexture; i++) {
         unsigned long ulKey = GLI_gs_aDEFTableOfTextureMemoryChannels[i];
         GLI_tdstTexture *p_stTex;
 
-        if (ulKey == 0xC0DE0005ul) continue;
+        if (ulKey == GLI_TEXIsUnallocated) continue;
 
         p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[i];
         if (p_stTex == NULL) continue;
