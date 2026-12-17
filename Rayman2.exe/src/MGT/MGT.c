@@ -145,11 +145,11 @@ void __cdecl MGT_fn_vDeleteMSMagnetIfNeeded(short sMagnetIdx)
 
     hTarget = M_GetMSHandle(g_aActiveMagnets[sMagnetIdx], MSMagnet);
     if (hTarget != NULL) {
-        for (sSlot = 0; sSlot < 0x14; sSlot++) {
+        for (sSlot = 0; sSlot < MGT_MAX_NUMBEROF_MODIFIEDOBJECTS; sSlot++) {
             if (fn_hMSMagnetGetMagnetModification(hTarget, sSlot) != (MGT_tdstMagnetModification *)0)
                 break;
         }
-        if (sSlot != 0x14)
+        if (sSlot != MGT_MAX_NUMBEROF_MODIFIEDOBJECTS)
             return;
         ucStatus = fn_lMSMagnetGetStatus(hTarget);
         if (ucStatus != 3)
@@ -407,9 +407,9 @@ void __cdecl MGT_fn_vComputeInfluence(struct HIE_tdstSuperObject_ *hMagnetSO, MS
         } while (iCount != 0);
     }
     sSlot = 0;
-    while (sSlot < 0x14 && fn_hMSMagnetGetMagnetModification(p_stTarget, sSlot) == (MGT_tdstMagnetModification *)0)
+    while (sSlot < MGT_MAX_NUMBEROF_MODIFIEDOBJECTS && fn_hMSMagnetGetMagnetModification(p_stTarget, sSlot) == (MGT_tdstMagnetModification *)0)
         sSlot = (short)(sSlot + 1);
-    if (sSlot == 0x14) {
+    if (sSlot == MGT_MAX_NUMBEROF_MODIFIEDOBJECTS) {
         if (fn_lMSMagnetGetStatus(p_stTarget) == 3) {
             fn_vMSMagnetSetStatus(p_stTarget, 0);
             MGT_PC_fn_vClearActiveMagnet(sMagnetIdx);
@@ -633,7 +633,7 @@ void __cdecl MGT_fn_vClearTargetModificationsInfluencedBits(MS_tdxHandleToMSMagn
         if (p_stMod != (MGT_tdstMagnetModification *)0)
             MGT_fn_vClearSubBitmapB(p_stMod);
         sSlot = (short)(sSlot + 1);
-    } while (sSlot < 0x14);
+    } while (sSlot < MGT_MAX_NUMBEROF_MODIFIEDOBJECTS);
 }
 
 /* 0x00441770 */
@@ -645,7 +645,7 @@ void __cdecl MGT_fn_vSetTargetModificationsUsed(MS_tdxHandleToMSMagnet p_target,
         if (p_stMod != (MGT_tdstMagnetModification *)0)
             p_stMod->bUsed = bUsed;
         sSlot = (short)(sSlot + 1);
-    } while (sSlot < 0x14);
+    } while (sSlot < MGT_MAX_NUMBEROF_MODIFIEDOBJECTS);
 }
 
 /* 0x004417A0 */

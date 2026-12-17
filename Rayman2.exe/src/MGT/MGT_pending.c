@@ -80,7 +80,7 @@ void __cdecl MGT_fn_vReleasePendingIfEmpty(short sModuleIdx)
 MGT_tdstMagnetModification *__cdecl MGT_PC_fn_p_stFindOrAllocMagnetModification(short sSubTag, short sModuleIdx, void *p_stGeo)
 {
     MGT_tdstModifiedObject *p_stObj   = g_aModifiedObjects[sModuleIdx];
-    short                   sFreeSlot = 0x14;
+    short                   sFreeSlot = MGT_MAX_NUMBEROF_MODIFIEDOBJECTS;
     short                   sIdx      = 0;
 
     /* 0x00441630 */
@@ -92,7 +92,7 @@ MGT_tdstMagnetModification *__cdecl MGT_PC_fn_p_stFindOrAllocMagnetModification(
             if (p_stMod->xIndexOfActivatedMagnet == sSubTag)
                 return p_stMod;
         } else {
-            if (sFreeSlot == 0x14)
+            if (sFreeSlot == MGT_MAX_NUMBEROF_MODIFIEDOBJECTS)
                 sFreeSlot = sIdx;
         }
         sIdx++;
