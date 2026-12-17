@@ -960,48 +960,92 @@ int __stdcall GAM_PC_fn_WinMain(HINSTANCE hInstance,
 
     MMG_fn_vInit(1);
 
-    fn_vInitEngineWhenInitApplication();
-
-    if (GAM_fn_bCreateMainWindow(hInstance, iShowCmd) != 0)
-    {
-
-        GAM_PC_fn_vClearAndFlipDevice();
-
-        SystemParametersInfoA(SPI_GETSCREENSAVEACTIVE, 0,
-                              &bScreensaverWasActive, 0);
-        SystemParametersInfoA(SPI_SETSCREENSAVEACTIVE, 0,
-                              (PVOID)0, 0);
-
-        GAM_PC_fn_vCreateEngineThread();
-
-        while (GAM_PC_fn_ulGetQuitFlag() == 0)
-        {
-        }
-
-        ShowCursor(FALSE);
-
-        for (iGetMsg = GetMessageA(&msg, (HWND)0, 0, 0);
-             iGetMsg != 0;
-             iGetMsg = GetMessageA(&msg, (HWND)0, 0, 0))
-        {
-            if (GAM_PC_fn_lDispatchAppMessage(&msg) == 0)
-            {
-                TranslateMessage(&msg);
-                DispatchMessageA(&msg);
-            }
-        }
-
-        ShowCursor(TRUE);
-
-        GAM_PC_fn_vKillEngineThreadAfterExit();
-        SystemParametersInfoA(SPI_SETSCREENSAVEACTIVE,
-                              bScreensaverWasActive, (PVOID)0, 0);
-        GAM_PC_fn_ulStopEngineAndReleaseDisplay();
-        GAM_PC_fn_vFreeMmgTableAndHelperDll();
-        return 0;
+    /* 0x401F02 */
+    __asm {
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
+        _emit 0x90
     }
 
-    return -1;
+    fn_vInitEngineWhenInitApplication();
+
+    /* 0x401F41 */
+    if (GAM_fn_bCreateMainWindow(hInstance, iShowCmd) == 0)
+    {
+        return -1;
+    }
+
+    GAM_PC_fn_vClearAndFlipDevice();
+
+    SystemParametersInfoA(SPI_GETSCREENSAVEACTIVE, 0,
+                          &bScreensaverWasActive, 0);
+    SystemParametersInfoA(SPI_SETSCREENSAVEACTIVE, 0,
+                          (PVOID)0, 0);
+
+    GAM_PC_fn_vCreateEngineThread();
+
+    while (GAM_PC_fn_ulGetQuitFlag() == 0)
+    {
+    }
+
+    ShowCursor(FALSE);
+
+    for (iGetMsg = GetMessageA(&msg, (HWND)0, 0, 0);
+         iGetMsg != 0;
+         iGetMsg = GetMessageA(&msg, (HWND)0, 0, 0))
+    {
+        if (GAM_PC_fn_lDispatchAppMessage(&msg) == 0)
+        {
+            TranslateMessage(&msg);
+            DispatchMessageA(&msg);
+        }
+    }
+
+    ShowCursor(TRUE);
+
+    GAM_PC_fn_vKillEngineThreadAfterExit();
+    SystemParametersInfoA(SPI_SETSCREENSAVEACTIVE,
+                          bScreensaverWasActive, (PVOID)0, 0);
+    GAM_PC_fn_ulStopEngineAndReleaseDisplay();
+    GAM_PC_fn_vFreeMmgTableAndHelperDll();
+    return 0;
 }
 
 /* 0x00402150 */

@@ -325,7 +325,7 @@
 "addr": "0x00401D40",
 "name": "GAM_PC_fn_WinMain",
 "src": "src/GAM/GameITF.c",
-"len": 654,
+"len": 714,
 "verdict": "MISMATCH"
 },
 {
@@ -8690,7 +8690,7 @@
 "addr": "0x00430880",
 "name": "IPT_fn_vActualizeHistoric",
 "src": "src/IPT/IPT_Hist.c",
-"len": 1295,
+"len": 1325,
 "verdict": "MISMATCH"
 },
 {
