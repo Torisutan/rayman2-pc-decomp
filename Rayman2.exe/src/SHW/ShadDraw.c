@@ -33,7 +33,7 @@ void SHW_fn_vInitShadow(GLD_tdhDevice _hGLDDevice)
 	ACP_tdxHandleOfElement		 *p_hHandleOfElementForShadow;
 	GEO_tdstColor                stColor;
 
-	if (SNA_PC_fn_ucGetLoadType() != 1)
+	if (SNA_fn_ucGetLoadType() != 1)
 	{
 		GLI_xCreateMaterial(&g_hShadowPolygonVisualMaterial);
 		stColor.xR = 0.0f;
@@ -49,7 +49,7 @@ void SHW_fn_vInitShadow(GLD_tdhDevice _hGLDDevice)
 
 	GLD_bGetDeviceAttributes(_hGLDDevice,&g_stDevAttrib);
 
-	if (SNA_PC_fn_ucGetLoadType() != 1)
+	if (SNA_fn_ucGetLoadType() != 1)
 	{
 		GLI_xSetMaterialTexture(g_hShadowPolygonVisualMaterial, g_p_stTextureOfTextureShadow);
 		g_hShadowPolygonGameMaterial = GMT_fn_hCreateGameMaterial();
@@ -86,8 +86,7 @@ void SHW_fn_vInitShadow(GLD_tdhDevice _hGLDDevice)
 
 #define SHW_C_xMinZValueForShadowedFace  MTH_M_xConstFloatToReal(0.5f)
 
-extern unsigned long  AI_g_ulSpoMask;
-extern float          SCT_PC_g_xMirrorHeightOffset;   /* 0x005040D4 */
+#include "AI/AI_types.h"
 
 /* 0x0044C440 */
 void SHW_fn_vInitShadowCounter(void)
@@ -96,31 +95,31 @@ void SHW_fn_vInitShadowCounter(void)
 }
 
 /* 0x0044C450 */
-void __cdecl SHW_fn_vSentToViewPort(void *p_stVpt,
-                                                    void *p_stSuperObject,
+void __cdecl SHW_fn_vSentToViewPort(struct GLD_tdstViewportAttributes_ *p_stVpt,
+                                                    HIE_tdxHandleToSuperObject p_stSuperObject,
                                                     HIE_tdxHandleToSuperObject _hSprObjSector,
-                                                    unsigned long ulDrawModeMask,
-                                                    void *hObject)
+                                                    long ulDrawModeMask,
+                                                    ACP_tdxHandleOfObject hObject)
 {
 	register long							lAdditionnalDrawMask = 0;
 	register ACP_tdxBool					bTransparenceSetting = FALSE;
 	register MTH_tdxReal					fGlobalAlphaTemp;
     MTH_tdxReal xTransparence;
 
-    g_hShadowPolygonGameMaterial = (GMT_tdxHandleToGameMaterial)((MS_tdxHandleTo3dData)((struct tdstEngineObject_ *)((HIE_tdstSuperObject *)p_stSuperObject)->hLinkedObject.p_Void)->h_3dData)->p_stShadowMaterial;
-    GEO_vSetGameMaterialOfIndexedTriangles(hObject, g_p_hHandleOfElementForShadow[g_xIndexOfShadow], (void *)g_hShadowPolygonGameMaterial);
+    g_hShadowPolygonGameMaterial = M_GetMSHandle(p_stSuperObject, 3dData)->p_stShadowMaterial;
+    GEO_vSetGameMaterialOfIndexedTriangles(hObject, g_p_hHandleOfElementForShadow[g_xIndexOfShadow], g_hShadowPolygonGameMaterial);
     HIE_fn_bLoadIdentity();
 
     if (fn_ulStandardGameGetCustomBitsSO(p_stSuperObject) & 0x200000UL) {
         fGlobalAlphaTemp = GLI_vGetGlobalAlpha();
-        xTransparence = ((HIE_tdstSuperObject *)p_stSuperObject)->fTransparenceLevel;
+        xTransparence = p_stSuperObject->fTransparenceLevel;
         GLI_vSetGlobalAlpha(GEO_xGetZFarTransparencyLevel() * xTransparence);
         ulDrawModeMask &= 0xFFFBFFF7UL;
         bTransparenceSetting = TRUE;
-    } else if ((((HIE_tdstSuperObject *)p_stSuperObject)->lDrawModeMask & 8) == 0) {
+    } else if ((p_stSuperObject->lDrawModeMask & 8) == 0) {
         ulDrawModeMask &= 0xFFFBFFF7UL;
         fGlobalAlphaTemp = GLI_vGetGlobalAlpha();
-        xTransparence = ((HIE_tdstSuperObject *)p_stSuperObject)->fTransparenceLevel;
+        xTransparence = p_stSuperObject->fTransparenceLevel;
         GLI_vSetGlobalAlpha(xTransparence);
         bTransparenceSetting = TRUE;
     } else {

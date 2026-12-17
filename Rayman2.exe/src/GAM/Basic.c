@@ -5,7 +5,7 @@
 #include "HIE/HIE_types.h"
 #include "HIE/HieSpObj.h"
 #include "GAM/GAM_globals.h"
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_SaveSlot.h"
 #if defined(RAYMAN2_USER_FOLDER)
 #include "GAM/GAM_userdir.h"
 #endif
@@ -17,7 +17,7 @@ struct GLI_tdstCamera_;
 
 #include <stdlib.h>
 #include <string.h>
-#include "GAM/GAM_PC_DrawLock.h"
+#include "GAM/Specif/PC_DrawLock.h"
 #include "AI/CAM_Tool.h"
 #include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
@@ -85,7 +85,7 @@ void GAM_fn_vCreateListOfLevel(void)
 #include "MMG/SNA_reloc.h"
 
 /* 0x00404ba0 */
-void GAM_PC_fn_vInitDataDirAndLoadTypes(void)
+void GAM_fn_vGetDataDirectoryInStartPrgIni(void)
 {
     char szData[8];
     /* 0x404BA3 */
@@ -95,8 +95,8 @@ void GAM_PC_fn_vInitDataDirAndLoadTypes(void)
     szData[4] = '\0';
     szData[2] = 't';
     FIL_PC_fn_vSetDataDir(szData);
-    SNA_PC_fn_vSetLoadDscType(1);
-    SNA_PC_fn_vSetLoadType(1);
+    SNA_fn_vSetLoadDscType(1);
+    SNA_fn_vSetLoadType(1);
 }
 
 void fn_vChangeEngineMode(GAM_tdeEngineMode eNewMode)
@@ -358,7 +358,7 @@ void __cdecl GAM_fn_vCreateGameDeviceAndViewPorts(void)
 void fn_vDestroyFixViewPort(short _hDevice);
 
 /* 0x00405170 */
-void GAM_PC_fn_vDeleteEngineFixViewport(void)
+void GAM_fn_vDestroyGameDeviceAndViewPorts(void)
 {
     fn_vDestroyFixViewPort((short)g_stEngineStructure.hGLDDevice);
 }
@@ -468,7 +468,7 @@ void __cdecl GAM_fn_vAskToChangeLevel(char *szNewLevelName, ACP_tdxBool _bAskFor
 
     if (AI_PC_g_ulReinitAIAtLevelChange != 0)
     {
-        AI_PC_fn_vReinitAIInDynamicWorlds();
+        fn_vReInitAllDynamicActors();
         AI_PC_g_ulReinitAIAtLevelChange = 0;
     }
 
@@ -584,7 +584,7 @@ void __cdecl GAM_fn_vSetEngineInLevelMode(void)
 #define GAM_PC_M_vNop8 \
     __asm _emit 0x90 __asm _emit 0x90 __asm _emit 0x90 __asm _emit 0x90 \
     __asm _emit 0x90 __asm _emit 0x90 __asm _emit 0x90 __asm _emit 0x90
-void GAM_PC_fn_vInitDataDirAndLoadTypes(void);
+void GAM_fn_vGetDataDirectoryInStartPrgIni(void);
 #include "GLI/Init_Gli.h"
 #include "GAM/Basic.h"
 
@@ -592,7 +592,7 @@ static char GAM_PC_c_szGliLoadErrMsg[]   = GLILOAD_ERR_MSG;     /* 0x0049F3C8 */
 
 static char GAM_PC_c_szGliLoadErrTitle[] = GLILOAD_ERR_TITLE;   /* 0x0049F3EC */
 
-__declspec(naked) void __cdecl GAM_PC_fn_vLoadGliDll(void)
+__declspec(naked) void __cdecl GAM_fn_vTreatExeParameters(void)
 {
     __asm {
         push    ebp
@@ -616,7 +616,7 @@ L_body:
         __asm _emit 0x90 __asm _emit 0x90
 L_epi:
         push    0
-        call    SNA_PC_fn_vSetLoadDscType
+        call    SNA_fn_vSetLoadDscType
         add     esp, 4
         call    GLI_fnl_InitDll
         test    eax, eax
@@ -628,14 +628,14 @@ L_epi:
         add     esp, 3*4
         call    GLI_FatalExitOrSleep
 L_ok:
-        call    GAM_PC_fn_vInitDataDirAndLoadTypes
+        call    GAM_fn_vGetDataDirectoryInStartPrgIni
         pop     edi
         mov     esp, ebp
         pop     ebp
         ret
     }
 }
-#include "FIL/FIL_pc.h"
+#include "FIL/Specif/PC_Ini.h"
 #  define GLI_PC_UBIINI_NAME  "\\Ubi.ini"
 
 void __cdecl GLI_PC_fn_vReadIniString(const char *szSection, const char *szKey,
@@ -653,7 +653,7 @@ void __cdecl GLI_PC_fn_vReadIniString(const char *szSection, const char *szKey,
     FIL_PC_M_ulGetProfileString(szSection, szKey, szReturnBuf, szReturnBuf, ulSize, acPath);
 }
 
-void __cdecl GLI_PC_fn_vWriteIniString(const char *szSection, const char *szKey,
+void __cdecl GAM_fn_vWriteStringInUbiIniFile(const char *szSection, const char *szKey,
                                        const char *szValue)
 {
     char acPath[260];
@@ -667,7 +667,7 @@ void __cdecl GLI_PC_fn_vWriteIniString(const char *szSection, const char *szKey,
     strcat(acPath, GLI_PC_UBIINI_NAME);
     FIL_PC_M_bWriteProfileString(szSection, szKey, szValue, acPath);
 }
-#include "FIL/FIL_pc.h"
+#include "FIL/Specif/PC_Ini.h"
 #  define UBIINI_FILE        "\\Ubi.ini"        /* 0x0049f40c */
 #  define UBIINI_SEC_GLI     "Rayman2"          /* 0x0049f2f0 */
 #  define UBIINI_K_DLLFILE   "GLI_DllFile"      /* 0x0049f4ac */

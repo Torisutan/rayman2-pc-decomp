@@ -1,5 +1,5 @@
-#ifndef __MMG_SNA_PC_h__
-#define __MMG_SNA_PC_h__
+#ifndef __MMG_SPECIF_PC_SNAFILE_H__
+#define __MMG_SPECIF_PC_SNAFILE_H__
 
 typedef HANDLE SNA_PC_tdhFile;
 

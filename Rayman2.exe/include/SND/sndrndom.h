@@ -16,4 +16,7 @@ SndReal SND_CALL SND_fn_rGetPosRandom(long voice);
 
 tduRefRes SND_fn_tduGetLowestResourceRandom(tduRefRes uHighRes,SoundParam* par,SndBool eval);
 
+/* 0x0045A4F0 */
+int __stdcall SND_pc_fn_iSetNodeByteStd(tdstBlockResourceMem *pRes, unsigned char ucVolume);
+
 #endif

@@ -45,10 +45,10 @@ unsigned short __cdecl fn_uwGetObjectTableNumberOfelements(tdxHandleToObjectsTab
 }
 
 /* 0x00419480 */
-void __cdecl GAM_PC_fn_vCopyArrayOfElts20(tdstObjectsTablesList *p_stList)
+void __cdecl fn_vReInitObjectTable(tdxHandleToObjectsTablesList hObjTableList)
 {
-    memcpy(p_stList->d_stObjectsTable, p_stList->d_stInitObjectsTable,
-           (unsigned int)p_stList->wNumberOfElement * 20);
+    memcpy(hObjTableList->d_stObjectsTable, hObjTableList->d_stInitObjectsTable,
+           hObjTableList->wNumberOfElement * sizeof(tdstObjectsTableElement));
 }
 
 /* 0x004194C0 */

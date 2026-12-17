@@ -69,7 +69,7 @@ void __cdecl fn_vDestroyAllHierarchy(HIE_tdstSuperObject *p_stSuperObject)
 		if (!fn_ucIsAnAlwaysObject(M_GetEngineObject(p_stSuperObject)))
 		{
 
-			if (fn_bIsInFix(M_GetEngineObject(p_stSuperObject)) || SNA_PC_fn_ucGetLoadType() == 1)
+			if (fn_bIsInFix(M_GetEngineObject(p_stSuperObject)) || SNA_fn_ucGetLoadType() == 1)
 				fn_vDesinitOneObject(M_GetEngineObject(p_stSuperObject),OTI_MapLoaded);
 			else
 				fn_p_stFreeEngineSuperObject(p_stSuperObject);

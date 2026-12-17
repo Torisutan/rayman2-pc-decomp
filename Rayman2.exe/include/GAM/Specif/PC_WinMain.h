@@ -130,9 +130,6 @@ void __cdecl GAM_PC_fn_vFreeMmgTableAndHelperDll(void);
 /* 0x00402020 */
 int GAM_fn_bCreateMainWindow(HINSTANCE hInstance, int iShowCmd);
 
-/* 0x00402150 */
-int __cdecl fn_bCreateMainDisplayScreen(void);
-
 #ifndef USE_SDL
 LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam,
                                 LPARAM lParam);
@@ -143,46 +140,3 @@ int __stdcall GAM_PC_fn_WinMain(HINSTANCE hInstance,
                       HINSTANCE hPrevInstance,
                       char     *p_szCmdLine,
                       int       iShowCmd);
-
-/* 0x004081D0 */
-long  __cdecl GAM_PC_fn_lGetSaveSlotId(long lSlotId);
-
-/* 0x004083B0 */
-char *__cdecl GAM_PC_fn_p_szGetSaveSlotNameScore(long lSlotId);
-
-/* 0x004082E0 */
-int   __cdecl GAM_PC_fn_lEnsureDefaultSaveSlot(void);
-
-/* 0x00410DB0 */
-char *__cdecl GAM_PC_fn_szFormatSaveSlotDate(long lSlotId);
-
-#include "GAM/GamOpt.h"
-
-/* 0x00410980 */
-unsigned char __cdecl GAM_PC_fn_bBuildSaveSlotPath(char *pszOut, long lSlotId);
-
-/* 0x00408200 */
-long  __cdecl GAM_PC_fn_lCountSaveSlotDirs(char *pszPath);
-
-/* 0x00408460 */
-unsigned char __cdecl GAM_PC_fn_ucGrowSaveSlotList(long lCount);
-
-typedef struct GAM_tdstSaveSlot_ {
-    long                       lSlotId;
-    struct GAM_tdstSaveSlot_  *pNext;
-    char                       szNameScore[0xB];
-    char                       szScoreTail[0xD];
-} GAM_tdstSaveSlot;
-
-extern long              GAM_PC_g_lNbSaveSlots;
-extern unsigned long     GAM_PC_g_ulSaveSlotCount2;
-extern GAM_tdstSaveSlot *GAM_PC_g_p_stSaveSlotHead;
-
-/* 0x0049F8C0 */
-extern char *GAM_PC_g_a_szSlotDirName[4];
-
-/* 0x0049F8D0 */
-extern char GAM_g_szSlotNameWork[4];
-
-/* 0x004106A0 */
-int   __cdecl GAM_PC_fn_bDeleteDirectoryTree(char *pszDir);

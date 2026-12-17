@@ -29,9 +29,6 @@
 
 POS_tdstCompletePosition *g_p_stCurrentInCamCoordsMatrix;   /* 0x00514D64 */
 
-/* 0x00514D60 */
-extern MTH_tdxReal HiePick_VoidReal;
-
 #include "GAM/Actions/StdGame.h"
 
 #include "SPO/HieExt.h"
@@ -45,16 +42,6 @@ extern MTH_tdxReal HiePick_VoidReal;
 
 #include "GAM/GAM_types.h"
 #include "SPO/HieMtStk.h"
-
-void GLI_lSendVisualSetToViewportWithRLI2(struct GLD_tdstViewportAttributes_ *_hVpt, GEO_tdstVisualSet *_hVS, MTH3D_tdstVector *_p_stCenter, long _lDrawMask, ACP_tdxHandleToRadiosity hISI);
-
-void GLI_lSendVisualSetToViewportBV2(struct GLD_tdstViewportAttributes_ *_hVpt, GEO_tdstVisualSet *_hVS, MTH3D_tdstVector *_p_stCenter, float _fRadius, long _lDrawMask);
-
-void GLI_lSendVisualSetToViewport(struct GLD_tdstViewportAttributes_ *_hVpt, GEO_tdstVisualSet *_hVS, float _xDistance, long _lDrawMask);
-
-void GLI_lSendVisualSetToViewport2(struct GLD_tdstViewportAttributes_ *_hVpt, GEO_tdstVisualSet *_hVS, MTH3D_tdstVector *_p_stCenter, long _lDrawMask);
-
-void ISI_fn_vFreeISI(ACP_tdxHandleToRadiosity hRLI);
 
 #include "GAM/Actions/MSlight.h"
 #include "GLI/light.h"

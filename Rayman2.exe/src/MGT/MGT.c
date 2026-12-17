@@ -54,11 +54,11 @@ void __cdecl MGT_fn_vLastDesInitMagnet(void)
                 iRemain = MGT_MAX_NUMBEROF_MAGNETS;
                 do {
                     if ((*pp_stObj)->aDEF_hMagnet[iSlot] != (MGT_tdstMagnetModification *)0)
-                        MGT_PC_fn_vDestroyMagnetModification((*pp_stObj)->aDEF_hMagnet[iSlot]);
+                        MGT_fn_vDeleteMagnetModification((*pp_stObj)->aDEF_hMagnet[iSlot]);
                     iSlot = iSlot + 1;
                     iRemain = iRemain - 1;
                 } while (iRemain != 0);
-                MGT_PC_fn_vDestroyModifiedObject(sIdx);
+                MGT_fn_vDeleteModifiedObject(sIdx);
             }
             sIdx = (short)(sIdx + 1);
             pp_stObj = pp_stObj + 1;
@@ -361,7 +361,7 @@ void __cdecl MGT_PC_fn_vDestroyUnusedPendingModifs(void)
                     if (p_stMod != (MGT_tdstMagnetModification *)0) {
                         if (p_stMod->bUsed != 0)
                             break;
-                        MGT_PC_fn_vDestroyMagnetModification(p_stMod);
+                        MGT_fn_vDeleteMagnetModification(p_stMod);
                     }
                     sMag = (short)(sMag + 1);
                     pp_stMag++;
@@ -785,7 +785,7 @@ unsigned char __cdecl MGT_fn_bMorphMagnetModif(MGT_tdstMagnetModification *p_stM
     }
 
     if (ucRemoved != 0 && MGT_fn_bIsSubBitmapANonZero(p_stMod) == 0)
-        MGT_PC_fn_vDestroyMagnetModification(p_stMod);
+        MGT_fn_vDeleteMagnetModification(p_stMod);
     return ucRet;
 }
 

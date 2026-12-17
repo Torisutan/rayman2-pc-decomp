@@ -5,7 +5,7 @@
 #include "HIE/HIE_types.h"
 #include "HIE/HieSpObj.h"
 #include "GAM/GAM_globals.h"
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_SaveSlot.h"
 
 #ifndef CHEAT_CODE_DELTA_TIME
 	 #define	CHEAT_CODE_DELTA_TIME	1
@@ -26,7 +26,7 @@
 
 #include <stdlib.h>
 #include <string.h>
-#include "GAM/GAM_PC_DrawLock.h"
+#include "GAM/Specif/PC_DrawLock.h"
 #include "AI/CAM_Tool.h"
 #include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
@@ -56,8 +56,8 @@
 #include "MMG/MMG_globals.h"
 #include "GLI/Init_Gli.h"
 #include "GAM/Basic.h"
-#include "FIL/FIL_pc.h"
-#include "FIL/FIL_pc.h"
+#include "FIL/Specif/PC_Ini.h"
+#include "FIL/Specif/PC_Ini.h"
 #include "GAM/Actions/MSPrtSrc.h"
 void fn_vFirstInitEngineClock(void)
 {

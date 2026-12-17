@@ -13,7 +13,7 @@
 #include "GLD/GLD_Pub.h"
 #include "GLD/Specif/DevVpt.h"
 #include "GLD/Specif/MacroGLD.h"
-#include "GAM/GAM_PC_DrawLock.h"
+#include "GAM/Specif/PC_DrawLock.h"
 #include "GLI/Init_Gli_helpers.h"
 
 static GLD_tdpstDevice g_pstGLDDevices[ C_NB_MAX_DEVICES ];   /* 0x506B20 */

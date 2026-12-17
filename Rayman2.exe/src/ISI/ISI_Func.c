@@ -26,9 +26,6 @@
 #include "SPO/HieDrw.h"
 #include "GLI/GLI_Defn.h"
 
-/* 0x00514D60 */
-extern MTH_tdxReal HiePick_VoidReal;
-
 #include "GAM/Actions/StdGame.h"
 
 #include "SPO/HieExt.h"

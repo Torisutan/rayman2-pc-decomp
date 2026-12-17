@@ -1,6 +1,6 @@
 #include "GAM/GAM_types.h"
 #include <string.h>
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_WinMain.h"
 #include "GAM/Actions/cineinfo.h"
 
 #include "HIE/HIE_types.h"
@@ -10,7 +10,7 @@
 #include "GLI/Camera.h"
 #include "GLI/Init_Gli_helpers.h"
 #include "GAM/GAM_globals.h"
-#include "GAM/GAM_PC_DrawLock.h"
+#include "GAM/Specif/PC_DrawLock.h"
 
 #include "GAM/ToolCam.h"
 

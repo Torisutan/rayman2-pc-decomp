@@ -9,7 +9,7 @@
 
 #include "MMG/SNA_reloc.h"
 #include "MMG/SNA.h"
-#include "MMG/SNA_pc.h"
+#include "MMG/Specif/PC_SnaFile.h"
 #include "MMG/MMG_pubaccess.h"
 #include "MMG/MMG_globals.h"
 #include "GAM/GAM_types.h"
@@ -80,9 +80,6 @@ static const char SNA_C_szModeRb[] = "rb";   /* 0x0049F75C */
 #include "SND/sndldbin.h"
 FILE  *SNA_g_pSndFile;   /* 0x005149B8 */
 #define SNA_p_pGetBinEvent(ulId) ((int)SND_fn_pGetBinEvent((unsigned long)(ulId)))
-
-extern long __stdcall MMG_PC_fn_bFlushInstructionCache(void *hProcess, const void *p_vBase, unsigned long ulSize);
-extern long __stdcall MMG_PC_fn_bCloseHandle(void *hObject);
 
 #define SNA_PC_M_vFlushA() \
     ((int (__stdcall *)(void *, const void *, unsigned long))MMG_PC_M_ulImportAddress(MMG_PC_C_ImpFlushInstructionCache))( \
@@ -183,11 +180,11 @@ unsigned char __cdecl SNA_PC_fn_bProtectionGate(void)
 }
 
 /* 0x0044CD60 */
-void __cdecl SNA_PC_vOpenGptFile(char *_szPath)
+void __cdecl SNA_fn_xReadOpenGlobalPointersFile(char *_szPath)
 {
     char a_cTemp[256];
 
-    SNA_PC_vInitLoadLists();
+    SNA_fn_vInitArrays();
     SNA_g_hGptFile = SNA_PC_M_hOpenFile(_szPath, SNA_PC_C_ulAccessRead, SNA_PC_C_ulOpenExisting,
                                         SNA_PC_C_ulAttributeNormal);
     if (SNA_g_hGptFile == SNA_PC_C_hInvalidFile) {
@@ -208,7 +205,7 @@ void __cdecl SNA_PC_vOpenGptFile(char *_szPath)
     }
 
     if (SNA_g_pGptContext != NULL) {
-        SNA_PC_vFreeGptTable(SNA_g_pGptContext);
+        SNA_fn_pFreeRelocationTable(SNA_g_pGptContext);
     }
     SNA_g_pGptContext = NULL;
     SNA_g_pGptContext = SNA_fn_pLoadRelocationTable();
@@ -221,10 +218,10 @@ void __cdecl SNA_PC_vOpenGptFile(char *_szPath)
 }
 
 /* 0x0044CEC0 */
-void __cdecl SNA_PC_vCloseGptFile(void)
+void __cdecl SNA_fn_vCloseGlobalPointersFile(void)
 {
     if (SNA_g_pGptContext != NULL) {
-        SNA_PC_vFreeGptTable(SNA_g_pGptContext);
+        SNA_fn_pFreeRelocationTable(SNA_g_pGptContext);
     }
     SNA_g_pGptContext = NULL;
     SNA_PC_M_bCloseFile(SNA_g_hGptFile);
@@ -237,7 +234,7 @@ void __cdecl SNA_PC_vCloseGptFile(void)
 void __cdecl SNA_PC_vReloadGptTable(void)
 {
     if (SNA_g_pGptContext != NULL) {
-        SNA_PC_vFreeGptTable(SNA_g_pGptContext);
+        SNA_fn_pFreeRelocationTable(SNA_g_pGptContext);
     }
     SNA_g_pGptContext = NULL;
     SNA_g_pGptContext = SNA_fn_pLoadRelocationTable();
@@ -251,7 +248,7 @@ void __cdecl SNA_PC_vReloadGptTable(void)
 void __cdecl SNA_PC_vReleaseGptTable(void)
 {
     if (SNA_g_pGptContext != NULL) {
-        SNA_PC_vFreeGptTable(SNA_g_pGptContext);
+        SNA_fn_pFreeRelocationTable(SNA_g_pGptContext);
     }
     SNA_g_pGptContext = NULL;
     SNA_g_pRelocCursorEnd = NULL;
@@ -337,7 +334,7 @@ void __cdecl SNA_PC_vReadAndRelocateArray(int *_p_iBuffer, int _iCount,
 }
 
 /* 0x0044D190 */
-void __cdecl SNA_PC_vReadRawArray(void *_p_vBuffer, int _iCount,
+void __cdecl SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(void *_p_vBuffer, int _iCount,
                                   unsigned int _uiElemSize)
 {
     unsigned int  uiTotal = _uiElemSize * (unsigned int)_iCount;
@@ -354,11 +351,11 @@ void __cdecl SNA_PC_vReadRawArray(void *_p_vBuffer, int _iCount,
 }
 
 /* 0x0044D1E0 */
-void __cdecl SNA_PC_vOpenSndFile(char *_szPath)
+void __cdecl SNA_fn_xReadOpenSoundTableFile(char *_szPath)
 {
     char a_cTemp[256];
 
-    SNA_PC_vInitLoadLists();
+    SNA_fn_vInitArrays();
     SNA_g_pSndFile = fopen(_szPath, SNA_C_szModeRb);
     if (SNA_g_pSndFile == (FILE *)0) {
         strcpy(a_cTemp, _szPath);
@@ -376,14 +373,14 @@ void __cdecl SNA_PC_vOpenSndFile(char *_szPath)
     }
 
     if (SNA_g_pGptContext != NULL) {
-        SNA_PC_vFreeGptTable(SNA_g_pGptContext);
+        SNA_fn_pFreeRelocationTable(SNA_g_pGptContext);
     }
     SNA_g_pGptContext = NULL;
     SNA_g_pGptContext = SNA_fn_pLoadRelocationTable();
 }
 
 /* 0x0044D2F0 */
-void __cdecl SNA_PC_vReadAndRelocateSnd(char *_szPath)
+void __cdecl SNA_fn_vReadAndUpdateSoundPointers(char *_szPath)
 {
     SNA_PC_tdstRelocSlot *p_stSlot;
     int            iEvent;
@@ -461,7 +458,7 @@ unsigned long __cdecl SNA_PC_bIsBlockInLoadList(unsigned char _ucModuleId,
 }
 
 /* 0x0044D4A0 */
-void __cdecl SNA_PC_vInitLoadLists(void)
+void __cdecl SNA_fn_vInitArrays(void)
 {
     if (SNA_g_bLoadListsSorted == 0) {
         SNA_PC_vSortLoadList(SNA_C_pLoadList1, 5);
@@ -491,7 +488,7 @@ int __cdecl SNA_fn_bReadAllMemoryBlocks(char *_szFile)
     char          *p_cSavedMaxMem;
     unsigned long  ulSize;
 
-    SNA_PC_vInitLoadLists();
+    SNA_fn_vInitArrays();
 
     ucOk = SNA_fn_bFOpen(_szFile, 2, 3, &stStream);
     if (ucOk == 0) {
@@ -515,7 +512,7 @@ int __cdecl SNA_fn_bReadAllMemoryBlocks(char *_szFile)
     iReadOk = SNA_PC_M_bReadFile(stStream.hFile, &ulMainHeader, 4, &ulRead);
 
     if (SNA_g_pGptContext != NULL) {
-        SNA_PC_vFreeGptTable(SNA_g_pGptContext);
+        SNA_fn_pFreeRelocationTable(SNA_g_pGptContext);
     }
     SNA_g_pGptContext = NULL;
     SNA_g_pGptContext = SNA_fn_pLoadRelocationTable();
@@ -548,7 +545,7 @@ int __cdecl SNA_fn_bReadAllMemoryBlocks(char *_szFile)
 
             if (SNA_PC_bIsBlockInLoadList(ucModule, ucBlock) == 0) {
                 if (ulSize != 0) {
-                    SNA_PC_ulSeek(&stStream, (long)ulSize, 1);
+                    SNA_fn_bFseek(&stStream, (long)ulSize, 1);
                 }
             } else if (ulSize != 0) {
 
@@ -615,14 +612,14 @@ int __cdecl SNA_fn_bReadAllMemoryBlocks(char *_szFile)
     }
 
     if (SNA_g_pGptContext != NULL) {
-        SNA_PC_vFreeGptTable(SNA_g_pGptContext);
+        SNA_fn_pFreeRelocationTable(SNA_g_pGptContext);
     }
     SNA_g_pGptContext = NULL;
 
     if (stStream.ulChecksum != SNA_g_ulGptHeaderScratch && SNA_PC_fn_bProtectionGate())
         SNA_PC_g_a_ulTableState[SNA_g_ulTableIndex - 1] = ~SNA_PC_g_a_ulTableState[SNA_g_ulTableIndex - 1];
 
-    SNA_PC_bCloseFile(&stStream);
+    SNA_fn_bFClose(&stStream);
     return 1;
 }
 
@@ -724,7 +721,7 @@ SNA_PC_tdstGptTable *__cdecl SNA_fn_pLoadRelocationTable(void)
         return NULL;
     }
 L_body:
-    SNA_PC_vInitLoadLists();
+    SNA_fn_vInitArrays();
     if (SNA_fn_bGetHandleToRelocationTable(&stStream) == 0) {
         return NULL;
     }
@@ -762,13 +759,13 @@ L_body:
         ucCounter++;
     }
 
-    SNA_PC_bCloseFile(&stStream);
+    SNA_fn_bFClose(&stStream);
     return p_stHead;
 L_epi:;
 }
 
 /* 0x0044DDE0 */
-void __cdecl SNA_PC_vFreeGptTable(SNA_PC_tdstGptTable *_p_stGpt)
+void __cdecl SNA_fn_pFreeRelocationTable(SNA_PC_tdstGptTable *_p_stGpt)
 {
     SNA_PC_tdstGptRecord *d_stRecArray;
     unsigned char ucI;

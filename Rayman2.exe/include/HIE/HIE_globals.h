@@ -33,3 +33,5 @@ EXTERN short HIE_g_xFixIndexSave;
 
 EXTERN void * HIE_g_hCurrentMatrix;
 EXTERN struct GEO_tdstGeometricObject_ * HiePick_GeoHandle;
+/* 0x00514D60 */
+extern MTH_tdxReal HiePick_VoidReal;

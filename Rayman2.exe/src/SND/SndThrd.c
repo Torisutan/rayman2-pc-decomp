@@ -30,8 +30,8 @@ typedef const char * (*tdpfnResNameCallback)(unsigned long);
 /* 0x004B8648 */
 static tdpfnResNameCallback SND_pc_g_pfnResNameCallback;
 
-extern void *__cdecl SND_pc_fn_pstFindBankItemById(long lKey);                 /* 0x00454380 */
-extern int   __cdecl SND_pc_fn_iSetResourceVolumeByType(tdstBlockResourceMem *pRes, long lVolume); /* 0x004585B0 */
+#include "SND/sndldbin.h"
+#include "SND/sndplay.h"
 
 #include "SND/sndspace.h"
 

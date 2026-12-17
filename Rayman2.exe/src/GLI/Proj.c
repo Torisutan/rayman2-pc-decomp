@@ -87,7 +87,7 @@ void __cdecl GLI_xSerialProjection ( struct GLI_tdstCamera_ *p_stCam ,
     }
 }
 
-void __cdecl GLI_PC_fn_vDotVertexArrayWithVector(long lNbOfValues, GLI_tdstAligned3DVector *p_stSrc,
+void __cdecl GLI_xSerialDotProductAligned(long lNbOfValues, GLI_tdstAligned3DVector *p_stSrc,
                                                  float *p_xDst, float *p_xVec)
 {
     float *p_xEnd = p_xDst + lNbOfValues;
@@ -99,7 +99,7 @@ void __cdecl GLI_PC_fn_vDotVertexArrayWithVector(long lNbOfValues, GLI_tdstAlign
     }
 }
 
-void GLI_PC_vTransformPointsByObject(long lCount, float *p_xSrc, float *p_xDst, void *p_stObj)
+void GLI_xSerialLinearOp(long lCount, float *p_xSrc, float *p_xDst, void *p_stObj)
 {
     MTH3D_tdstMatrix stMat;
     MTH3D_tdstVector stT;
@@ -123,7 +123,7 @@ void GLI_PC_vTransformPointsByObject(long lCount, float *p_xSrc, float *p_xDst, 
     }
 }
 
-void __cdecl GLI_PC_fn_vTransformObjectVerticesClipped(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals)
+void __cdecl GLI_xNewSerialLinearProjOpZClip(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals)
 {
     MTH3D_tdstVector  stI, stJ, stK, stT;
     float             fVar2, fVar3, fVar5;
@@ -206,7 +206,7 @@ void __cdecl GLI_PC_fn_vTransformObjectVerticesSinusClipped(struct GLI_tdstInter
             p_stPoint->xX = p_stSrc->xZ * stI.xZ + p_stSrc->xX * stI.xX + p_stSrc->xY * stI.xY + stT.xX;
             p_stPoint->xY = p_stSrc->xZ * stJ.xZ + p_stSrc->xX * stJ.xX + p_stSrc->xY * stJ.xY + stT.xY;
             p_stPoint->xZ = p_stSrc->xZ * stK.xZ + p_stSrc->xX * stK.xX + p_stSrc->xY * stK.xY + stT.xZ;
-            GLI_PC_fn_vOffsetPointBySinusEffect(&p_stPoint->xX);
+            GLI_vSinusEffetOn3DVertex(&p_stPoint->xX);
 
             if (*(int *)&p_stPoint->xZ < *(int *)&p_stGlobals->p_stCurrentCamera->xNear) {
                 *(unsigned long *)&p_stScreen->xOoZ |= 0x80000000UL;
@@ -227,7 +227,7 @@ void __cdecl GLI_PC_fn_vTransformObjectVerticesSinusClipped(struct GLI_tdstInter
     }
 }
 
-void __cdecl GLI_PC_fn_vTransformObjectVertices(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals)
+void __cdecl GLI_xNewSerialLinearProjOpNoZClip(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals)
 {
     MTH3D_tdstVector  stI, stJ, stK, stT;
     float             fVar2, fVar3, fVar5;
@@ -291,7 +291,7 @@ void __cdecl GLI_PC_fn_vTransformObjectVerticesSinus(struct GLI_tdstInternalGlob
             p_stPoint->xX = p_stSrc->xZ * stI.xZ + p_stSrc->xX * stI.xX + p_stSrc->xY * stI.xY + stT.xX;
             p_stPoint->xY = p_stSrc->xZ * stJ.xZ + p_stSrc->xX * stJ.xX + p_stSrc->xY * stJ.xY + stT.xY;
             p_stPoint->xZ = p_stSrc->xZ * stK.xZ + p_stSrc->xX * stK.xX + p_stSrc->xY * stK.xY + stT.xZ;
-            GLI_PC_fn_vOffsetPointBySinusEffect(&p_stPoint->xX);
+            GLI_vSinusEffetOn3DVertex(&p_stPoint->xX);
             fZ = p_stPoint->xZ;
 
             fRecip = MTH_fn_fInverseOpt(fZ);

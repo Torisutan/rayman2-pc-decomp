@@ -725,7 +725,7 @@ char *TFMT_pszReadNextChar2(
 }
 
 /* 0x004094C0 */
-void __cdecl GAM_PC_vInitChannelArray(MS_tdxHandleTo3dData h_Current3dData, unsigned short uwNbChannels)
+void __cdecl fn_vImplementFirstTimeChannelCreation(MS_tdxHandleTo3dData h_Current3dData, unsigned short uwNbChannels)
 {
     /* 0x004094D5 */
     CHN_tdxHandleToChannelArray hChannelArray;
@@ -908,7 +908,7 @@ unsigned long TFMT_wPositionModulesAccordingToText2(
 
                 if (*bFirstTimeZ == TRUE)
                 {
-                    GAM_PC_vInitChannelArray(h_Current3dData, uwLenOfString);
+                    fn_vImplementFirstTimeChannelCreation(h_Current3dData, uwLenOfString);
                     *bFirstTimeZ = FALSE;
                 }
 

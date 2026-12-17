@@ -42,10 +42,8 @@ static const unsigned long GLI_OBJ_K_xM0_9_bits     = 0xBF666666UL;   /* 0x0049C
 extern long __cdecl _ftol(void);
 
 void __cdecl GLI_ComputeClippingMask(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stG); /* 0x0042A720 */
-void __cdecl GLI_PC_fn_vSetSinusEffectVertexColors(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals,
-                                                  long lFirstVertex, long lNbVertices); /* 0x00423D00 */
-/* 0x00503D4C */
-extern POS_tdstCompletePosition *g_p_stCurrentInCamCoordsMatrix;
+
+#include "SPO/HieDrw.h"
 
 #define GLI_SPRITE_MATERIAL_MASK   (GLI_C_lAllIsEnable - GLI_C_lIsTestingBackface - GLI_C_lIsNotGrided)
 
@@ -69,7 +67,7 @@ MTH_tdxReal GLI_vGetGlobalAlpha(void)
     return GLI_g_xInternalAlpha * 255.0f;
 }
 
-void __cdecl GLI_PC_vProjectVerticesToScreen(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals)
+void __cdecl fn_vComputeChromeEffect(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals)
 {
     float *p_xSrc;
     float *p_xSrcEnd;
@@ -110,12 +108,12 @@ void __cdecl GLI_vDoMaterialSelection(
         p_stGlobals->hCurrentMaterial = gs_hDefaultMaterial;
     }
     p_stGlobals->lCurrentDrawMask = p_stGlobals->lHierachDrawMask & (long)p_stGlobals->hCurrentMaterial->ulMaterialType;
-    GLI_PC_vRefreshOneCyclingTexture(p_stGlobals->hCurrentMaterial);
+    GLI_xRefreshAnimatedTexture(p_stGlobals->hCurrentMaterial);
     p_stGlobals->p_stCurrentTexture = p_stGlobals->hCurrentMaterial->p_stTexture;
     (*GLI_DRV_vDoOpaqueTextureSelection_PTR)(p_stGlobals);
     if ((p_stGlobals->lCurrentDrawMask & GLI_C_lIsNotChromed) == 0)
     {
-        GLI_PC_vProjectVerticesToScreen(p_stGlobals);
+        fn_vComputeChromeEffect(p_stGlobals);
     }
 
     ulFlatMode = p_stGlobals->lCurrentDrawMask & 8;
@@ -443,11 +441,11 @@ void __cdecl GLI_xSendObjectToViewportWithLights(
         GLI_ComputeClippingMask(GLI_BIG_GLOBALS);
         if ((GLI_BIG_GLOBALS->lClippingModeMask & 0x100) != 0)
         {
-            GLI_PC_fn_vTransformObjectVerticesClipped(GLI_BIG_GLOBALS);
+            GLI_xNewSerialLinearProjOpZClip(GLI_BIG_GLOBALS);
         }
         else
         {
-            GLI_PC_fn_vTransformObjectVertices(GLI_BIG_GLOBALS);
+            GLI_xNewSerialLinearProjOpNoZClip(GLI_BIG_GLOBALS);
         }
     }
 
@@ -455,10 +453,10 @@ void __cdecl GLI_xSendObjectToViewportWithLights(
     if (p_stListOfRLI != NULL && (lMask & GLI_C_lIsUseRLI) != 0)
     {
         lCount = (short)p_stGeo->xNbPoints;
-        GLI_PC_fn_vLoadColorsRLID(GLI_BIG_GLOBALS, p_stListOfRLI, 0, lCount);
+        GLI_vCopyRLI2ComputeBufferISI(GLI_BIG_GLOBALS, p_stListOfRLI, 0, lCount);
         if ((lMask & GLI_C_lIsNotSinusEffectOnRLI) == 0 || g_cSinusEffectState == 3)
         {
-            GLI_PC_fn_vSetSinusEffectVertexColors(GLI_BIG_GLOBALS, 0, lCount);
+            GLI_DoSinusEffetOnRLI(GLI_BIG_GLOBALS, 0, lCount);
         }
         GLI_PC_g_p_stListOfRLI = NULL;
     }

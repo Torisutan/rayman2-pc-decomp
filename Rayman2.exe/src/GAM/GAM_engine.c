@@ -9,7 +9,7 @@
 #include "GAM/GamOpt.h"
 #include "GAM/ZeMem.h"
 #include "GAM/ObjType.h"
-#include "GAM/GAM_PC_session.h"
+#include "GAM/Specif/PC_Session.h"
 #include "MGT/MGT_globals.h"
 #include "GAM/GAM_types.h"
 
@@ -17,7 +17,7 @@
 #include "GMT/GMT_types.h"
 #include "ERM/CpaError.h"
 
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_WinMain.h"
 
 #include "HIE/HIE_types.h"
 

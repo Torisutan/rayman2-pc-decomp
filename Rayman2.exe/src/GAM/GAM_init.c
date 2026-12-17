@@ -7,7 +7,7 @@
 #include "GAM/GAM_types.h"
 #include "GAM/ZeMem.h"
 #include "GAM/GAM_globals.h"
-#include "GAM/GAM_PC_session.h"
+#include "GAM/Specif/PC_Session.h"
 #include "AI/AI_types.h"
 #include "SAI/SAI_types.h"
 #include "SAI/SAI_globals.h"
@@ -17,9 +17,9 @@
 #include "MMG/MMG_globals.h"
 #include "GEO/GEO_globals.h"
 #include "MMG/SNA_reloc.h"
-#include "MMG/SNA_pc.h"
+#include "MMG/Specif/PC_SnaFile.h"
 #include "MMG/SNA.h"
-#include "FIL/FIL_pc.h"
+#include "FIL/Specif/PC_Ini.h"
 #include "FIL/File.h"
 #include "IPT/IPT.h"
 #include "RND/RND_globals.h"
@@ -70,7 +70,7 @@ long GAM_PC_g_lComplete;     /* 0x004A6AE0 */
 #include "SND/sndevent.h"
 #include "SND/sndldbin.h"
 
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_WinMain.h"
 
 #include "GAM/ObjType.h"
 

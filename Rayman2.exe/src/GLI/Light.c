@@ -315,7 +315,7 @@ float __cdecl GLI_fn_xFogGetBlendFar(struct GLI_tdstLight_ *p_stLight)   /* 0x00
     return p_stLight->xIntensity_Min;
 }
 
-unsigned long __fastcall GLI_PC_fn_ulClassifyLightVsSphere(struct GLI_tdstLight_ *p_stLight,
+unsigned long __fastcall GLI_bIsObjectIntersectWithSphericalLight(struct GLI_tdstLight_ *p_stLight,
                                                           GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals)
 {
     unsigned long ulResult = 0xFUL;
@@ -339,7 +339,7 @@ unsigned long __fastcall GLI_PC_fn_ulClassifyLightVsSphere(struct GLI_tdstLight_
     return ulResult;
 }
 
-void __cdecl GLI_PC_fn_vAccumulateLightNormalGated(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stVtxBlk,
+void __cdecl GLI_vSendObjectToSphericalLightNoScale(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stVtxBlk,
                                                    float *p_xUnused, GLI_tdstInternalGlobalValuesFor3dEngine *p_stEngine)
 {
 
@@ -391,7 +391,8 @@ void __cdecl GLI_PC_fn_vAccumulateLightNormalGated(struct GLI_tdstLight_ *p_stLi
         p_xNrm++;
     }
 }
-void __cdecl GLI_PC_fn_vAccumulateLightScaledNormalGated(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stVtxBlk,
+
+void __cdecl GLI_vSendObjectToSphericalLight(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stVtxBlk,
                                                          float *p_xUnused, GLI_tdstInternalGlobalValuesFor3dEngine *p_stEngine)
 {
     POS_tdstCompletePosition stCombined;
@@ -413,7 +414,7 @@ void __cdecl GLI_PC_fn_vAccumulateLightScaledNormalGated(struct GLI_tdstLight_ *
     xMaxScale = POS_fn_xGetMaxScale(p_stEngine->gs_st_CurrentMatrix);
     xScaleDev = MTH_M_xAbs(xMaxScale - 1.0f);
     if (xScaleDev < 0.05) {   /* 0x49C5F8 */
-        GLI_PC_fn_vAccumulateLightNormalGated(p_stLight, p_stVtxBlk, p_xUnused, p_stEngine);
+        GLI_vSendObjectToSphericalLightNoScale(p_stLight, p_stVtxBlk, p_xUnused, p_stEngine);
         return;
     }
     {
@@ -469,7 +470,7 @@ void __cdecl GLI_PC_fn_vAccumulateLightScaledNormalGated(struct GLI_tdstLight_ *
     }
 }
 
-void __cdecl GLI_PC_fn_vAccumulateLightAttenuatedColor(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stObj,
+void __cdecl GLI_vSendObjectToSphericalPaintingLight(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stObj,
                                                        float *p_xAccum, GLI_tdstInternalGlobalValuesFor3dEngine *p_stEngine)
 {
     POS_tdstCompletePosition stCombined;
@@ -527,14 +528,14 @@ void __cdecl GLI_PC_fn_vAccumulateLightAttenuatedColor(struct GLI_tdstLight_ *p_
     }
 }
 
-void __cdecl GLI_PC_fn_vDispatchLightAccumulation(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stVtxBlk,
+void __cdecl GLI_vSendObjectToSphericalLightMain(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stVtxBlk,
                                                   float *p_xOut, GLI_tdstInternalGlobalValuesFor3dEngine *p_stEngine)
 {
     unsigned char ucColourMode;
 
-    if (GLI_PC_fn_ulClassifyLightVsSphere(p_stLight, p_stEngine) != 0) {
+    if (GLI_bIsObjectIntersectWithSphericalLight(p_stLight, p_stEngine) != 0) {
         if (p_stLight->bIsPainting != 0) {
-            GLI_PC_fn_vAccumulateLightAttenuatedColor(p_stLight, p_stVtxBlk, p_xOut, p_stEngine);
+            GLI_vSendObjectToSphericalPaintingLight(p_stLight, p_stVtxBlk, p_xOut, p_stEngine);
             return;
         }
         ucColourMode = p_stLight->ucIsAlpha;
@@ -560,7 +561,7 @@ void __cdecl GLI_PC_fn_vDispatchLightAccumulation(struct GLI_tdstLight_ *p_stLig
         MTH3D_M_vAddVector(&GLI_PC_g_stLocalOrigin,
                            &p_stEngine->gs_st_CurrentMatrixInverted.stTranslationVectorPriv,
                            &GLI_PC_g_stLocalOrigin);
-        GLI_PC_fn_vAccumulateLightScaledNormalGated(p_stLight, p_stVtxBlk, p_xOut, p_stEngine);
+        GLI_vSendObjectToSphericalLight(p_stLight, p_stVtxBlk, p_xOut, p_stEngine);
     }
 }
 
@@ -587,7 +588,7 @@ void __cdecl GLI_PC_fn_vBlendLightAlpha(void)
     p_xAccum[3] = p_xColour[3] * GLI_PC_g_xLightFactor + p_xAccum[3];
 }
 
-unsigned long __fastcall GLI_PC_fn_ulTestLightRangeVsSphere(struct GLI_tdstLight_ *p_stLight,
+unsigned long __fastcall GLI_bIsObjectIntersectWithHotSpotLight(struct GLI_tdstLight_ *p_stLight,
                                                            GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals)
 {
     MTH3D_tdstVector stTrs;
@@ -669,7 +670,7 @@ void __cdecl GLI_vSendObjectToHotSpotLight(struct GLI_tdstLight_ *p_stLight, GEO
     POS_fn_vGetRotationMatrix(&stMat, (MTH3D_tdstVector *)axR, (MTH3D_tdstVector *)axQ,
                               (MTH3D_tdstVector *)axS);
 
-    GLI_PC_fn_vDotVertexArrayWithVector((long)p_stVtxBlk->xNbPoints,
+    GLI_xSerialDotProductAligned((long)p_stVtxBlk->xNbPoints,
                                         p_stEngine->GLI_TurnedScaledDisplecedPoint, axDepth, axR);
 
     xVR = axR[0] * axT[0] + axR[1] * axT[1] + axR[2] * axT[2];
@@ -920,7 +921,7 @@ void __cdecl GLI_PC_fn_vOffsetVerticesByLightProjection(struct GLI_tdstLight_ *p
     }
 }
 
-float __cdecl GLI_PC_fn_xLightRampFactor(float xValue, float xOuterLo, float xInnerLo,
+float __cdecl GLI_xGetParallelBoxCoefficient(float xValue, float xOuterLo, float xInnerLo,
                                          float xInnerHi, float xOuterHi)
 {
     float xDenom;
@@ -943,7 +944,7 @@ float __cdecl GLI_PC_fn_xLightRampFactor(float xValue, float xOuterLo, float xIn
     return xRes;
 }
 
-float __cdecl GLI_PC_fn_xLightBoxAttenuation(struct GLI_tdstLight_ *p_stLight, MTH3D_tdstVector *p_stPos,
+float __cdecl GLI_xGetParallelBoxAlpha(struct GLI_tdstLight_ *p_stLight, MTH3D_tdstVector *p_stPos,
                                              MTH3D_tdstVector *p_stRef)
 {
     float xSgnA;
@@ -966,17 +967,17 @@ float __cdecl GLI_PC_fn_xLightBoxAttenuation(struct GLI_tdstLight_ *p_stLight, M
     }
 
     /* 0x428873 */
-    xF1 = GLI_PC_fn_xLightRampFactor(p_stPos->xX, p_stLight->xExter_Min_Pos.xX, p_stLight->xInter_Min_Pos.xX,
+    xF1 = GLI_xGetParallelBoxCoefficient(p_stPos->xX, p_stLight->xExter_Min_Pos.xX, p_stLight->xInter_Min_Pos.xX,
                                   p_stLight->xInter_Max_Pos.xX, p_stLight->xExter_Max_Pos.xX);
     if (MTH_M_bEqualZero(xF1)) {
         return 0.0f;
     }
-    xF2 = GLI_PC_fn_xLightRampFactor(p_stPos->xY, p_stLight->xExter_Min_Pos.xY, p_stLight->xInter_Min_Pos.xY,
+    xF2 = GLI_xGetParallelBoxCoefficient(p_stPos->xY, p_stLight->xExter_Min_Pos.xY, p_stLight->xInter_Min_Pos.xY,
                                   p_stLight->xInter_Max_Pos.xY, p_stLight->xExter_Max_Pos.xY);
     if (MTH_M_bEqualZero(xF2)) {
         return 0.0f;
     }
-    xF3 = GLI_PC_fn_xLightRampFactor(p_stPos->xZ, p_stLight->xExter_Min_Pos.xZ, p_stLight->xInter_Min_Pos.xZ,
+    xF3 = GLI_xGetParallelBoxCoefficient(p_stPos->xZ, p_stLight->xExter_Min_Pos.xZ, p_stLight->xInter_Min_Pos.xZ,
                                   p_stLight->xInter_Max_Pos.xZ, p_stLight->xExter_Max_Pos.xZ);
     if (MTH_M_bEqualZero(xF3)) {
         return 0.0f;
@@ -1046,7 +1047,7 @@ void __cdecl GLI_vSendObjectToParallelLightOtherType(struct GLI_tdstLight_ *p_st
                 POS_fn_vMulMatrixVertex(&stVtxLocal, &stLightEngInv, &stVtxEng);
                 POS_fn_vMulMatrixVector(&stNrmLocal, &stEngLightInv,
                                         &p_stVtxBlk->d_stListOfPointsNormals[lVtx]);
-                xW = GLI_PC_fn_xLightBoxAttenuation(p_stLight, (MTH3D_tdstVector *)&stVtxLocal,
+                xW = GLI_xGetParallelBoxAlpha(p_stLight, (MTH3D_tdstVector *)&stVtxLocal,
                                                     (MTH3D_tdstVector *)&stNrmLocal);
                 /* 0x428BF3 */
                 if (p_stLight->bIsPainting == 0) {
@@ -1085,14 +1086,14 @@ void __cdecl GLI_vSendObjectToLights(struct GLI_tdstLight_ **p_stLight, GEO_tdst
             if (p_stLight[lLight]->lTypeOfLight == GLI_C_lAmbientLight)
                 GLI_PC_fn_vAccumulateLightColor(p_stLight[lLight], p_stObject, &p_stColorRLIA->xR);
             else if (p_stLight[lLight]->lTypeOfLight == GLI_C_lSphericalLight)
-                GLI_PC_fn_vDispatchLightAccumulation(p_stLight[lLight], p_stObject, &p_stColorRLID->xR, p_stGlobaleMT);
+                GLI_vSendObjectToSphericalLightMain(p_stLight[lLight], p_stObject, &p_stColorRLID->xR, p_stGlobaleMT);
             else if (p_stLight[lLight]->lTypeOfLight == GLI_C_lParallelLight)
                 GLI_PC_fn_vOffsetVerticesByLightProjection(p_stLight[lLight], p_stObject, &p_stColorRLID->xR, p_stGlobaleMT);
             else if (p_stLight[lLight]->lTypeOfLight == GLI_C_lParallelLight_With_Limit)
                 GLI_vSendObjectToParallelLightOtherType(p_stLight[lLight], p_stObject, &p_stColorRLID->xR, p_stGlobaleMT);
             else if (p_stLight[lLight]->lTypeOfLight == GLI_C_lHotSpotLight)
             {
-                if (GLI_PC_fn_ulTestLightRangeVsSphere(p_stLight[lLight], p_stGlobaleMT))
+                if (GLI_bIsObjectIntersectWithHotSpotLight(p_stLight[lLight], p_stGlobaleMT))
                     GLI_vSendObjectToHotSpotLight(p_stLight[lLight], p_stObject, &p_stColorRLID->xR, p_stGlobaleMT);
             }
         }
@@ -1101,7 +1102,7 @@ void __cdecl GLI_vSendObjectToLights(struct GLI_tdstLight_ **p_stLight, GEO_tdst
 }
 
 /* 0x00428da0 */
-void __cdecl GLI_PC_fn_vLoadColorsRLID(GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals,
+void __cdecl GLI_vCopyRLI2ComputeBufferISI(GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals,
                                        ISI_tdstColor *d_stColor, long lIndex, long lCount)
 {
     ISI_ColISIToGEO((float *)&p_stGlobals->GLI_aDEF_stColorsRLID[lIndex],

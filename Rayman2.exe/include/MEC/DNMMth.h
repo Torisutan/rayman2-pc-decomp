@@ -67,6 +67,22 @@ typedef struct MTH_stMove
 
 #define MTH_M_bMoveIsNull(_p_stMove) (MTH3D_M_bIsNullVector(MTH_M_p_stMoveGetLinear(_p_stMove)) & MTH_M_bRotationIsNull(MTH_M_p_stMoveGetAngular(_p_stMove)))
 
+void MTH_fn_vVectorPlaneProjection
+(
+	MTH3D_tdstVector *_p_stResult,
+	MTH3D_tdstVector *_p_stSource,
+	MTH3D_tdstVector *_p_stPlaneNorm,
+	MTH3D_tdstVector *_p_stProjDirection
+);
+
+/* 0x004407A0 */
+MTH_tdstRotation *MTH_p_stRotationComputeRotationWith2Vectors
+(
+	MTH_tdstRotation *_p_stResult,
+    MTH3D_tdstVector *_p_stSrcUnitVector,
+    MTH3D_tdstVector *_p_stImaUnitVector
+);
+
 /* 0x00440990 */
 MTH3D_tdstVector *MTH_p_stRotationMulVector
 (

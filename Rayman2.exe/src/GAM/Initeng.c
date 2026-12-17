@@ -8,7 +8,7 @@
 #include "AI/AI_types.h"
 #include "GAM/GAM_globals.h"
 #include "GAM/GamOpt.h"
-#include "GAM/GAM_PC_session.h"
+#include "GAM/Specif/PC_Session.h"
 #include "MGT/MGT_globals.h"
 #include "GAM/GAM_types.h"
 
@@ -18,7 +18,7 @@
 #include "ERM/CpaError.h"
 
 #include "GAM/ErrGame.h"
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_WinMain.h"
 
 #if defined(RAYMAN2_LANGUAGE_ONCE)
 #include "GAM/GAM_langonce.h"
@@ -79,7 +79,6 @@
 
 #include "FON/FonPub.h"
 
-extern void __cdecl SNA_fn_vReadSectionFromDscFile();
 #include "SND/sound3D.h"
 #include "SND/sndldbin.h"
 
@@ -139,7 +138,7 @@ void __cdecl fn_vLoadFix(void)
     SNA_g_ucNextRelocationTableToLoad = 0xff;
     SNA_PC_g_ucNextRelocationTableKind = 1;
     sprintf(szFixGptPath, "%s\\Fix.gpt", fn_szGetLevelsDataPath());
-    SNA_PC_vOpenGptFile(szFixGptPath);
+    SNA_fn_xReadOpenGlobalPointersFile(szFixGptPath);
     /* 0x402B78 */
     POS_g_p_stIdentityMatrix = (POS_tdstCompletePosition *)SNA_PC_ulReadAndRelocateLong();
     POS_g_p_stIdentityMatrix->ulType = POS_C_ulIdentityMatrixFlag;
@@ -197,7 +196,7 @@ void __cdecl fn_vLoadFix(void)
     IPT_g_hInputStructure.ucKeyboardType = ucSavedAzerty;
     SNA_PC_vReadAndRelocateBlock((int *)&FON_g_stGeneral, sizeof(FON_g_stGeneral));
 
-    SNA_PC_vReadRawArray(tdstStacks, eStackNbMax, sizeof(tdstStackInfos));
+    SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(tdstStacks, eStackNbMax, sizeof(tdstStackInfos));
 
     p_stA3dGENERAL = (tdstA3dGENERAL *)SNA_PC_ulReadAndRelocateLong();      /* 0x500278 */
     p_a3_xVectors = (tdxVector3 *)SNA_PC_ulReadAndRelocateLong();           /* 0x500294 */
@@ -213,7 +212,7 @@ void __cdecl fn_vLoadFix(void)
     p_stMorphData = (tdstMorphData *)SNA_PC_ulReadAndRelocateLong();        /* 0x500288 */
     GAM_PC_g_p_ulFixInfo = (unsigned int *)SNA_PC_ulReadAndRelocateLong(); /* 0x4B72F0 */
 
-    SNA_PC_vCloseGptFile();
+    SNA_fn_vCloseGlobalPointersFile();
     if (SNA_PC_fn_bProtectionGate() != 0)
         SNA_PC_M_vRekeyRelocationTable();
 
@@ -227,8 +226,8 @@ void __cdecl fn_vLoadFix(void)
     SNA_PC_g_ucNextRelocationTableKind = 2;
 
     sprintf(szFixGptPath, "%s\\Fix.snd", fn_szGetLevelsDataPath());
-    SNA_PC_vOpenSndFile(szFixGptPath);
-    SNA_PC_vReadAndRelocateSnd(szFixGptPath);
+    SNA_fn_xReadOpenSoundTableFile(szFixGptPath);
+    SNA_fn_vReadAndUpdateSoundPointers(szFixGptPath);
     if (SNA_PC_fn_bProtectionGate() != 0)
         SNA_PC_M_vRekeyRelocationTable();
 #ifdef RAYMAN2_DREAMCAST_LEVELS
@@ -241,18 +240,18 @@ void fn_vLastDesinitEngine(void)
 {
     GAM_fn_vSetEngineInFixMode();
     fn_bSaveCurrentGameOptions();
-    GAM_PC_fn_vDeleteEngineFixViewport();
+    GAM_fn_vDestroyGameDeviceAndViewPorts();
     GLI_vCloseGli();
-    if (SNA_PC_fn_ucGetLoadType() == 1)
+    if (SNA_fn_ucGetLoadType() == 1)
         IPT_fn_vDesinitInputWhenLoadSnapshot();
     else
         IPT_fn_vDesinitInput();
-    if (SNA_PC_fn_ucGetLoadType() == 2)
+    if (SNA_fn_ucGetLoadType() == 2)
         GAM_fn_vSetEngineInFixMode();
     VIG_fn_vCloseBigFileVignette();
     SND_fn_vDesInitSound();
     SND_PrintUsedStaticMemory();
-    if (SNA_PC_fn_ucGetLoadType() != 1)
+    if (SNA_fn_ucGetLoadType() != 1)
         fn_vLastDesinitFamilyStructure();
     SND_PrintUsedStaticMemory();
     FON_fn_vDesInitFonts();
@@ -421,7 +420,7 @@ void fn_vFirstInitEngine(void)
     SND_tdstInitStruct SndInit;
 
     /* 0x423610 */
-    strcpy(szPath, FIL_PC_fn_szGetDataDir());
+    strcpy(szPath, fn_szGetGameDataPath());
     strcat(szPath, "\\world\\levels\\fix.ptx");
     GLI_PC_fn_vSetTexArchiveFileName(szPath);
 
@@ -448,20 +447,20 @@ void fn_vFirstInitEngine(void)
                  g_stEngineStructure.hDrawSem);
     VIG_fn_vInitVignette();
     FON_fn_vInitFonts();
-    if (SNA_PC_fn_ucGetLoadDscType() == 1)
+    if (SNA_fn_ucGetLoadDscType() == 1)
         SNA_fn_vReadSectionFromDscFile(1);
     fn_v_InitInterpol();   /* 0x00406820 */
-    if (SNA_PC_fn_ucGetLoadType() != 1)
+    if (SNA_fn_ucGetLoadType() != 1)
         fn_vInitAI(FALSE);
     SND_fn_vSetSoftDirectory(FIL_PC_fn_szGetSoundDir());
     fn_vInitSoundStruct((void*)&SndInit);
     SND_fn_iInitSound(&SndInit);
     SND_fn_vSetDopplerFactorSound(0);   /* 0x452a90 */
     SND_fn_bInitDataLoadSnd("Rayman2");
-    if (SNA_PC_fn_ucGetLoadDscType() == 1)
+    if (SNA_fn_ucGetLoadDscType() == 1)
     {
         SNA_fn_vReadSectionFromDscFile(0xffff);
-        GAM_PC_fn_vCloseExternalCtrlFile();
+        SNA_fn_vCloseDscFile();
         SNA_PC_g_eFileCurrentlyOpened = 0;
     }
     fn_lInitSoundForAnim();          /* 0x0040a3e0 */
@@ -497,7 +496,7 @@ void GAM_PC_fn_vInitEngineModules(void)
 
     FIL_PC_fn_vInitTempPath();
     GAM_fn_vReadUbiIniFileForGame();
-    GAM_PC_fn_vLoadGliDll();
+    GAM_fn_vTreatExeParameters();
 
     g_stEngineStructure.eEngineMode = EM_ModeStartingProgram;
 
@@ -514,16 +513,16 @@ void GAM_PC_fn_vInitEngineModules(void)
     SND_PrintUsedStaticMemory();
     SNA_PC_fn_vSetSaveLoadFix();
 
-    ucCond = SNA_PC_fn_ucGetLoadDscType();
+    ucCond = SNA_fn_ucGetLoadDscType();
     if (ucCond == 1)
     {
-        GAM_PC_fn_vOpenDsbAndReadStateDword(1);
+        SNA_fn_vOpenDscFileForReading(1);
         SNA_PC_g_eFileCurrentlyOpened = 1;
         SNA_fn_vReadSectionFromDscFile(1);
     }
     else
     {
-        SNA_PC_fn_vSetLoadType(0);
+        SNA_fn_vSetLoadType(0);
     }
 
     GAM_fn_vSetEngineInFixMode();
@@ -535,7 +534,6 @@ static unsigned char GAM_PC_g_ucFirstLevelLoadDone = 0;
 /* 0x0049F2B4 */
 static unsigned long GAM_PC_g_ulBeforeFirstInitLevelLoop = 1;
 
-extern void *g_AlphabetCharacterPointer;
 #include "GAM/Objinit.h"
 #include "GAM/Initeng.h"
 #include "GAM/Actions/SectInfo.h"
@@ -560,12 +558,12 @@ void fn_vInitLevelLoop(void)
 {
 
     /* 0x0044d4f0 */
-    void          (__cdecl *SNA_vOpenGptFile)(char *)                   = SNA_PC_vOpenGptFile;
+    void          (__cdecl *SNA_vOpenGptFile)(char *)                   = SNA_fn_xReadOpenGlobalPointersFile;
     unsigned long (__cdecl *SNA_ulReadAndRelocateLong)(void)            = SNA_PC_ulReadAndRelocateLong;
-    void          (__cdecl *SNA_vReadRawArray)(void *, int, unsigned int)= SNA_PC_vReadRawArray;
-    void          (__cdecl *SNA_vCloseGptFile)(void)                    = SNA_PC_vCloseGptFile;
-    void          (__cdecl *SNA_vOpenSndFile)(char *)                   = SNA_PC_vOpenSndFile;
-    void          (__cdecl *SNA_vReadAndRelocateSnd)(char *)           = SNA_PC_vReadAndRelocateSnd;
+    void          (__cdecl *SNA_vReadRawArray)(void *, int, unsigned int)= SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile;
+    void          (__cdecl *SNA_vCloseGptFile)(void)                    = SNA_fn_vCloseGlobalPointersFile;
+    void          (__cdecl *SNA_vOpenSndFile)(char *)                   = SNA_fn_xReadOpenSoundTableFile;
+    void          (__cdecl *SNA_vReadAndRelocateSnd)(char *)           = SNA_fn_vReadAndUpdateSoundPointers;
 
     char  szPath480[260];
     char  szPath208[260];
@@ -586,17 +584,17 @@ void fn_vInitLevelLoop(void)
     g_AlphabetCharacterPointer = 0;
     GAM_g_bInGameMenu = 0;
 
-    if (SNA_PC_fn_ucGetLoadDscType() == 1)
+    if (SNA_fn_ucGetLoadDscType() == 1)
     {
-        GAM_PC_fn_vOpenDsbAndReadStateDword(2);
+        SNA_fn_vOpenDscFileForReading(2);
         SNA_PC_g_eFileCurrentlyOpened = 2;
         SNA_fn_vReadSectionFromDscFile(1);
     }
-    if (SNA_PC_fn_ucGetLoadDscType() == 1)
+    if (SNA_fn_ucGetLoadDscType() == 1)
     {
         SNA_fn_vReadSectionFromDscFile(1);
         SNA_fn_vReadSectionFromDscFile(0xffff);   /* 0x4037ab */
-        GAM_PC_fn_vCloseExternalCtrlFile();
+        SNA_fn_vCloseDscFile();
         SNA_PC_g_eFileCurrentlyOpened = 0;
     }
 
@@ -605,7 +603,7 @@ void fn_vInitLevelLoop(void)
 
     sprintf(szPath208, "%s\\%s\\%s.sna",fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());   /* 0x4037f4 */
 
-    if (SNA_PC_fn_ucGetLoadType() == 1)
+    if (SNA_fn_ucGetLoadType() == 1)
     {
         unsigned int  uReadCount;
         unsigned int  uIdx;
@@ -875,7 +873,7 @@ void fn_vInitLevelLoop(void)
         fn_vDCLoadLevel();
 #endif
 
-        SNA_PC_fn_vSetLoadType(4);
+        SNA_fn_vSetLoadType(4);
         GAM_PC_fn_vReseedLoadTables();
         fn_vInitAllObjectsWhenMapJustLoaded();   /* 0x4062f0 */
         VIG_fn_vAddToProgressBar(1);
@@ -897,7 +895,7 @@ void fn_vInitLevelLoop(void)
             if (cSave410 != 0 || cSave450 != 0)
                 fn_vInitAllObjectsWhenSavedGameJustLoaded();
         }
-        SNA_PC_fn_vSetLoadType(1);
+        SNA_fn_vSetLoadType(1);
     }
 
     if (g_stEngineStructure.eEngineMode == EM_ModeEnterLevel || g_stEngineStructure.eEngineMode == EM_ModeEnterGame)
@@ -915,7 +913,7 @@ void fn_vInitLevelLoop(void)
     GAM_PC_g_ulBeforeFirstInitLevelLoop = 0;
     VIG_fn_vAddToProgressBar(1);
     GLI_PC_fn_vShowProgressUiIfOverlay();
-    GLI_PC_fn_vDisableProgressUiAndClearName(&VIG_g_stActualVignette);
+    VIG_fn_vFreeVignette(&VIG_g_stActualVignette);
     GLI_cGlobalFogIsOn = 0;
     GLI_vInitWaterplaneModule();
     IPT_fn_vActivateAllEntryElements();

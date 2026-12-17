@@ -4,6 +4,17 @@
 
 #include <math.h>
 
+long				a3_lSinEffectFreqSaved[3];      /* 0x00504090 */
+MTH3D_tdstVector	stSinEffectAmpSaved;            /* 0x00504030 */
+char				g_cSinusEffectStateSaved;       /* 0x00504020 */
+char				g_cSinusEffectFlagSaved;        /* 0x00504060 */
+
+MTH_tdxReal			a3_xSinEffectBaseSaved[3];      /* 0x00504050 */
+MTH3D_tdstVector	stSinEffectVector;              /* 0x00504010 */
+MTH3D_tdstVector	stSinEffectVectorSaved;         /* 0x005040C0 */
+long				xSinusEffectDepthStart;         /* 0x0050401C */
+long				xSinusEffectDepthStartSaved;    /* 0x0050404C */
+
 /* 0x0050403C */
 MTH_tdxReal gs_xFactor;
 
@@ -13,7 +24,6 @@ static MTH_tdxReal   GLI_PC_s_xWaterUnusedCoef2 = 2.0f;  /* 0x004A06F0 */
 static MTH_tdxReal   GLI_PC_s_xWaterUnusedCoef3 = -1.0f; /* 0x004A06F4 */
 MTH_tdxReal          GLI_PC_g_xWaterDepthColorRange = 2.0f;   /* 0x004A06F8 */
 static unsigned char GLI_PC_s_bCosTableNotInit = 1;      /* 0x004A06FC */
-extern long xSinusEffectDepthStart;     /* 0x0050401C */
 static long GLI_PC_s_lWaterUnused1;     /* 0x0050405C */
 static long GLI_PC_s_lWaterUnused2;     /* 0x00504084 */
 #include "GLI/misc_trivial.h"
@@ -184,7 +194,7 @@ void __cdecl GLI_vUpdateEffectData(unsigned long ulDeltaTime)
 
 static float GLI_PC_xSinusPhaseScale = 1.0f; /* 0x004A0700 */
 
-void __cdecl GLI_PC_fn_vSetSinusEffectVertexColors(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals,
+void __cdecl GLI_DoSinusEffetOnRLI(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals,
                                                   long   lFirstVertex,
                                                   long   lNbVertices)
 {
@@ -216,7 +226,7 @@ void __cdecl GLI_PC_fn_vSetSinusEffectVertexColors(struct GLI_tdstInternalGlobal
     }
 }
 
-void __cdecl GLI_PC_fn_vOffsetPointBySinusEffect(float *p_xPoint)
+void __cdecl GLI_vSinusEffetOn3DVertex(float *p_xPoint)
 {
     float  fVar1;
     float  fNewX;
@@ -264,14 +274,6 @@ void __cdecl GLI_vSetSinEffetBase(MTH_tdxReal xBase)
 {
     GLI_fSinEffectBase = xBase;
 }
-extern long                a3_lSinEffectFreqSaved[3];
-extern MTH_tdxReal         a3_xSinEffectBaseSaved[3];
-extern MTH3D_tdstVector    stSinEffectAmpSaved;
-extern MTH3D_tdstVector    stSinEffectVectorSaved;
-extern MTH3D_tdstVector    stSinEffectVector;
-extern long                xSinusEffectDepthStartSaved;
-extern char                g_cSinusEffectStateSaved;
-extern char                g_cSinusEffectFlagSaved;
 
 /* 0x00423EB0 */
 void __cdecl GLI_vSaveSinusContext(void)

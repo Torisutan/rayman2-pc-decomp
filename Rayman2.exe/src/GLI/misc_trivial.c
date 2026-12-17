@@ -29,17 +29,6 @@ ISI_tdstColor *GLI_PC_g_p_stListOfRLI;   /* 0x004A72B0 */
 MTH_tdxReal GLI_PC_g_a3_xMirrorPlaneNormal[3];
 MTH_tdxReal GLI_PC_g_xMirrorPlaneDistance;
 
-long                a3_lSinEffectFreqSaved[3];      /* 0x00504090 */
-MTH3D_tdstVector    stSinEffectAmpSaved;            /* 0x00504030 */
-char                g_cSinusEffectStateSaved;       /* 0x00504020 */
-char                g_cSinusEffectFlagSaved;        /* 0x00504060 */
-
-MTH_tdxReal         a3_xSinEffectBaseSaved[3];      /* 0x00504050 */
-MTH3D_tdstVector    stSinEffectVector;              /* 0x00504010 */
-MTH3D_tdstVector    stSinEffectVectorSaved;         /* 0x005040C0 */
-long                xSinusEffectDepthStart;         /* 0x0050401C */
-long                xSinusEffectDepthStartSaved;    /* 0x0050404C */
-
 #include "GLI/GLI_BigGlobals.h"
 
 #pragma intrinsic(memcpy)

@@ -284,8 +284,4 @@ extern CPA_EXPORT void fn_vSetHitPointsMaxToInitValue(struct tdstEngineObject_ *
 
 extern CPA_EXPORT void fn_vSetCustomBitsToInitValue(struct tdstEngineObject_ *_p_stObject);
 
-/* 0x00419BA0 */
-struct HIE_tdstSuperObject_;
-unsigned int GAM_PC_fn_ulStdGameAlwaysActiveViaTwoHops(struct HIE_tdstSuperObject_ *p_stObjectChain);
-
 #endif

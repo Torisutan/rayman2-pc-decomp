@@ -422,4 +422,6 @@ void DNM_fn_vInitBaseMechanic (DNM_tdstDynamics *p_stDynamic);
 
 void DNM_fn_vChangeIdCard (DNM_tdstDynamics *_p_stDynamics,DNM_tdxHandleToMecIdentityCard _hNewIdCard);
 
+void DNM_fn_vDynamicsCopyClone ( DNM_tdstDynamics *_p_stDst, DNM_tdstDynamics *_p_stSrc );
+
 #endif

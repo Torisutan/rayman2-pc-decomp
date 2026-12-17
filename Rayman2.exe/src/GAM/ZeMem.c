@@ -71,8 +71,8 @@ void fn_vFreeLevelAllowedMemory(void)
 {
 unsigned char i;
 
-    GLI_PC_fn_vUnloadTexturesOfKey(2);
-    if (SNA_PC_fn_ucGetLoadType() == 0)
+    GLI_TEX_vKillMemoryChannel(2);
+    if (SNA_fn_ucGetLoadType() == 0)
     {
         for (i = E_ucFirstLevelMemoryBlock ; i <= E_ucLastLevelMemoryBlock ; i++)
         {
@@ -85,7 +85,7 @@ unsigned char i;
         fn_vDeleteAILevelMemory();
         SAI_fn_vDeleteLevelMemory();
     }
-    else if (SNA_PC_fn_ucGetLoadType() == 1)
+    else if (SNA_fn_ucGetLoadType() == 1)
     {
         SAI_fn_vFreeLevelMemory();
     }

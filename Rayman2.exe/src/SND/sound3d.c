@@ -45,11 +45,10 @@ typedef SndBool (__stdcall *t_SND_PerTypeBoolFn)(long);
 typedef SndBool (__stdcall *t_SND_PerTypeSetParamFn)(long, struct _SoundParam *);
 typedef SndReal (__stdcall *t_SND_PerTypeRealFn)(long);
 
-#include "SND/sndplay_pc.h"
 #include "SND/sndplay.h"
 #include "SND/sndspace.h"
 #include "SND/sndldbin.h"
-#include "FIL/FIL_pc.h"
+#include "FIL/Specif/PC_Ini.h"
 #include "SND/sndfile.h"
 #include "ERM/CpaError.h"
 #include "MMG/MMG_alloc.h"
@@ -273,8 +272,6 @@ typedef void (__stdcall *t_SND_fn_vAddVolumeLine)(void *pLine);
 
 static LISTE_MICRO micros_sound;   /* 0x004B7490 */
 
-SndBool __stdcall SND_fn_bTestSnd_Win32(void);
-
 #include "SND/sndseq.h"
 #include "SND/sndswtch.h"
 #include "SND/sndrndom.h"
@@ -431,11 +428,6 @@ void SND_CALL SND_fn_vDesInitErrorSnd(void)
 void __cdecl SND_fn_vDesInitTheme(void)
 {
 }
-
-#if defined(_DLL_COMPILATION_MODE)
-
-void __cdecl SND_pc_fn_vFreeDriverDlls(void);
-#endif
 
 #if defined(_DLL_COMPILATION_MODE)
 #endif
@@ -791,7 +783,7 @@ long __cdecl SND_pc_fn_lCallTypeSubTableSlot6(long objectid, long lTypeSwitch, l
 }
 
 /* 0x00451FE0 */
-SndVector __cdecl SND_pc_fn_stAddAxisCombinationToBase(SndVector stBase, SndVector stCoef,
+SndVector __cdecl fn_vComputeRelToAbsCoord(SndVector stBase, SndVector stCoef,
                                                    SndVector stAxisX, SndVector stAxisY, SndVector stAxisZ)
 {
     SndReal rX, rY, rZ;
@@ -869,7 +861,7 @@ void __cdecl fill_pre_filled_param(long key,long indice,long type,SoundParam* ps
                 stObjPos.x=(g_d_pstTypeObjectSoundInfos[type].pfnRetObjectSound.X)(indice);
                 stObjPos.y=(g_d_pstTypeObjectSoundInfos[type].pfnRetObjectSound.Y)(indice);
                 stObjPos.z=(g_d_pstTypeObjectSoundInfos[type].pfnRetObjectSound.Z)(indice);
-                stPos=SND_pc_fn_stAddAxisCombinationToBase(stObjPos,stPosCoef,stAxisX,stAxisY,stAxisZ);
+                stPos=fn_vComputeRelToAbsCoord(stObjPos,stPosCoef,stAxisX,stAxisY,stAxisZ);
 
                 stVitCoef.x=(g_d_pstTypeObjectSoundInfos[type].pc_stRetObjectSoundKey.VX)(key,indice);
                 stVitCoef.y=(g_d_pstTypeObjectSoundInfos[type].pc_stRetObjectSoundKey.VY)(key,indice);
@@ -877,7 +869,7 @@ void __cdecl fill_pre_filled_param(long key,long indice,long type,SoundParam* ps
                 stVit.x=(g_d_pstTypeObjectSoundInfos[type].pc_stRetObjectSoundKey.VX)(key,indice);
                 stVit.y=(g_d_pstTypeObjectSoundInfos[type].pc_stRetObjectSoundKey.VY)(key,indice);
                 stVit.z=(g_d_pstTypeObjectSoundInfos[type].pc_stRetObjectSoundKey.VZ)(key,indice);
-                stVit=SND_pc_fn_stAddAxisCombinationToBase(stVit,stVitCoef,stAxisX,stAxisY,stAxisZ);
+                stVit=fn_vComputeRelToAbsCoord(stVit,stVitCoef,stAxisX,stAxisY,stAxisZ);
 
                 pstPreFilledParam->Pos.x=stPos.x;
                 pstPreFilledParam->Pos.y=stPos.y;
@@ -1129,12 +1121,12 @@ void init_object_type(void)
     SND_fn_lAddObjectTypeSound(&g_astTypeObjectSoundInfosDefault);
 }
 
-void SND_pc_fn_vFreeObjectTypeTable(void)
+void desinit_object_type(void)
 {
     SND_RT_fn_vFreeSndEx(E_ucSndBlockMain, g_d_pstTypeObjectSoundInfos);
 }
 
-void SND_pc_fn_vFreeVolumeLines(void)
+void desinit_volume_lines(void)
 {
     ptdstVolumeLine pLine, pLineNext;
     int i;
@@ -1193,8 +1185,8 @@ void __cdecl SND_fn_vDesInitSound(void)
         SND_RT_fn_vEnterCriticalSectionThreadSnd();
         SND_RT_fn_vMouchardThreadsnd(SND_C_szSound3DSrcFile, 0x639);
         stop_son_all();
-        SND_pc_fn_vFreeObjectTypeTable();
-        SND_pc_fn_vFreeVolumeLines();
+        desinit_object_type();
+        desinit_volume_lines();
         SND_fn_vDesInitBankSnd();
         SND_fn_vDesInitSnd();
         SND_fn_vDesInitThreadSnd();

@@ -29,10 +29,6 @@ extern DNM_tdstMecObstacle *g_a_stObstacle;
 
 #define	MYH_C_PiMinusPiBy6		   MTH_M_xSub(MTH_C_Pi, MTH_C_PiBy6)
 
-MTH_tdstRotation * __cdecl MTH_p_stRotationComputeRotationWith2Vectors (MTH_tdstRotation *_p_stResult, MTH3D_tdstVector *_p_stSrcUnitVector, MTH3D_tdstVector *_p_stImaUnitVector);
-
-void __cdecl MTH_fn_vVectorPlaneProjection (MTH3D_tdstVector *_p_stResult, MTH3D_tdstVector *_p_stSource, MTH3D_tdstVector *_p_stPlaneNorm, MTH3D_tdstVector *_p_stProjDirection);
-
 #define CAM_C_MaxDNMNormals 5
 
 MTH_tdxReal CAM_fn_xComputeHorizontalAngle(

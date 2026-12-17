@@ -257,7 +257,7 @@ static __inline HIE_tdstSuperObject *fn_hGetSuperObjectInChannel(CHN_tdxHandleTo
 #include "IPT/IPT.h"
 
 #include "GLI/Init_Gli_helpers.h"
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_SaveSlot.h"
 
 char AI_PC_szResolutionNameBuf[60];
 
@@ -410,7 +410,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalAlpha( HIE_tdstSuperObject *p_SuperObjPers
 
 #include "GAM/GamSave.h"
 
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_SaveSlot.h"
 
 #include "GAM/GamOpt.h"
 
@@ -4694,7 +4694,7 @@ tdstNodeInterpret *__cdecl fn_p_stGetButtonName(
 
     M_EvalNextParameter(&stParam);
     M_Full_GetSetParam_String(p_stValue,
-                                 IPT_PC_fn_p_szGetNameOfEntryElement((struct IPT_tdstEntryElement_ *)M_GetSetParam_lValue(&stParam)));
+                                 IPT_fn_szGetStringOf((struct IPT_tdstEntryElement_ *)M_GetSetParam_lValue(&stParam)));
     return(p_stTree);
 }
 
@@ -4797,7 +4797,7 @@ tdstNodeInterpret *__cdecl fn_p_stGetNbAvailableResolution(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
     (void)p_SuperObjPerso;
-    p_stValue->uParam.lValue = pc_GLI_lGetNbResolutions();
+    p_stValue->uParam.lValue = GLI_fn_lGetNumberOfDisplayModes();
     p_stValue->eType = 6;
     return p_stTree;
 }
@@ -4807,11 +4807,12 @@ tdstNodeInterpret *__cdecl fn_p_stGetCurrentResolution(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
     (void)p_SuperObjPerso;
-    p_stValue->uParam.lValue = pc_GLI_lGetCurrentResolution();
+    p_stValue->uParam.lValue = GLI_fn_lGetCurrentDisplayMode();
     p_stValue->eType = 6;
     return p_stTree;
 }
-tdstNodeInterpret *__cdecl AI_PC_fn_p_stSaveVideoMode(
+
+tdstNodeInterpret *__cdecl fn_p_stSaveCurrentResolution(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
     (void)p_SuperObjPerso;
@@ -5070,7 +5071,7 @@ tdstNodeInterpret *__cdecl fn_p_stComputeXor(
 }
 
 /* 0x0047B340 */
-tdstNodeInterpret *__cdecl AI_PC_fn_p_stComputeNotU(
+tdstNodeInterpret *__cdecl fn_p_stComputeNot(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
     unsigned long         ulModule;
@@ -6520,7 +6521,7 @@ tdstNodeInterpret *__cdecl fn_p_stSaveGameFunction(
     return (p_stTree);
 }
 
-void __cdecl AI_PC_fn_vReinitAIInDynamicWorlds(void)
+void __cdecl fn_vReInitAllDynamicActors(void)
 {
     fn_vReinitActors(gp_stDynamicWorld);
     fn_vReinitActors(gp_stInactiveDynamicWorld);

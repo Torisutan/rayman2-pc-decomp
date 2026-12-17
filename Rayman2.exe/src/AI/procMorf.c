@@ -175,7 +175,7 @@
 
 #include "MTH/MTH_Real.h"
 
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_SaveSlot.h"
 #include "GLI/Memory.h"
 
 #include "GAM/STRUCTUR/Engmode.h"

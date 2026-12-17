@@ -1,4 +1,4 @@
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_WinMain.h"
 #include <pbt.h>
 #include "GAM/GAM_globals.h"
 #include "GAM/GAM_types.h"

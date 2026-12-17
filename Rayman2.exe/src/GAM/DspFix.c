@@ -64,6 +64,6 @@ void fn_vAskToDisplayVignette(char *szName)
     else
     {
         GAM_g_ucRefreshUi = 0;
-        GLI_PC_fn_vDisableProgressUiAndClearName(&GAM_PC_g_stUiSurface);
+        VIG_fn_vFreeVignette(&GAM_PC_g_stUiSurface);
     }
 }

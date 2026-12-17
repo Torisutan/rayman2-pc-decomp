@@ -85,7 +85,7 @@ typedef struct
     FIL_tdstPcBmpInfoHeader stInfoHeader;
 } FIL_tdstPcBmpHeader;
 #pragma pack(pop)
-#include "FIL/FIL_pc.h"
+#include "FIL/Specif/PC_Ini.h"
 
 void FIL_fn_vSaveBMPInFile(char *p_szFileName,unsigned char *p_ucSource,unsigned long ulWidth,unsigned long ulHeight,unsigned char ucNumberOfBytesInFile,unsigned char ucNumberOfBytesInSource)
 {
@@ -131,7 +131,7 @@ void FIL_fn_vSaveBMPInFile(char *p_szFileName,unsigned char *p_ucSource,unsigned
     }
 }
 
-void __cdecl GLI_PC_fn_vFreeIfNotNull(void **ppUser)
+void __cdecl FIL_fn_vFreeBMP(void **ppUser)
 {
     if (*ppUser != NULL) {
         TMP_fn_vFree(ppUser);

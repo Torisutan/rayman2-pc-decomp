@@ -31,6 +31,8 @@ void __cdecl GLI_fn_vDisplayMenuBackground(void *pvParam);
 /* 0x004A724C */
 extern struct GEO_tdstGeometricObject_ *GLI_PC_g_p_stMenuBackgroundGeometricObject;
 extern void                            *GLI_PC_g_hMenuBackgroundObject;
+/* 0x004A727C */
+extern struct tdstEngineObject_        *g_AlphabetCharacterPointer;
 
 /* 0x0042A980 */
 void
@@ -76,6 +78,10 @@ void
 
 extern CPA_EXPORT void GLI_xComputeLightForObject(GEO_tdstGeometricObject *p_stObj,
                                 GEO_tdstColor *Tab_stColor);
+
+/* 0x004A72AC */
+extern unsigned char g_GLI_bForceAAAColor;
+extern unsigned char g_GLI_ForcedAAAColor[3];
 
 /* 0x00429670 */
 void __cdecl GLI_vDraw2DSpriteWithPercent(

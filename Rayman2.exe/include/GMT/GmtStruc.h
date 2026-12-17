@@ -51,6 +51,8 @@ extern "C" {
 #define	GMT_M_vSetCollideMaterialIdentifier(_hCollideMat,_wIdentifier) \
 { (_hCollideMat)->xIdentifier=(_wIdentifier); }
 
+extern GMT_tdxHandleToGameMaterial (* GMT_p_fn_hVirtualCreate)(void);
+
 #ifdef  __cplusplus
 }
 #endif

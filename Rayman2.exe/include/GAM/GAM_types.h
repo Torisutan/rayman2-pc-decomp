@@ -209,13 +209,6 @@ tdxHandleToAlwaysActiveCharacterNode fn_hGetFirstAlwaysActiveCharNode(void);
 HIE_tdstSuperObject *fn_hGetCharacterInAlwaysActiveCharacterNode(tdxHandleToAlwaysActiveCharacterNode hCharNode);
 tdxHandleToAlwaysActiveCharacterNode fn_hGetNextAlwaysActiveCharNode(tdxHandleToAlwaysActiveCharacterNode hCharNode);
 
-static __inline ACP_tdxBool fn_bGetIfCharacterIsInAlwaysActiveCharacterList(
-    HIE_tdstSuperObject *hCharacter)
-{
-    return (ACP_tdxBool)fn_bStandardGameIsAlwaysActive(
-        M_GetMSHandle(hCharacter, StandardGame));
-}
-
 void                fn_vChangeEngineMode(GAM_tdeEngineMode ucMode);
 GAM_tdeEngineMode   GAM_fn_ucGetEngineMode(void);
 
@@ -237,9 +230,10 @@ unsigned char       fn_bLevelSaveGameAll(void);              /* 0x004103a0 */
 unsigned char       fn_bLoadPlayerSaveGameAfterLoadLevel(void);            /* 0x00410410 */
 
 /* 0x0044f4e0 */
-unsigned char       SNA_PC_fn_ucGetLoadType(void);
-void __cdecl        GAM_PC_fn_vCloseExternalCtrlFile(void);                   /* 0x0044F510 */
-void                GAM_PC_fn_vOpenDsbAndReadStateDword(unsigned long ulArg); /* 0x0044F870 */
+unsigned char       SNA_fn_ucGetLoadType(void);
+void __cdecl        SNA_fn_vCloseDscFile(void);                   /* 0x0044F510 */
+void                SNA_fn_vOpenDscFileForReading(unsigned long ulArg); /* 0x0044F870 */
+void __cdecl        SNA_fn_vReadSectionFromDscFile(unsigned short nCount);
 void                fnIncDeltaTime(void);
 void                GAM_PC_fn_vInitEngineModules(void);  /* 0x00403690 */
 void __cdecl        GAM_PC_fn_vCreateEngineGameMaterial(void);  /* 0x0041B4E0 */

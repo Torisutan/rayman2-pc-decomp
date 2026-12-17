@@ -24,7 +24,7 @@
 #include "GMT/GMT_types.h"
 #include "TMP/Tmp_Ext.h"
 
-void __cdecl DNM_fn_vDynamicsCopyClone ( DNM_tdstDynamics *_p_stDst, DNM_tdstDynamics *_p_stSrc );
+#include "MEC/dnmdynam.h"
 
 /* 0x00412BD0 */
 unsigned long __cdecl fn_ulDynamSizeOf(void)

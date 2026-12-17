@@ -47,6 +47,7 @@ void __cdecl fn_vSectInfoCopyClone(struct tdstEngineObject_ *_p_stObjectDest, st
 #define C_xCorrectionVector MTH_C_Inv5
 
 #include "GAM/Actions/StdGame.h"
+#include "GAM/AlwAct.h"
 #include "SCT/SectExt.h"
 
 #include "GAM/PlayAnim.h"
@@ -122,9 +123,9 @@ void __cdecl fn_vSectInfoInit(struct tdstEngineObject_ *p_stObject, enum tdeObje
 		M_GameFatalError(E_uwGameMiniStructNull);
 
 	/* 0x00412473 */
-	if ((fn_bIsInFix(p_stObject) == 0 && SNA_PC_fn_ucGetLoadType() == 2) ||
-	    (fn_bIsInFix(p_stObject) != 0 && SNA_PC_fn_ucGetLoadType() == 4) ||
-	    (SNA_PC_fn_ucGetLoadType() == 1 || SNA_PC_fn_ucGetLoadType() == 0))
+	if ((fn_bIsInFix(p_stObject) == 0 && SNA_fn_ucGetLoadType() == 2) ||
+	    (fn_bIsInFix(p_stObject) != 0 && SNA_fn_ucGetLoadType() == 4) ||
+	    (SNA_fn_ucGetLoadType() == 1 || SNA_fn_ucGetLoadType() == 0))
 	{
 
 		switch(eObjectInit)
@@ -199,10 +200,10 @@ void __cdecl fn_vSectInfoInitForSingleCharacter(HIE_tdstSuperObject *hCharacter,
 
     /* 0x00412670 */
     if ((fn_bIsInFix((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(hCharacter)) != 0
-            || SNA_PC_fn_ucGetLoadType() != 2)
+            || SNA_fn_ucGetLoadType() != 2)
         && (fn_bIsInFix((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(hCharacter)) == 0
-            || SNA_PC_fn_ucGetLoadType() != 4)
-        && (SNA_PC_fn_ucGetLoadType() != 1 && SNA_PC_fn_ucGetLoadType() != 0))
+            || SNA_fn_ucGetLoadType() != 4)
+        && (SNA_fn_ucGetLoadType() != 1 && SNA_fn_ucGetLoadType() != 0))
         return;
 
     hSectInfo = M_GetMSHandle(hCharacter,SectInfo);
@@ -335,7 +336,7 @@ void GAM_fn_vSectInfoTestChangeSectorForCharacter(HIE_tdstSuperObject *_hCharact
 		p_stSectInfo->hCurrentSector = hSector;
 
 		if( !fn_ucIsAnAlwaysObject((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(_hCharacter)) &&
-		    !(unsigned char)GAM_PC_fn_ulStdGameAlwaysActiveViaTwoHops(_hCharacter) )
+		    !fn_bGetIfCharacterIsInAlwaysActiveCharacterList(_hCharacter) )
 		{
 			bOnInactivedSector = (ACP_tdxBool) (p_stSectInfo->hCurrentSector != g_hSOCurrentMainSector);
 			if( bOnInactivedSector )

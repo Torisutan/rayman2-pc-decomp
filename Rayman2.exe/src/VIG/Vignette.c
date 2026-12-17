@@ -1,6 +1,6 @@
 #include "GLI/ui_state.h"
 #include "GLI/GLI_globals.h"
-#include "GAM/GAM_PC_DrawLock.h"
+#include "GAM/Specif/PC_DrawLock.h"
 #include "TMP/Tmp_Ext.h"
 #include "ERM/CpaError.h"
 #include "FIL/File.h"
@@ -35,7 +35,7 @@ unsigned char g_ucVIGModuleId = C_ucModuleNotInitialized;
 
 #include "GLI/CdFileLoader.h"
 
-void __cdecl GLI_PC_fn_vResetAndLoadProgressUiImage(struct GLI_PC_stProgressUi *p_stUiObject, char *p_szName, int iFmt);
+void __cdecl VIG_fn_vLoadVignetteInStructure(struct GLI_PC_stProgressUi *p_stUiObject, char *p_szName, int iFmt);
 
 void __cdecl VIG_fn_vFirstInit(void)
 {
@@ -69,7 +69,7 @@ void __cdecl VIG_fn_vInitVignette(void)
     GAM_PC_M_bReleaseDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
 }
 
-void __cdecl GLI_PC_fn_vOpenFileWithCdFallback(char *path)
+void __cdecl VIG_fn_vOpenBigFileVignette(char *path)
 {
     char  szSaved[256];
     void *pHandle;
@@ -117,17 +117,17 @@ void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short p_uArg1, unsigned short 
 void __cdecl GLI_PC_fn_vShowProgressUiIfOverlay(void)
 {
     if (GLI_PC_g_p_vOverlayBuffer != (void *)0) {
-        GLI_PC_fn_vShowProgressUiImage(&VIG_g_stActualVignette);
+        VIG_fn_vDisplayVignette(&VIG_g_stActualVignette);
     }
 }
 
 /* 0x0045ee10 */
-void __cdecl GLI_PC_fn_vShowProgressUiImage(struct GLI_PC_stProgressUi *p_stUiObject)
+void __cdecl VIG_fn_vDisplayVignette(struct GLI_PC_stProgressUi *p_stUiObject)
 {
     GLD_tdstViewportAttributes stViewAttrib;
 
     if (_stricmp(p_stUiObject->szName, VIG_g_stActualVignette.szName) != 0) {
-        GLI_PC_fn_vResetAndLoadProgressUiImage(p_stUiObject, p_stUiObject->szName, p_stUiObject->lFormatKind);
+        VIG_fn_vLoadVignetteInStructure(p_stUiObject, p_stUiObject->szName, p_stUiObject->lFormatKind);
     }
     GAM_PC_M_ulWaitDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
     GLD_bGetViewportAttributes(GLI_PC_g_uwOverlayDevice, GLI_PC_g_uwOverlayViewport, &stViewAttrib);
@@ -148,7 +148,7 @@ void __cdecl VIG_fn_vDisplayBarToVignette(GLI_PC_tdstProgressUi *p_stUi)
     unsigned long ulLastPos;
 
     if (_stricmp(p_stUi->szName, VIG_g_stActualVignette.szName) != 0) {
-        GLI_PC_fn_vResetAndLoadProgressUiImage(p_stUi, p_stUi->szName, p_stUi->lFormatKind);
+        VIG_fn_vLoadVignetteInStructure(p_stUi, p_stUi->szName, p_stUi->lFormatKind);
     }
     if (p_stUi->ucProgressBarEnabled == 0) {
         return;
@@ -173,7 +173,7 @@ void __cdecl GLI_RefreshUiSurfaceUnsynchronized(GLI_PC_tdstProgressUi *p_stUi)
     GLD_tdstViewportAttributes stViewAttr;
 
     if (_stricmp(p_stUi->szName, VIG_g_stActualVignette.szName) != 0) {
-        GLI_PC_fn_vResetAndLoadProgressUiImage(p_stUi, p_stUi->szName, p_stUi->lFormatKind);
+        VIG_fn_vLoadVignetteInStructure(p_stUi, p_stUi->szName, p_stUi->lFormatKind);
     }
     GLD_bGetViewportAttributes(GLI_PC_g_uwOverlayDevice, GLI_PC_g_uwOverlayViewport, &stViewAttr);
     GLI_PC_fn_vWrite16bBitmapToBackBuffer(p_stUi->p_vBuffer, p_stUi->lBufferDimC, p_stUi->lBufferDim8,
@@ -409,7 +409,7 @@ void __cdecl VIG_fn_vLoadBMPVignette(struct GLI_PC_stProgressUi *p_stUiObject, c
         p_szDot = strrchr(szFile, '.');
         strcpy(p_szDot, ".gf");
     }
-    FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(GLI_PC_g_hCdFallbackFile, FIL_PC_fn_szGetDirectoryOfVignettes(), p_szOut, &stGF);
+    FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(GLI_PC_g_hCdFallbackFile, fn_szGetVignettesDataPath(), p_szOut, &stGF);
     if (stGF.p_ucBitMap != NULL)
         GLI_PC_g_p_ucLoadingScreenBitmap = stGF.p_ucBitMap;
     p_stUiObject->p_vBuffer = VIG_g_stActualVignette.p_vBuffer;
@@ -441,7 +441,7 @@ void __cdecl VIG_fn_vLoadBMPVignette(struct GLI_PC_stProgressUi *p_stUiObject, c
     }
     GLD_vCopyPixelFormat(&VIG_g_stActualVignette.stPixelFormat, &stDevFmt);
     *p_stUiObject = VIG_g_stActualVignette;
-    GLI_PC_fn_vFreeIfNotNull((void **)&GLI_PC_g_p_ucLoadingScreenBitmap);
+    FIL_fn_vFreeBMP((void **)&GLI_PC_g_p_ucLoadingScreenBitmap);
 }
 
 /* 0x0045fb90 */
@@ -476,9 +476,9 @@ char * __cdecl GLI_PC_fn_szStristr(char *szHaystack, char *szNeedle)
     return (*p_szNeedle == '\0') ? p_szMatch : NULL;
 }
 
-void __cdecl GLI_PC_fn_vResetAndLoadProgressUiImage(struct GLI_PC_stProgressUi *p_stUiObject, char *p_szName, int iFmt)
+void __cdecl VIG_fn_vLoadVignetteInStructure(struct GLI_PC_stProgressUi *p_stUiObject, char *p_szName, int iFmt)
 {
-    GLI_PC_fn_vDisableProgressUiAndClearName(p_stUiObject);
+    VIG_fn_vFreeVignette(p_stUiObject);
     VIG_fn_vLoadBMPVignette(p_stUiObject, p_szName, iFmt);
 }
 
@@ -486,13 +486,13 @@ void __cdecl GLI_PC_fn_vSetProgressUiNameAndFormat(struct GLI_PC_stProgressUi *p
 {
     if (_stricmp(p_stUiObject->szName, p_szName) != 0)
     {
-        GLI_PC_fn_vDisableProgressUiAndClearName(p_stUiObject);
+        VIG_fn_vFreeVignette(p_stUiObject);
         strcpy(p_stUiObject->szName, p_szName);
         p_stUiObject->lFormatKind = lMode;
     }
 }
 
-void __cdecl GLI_PC_fn_vDisableProgressUiAndClearName(struct GLI_PC_stProgressUi *p_stUiObject)
+void __cdecl VIG_fn_vFreeVignette(struct GLI_PC_stProgressUi *p_stUiObject)
 {
     p_stUiObject->ucProgressBarEnabled = 0;
     VIG_g_stActualVignette.szName[0] = 0;

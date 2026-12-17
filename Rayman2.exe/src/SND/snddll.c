@@ -73,7 +73,6 @@ t_SND_PerTypeRealFn     g_pfn_SND_GetPosMidi;
 t_SND_PerTypeRealFn     g_pfn_SND_GetPosCD;
 #endif
 
-#include "SND/sndplay_pc.h"
 #include "SND/sndplay.h"
 #include "SND/sndspace.h"
 #include "SND/sndldbin.h"
@@ -83,7 +82,7 @@ t_SND_PerTypeRealFn     g_pfn_SND_GetPosCD;
 
 #include "SND/sndrnd.h"
 
-#include "FIL/FIL_pc.h"
+#include "FIL/Specif/PC_Ini.h"
 #include "SND/sndfile.h"
 #include "ERM/CpaError.h"
 #include "MMG/MMG_alloc.h"

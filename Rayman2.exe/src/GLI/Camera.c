@@ -410,7 +410,7 @@ unsigned short __cdecl GLI_vAdjustCameraToMirror(struct GEO_tdstGeometricObject_
     POS_fn_vMulMatrixMatrix((POS_tdstCompletePosition *)aulMat,
                             p_stMatB,
                             p_stMatA);
-    GLI_PC_vTransformPointsByObject(4, afPtCam, afPtXf, aulMat);
+    GLI_xSerialLinearOp(4, afPtCam, afPtXf, aulMat);
 
     fZMin = p_stCam->xFar;
     ucSinus = g_cSinusEffectState;
@@ -421,7 +421,7 @@ unsigned short __cdecl GLI_vAdjustCameraToMirror(struct GEO_tdstGeometricObject_
         if ((((ucSinus == 1) && ((ulFlags & GLI_C_lHasNotSinusEffect) == 0)) ||
              ((ucSinus == 2) && ((ulFlags & GLI_C_lHasNotSinusEffect) != 0))) ||
             (ucSinus == 3)) {
-            GLI_PC_fn_vOffsetPointBySinusEffect(pfVar8 - 2);
+            GLI_vSinusEffetOn3DVertex(pfVar8 - 2);
             ucSinus = g_cSinusEffectState;
         }
         if (*pfVar8 <= fZMin) {

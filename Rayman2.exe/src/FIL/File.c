@@ -81,7 +81,7 @@ typedef struct
 #pragma pack(pop)
 
 char FIL_g_aaszPathRegistry[FIL_PATH_BUFFER_COUNT][FIL_PATH_BUFFER_SIZE];
-#include "FIL/FIL_pc.h"
+#include "FIL/Specif/PC_Ini.h"
 
 /* 0x00492650 */
 void __cdecl FIL_PC_fn_vSetSoundDir(char *szDirectory)
@@ -102,7 +102,7 @@ void __cdecl FIL_PC_fn_vSetDataDir(char *szDirectory)
 }
 
 /* 0x004926c0 */
-char *__cdecl FIL_PC_fn_szGetDataDir(void)
+char *__cdecl fn_szGetGameDataPath(void)
 {
     return FIL_PATH_BUFFER(0);
 }
@@ -126,7 +126,8 @@ void  __cdecl FIL_PC_fn_vSetDirectoryOfSound(char *szDirectory) { strcpy(FIL_PAT
 
 /* 0x004927e0 */
 void  __cdecl FIL_PC_fn_vSetDirectoryOfVignettes(char *szDirectory) { strcpy(FIL_PATH_BUFFER(8), szDirectory); }
-char *__cdecl FIL_PC_fn_szGetDirectoryOfVignettes(void)          { return FIL_PATH_BUFFER(8); }
+
+char *__cdecl fn_szGetVignettesDataPath(void)          { return FIL_PATH_BUFFER(8); }
 
 /* 0x00492820 */
 void  __cdecl FIL_PC_fn_vSetDirectoryOfOptions(char *szDirectory) { strcpy(FIL_PATH_BUFFER(9), szDirectory); }

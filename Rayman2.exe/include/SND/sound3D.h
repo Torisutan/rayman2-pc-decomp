@@ -29,8 +29,8 @@ extern CPA_EXPORT void SND_fn_vSetDopplerFactorSound(SndReal factor);
 extern CPA_EXPORT void SND_fn_vPauseSound(void);
 extern CPA_EXPORT void SND_fn_vResumeSound(void);
 
-void SND_pc_fn_vFreeObjectTypeTable(void);                       /* 0x00452950 */
-void SND_pc_fn_vFreeVolumeLines(void);                           /* 0x00452960 */
+void desinit_object_type(void);                       /* 0x00452950 */
+void desinit_volume_lines(void);                           /* 0x00452960 */
 void __cdecl SND_pc_fn_vCopyTypeSubTableDefault(long lTypeId);   /* 0x004534A0 */
 long __cdecl SND_pc_fn_lGetTwicePlus25(void);                    /* 0x00451440 */
 
@@ -60,5 +60,10 @@ extern CPA_EXPORT SND_tdstBlockEvent* SND_fn_pstGetLastEventForObjectTypeSound(l
 #define SND_C_EVT_FAILED -2
 
 #define SND_C_NO_DOPPLER (M_IntToRealSnd(0))
+
+int __cdecl SND_pc_fn_iSetSequenceNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume);
+int __cdecl SND_pc_fn_iSetSplitNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume);
+int __cdecl SND_pc_fn_iSetSwitchNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume);
+int __cdecl SND_pc_fn_iSetThemeNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume);
 
 #endif

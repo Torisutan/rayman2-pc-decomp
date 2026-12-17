@@ -71,11 +71,6 @@ extern CPA_EXPORT void fn_vSetEngineInPaused(void);
 extern CPA_EXPORT void fn_vResetEngineFromPaused(void);
 extern CPA_EXPORT unsigned char fn_bIsEngineInPause(void);
 
-/* 0x00405170 */
-void GAM_PC_fn_vDeleteEngineFixViewport(void);
-/* 0x00405850 */
-void __cdecl GAM_PC_fn_vLoadGliDll(void);
-
 extern void *GAM_PC_g_pvGliLoadResume;   /* 0x00511414 */
 extern void *GAM_PC_g_pvGliLoadExit;     /* 0x00511334 */
 extern long GAM_PC_g_lSoundOnHD;         /* 0x004A6ADC */

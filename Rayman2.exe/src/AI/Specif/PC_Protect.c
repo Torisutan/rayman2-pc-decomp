@@ -166,9 +166,6 @@ L_pc_ret2:
     }
 }
 
-unsigned long __cdecl MMG_PC_fn_ulCountExporters(MMG_PC_tdstImport *p_stImport);
-unsigned long __cdecl MMG_PC_fn_ulGetExeIatDelta(MMG_PC_tdstImport *p_stImport);
-
 #define M_ulApi(i)  (MMG_PC_g_a_stImport[i].ulPtrXorKey ^ MMG_PC_g_a_stImport[i].ulKey)
 
 void __cdecl MMG_PC_fn_vFillTamperApiTable(unsigned long *_p_ulTable)

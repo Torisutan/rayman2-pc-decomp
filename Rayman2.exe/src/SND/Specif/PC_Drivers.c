@@ -40,7 +40,6 @@ typedef SndBool (__stdcall *t_SND_PerTypeBoolFn)(long);
 typedef SndBool (__stdcall *t_SND_PerTypeSetParamFn)(long, struct _SoundParam *);
 typedef SndReal (__stdcall *t_SND_PerTypeRealFn)(long);
 
-#include "SND/sndplay_pc.h"
 #include "SND/sndplay.h"
 #include "SND/sndspace.h"
 #include "SND/sndldbin.h"
@@ -242,7 +241,7 @@ typedef void (__stdcall *t_SND_fn_vAddVolumeLine)(void *pLine);
 #define SND_M_g_pfnAddVolumeLine  (g_pfn_SND_AddVolumeLine)
 #endif
 
-#include "FIL/FIL_pc.h"
+#include "FIL/Specif/PC_Ini.h"
 #include "SND/sndfile.h"
 #include "ERM/CpaError.h"
 #include "MMG/MMG_alloc.h"
@@ -285,8 +284,6 @@ static char SND_pc_szCpaIniPath[0x100];   /* 0x004B94B8 */
     else (slot) = (type)(fallback)
 
 #endif
-
-SndBool __stdcall SND_fn_bTestSnd_Win32(void);
 
 #pragma intrinsic(strcmp)
 

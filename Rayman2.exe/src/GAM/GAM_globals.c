@@ -3,7 +3,7 @@
 #include "GAM/GameEng.h"
 #include "GAM/GAM_globals.h"
 #include "GAM/ObjType.h"
-#include "GAM/GAM_PC_session.h"
+#include "GAM/Specif/PC_Session.h"
 
 unsigned char SNA_PC_g_ucMemorySnapshot;    /* 0x005116EC */
 

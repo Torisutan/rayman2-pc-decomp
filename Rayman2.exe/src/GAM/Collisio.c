@@ -61,8 +61,6 @@ void *PO_fn_hGetCollideSet(struct PO_tdstPhysicalObject_ *_hPhysicalObject)
     return(_hPhysicalObject->_hCollideSet);
 }
 
-ACP_tdxHandleOfObject PCS_fn_hGetGeoObjOfPhysicalCollSet(unsigned char ucZoneType,PCS_tdxHandleToPhysicalCollSet _hPhyCollSet);
-
 /* 0x00494270 */
 ACP_tdxBool fn_bIsGeometricObjectValidForCollision(ACP_tdxHandleOfObject _hGeoObj)
 {

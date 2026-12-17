@@ -3,11 +3,11 @@
 #include "GAM/GameEng.h"
 #include "GAM/GAM_types.h"
 
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_WinMain.h"
 #include "COL/COL_types.h"
 #include "AI/AI_globals.h"
 #include "GAM/GAM_globals.h"
-#include "GAM/GAM_PC_session.h"
+#include "GAM/Specif/PC_Session.h"
 #include "MMG/MMG_globals.h"
 #include "AI/AI_types.h"
 #include "GAM/PlayAnim.h"
@@ -26,7 +26,7 @@
 struct GEO_tdstGeometricObject_ *GLI_PC_g_p_stMenuBackgroundGeometricObject;   /* 0x004A724C */
 void                            *GLI_PC_g_hMenuBackgroundObject;               /* 0x004A7250 */
 /* 0x004A727C */
-void *g_AlphabetCharacterPointer;
+struct tdstEngineObject_ *g_AlphabetCharacterPointer;
 
 #include "GAM/Actions/SectInfo.h"
 

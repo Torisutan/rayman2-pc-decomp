@@ -344,14 +344,14 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/GLI/pc_fog.c",
+   "src": "src/GLI/Specif/PC_Fog.c",
    "flags": [
     "G6"
    ],
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/GLI/pc_magic_mirror.c",
+   "src": "src/GLI/Specif/PC_MenuBackground.c",
    "flags": [
     "G6"
    ],
@@ -433,7 +433,7 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/GLI/pc_vertex_colours.c",
+   "src": "src/GLI/Specif/PC_VertexColours.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },
@@ -666,7 +666,7 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/GAM/pc_external_ctrl.c",
+   "src": "src/MMG/Specif/PC_DscFile.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },
@@ -737,7 +737,7 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/SND/pc_drivers.c",
+   "src": "src/SND/Specif/PC_Drivers.c",
    "flags": [
     "MD"
    ],
@@ -786,7 +786,7 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/SND/pc_cputest.c",
+   "src": "src/SND/Specif/PC_CpuTest.c",
    "flags": [
     "MD"
    ],
@@ -843,7 +843,7 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/MMG/pc_protect.c",
+   "src": "src/AI/Specif/PC_Protect.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },

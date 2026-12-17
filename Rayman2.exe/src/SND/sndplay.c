@@ -7,7 +7,17 @@
 
 #include "SND/snderr.h"
 
-#include "SND/sndplay_pc.h"
+typedef struct {
+        long            voice_sxd;
+        tduRefRes       res;
+        SndBool_field_decl(bFree);
+        SndBool_field_decl(bAssociation_running);
+		SndBool_field_decl(bTransition);
+        SndBool			bValid;
+        SndBool*        pbValid;
+		long			lPauseInstance;
+} voice_description;
+
 #include "SND/sndreal.h"
 #include "SND/sndmem.h"
 #include "SND/sndspace.h"
@@ -16,38 +26,14 @@
 #include "SND/sndldbin.h"
 struct _SoundParam;
 long __cdecl pre_associe_snd(void);
-void SND_CALL SND_fn_vReleaseDriverCD(void);
-void SND_CALL SND_fn_vRestoreDriverCD(void);
-int __stdcall SND_fn_iInitCD(void *pInitStruct);
-int __stdcall SND_fn_iInitRecord(void *pInitStruct);
+#include "SND/SND.h"
 #include "SND/sndseq.h"
 #include "SND/sndswtch.h"
 #include "SND/sndrndom.h"
 #include "SND/sndtheme.h"
-void __stdcall SND_fn_vDesInitCD(void);
-void __stdcall SND_fn_vDesInitRecord(void);
-void __stdcall SND_fn_vSynchroCD(void);
-SndBool __stdcall SND_fn_bLoadResBinaryCd(tdstBlockResourceDisk *disk,tdstBlockResourceMem *mem,char *pDataBloc);
-SndBool __cdecl SND_pc_fn_bLoadResRatioStride36(tdstBlockResourceDisk *_pBRDisk,tdstBlockResourceMem *_pBRMem,char *pDataBloc);
-SndBool __stdcall SND_fn_bSetResourceStaticVolumeSxd(long a, long b);
-SndBool __stdcall SND_fn_bSetResourceStaticVolumeMidi(long a, long b);
-SndBool __stdcall SND_fn_bSetResourceStaticVolumeCD(long a, long b);
-int __stdcall SND_pc_fn_iSetNodeByteStd(tdstBlockResourceMem *pRes, unsigned char ucVolume);
-int __cdecl SND_pc_fn_iSetSequenceNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume);
-int __cdecl SND_pc_fn_iSetSplitNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume);
-int __cdecl SND_pc_fn_iSetSwitchNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume);
-int __cdecl SND_pc_fn_iSetThemeNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume);
-void __stdcall SND_fn_vPauseCD(long voice_sxd);
-void __stdcall SND_fn_vResumeCD(long voice_sxd);
-int  __stdcall SND_fn_bSetParamCD  (long voice_sxd, struct _SoundParam *par);
-void __stdcall SND_fn_vStopCD(long voice_sxd);
-long __stdcall SND_fn_rGetPosCD    (long voice_sxd);
-int  __stdcall SND_fn_bTestIsPlayingCD(long voice_sxd);
-void __stdcall SND_pc_fn_vNopStd4(long a);
+SndBool __cdecl SND_fn_bLoadResBinarySplit(tdstBlockResourceDisk *_pBRDisk,tdstBlockResourceMem *_pBRMem,char *pDataBloc);
 
 tduRefRes SND_RES_FANTOME = {0};
-
-long __stdcall SND_pc_fn_lPlayCD(tduRefRes res,struct _SoundParam *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback);
 
 typedef struct SND_tdstIndexedInstance_ *pSND_tdstIndexedInstance;
 
@@ -418,7 +404,7 @@ SndBool __cdecl SND_fn_bLoadResBinarySnd(tdstBlockResourceDisk* disk,tdstBlockRe
 	        return(SND_fn_bLoadResBinarySwitch(disk,mem,pDataBloc));
 	        break;
 	case TYPE_SPLIT:
-	        return(SND_pc_fn_bLoadResRatioStride36(disk,mem,pDataBloc));
+	        return(SND_fn_bLoadResBinarySplit(disk,mem,pDataBloc));
 	        break;
 	case TYPE_THEME:
 	        return(SND_fn_bLoadResBinaryTheme(disk,mem,pDataBloc));
@@ -470,7 +456,7 @@ void __cdecl SND_fn_vUnLoadResSnd(tdstBlockResourceMem *mem)
     mem->eType = 0;
 }
 
-void __cdecl SND_pc_fn_vComputeResRatios(tdstRangeSplitMem *pRange)
+void __cdecl SND_fn_vInitRangeSplit(tdstRangeSplitMem *pRange)
 {
     SndReal rDiff;
 
@@ -568,7 +554,7 @@ void __cdecl SND_pc_fn_vCopyResHdrTwo(tdstBlockResourceDisk* disk,tdstBlockResou
         mem->uRes.stSplit.bStayActive = disk->uRes.stSplit.bStayActive;
 }
 
-SndBool __cdecl SND_pc_fn_bLoadResRatioStride36(tdstBlockResourceDisk *_pBRDisk,tdstBlockResourceMem *_pBRMem,char *pDataBloc)
+SndBool __cdecl SND_fn_bLoadResBinarySplit(tdstBlockResourceDisk *_pBRDisk,tdstBlockResourceMem *_pBRMem,char *pDataBloc)
 {
         tdstRangeSplitMem *pRangeArray,*pRangeElement;
 
@@ -582,7 +568,7 @@ SndBool __cdecl SND_pc_fn_bLoadResRatioStride36(tdstBlockResourceDisk *_pBRDisk,
         SNDLST2_M_StaticForEachElementOf( &_pBRMem->uRes.stSplit.stRangeList, pRangeElement, iPos)
         {
             pRangeElement->uRes.pstPtr=SND_fn_pGetBinRes(pRangeElement->uRes.Id);
-            SND_pc_fn_vComputeResRatios(pRangeElement);
+            SND_fn_vInitRangeSplit(pRangeElement);
         }
 
         SND_pc_fn_vCopyResHdrTwo(_pBRDisk,_pBRMem,NULL);

@@ -8,10 +8,12 @@ struct ISI_tdstColor_;
 void          __cdecl GLI_PC_fn_vBeginScene(unsigned short hDevice); /* 0x420b00 */
 void          __cdecl GLI_PC_fn_vEndScene(unsigned short hDevice);   /* 0x420b10 */
 /* 0x00422020 */
-void          __cdecl GLI_PC_fn_vLoadColorsRLID(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals,
+void          __cdecl GLI_vCopyRLI2ComputeBufferISI(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals,
                                                 struct ISI_tdstColor_ *d_stColor, long lIndex, long lCount); /* 0x00428DA0 */
 
 void          __cdecl GLI_PC_fn_vSetTexArchiveFileName(const char *name);          /* 0x004a05c0 */
+void          __cdecl GLI_PC_fn_vLoadTexGlobalsTail(void);     /* 0x00423640 */
+void          __cdecl GLI_PC_fn_vLoadTexGlobalsFull(void);     /* 0x004237f0 */
 
 /* 0x005040B0 */
 extern MTH_tdxReal GLI_PC_g_a3_xMirrorPlaneNormal[3];
@@ -41,6 +43,6 @@ void __cdecl GLI_PC_fn_vWrite16bBitmapToBackBuffer(void *p_vBuffer, long lPitch,
 /* 0x00424EF0 */
 void __cdecl GLI_PC_fn_vParseTexturesMemIni(char *szValue);
 extern long GLI_PC_g_lTexturesMemMode;
-long __cdecl GLI_PC_fn_lGetTexturesMemMode(void);
+long __cdecl GLI_lGetTextureMode(void);
 /* 0x00424FE0 */
-void __cdecl GLI_PC_fn_vSetCurrentTextureMemoryChannel(unsigned char ucChannel);
+void __cdecl GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucChannel);

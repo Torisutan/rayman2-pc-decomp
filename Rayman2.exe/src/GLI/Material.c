@@ -47,7 +47,7 @@ float         g_BaseTimeForParticleAnimation;       /* 0x503d60 */
 #include "PO/POStruc.h"
 #include "GLI/VisuS_st.h"
 
-extern tdstEngineObject *g_AlphabetCharacterPointer;
+#include "GLI/Object.h"
 
 void __cdecl GLI_xCreateMaterial( ACP_tdxHandleOfMaterial *hMaterial )
 {
@@ -283,7 +283,8 @@ void __cdecl GLI_vRefreshAllCyclingTextures(MTH_tdxReal fCoef)
     GLI_M_gs_fCoefMulAnimatedTex  = GLI_M_gs_fCoefMulAnimatedTex + fCoef;
     gs_lActualRefreshNumberForScolledTextures = gs_lActualRefreshNumberForScolledTextures + 1;
 }
-void __cdecl GLI_PC_vRefreshOneCyclingTexture( ACP_tdxHandleOfMaterial hMaterial )
+
+void __cdecl GLI_xRefreshAnimatedTexture( ACP_tdxHandleOfMaterial hMaterial )
 {
     struct GLI_tdstMaterial_ *p_stMat = hMaterial;
     struct GLI_tdstTexture_  *p_stTexture;

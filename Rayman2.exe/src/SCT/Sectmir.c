@@ -2,7 +2,6 @@
 #include "HIE/HIE_types.h"
 
 extern void  __cdecl SECT_fn_vSendFogToViewport(void *_p_stVpt, HIE_tdstSuperObject *_hSprObjSector);
-extern void  __cdecl GLI_vSetTextureDontAcceptFog(void);
 #include "GLI/misc_trivial.h"
 #include "GLI/watrplan.h"
 #include "GLI/GLD.h"
@@ -74,7 +73,7 @@ void __cdecl SCT_fn_vGetSymMatrixOfCameraInMirror(POS_tdstCompletePosition *_p_s
 }
 
 /* 0x0044B610 */
-void __cdecl SCT_PC_fn_vCollectMirrorsOfSectors(void *_hVpt, HIE_tdstSuperObject *_hSprObjSector,
+void __cdecl SCT_fn_vFindAllMirrorsInVisibleSector(void *_hVpt, HIE_tdstSuperObject *_hSprObjSector,
                                                 HIE_tdstSuperObject **_p_hHandleOfMirror,
                                                 void **_p_hHandleOfGeometricMirror,
                                                 HIE_tdstSuperObject **_p_hSectorList,
@@ -161,7 +160,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector *p_stAbsolu
 
     fZFar = fn_xGetSectorZFar(hSprObjSector);
     GEO_fn_vComputeCameraParametersForCulling(p_stVpt, fZFar);
-    SCT_PC_fn_vCollectMirrorsOfSectors(p_stVpt, hSprObjSector, (void *)apvMirrorSO,
+    SCT_fn_vFindAllMirrorsInVisibleSector(p_stVpt, hSprObjSector, (void *)apvMirrorSO,
                                        (void *)apvGeomMirror, (void *)apvSectorElem, &shCount);
 
     if (GLI_cGlobalFogIsOn != 0) {

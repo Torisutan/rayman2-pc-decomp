@@ -9,7 +9,7 @@
 #include <sys/stat.h>
 #include <stdint.h>
 
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_SaveSlot.h"
 #include "GAM/GAM_globals.h"
 #include "GAM/GamOpt.h"
 #include "SAI/SAI_Codec.h"
@@ -29,12 +29,7 @@ GAM_tdstSaveSlot *GAM_PC_g_p_stSaveSlotHead;     /* 0x4A706C */
 
 tdstGameOptions g_stGameOptions;   /* 0x00500020 */
 
-extern signed char g_cJoystickXmin;
-extern signed char g_cJoystickXmax;
-extern signed char g_cJoystickYmin;
-extern signed char g_cJoystickYmax;
-extern signed char IPT_g_cJoystickXcenter;
-extern signed char IPT_g_cJoystickYcenter;
+#include "AI/Procedur.h"
 
 /* 0x49F734 */
 static char GAM_SS_szOptionsVersion[] = "V1";
@@ -463,7 +458,7 @@ void __cdecl fn_vChangeFxVolumeValue(unsigned long ulValue)
 #include "GAM/GAM_types.h"
 
 /* 0x00408580 */
-unsigned long __cdecl GAM_PC_fn_ulGetEngineTrameNumber(void)
+unsigned long __cdecl fn_ulGetTrameNumber(void)
 {
     return GAM_g_ulEngineTrameNumber;
 }

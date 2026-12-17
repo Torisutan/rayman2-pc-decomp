@@ -9,7 +9,7 @@
 #include "GAM/ZeMem.h"
 #include "GAM/ObjType.h"
 #include "GAM/GameEng.h"
-#include "GAM/GAM_PC_session.h"
+#include "GAM/Specif/PC_Session.h"
 #include "MGT/MGT_globals.h"
 #include "GAM/GAM_types.h"
 
@@ -19,7 +19,7 @@
 #include "GAM/Macros.h"
 #include "ERM/CpaError.h"
 
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_WinMain.h"
 
 #include "HIE/HIE_types.h"
 
@@ -110,7 +110,7 @@ unsigned char GAM_fn_bIsDesInitMode(void)
     if (g_stEngineStructure.eEngineMode == EM_ModeStoppingProgram ||
         g_stEngineStructure.eEngineMode == EM_ModeChangeLevel ||
         g_stEngineStructure.eEngineMode == EM_ModePlayerDead ||
-        SNA_PC_fn_ucGetLoadType() == 2)
+        SNA_fn_ucGetLoadType() == 2)
         ucReturn = 1;
 
     return ucReturn;
@@ -157,7 +157,7 @@ void fn_vChooseTheGoodInit(void)
         fn_vChangeEngineMode(EM_ModePlaying);
         fn_vValidateAllOption();
         fn_vFreeNextLevelName();
-        if (SNA_PC_fn_ucGetLoadType() == 2)
+        if (SNA_fn_ucGetLoadType() == 2)
             fn_vChangeEngineMode(EM_ModeStoppingProgram);
         fn_vStartEngineClock();
         return;

@@ -421,7 +421,7 @@ tdstNodeInterpret *__cdecl fn_p_stGetVideoOptions(
 tdstNodeInterpret *__cdecl fn_p_stGetBrightness(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
 /* 0x0047AC70 */
-tdstNodeInterpret *__cdecl AI_PC_fn_p_stSaveVideoMode(
+tdstNodeInterpret *__cdecl fn_p_stSaveCurrentResolution(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
 /* 0x0047AC90 */
 tdstNodeInterpret *__cdecl AI_PC_fn_p_stIsResolutionAvailable(
@@ -495,7 +495,7 @@ tdstNodeInterpret *__cdecl fn_p_stComputeProtectKey(
 tdstNodeInterpret *__cdecl fn_p_stComputeXor(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
 /* 0x0047B340 */
-tdstNodeInterpret *__cdecl AI_PC_fn_p_stComputeNotU(
+tdstNodeInterpret *__cdecl fn_p_stComputeNot(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
 /* 0x0047CE80 */
 tdstNodeInterpret *__cdecl fn_p_stGameMaterialFunction(

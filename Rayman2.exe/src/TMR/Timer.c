@@ -36,7 +36,7 @@ short       TMR_g_wErmOK;
 #include "ERM/CpaError.h"
 #include "TMR/errTmr.h"
 
-__declspec(dllimport) DWORD __stdcall timeGetTime(void);
+#include <mmsystem.h>
 
 #include "GLI/timer_sub2.h"
 #include "TMR/TMR_globals.h"

@@ -58,25 +58,22 @@ void fn_vDesinitInactivePerso();
 /* 0x0049F81C */
 char gc_EraseBackground=1;
 #define GAM_g_ucMirrorDisplayMode   GAM_g_bInGameMenu   /* 0x004B9BC8 */
-
-__declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void *hHandle, unsigned long dwMilliseconds);
-#include "GAM/GAM_PC_DrawLock.h"
+#include <windows.h>
+#include "GAM/Specif/PC_DrawLock.h"
 
 #include "SHW/ShwFunct.h"
 
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_WinMain.h"
 
 #include "GLI/Object.h"
 
 #include "GAM/ErrGame.h"
 
-__declspec(dllimport) int __stdcall ReleaseSemaphore(void *hSemaphore, long lReleaseCount, long *lpPreviousCount);
-
 #define GAM_M_GetEngineObjectOfActor(p_stSuperObject) \
     ((((p_stSuperObject)->ulTypeOfLinkedObject) != HIE_C_ulActor) ? NULL : \
      ((struct tdstEngineObject_ *)(HIE_fn_hGetSuperObjectObject(p_stSuperObject))))
 
-void fn_vDisplayFix(void);
+#include "GAM/DspFix.h"
 
 void __cdecl fn_vTreatCharactersInSector(HIE_tdstSuperObject *hCharacter)
 {

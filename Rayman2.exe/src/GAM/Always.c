@@ -6,7 +6,7 @@
 #include "GAM/InitEnum.h"
 #include "MMG/MMG_globals.h"
 #include "GAM/PlayAnim.h"
-#include "GAM/GAM_PC_session.h"
+#include "GAM/Specif/PC_Session.h"
 #include "GLI/GLI_types.h"
 #include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"

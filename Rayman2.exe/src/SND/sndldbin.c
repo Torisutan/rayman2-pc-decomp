@@ -16,9 +16,6 @@
 #include "SND/sndmidi.h"
 #include "SND/sndxd.h"
 
-SndBool __stdcall SND_fn_bCanFreeDataMPEG(void);
-SndBool __stdcall SND_fn_bCanFreeDataADPCM(void);
-
 #ifdef DISABLE_MPEG
 #define SND_fn_bCanFreeDataMPEG()   FALSE
 #endif

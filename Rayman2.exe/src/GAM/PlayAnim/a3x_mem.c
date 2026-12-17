@@ -79,7 +79,7 @@ void fn_v_InitInterpol(void)
 
     char szMsg[52];
 
-    if (GAM_g_ulSkipStackAlloc != 0 || SNA_PC_fn_ucGetLoadType() == 1)
+    if (GAM_g_ulSkipStackAlloc != 0 || SNA_fn_ucGetLoadType() == 1)
         goto build_sine_table;
 
     ucSavedMode = GAM_g_ucMmgMode;

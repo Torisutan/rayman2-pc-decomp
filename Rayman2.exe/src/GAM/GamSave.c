@@ -8,7 +8,7 @@
 #include <sys/stat.h>
 #include <stdint.h>
 
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_SaveSlot.h"
 #include "GAM/GAM_globals.h"
 #include "GAM/GamOpt.h"
 #include "SAI/SAI_Codec.h"
@@ -180,37 +180,40 @@ unsigned char __cdecl fn_bSaveGameInSlot(unsigned long ulSlotId)
     char              szHiddenPath[0x104];
     GAM_tdstSaveSlot *p_stSlot;
     long              lSlotId;
+    unsigned long     i = 1;
 
     if (ulSlotId < 1 || ulSlotId > (unsigned long)GAM_PC_g_lNbSaveSlots)
         return 0;
 
     sprintf(szHiddenPath, "%s\\%s", FIL_PC_fn_szGetDirectoryOfSaveGame(), GAM_PC_g_a_szSlotDirName[0]);
-    if (!FIL_fn_bIsValidPath(szHiddenPath))
-        return 1;
-
-    p_stSlot = GAM_PC_g_p_stSaveSlotHead;
-    if (ulSlotId != 1)
+    /* 0x4108CB */
+    if (FIL_fn_bIsValidPath(szHiddenPath))
     {
-        unsigned long ulCount2 = GAM_PC_g_ulSaveSlotCount2;
-        unsigned long i = 1;
-        do {
-            if (ulCount2 == 0)
+        p_stSlot = GAM_PC_g_p_stSaveSlotHead;
+        /* 0x4108D6 */
+        while (i != ulSlotId)
+        {
+            if (GAM_PC_g_ulSaveSlotCount2 == 0)
                 break;
             p_stSlot = p_stSlot->pNext;
             i++;
-        } while (i != ulSlotId);
+        }
+        lSlotId = p_stSlot->lSlotId;
+
+        if (!GAM_PC_fn_bBuildSaveSlotPath(szSlotPath, lSlotId))
+            return 0;
+        if (!GAM_PC_fn_bDeleteDirectoryTree(szSlotPath))
+            return 0;
+        if (!FIL_fn_bValidatePath(szSlotPath, GAM_SS_pszEmptyPrefix))
+            return 0;
+        if (!GAM_PC_fn_bCopyDirectoryTree(szHiddenPath, szSlotPath))
+            return 0;
+        if (!GAM_PC_fn_ucUpdateSaveSlotList(szSlotPath, lSlotId))
+            return 0;
+        if (!fn_bSaveCurrentGameOptions())
+            return 0;
     }
-    lSlotId = p_stSlot->lSlotId;
-
-    if (GAM_PC_fn_bBuildSaveSlotPath(szSlotPath, lSlotId) &&
-        GAM_PC_fn_bDeleteDirectoryTree(szSlotPath) &&
-        FIL_fn_bValidatePath(szSlotPath, GAM_SS_pszEmptyPrefix) &&
-        GAM_PC_fn_bCopyDirectoryTree(szHiddenPath, szSlotPath) &&
-        GAM_PC_fn_ucUpdateSaveSlotList(szSlotPath, lSlotId) &&
-        fn_bSaveCurrentGameOptions())
-        return 1;
-
-    return 0;
+    return 1;
 }
 
 /* 0x00410980 */

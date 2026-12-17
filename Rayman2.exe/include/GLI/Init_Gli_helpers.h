@@ -3,16 +3,16 @@
 unsigned long __cdecl GLI_fn_lIsFullScreenMode(void);
 unsigned long __cdecl GLI_fn_lDisplayModeWidth(void);
 unsigned long __cdecl GLI_fn_lDisplayModeHeight(void);
-unsigned long __cdecl GLI_PC_fn_ulDisplayModeBpp(void);
+unsigned long __cdecl GLI_fn_lDisplayModeBPP(void);
 
-void __cdecl GLI_PC_fn_vAddDisplayMode(long lModeId, long lWidth, long lHeight, long lBpp);
+void __cdecl GLI_fn_lAddDisplayMode(long lModeId, long lWidth, long lHeight, long lBpp);
 
 long __cdecl GLI_PC_lFindDisplayMode(unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBpp);
 
 /* 0x00405930 */
 void __cdecl GLI_PC_fn_vReadIniString(const char *szSection, const char *szKey,
                                       unsigned long ulSize, char *szReturnBuf);
-void __cdecl GLI_PC_fn_vWriteIniString(const char *szSection, const char *szKey,
+void __cdecl GAM_fn_vWriteStringInUbiIniFile(const char *szSection, const char *szKey,
                                        const char *szValue);
 
 #include "GAM/Clock.h"
@@ -31,7 +31,7 @@ long          __cdecl GLI_fn_lChooseDisplayMode(void);
 long          __cdecl GLI_PC_bInitDisplayModes(void);
 
 long          __cdecl pc_GLI_lIsResolutionAvailable(long lSlot);                     /* 0x004221D0 */
-long          __cdecl pc_GLI_lGetNbResolutions(void);                                /* 0x004221F0 */
-long          __cdecl pc_GLI_lGetCurrentResolution(void);                            /* 0x00422200 */
+long          __cdecl GLI_fn_lGetNumberOfDisplayModes(void);                                /* 0x004221F0 */
+long          __cdecl GLI_fn_lGetCurrentDisplayMode(void);                            /* 0x00422200 */
 long          __cdecl GLI_fn_lGetDisplayModeDescription(long lMode, char *szName);   /* 0x00422270 */
 long          __cdecl GLI_fn_iSaveCurrentDisplayMode(void);                          /* 0x00422360 */

@@ -37,6 +37,10 @@ extern CPA_EXPORT ACP_tdxBool HIE_bIntersectSegmentWithFirstSuperObject ( MTH3D_
                                              MTH3D_tdstVector *_p_stNormal,
 											 HIE_tdxHandleToSuperObject *_p_hSprObjHit);
 
+/* 0x0045D150 */
+extern ACP_tdxBool HIE_fn_bIsSegmentIntersectedInCameraSector(POS_tdstCompletePosition *p_stMatA,
+                                                              POS_tdstCompletePosition *p_stMatB);
+
 #ifdef  __cplusplus
 }
 #endif

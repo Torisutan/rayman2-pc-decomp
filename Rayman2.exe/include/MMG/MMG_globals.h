@@ -44,6 +44,9 @@ EXTERN struct SNA_PC_tdstRelocSlot_ * SNA_g_pRelocCursorEnd;
 EXTERN unsigned int MMG_g_ulLCGState;
 /* 0x00448480 */
 unsigned int __cdecl MMG_PC_fn_ulStepLcgState(void);
+/* 0x004484D0 */
+long __stdcall MMG_PC_fn_bFlushInstructionCache(void *hProcess, const void *p_vBase, unsigned long ulSize);
+long __stdcall MMG_PC_fn_bCloseHandle(void *hObject);
 /* 0x00449360 */
 void __cdecl MMG_fn_vInit(int bInitMMG);
 
@@ -76,6 +79,9 @@ typedef struct MMG_PC_tdstImport_
 #define MMG_PC_C_NbImport                   36
 
 extern MMG_PC_tdstImport MMG_PC_g_a_stImport[MMG_PC_C_NbImport + 1];   /* 0x004A13D0 */
+
+unsigned long __cdecl MMG_PC_fn_ulCountExporters(MMG_PC_tdstImport *p_stImport);
+unsigned long __cdecl MMG_PC_fn_ulGetExeIatDelta(MMG_PC_tdstImport *p_stImport);
 
 #pragma pack(push, 1)
 typedef struct MMG_PC_tdstModule_

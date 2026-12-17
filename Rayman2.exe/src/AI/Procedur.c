@@ -69,9 +69,8 @@ tdstNodeInterpret *__cdecl fn_p_stSetHitPointsMax( HIE_tdstSuperObject *p_SuperO
 tdstNodeInterpret *__cdecl fn_p_stAddHitPointsMax( HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject);
 tdstNodeInterpret *__cdecl fn_p_stSubHitPointsMax( HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject);
 
-/* 0x00470210 */
-__declspec(dllimport) void *__stdcall ShellExecuteA(void *hWnd, const char *lpOperation, const char *lpFile,
-                                                    const char *lpParameters, const char *lpDirectory, int nShowCmd);
+#include <windows.h>
+#include <shellapi.h>
 
 #include "AI/AI_Struc.h"
 #include "AI/List.h"
@@ -250,7 +249,7 @@ signed char g_cJoystickYmax = C_Pad_DefaultYMaxCalibration;   /* 0x4A40B0 */
 /* 0x004A40B4 */
 char	TEXT_gc_ViewportFixed = 1;
 
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_SaveSlot.h"
 #include "GLI/Memory.h"
 
 /* 0x004675A0 */
@@ -1943,7 +1942,7 @@ tdstNodeInterpret *__cdecl fn_p_stStringProc(
     {
     case eProc_ChangeLanguage:
         GAM_g_ucCurrentLanguage = stParam.uParam.ucValue;
-        GLI_PC_fn_vWriteIniString(
+        GAM_fn_vWriteStringInUbiIniFile(
             "RAYMAN2", "Language",
             ((tdstLanguageStructure *)g_stEngineStructure.p_stLanguageTable)[stParam.uParam.ucValue].szLanguageCode);
 #ifdef RAYMAN2_LANGUAGE_ONCE

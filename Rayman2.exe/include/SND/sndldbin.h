@@ -28,4 +28,7 @@ int  __stdcall SND_fn_bCanSetOptions(void);
 /* 0x00453850 */
 void __cdecl SND_pc_fn_vSetSoundFixedGlobal(double dValue);
 
+/* 0x00454380 */
+tdstBlockResourceMem *__cdecl SND_pc_fn_pstFindBankItemById(long lKey);
+
 #endif

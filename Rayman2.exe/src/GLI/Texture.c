@@ -24,7 +24,7 @@ long GLI_PC_g_lTexturesMemMode = 6;   /* 0x004a077c */
 #include "GLI/ui_reset_redraw.h"
 #include <string.h>
 
-extern unsigned char __cdecl SNA_PC_fn_ucGetLoadType(void);
+#include "GAM/GAM_types.h"
 
 #define M_U64(hi, lo) (((unsigned __int64)(hi) << 32) | (unsigned __int64)(lo))
 
@@ -50,25 +50,25 @@ void __cdecl GLI_PC_fn_vParseTexturesMemIni(char *szValue)
         GLI_PC_g_lTexturesMemMode = 6;
 }
 
-long __cdecl GLI_PC_fn_lGetTexturesMemMode(void)
+long __cdecl GLI_lGetTextureMode(void)
 {
     return GLI_PC_g_lTexturesMemMode;
 }
 
 /* 0x00424fe0 */
-void __cdecl GLI_PC_fn_vSetCurrentTextureMemoryChannel(unsigned char ucChannel)
+void __cdecl GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucChannel)
 {
     GLI_PC_g_ulCurrentTextureMemoryChannel = ucChannel;
 }
 
 /* 0x00424FF0 */
-void __cdecl GLI_PC_fn_vUnloadTexturesOfKey(unsigned char ucChannel)
+void __cdecl GLI_TEX_vKillMemoryChannel(unsigned char ucChannel)
 {
-    GLI_PC_fn_vUnLoadTexturesViaSlot();
+    GLI_vUnloadTexture();
     GLI_PC_fn_vReleaseTextureSlotsOfKey(ucChannel);
 }
 
-long __cdecl GLI_PC_fn_lGetLodLevelFromSize(long lSize)
+long __cdecl GLI_lGetLog2n(long lSize)
 {
     if (lSize > 0x2000)
         return 13;
@@ -669,7 +669,7 @@ void __cdecl GLI_vDivideBitmapSurfaceBy2NonZero(unsigned char *pIndexBuffer,
     }
 }
 
-void __cdecl GLI_PC_fn_vExpandPixelsBy2_32(uint32_t *pBuffer, int lHeight, int lWidth)
+void __cdecl TEX_vMirrorX(uint32_t *pBuffer, int lHeight, int lWidth)
 {
     uint32_t *pDst;
     uint32_t *pSrc;
@@ -694,7 +694,7 @@ void __cdecl GLI_PC_fn_vExpandPixelsBy2_32(uint32_t *pBuffer, int lHeight, int l
     }
 }
 
-void __cdecl GLI_PC_fn_vExpandRows32A(uint32_t *pBuffer, int lHeight, int lWidth)
+void __cdecl TEX_vMirrorY_WithInversion(uint32_t *pBuffer, int lHeight, int lWidth)
 {
     uint32_t *pOriginalEnd = pBuffer + (lWidth * lHeight);
     uint32_t *pCursor;
@@ -725,7 +725,7 @@ void __cdecl GLI_PC_fn_vExpandRows32A(uint32_t *pBuffer, int lHeight, int lWidth
     }
 }
 
-void __cdecl GLI_PC_fn_vExpandRows32B(uint32_t *pBuffer, int lHeight, int lWidth)
+void __cdecl TEX_vMirrorY(uint32_t *pBuffer, int lHeight, int lWidth)
 {
     uint32_t *pRowEnd = pBuffer + (lWidth * lHeight);
     uint32_t *pDst = pRowEnd;
@@ -865,10 +865,10 @@ void __cdecl GLI_xLoadTextureBMP(void *p_stTexture, char *p_szFileName, uint32_t
         Erm_M_UpdateLastError(GEO, C_ucErmDefaultChannel, E_uwGEOCanNotloadBitmap, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, p_szFileName);
     }
 
-    GLI_PC_fn_vFreeIfNotNull((void **)&stGF.p_ucBitMap);
+    FIL_fn_vFreeBMP((void **)&stGF.p_ucBitMap);
 }
 
-void __cdecl GLI_PC_fn_vLoadTextureSourceB(void *p_stTexture, char *p_szFileName, uint32_t *pBuffer)
+void __cdecl GLI_xLoadTextureTGA(void *p_stTexture, char *p_szFileName, uint32_t *pBuffer)
 {
     GLI_tdstTexture *pTex = (GLI_tdstTexture *)p_stTexture;
     FIL_tdstGF     stGF;
@@ -950,7 +950,7 @@ void __cdecl GLI_PC_fn_vLoadTextureSourceB(void *p_stTexture, char *p_szFileName
         }
     }
 
-    GLI_PC_fn_vFreeIfNotNull((void **)&p_vTakeOwnership);
+    FIL_fn_vFreeBMP((void **)&p_vTakeOwnership);
 }
 
 /* 0x00426550 */
@@ -970,7 +970,7 @@ void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
 
     GLI_g_ulNumberOfLoadedTexture++;
     if (bHideProgress == 0
-            && SNA_PC_fn_ucGetLoadType() != 1
+            && SNA_fn_ucGetLoadType() != 1
             && GLI_g_ulNumberOfLoadedTexture % 0x14u == 0) {
         VIG_fn_vAddToProgressBar(1);
     }
@@ -982,7 +982,7 @@ void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
     if ((ulCaps & GLI_C_lTGATexture) != 0) {
         GLI_xLoadTextureBMP(p_stTexture, pTex->szFileName, pBuffer);
     } else if ((ulCaps & GLI_C_lBMPTexture) != 0) {
-        GLI_PC_fn_vLoadTextureSourceB(p_stTexture, pTex->szFileName, pBuffer);
+        GLI_xLoadTextureTGA(p_stTexture, pTex->szFileName, pBuffer);
     } else {
         return;
     }
@@ -1001,7 +1001,7 @@ void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
                 pTex->ucCyclingMode = ucCyclingMode & ~GLI_C_lMirrorU;
             }
             pTex->ucCyclingMode |= GLI_C_lCylingU;
-            GLI_PC_fn_vExpandPixelsBy2_32(pBuffer,
+            TEX_vMirrorX(pBuffer,
                              (int)pTex->uwRealWidth,
                              (int)pTex->uwRealHeight);
             pTex->uwRealWidth = (unsigned short)(pTex->uwRealWidth << 1);
@@ -1011,12 +1011,12 @@ void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
 
             pTex->ucCyclingMode = ucCyclingMode;
             if ((ucCyclingMode & 0x10) == 0) {
-                GLI_PC_fn_vExpandRows32A(pBuffer,
+                TEX_vMirrorY_WithInversion(pBuffer,
                                  (int)pTex->uwRealWidth,
                                  (int)pTex->uwRealHeight);
             } else {
                 pTex->ucCyclingMode = ucCyclingMode & ~GLI_C_lMirrorV;
-                GLI_PC_fn_vExpandRows32B(pBuffer,
+                TEX_vMirrorY(pBuffer,
                                  (int)pTex->uwRealWidth,
                                  (int)pTex->uwRealHeight);
             }
@@ -1096,19 +1096,19 @@ void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
     }
 }
 
-void __cdecl GLI_PC_fn_vSetTextureLodFromMinSide(GLI_tdstTexture *p_stTexture)
+void __cdecl GLI_vRealyComputeLod(GLI_tdstTexture *p_stTexture)
 {
 
     if (p_stTexture->uwHeight > 1 && p_stTexture->uwWidth > 1) {
         p_stTexture->lNumberOfLod =
-            ((GLI_PC_fn_lGetLodLevelFromSize(p_stTexture->uwHeight) < GLI_PC_fn_lGetLodLevelFromSize(p_stTexture->uwWidth))
-                 ? GLI_PC_fn_lGetLodLevelFromSize(p_stTexture->uwHeight)
-                 : GLI_PC_fn_lGetLodLevelFromSize(p_stTexture->uwWidth)) + 1;
+            ((GLI_lGetLog2n(p_stTexture->uwHeight) < GLI_lGetLog2n(p_stTexture->uwWidth))
+                 ? GLI_lGetLog2n(p_stTexture->uwHeight)
+                 : GLI_lGetLog2n(p_stTexture->uwWidth)) + 1;
     }
 }
 
 /* 0x00426940 */
-void __cdecl GLI_PC_fn_vSetLodOfAllTextures(void)
+void __cdecl TEX_fn_vComputeLODForAllTextures(void)
 {
     long lIdx;
 
@@ -1116,7 +1116,7 @@ void __cdecl GLI_PC_fn_vSetLodOfAllTextures(void)
     do {
         if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != 0xc0de0005 &&
             GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->lNumberOfLod != 0) {
-            GLI_PC_fn_vSetTextureLodFromMinSide(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
+            GLI_vRealyComputeLod(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
         }
         lIdx++;
     } while (lIdx < 1024);
@@ -1124,21 +1124,21 @@ void __cdecl GLI_PC_fn_vSetLodOfAllTextures(void)
 
 void __cdecl GLI_vComputeTextures(void)
 {
-    GLI_PC_fn_vUnLoadTexturesViaSlot();       /* 0x004269a0 */
+    GLI_vUnloadTexture();       /* 0x004269a0 */
     GLI_PC_fn_vResetAllTexturesToFullSize();
-    GLI_PC_fn_lReduceTexturesToVramBudget(); /* 0x0042d270 */
-    GLI_PC_fn_vSetLodOfAllTextures();        /* 0x00426940 */
+    TEX_lComputeCompression(); /* 0x0042d270 */
+    TEX_fn_vComputeLODForAllTextures();        /* 0x00426940 */
     GLI_vDownLoadTexture(0);       /* 0x00426a00 */
 }
 
 /* 0x004269A0 */
-void __cdecl GLI_PC_fn_vUnLoadTexturesViaSlot(void)
+void __cdecl GLI_vUnloadTexture(void)
 {
     (*GLI_DRV_vUnLoadTextures)();
 }
 
 /* 0x004269B0 */
-void __cdecl GLI_PC_fn_vAllocConvertBufferMipMapping(void)
+void __cdecl GLI_vAllocLoadingBloc(void)
 {
     GLI_PC_g_ulSizeOfConvertBufferMipMapping = GLI_PC_fn_vTrackMaxTextureBytes();
     if (GLI_PC_g_ulSizeOfConvertBufferMipMapping != 0) {
@@ -1148,7 +1148,7 @@ void __cdecl GLI_PC_fn_vAllocConvertBufferMipMapping(void)
 }
 
 /* 0x004269E0 */
-void __cdecl GLI_PC_fn_vFreeConvertBufferAndConcatFile(void)
+void __cdecl GLI_vUnAllocLoadingBloc(void)
 {
     if (GLI_PC_g_ulSizeOfConvertBufferMipMapping != 0)
         TMP_fn_vFree(&GLI_gs_p_ConvertBufferMipMapping);
@@ -1158,11 +1158,11 @@ void __cdecl GLI_PC_fn_vFreeConvertBufferAndConcatFile(void)
 /* 0x00426A00 */
 void __cdecl GLI_vDownLoadTexture(int bReload)
 {
-    GLI_PC_fn_vAllocConvertBufferMipMapping();
+    GLI_vAllocLoadingBloc();
     FIL_fn_vInitGlobalHandleToFileInConcatFile();
     GLI_g_ulNumberOfLoadedTexture = 0;
-    (*GLI_DRV_vDownLoadTextures)(0, GLI_PC_fn_lGetTexturesMemMode(), bReload);
-    GLI_PC_fn_vFreeConvertBufferAndConcatFile();
+    (*GLI_DRV_vDownLoadTextures)(0, GLI_lGetTextureMode(), bReload);
+    GLI_vUnAllocLoadingBloc();
     FIL_fn_vFreeGlobalHandleToFileInConcatFile();
 }
 

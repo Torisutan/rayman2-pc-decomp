@@ -1,5 +1,5 @@
-#ifndef GAM_PC_SESSION_H
-#define GAM_PC_SESSION_H
+#ifndef __GAM_SPECIF_PC_SESSION_H__
+#define __GAM_SPECIF_PC_SESSION_H__
 
 /* 0x005116EC */
 extern unsigned char SNA_PC_g_ucMemorySnapshot;

@@ -2,7 +2,7 @@
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH_xNeg.h"
 
-extern POS_tdstCompletePosition *POS_g_p_stIdentityMatrix;
+#include "POS/PosProto.h"
 
 #define CAM_C_xAngleEpsilon  ((MTH_tdxReal)1.0e-4f)
 

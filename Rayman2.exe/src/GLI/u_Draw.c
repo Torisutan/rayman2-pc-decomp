@@ -32,11 +32,7 @@ static void *GLI_PC_g_p_vLensFlareRef;   /* 0x004A72A8 */
 
 #include "GLI/VisuS_st.h"
 
-/* 0x426B80 */
-extern ACP_tdxBool HIE_fn_bIsSegmentIntersectedInCameraSector(POS_tdstCompletePosition *p_stMatA,
-                                                                   POS_tdstCompletePosition *p_stMatB);
-
-unsigned long __cdecl GAM_PC_fn_ulGetEngineTrameNumber(void);
+#include "GAM/GamOpt.h"
 
 #include <string.h>
 #include "GLI/GLI_globals.h"
@@ -79,7 +75,7 @@ char __cdecl GLI_cRegisterLensFlare (void *p_vRef)
         if (lNb < GLI_C_MaxLensFlare) {
             GLI_PC_g_stLensFlareTab.p_vReference[lNb] = p_vRef;
             GLI_PC_g_stLensFlareTab.lApparitionTrame[GLI_PC_g_stLensFlareTab.lNumberOfLensFlare] =
-                (long)GAM_PC_fn_ulGetEngineTrameNumber();
+                (long)fn_ulGetTrameNumber();
             GLI_PC_g_stLensFlareTab.lCounter[GLI_PC_g_stLensFlareTab.lNumberOfLensFlare] = 0;
             GLI_PC_g_stLensFlareTab.bIntersect[GLI_PC_g_stLensFlareTab.lNumberOfLensFlare] = 0;
             return (char)(++GLI_PC_g_stLensFlareTab.lNumberOfLensFlare - 1);
@@ -167,7 +163,7 @@ void __cdecl GLI_vDrawLensFlare(struct GLD_tdstViewportAttributes_ *p_stVpt,
 
     lKey =GLI_lLensFlareExist(GLI_PC_g_p_vLensFlareRef);
     cIdx = (signed char)lKey;
-    ulFrame = GAM_PC_fn_ulGetEngineTrameNumber();
+    ulFrame = fn_ulGetTrameNumber();
     ulIdxU = (unsigned long)(long)cIdx;
     bSkipStore = 0;
 
@@ -412,8 +408,6 @@ void GLI_vDraw2DSprite(struct GLD_tdstViewportAttributes_ *p_stVpt,
 /* 0x004A07D4 */
 MTH_tdxReal GLI_g_fZValueForSprite = MTH_C_ONE;
 #define GLI_SPRITE_MATERIAL_MASK   (GLI_C_lAllIsEnable - GLI_C_lIsTestingBackface - GLI_C_lIsNotGrided)
-extern unsigned char g_GLI_bForceAAAColor;
-extern unsigned char g_GLI_ForcedAAAColor[3];
 
 void __cdecl GLI_vDraw2DSpriteWithPercent(
     GLD_tdstViewportAttributes *p_stViewport,
@@ -657,7 +651,7 @@ int GLI_vDrawWorldPlanarSprite(MTH3D_tdstVector *pPosition,
     p_stTurned = GLI_BIG_GLOBALS->GLI_TurnedScaledDisplecedPoint;
     fSavedBase = p_stTurned->xX;
     ucSavedByte = *(unsigned char *)&p_stTurned->xY;
-    GLI_PC_vTransformPointsByObject(5, aPts, (float *)p_stTurned, &p_stCam->stMatrix);
+    GLI_xSerialLinearOp(5, aPts, (float *)p_stTurned, &p_stCam->stMatrix);
     GLI_xSerialProjection(p_stCam, 5, (float *)GLI_BIG_GLOBALS->GLI_TurnedScaledDisplecedPoint, aProj);
 
     g_BaseTimeForParticleAnimation = (float)AnimTime;
@@ -733,7 +727,7 @@ int GLI_vDrawWorldOrthoPlanarSprite(MTH3D_tdstVector *pPosition,
 
     memcpy(a5_stSaved, GLI_BIG_GLOBALS->GLI_TurnedScaledDisplecedPoint, sizeof(a5_stSaved));
 
-    GLI_PC_vTransformPointsByObject(5, aPts, (float *)GLI_BIG_GLOBALS->GLI_TurnedScaledDisplecedPoint,
+    GLI_xSerialLinearOp(5, aPts, (float *)GLI_BIG_GLOBALS->GLI_TurnedScaledDisplecedPoint,
                                     &p_stCam->stMatrix);
     GLI_xSerialProjection(p_stCam, 5, (float *)GLI_BIG_GLOBALS->GLI_TurnedScaledDisplecedPoint, aProj);
 
@@ -878,7 +872,7 @@ void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *p_stViewport,
     aUv[4] = *(unsigned long *)&uvs[2][0];
     aUv[5] = *(unsigned long *)&uvs[2][1];
 
-    GLI_PC_vTransformPointsByObject(3, aSrc, aCam, &p_stCam->stMatrix);
+    GLI_xSerialLinearOp(3, aSrc, aCam, &p_stCam->stMatrix);
     GLI_xSerialProjection(p_stCam, 3, aCam, aProj);
 
     GLI_BIG_GLOBALS->hCurrentMaterial = (struct GLI_tdstMaterial_ *)pVisualMaterial;

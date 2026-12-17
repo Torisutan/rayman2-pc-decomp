@@ -8,9 +8,9 @@ extern "C" {
 
 void __cdecl MGT_PC_fn_vUnlinkMagnetModification(MGT_tdstMagnetModification *p_stMod);
 void __cdecl MGT_PC_fn_vLinkMagnetModification(MGT_tdstMagnetModification *p_stMod);
-void __cdecl MGT_PC_fn_vDestroyModifiedObject(short sModuleIdx);
-void __cdecl MGT_PC_fn_vDestroyMagnetModification(MGT_tdstMagnetModification *p_stMod);
-MGT_tdstMagnetModification *__cdecl MGT_PC_fn_p_stAllocMagnetModification(short sActivatedMagnet, short sModuleIdx);
+void __cdecl MGT_fn_vDeleteModifiedObject(short sModuleIdx);
+void __cdecl MGT_fn_vDeleteMagnetModification(MGT_tdstMagnetModification *p_stMod);
+MGT_tdstMagnetModification *__cdecl MGT_fn_hCreateMagnetModification(short sActivatedMagnet, short sModuleIdx);
 
 void __cdecl MGT_fn_vDestroySubByTag(short sModuleIdx, short sSubTag);
 void __cdecl MGT_fn_vReleasePendingIfEmpty(short sModuleIdx);

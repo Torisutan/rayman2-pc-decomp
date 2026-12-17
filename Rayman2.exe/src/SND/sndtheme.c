@@ -44,8 +44,7 @@ static active_theme	g_stTheme;
 
 #include "SND/sndplay.h"
 void raj_soundparam_theme(active_theme* theme, struct _SoundParam* par);
-extern long SND_pc_g_lSoundFixedValue;		/* 0x004B74A4 */
-extern unsigned long SND_PC_g_ulSoundFixedValueUsed;		/* 0x004A2438 */
+#include "SND/SND_globals.h"
 
 #include "SND/sndldbin.h"
 

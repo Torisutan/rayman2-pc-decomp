@@ -1,5 +1,5 @@
-#ifndef __FIL_FIL_PC_h__
-#define __FIL_FIL_PC_h__
+#ifndef __FIL_SPECIF_PC_INI_H__
+#define __FIL_SPECIF_PC_INI_H__
 
 #define FIL_PC_M_ulGetProfileString(szSection, szKey, szDefault, szOut, ulSize, szIniPath) \
     GetPrivateProfileStringA((szSection), (szKey), (szDefault), (szOut), (ulSize), (szIniPath))

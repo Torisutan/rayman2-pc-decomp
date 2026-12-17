@@ -7,7 +7,7 @@
 #include "GLI/matstack.h"
 #include "GLI/watrplan.h"
 #include "GAM/GAM_types.h"
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_WinMain.h"
 #include "TMP/Tmp_Ext.h"
 
 #include "GLI/Object.h"
@@ -22,7 +22,6 @@
 #include "GLI/devinfo.h"
 
 #include <string.h>
-#include "GLI/GLI_pc.h"
 
 #include "SND/SND.h"
 
@@ -32,7 +31,7 @@ GLI_tdhDriver GLI_g_hDll;
 
 typedef long (__cdecl *pfn_SetCommonData_t)(char const *, void *);
 
-void __cdecl GLD_fn_vBlitStretched16b(long lWDst, long lHDst, unsigned short *pusBufferDst, long lPitch, long lWSrc, long lHSrc, unsigned short *pusBufferSrc);
+#include "GLI/PixFmt.h"
 
 typedef long (__cdecl *pfn_GetDllInfo_t)(char const *, void *);
 typedef long (__cdecl *pfn_SetCommonFct_t)(char const *, void *);
@@ -51,7 +50,7 @@ void * __cdecl GLI_PC_fn_p_vTmpMallocSlot(uint32_t ulSize);
 #include "GLI/Init_Gli_helpers.h"
 #include "GLI/GLI_globals.h"
 #include "GAM/GAM_types.h"
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_WinMain.h"
 #include "GLI/cpu_timer.h"
 #include "GLI/GLD.h"
 #include "GLD/GLD_Pub.h"
@@ -60,7 +59,7 @@ void * __cdecl GLI_PC_fn_p_vTmpMallocSlot(uint32_t ulSize);
 #include <ctype.h>
 #include <stdio.h>
 #include <string.h>
-#include "FIL/FIL_pc.h"
+#include "FIL/Specif/PC_Ini.h"
 #if defined(RAYMAN2_USER_FOLDER)
 #include "GAM/GAM_userdir.h"
 #endif
@@ -153,14 +152,14 @@ long __cdecl GLI_fnl_InitDll(void)
     pfn_SetCommonFct("VerifyTextureIsReallyAlpha",       (void *)&GLI_PC_ulVerifyTextureIsReallyAlpha);
     pfn_SetCommonFct("LoadTextureInTexelField",          (void *)&GLI_xLoadTextureInTexelField);
     pfn_SetCommonFct("ReloadTextures",                   (void *)&GLI_vReloadTextures);
-    pfn_SetCommonFct("AddDisplayMode",                   (void *)&GLI_PC_fn_vAddDisplayMode);
+    pfn_SetCommonFct("AddDisplayMode",                   (void *)&GLI_fn_lAddDisplayMode);
     pfn_SetCommonFct("BlitStretched16b",                 (void *)&GLD_fn_vBlitStretched16b);
     pfn_SetCommonFct("GetDefinedPixelFormat",            (void *)&GLD_fn_p_stGetDefinedPixelFormat);
     pfn_SetCommonFct("AddDefinedPixelFormat",            (void *)&GLD_fn_lAddDefinedPixelFormat);
     pfn_SetCommonFct("ComputeWaitFrameForSmoothSynchro", (void *)&GLD_fn_lComputeWaitFrameForSmoothSynchro);
     pfn_SetCommonFct("SimulateFlipSynchroWithoutVSync",  (void *)&GLD_vSimulateFlipSynchroWithoutVSync);
     pfn_SetCommonFct("ReadIniString",                    (void *)&GLI_PC_fn_vReadIniString);
-    pfn_SetCommonFct("WriteIniString",                   (void *)&GLI_PC_fn_vWriteIniString);
+    pfn_SetCommonFct("WriteIniString",                   (void *)&GAM_fn_vWriteStringInUbiIniFile);
     pfn_SetCommonFct("TimerGetCounter",                  (void *)&fn_vTimerGetCounter);
     pfn_SetCommonFct("TimerTickPerSecond",               (void *)&fn_ulTimerTickPerSecond);
     pfn_SetCommonFct("AddToProgressBar",                 (void *)&VIG_fn_vAddToProgressBar);

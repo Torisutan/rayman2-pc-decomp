@@ -28,8 +28,6 @@ AGO_JFFTXT AGO_g_JFFTXT[MAX_JFFTXT];     /* 0x004E1080 */
 
 #define M_vSetZValueForSprites(Z) (GLI_g_fZValueForSprite = (Z))
 
-extern float gs_fCoefOfMultiplicationForAnimatedTexture;
-
 #define FLOAT_RANGED_RANDOM(x, y) \
 	MTH_M_xAdd(MTH_M_xMul(MTH_M_xMul(MTH_M_xLongToReal(rand()), MTH_M_xSub((y), (x))), MTH_C_ONE / MTH_M_xLongToReal(RAND_MAX)), (x))
 

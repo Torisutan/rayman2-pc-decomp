@@ -132,4 +132,7 @@ void __cdecl SCT_fn_vGetSymMatrixOfCameraInMirror(struct POS_stCompletePosition 
                                             struct MTH3D_tdstVector_         *_p_stPlaneNormal,
                                             struct MTH3D_tdstVector_         *_p_stPlanePoint);
 
+/* 0x005040D4 */
+extern float SCT_PC_g_xMirrorHeightOffset;
+
 #endif

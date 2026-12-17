@@ -45,6 +45,8 @@ long __cdecl GLI_lGetCurrentAnimatedTextureNumber( ACP_tdxHandleOfMaterial hMate
 
 void *__cdecl GLI_pGetVisualMaterialForLetter(int c);   /* 0x00424E90 */
 
+extern float gs_fCoefOfMultiplicationForAnimatedTexture;
+
 void __cdecl GLI_vRefreshAllCyclingTextures(MTH_tdxReal fCoefOfMultiplication);   /* 0x00424BD0 */
 
-void __cdecl GLI_PC_vRefreshOneCyclingTexture( ACP_tdxHandleOfMaterial hMaterial );   /* 0x00424C00 */
+void __cdecl GLI_xRefreshAnimatedTexture( ACP_tdxHandleOfMaterial hMaterial );   /* 0x00424C00 */

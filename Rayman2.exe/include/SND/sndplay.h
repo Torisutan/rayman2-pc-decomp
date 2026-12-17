@@ -44,4 +44,7 @@ void SND_fn_vSynchroSnd();
 
 tduRefRes SND_fn_tduGetLowestResourceSnd(tduRefRes uHighRes,SoundParam* par,SndBool eval);
 
+/* 0x004585B0 */
+int __cdecl SND_pc_fn_iSetResourceVolumeByType(tdstBlockResourceMem *pRes, long lVolume);
+
 #endif

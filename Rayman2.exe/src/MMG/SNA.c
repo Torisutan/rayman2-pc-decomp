@@ -10,7 +10,7 @@
 #endif
 
 #include "MMG/SNA.h"
-#include "MMG/SNA_pc.h"
+#include "MMG/Specif/PC_SnaFile.h"
 #include "MMG/MMG_globals.h"
 
 #define SNA_g_ucErrorMode       SNA_g_lProtectionGate
@@ -103,7 +103,7 @@ unsigned char __cdecl SNA_fn_bFOpen(const char *_szPath, char _cMode,
 }
 
 /* 0x00450C40 */
-unsigned char __cdecl SNA_PC_bCloseFile(void *_p_stFile)
+unsigned char __cdecl SNA_fn_bFClose(void *_p_stFile)
 {
     SNA_PC_tdstStream *p_stStream = (SNA_PC_tdstStream *)_p_stFile;
     unsigned char *p_ucStub;
@@ -220,7 +220,7 @@ unsigned char __cdecl SNA_fn_bFileUseProtection(SNA_PC_tdstStream *_p_stFile)
 }
 
 /* 0x00450EE0 */
-unsigned long __cdecl SNA_PC_ulSeek(void *_p_stFile, long _lDistance, int _iOrigin)
+unsigned long __cdecl SNA_fn_bFseek(void *_p_stFile, long _lDistance, int _iOrigin)
 {
     SNA_PC_tdstStream *p_stStream = (SNA_PC_tdstStream *)_p_stFile;
     unsigned long  ulOrigin;

@@ -77,7 +77,7 @@ int __cdecl GLI_PC_fn_lHalveTextureMipBoth(struct GLI_tdstTexture_ *hTexture)
 }
 
 /* 0x0042D270 */
-long __cdecl GLI_PC_fn_lReduceTexturesToVramBudget(void)
+long __cdecl TEX_lComputeCompression(void)
 {
     GLI_tdstTexture *p_stTex;
     long lBudget;

@@ -65,6 +65,20 @@ long SND_CALL SND_fn_rGetPosSxd   (long voice_sxd);
 long SND_CALL SND_fn_rGetPosMidi  (long voice_sxd);
 long __stdcall SND_fn_rGetPosCD    (long voice_sxd);
 
+int     __stdcall SND_fn_iInitCD(void *pInitStruct);
+void    __stdcall SND_fn_vDesInitCD(void);
+void    __stdcall SND_fn_vSynchroCD(void);
+SndBool __stdcall SND_fn_bLoadResBinaryCd(tdstBlockResourceDisk *disk,tdstBlockResourceMem *mem,char *pDataBloc);
+long    __stdcall SND_pc_fn_lPlayCD(tduRefRes res,struct _SoundParam *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback);
+int     __stdcall SND_fn_iInitRecord(void *pInitStruct);
+void    __stdcall SND_fn_vDesInitRecord(void);
+SndBool __stdcall SND_fn_bSetResourceStaticVolumeSxd(long a, long b);
+SndBool __stdcall SND_fn_bSetResourceStaticVolumeMidi(long a, long b);
+SndBool __stdcall SND_fn_bSetResourceStaticVolumeCD(long a, long b);
+void    __stdcall SND_pc_fn_vNopStd4(long a);
+SndBool __stdcall SND_fn_bCanFreeDataMPEG(void);
+SndBool __stdcall SND_fn_bCanFreeDataADPCM(void);
+
 void SND_CALL SND_fn_vPauseSwitch(long voice);
 void SND_CALL SND_fn_vResumeSwitch(long voice);
 void SND_CALL SND_fn_vPauseRandom(long voice);
@@ -118,7 +132,7 @@ void __cdecl fill_pre_filled_param(long key,long indice,long type,struct _SoundP
 /* 0x00452780 */
 void __cdecl get_param_objet(long key,long indice,long type,SND_tduRefEvt evt,struct _SoundParam* param,SndReal deTune);
 
-SndVector __cdecl SND_pc_fn_stAddAxisCombinationToBase(SndVector stBase, SndVector stCoef,
+SndVector __cdecl fn_vComputeRelToAbsCoord(SndVector stBase, SndVector stCoef,
     SndVector stAxisX, SndVector stAxisY, SndVector stAxisZ);
 void __cdecl get_RollOff(long indice, long type,
                          struct _SoundParam *pstSoundParam);
@@ -203,6 +217,8 @@ extern HMODULE SND_pc_hModuleRecord;   /* 0x004B88EC */
 #endif
 void __cdecl SND_pc_fn_vLoadSxdDistances(RollOffParam *p_stRollOff);   /* 0x00458B60 */
 void __cdecl SND_pc_fn_vLoadDriversFromIni(long *plAppInfo);   /* 0x00458CB0 */
+void __cdecl SND_pc_fn_vFreeDriverDlls(void);                  /* 0x00459360 */
+SndBool __stdcall SND_fn_bTestSnd_Win32(void);                 /* 0x0045B5C0 */
 
 void __cdecl   SND_fn_vCheckMemory(void);   /* 0x403290 */
 

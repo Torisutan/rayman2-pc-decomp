@@ -16,7 +16,7 @@
 
 #include "MMG/CpaMmg.h"
 
-extern unsigned char __cdecl SNA_PC_fn_ucGetLoadType(void);
+#include "GAM/GAM_types.h"
 
 /* 0x00449A50 */
 void __cdecl RND_fn_vFirstInitRandom(void)
@@ -45,7 +45,7 @@ void __cdecl RND_fn_vComputeRandomTable(void)
 {
     unsigned long i;
 
-    if (SNA_PC_fn_ucGetLoadType() == 2)
+    if (SNA_fn_ucGetLoadType() == 2)
         srand(0xDEADBEEFu);
     else
         srand(GetTickCount());

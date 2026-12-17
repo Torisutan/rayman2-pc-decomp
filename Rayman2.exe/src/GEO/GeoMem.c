@@ -23,7 +23,7 @@ void __cdecl GEO_xInitGEOError(void)
     if (g_ucGEOModuleId == 0xff)
         g_ucGEOModuleId = Erm_fn_ucInitErrMsg();
     Mmg_fn_v_InitMmg(g_ucGEOModuleId, 5, 0x186a0);
-    GLI_PC_fn_vSetCurrentTextureMemoryChannel(0xff);
+    GLI_TEX_vSignalCurrentMemoryChannel(0xff);
     GEO_g_bDynamicAllocation = GEO_C_CanNotUseDynamic;
 }
 

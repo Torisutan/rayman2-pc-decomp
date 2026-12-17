@@ -153,8 +153,6 @@ void __cdecl fn_v3dDataFree(struct tdstEngineObject_ *p_stObject)
     M_GameFreeInHLM(p_stObject->h_3dData);
 }
 
-void __cdecl GAM_PC_fn_vCopyArrayOfElts20(tdstObjectsTablesList *p_stList);
-
 /* 0x00418340 */
 void __cdecl fn_v3dDataInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
@@ -242,7 +240,7 @@ void __cdecl fn_v3dDataInit(struct tdstEngineObject_ *p_stObject, enum tdeObject
 
         hOTLE = fn_h3dDataGetInitialObjectsTable(C3D_M_h3dData(p_stObject));
         if (hOTLE != NULL && GAM_PC_fn_pvGetInitObjectsTable(hOTLE) != NULL)
-            GAM_PC_fn_vCopyArrayOfElts20(hOTLE);
+            fn_vReInitObjectTable(hOTLE);
 
         C3D_M_h3dData(p_stObject)->uwBrainMainCounter = (unsigned short)RND_fn_lGetLongRandomValue(0, 1, 0x11);
 

@@ -26,7 +26,7 @@ extern CPA_EXPORT void GLI_fn_vOpenBigFileTextures(char *p_szFileName);
 extern CPA_EXPORT void GLI_fn_vCloseBigFileTextures(void);
 
 /* 0x004269A0 */
-void __cdecl GLI_PC_fn_vUnLoadTexturesViaSlot(void);
+void __cdecl GLI_vUnloadTexture(void);
 /* 0x00426A00 */
 void __cdecl GLI_vDownLoadTexture(int bReload);
 
@@ -56,13 +56,13 @@ void __cdecl GLI_PC_fn_vDownscaleRows32_ChromaV(uint32_t *pSrc,
                               uint32_t ulChroma);
 
 /* 0x00425f40 */
-void __cdecl GLI_PC_fn_vExpandPixelsBy2_32(uint32_t *pBuffer, int lHeight, int lWidth);
+void __cdecl TEX_vMirrorX(uint32_t *pBuffer, int lHeight, int lWidth);
 
 /* 0x00425fa0 */
-void __cdecl GLI_PC_fn_vExpandRows32A(uint32_t *pBuffer, int lHeight, int lWidth);
+void __cdecl TEX_vMirrorY_WithInversion(uint32_t *pBuffer, int lHeight, int lWidth);
 
 /* 0x00426000 */
-void __cdecl GLI_PC_fn_vExpandRows32B(uint32_t *pBuffer, int lHeight, int lWidth);
+void __cdecl TEX_vMirrorY(uint32_t *pBuffer, int lHeight, int lWidth);
 
 /* 0x004251c0 */
 void __cdecl GLI_PC_fn_vReplaceLowAlphaPixels(uint32_t *pPixels,
@@ -89,7 +89,7 @@ void __cdecl GLI_PC_fn_vColorKeyNeighborhoodPassB(int hTexture, uint32_t ulBuffe
 void __cdecl GLI_xLoadTextureBMP(void *p_stTexture, char *p_szFileName, uint32_t *pBuffer);
 
 /* 0x00426320 */
-void __cdecl GLI_PC_fn_vLoadTextureSourceB(void *p_stTexture, char *p_szFileName, uint32_t *pBuffer);
+void __cdecl GLI_xLoadTextureTGA(void *p_stTexture, char *p_szFileName, uint32_t *pBuffer);
 
 /* 0x00425d10 */
 void __cdecl GLI_vDivideBitmapSurfaceBy2NonZero(unsigned char *pIndexBuffer,

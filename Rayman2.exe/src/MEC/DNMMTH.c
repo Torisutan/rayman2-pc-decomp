@@ -11,7 +11,7 @@
 #include "POS/POS_types.h"
 #include "GMT/GMT_types.h"
 
-extern DNM_tdstMecObstacle *g_a_stObstacle;
+#include "MEC/MECCol.h"
 #include "GAM/Collisio.h"
 
 #include "MEC/DNMMth.h"

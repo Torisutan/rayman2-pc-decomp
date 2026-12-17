@@ -7,7 +7,7 @@
 #include "GLI/matstack.h"
 #include "GLI/watrplan.h"
 #include "GAM/GAM_types.h"
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_WinMain.h"
 #include "TMP/Tmp_Ext.h"
 
 #include "GLI/Object.h"
@@ -22,7 +22,6 @@
 #include "GLI/devinfo.h"
 
 #include <string.h>
-#include "GLI/GLI_pc.h"
 
 #include "SND/SND.h"
 
@@ -52,7 +51,7 @@ static const unsigned long GLI_K_xOneOver100_bits = 0x3C23D70Au;
 #include "GLI/Init_Gli_helpers.h"
 #include "GLI/GLI_globals.h"
 #include "GAM/GAM_types.h"
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_WinMain.h"
 #include "GLI/cpu_timer.h"
 #include "GLI/GLD.h"
 #include "GLD/GLD_Pub.h"
@@ -61,7 +60,7 @@ static const unsigned long GLI_K_xOneOver100_bits = 0x3C23D70Au;
 #include <ctype.h>
 #include <stdio.h>
 #include <string.h>
-#include "FIL/FIL_pc.h"
+#include "FIL/Specif/PC_Ini.h"
 #if defined(RAYMAN2_USER_FOLDER)
 #include "GAM/GAM_userdir.h"
 #endif
@@ -117,12 +116,12 @@ unsigned long __cdecl GLI_fn_lDisplayModeHeight(void)
     return GLI_PC_a_stDisplayMode[GLI_PC_g_lCurrentModeIndex].ulHeight;
 }
 
-unsigned long __cdecl GLI_PC_fn_ulDisplayModeBpp(void)
+unsigned long __cdecl GLI_fn_lDisplayModeBPP(void)
 {
     return GLI_PC_a_stDisplayMode[GLI_PC_g_lCurrentModeIndex].ulBpp;
 }
 
-void __cdecl GLI_PC_fn_vAddDisplayMode(long lModeId, long lWidth, long lHeight, long lBpp)
+void __cdecl GLI_fn_lAddDisplayMode(long lModeId, long lWidth, long lHeight, long lBpp)
 {
     GLI_PC_tdstDisplayMode         *p_stTable = GLI_PC_a_stDisplayMode;
     GLI_PC_tdstStandardDisplayMode *p_stStd   = GLI_PC_a_stStandardDisplayMode;
@@ -180,13 +179,13 @@ long __cdecl pc_GLI_lIsResolutionAvailable(long lSlot)
 }
 
 /* 0x004221F0 */
-long __cdecl pc_GLI_lGetNbResolutions(void)
+long __cdecl GLI_fn_lGetNumberOfDisplayModes(void)
 {
     return (long)GLI_PC_g_ulNbDisplayModes;
 }
 
 /* 0x00422200 */
-long __cdecl pc_GLI_lGetCurrentResolution(void)
+long __cdecl GLI_fn_lGetCurrentDisplayMode(void)
 {
     long lSlot;
 
@@ -200,7 +199,7 @@ long __cdecl pc_GLI_lGetCurrentResolution(void)
 }
 
 /* 0x00422230 */
-long __cdecl pc_GLI_bGetResolutionSize(long lMode, long *p_lWidth, long *p_lHeight)
+long __cdecl GLI_fn_lGetDisplayModeParameters(long lMode, long *p_lWidth, long *p_lHeight)
 {
     if (lMode < 0 || lMode >= (long)GLI_PC_g_ulNbDisplayModes)
         return 0;
@@ -214,7 +213,7 @@ long __cdecl GLI_fn_lGetDisplayModeDescription(long lMode, char *szName)
 {
     long lWidth, lHeight;
 
-    if (!pc_GLI_bGetResolutionSize(lMode, &lWidth, &lHeight))
+    if (!GLI_fn_lGetDisplayModeParameters(lMode, &lWidth, &lHeight))
         return 0;
     sprintf(szName, "%dx%d", (int)lWidth, (int)lHeight);
     return 1;
@@ -255,8 +254,8 @@ long __cdecl GLI_fn_iSaveCurrentDisplayMode(void)
 {
     char szMode[32];
 
-    sprintf(szMode, "%d - %d x %d x %d", (int)GLI_fn_lIsFullScreenMode(), (int)GLI_fn_lDisplayModeWidth(), (int)GLI_fn_lDisplayModeHeight(), (int)GLI_PC_fn_ulDisplayModeBpp());
-    GLI_PC_fn_vWriteIniString("Rayman2", "GLI_Mode", szMode);
+    sprintf(szMode, "%d - %d x %d x %d", (int)GLI_fn_lIsFullScreenMode(), (int)GLI_fn_lDisplayModeWidth(), (int)GLI_fn_lDisplayModeHeight(), (int)GLI_fn_lDisplayModeBPP());
+    GAM_fn_vWriteStringInUbiIniFile("Rayman2", "GLI_Mode", szMode);
     return 1;
 }
 

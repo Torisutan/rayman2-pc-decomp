@@ -27,7 +27,7 @@ void __cdecl MGT_PC_fn_vUnlinkMagnetModification(MGT_tdstMagnetModification *p_s
 }
 
 /* 0x00441FF0 */
-void __cdecl MGT_PC_fn_vDestroyModifiedObject(short sModuleIdx)
+void __cdecl MGT_fn_vDeleteModifiedObject(short sModuleIdx)
 {
     MGT_tdstModifiedObject *p_stObj = g_aModifiedObjects[sModuleIdx];
     GEO_tdstGeometricObject *p_stGeo = p_stObj->p_stMorphedObject;
@@ -55,7 +55,7 @@ void __cdecl MGT_fn_vDestroySubByTag(short sModuleIdx, short sSubTag)
     {
         if (*p_pstSlot != NULL && (*p_pstSlot)->xIndexOfActivatedMagnet == sSubTag)
         {
-            MGT_PC_fn_vDestroyMagnetModification(*p_pstSlot);
+            MGT_fn_vDeleteMagnetModification(*p_pstSlot);
             return;
         }
     }
@@ -73,7 +73,7 @@ void __cdecl MGT_fn_vReleasePendingIfEmpty(short sModuleIdx)
     }
 
     if (sIdx == MGT_MAX_NUMBEROF_MAGNETS)
-        MGT_PC_fn_vDestroyModifiedObject(sModuleIdx);
+        MGT_fn_vDeleteModifiedObject(sModuleIdx);
 }
 
 /* 0x00442110 */
@@ -98,11 +98,11 @@ MGT_tdstMagnetModification *__cdecl MGT_PC_fn_p_stFindOrAllocMagnetModification(
         sIdx++;
     } while (sIdx < MGT_MAX_NUMBEROF_MAGNETS);
 
-    return MGT_PC_fn_p_stAllocMagnetModification(sSubTag, sModuleIdx);
+    return MGT_fn_hCreateMagnetModification(sSubTag, sModuleIdx);
 }
 
 /* 0x00442160 */
-MGT_tdstMagnetModification *__cdecl MGT_PC_fn_p_stAllocMagnetModification(short sActivatedMagnet, short sModuleIdx)
+MGT_tdstMagnetModification *__cdecl MGT_fn_hCreateMagnetModification(short sActivatedMagnet, short sModuleIdx)
 {
     MGT_tdstModifiedObject *p_stObj = g_aModifiedObjects[sModuleIdx];
     MS_tdxHandleToMSMagnet  hMagnet = M_GetMSHandle(g_aActiveMagnets[sActivatedMagnet], MSMagnet);
@@ -147,7 +147,7 @@ void __cdecl MGT_fn_vClearSubBitmapB(void *p_stSub)
 }
 
 /* 0x004422E0 */
-void __cdecl MGT_PC_fn_vDestroyMagnetModification(MGT_tdstMagnetModification *p_stMod)
+void __cdecl MGT_fn_vDeleteMagnetModification(MGT_tdstMagnetModification *p_stMod)
 {
     TMP_fn_vFree((void **)&p_stMod->d_cFieldBitsInfluencedPoints);
     TMP_fn_vFree((void **)&p_stMod->d_cFieldBitsModifiedPoints);

@@ -7,7 +7,7 @@
 #include "GLI/matstack.h"
 #include "GLI/watrplan.h"
 #include "GAM/GAM_types.h"
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_WinMain.h"
 #include "TMP/Tmp_Ext.h"
 
 #include "GLI/Object.h"
@@ -22,7 +22,6 @@
 #include "GLI/devinfo.h"
 
 #include <string.h>
-#include "GLI/GLI_pc.h"
 
 #include "SND/SND.h"
 
@@ -54,7 +53,7 @@ static long GLI_PC_s_bFirstInitPending = 1;   /* 0x0049FD0C */
 #include "GLI/Init_Gli_helpers.h"
 #include "GLI/GLI_globals.h"
 #include "GAM/GAM_types.h"
-#include "GAM/GAM_pc.h"
+#include "GAM/Specif/PC_WinMain.h"
 #include "GLI/cpu_timer.h"
 #include "GLI/GLD.h"
 #include "GLD/GLD_Pub.h"
@@ -63,7 +62,7 @@ static long GLI_PC_s_bFirstInitPending = 1;   /* 0x0049FD0C */
 #include <ctype.h>
 #include <stdio.h>
 #include <string.h>
-#include "FIL/FIL_pc.h"
+#include "FIL/Specif/PC_Ini.h"
 #if defined(RAYMAN2_USER_FOLDER)
 #include "GAM/GAM_userdir.h"
 #endif
@@ -96,8 +95,7 @@ typedef struct GLI_PC_tdstDisplayMode_
 #include "GLI/texture_lifecycle.h"
 #include "GLD/GLD_Pub.h"
 #include "MMG/SNA_reloc.h"
-void          __cdecl GLI_PC_fn_vLoadTexGlobalsTail(void);     /* 0x00423640 */
-void          __cdecl GLI_PC_fn_vLoadTexGlobalsFull(void);     /* 0x004237f0 */
+#include "GLI/misc_trivial.h"
 
 void __cdecl GLI_xInitGli(void)
 {
@@ -134,7 +132,7 @@ void __cdecl GLI_xInitGli(void)
     GLI_PC_g_stGliCaps.xRefreshRate = 0.0f;
 
     GLI_DRV_g_xInitDriver((HWND)GAM_fn_hGetWindowHandle(), GLI_fn_lIsFullScreenMode(),
-                          GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight(), GLI_PC_fn_ulDisplayModeBpp());
+                          GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight(), GLI_fn_lDisplayModeBPP());
 
     if ((GLI_PC_g_stGliCaps.xRefreshRate < GLI_K_xRefreshRateMin) ||
         !(GLI_PC_g_stGliCaps.xRefreshRate < GLI_K_xRefreshRateMax)) {
@@ -177,7 +175,7 @@ void __cdecl GLI_vEndofGeometricLoad(void)
         GLI_PC_fn_vLoadTexGlobalsFull();
     }
     if (SNA_g_pGptContext != NULL) {
-        SNA_PC_vFreeGptTable(SNA_g_pGptContext);
+        SNA_fn_pFreeRelocationTable(SNA_g_pGptContext);
     }
     SNA_g_pGptContext = NULL;
 }
@@ -186,12 +184,12 @@ void __cdecl GLI_vEndofGeometricLoad(void)
 /* 0x00421860 */
 void __cdecl GLI_vSignalCurrentMemoryChannel(unsigned char CurrentChannel)
 {
-    GLI_PC_fn_vSetCurrentTextureMemoryChannel(CurrentChannel);
+    GLI_TEX_vSignalCurrentMemoryChannel(CurrentChannel);
 }
 
 void __cdecl GLI_vKillMemoryChannel(unsigned char CurrentChannel)
 {
-    GLI_PC_fn_vUnloadTexturesOfKey(CurrentChannel);
+    GLI_TEX_vKillMemoryChannel(CurrentChannel);
 }
 
 #define GLI_PC_M_ulPack4444Texel(x) \

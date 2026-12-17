@@ -5,8 +5,7 @@
 #include "ACP/ACP_types.h"
 #include "ERM/CpaError.h"
 
-typedef GMT_tdxHandleToGameMaterial (*GMT_tdfn_hVirtualCreate)(void);
-extern GMT_tdfn_hVirtualCreate GMT_p_fn_hVirtualCreate; /* 0x004B72B8 */
+#include "GMT/GmtStruc.h"
 
 #define ERM_fn_ucInitErrMsg_call     Erm_fn_ucInitErrMsg
 
