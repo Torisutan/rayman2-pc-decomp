@@ -365,8 +365,8 @@ void __cdecl MOR_PC_fn_vCleanAllMorphTasks(void)
     short i;
 
     for (i = 0; (int)i <= MaxMorphTask; i++)
-        if (*((unsigned char *)MorphList + (int)i * 0x30) != 0)
-            MOR_fn_vCleanMorphTask((MOR_tdstMorphStruct *)((char *)MorphList + (int)i * 0x30));
+        if (*((unsigned char *)MorphList + (int)i * sizeof(MOR_tdstMorphStruct)) != 0)
+            MOR_fn_vCleanMorphTask((MOR_tdstMorphStruct *)((char *)MorphList + (int)i * sizeof(MOR_tdstMorphStruct)));
 }
 
 /* 0x0045dc60 */
@@ -454,9 +454,6 @@ void __cdecl MOR_fn_vDoMorph(ACP_tdxIndex _xIndex)
 
 void *__cdecl MOR_fn_xCopyGeometricObjectForMorph(GEO_tdstGeometricObject *_pGeometricObjectToCopy)
 {
-    /* 0x444470 */
-    static const unsigned long aulElementSize[10] =
-        { 0, 0x20, 0x10, 0xc, 0x1c, 0x10, 0x14, 8, 8, 0xc };
     GEO_tdstGeometricObject *pNew;
     short xNbPoints   = (short)_pGeometricObjectToCopy->xNbPoints;
     short xNbElements = (short)_pGeometricObjectToCopy->xNbElements;

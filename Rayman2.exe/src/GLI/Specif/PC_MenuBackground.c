@@ -115,7 +115,7 @@ void __cdecl GLI_fn_vDisplayMenuBackground(void *pvParam)
 
     GLI_vFogOff();
     GLI_BIG_GLOBALS->p_stVpt = 0;
-    GLI_BIG_GLOBALS->lHierachDrawMask = (long)0xf7fffbffUL;
+    GLI_BIG_GLOBALS->lHierachDrawMask = ~(GLI_C_lIsWriteZBuffer | GLI_C_lIsTestingBackface);
     GLI_BIG_GLOBALS->lClippingModeMask = 0;
     GLI_BIG_GLOBALS->p_stObj = GLI_PC_g_p_stMenuBackgroundGeometricObject;
     GLI_BIG_GLOBALS->gs_st_CurrentMatrix = 0;
@@ -149,7 +149,7 @@ void __cdecl GLI_fn_vDisplayMenuBackground(void *pvParam)
         {
             GLI_BIG_GLOBALS->GLI_ScreenPoint[ulCell].xX = (float)ulX;
             GLI_BIG_GLOBALS->GLI_ScreenPoint[ulCell].xY = (float)ulY;
-            *(unsigned long *)&GLI_BIG_GLOBALS->GLI_ScreenPoint[ulCell].xOoZ = 0x38d1b717UL;
+            GLI_BIG_GLOBALS->GLI_ScreenPoint[ulCell].xOoZ = 0.0001f;
             ulCell++;
             ulX = ulX + ulColStep;
         } while (--iCol != 0);
