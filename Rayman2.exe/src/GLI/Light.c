@@ -88,23 +88,32 @@ void __cdecl GLI_vSetLightActivityForChar(int iNum, unsigned char ucState)
 
 unsigned char __cdecl GLI_bDoesLightAffectBV(struct GLI_tdstLight_ *p_stLight, MTH3D_tdstVector *p_stCenter, MTH_tdxReal xRadius)
 {
-    MTH3D_tdstVector stDist;
     MTH_tdxReal xDist;
 
     switch (p_stLight->lTypeOfLight)
     {
     case GLI_C_lSphericalLight:
     case GLI_C_lHotSpotLight:
-        xRadius = MTH_M_xAdd(p_stLight->xFar, xRadius);
-        MTH3D_M_vSubVector(&stDist, p_stCenter, &p_stLight->stMatrix.stTranslationVectorPriv);
-        xDist = MTH3D_M_xSqrVector(&stDist);
-        xRadius = MTH_M_xSqr(xRadius);
+        {
+            MTH3D_tdstVector stDist;
+            MTH_tdxReal xReach;
+
+            xReach = MTH_M_xAdd(p_stLight->xFar, xRadius);
+            MTH3D_M_vSubVector(&stDist, p_stCenter, &p_stLight->stMatrix.stTranslationVectorPriv);
+            xDist = MTH3D_M_xSqrVector(&stDist);
+            xRadius = MTH_M_xSqr(xReach);
+        }
         break;
     case GLI_C_lParallelLight_With_Limit:
-        xRadius = MTH_M_xAdd(p_stLight->xRadius, xRadius);
-        MTH3D_M_vSubVector(&stDist, p_stCenter, &p_stLight->stMatrix.stTranslationVectorPriv);
-        xDist = MTH3D_M_xSqrVector(&stDist);
-        xRadius = MTH_M_xSqr(xRadius);
+        {
+            MTH3D_tdstVector stDist;
+            MTH_tdxReal xReach;
+
+            xReach = MTH_M_xAdd(p_stLight->xRadius, xRadius);
+            MTH3D_M_vSubVector(&stDist, p_stCenter, &p_stLight->stMatrix.stTranslationVectorPriv);
+            xDist = MTH3D_M_xSqrVector(&stDist);
+            xRadius = MTH_M_xSqr(xReach);
+        }
         break;
     case GLI_C_lParallelLight:
     case GLI_C_lAmbientLight:
@@ -469,20 +478,19 @@ void __cdecl GLI_PC_fn_vAccumulateLightAttenuatedColor(struct GLI_tdstLight_ *p_
     float                    xFar2;
     float                    xInvSpan;
     float                    xMaxScale;
-    float                    xDx;
-    float                    xDy;
-    float                    xDz;
+    MTH3D_tdstVector         stDiff;
     float                    xDist2;
     float                    xFactor;
     GLI_tdstAligned3DVector *p_stVtx;
     GLI_tdstAligned3DVector *p_stVtxEnd;
 
-    xNear2 = p_stLight->xNear * p_stLight->xNear;
-    xFar2  = p_stLight->xFar * p_stLight->xFar;
-    if (xNear2 == xFar2) {
-        xInvSpan = 1.0f;
-    } else {
+    /* 0x42772F */
+    xNear2 = MTH_M_xSqr(p_stLight->xNear);
+    xFar2  = MTH_M_xSqr(p_stLight->xFar);
+    if (xNear2 != xFar2) {
         xInvSpan = 1.0f / (xFar2 - xNear2);
+    } else {
+        xInvSpan = 1.0f;
     }
     xMaxScale = POS_fn_xGetMaxScale(p_stEngine->gs_st_CurrentMatrix);
     POS_fn_vMulMatrixMatrix(&stCombined, p_stEngine->gs_st_CameraMatrix, &p_stLight->stMatrix);
@@ -490,40 +498,32 @@ void __cdecl GLI_PC_fn_vAccumulateLightAttenuatedColor(struct GLI_tdstLight_ *p_
 
     p_stVtx    = p_stEngine->GLI_TurnedScaledDisplecedPoint;
     p_stVtxEnd = p_stVtx + p_stObj->xNbPoints;
-    while (p_stVtxEnd > p_stVtx) {
-        xDx = stOrigin.xX - p_stVtx->xX;
-        xDy = stOrigin.xY - p_stVtx->xY;
-        xDz = stOrigin.xZ - p_stVtx->xZ;
-        xDist2 = xDx * xDx;
-        if ((xDist2 < xFar2) && ((xDist2 = xDy * xDy + xDist2) < xFar2)) {
-            xDist2 = xDz * xDz + xDist2;
-            if (xNear2 <= xDist2) {
-                if (xFar2 <= xDist2) {
-                    p_stVtx++;
-                    p_xAccum += 4;
-                    continue;
-                }
+    for (; p_stVtx < p_stVtxEnd; p_stVtx++, p_xAccum += 4) {
+        /* 0x4277DA */
+        MTH3D_M_vSubVector(&stDiff, &stOrigin, (MTH3D_tdstVector *)p_stVtx);
+        if (((xDist2 = stDiff.xX * stDiff.xX) < xFar2)
+            && ((xDist2 = stDiff.xY * stDiff.xY + xDist2) < xFar2)) {
+            xDist2 = stDiff.xZ * stDiff.xZ + xDist2;
+            /* 0x427833 */
+            if (xDist2 < xNear2) {
+                if (xDist2 != 0.0f)
+                    xFactor = xMaxScale;
+                else
+                    xFactor = 1.0f;
+            } else if (xDist2 < xFar2) {
                 xFactor = (xFar2 - xDist2) * xMaxScale * xInvSpan;
             } else {
-                xFactor = xMaxScale;
-                if (xDist2 == 0.0f) {
-                    xFactor = 1.0f;
-                }
+                continue;
             }
             if (p_stLight->ucIsAlpha != 1) {
                 p_xAccum[0] = p_stLight->stColor.xR * xFactor + p_xAccum[0];
                 p_xAccum[1] = p_stLight->stColor.xG * xFactor + p_xAccum[1];
                 p_xAccum[2] = p_stLight->stColor.xB * xFactor + p_xAccum[2];
-                if (p_stLight->ucIsAlpha != 0) {
-                    p_stVtx++;
-                    p_xAccum += 4;
+                if (p_stLight->ucIsAlpha != 0)
                     continue;
-                }
             }
             p_xAccum[3] = p_stLight->stColor.xA * xFactor + p_xAccum[3];
         }
-        p_stVtx++;
-        p_xAccum += 4;
     }
 }
 
@@ -849,28 +849,38 @@ void __cdecl GLI_PC_fn_vOffsetVerticesByLightProjection(struct GLI_tdstLight_ *p
     float axProj[2500];
     MTH3D_tdstMatrix *p_stMat;
     MTH3D_tdstVector *p_stIn;
+    MTH3D_tdstVector stDir;
+    float *p_xMat;
+    float xSum;
+    float *p_xProj;
     float *p_xWrite;
     float *p_xEnd;
-    float xL3C;
-    float xL48;
-    float xL54;
+    MTH3D_tdstVector stLine;
     short wCount;
     int   iVtx;
     unsigned char ucMode;
 
     p_stMat = &p_stGlobals->gs_st_CurrentMatrix->stRotationMatrixPriv;
-    xL3C = p_stLight->stMatrix.stRotationMatrixPriv.stCol_0.xZ;
-    xL48 = p_stLight->stMatrix.stRotationMatrixPriv.stCol_1.xZ;
-    xL54 = p_stLight->stMatrix.stRotationMatrixPriv.stCol_2.xZ;
+    MTH3D_M_vGetLineInMatrix(&stLine, &p_stLight->stMatrix.stRotationMatrixPriv, 2);
+
+    /* 0x4284F8 */
+    p_xMat = &p_stMat->stCol_0.xX;
+    xSum = stLine.xX * *p_xMat++;
+    xSum = stLine.xY * *p_xMat++ + xSum;
+    stDir.xX = stLine.xZ * *p_xMat++ + xSum;
+    xSum = stLine.xX * *p_xMat++;
+    xSum = stLine.xY * *p_xMat++ + xSum;
+    stDir.xY = stLine.xZ * *p_xMat++ + xSum;
+    xSum = stLine.xX * *p_xMat++;
+    xSum = stLine.xY * *p_xMat++ + xSum;
+    stDir.xZ = stLine.xZ * *p_xMat++ + xSum;
 
     wCount = p_stVtxBlock->xNbPoints;
     p_stIn = p_stVtxBlock->d_stListOfPointsNormals;
-    for (iVtx = 0; iVtx < (int)wCount; iVtx++) {
-        axProj[iVtx] = (xL54 * p_stMat->stCol_0.xZ + xL48 * p_stMat->stCol_0.xY + xL3C * p_stMat->stCol_0.xX) * p_stIn->xX;
-        axProj[iVtx] = (xL54 * p_stMat->stCol_1.xZ + xL48 * p_stMat->stCol_1.xY + xL3C * p_stMat->stCol_1.xX) * p_stIn->xY
-                       + axProj[iVtx];
-        axProj[iVtx] = (xL54 * p_stMat->stCol_2.xZ + xL48 * p_stMat->stCol_2.xY + xL3C * p_stMat->stCol_2.xX) * p_stIn->xZ
-                       + axProj[iVtx];
+    for (p_xProj = axProj; p_xProj < axProj + wCount; p_xProj++) {
+        *p_xProj = stDir.xX * p_stIn->xX;
+        *p_xProj = stDir.xY * p_stIn->xY + *p_xProj;
+        *p_xProj = stDir.xZ * p_stIn->xZ + *p_xProj;
         p_stIn++;
     }
 
@@ -1003,15 +1013,14 @@ void __cdecl GLI_vSendObjectToParallelLightOtherType(struct GLI_tdstLight_ *p_st
     POS_fn_vMulMatrixVertex(&stCentre, p_stEngine->gs_st_CameraMatrix,
                             &p_stEngine->stCenterOfCurrentBoundingSphere);
     POS_fn_xGetMaxScale(p_stEngine->gs_st_CurrentMatrix);
-    xR2 = p_stLight->xRadius * p_stLight->xRadius;
+    /* 0x4289EC */
+    xR2 = MTH_M_xSqr(p_stLight->xRadius);
 
     /* 0x4289FE */
     if (MTH_M_bDifferentZero(p_stEngine->stRadiusOfCurrentBoundingSphere)) {
-        stDiff.xX = stLightPos.xX - stCentre.xX;
-        stDiff.xY = stLightPos.xY - stCentre.xY;
-        stDiff.xZ = stLightPos.xZ - stCentre.xZ;
-        xRsq = stDiff.xY * stDiff.xY + stDiff.xX * stDiff.xX;
-        xRsq = stDiff.xZ * stDiff.xZ + xRsq;
+        /* 0x428A25 */
+        MTH3D_M_vSubVector(&stDiff, &stLightPos, &stCentre);
+        xRsq = MTH3D_M_xSqrVector(&stDiff);
         if (MTH_fn_fSquareRootOpt(xRsq) < p_stEngine->stRadiusOfCurrentBoundingSphere + p_stLight->xRadius) {
             return;
         }

@@ -7171,7 +7171,7 @@
 "addr": "0x00426A80",
 "name": "GLI_bDoesLightAffectBV",
 "src": "src/GLI/Light.c",
-"len": 232,
+"len": 260,
 "verdict": "MISMATCH"
 },
 {
@@ -7388,8 +7388,8 @@
 "addr": "0x00427720",
 "name": "GLI_PC_fn_vAccumulateLightAttenuatedColor",
 "src": "src/GLI/Light.c",
-"len": 448,
-"verdict": "MISMATCH"
+"len": 432,
+"verdict": "EXACT"
 },
 {
 "addr": "0x004278D0",
@@ -7444,7 +7444,7 @@
 "addr": "0x004284C0",
 "name": "GLI_PC_fn_vOffsetVerticesByLightProjection",
 "src": "src/GLI/Light.c",
-"len": 453,
+"len": 492,
 "verdict": "MISMATCH"
 },
 {
@@ -7465,7 +7465,7 @@
 "addr": "0x00428970",
 "name": "GLI_vSendObjectToParallelLightOtherType",
 "src": "src/GLI/Light.c",
-"len": 804,
+"len": 834,
 "verdict": "MISMATCH"
 },
 {
