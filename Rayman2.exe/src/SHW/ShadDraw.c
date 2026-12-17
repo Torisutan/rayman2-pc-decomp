@@ -110,20 +110,20 @@ void __cdecl SHW_fn_vSentToViewPort(struct GLD_tdstViewportAttributes_ *p_stVpt,
     GEO_vSetGameMaterialOfIndexedTriangles(hObject, g_p_hHandleOfElementForShadow[g_xIndexOfShadow], g_hShadowPolygonGameMaterial);
     HIE_fn_bLoadIdentity();
 
-    if (fn_ulStandardGameGetCustomBitsSO(p_stSuperObject) & 0x200000UL) {
+    if (fn_ulStandardGameGetCustomBitsSO(p_stSuperObject) & GAM_C_CustBitUsesTransparencyZone) {
         fGlobalAlphaTemp = GLI_vGetGlobalAlpha();
         xTransparence = p_stSuperObject->fTransparenceLevel;
         GLI_vSetGlobalAlpha(GEO_xGetZFarTransparencyLevel() * xTransparence);
-        ulDrawModeMask &= 0xFFFBFFF7UL;
+        ulDrawModeMask &= ~(GLI_C_lNotForceZSorting | GLI_C_lIsNotGrided);
         bTransparenceSetting = TRUE;
     } else if ((p_stSuperObject->lDrawModeMask & 8) == 0) {
-        ulDrawModeMask &= 0xFFFBFFF7UL;
+        ulDrawModeMask &= ~(GLI_C_lNotForceZSorting | GLI_C_lIsNotGrided);
         fGlobalAlphaTemp = GLI_vGetGlobalAlpha();
         xTransparence = p_stSuperObject->fTransparenceLevel;
         GLI_vSetGlobalAlpha(xTransparence);
         bTransparenceSetting = TRUE;
     } else {
-        lAdditionnalDrawMask = 0xF7FC0000UL;
+        lAdditionnalDrawMask = - GLI_C_lNotForceZSorting - GLI_C_lIsWriteZBuffer;
     }
 
     GLI_xSendObjectToViewportWithLights(p_stVpt, hObject, lAdditionnalDrawMask | ulDrawModeMask);
@@ -199,7 +199,7 @@ void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
     p_ucSectorSO = _hSprObjSector;
 
     if (M_GetMSHandle(p_ucSO, 3dData)->p_stShadowMaterial != 0
-        && (p_ucSO->ulFlags & 0x20UL) == 0
+        && (p_ucSO->ulFlags & HIE_C_Flag_ulSuperimposed) == 0
         && (M_GetMSHandle(p_ucSO, StandardGame)->ucMiscFlags & 4) != 0
         && ((((ulCustomBits = fn_ulStandardGameGetCustomBitsSO(hHandleOfCharacter)) & GAM_C_CustBitUsesTransparencyZone) == 0)
             || GEO_xGetZFarTransparencyLevel() != 0.0f)
@@ -323,9 +323,9 @@ void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
             xDepthY = stBoxMin.xY * xSizeB2;
 
             if (((((g_cSinusEffectState == 1)
-                   && (hHitSO->lDrawModeMask & 0x80000000UL) == 0)
+                   && (hHitSO->lDrawModeMask & GLI_C_lHasNotSinusEffect) == 0)
                   || (g_cSinusEffectState == 2
-                      && (hHitSO->lDrawModeMask & 0x80000000UL) != 0))
+                      && (hHitSO->lDrawModeMask & GLI_C_lHasNotSinusEffect) != 0))
                  || g_cSinusEffectState == 3)
                 && (stHit.xZ = stHit.xZ + SCT_PC_g_xMirrorHeightOffset,
                     stOrigin.xZ - stHit.xZ < 0.3))

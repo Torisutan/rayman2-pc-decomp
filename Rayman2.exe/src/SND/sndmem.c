@@ -282,15 +282,15 @@ typedef void *(__stdcall *t_SND_PtrVoidFn)(void);
 
 #endif
 
+#define C_SND_MAINBLOCK_SIZE 100*1024
+#define C_SND_MAPBLOCK_SIZE 10*1024
+
 void SND_CALL SND_fn_vInitMallocSnd(void)
 {
-    Mmg_fn_v_InitMmg(g_ucSndModuleId, 2, 0x186A0);
-    Mmg_fn_vInitSpecificBlock(0, g_ucSndModuleId,
-                              g_a_p_stMmgModuleBlocksInfo[g_ucSndModuleId],
-                              0x19000, 0x186A0, 1, 0);
-    Mmg_fn_vInitSpecificBlock(1, g_ucSndModuleId,
-                              g_a_p_stMmgModuleBlocksInfo[g_ucSndModuleId],
-                              0x2800, 0x186A0, 1, 0);
+    Mmg_M_InitMmg(Snd);
+
+    Mmg_M_InitSpecificBlock(Snd,E_ucSndBlockMain,C_SND_MAINBLOCK_SIZE, C_ulDefaultMaxNbStaticMalloc, 1, 0);
+    Mmg_M_InitSpecificBlock(Snd,E_ucSndBlockMap,C_SND_MAPBLOCK_SIZE, C_ulDefaultMaxNbStaticMalloc, 1, 0);
 
     SND_fn_vEnterCriticalSectionForErrorDisplay();
     if (Erm_fn_uwCheckError(g_ucSndModuleId,
@@ -319,7 +319,7 @@ void *SND_CALL SND_fn_pvMallocSnd(unsigned long nb_octets)
     unsigned char  ucChannel;
 
     ucChannel = Mmg_fn_ucGiveChannelId(SND_pc_M_ulGetCurrentThreadId(), 0);
-    Mmg_fn_v_SetModeAlloc(g_ucSndModuleId, 0xFF, ucChannel);
+    Mmg_M_SetModeAlloc4Ch(Snd,E_ucDynamic,ucChannel);
     ptr_temp = fn_p_vGenAlloc(nb_octets, ucChannel);
 
     SND_fn_vEnterCriticalSectionForErrorDisplay();
@@ -367,7 +367,7 @@ void *SND_CALL SND_fn_pvReAllocSnd(void *pvPtr, unsigned long ulNbBytes)
     void          *pvNew;
 
     ucChannel = Mmg_fn_ucGiveChannelId(SND_pc_M_ulGetCurrentThreadId(), 0);
-    Mmg_fn_v_SetModeAlloc(g_ucSndModuleId, 0xFF, ucChannel);
+    Mmg_M_SetModeAlloc4Ch(Snd,E_ucDynamic,ucChannel);
     pvNew = fn_p_vGenRealloc(pvPtr, ulNbBytes, ucChannel);
 
     SND_fn_vEnterCriticalSectionForErrorDisplay();
@@ -453,9 +453,7 @@ void SND_CALL SND_fn_vFreeSndEx(unsigned char id_block, void *pvPtr)
 
 void SND_CALL SND_fn_vResizeMemoryBlockSnd(unsigned char id_block, unsigned long ulSize)
 {
-    Mmg_fn_vInitSpecificBlock(id_block, g_ucSndModuleId,
-                              g_a_p_stMmgModuleBlocksInfo[g_ucSndModuleId],
-                              ulSize, 0x186A0, 1, 0);
+    Mmg_M_InitSpecificBlock(Snd,id_block,ulSize, C_ulDefaultMaxNbStaticMalloc, 1, 0);
 }
 
 #if defined(_DLL_COMPILATION_MODE)
