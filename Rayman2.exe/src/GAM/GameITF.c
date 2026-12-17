@@ -834,7 +834,7 @@ int GAM_PC_fn_vHandleWmPowerBroadcast(WPARAM wParam, LPARAM lParam,
             return 1;
 
         default:
-            *p_lResult = 0x424D5144;
+            *p_lResult = BROADCAST_QUERY_DENY;
     }
     return 1;
 }

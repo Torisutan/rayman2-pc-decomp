@@ -707,7 +707,7 @@ void __cdecl fn_vOperatorSetField(unsigned long ulFieldId, void *p_stContext,
                                   void *p_stGetSetParam)
 {
     if (fn_ucSetFieldValue(ulFieldId, p_stContext, (AI_tdstGetSetParam *)p_stGetSetParam) == 0)
-        fn_vOnAIErm_M_UpdateLastError(0x22, (char *)0);
+        fn_vOnAIErm_M_UpdateLastError(E_uwAIFatalInvalidAccessToField, (char *)0);
 }
 
 /* 0x00482520 */

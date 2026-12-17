@@ -590,7 +590,7 @@ void AGO_vProcessAllParts(GLD_tdstViewportAttributes *p_stVpt)
             {
                 if ((p->ulType & AGO_ENDASPLOUF) && (p->ulType & AGO_ZELDA) &&
                     (MTH_C_ZERO < FLOAT_RANGED_RANDOM(-MTH_M_xLongToReal(6), MTH_C_ONE)))
-                    AGO_vAddParticle(0x44, &p->vPosition, &p->vDirection,
+                    AGO_vAddParticle(68, &p->vPosition, &p->vDirection,
                                      p->VisualMaterial, 1.0f);
                 p->ulType |= AGO_MUSTDIE;
             }

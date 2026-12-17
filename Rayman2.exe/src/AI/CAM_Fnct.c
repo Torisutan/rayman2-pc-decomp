@@ -344,7 +344,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stGetTargetedSuperObject(
     p_stValue->uParam.p_stEngObjValue = (hSuperObjectTargeted == NULL) ? NULL :
         ((hSuperObjectTargeted->ulTypeOfLinkedObject != AI_C_HIE_C_ulActor) ? NULL :
          hSuperObjectTargeted->hLinkedObject.p_Void);
-    p_stValue->eType = 0x0b;
+    p_stValue->eType = E_vt_Perso;
     return p_stNext;
 }
 
@@ -472,7 +472,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stComputeTargetWithTgtPerso(
     stStruct.hCineinfoWork->uwIAFlags = uwMemoFlags;
 
     MTH3D_M_vCopyVector((MTH3D_tdstVector *)p_stValue->uParam.a_xVectorValue, &stStruct.stCptPos.stTarget);
-    p_stValue->eType = 0x15;
+    p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }
 #define AI_CAM_c_RefAxisIsAlreadyComputed cRefAxisIsAlreadyComputed

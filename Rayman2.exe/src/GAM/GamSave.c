@@ -28,6 +28,7 @@ unsigned char GAM_g_ucSaveGameBeforeChangeLevel = 1;
 
 #define GAM_SS_pszEmptyPrefix  ("")
 
+#include "GAM/Macros.h"
 #include "GAM/GamSave.h"
 
 unsigned char fn_bPlayerSaveGameAll(void)
@@ -47,7 +48,7 @@ unsigned char fn_bLevelSaveGameAll(void)
     char  szPath[260];
 
     sprintf(szPath, "%s\\%s\\%s_%d.sav", FIL_PC_fn_szGetDirectoryOfSaveGame(), GAM_PC_g_a_szSlotDirName[0],
-            fn_p_szGetLevelName(), (int)((unsigned long)fn_lGetSubMapNumber() >> 0x10));
+            fn_p_szGetLevelName(), (int)GAM_M_GetSubMap(fn_lGetSubMapNumber()));
     /* 0x00410400 */
     return fn_bLevelSaveGameItSelf(szPath);
 }
@@ -80,7 +81,7 @@ unsigned char fn_bLoadLevelSaveGameAfterLoadLevel(void)
     char  szPath[260];
 
     sprintf(szPath, "%s\\%s\\%s_%d.sav", FIL_PC_fn_szGetDirectoryOfSaveGame(), GAM_PC_g_a_szSlotDirName[0],
-            fn_p_szGetLevelName(), (int)((unsigned long)fn_lGetSubMapNumber() >> 0x10));
+            fn_p_szGetLevelName(), (int)GAM_M_GetSubMap(fn_lGetSubMapNumber()));
     return SAI_fn_ucLoadPlayerValues(szPath);
 }
 
@@ -222,7 +223,7 @@ unsigned char __cdecl GAM_PC_fn_bBuildSaveSlotPath(char *pszOut, long lSlotId)
     char szPath[128];
 
     sprintf(szPath, "%s\\%s%i", FIL_PC_fn_szGetDirectoryOfSaveGame(), "Slot", (int)lSlotId);
-    if (strlen(szPath) > 0x80)
+    if (strlen(szPath) > sizeof(szPath))
         return 0;
     strcpy(pszOut, szPath);
     return 1;

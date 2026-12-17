@@ -121,7 +121,7 @@ MS_tdxHandleTo3dData __cdecl fn_h_3dDataRealAlloc(void)
     h_3dData->stSHWDeformationVector.xX = 0;
     h_3dData->stSHWDeformationVector.xY = 0;
     h_3dData->stSHWDeformationVector.xZ = 0;
-    *(unsigned long *)&h_3dData->xSHWHeight = 0x3E4CCCCDUL;
+    h_3dData->xSHWHeight = 0.2f;
 
     fn_v3dDataSetBrainComputationFrequency(h_3dData, 1);
     h_3dData->cBrainCounter = -1;
