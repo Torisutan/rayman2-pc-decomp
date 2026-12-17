@@ -121,7 +121,7 @@ void __cdecl GEO_fn_vAddObjectToBox(GEO_tdstGeometricObject *p_stObj, POS_tdstCo
                             }
                             p_stMax->xZ = hi;
                         }
-                        iOffset = iOffset + 0x2c;
+                        iOffset = iOffset + sizeof(GEO_tdstIndexedSprite);
                         iSprite = iSprite + 1;
                     } while (iSprite < piSpriteSet->xNbSprites);
                 }

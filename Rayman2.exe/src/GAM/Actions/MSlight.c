@@ -485,7 +485,7 @@ void __cdecl fn_vUpdateLight(HIE_tdstSuperObject *hSupObject)
 		POS_fn_vGetTranslationVector(&stMatrixD,&stDirection);
 		MTH3D_M_vAddVector(&stDirection,&stDirection,fn_p_stMSLightGetOffset(M_GetEngineObject(hSupObject)->h_MSLight));
 		GEO_vSetPointOfObject(M_GetEngineObject(hSupObject)->h_MSLight->p_stVisuLight,&stDirection,1);
-		GLI_xSendObjectToViewport(&g_stEngineStructure.stViewportAttr,M_GetEngineObject(hSupObject)->h_MSLight->p_stVisuLight,gp_stLight,0xffffffbf  );
+		GLI_xSendObjectToViewport(&g_stEngineStructure.stViewportAttr,M_GetEngineObject(hSupObject)->h_MSLight->p_stVisuLight,gp_stLight,GLI_C_lAllIsEnable - GLI_C_lIsNotDrawCollideInformation);
 	}
     }
 }

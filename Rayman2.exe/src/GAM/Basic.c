@@ -515,7 +515,7 @@ void __cdecl GAM_fn_vAskToChangeLevel(char *szNewLevelName, ACP_tdxBool _bAskFor
                             HIE_fn_vSuperObjectAddHead(p_stWorld, p_stSO);
                     }
 
-                    p_pvNew = (POS_tdstCompletePosition *)SAI_fn_p_vGetTableValuePointerOf((void *)&((MS_tdxHandleTo3dData)p_stEngine->h_3dData)->stGLIObjectMatrix, 0x32);
+                    p_pvNew = (POS_tdstCompletePosition *)SAI_fn_p_vGetTableValuePointerOf((void *)&((MS_tdxHandleTo3dData)p_stEngine->h_3dData)->stGLIObjectMatrix, M_3dData_SAIFlags);
                     *p_pvNew = *HIE_fn_hGetSuperObjectGlobalMatrix(p_stSO);
 
                     fn_vInitOneObject(p_stEngine, OTI_LoadSavedGame);

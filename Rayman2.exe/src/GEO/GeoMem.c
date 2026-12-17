@@ -20,9 +20,8 @@
 /* 0x0041BBE0 */
 void __cdecl GEO_xInitGEOError(void)
 {
-    if (g_ucGEOModuleId == 0xff)
-        g_ucGEOModuleId = Erm_fn_ucInitErrMsg();
-    Mmg_fn_v_InitMmg(g_ucGEOModuleId, 5, 0x186a0);
+    Erm_M_InitErrMsg(GEO);
+    Mmg_M_InitMmg(GEO);
     GLI_TEX_vSignalCurrentMemoryChannel(0xff);
     GEO_g_bDynamicAllocation = GEO_C_CanNotUseDynamic;
 }

@@ -11,6 +11,7 @@
 
 #define GLI_C_lIsNotWired							4
 #define GLI_C_lIsNotGrided							8
+#define GLI_C_lIsNotDrawCollideInformation			64
 #define GLI_C_lIsNotForceDefaultMaterial			256
 #define GLI_C_lIsTestingBackface					1024
 #define GLI_C_lIsNotDrawingSuperObjectBoundingVolume 2048

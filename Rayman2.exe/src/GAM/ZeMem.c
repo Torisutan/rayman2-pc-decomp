@@ -2,11 +2,12 @@
 #include "MMG/MMG_alloc.h"
 
 #include "MMG/CpaMmg.h"
+#include "GAM/Structur/MemGame.h"
 
 /* 0x004077A0 */
 void __cdecl fn_vFirstInitGameMemory(void)
 {
-    Mmg_fn_v_InitMmg(g_ucGameModuleId, 2, 0x186a0);
+    Mmg_M_InitMmg(Game);
     Mmg_fn_cCheckAlignmentValidity();
 }
 #include "GAM/GAM_globals.h"
