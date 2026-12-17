@@ -191,7 +191,7 @@ typedef struct SND_tdstIndexedOwner_
 SND_tdstIndexedInstance *__cdecl SND_pc_fn_p_stAddIndexedInstance(SND_tdstIndexedOwner *pOwner)
 {
     SND_tdstIndexedInstance *pNode =
-        (SND_tdstIndexedInstance *)SND_fn_pvMallocSndEx(E_ucSndBlockMain, 0x18);
+        (SND_tdstIndexedInstance *)SND_fn_pvMallocSndEx(E_ucSndBlockMain, sizeof(SND_tdstIndexedInstance));
 
     pNode->pZone = NULL;
     SNDLST2_M_DynamicInitElement(pNode);
@@ -413,7 +413,7 @@ SndBool __cdecl SND_fn_bLoadResBinarySnd(tdstBlockResourceDisk* disk,tdstBlockRe
 	        return(SND_fn_bLoadResBinaryRandom(disk,mem,pDataBloc));
 	        break;
 	default:
-	        SND_fn_vDisplayError(0x15, "");
+	        SND_fn_vDisplayError(E_uwSndInvalidTypeOfResource, "");
 	        return FALSE;
 	        break;
 	}
@@ -447,7 +447,7 @@ void __cdecl SND_fn_vUnLoadResSnd(tdstBlockResourceMem *mem)
             SND_fn_vUnLoadResMidi(mem);
 #endif
             break;
-        case 0xB:
+        case TYPE_THEME:
             SND_fn_vUnLoadResTheme(mem);
             break;
         default:

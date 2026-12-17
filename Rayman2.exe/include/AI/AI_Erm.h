@@ -20,6 +20,8 @@
 
 #define E_uwAIStartOfWarning ((unsigned short)0x42)
 
+#define E_uwAIWarningCanNotFree ((unsigned short)0x43)
+
 #define E_uwAIWarningScriptError ((unsigned short)0x4c)
 
 #define E_uwAIWarningEngineGoto ((unsigned short)0x4d)
