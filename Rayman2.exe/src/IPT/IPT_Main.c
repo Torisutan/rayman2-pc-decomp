@@ -146,9 +146,8 @@ int   IPT_g_FieldPadSector;
 /* 0x0042DE50 */
 void __cdecl IPT_fn_vFirstInitInput(void)
 {
-    if (g_ucIPTModuleId == 0xff)
-        g_ucIPTModuleId = Erm_fn_ucInitErrMsg();
-    Mmg_fn_v_InitMmg(g_ucIPTModuleId, 1, 0x186a0);
+    Erm_M_InitErrMsg(IPT);
+    Mmg_M_InitMmg(IPT);
     Mmg_fn_cCheckAlignmentValidity();
 }
 
@@ -358,13 +357,13 @@ unsigned char __cdecl IPT_fn_bAJoypadConnected(void)
 {
     const unsigned char *a_ucValideAndActiveDevice = IPT_g_hInputStructure.p_ucValideAndActiveDevice;
     unsigned char        ucConnected = 0;
-    unsigned int         uId         = 2;
+    unsigned int         uId         = IPT_E_Pad00DeviceEvent;
 
     do {
         if (a_ucValideAndActiveDevice[uId] == IPT_C_JoyKeywordDeviceActive)
             ucConnected = 1;
         uId++;
-    } while (uId <= 0x11);
+    } while (uId <= IPT_E_Pad15DeviceEvent);
 
     return ucConnected;
 }
@@ -545,7 +544,7 @@ char *__cdecl IPT_fn_szGetStringOf(IPT_tdxHandleToEntryElement hEntry)
 
     p_stKeyWord = hEntry->d_stKeyWordElementArray;
     uwType = (unsigned short)p_stKeyWord->u_ElementUnion.swKeyWord;
-    if (uwType == 0xf006)
+    if (uwType == (unsigned short)IPT_E_KeyWord_KeyPressed)
     {
         ucSelector = IPT_g_hInputStructure.ucKeyboardType;
         p_stKeyWord++;
@@ -553,7 +552,7 @@ char *__cdecl IPT_fn_szGetStringOf(IPT_tdxHandleToEntryElement hEntry)
             return IPT_fn_p_szGetNameOfKeyName((unsigned short)p_stKeyWord->u_ElementUnion.swKey, 0);
         return IPT_fn_p_szGetNameOfKeyName((unsigned short)p_stKeyWord->u_ElementUnion.swKey, 1);
     }
-    if (uwType == 0xf01a)
+    if (uwType == (unsigned short)IPT_PC_E_KeyWord_JoystickOrPadPressed)
         return IPT_fn_p_szGetNameOfKeyName((unsigned short)(p_stKeyWord[2].u_ElementUnion.swKey | 0x8000), 0);
     return (char *)p_stKeyWord;
 }

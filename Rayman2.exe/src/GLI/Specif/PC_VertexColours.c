@@ -4,7 +4,7 @@
 
 #define GLI_PC_M_ulBits(f)        (*(unsigned long *)&(f))
 #define GLI_PC_M_ulChan(f) \
-    ((GLI_PC_M_ulBits(f) & 0x400000ul) == 0ul ? 0ul : \
+    ((GLI_PC_M_ulBits(f) & 0x400000ul) == 0ul ? 0ul :   \
      (((GLI_PC_M_ulBits(f) >> 8) & 0xfful) == 0ul ? (GLI_PC_M_ulBits(f) & 0xfful) : 0xfful))
 
 void __cdecl GLI_PC_fn_vPackVertexColoursIdx(GLI_tdstInternalGlobalValuesFor3dEngine *p_stThis, short sCount, short *psIdx)
@@ -73,7 +73,7 @@ void __cdecl GLI_PC_fn_vPackVertexColoursAll(GLI_tdstInternalGlobalValuesFor3dEn
     }
 }
 #define GLI_PC_M_ulAlphaRaw(f) \
-    ((GLI_PC_M_ulBits(f) & 0x400000ul) == 0ul ? 0ul : \
+    ((GLI_PC_M_ulBits(f) & 0x400000ul) == 0ul ? 0ul :   \
      (((GLI_PC_M_ulBits(f) >> 8) & 0xfful) == 0ul ? (GLI_PC_M_ulBits(f) << 24) : 0xff000000ul))
 
 void __cdecl GLI_PC_fn_vPackVertexColoursIdxRaw(GLI_tdstInternalGlobalValuesFor3dEngine *p_stThis, short sCount, short *psIdx)

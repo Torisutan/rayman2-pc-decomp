@@ -157,56 +157,56 @@ void __cdecl RetObjetSonoreExtraCoefAnim(long indice, SND_tduRefEvt evt, long *p
     MTH3D_tdstVector stVertex;
     long rTmpPitch, rTmpVol, rTmpPan;
 
-    rTmpPitch = 0;
-    for (; pitch && rTmpPitch == 0;)
+    rTmpPitch = C_SNDREAL_0;
+    for (; pitch && rTmpPitch == C_SNDREAL_0;)
     {
         if (!M_GetMSHandle((HIE_tdstSuperObject *)indice, Dynam))
         {
-            *pitch = 0;
+            *pitch = C_SNDREAL_0;
             break;
         }
         if ((p_stDynamics = fn_p_stDynamGetDynamics(M_GetMSHandle((HIE_tdstSuperObject *)indice, Dynam))) == NULL)
         {
-            *pitch = 0;
+            *pitch = C_SNDREAL_0;
             break;
         }
 
         MTH3D_M_vCopyVector(&stVertex, DNM_M_pDynamicsGetPreviousSpeed(p_stDynamics));
 
-        rTmpPitch = (long)((MTH3D_M_xNormVector(&stVertex)) * 65536.0F);
+        rTmpPitch = M_Fixed1616ToRealSnd(MTH_M_xRealToFixed16_16(MTH3D_M_xNormVector(&stVertex)));
 
-        if (rTmpPitch > ((long)((200.0)*0x10000)))
-            rTmpPitch = ((long)((200.0)*0x10000));
+        if (rTmpPitch > M_DoubleToRealSnd(200.0))
+            rTmpPitch = M_DoubleToRealSnd(200.0);
         else
-            if (rTmpPitch < ((long)((0.1)*0x10000)))
-                rTmpPitch = ((long)((0.1)*0x10000));
+            if (rTmpPitch < M_DoubleToRealSnd(0.1))
+                rTmpPitch = M_DoubleToRealSnd(0.1);
         *pitch = rTmpPitch >> 7;
     }
 
-    rTmpVol = 0;
-    for (; vol && rTmpVol ==  0;)
+    rTmpVol = C_SNDREAL_0;
+    for (; vol && rTmpVol ==  C_SNDREAL_0;)
     {
 
-        rTmpVol = 0x10000;
+        rTmpVol = C_SNDREAL_1;
 
-        if (rTmpVol > ((long)((127.0)*0x10000)))
-            rTmpVol = ((long)((127.0)*0x10000));
+        if (rTmpVol > M_DoubleToRealSnd(127.0))
+            rTmpVol = M_DoubleToRealSnd(127.0);
         else
-            if (rTmpVol < 0)
+            if (rTmpVol < C_SNDREAL_0)
                 break;
         *vol = rTmpVol;
     }
 
-    rTmpPan = 0;
-    for (; pan && rTmpPan ==  0;)
+    rTmpPan = C_SNDREAL_0;
+    for (; pan && rTmpPan ==  C_SNDREAL_0;)
     {
 
-        rTmpPan = 0x10000;
+        rTmpPan = C_SNDREAL_1;
 
-        if (rTmpPan > ((long)((127.0)*0x10000)))
-            rTmpPan = ((long)((127.0)*0x10000));
+        if (rTmpPan > M_DoubleToRealSnd(127.0))
+            rTmpPan = M_DoubleToRealSnd(127.0);
         else
-            if (rTmpPan < 0)
+            if (rTmpPan < C_SNDREAL_0)
                 break;
         *pan = rTmpPan;
     }
@@ -356,7 +356,7 @@ void __cdecl RetObjetSonoreExtraCoefMusic(long indice, SND_tduRefEvt evt,
         struct HIE_tdstSuperObject_ *hSO = M_GetSuperObject(p_stEngineMicro);
         POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hSO), &stMicroPosition);
     }
-    *vol = 0x10000;
+    *vol = C_SNDREAL_1;
 }
 
 void RetObjetInfoMusic(long obj, char *str, long size_str)
