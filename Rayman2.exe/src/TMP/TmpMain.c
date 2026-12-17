@@ -7,11 +7,13 @@
 #include "MMG/MMG_alloc.h"
 #include "MMG/CpaMmg.h"
 
+#undef D_TMP_VariableDefine
+#include "TMP/MmgTmp.h"
+
 /* 0x0045dbb0 */
 void TMP_fn_vFirstInit(void)
 {
-    if (g_ucTMPModuleId == 0xff)
-        g_ucTMPModuleId = Erm_fn_ucInitErrMsg();
-    Mmg_fn_v_InitMmg(g_ucTMPModuleId, 2, 0x186a0);
+    Erm_M_InitErrMsg(TMP);
+    Mmg_M_InitMmg(TMP);
     Mmg_fn_cCheckAlignmentValidity();
 }

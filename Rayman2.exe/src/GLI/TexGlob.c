@@ -58,7 +58,7 @@ void __cdecl GLI_PC_fn_vLoadTexGlobalsTail(void)
         pFile = fopen(GLI_PC_g_aszTexArchiveFileName, "rb");
         while (pFile == NULL)
         {
-            iDialog = Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", 0x40035);
+            iDialog = Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL);
             if (iDialog == 2)
             {
                 GLI_FatalExitOrSleep();
@@ -109,7 +109,7 @@ void __cdecl GLI_PC_fn_vLoadTexGlobalsFull(void)
         pFile = fopen(GLI_PC_g_aszTexArchiveFileName, "rb");
         while (pFile == NULL)
         {
-            iDialog = Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", 0x40035);
+            iDialog = Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL);
             if (iDialog == 2)
             {
                 GLI_FatalExitOrSleep();

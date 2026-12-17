@@ -1365,10 +1365,10 @@ FARPROC __cdecl SND_pc_fn_pfnGetDriverProc(HMODULE hModule, char *pszName)
     pfn = GetProcAddress(hModule, pszName);
     if (pfn == NULL)
     {
-        GetModuleFileNameA(hModule, szModuleName, 0x100);
+        GetModuleFileNameA(hModule, szModuleName, sizeof(szModuleName));
         sprintf(szMsg, "Function cannot be loaded dynamically:\n%.20s\nfrom module %.80s",
                 pszName, szModuleName);
-        SND_fn_vDisplayError(0x1d, szMsg);
+        SND_fn_vDisplayError(E_uwSndSystemError, szMsg);
     }
     return pfn;
 }
