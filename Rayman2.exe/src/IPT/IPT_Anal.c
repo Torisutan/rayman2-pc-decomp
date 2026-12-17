@@ -20,6 +20,7 @@ int                     IPT_PC_g_bMouseEnabled;       /* 0x004B9C68 */
 long __cdecl IPT_fn_bIsJustValidated(IPT_tdstEntryElement *_hEntryElement);
 
 #include "GAM/STRUCTUR/Engmode.h"
+#include <limits.h>
 
 long __cdecl IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement);
 long __cdecl IPT_fn_bIsInvalidated(IPT_tdstEntryElement *_hEntryElement);
@@ -67,15 +68,15 @@ void __cdecl IPT_fn_vReadInput(void)
                 if (ucIsActionValid == IPT_C_TRUE && (unsigned char)IPT_fn_bIsValidated(hEntryElement))
                 {
                     lState = hEntryElement->lState + 1;
-                    if (lState > 0x7fffffffL)
-                        lState = 0x7fffffffL;
+                    if (lState > LONG_MAX)
+                        lState = LONG_MAX;
                     hEntryElement->lState = lState;
                 }
                 else if (ucIsActionValid == IPT_C_FALSE && (unsigned char)IPT_fn_bIsInvalidated(hEntryElement))
                 {
                     lState = hEntryElement->lState - 1;
-                    if (lState < (long)0x80000000L)
-                        lState = (long)0x80000000L;
+                    if (lState < LONG_MIN)
+                        lState = LONG_MIN;
                     hEntryElement->lState = lState;
                 }
                 else if (ucIsActionValid == IPT_C_FALSE && (unsigned char)IPT_fn_bIsValidated(hEntryElement))
