@@ -8403,8 +8403,8 @@
 "addr": "0x0042E8F0",
 "name": "IPT_fn_bSaveOptionsInFile",
 "src": "src/IPT/IPT_Save.c",
-"len": 262,
-"verdict": "MISMATCH"
+"len": 273,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042EA10",
@@ -22593,7 +22593,7 @@
 "name": "INO_PC_wTranslateScanCodeToAscii",
 "src": "src/INO/INO.c",
 "len": 350,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00496270",

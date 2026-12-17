@@ -969,7 +969,8 @@ short __cdecl INO_PC_wTranslateScanCodeToAscii(short sScan, INO_tdstDevice *pDev
     WORD            wChar;
     int             iResult;
 
-    if ((((sScan < DIK_NUMPAD7) || (sScan > DIK_DECIMAL)) && (sScan != DIK_DIVIDE)) ||
+    /* 0x49611F */
+    if ((((sScan <= DIK_NUMPAD7 - 1) || (sScan >= DIK_DECIMAL + 1)) && (sScan != DIK_DIVIDE)) ||
         !(GetKeyState(VK_NUMLOCK) & 1)) {
         uVirtKey = MapVirtualKeyExA(sScan, 1, INO_PC_g_hKeyboardLayout);
     } else {

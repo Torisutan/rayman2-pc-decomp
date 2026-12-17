@@ -43,16 +43,16 @@ void __cdecl GEO_fn_vAddObjectToBox(GEO_tdstGeometricObject *p_stObj, POS_tdstCo
             if (stPt.xX < p_stMin->xX) {
                 p_stMin->xX = stPt.xX;
             }
-            if (p_stMax->xX < stPt.xX) {
+            if (stPt.xX > p_stMax->xX) {
                 p_stMax->xX = stPt.xX;
             }
-            if (stPt.xY < p_stMin->xY) {
+            if (p_stMin->xY > stPt.xY) {
                 p_stMin->xY = stPt.xY;
             }
             if (p_stMax->xY < stPt.xY) {
                 p_stMax->xY = stPt.xY;
             }
-            if (stPt.xZ < p_stMin->xZ) {
+            if (p_stMin->xZ > stPt.xZ) {
                 p_stMin->xZ = stPt.xZ;
             }
             if (p_stMax->xZ < stPt.xZ) {

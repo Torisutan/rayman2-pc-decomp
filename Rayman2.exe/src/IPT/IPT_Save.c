@@ -14,7 +14,6 @@ unsigned char __cdecl IPT_fn_bSaveOptionsInFile(FILE *p_stFile)
     unsigned long          ulI;
     unsigned char          ucLength;
     IPT_tdstEntryElement  *hEntryElement;
-    IPT_tdstKeyWordElement *hKeyWord;
 
     for (ulI = 0; ulI < IPT_g_hInputStructure.ulNumberOfEntryElement; ulI++)
     {
@@ -26,15 +25,15 @@ unsigned char __cdecl IPT_fn_bSaveOptionsInFile(FILE *p_stFile)
             ucLength = (unsigned char)(strlen(hEntryElement->p_szEntryName) + 1);
             fwrite(&ucLength, 1, 1, p_stFile);
             fwrite(hEntryElement->p_szEntryName, 1, ucLength, p_stFile);
-            hKeyWord = hEntryElement->d_stKeyWordElementArray;
-            if (hKeyWord[0].u_ElementUnion.swKeyWord == IPT_C_swKeyWordKeyPressed)
+            /* 0x42E980 */
+            if (hEntryElement->d_stKeyWordElementArray[0].u_ElementUnion.swKeyWord == IPT_C_swKeyWordKeyPressed)
             {
-                fwrite(&hKeyWord[1].u_ElementUnion.swKey, 2, 1, p_stFile);
+                fwrite(&hEntryElement->d_stKeyWordElementArray[1].u_ElementUnion.swKey, 2, 1, p_stFile);
             }
-            else if (hKeyWord[0].u_ElementUnion.swKeyWord == IPT_C_swKeyWordPadKey)
+            else if (hEntryElement->d_stKeyWordElementArray[0].u_ElementUnion.swKeyWord == IPT_C_swKeyWordPadKey)
             {
-                fwrite(&hKeyWord[1].u_ElementUnion.swPadNumber, 2, 1, p_stFile);
-                fwrite(&hKeyWord[2].u_ElementUnion.swKey, 2, 1, p_stFile);
+                fwrite(&hEntryElement->d_stKeyWordElementArray[1].u_ElementUnion.swPadNumber, 2, 1, p_stFile);
+                fwrite(&hEntryElement->d_stKeyWordElementArray[2].u_ElementUnion.swKey, 2, 1, p_stFile);
             }
         }
     }
