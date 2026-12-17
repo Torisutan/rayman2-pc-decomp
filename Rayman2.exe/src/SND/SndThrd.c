@@ -61,14 +61,14 @@ void __stdcall SND_fn_vDesInitThreadSnd(void)
 
 void __stdcall SND_fn_vMouchardThreadsnd(char *szFile, long lLine)
 {
-    strncpy(SND_pc_g_stMutexMouchard.szFile, szFile, 0x80);
+    strncpy(SND_pc_g_stMutexMouchard.szFile, szFile, sizeof(SND_pc_g_stMutexMouchard.szFile));
     SND_pc_g_stMutexMouchard.lLine      = lLine;
     SND_pc_g_stMutexMouchard.ulThreadId = SND_pc_M_ulGetCurrentThreadId();
 }
 
 void __stdcall SND_pc_fn_vMouchardErrorDisplay(char *szFile, long lLine)
 {
-    strncpy(SND_pc_g_stErrDispMouchard.szFile, szFile, 0x80);
+    strncpy(SND_pc_g_stErrDispMouchard.szFile, szFile, sizeof(SND_pc_g_stErrDispMouchard.szFile));
     SND_pc_g_stErrDispMouchard.lLine      = lLine;
     SND_pc_g_stErrDispMouchard.ulThreadId = SND_pc_M_ulGetCurrentThreadId();
 }

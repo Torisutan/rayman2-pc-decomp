@@ -434,7 +434,7 @@ int __cdecl fn_bInitBinEvent(SND_tdstBlockEvent *pEvent2)
                 pEvent2->uParams.stExtraAll.uResource.pstPtr = NULL;
             break;
         default:
-            SND_RT_fn_vDisplayError(0x13, SND_C_szEmpty);
+            SND_RT_fn_vDisplayError(E_uwSndInvalidTypeOfEvent, SND_C_szEmpty);
             return 0;
     }
     return 1;

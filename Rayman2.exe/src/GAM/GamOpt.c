@@ -77,7 +77,7 @@ unsigned char __cdecl fn_bSaveCurrentGameOptions(void)
         if (0 < lNb)
         {
             do {
-                fwrite(&p_stSlot->szNameScore[0], 1, 0xb, p_stFile);
+                fwrite(&p_stSlot->szNameScore[0], 1, sizeof(p_stSlot->szNameScore), p_stFile);
                 fwrite(p_stSlot, 1, 4, p_stFile);
                 p_stSlot = p_stSlot->pNext;
                 lTemp++;
@@ -198,7 +198,7 @@ unsigned char __cdecl fn_bLoadGameOptions(char *pszFileName)
                 do {
                     if (lWalk < lAvail)
                     {
-                        fread(p_stNode->szNameScore, 1, 0xb, p_stFile);
+                        fread(p_stNode->szNameScore, 1, sizeof(p_stNode->szNameScore), p_stFile);
                         fread(&lSlotId, 1, 4, p_stFile);
                         if ((char)GAM_PC_fn_bBuildSaveSlotPath(szTmpPath, lSlotId) != 0 &&
                             FIL_fn_bIsValidPath(szTmpPath))
@@ -219,7 +219,7 @@ unsigned char __cdecl fn_bLoadGameOptions(char *pszFileName)
                     }
                     else
                     {
-                        fread(szDiscard, 1, 0xb, p_stFile);
+                        fread(szDiscard, 1, sizeof(szDiscard), p_stFile);
                         fread(&lSlotId, 1, 4, p_stFile);
                     }
                     lWalk = lWalk + 1;
@@ -305,7 +305,7 @@ long __cdecl fn_lGetNbAvailableSlots(void)
     char szCwd[0x100];
     long lNbSlots;
 
-    FIL_PC_M_ulGetCurrentDirectory(0x100, szCwd);
+    FIL_PC_M_ulGetCurrentDirectory(sizeof(szCwd), szCwd);
     lNbSlots = GAM_PC_fn_lCountSaveSlotDirs(FIL_PC_fn_szGetDirectoryOfSaveGame());
     FIL_PC_M_bSetCurrentDirectory(szCwd);
     GAM_PC_fn_ucGrowSaveSlotList(lNbSlots);
@@ -324,7 +324,7 @@ int __cdecl GAM_PC_fn_lEnsureDefaultSaveSlot(void)
 
     p_stOldHead = GAM_PC_g_p_stSaveSlotHead;
     if (GAM_PC_g_lNbSaveSlots < 1) {
-        GAM_PC_g_p_stSaveSlotHead = (GAM_tdstSaveSlot *)GAM_RT_pvAllocZeroed(0x20);
+        GAM_PC_g_p_stSaveSlotHead = (GAM_tdstSaveSlot *)GAM_RT_pvAllocZeroed(sizeof(GAM_tdstSaveSlot));
         GAM_PC_g_p_stSaveSlotHead->pNext   = p_stOldHead;
         GAM_PC_g_lNbSaveSlots              = GAM_PC_g_lNbSaveSlots + 1;
         GAM_PC_g_p_stSaveSlotHead->lSlotId = GAM_PC_g_lNbSaveSlots;
@@ -408,7 +408,7 @@ unsigned char __cdecl GAM_PC_fn_ucGrowSaveSlotList(long lCount)
         do {
             GAM_tdstSaveSlot *p_stOldHead = GAM_PC_g_p_stSaveSlotHead;
 
-            GAM_PC_g_p_stSaveSlotHead = (GAM_tdstSaveSlot *)GAM_RT_pvAllocZeroed(0x20);
+            GAM_PC_g_p_stSaveSlotHead = (GAM_tdstSaveSlot *)GAM_RT_pvAllocZeroed(sizeof(GAM_tdstSaveSlot));
             GAM_PC_g_p_stSaveSlotHead->pNext = p_stOldHead;
             GAM_PC_g_lNbSaveSlots = GAM_PC_g_lNbSaveSlots + 1;
             GAM_PC_g_p_stSaveSlotHead->lSlotId = GAM_PC_g_lNbSaveSlots;

@@ -95,9 +95,10 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid(IPT_tdstKeyWordElement *hKeyWordEle
     else
     {
 
-        Erm_fn_ClearLastError(0);
+        Erm_fn_ClearLastError(C_ucErmDefaultChannel);
         Erm_fn_v_UpdateLastError(0x0E, (unsigned char)g_ucIPTModuleId,
-                                0, 0x0C, -1, 0xFF, 0xFF, 0);
+                                C_ucErmDefaultChannel, 0x0C,
+                                C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
     }
     return ucReturn;
 }
