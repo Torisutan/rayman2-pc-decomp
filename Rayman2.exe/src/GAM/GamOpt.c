@@ -173,9 +173,12 @@ unsigned char __cdecl fn_bLoadGameOptions(char *pszFileName)
     GAM_tdstSaveSlot *p_stScan;
     GAM_tdstSaveSlot *p_stNext;
     unsigned char     bDecoded;
+    char             *pszDefaultNameScore;
 
     lChanged = 0;
     sprintf(szTmpPath, "%s/TT.tmp", FIL_PC_fn_szGetTempPath());
+    /* 0x408063 */
+    pszDefaultNameScore = "007 100";
     sprintf(szOptPath, "%s/%s", FIL_PC_fn_szGetDirectoryOfOptions(), pszFileName);
     remove(szTmpPath);
     bDecoded = SAI_PC_fn_bDecodeFile(szOptPath, szTmpPath, 2);
@@ -230,8 +233,7 @@ unsigned char __cdecl fn_bLoadGameOptions(char *pszFileName)
             if (lWalk < lAvail)
             {
                 do {
-
-                    strcpy(p_stNode->szNameScore, "007 100");
+                    strcpy(p_stNode->szNameScore, pszDefaultNameScore);
                     p_stNode = p_stNode->pNext;
                     lWalk = lWalk + 1;
                 } while (lWalk < lAvail);

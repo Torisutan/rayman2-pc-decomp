@@ -1249,7 +1249,7 @@
 "addr": "0x00407E60",
 "name": "fn_bLoadGameOptions",
 "src": "src/GAM/GamOpt.c",
-"len": 837,
+"len": 877,
 "verdict": "MISMATCH"
 },
 {
@@ -7815,7 +7815,7 @@
 "addr": "0x0042B9B0",
 "name": "GLD_vBitmapConvert24bTo16bPixelFormatAndFiltre",
 "src": "src/GLI/PixFmt.c",
-"len": 599,
+"len": 618,
 "verdict": "MISMATCH"
 },
 {
@@ -7941,28 +7941,28 @@
 "addr": "0x0042CB30",
 "name": "GLI_PC_fn_vTransformObjectVerticesClipped",
 "src": "src/GLI/Proj.c",
-"len": 422,
+"len": 445,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042CCF0",
 "name": "GLI_PC_fn_vTransformObjectVerticesSinusClipped",
 "src": "src/GLI/Proj.c",
-"len": 448,
+"len": 467,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042CEC0",
 "name": "GLI_PC_fn_vTransformObjectVertices",
 "src": "src/GLI/Proj.c",
-"len": 341,
+"len": 353,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042D020",
 "name": "GLI_PC_fn_vTransformObjectVerticesSinus",
 "src": "src/GLI/Proj.c",
-"len": 359,
+"len": 374,
 "verdict": "MISMATCH"
 },
 {

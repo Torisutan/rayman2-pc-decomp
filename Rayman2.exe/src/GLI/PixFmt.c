@@ -310,6 +310,8 @@ void __cdecl GLD_vBitmapConvert24bTo16bPixelFormatAndFiltre(unsigned short *p_us
                                                             long lWSrc, long lHSrc)
 {
     float fXStep, fYStep, fYAcc, fXAcc, fFracX, fFracY;
+    float fR00, fG00, fB00, fR01, fG01, fB01, fR10, fG10, fB10, fR11, fG11, fB11;
+    float fTopR, fTopG, fTopB, fBotR, fBotG, fBotB;
     long lYAcc, lXAcc, lRowY, lX, lY;
     unsigned char *p;
     unsigned short usR, usG, usB;
@@ -328,15 +330,22 @@ void __cdecl GLD_vBitmapConvert24bTo16bPixelFormatAndFiltre(unsigned short *p_us
         for (lX = lWDst; lX > 0; lX--) {
             long lColX = lXAcc / lWDst;
             fFracX = fXAcc - (float)lColX;
+            /* 0x42BA52 */
             p = p_ucSrcBuffer + (lColX + (lWSrc + 1) * lRowY) * 3;
-#define PF_LERP(a, b) (((float)(b) - (float)(a)) * fFracX + (float)(a))
-#define PF_CH(k) ((((PF_LERP(p[(lWSrc + 1) * 3 + (k)], p[(lWSrc + 1) * 3 + (k) + 3])) \
-                    - PF_LERP(p[(k)], p[(k) + 3])) * fFracY) + PF_LERP(p[(k)], p[(k) + 3]))
-            usR = (unsigned short)(long)PF_CH(0);
-            usG = (unsigned short)(long)PF_CH(1);
-            usB = (unsigned short)(long)PF_CH(2);
-#undef PF_CH
-#undef PF_LERP
+            fR00 = *p++; fG00 = *p++; fB00 = *p++;
+            fR01 = *p++; fG01 = *p++; fB01 = *p++;
+            p += lWSrc * 3 - 3;
+            fR10 = *p++; fG10 = *p++; fB10 = *p++;
+            fR11 = *p++; fG11 = *p++; fB11 = *p;
+            fTopB = (fB01 - fB00) * fFracX + fB00;
+            fTopG = (fG01 - fG00) * fFracX + fG00;
+            fTopR = (fR01 - fR00) * fFracX + fR00;
+            fBotB = (fB11 - fB10) * fFracX + fB10;
+            fBotG = (fG11 - fG10) * fFracX + fG10;
+            fBotR = (fR11 - fR10) * fFracX + fR10;
+            usR = (unsigned short)(long)((fBotR - fTopR) * fFracY + fTopR);
+            usG = (unsigned short)(long)((fBotG - fTopG) * fFracY + fTopG);
+            usB = (unsigned short)(long)((fBotB - fTopB) * fFracY + fTopB);
             *p_usDstBuffer = (unsigned short)((((usR & 0xfff8) << 5 | (usG & 0xfffc)) << 3)
                                               | (usB >> 3));
             p_usDstBuffer++;

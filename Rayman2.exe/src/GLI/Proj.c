@@ -125,7 +125,6 @@ void GLI_PC_vTransformPointsByObject(long lCount, float *p_xSrc, float *p_xDst, 
 
 void __cdecl GLI_PC_fn_vTransformObjectVerticesClipped(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals)
 {
-    GLI_tdstCamera   *p_stCam;
     MTH3D_tdstVector  stI, stJ, stK, stT;
     float             fVar2, fVar3, fVar5;
     float             fScaleX, fScaleY;
@@ -133,12 +132,13 @@ void __cdecl GLI_PC_fn_vTransformObjectVerticesClipped(struct GLI_tdstInternalGl
     GLI_tdstAligned3DVector *p_stPoint;
     GLI_tdstAligned3DVector *p_stLast;
     GLI_tdstAligned2DVector *p_stScreen;
-    unsigned long     ulFar;
+    float             xFar;
 
-    p_stCam = p_stGlobals->p_stCurrentCamera;
-    fScaleX = p_stCam->stScale.xX * p_stCam->xScreen;
-    ulFar   = 0x45fa0000UL;
-    fScaleY = p_stCam->stScale.xY * p_stCam->xScreen;
+    /* 0x42CB3A */
+    fScaleX = p_stGlobals->p_stCurrentCamera->stScale.xX * p_stGlobals->p_stCurrentCamera->xScreen;
+    /* 0x42CB5A */
+    xFar    = 8000.0f;
+    fScaleY = p_stGlobals->p_stCurrentCamera->stScale.xY * p_stGlobals->p_stCurrentCamera->xScreen;
     POS_fn_vGetTransformMatrix(&p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &stI, &stJ, &stK);
     fVar3 = stK.xY; fVar2 = stK.xX; fVar5 = stJ.xX;
     stJ.xX = stI.xY; stK.xX = stI.xZ; stI.xY = fVar5;
@@ -155,15 +155,15 @@ void __cdecl GLI_PC_fn_vTransformObjectVerticesClipped(struct GLI_tdstInternalGl
             p_stPoint->xY = p_stSrc->xZ * stJ.xZ + p_stSrc->xX * stJ.xX + p_stSrc->xY * stJ.xY + stT.xY;
             p_stPoint->xZ = p_stSrc->xZ * stK.xZ + p_stSrc->xX * stK.xX + p_stSrc->xY * stK.xY + stT.xZ;
 
-            if (*(int *)&p_stPoint->xZ < *(int *)&p_stCam->xNear) {
+            if (*(int *)&p_stPoint->xZ < *(int *)&p_stGlobals->p_stCurrentCamera->xNear) {
                 *(unsigned long *)&p_stScreen->xOoZ |= 0x80000000UL;
-                *(unsigned long *)&p_stScreen->xX = (~*(unsigned long *)&p_stPoint->xX & 0x80000000UL) | ulFar;
-                *(unsigned long *)&p_stScreen->xY = (~*(unsigned long *)&p_stPoint->xY & 0x80000000UL) | ulFar;
+                *(unsigned long *)&p_stScreen->xX = (~*(unsigned long *)&p_stPoint->xX & 0x80000000UL) | *(unsigned long *)&xFar;
+                *(unsigned long *)&p_stScreen->xY = (~*(unsigned long *)&p_stPoint->xY & 0x80000000UL) | *(unsigned long *)&xFar;
             } else {
 
                 fVar5 = MTH_fn_fInverseOpt(p_stPoint->xZ);
-                p_stScreen->xX = fVar5 * fScaleX * p_stPoint->xX + p_stCam->stTrans.xX;
-                p_stScreen->xY = fVar5 * fScaleY * p_stPoint->xY + p_stCam->stTrans.xY;
+                p_stScreen->xX = fVar5 * fScaleX * p_stPoint->xX + p_stGlobals->p_stCurrentCamera->stTrans.xX;
+                p_stScreen->xY = fVar5 * fScaleY * p_stPoint->xY + p_stGlobals->p_stCurrentCamera->stTrans.xY;
                 p_stScreen->xOoZ = fVar5 * 0.25f;
             }
             p_stPoint++;
@@ -176,7 +176,6 @@ void __cdecl GLI_PC_fn_vTransformObjectVerticesClipped(struct GLI_tdstInternalGl
 
 void __cdecl GLI_PC_fn_vTransformObjectVerticesSinusClipped(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals)
 {
-    GLI_tdstCamera   *p_stCam;
     MTH3D_tdstVector  stI, stJ, stK, stT;
     float             fVar2, fVar3, fVar4;
     float             fScaleX, fScaleY;
@@ -186,12 +185,12 @@ void __cdecl GLI_PC_fn_vTransformObjectVerticesSinusClipped(struct GLI_tdstInter
     GLI_tdstAligned2DVector *p_stScreen;
     float             fZ;
     float             fRecip;
-    unsigned long     ulFar;
+    float             xFar;
 
-    p_stCam = p_stGlobals->p_stCurrentCamera;
-    fScaleX = p_stCam->stScale.xX * p_stCam->xScreen;
-    ulFar   = 0x45fa0000UL;
-    fScaleY = p_stCam->stScale.xY * p_stCam->xScreen;
+    fScaleX = p_stGlobals->p_stCurrentCamera->stScale.xX * p_stGlobals->p_stCurrentCamera->xScreen;
+
+    xFar    = 8000.0f;
+    fScaleY = p_stGlobals->p_stCurrentCamera->stScale.xY * p_stGlobals->p_stCurrentCamera->xScreen;
     POS_fn_vGetTransformMatrix(&p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &stI, &stJ, &stK);
     fVar4 = stK.xY; fVar3 = stK.xX; fVar2 = stJ.xX;
     stJ.xX = stI.xY; stK.xX = stI.xZ; stI.xY = fVar2;
@@ -209,16 +208,16 @@ void __cdecl GLI_PC_fn_vTransformObjectVerticesSinusClipped(struct GLI_tdstInter
             p_stPoint->xZ = p_stSrc->xZ * stK.xZ + p_stSrc->xX * stK.xX + p_stSrc->xY * stK.xY + stT.xZ;
             GLI_PC_fn_vOffsetPointBySinusEffect(&p_stPoint->xX);
 
-            if (*(int *)&p_stPoint->xZ < *(int *)&p_stCam->xNear) {
+            if (*(int *)&p_stPoint->xZ < *(int *)&p_stGlobals->p_stCurrentCamera->xNear) {
                 *(unsigned long *)&p_stScreen->xOoZ |= 0x80000000UL;
-                *(unsigned long *)&p_stScreen->xX = (~*(unsigned long *)&p_stPoint->xX & 0x80000000UL) | ulFar;
-                *(unsigned long *)&p_stScreen->xY = (~*(unsigned long *)&p_stPoint->xY & 0x80000000UL) | ulFar;
+                *(unsigned long *)&p_stScreen->xX = (~*(unsigned long *)&p_stPoint->xX & 0x80000000UL) | *(unsigned long *)&xFar;
+                *(unsigned long *)&p_stScreen->xY = (~*(unsigned long *)&p_stPoint->xY & 0x80000000UL) | *(unsigned long *)&xFar;
             } else {
                 fZ = p_stPoint->xZ;
 
                 fRecip = MTH_fn_fInverseOpt(fZ);
-                p_stScreen->xX = fRecip * fScaleX * p_stPoint->xX + p_stCam->stTrans.xX;
-                p_stScreen->xY = fRecip * fScaleY * p_stPoint->xY + p_stCam->stTrans.xY;
+                p_stScreen->xX = fRecip * fScaleX * p_stPoint->xX + p_stGlobals->p_stCurrentCamera->stTrans.xX;
+                p_stScreen->xY = fRecip * fScaleY * p_stPoint->xY + p_stGlobals->p_stCurrentCamera->stTrans.xY;
                 p_stScreen->xOoZ = fRecip * 0.25f;
             }
             p_stPoint++;
@@ -230,7 +229,6 @@ void __cdecl GLI_PC_fn_vTransformObjectVerticesSinusClipped(struct GLI_tdstInter
 
 void __cdecl GLI_PC_fn_vTransformObjectVertices(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals)
 {
-    GLI_tdstCamera   *p_stCam;
     MTH3D_tdstVector  stI, stJ, stK, stT;
     float             fVar2, fVar3, fVar5;
     float             fScaleX, fScaleY;
@@ -239,9 +237,8 @@ void __cdecl GLI_PC_fn_vTransformObjectVertices(struct GLI_tdstInternalGlobalVal
     GLI_tdstAligned3DVector *p_stLast;
     GLI_tdstAligned2DVector *p_stScreen;
 
-    p_stCam = p_stGlobals->p_stCurrentCamera;
-    fScaleX = p_stCam->stScale.xX * p_stCam->xScreen;
-    fScaleY = p_stCam->stScale.xY * p_stCam->xScreen;
+    fScaleX = p_stGlobals->p_stCurrentCamera->stScale.xX * p_stGlobals->p_stCurrentCamera->xScreen;
+    fScaleY = p_stGlobals->p_stCurrentCamera->stScale.xY * p_stGlobals->p_stCurrentCamera->xScreen;
     POS_fn_vGetTransformMatrix(&p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &stI, &stJ, &stK);
     fVar3 = stK.xY; fVar2 = stK.xX; fVar5 = stJ.xX;
     stJ.xX = stI.xY; stK.xX = stI.xZ; stI.xY = fVar5;
@@ -258,8 +255,8 @@ void __cdecl GLI_PC_fn_vTransformObjectVertices(struct GLI_tdstInternalGlobalVal
         p_stPoint->xY = p_stSrc->xZ * stJ.xZ + p_stSrc->xX * stJ.xX + p_stSrc->xY * stJ.xY + stT.xY;
         /* 0x42CFA2 */
         fVar5 = MTH_fn_fInverseOpt(p_stPoint->xZ);
-        p_stScreen->xX = p_stPoint->xX * fVar5 * fScaleX + p_stCam->stTrans.xX;
-        p_stScreen->xY = fVar5 * fScaleY * p_stPoint->xY + p_stCam->stTrans.xY;
+        p_stScreen->xX = p_stPoint->xX * fVar5 * fScaleX + p_stGlobals->p_stCurrentCamera->stTrans.xX;
+        p_stScreen->xY = fVar5 * fScaleY * p_stPoint->xY + p_stGlobals->p_stCurrentCamera->stTrans.xY;
         p_stScreen->xOoZ = fVar5 * 0.25f;
         p_stSrc++;
     }
@@ -267,7 +264,6 @@ void __cdecl GLI_PC_fn_vTransformObjectVertices(struct GLI_tdstInternalGlobalVal
 
 void __cdecl GLI_PC_fn_vTransformObjectVerticesSinus(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals)
 {
-    GLI_tdstCamera   *p_stCam;
     MTH3D_tdstVector  stI, stJ, stK, stT;
     float             fVar2, fVar3, fVar4;
     float             fScaleX, fScaleY;
@@ -278,9 +274,8 @@ void __cdecl GLI_PC_fn_vTransformObjectVerticesSinus(struct GLI_tdstInternalGlob
     float             fZ;
     float             fRecip;
 
-    p_stCam = p_stGlobals->p_stCurrentCamera;
-    fScaleX = p_stCam->stScale.xX * p_stCam->xScreen;
-    fScaleY = p_stCam->stScale.xY * p_stCam->xScreen;
+    fScaleX = p_stGlobals->p_stCurrentCamera->stScale.xX * p_stGlobals->p_stCurrentCamera->xScreen;
+    fScaleY = p_stGlobals->p_stCurrentCamera->stScale.xY * p_stGlobals->p_stCurrentCamera->xScreen;
     POS_fn_vGetTransformMatrix(&p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix, &stI, &stJ, &stK);
     fVar4 = stK.xY; fVar3 = stK.xX; fVar2 = stJ.xX;
     stJ.xX = stI.xY; stK.xX = stI.xZ; stI.xY = fVar2;
@@ -300,9 +295,9 @@ void __cdecl GLI_PC_fn_vTransformObjectVerticesSinus(struct GLI_tdstInternalGlob
             fZ = p_stPoint->xZ;
 
             fRecip = MTH_fn_fInverseOpt(fZ);
-            p_stScreen->xX = p_stPoint->xX * fRecip * fScaleX + p_stCam->stTrans.xX;
-            p_stScreen->xY = fRecip * fScaleY * p_stPoint->xY + p_stCam->stTrans.xY;
-            p_stScreen->xOoZ = p_stCam->xNear * fRecip;
+            p_stScreen->xX = p_stPoint->xX * fRecip * fScaleX + p_stGlobals->p_stCurrentCamera->stTrans.xX;
+            p_stScreen->xY = fRecip * fScaleY * p_stPoint->xY + p_stGlobals->p_stCurrentCamera->stTrans.xY;
+            p_stScreen->xOoZ = p_stGlobals->p_stCurrentCamera->xNear * fRecip;
             p_stPoint++;
             p_stScreen++;
             p_stSrc++;
