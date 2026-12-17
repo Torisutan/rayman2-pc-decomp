@@ -252,7 +252,7 @@ void __cdecl GLI_vDrawLensFlare(struct GLD_tdstViewportAttributes_ *p_stVpt,
     hMaterial = GMT_fn_hGetVisualMaterial(*pObj->d_hMaterial);
     ulFlagsG = (unsigned long)p_stGlobals->lHierachDrawMask;
     p_stGlobals->hCurrentMaterial = hMaterial;
-    p_stGlobals->lHierachDrawMask = (long)(ulFlagsG & 0xfffffbffUL);
+    p_stGlobals->lHierachDrawMask = (long)(ulFlagsG & ~GLI_C_lIsTestingBackface);
     p_stGlobals->ulSpecularColorForSprite = ((unsigned long *)p_stGlobals->GLI_aDEF_stColorsRLIS)[sIdx];
     GLI_vDoMaterialSelection(p_stGlobals);
     (*GLI_DRV_vSendSpriteToClip_)((struct GLI_tdstAligned2DVector_ *)aQuad, 1.0f, p_stGlobals);
@@ -271,7 +271,6 @@ void GLI_vDrawIndexedSprite(struct GLD_tdstViewportAttributes_ *p_stVpt,
     struct GLD_tdstViewportAttributes_ *p_stVptAttrib = p_stVpt;
     ACP_tdxHandleOfSprite pObj;
     float         *pVec;
-    int            iIdx16;
     short          sIdx;
     GEO_tdstIndexedSprite *p_stISpr;
     float          aCorners[12];
@@ -293,7 +292,6 @@ void GLI_vDrawIndexedSprite(struct GLD_tdstViewportAttributes_ *p_stVpt,
     p_stISpr = p_lSprite;
     pObj = p_stISpr->hSprite;
     sIdx = (short)p_stISpr->xCenterPoint;
-    iIdx16 = (int)sIdx * 0x10;
 
     if (pObj != 0 && 0.0f <= p_stGlobals->GLI_ScreenPoint[sIdx].xOoZ &&
         (*pObj->d_xSpriteDrawMode &GEO_C_lSpriteDrawDisable) == 0) {
@@ -356,7 +354,7 @@ void GLI_vDrawIndexedSprite(struct GLD_tdstViewportAttributes_ *p_stVpt,
         hMaterial = GMT_fn_hGetVisualMaterial(*pObj->d_hMaterial);
         ulFlagsG = (unsigned long)p_stGlobals->lHierachDrawMask;
         p_stGlobals->hCurrentMaterial = hMaterial;
-        p_stGlobals->lHierachDrawMask = (long)(ulFlagsG & 0xfffffbffUL);
+        p_stGlobals->lHierachDrawMask = (long)(ulFlagsG & ~GLI_C_lIsTestingBackface);
         p_stGlobals->ulSpecularColorForSprite = ((unsigned long *)p_stGlobals->GLI_aDEF_stColorsRLIS)[sIdx];
         GLI_vDoMaterialSelection(p_stGlobals);
         (*GLI_DRV_vSendSpriteToClip_)((struct GLI_tdstAligned2DVector_ *)aQuad,
@@ -661,7 +659,7 @@ int GLI_vDrawWorldPlanarSprite(MTH3D_tdstVector *pPosition,
 
     GLI_BIG_GLOBALS->hCurrentMaterial = (struct GLI_tdstMaterial_ *)pVisualMaterial;
     lSavedDrawMode = GLI_BIG_GLOBALS->lHierachDrawMask;
-    GLI_BIG_GLOBALS->lHierachDrawMask = lSavedDrawMode & 0xFFFFFBF7;
+    GLI_BIG_GLOBALS->lHierachDrawMask = lSavedDrawMode & ~(GLI_C_lIsTestingBackface | GLI_C_lIsNotGrided);
     GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lHierachDrawMask;
 
     GLI_vDoMaterialSelection(GLI_BIG_GLOBALS);
@@ -738,7 +736,7 @@ int GLI_vDrawWorldOrthoPlanarSprite(MTH3D_tdstVector *pPosition,
 
     GLI_BIG_GLOBALS->hCurrentMaterial = (struct GLI_tdstMaterial_ *)pVisualMaterial;
     lSavedDrawMode = GLI_BIG_GLOBALS->lHierachDrawMask;
-    GLI_BIG_GLOBALS->lHierachDrawMask = lSavedDrawMode & 0xFFFFFBF7;
+    GLI_BIG_GLOBALS->lHierachDrawMask = lSavedDrawMode & ~(GLI_C_lIsTestingBackface | GLI_C_lIsNotGrided);
     GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lHierachDrawMask;
 
     GLI_vDoMaterialSelection(GLI_BIG_GLOBALS);
@@ -878,7 +876,7 @@ void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *p_stViewport,
     GLI_BIG_GLOBALS->hCurrentMaterial = (struct GLI_tdstMaterial_ *)pVisualMaterial;
 
     lSavedDrawMode = GLI_BIG_GLOBALS->lHierachDrawMask;
-    GLI_BIG_GLOBALS->lHierachDrawMask = lSavedDrawMode & 0xFFFFFBF7;
+    GLI_BIG_GLOBALS->lHierachDrawMask = lSavedDrawMode & ~(GLI_C_lIsTestingBackface | GLI_C_lIsNotGrided);
     GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lHierachDrawMask;
 
     GLI_vDoMaterialSelection(GLI_BIG_GLOBALS);

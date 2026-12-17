@@ -99,7 +99,7 @@ long __cdecl TEX_lComputeCompression(void)
     if ((GLI_PC_g_stGliCaps.ulTextureCaps & E_TEX_SupportNonSquare) == 0) {
         lIdx = 0;
         do {
-            if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != 0xc0de0005) {
+            if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != GLI_TEXIsUnallocated) {
                 p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
                 if (p_stTex->uwHeight < p_stTex->uwWidth) {
                     do {
@@ -131,7 +131,7 @@ long __cdecl TEX_lComputeCompression(void)
     } else {
         lIdx = 0;
         do {
-            if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != 0xc0de0005) {
+            if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != GLI_TEXIsUnallocated) {
                 p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
                 usDim = p_stTex->uwWidth;
                 while (ulThreshold < usDim) {
@@ -145,7 +145,7 @@ long __cdecl TEX_lComputeCompression(void)
         } while (lIdx < 1024);
         lIdx = 0;
         do {
-            if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != 0xc0de0005) {
+            if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != GLI_TEXIsUnallocated) {
                 p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
                 usDim = p_stTex->uwHeight;
                 while (ulThreshold < usDim) {
@@ -170,7 +170,7 @@ long __cdecl TEX_lComputeCompression(void)
                     do {
                         if (lBudget <= lLimit)
                             break;
-                        if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != 0xc0de0005 &&
+                        if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != GLI_TEXIsUnallocated &&
                             TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) == TEX_C_QLOW) {
                             lCredit = lCredit + 1;
                             lDelta = GLI_PC_fn_lHalveTextureMipBoth(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
@@ -187,7 +187,7 @@ long __cdecl TEX_lComputeCompression(void)
                 do {
                     if (lBudget <= lLimit)
                         break;
-                    if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != 0xc0de0005 &&
+                    if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != GLI_TEXIsUnallocated &&
                         TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) != TEX_C_QLOW &&
                         TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) != TEX_C_QHIGH) {
                         lDelta = GLI_PC_fn_lHalveTextureMipBoth(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
@@ -199,7 +199,7 @@ long __cdecl TEX_lComputeCompression(void)
                 do {
                     if (lBudget <= lLimit)
                         return 0;
-                    if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != 0xc0de0005 &&
+                    if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != GLI_TEXIsUnallocated &&
                         TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) == TEX_C_QHIGH) {
                         lDelta = GLI_PC_fn_lHalveTextureMipBoth(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
                         lBudget -= lDelta;
