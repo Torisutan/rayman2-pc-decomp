@@ -2453,7 +2453,7 @@
 "addr": "0x00410A80",
 "name": "GAM_PC_fn_ucSortSaveSlotsByDate",
 "src": "src/GAM/GamSave.c",
-"len": 430,
+"len": 444,
 "verdict": "MISMATCH"
 },
 {
@@ -7472,7 +7472,7 @@
 "addr": "0x00428CB0",
 "name": "GLI_vSendObjectToLights",
 "src": "src/GLI/Light.c",
-"len": 250,
+"len": 233,
 "verdict": "MISMATCH"
 },
 {
@@ -7822,7 +7822,7 @@
 "addr": "0x0042BC20",
 "name": "GLD_fn_vBlitStretched16b",
 "src": "src/GLI/PixFmt.c",
-"len": 227,
+"len": 226,
 "verdict": "MISMATCH"
 },
 {

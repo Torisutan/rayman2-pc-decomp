@@ -353,57 +353,19 @@ void __cdecl GLD_fn_vBlitStretched16b(long lWDst, long lHDst, unsigned short *pu
 {
     long            alYMap[0x800];
     long            alXMap[0x800];
-    long            lSum;
-    long            lCount;
-    long            lQuot;
-    long           *plMap;
-    long           *plRow;
-    long            lRow;
-    long            lCol;
-    long            lBase;
+    long            lX;
+    long            lY;
 
-    if (0 < lWDst) {
-        lSum = 0;
-        plMap = alXMap;
-        lCount = lWDst;
-        do {
-            lQuot = lSum / lWDst;
-            lSum += lWSrc;
-            *plMap = lQuot;
-            lCount--;
-            plMap++;
-        } while (lCount != 0);
-    }
-    if (0 < lHDst) {
-        lSum = 0;
-        plMap = alYMap;
-        lCount = lHDst;
-        do {
-            lQuot = lSum / lHDst;
-            lSum += lHSrc;
-            *plMap = lQuot * lWSrc;
-            lCount--;
-            plMap++;
-        } while (lCount != 0);
+    for (lX = 0; lX < lWDst; lX++)
+        alXMap[lX] = (lX * lWSrc) / lWDst;
+    for (lY = 0; lY < lHDst; lY++)
+        alYMap[lY] = ((lY * lHSrc) / lHDst) * lWSrc;
 
-        plRow = alYMap;
-        lRow = lHDst;
-        do {
-            if (0 < lWDst) {
-                lBase = *plRow;
-                plMap = alXMap;
-                lCol = lWDst;
-                do {
-                    *pusBufferDst = pusBufferSrc[lBase + *plMap];
-                    pusBufferDst++;
-                    plMap++;
-                    lCol--;
-                } while (lCol != 0);
-            }
-            pusBufferDst += lPitch - lWDst;
-            plRow++;
-            lRow--;
-        } while (lRow != 0);
+    for (lY = 0; lY < lHDst; lY++)
+    {
+        for (lX = 0; lX < lWDst; lX++)
+            *pusBufferDst++ = pusBufferSrc[alYMap[lY] + alXMap[lX]];
+        pusBufferDst += lPitch - lWDst;
     }
 }
 

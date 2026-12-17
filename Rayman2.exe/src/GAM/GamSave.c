@@ -260,43 +260,44 @@ unsigned char __cdecl GAM_PC_fn_ucSortSaveSlotsByDate(void)
     char              szPathB[128];
     char              szTmpName[12];
     char              szTmpScore[12];
-    long              lPass = 0;
+    long              lPass;
     long              lIdx;
     long              lSlotId;
     GAM_tdstSaveSlot *p_stNodeB = NULL;
-    GAM_tdstSaveSlot *p_stNodeA;
+    GAM_tdstSaveSlot *p_stNodeA = NULL;
     int               bSwapped = 1;
 
-    if (GAM_PC_g_lNbSaveSlots > 0) {
-        do {
-            if (!bSwapped)
-                break;
-            bSwapped = 0;
-            p_stNodeA = p_stNodeB;
-            lIdx = GAM_PC_g_lNbSaveSlots;
-            while (p_stNodeB = p_stNodeA, --lIdx, lPass < lIdx) {
-                if (lIdx == GAM_PC_g_lNbSaveSlots - 1) {
-                    p_stNodeA = p_stNodeB = GAM_PC_g_p_stSaveSlotHead;
-                    p_stNodeA = p_stNodeA->pNext;
-                } else {
-                    p_stNodeA = p_stNodeB->pNext;
-                }
-                sprintf(szPathA, "%s\\%s%i", FIL_PC_fn_szGetDirectoryOfSaveGame(), "Slot", (int)p_stNodeA->lSlotId);
-                sprintf(szPathB, "%s\\%s%i", FIL_PC_fn_szGetDirectoryOfSaveGame(), "Slot", (int)p_stNodeB->lSlotId);
-                if (GAM_PC_fn_lCompareSaveSlotDates(szPathA, szPathB) != 0) {
-                    lSlotId = p_stNodeA->lSlotId;
-                    strcpy(szTmpName, p_stNodeA->szNameScore);
-                    strcpy(szTmpScore, p_stNodeA->szScoreTail);
-                    p_stNodeA->lSlotId = p_stNodeB->lSlotId;
-                    strcpy(p_stNodeA->szNameScore, p_stNodeB->szNameScore);
-                    p_stNodeB->lSlotId = lSlotId;
-                    strcpy(p_stNodeB->szNameScore, szTmpName);
-                    strcpy(p_stNodeB->szScoreTail, szTmpScore);
-                    bSwapped = 1;
-                }
+    /* 0x410A8F */
+    for (lPass = 0; lPass < GAM_PC_g_lNbSaveSlots && bSwapped; lPass++)
+    {
+        bSwapped = 0;
+        for (lIdx = GAM_PC_g_lNbSaveSlots - 1; lIdx > lPass; lIdx--)
+        {
+            if (lIdx == GAM_PC_g_lNbSaveSlots - 1)
+            {
+                p_stNodeB = GAM_PC_g_p_stSaveSlotHead;
+                p_stNodeA = p_stNodeB->pNext;
             }
-            lPass++;
-        } while (lPass < GAM_PC_g_lNbSaveSlots);
+            else
+            {
+                p_stNodeB = p_stNodeA;
+                p_stNodeA = p_stNodeA->pNext;
+            }
+            sprintf(szPathA, "%s\\%s%i", FIL_PC_fn_szGetDirectoryOfSaveGame(), "Slot", (int)p_stNodeA->lSlotId);
+            sprintf(szPathB, "%s\\%s%i", FIL_PC_fn_szGetDirectoryOfSaveGame(), "Slot", (int)p_stNodeB->lSlotId);
+            if (GAM_PC_fn_lCompareSaveSlotDates(szPathA, szPathB) != 0)
+            {
+                lSlotId = p_stNodeA->lSlotId;
+                strcpy(szTmpName, p_stNodeA->szNameScore);
+                strcpy(szTmpScore, p_stNodeA->szScoreTail);
+                p_stNodeA->lSlotId = p_stNodeB->lSlotId;
+                strcpy(p_stNodeA->szNameScore, p_stNodeB->szNameScore);
+                p_stNodeB->lSlotId = lSlotId;
+                strcpy(p_stNodeB->szNameScore, szTmpName);
+                strcpy(p_stNodeB->szScoreTail, szTmpScore);
+                bSwapped = 1;
+            }
+        }
     }
     return 1;
 }
