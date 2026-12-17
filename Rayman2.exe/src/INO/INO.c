@@ -1402,13 +1402,13 @@ short __cdecl INO_PC_wReadJoystickDemo(INO_tdstDevice *pDevice)
 #define INO_PC_M_DemoAxis(n)                                                              \
     xRand = (float)rand() * INO_PC_C_fDemoScale;                                            \
     ucValue = (unsigned char)(long)(xRand * 130.0f);                                        \
-    if (ucValue > 0x7D)                                                                     \
+    if (ucValue > 0x7D)                      \
     {                                                                                       \
         lRange = pstAxis->m_lRange;                                                         \
         pstJoy->a_lAxis[n] = (long)((float)rand() * INO_PC_C_fDemoScale                     \
                                     * (float)(lRange * 2) - (float)lRange);                 \
     }                                                                                       \
-    else if (ucValue > 0x7A)                                                                \
+    else if (ucValue > 0x7A)             \
         pstJoy->a_lAxis[n] = 0;
 
     INO_PC_M_DemoAxis(0)

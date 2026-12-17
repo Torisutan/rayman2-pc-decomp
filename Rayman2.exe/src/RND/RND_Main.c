@@ -15,15 +15,15 @@
 #include "MMG/MMG_alloc.h"
 
 #include "MMG/CpaMmg.h"
+#include "RND/MemRND.h"
 
 #include "GAM/GAM_types.h"
 
 /* 0x00449A50 */
 void __cdecl RND_fn_vFirstInitRandom(void)
 {
-    if (g_ucRNDModuleId == 0xff)
-        g_ucRNDModuleId = Erm_fn_ucInitErrMsg();
-    Mmg_fn_v_InitMmg(g_ucRNDModuleId, 1, 0x186a0);
+    Erm_M_InitErrMsg(RND);
+    Mmg_M_InitMmg(RND);
     Mmg_fn_cCheckAlignmentValidity();
     RND_g_stRandomStructure.hLastUsedIndex = 0;
 }
@@ -31,11 +31,8 @@ void __cdecl RND_fn_vFirstInitRandom(void)
 /* 0x004a1f4c */
 RND_tdxHandleToRandomIndex __cdecl RND_fn_hReserveANewHandleIndex(void)
 {
-    if (RND_g_stRandomStructure.hLastUsedIndex > RND_C_MaxIndex) {
-        Erm_fn_ClearLastError(0);
-        Erm_fn_v_UpdateLastError(7, g_ucRNDModuleId, 0, 5,
-                                -1, 0xff, 0xff, (char *)0);
-    }
+    if (RND_g_stRandomStructure.hLastUsedIndex > RND_C_MaxIndex)
+        M_RNDFatalError(E_uwRNDIncreaseRND_C_MaxIndex);
     RND_g_stRandomStructure.hLastUsedIndex++;
     return (RND_g_stRandomStructure.hLastUsedIndex - 1);
 }

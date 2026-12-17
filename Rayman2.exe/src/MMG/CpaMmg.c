@@ -1009,7 +1009,7 @@ unsigned char __cdecl Mmg_fn_ucGiveChannelId(unsigned long ulThreadId,
     {
         if ((p_stChannelInfo->ulThreadId == ulThreadId) &&
             (p_stChannelInfo->ucGroupId == ucGroupId)) {
-            bFound = 0xFF;
+            bFound = C_ucTrue;
         } else {
             ucI++;
             p_stChannelInfo++;
