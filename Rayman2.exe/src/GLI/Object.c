@@ -202,8 +202,6 @@ void __cdecl GLI_ComputeClippingMask(struct GLI_tdstInternalGlobalValuesFor3dEng
 {
     struct GEO_tdstGeometricObject_ *p_stObj;
     GLI_tdstCamera   *p_stCam;
-    float             fVar1;
-    float             fVar3;
     MTH3D_tdstVector  stCentre;
 
     p_stObj = p_stG->p_stObj;
@@ -211,10 +209,9 @@ void __cdecl GLI_ComputeClippingMask(struct GLI_tdstInternalGlobalValuesFor3dEng
                             p_stG->gs_st_CurrentMatrix,
                             &p_stObj->xBoudingSphereCenter);
     p_stObj = p_stG->p_stObj;
-    fVar3 = POS_fn_xGetMaxScale(p_stG->gs_st_CurrentMatrix);
-    fVar1 = p_stObj->xBoudingSphereRadius;
+    p_stG->stRadiusOfCurrentBoundingSphere =
+        POS_fn_xGetMaxScale(p_stG->gs_st_CurrentMatrix) * p_stObj->xBoudingSphereRadius;
     p_stG->lClippingModeMask = 0;
-    p_stG->stRadiusOfCurrentBoundingSphere = fVar3 * fVar1;
     if (p_stG->stRadiusOfCurrentBoundingSphere == 0.0f) {
         p_stG->lClippingModeMask = 0x10f;
         return;
@@ -228,28 +225,29 @@ void __cdecl GLI_ComputeClippingMask(struct GLI_tdstInternalGlobalValuesFor3dEng
         p_stG->lClippingModeMask |= 0x100UL;
     }
     p_stCam = p_stG->p_stCurrentCamera;
-    if (p_stCam->xDistPlaneLeft - p_stG->stRadiusOfCurrentBoundingSphere
-        <= p_stCam->stNormPlaneLeft.xZ * stCentre.xZ
+    /* 0x42A7C0 */
+    if (p_stCam->stNormPlaneLeft.xY * stCentre.xY
+         + p_stCam->stNormPlaneLeft.xZ * stCentre.xZ
          + p_stCam->stNormPlaneLeft.xX * stCentre.xX
-         + p_stCam->stNormPlaneLeft.xY * stCentre.xY) {
+        >= p_stCam->xDistPlaneLeft - p_stG->stRadiusOfCurrentBoundingSphere) {
         p_stG->lClippingModeMask |= 2UL;
     }
-    if (GLI_BIG_GLOBALS->p_stCurrentCamera->xDistPlaneRight - p_stG->stRadiusOfCurrentBoundingSphere
-        <= p_stCam->stNormPlaneRight.xZ * stCentre.xZ
+    if (p_stCam->stNormPlaneRight.xY * stCentre.xY
+         + p_stCam->stNormPlaneRight.xZ * stCentre.xZ
          + p_stCam->stNormPlaneRight.xX * stCentre.xX
-         + p_stCam->stNormPlaneRight.xY * stCentre.xY) {
+        >= GLI_BIG_GLOBALS->p_stCurrentCamera->xDistPlaneRight - p_stG->stRadiusOfCurrentBoundingSphere) {
         p_stG->lClippingModeMask |= 1UL;
     }
-    if (p_stCam->xDistPlaneUp - p_stG->stRadiusOfCurrentBoundingSphere
-        <= p_stCam->stNormPlaneUp.xZ * stCentre.xZ
+    if (p_stCam->stNormPlaneUp.xY * stCentre.xY
+         + p_stCam->stNormPlaneUp.xZ * stCentre.xZ
          + p_stCam->stNormPlaneUp.xX * stCentre.xX
-         + p_stCam->stNormPlaneUp.xY * stCentre.xY) {
+        >= p_stCam->xDistPlaneUp - p_stG->stRadiusOfCurrentBoundingSphere) {
         p_stG->lClippingModeMask |= 4UL;
     }
-    if (p_stCam->xDistPlaneDown - p_stG->stRadiusOfCurrentBoundingSphere
-        <= p_stCam->stNormPlaneDown.xZ * stCentre.xZ
+    if (p_stCam->stNormPlaneDown.xY * stCentre.xY
+         + p_stCam->stNormPlaneDown.xZ * stCentre.xZ
          + p_stCam->stNormPlaneDown.xX * stCentre.xX
-         + p_stCam->stNormPlaneDown.xY * stCentre.xY) {
+        >= p_stCam->xDistPlaneDown - p_stG->stRadiusOfCurrentBoundingSphere) {
         p_stG->lClippingModeMask |= 8UL;
     }
 }
@@ -322,21 +320,13 @@ void __cdecl GLI_PC_fn_vDrawSpriteQuadsOfElement(
 {
     GEO_tdstElementSprite *p_stElem;
     int            iEntry;
-    unsigned long  ulOffset;
 
     p_stElem = (GEO_tdstElementSprite *)((void **)p_stGlobals->p_stObj->d_stListOfElements)[sIndex];
-    iEntry = 0;
-    if (p_stElem->xNbSprites > iEntry) {
-        ulOffset = 0;
-        do {
-            GLI_vDrawIndexedSprite(p_stGlobals->p_stVpt,
-                                      p_stGlobals->p_stObj,
-                                      (GEO_tdstIndexedSprite *)((char *)p_stElem->d_stListOfSprites + ulOffset),
-                                      p_stGlobals);
-            iEntry++;
-            ulOffset += sizeof(GEO_tdstIndexedSprite);
-        } while (iEntry < p_stElem->xNbSprites);
-    }
+    for (iEntry = 0; iEntry < p_stElem->xNbSprites; iEntry++)
+        GLI_vDrawIndexedSprite(p_stGlobals->p_stVpt,
+                                  p_stGlobals->p_stObj,
+                                  &p_stElem->d_stListOfSprites[iEntry],
+                                  p_stGlobals);
 }
 
 /* 0x0042AA30 */

@@ -1145,7 +1145,6 @@ LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam,
 
     int     iHandled = 0;
     LRESULT lResult = -1;
-    int     iReturnFromHandler = 0;
 
     switch (uMsg)
     {
@@ -1172,8 +1171,7 @@ LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam,
             break;
 
         case WM_CANCELMODE:
-            iReturnFromHandler = GAM_PC_fn_vEnterPauseOnDeactivate(1);
-            iHandled = iReturnFromHandler;
+            iHandled = GAM_PC_fn_vEnterPauseOnDeactivate(1);
             break;
 
         case WM_ACTIVATEAPP:
@@ -1183,13 +1181,11 @@ LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam,
             }
             else if (wParam != 0)
             {
-                iReturnFromHandler = GAM_PC_fn_vRestoreEngineOnActivate();
-                iHandled = iReturnFromHandler;
+                iHandled = GAM_PC_fn_vRestoreEngineOnActivate();
             }
             else
             {
-                iReturnFromHandler = GAM_PC_fn_vEnterPauseOnDeactivate(1);
-                iHandled = iReturnFromHandler;
+                iHandled = GAM_PC_fn_vEnterPauseOnDeactivate(1);
             }
             break;
 
@@ -1209,9 +1205,7 @@ LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam,
 
         case WM_POWER:
         case WM_POWERBROADCAST:
-            iReturnFromHandler =
-                GAM_PC_fn_vHandleWmPowerBroadcast(wParam, lParam, &lResult);
-            iHandled = iReturnFromHandler;
+            iHandled = GAM_PC_fn_vHandleWmPowerBroadcast(wParam, lParam, &lResult);
             break;
 
         case WM_NCACTIVATE:
@@ -1228,17 +1222,22 @@ LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam,
             break;
 
         case WM_SYSKEYDOWN:
-            if (wParam == VK_RETURN)
+            /* 0x402441 */
+            switch (wParam)
             {
-                IPT_fn_vResetInputEntry();   /* 0x42e090 */
-                IPT_PC_fn_vDesactivateAllEntryElements();
-            }
-            else if (wParam == VK_MENU
-                     && GAM_PC_g_ulPausePending != 0
-                     && GAM_PC_g_ulPauseFlag != 0)
-            {
-                iHandled = 1;
-                lResult = 0;
+                case VK_RETURN:
+                    IPT_fn_vResetInputEntry();   /* 0x42e090 */
+                    IPT_PC_fn_vDesactivateAllEntryElements();
+                    break;
+
+                case VK_MENU:
+                    if (GAM_PC_g_ulPausePending != 0
+                        && GAM_PC_g_ulPauseFlag != 0)
+                    {
+                        iHandled = 1;
+                        lResult = 0;
+                    }
+                    break;
             }
             break;
 
@@ -1254,8 +1253,7 @@ LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam,
             if (GAM_PC_g_ulPausePending != 0
                 && GAM_PC_g_ulPauseFlag != 0)
             {
-                iReturnFromHandler = GAM_PC_fn_vEnterPauseOnDeactivate(1);
-                iHandled = iReturnFromHandler;
+                iHandled = GAM_PC_fn_vEnterPauseOnDeactivate(1);
             }
             break;
 
@@ -1280,8 +1278,7 @@ LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam,
                     break;
 
                 case SC_MINIMIZE:
-                    iReturnFromHandler = GAM_PC_fn_vEnterPauseOnDeactivate(1);
-                    iHandled = iReturnFromHandler;
+                    iHandled = GAM_PC_fn_vEnterPauseOnDeactivate(1);
                     break;
 
                 case SC_SCREENSAVE:
@@ -1296,8 +1293,7 @@ LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam,
             break;
 
         case WM_USER:  /* 0x00402532 */
-            iReturnFromHandler = GAM_PC_fn_vDispatchWmUser(wParam, lParam);
-            iHandled = iReturnFromHandler;
+            iHandled = GAM_PC_fn_vDispatchWmUser(wParam, lParam);
             break;
 
         default:

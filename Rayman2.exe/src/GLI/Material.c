@@ -168,12 +168,13 @@ void __cdecl GLI_xSetMaterialTexture( ACP_tdxHandleOfMaterial hMaterial, struct 
 
         if (*(unsigned char *)&p_stTexture->ulTextureCaps & GLI_C_lAlphaTexture)
             hMaterial->ulMaterialType &= ~GLI_C_lIsTestingBackface;
-        if (*(unsigned char *)&p_stTexture->ulTextureCaps & GLI_C_lNoZBufferWriteTexture) {
+        if (*(unsigned char *)&p_stTexture->ulTextureCaps & GLI_C_lNoZBufferWriteTexture)
             hMaterial->ulMaterialType &= ~GLI_C_lIsWriteZBuffer;
-            return;
-        }
+        else
+            hMaterial->ulMaterialType |= GLI_C_lIsWriteZBuffer;
     }
-    hMaterial->ulMaterialType |= GLI_C_lIsWriteZBuffer;
+    else
+        hMaterial->ulMaterialType |= GLI_C_lIsWriteZBuffer;
 }
 
 /* 0x00424a40 */
@@ -250,8 +251,8 @@ void __cdecl GLI_vSetCurrentAnimatedTextureNumber( ACP_tdxHandleOfMaterial hMate
     GLI_tdstAnimatedTextureNode *p_Node;
     GLI_tdstAnimatedTextureNode *p_stFirst;
 
-    p_stFirst = hMaterial->p_stFistAnimatedTExtureNode;
-    p_Node = p_stFirst;
+    p_Node = hMaterial->p_stFistAnimatedTExtureNode;
+    p_stFirst = p_Node;
     lNumber = 1;
 
     while (p_Node != NULL && lNumber != lTextureNumber)

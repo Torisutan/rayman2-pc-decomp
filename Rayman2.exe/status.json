@@ -6828,8 +6828,8 @@
 "addr": "0x00424A00",
 "name": "GLI_xSetMaterialTexture",
 "src": "src/GLI/Material.c",
-"len": 47,
-"verdict": "MISMATCH"
+"len": 55,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00424A40",
@@ -7619,7 +7619,7 @@
 "addr": "0x0042A720",
 "name": "GLI_ComputeClippingMask",
 "src": "src/GLI/Object.c",
-"len": 407,
+"len": 402,
 "verdict": "MISMATCH"
 },
 {
@@ -7648,7 +7648,7 @@
 "name": "GLI_PC_fn_vDrawSpriteQuadsOfElement",
 "src": "src/GLI/Object.c",
 "len": 70,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042AA30",
