@@ -468,9 +468,7 @@ void __cdecl GAM_fn_vAskToChangeLevel(char *szNewLevelName, ACP_tdxBool _bAskFor
     long lEntry;
     POS_tdstCompletePosition *p_stPosition;
     HIE_tdstSuperObject *p_stSO;
-    struct tdstEngineObject_ *p_stEngine;
-    HIE_tdstSuperObject *p_stCamera;
-    struct tdstEngineObject_ *p_stCameraEngine;
+    POS_tdstCompletePosition *p_stMatrix;
     HIE_tdstSuperObject *p_stWorld;
     HIE_tdstSuperObject *h_OldSector;
     HIE_tdstSuperObject *h_NewSector;
@@ -504,6 +502,8 @@ void __cdecl GAM_fn_vAskToChangeLevel(char *szNewLevelName, ACP_tdxBool _bAskFor
             lSubMap = fn_lAToI(p_szSep);
             if (lSubMap != GAM_M_GetSubMap(fn_lGetSubMapNumber()))
             {
+                /* 0x405598 */
+                p_stSO = GAM_PC_g_hMainCharacterSO;
                 p_szSepEntry = strchr(p_szSep + 1, '$');
                 lEntry = 0;
                 if (p_szSepEntry != NULL)
@@ -511,45 +511,42 @@ void __cdecl GAM_fn_vAskToChangeLevel(char *szNewLevelName, ACP_tdxBool _bAskFor
                 p_stPosition = GAM_fn_hGetSubMapPosition(lSubMap, lEntry);
                 if (p_stPosition != NULL)
                 {
-                    p_stSO = GAM_PC_g_hMainCharacterSO;
-                    p_stEngine = (struct tdstEngineObject_ *)p_stSO->hLinkedObject.p_Void;
-                    h_OldSector = p_stEngine->h_SectInfo->hCurrentSector;
-                    *HIE_fn_hGetSuperObjectGlobalMatrix(p_stSO) = *p_stPosition;
+                    p_stMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(p_stSO);
+                    h_OldSector = M_GetMSHandle(p_stSO, SectInfo)->hCurrentSector;
+                    *p_stMatrix = *p_stPosition;
 
                     p_stWorld = gp_stDynamicWorld;
                     if (p_stSO->hFatherDyn != p_stWorld)
                     {
 
-                        if (p_stEngine->h_StandardGame->ucPlatFormType == 0)
-                            HIE_fn_vSuperObjectAddTail(p_stWorld, p_stSO);
-                        else
+                        if (M_GetMSHandle(p_stSO, StandardGame)->ucPlatFormType != 0)
                             HIE_fn_vSuperObjectAddHead(p_stWorld, p_stSO);
+                        else
+                            HIE_fn_vSuperObjectAddTail(p_stWorld, p_stSO);
                     }
 
-                    p_pvNew = (POS_tdstCompletePosition *)SAI_fn_p_vGetTableValuePointerOf((void *)&((MS_tdxHandleTo3dData)p_stEngine->h_3dData)->stGLIObjectMatrix, M_3dData_SAIFlags);
-                    *p_pvNew = *HIE_fn_hGetSuperObjectGlobalMatrix(p_stSO);
+                    p_pvNew = (POS_tdstCompletePosition *)SAI_fn_p_vGetTableValuePointerOf((void *)&M_GetMSHandle(p_stSO, 3dData)->stGLIObjectMatrix, M_3dData_SAIFlags);
+                    *p_pvNew = *p_stMatrix;
 
-                    fn_vInitOneObject(p_stEngine, OTI_LoadSavedGame);
+                    fn_vInitOneObject((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(p_stSO), OTI_LoadSavedGame);
                     HIE_fn_vComputeNewRelativeMatrix(p_stSO);
                     MEC_fn_vImposeActorMatrix(p_stSO);
 
-                    p_stCamera = GAM_M_h_StdCamCaracter;
-                    p_stCameraEngine = (struct tdstEngineObject_ *)p_stCamera->hLinkedObject.p_Void;
-                    CAM_fn_vUpdateTargetPosition(p_stCameraEngine->h_Cineinfo);
-                    fn_vInitAveragePositionDatasIfNecessary(p_stCameraEngine->h_Cineinfo);
+                    CAM_fn_vUpdateTargetPosition(M_GetMSHandle(GAM_M_h_StdCamCaracter, Cineinfo));
+                    fn_vInitAveragePositionDatasIfNecessary(M_GetMSHandle(GAM_M_h_StdCamCaracter, Cineinfo));
 
                     aVector[0] = 0.0f;
                     aVector[1] = 2.0f;
                     aVector[2] = 2.0f;
-                    POS_fn_vMulMatrixVertex((MTH3D_tdstVector *)aVector, HIE_fn_hGetSuperObjectGlobalMatrix(p_stSO), (MTH3D_tdstVector *)aVector);
-                    CAM_fn_vForceCameraPos(p_stCamera, (MTH3D_tdstVector *)aVector);
+                    POS_fn_vMulMatrixVertex((MTH3D_tdstVector *)aVector, p_stMatrix, (MTH3D_tdstVector *)aVector);
+                    CAM_fn_vForceCameraPos(GAM_M_h_StdCamCaracter, (MTH3D_tdstVector *)aVector);
                     aVector[3] = 0.0f;
                     aVector[4] = 0.0f;
                     aVector[5] = 1.0f;
-                    CAM_fn_vForceCameraTgt(p_stCamera, &HIE_fn_hGetSuperObjectGlobalMatrix(p_stSO)->stTranslationVectorPriv, (MTH3D_tdstVector *)&aVector[3]);
-                    CAM_fn_vForceBestPosition(p_stCamera);
+                    CAM_fn_vForceCameraTgt(GAM_M_h_StdCamCaracter, &p_stMatrix->stTranslationVectorPriv, (MTH3D_tdstVector *)&aVector[3]);
+                    CAM_fn_vForceBestPosition(GAM_M_h_StdCamCaracter);
 
-                    h_NewSector = p_stEngine->h_SectInfo->hCurrentSector;
+                    h_NewSector = M_GetMSHandle(p_stSO, SectInfo)->hCurrentSector;
                     if (h_NewSector != h_OldSector)
                     {
                         fn_vInitObjectsWhenPlayerChangeSector(p_stSO, h_NewSector, h_OldSector);

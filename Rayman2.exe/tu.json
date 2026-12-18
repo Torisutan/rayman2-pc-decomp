@@ -164,9 +164,7 @@
   },
   {
    "src": "src/GAM/Input.c",
-   "flags": [
-    "G6"
-   ],
+   "flags": [],
    "toolchain": "vc5sp3"
   },
   {

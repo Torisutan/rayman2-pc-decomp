@@ -6435,8 +6435,7 @@ tdstNodeInterpret * __cdecl fn_p_stIsAValidSlotName(HIE_tdstSuperObject *p_Super
     return(p_stTree);
 }
 
-/* 0x4B9C10 */
-unsigned long AI_PC_g_ulReinitAIAtLevelChange = 0;
+unsigned long AI_PC_g_ulReinitAIAtLevelChange = 0;    /* 0x004B9C10 */
 
 tdstNodeInterpret *__cdecl fn_p_stSaveGameFunction(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)

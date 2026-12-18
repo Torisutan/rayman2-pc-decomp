@@ -748,9 +748,6 @@ void __cdecl fn_vImplementChannelUpdate(HIE_tdstSuperObject *p_stSO, short wChan
     HIE_tdstSuperObject           *p_stSO_Child;
     POS_tdstCompletePosition      *hChannelLocalMatrix;
     struct tdstObjectsTableElement_ *d_stCurrentObjectsTable;
-
-    MTH_tdxReal                   axVec1[6];
-    MTH_tdxReal                   axVec2[3];
     MTH_tdxReal                   xHalfCharWidth;
 
     h_Current3dData         = M_GetMSHandle(p_stSO, 3dData);
@@ -795,33 +792,28 @@ void __cdecl fn_vImplementChannelUpdate(HIE_tdstSuperObject *p_stSO, short wChan
 
     if (wChannelIndex)
     {
-        (p_stChannel - 1)->p_stNextActiveChannel = p_stChannel;
+        hChannelArray[wChannelIndex-1].p_stNextActiveChannel = p_stChannel;
     }
 
     if (p_stSO_Child != NULL)
     {
+        MTH3D_tdstVector stV1, stV2, stV3;
 
         hChannelLocalMatrix = HIE_fn_hGetSuperObjectMatrix(p_stSO_Child);
 
         xHalfCharWidth = xCurCharWidth * 0.5f;
-        axVec1[0] = (xHalfCharWidth + RND_fn_xGetRealRandomValue(gs_hRandomHandleForTFMT, MTH_M_xNeg(xRandomPosRadius), xRandomPosRadius)) + xBaseCharX;
-        axVec1[1] = MTH_C_ZERO;
-        axVec1[2] = RND_fn_xGetRealRandomValue(gs_hRandomHandleForTFMT, MTH_M_xNeg(xRandomPosRadius), xRandomPosRadius) + xBaseCharZ;
-        POS_fn_vSetTranslationVector(hChannelLocalMatrix, (MTH3D_tdstVector *)axVec1);
+        MTH3D_M_vSetVectorElements(&stV1,
+                                   (xHalfCharWidth + RND_fn_xGetRealRandomValue(gs_hRandomHandleForTFMT, MTH_M_xNeg(xRandomPosRadius), xRandomPosRadius)) + xBaseCharX,
+                                   MTH_C_ZERO,
+                                   MTH_M_xAdd(xBaseCharZ, RND_fn_xGetRealRandomValue(gs_hRandomHandleForTFMT, MTH_M_xNeg(xRandomPosRadius), xRandomPosRadius)));
+        POS_fn_vSetTranslationVector(hChannelLocalMatrix, &stV1);
 
         if (MTH_M_xAbs(xCurCharZoom - MTH_C_ONE) > 0.0001f)
         {
-            axVec1[0] = xCurCharZoom;
-            axVec1[1] = MTH_C_ZERO;
-            axVec1[2] = MTH_C_ZERO;
-            axVec2[0] = MTH_C_ZERO;
-            axVec2[1] = xCurCharZoom;
-            axVec2[2] = MTH_C_ZERO;
-            axVec1[3] = MTH_C_ZERO;
-            axVec1[4] = MTH_C_ZERO;
-            axVec1[5] = xCurCharZoom;
-            POS_fn_vSetScaleMatrix(hChannelLocalMatrix, (MTH3D_tdstVector *)axVec1,
-                                   (MTH3D_tdstVector *)axVec2, (MTH3D_tdstVector *)&axVec1[3]);
+            MTH3D_M_vSetVectorElements(&stV1, xCurCharZoom, MTH_C_ZERO, MTH_C_ZERO);
+            MTH3D_M_vSetVectorElements(&stV2, MTH_C_ZERO, xCurCharZoom, MTH_C_ZERO);
+            MTH3D_M_vSetVectorElements(&stV3, MTH_C_ZERO, MTH_C_ZERO, xCurCharZoom);
+            POS_fn_vSetScaleMatrix(hChannelLocalMatrix, &stV1, &stV2, &stV3);
         }
     }
 }

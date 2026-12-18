@@ -296,13 +296,13 @@ unsigned char __cdecl GAM_PC_fn_ucSortSaveSlotsByDate(void)
             {
                 lSlotId = p_stNodeA->lSlotId;
                 strcpy(szTmpName, p_stNodeA->szNameScore);
+                bSwapped = 1;   /* 0x410B72 */
                 strcpy(szTmpScore, p_stNodeA->szScoreTail);
                 p_stNodeA->lSlotId = p_stNodeB->lSlotId;
                 strcpy(p_stNodeA->szNameScore, p_stNodeB->szNameScore);
                 p_stNodeB->lSlotId = lSlotId;
                 strcpy(p_stNodeB->szNameScore, szTmpName);
                 strcpy(p_stNodeB->szScoreTail, szTmpScore);
-                bSwapped = 1;
             }
         }
     }

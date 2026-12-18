@@ -455,6 +455,8 @@ void fn_vEngine(void)
 {
 
     /* 0x00429F70 */
+    GLD_tdhDevice mhDisplayDevice3D = GAM_g_hDevice3D;
+    GLD_tdhViewport mhDisplayViewport3D = GAM_g_hViewport3D;
     BOOL bEnabledWrite ;
 
     SND_fn_vSynchroSound();   /* 0x452B70 */
@@ -511,10 +513,10 @@ void fn_vEngine(void)
     }
 
     GLI_xClearViewingList();
-    GLI_PC_fn_vBeginScene(GAM_g_hDevice3D);
+    GLI_PC_fn_vBeginScene(mhDisplayDevice3D);
     GLI_vUpdateEffectData(GAM_g_ulUsefulDeltaTime);
 
-    if (!GLD_bRequestWriteToViewport(GAM_g_hDevice3D, GAM_g_hViewport3D,
+    if (!GLD_bRequestWriteToViewport(mhDisplayDevice3D, mhDisplayViewport3D,
                                      &g_stEngineStructure.stViewportAttr, &bEnabledWrite))
         M_GameFatalError(E_uwGameCantWriteToViewPort);
 

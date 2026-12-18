@@ -885,7 +885,7 @@
 "addr": "0x004054D0",
 "name": "GAM_fn_vAskToChangeLevel",
 "src": "src/GAM/Basic.c",
-"len": 797,
+"len": 827,
 "verdict": "MISMATCH"
 },
 {
@@ -1249,7 +1249,7 @@
 "addr": "0x00407E60",
 "name": "fn_bLoadGameOptions",
 "src": "src/GAM/GamOpt.c",
-"len": 877,
+"len": 880,
 "verdict": "MISMATCH"
 },
 {
@@ -1291,8 +1291,8 @@
 "addr": "0x004083D0",
 "name": "GAM_PC_fn_ulRemoveSaveSlotNode",
 "src": "src/GAM/GamOpt.c",
-"len": 131,
-"verdict": "MISMATCH"
+"len": 129,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00408460",
@@ -1649,14 +1649,14 @@
 "name": "fn_vTreatDynamicHierarchy",
 "src": "src/GAM/GameEng.c",
 "len": 585,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040AA10",
 "name": "fn_vTreatDynamicHierarchyOfPlatForms",
 "src": "src/GAM/GameEng.c",
 "len": 379,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040AB90",
@@ -1676,8 +1676,8 @@
 "addr": "0x0040ADA0",
 "name": "fn_vEngine",
 "src": "src/GAM/GameEng.c",
-"len": 662,
-"verdict": "MISMATCH"
+"len": 663,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040B040",
@@ -2453,7 +2453,7 @@
 "addr": "0x00410A80",
 "name": "GAM_PC_fn_ucSortSaveSlotsByDate",
 "src": "src/GAM/GamSave.c",
-"len": 444,
+"len": 455,
 "verdict": "MISMATCH"
 },
 {
@@ -3090,8 +3090,8 @@
 "addr": "0x00413800",
 "name": "fnIncDeltaTime",
 "src": "src/GAM/Input.c",
-"len": 85,
-"verdict": "MISMATCH"
+"len": 83,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00413860",
