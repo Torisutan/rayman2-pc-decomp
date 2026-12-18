@@ -1649,14 +1649,14 @@
 "name": "fn_vTreatDynamicHierarchy",
 "src": "src/GAM/GameEng.c",
 "len": 585,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040AA10",
 "name": "fn_vTreatDynamicHierarchyOfPlatForms",
 "src": "src/GAM/GameEng.c",
 "len": 379,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040AB90",
@@ -2601,21 +2601,21 @@
 "name": "RetMicroSonoreDNX",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00411800",
 "name": "RetMicroSonoreDNY",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00411890",
 "name": "RetMicroSonoreDNZ",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00411920",
@@ -2629,7 +2629,7 @@
 "name": "RetMicroSonoreDTY",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00411A40",
@@ -8936,7 +8936,7 @@
 "name": "DNM_p_stObstacleCameraObstacle",
 "src": "src/MEC/DNMCame.c",
 "len": 4054,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00435640",
@@ -9216,7 +9216,7 @@
 "name": "MEC_fn_vDeleteBaseBackFace",
 "src": "src/MEC/MECTools.c",
 "len": 598,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00437780",
@@ -9580,7 +9580,7 @@
 "name": "MTH_fn_vVectorPlaneProjection",
 "src": "src/MEC/DNMMTH.c",
 "len": 231,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x004407A0",
@@ -12226,7 +12226,7 @@
 "name": "SND_fn_bEndLoadBanks",
 "src": "src/SND/sndldbin.c",
 "len": 297,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00454210",
@@ -18512,7 +18512,7 @@
 "name": "fn_lAddColor",
 "src": "src/AI/Function.c",
 "len": 200,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0047D6A0",
@@ -20066,7 +20066,7 @@
 "name": "CAM_fn_vComputeSpeed",
 "src": "src/AI/CAM_Base.c",
 "len": 1580,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00485180",

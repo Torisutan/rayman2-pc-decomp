@@ -202,7 +202,7 @@ static __inline unsigned long MMG_PC_fn_ulFindExportRva(unsigned long hModule,
 }
 
 /* 0x004B72E0 */
-void *MMG_PC_g_pvKernel32Base;
+void *MMG_PC_g_pvKernel32Base = NULL;
 
 void *MMG_PC_g_pvFindKernel32Resume;     /* 0x00510DDC */
 void *MMG_PC_g_pvFindKernel32Exit;       /* 0x00510C1C */

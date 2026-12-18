@@ -50,10 +50,10 @@ EXTERN char GAM_g_aszCmdLine[260];
 
 #include "GAM/Header.h"
 EXTERN char g_cIsLevelOk;   /* 0x00500371 */
-EXTERN unsigned char SNA_PC_g_ucMemDescSnapshot;
+extern unsigned char SNA_PC_g_ucMemDescSnapshot;
 
-#include "GAM/Header.h"
-EXTERN unsigned long SNA_PC_g_eFileCurrentlyOpened;
+/* 0x004B7468 */
+extern unsigned long SNA_PC_g_eFileCurrentlyOpened;
 
 #include "GAM/Header.h"
 extern HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot;

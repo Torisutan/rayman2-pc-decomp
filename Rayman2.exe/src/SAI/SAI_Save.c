@@ -8,8 +8,8 @@
 #include "SAI/SAI_Codec.h"
 
 /* 0x004B72E4 */
-static unsigned char SAI_g_ucBitstreamByte;
-static unsigned char SAI_g_ucBitstreamCount;
+static unsigned char SAI_g_ucBitstreamByte = 0;
+static unsigned char SAI_g_ucBitstreamCount = 0;
 
 #include "SAI/ErmSai.h"
 

@@ -6,19 +6,19 @@ MD5 `ef4954015d8b67e3534c9dc40ca3ad6e`). The goal is C source that rebuilds a **
 
 ## Status
 
-**`Rayman2.exe`**: the census of the retail code section (0x00401000..0x0049C000, 2026-12-18) finds **3167 functions**. 65 are library code (C runtime, import thunks) that the linker supplies; the other **3102 are game code, and all of them have C source**. **2791 are byte-exact** (90.0%; 67% of the 601,663 bytes of game code) and 311 are not yet.
+**`Rayman2.exe`**: the census of the retail code section (0x00401000..0x0049C000, 2026-12-18) finds **3167 functions**. 65 are library code (C runtime, import thunks) that the linker supplies; the other **3102 are game code, and all of them have C source**. **2787 are byte-exact** (89.8%; 68% of the 601,663 bytes of game code) and 315 are not yet.
 
-The source holds 3271 C functions (`Rayman2.exe/status.json`): where the linker folded identical functions into one retail function, each C function is listed with that address. So `status.json` counts 2960 byte-exact entries: the 2791 byte-exact retail functions above, plus 169 more C functions that share an address with one of them.
+The source holds 3271 C functions (`Rayman2.exe/status.json`): where the linker folded identical functions into one retail function, each C function is listed with that address. So `status.json` counts 2956 byte-exact entries: the 2787 byte-exact retail functions above, plus 169 more C functions that share an address with one of them.
 
 **3065 of the 3065 linked game functions are in retail order** (100.0%): the longest run of them, taken in the order of our link, whose retail addresses rise; functions the linker folded into one are left out. A byte-identical exe needs all of them there.
 
 | Module | Functions | Byte-exact | In retail order |
 |---|---:|---:|---:|
-| GAM | 750 | 710 | 741 |
-| AI | 718 | 695 | 712 |
-| SND | 417 | 406 | 406 |
+| GAM | 750 | 708 | 741 |
+| AI | 718 | 693 | 712 |
+| SND | 417 | 407 | 406 |
 | GLI | 301 | 225 | 298 |
-| MEC | 118 | 90 | 116 |
+| MEC | 118 | 89 | 116 |
 | MMG | 113 | 79 | 113 |
 | GEO | 83 | 78 | 82 |
 | IPT | 71 | 63 | 70 |

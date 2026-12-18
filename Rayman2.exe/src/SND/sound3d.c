@@ -4,8 +4,6 @@
 #include "SND/SND.h"
 #include "SND/SND_globals.h"
 
-static SndBool g_bInitDoneSound;   /* 0x004B74EC */
-
 static const char SND_C_szSound3DSrcFile[] = "..\\..\\..\\src\\sound3d.c";   /* 0x004A24E0 */
 
 typedef void (__stdcall *t_SND_fn_vEnterCriticalSectionThreadSnd)(void);
@@ -107,8 +105,10 @@ typedef struct LISTE_tdstVolumeLine_{
         SNDLST2_M_DynamicAnchorDeclaration(ptdstVolumeLine) pList;
 }LISTE_tdstVolumeLine;
 
+static int g_iNbActiveMicros=0;
+
 static LISTE_tdstVolumeLine g_VolumeLines;   /* 0x004B7480 */
-static int nb_volume_lines;   /* 0x004B74AC */
+static int nb_volume_lines=0;   /* 0x004B74AC */
 
 typedef struct tdstVolumeChanged_ *ptdstVolumeChanged;
 
@@ -120,7 +120,7 @@ typedef struct tdstVolumeChanged_{
         SNDLST2_M_DynamicElementDeclaration(ptdstVolumeChanged)
 }tdstVolumeChanged;
 
-static int nb_object_type;   /* 0x004B74B0 */
+static int nb_object_type=0;   /* 0x004B74B0 */
 
 typedef struct {
         tdstAllRetObjectSound       pfnRetObjectSound;
@@ -135,7 +135,9 @@ typedef struct {
 
 static tdstTypeObjectInfos *g_d_pstTypeObjectSoundInfos;   /* 0x004B749C */
 
-static tdstAllRetMicroSound g_st_pfnRetMicroSound;   /* 0x004B74B8 */
+static tdstAllRetMicroSound g_st_pfnRetMicroSound={NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL};   /* 0x004B74B8 */
+
+static SndBool g_bInitDoneSound=FALSE;   /* 0x004B74EC */
 
 static unsigned char fn_ucRetObjectSoundREVERBDefault(long indice);
 void __cdecl SND_pc_fn_vSetThreeRealsToOne(long lUnused0, long lUnused1, long *pA, long *pB, long *pC);
@@ -220,8 +222,6 @@ typedef void (__stdcall *t_SND_fn_vKillEventToObject)(long indice, void *asso);
 void __cdecl stop_son_all(void);
 
 void __cdecl stop_son_type_all(long type);
-
-static int g_iNbActiveMicros;   /* 0x004B74A8 */
 
 /* 0x00452780 */
 typedef void (__cdecl *t_SND_fn_get_param_objet)(

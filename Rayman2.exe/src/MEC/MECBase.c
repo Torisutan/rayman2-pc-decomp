@@ -23,8 +23,12 @@
 /* 0x0050A9A0 */
 DNM_tdstMecReport g_stReport;
 
-MTH_tdxReal MEC_g_xBaseCoeff;   /* 0x004B72C4 */
-MTH_tdxReal MEC_g_xWalkCoeff;   /* 0x004B72C8 */
+/* 0x4B72C4 */
+MTH_tdxReal MEC_g_xBaseCoeff = C_xDNM_BASE_COEF;
+MTH_tdxReal MEC_g_xWalkCoeff = C_xDNM_WALK_COEF;
+
+extern long g_lCallCounter;
+extern ACP_tdxBool g_bHighSpeed;
 
 POS_tdstCompletePosition *POS_g_p_stIdentityMatrix;   /* 0x00510BA0 */
 

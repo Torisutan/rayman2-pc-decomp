@@ -36,6 +36,10 @@
 #include "GLI/Init_Gli_helpers.h"
 #include "GLI/misc_trivial.h"
 
+/* 0x4B7464 */
+unsigned char SNA_PC_g_ucMemDescSnapshot = 0;
+unsigned long SNA_PC_g_eFileCurrentlyOpened = 0;
+
 #include "GEO/GeoMem.h"
 #include "IPT/IPT_Main.h"
 #include "RND/RND_Main.h"

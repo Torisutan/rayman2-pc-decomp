@@ -37,7 +37,7 @@ typedef struct SND_tdstSndBankDescriptorList_
 }
 SND_tdstSndBankDescriptorList;
 
-static SND_tdstSndBankDescriptorList SND_g_dBankDescriptionList;   /* 0x00514D50 */
+SND_tdstSndBankDescriptorList SND_g_dBankDescriptionList;   /* 0x00514D50 */
 #define SND_pc_g_pstBankDescHead  (SND_g_dBankDescriptionList.hFirstElement)
 #define SND_pc_g_pstBankDescTail  (SND_g_dBankDescriptionList.hLastElement)
 #define SND_M_SND_g_iBankNumber   (SND_g_dBankDescriptionList.lNumberOfElements)
@@ -64,7 +64,7 @@ typedef struct SND_pc_tdstBankDescElt_
 SND_pc_tdstBankDescElt;
 
 /* 0x004B74F0 */
-static int SND_pc_g_iBankLoadProgress;
+static int SND_pc_g_iBankLoadProgress = 0;
 static int SND_pc_g_iBankLoadCount = 1;
 
 #include "GLI/Texture.h"

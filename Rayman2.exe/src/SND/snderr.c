@@ -17,10 +17,9 @@ typedef struct SND_pc_tdstSndErrorOccurElement
     SndBool bDONTAskToBeDisplayed;
 } SND_pc_tdstSndErrorOccurElement;
 
-static SND_pc_tdstSndErrorOccurElement SND_g_astErrorOccurArray[69];
+SND_pc_tdstSndErrorOccurElement SND_g_astErrorOccurArray[69];
 
-/* 0x004B746C */
-static SND_pc_tdhWindow SND_pc_hMainWindow;
+static SND_pc_tdhWindow SND_pc_hMainWindow = NULL;
 
 static unsigned long SNA_g_ulNbBlocksInLevel = 3;   /* 0x004A207C */
 

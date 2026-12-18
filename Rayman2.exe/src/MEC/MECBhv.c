@@ -28,7 +28,10 @@ extern MTH_tdxReal g_xZWater;
 #endif
 
 #include "COL/CollGOCo.h"
+/* 0x4B72CC */
+long g_lCallCounter = 0;
 extern long COL_g_lMaxNumberOfCollisions;
+ACP_tdxBool g_bHighSpeed = FALSE;
 
 MTH3D_tdstVector g_stFirstMove;   /* 0x0050AC20 */
 

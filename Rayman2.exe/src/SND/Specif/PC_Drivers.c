@@ -271,8 +271,8 @@ typedef void (__stdcall *t_SND_Void3Fn)(long, long, void *);
 typedef void *(__stdcall *t_SND_PtrVoidFn)(void);
 #endif
 
-static char SND_pc_szDllDir[0x100];       /* 0x004A3E18 */
-static char SND_pc_szCpaIniPath[0x100];   /* 0x004B94B8 */
+static char SND_pc_szDllDir[0x100] = ".";   /* 0x004A3E18 */
+
 #if defined(_DLL_COMPILATION_MODE)
 
 #define SND_M_DbgSlotLoad(slot, type, name, fallback)                              \
@@ -310,13 +310,15 @@ HMODULE SND_pc_hModuleDbg;               /* 0x004B88E4 */
 HMODULE SND_pc_hModuleAdpcm;             /* 0x004B88E8 */
 HMODULE SND_pc_hModuleRecord;            /* 0x004B88EC */
 #endif
-static long SND_pc_lMpegOn;                     /* 0x004B94A0 */
-static long SND_pc_lCdOn;                       /* 0x004B94A4 */
-static long SND_pc_lWavOn;                      /* 0x004B94A8 */
-static long SND_pc_lAdpcmOn;                    /* 0x004B94AC */
-static long SND_pc_lRecordOn;                   /* 0x004B94B0 */
-static long SND_pc_lSupervisaterOn;             /* 0x004B94B4 */
-static long SND_pc_lSoundOnOff;                 /* 0x004A3F18 */
+
+static long SND_pc_lMpegOn = 0;                 /* 0x004B94A0 */
+static long SND_pc_lCdOn = 0;                   /* 0x004B94A4 */
+static long SND_pc_lWavOn = 0;                  /* 0x004B94A8 */
+static long SND_pc_lAdpcmOn = 0;                /* 0x004B94AC */
+static long SND_pc_lRecordOn = 0;               /* 0x004B94B0 */
+static long SND_pc_lSupervisaterOn = 0;         /* 0x004B94B4 */
+static char SND_pc_szCpaIniPath[0x100] = { 0 }; /* 0x004B94B8 */
+static long SND_pc_lSoundOnOff = 1;             /* 0x004A3F18 */
 
 /* 0x00457DE0 */
 typedef struct SND_pc_tdstSndErrorOccurElement

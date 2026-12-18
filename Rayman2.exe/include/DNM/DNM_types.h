@@ -2,7 +2,6 @@
 #define DNM_TYPES_H
 
 #include "MTH/MTH3D.h"
-#include "DNM/DNM_globals.h"
 #include "acp_base.h"
 
 #include "MEC/DNMObsta.h"
