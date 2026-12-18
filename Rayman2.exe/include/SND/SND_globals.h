@@ -19,5 +19,5 @@
 #define EXTERN
 #endif
 
-EXTERN long SND_pc_g_lSoundFixedValue;   /* 0x004B74A4 */
-extern unsigned long SND_PC_g_ulSoundFixedValueUsed;  /* 0x004A2438 */
+EXTERN long g_xFadeOutDuration;   /* 0x004B74A4 */
+extern unsigned long g_bFadeOutUsed;  /* 0x004A2438 */

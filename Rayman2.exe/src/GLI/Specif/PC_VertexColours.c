@@ -7,7 +7,7 @@
     ((GLI_PC_M_ulBits(f) & 0x400000ul) == 0ul ? 0ul :   \
      (((GLI_PC_M_ulBits(f) >> 8) & 0xfful) == 0ul ? (GLI_PC_M_ulBits(f) & 0xfful) : 0xfful))
 
-void __cdecl GLI_PC_fn_vPackVertexColoursIdx(GLI_tdstInternalGlobalValuesFor3dEngine *p_stThis, short sCount, short *psIdx)
+void __cdecl GLI_vSerialComputeVertexColorIndexedNoAlpha(GLI_tdstInternalGlobalValuesFor3dEngine *p_stThis, short sCount, short *psIdx)
 {
     short        *psEnd;
     float         fBaseR;
@@ -37,7 +37,7 @@ void __cdecl GLI_PC_fn_vPackVertexColoursIdx(GLI_tdstInternalGlobalValuesFor3dEn
     }
 }
 
-void __cdecl GLI_PC_fn_vPackVertexColoursAll(GLI_tdstInternalGlobalValuesFor3dEngine *p_stThis, short sCount)
+void __cdecl GLI_vSerialComputeVertexColor2NoAlpha(GLI_tdstInternalGlobalValuesFor3dEngine *p_stThis, short sCount)
 {
     float         fBaseR;
     float         fBaseG;
@@ -76,7 +76,7 @@ void __cdecl GLI_PC_fn_vPackVertexColoursAll(GLI_tdstInternalGlobalValuesFor3dEn
     ((GLI_PC_M_ulBits(f) & 0x400000ul) == 0ul ? 0ul :   \
      (((GLI_PC_M_ulBits(f) >> 8) & 0xfful) == 0ul ? (GLI_PC_M_ulBits(f) << 24) : 0xff000000ul))
 
-void __cdecl GLI_PC_fn_vPackVertexColoursIdxRaw(GLI_tdstInternalGlobalValuesFor3dEngine *p_stThis, short sCount, short *psIdx)
+void __cdecl GLI_vSerialComputeVertexColorIndexedAlpha(GLI_tdstInternalGlobalValuesFor3dEngine *p_stThis, short sCount, short *psIdx)
 {
     float         fBaseR;
     float         fBaseG;
@@ -114,7 +114,7 @@ void __cdecl GLI_PC_fn_vPackVertexColoursIdxRaw(GLI_tdstInternalGlobalValuesFor3
     }
 }
 
-void __cdecl GLI_PC_fn_vPackVertexColoursAllRaw(GLI_tdstInternalGlobalValuesFor3dEngine *p_stThis, short sCount)
+void __cdecl GLI_vSerialComputeVertexColor2Alpha(GLI_tdstInternalGlobalValuesFor3dEngine *p_stThis, short sCount)
 {
     float         fBaseR;
     float         fBaseG;

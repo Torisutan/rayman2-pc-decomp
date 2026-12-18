@@ -333,9 +333,9 @@ void __cdecl GLI_xRefreshAnimatedTexture( ACP_tdxHandleOfMaterial hMaterial )
         p_stNode = p_stMat->p_stFistAnimatedTExtureNode;
         p_stMat->p_stActualAnimatedTExtureNode = p_stNode;
         while (GLI_M_gs_fCoefMulAnimatedTex - g_BaseTimeForParticleAnimation
-               > p_stNode->xDisplayTime * GLI_PC_g_stGliCaps.xRefreshRate) {
+               > p_stNode->xDisplayTime * GLI_g_stCaps.xRefreshRate) {
             g_BaseTimeForParticleAnimation =
-                p_stNode->xDisplayTime * GLI_PC_g_stGliCaps.xRefreshRate + g_BaseTimeForParticleAnimation;
+                p_stNode->xDisplayTime * GLI_g_stCaps.xRefreshRate + g_BaseTimeForParticleAnimation;
             p_stNode = p_stNode->p_stNextDisplayNode;
             if (p_stNode == 0) {
                 if (g_bOneShotAnim != 0)
@@ -353,9 +353,9 @@ void __cdecl GLI_xRefreshAnimatedTexture( ACP_tdxHandleOfMaterial hMaterial )
         if (!MTH_M_bGreaterZero(p_stNode->xDisplayTime))
             goto swap_texture;
         while (GLI_M_gs_fCoefMulAnimatedTex - p_stMat->xActualDisplayTimeSinceStartOfLastTexture
-               > p_stNode->xDisplayTime * GLI_PC_g_stGliCaps.xRefreshRate) {
+               > p_stNode->xDisplayTime * GLI_g_stCaps.xRefreshRate) {
             p_stMat->xActualDisplayTimeSinceStartOfLastTexture =
-                p_stNode->xDisplayTime * GLI_PC_g_stGliCaps.xRefreshRate +p_stMat->xActualDisplayTimeSinceStartOfLastTexture;
+                p_stNode->xDisplayTime * GLI_g_stCaps.xRefreshRate +p_stMat->xActualDisplayTimeSinceStartOfLastTexture;
             p_stNode = p_stNode->p_stNextDisplayNode;
             if (p_stNode == 0)
                 p_stNode = p_stMat->p_stFistAnimatedTExtureNode;

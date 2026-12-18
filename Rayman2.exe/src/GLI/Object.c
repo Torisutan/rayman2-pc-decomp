@@ -343,20 +343,20 @@ void __cdecl GLI_PC_fn_vSendTriangleElement(
     p_stElem = (GEO_tdstElementIndexedTriangles *)((void **)p_stSub->d_stListOfElements)[sIndex];
     if (p_stGlobals->lCurrentDrawMask & GLI_C_lIsNotLightAlphaSensitive) {
         if (p_stElem->d_stListOfIndexUsedByThisElement != 0) {
-            GLI_PC_fn_vPackVertexColoursIdx(p_stGlobals,
+            GLI_vSerialComputeVertexColorIndexedNoAlpha(p_stGlobals,
                                             p_stElem->xNumberOfIndexsUsed,
                                             p_stElem->d_stListOfIndexUsedByThisElement);
         } else {
-            GLI_PC_fn_vPackVertexColoursAll(p_stGlobals,
+            GLI_vSerialComputeVertexColor2NoAlpha(p_stGlobals,
                                             p_stSub->xNbPoints);
         }
     } else {
         if (p_stElem->d_stListOfIndexUsedByThisElement != 0) {
-            GLI_PC_fn_vPackVertexColoursIdxRaw(p_stGlobals,
+            GLI_vSerialComputeVertexColorIndexedAlpha(p_stGlobals,
                                                p_stElem->xNumberOfIndexsUsed,
                                                p_stElem->d_stListOfIndexUsedByThisElement);
         } else {
-            GLI_PC_fn_vPackVertexColoursAllRaw(p_stGlobals,
+            GLI_vSerialComputeVertexColor2Alpha(p_stGlobals,
                                                p_stSub->xNbPoints);
         }
     }

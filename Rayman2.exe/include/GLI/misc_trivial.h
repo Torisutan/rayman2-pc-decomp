@@ -26,7 +26,7 @@ void GLI_fnv_SetModeByString( char *);   /* 0x00421F10 */
 void          __cdecl GLI_xClearViewingList(void);                     /* 0x00504848 */
 #include "GLI/send.h"
 #include "GLI/ZBuffer.h"
-void          __cdecl GLI_PC_fn_vSetAMirrorIsDetected(int bDetected); /* 0x00422000 */
+void          __cdecl GLI_fn_vDrawMirror(int bDetected); /* 0x00422000 */
 
 #include "GLI/GLI_Defn.h"
 struct GLD_tdstViewportAttributes_;

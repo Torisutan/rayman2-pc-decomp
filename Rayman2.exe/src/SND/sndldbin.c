@@ -37,10 +37,10 @@ typedef struct SND_tdstSndBankDescriptorList_
 }
 SND_tdstSndBankDescriptorList;
 
-static SND_tdstSndBankDescriptorList SND_g_stBankDescriptionList;   /* 0x00514D50 */
-#define SND_pc_g_pstBankDescHead  (SND_g_stBankDescriptionList.hFirstElement)
-#define SND_pc_g_pstBankDescTail  (SND_g_stBankDescriptionList.hLastElement)
-#define SND_M_SND_g_iBankNumber   (SND_g_stBankDescriptionList.lNumberOfElements)
+static SND_tdstSndBankDescriptorList SND_g_dBankDescriptionList;   /* 0x00514D50 */
+#define SND_pc_g_pstBankDescHead  (SND_g_dBankDescriptionList.hFirstElement)
+#define SND_pc_g_pstBankDescTail  (SND_g_dBankDescriptionList.hLastElement)
+#define SND_M_SND_g_iBankNumber   (SND_g_dBankDescriptionList.lNumberOfElements)
 
 typedef struct SND_pc_tdstBankDescElt_
 {
@@ -72,11 +72,11 @@ static int SND_pc_g_iBankLoadCount = 1;
 static int SND_pc_g_iBankEndFlag = 1;   /* 0x004A2528 */
 
 /* 0x00453850 */
-void __cdecl SND_pc_fn_vSetSoundFixedGlobal(double dValue)
+void __cdecl SND_fn_vSetMusicFadeOut(double dValue)
 {
     long lFixed = (long)(dValue * 65536.0);
-    SND_PC_g_ulSoundFixedValueUsed = 0;
-    SND_pc_g_lSoundFixedValue = lFixed;
+    g_bFadeOutUsed = 0;
+    g_xFadeOutDuration = lFixed;
 }
 
 /* 0x00453870 */
@@ -117,7 +117,7 @@ SND_pc_tdstBankDescElt *fn_pstAddBankDescriptor(int lBankId, int lLevel)
     pElt->pvAnchor = NULL;
     pElt->pNext = NULL;
     pElt->pPrev = SND_pc_g_pstBankDescTail;
-    pElt->pvAnchor = &SND_g_stBankDescriptionList;
+    pElt->pvAnchor = &SND_g_dBankDescriptionList;
     if (SND_pc_g_pstBankDescHead == NULL)
         SND_pc_g_pstBankDescHead = pElt;
     else

@@ -15,6 +15,15 @@
 
 #define GEO_C_lCullingOut_PC 0x00
 
+/* 0x004A1FB4 */
+static BOOL bNotCreateDefaultMaterial = TRUE;
+
+/* 0x0044ADB0 */
+void SCT_fn_vInitMaterialForGoThrough(void)
+{
+	bNotCreateDefaultMaterial = TRUE;
+}
+
 /* 0x0044ADC0 */
 void SECT_fn_vSendDynamicLightsOfASector(
 	void	*_p_stVpt,

@@ -155,7 +155,7 @@ extern unsigned long GLI_gsCurrentMemoryChannel;
 extern unsigned long GLI_gs_lNumberOfDisplayModes;
 
 /* 0x004A7218 */
-extern long GLI_PC_g_lTickBudget;
+extern unsigned long GLI_g_ulFrameLength;
 
 extern char GLI_PC_g_aszConfiguredDllName[0x40];
 extern char GLI_PC_g_aszDllInfoScratch[0x100];
@@ -192,10 +192,9 @@ extern int           GLI_PC_aSpriteRegState[10];
 extern unsigned char GLI_PC_aSpriteRegFlag[10];
 extern int           GLI_PC_lSpriteRegCount;
 
-extern MTH_tdxReal   GLI_PC_g_a3_xWaterDepthColorCoef[3];   /* 0x504070 */
-extern unsigned long GLI_PC_g_ulWaterDepthColorFlags;       /* 0x504080 */
-#define GLI_M_pWaterDepthColorCoef  GLI_PC_g_a3_xWaterDepthColorCoef
-#define GLI_M_WaterDepthColorFlags  GLI_PC_g_ulWaterDepthColorFlags
+#include "GEO/color.h"
+extern GLI_tdstColor GLI_gsfWaterPlaneFogColor;      /* 0x504070 */
+extern long          bWaterPlaneState;               /* 0x504080 */
 
 extern MTH3D_tdstVector GLI_PC_stSinEffectAmp;    /* 0x5040D0 */
 extern float GLI_PC_a64_x2CosTable[64];           /* 0x5040E0 */

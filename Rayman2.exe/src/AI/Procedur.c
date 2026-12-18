@@ -5649,7 +5649,7 @@ tdstNodeInterpret *__cdecl AI_fn_p_stPcSetSoundGlobal(
 {
     AI_tdstGetSetParam    stParam;
     tdstNodeInterpret *p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    SND_pc_fn_vSetSoundFixedGlobal((double)stParam.uParam.xValue);
+    SND_fn_vSetMusicFadeOut((double)stParam.uParam.xValue);
     return p_stNext;
 }
 

@@ -600,7 +600,7 @@ long __cdecl GLD_fn_lComputeWaitFrameForSmoothSynchro(long lMode)
     TMR_fn_wReadTimer(GLD_PC_s_wTimerHandle, &stCount);
 
     if (stCount.m_ulHighPart == 0) {
-        ulBudget = (unsigned long)GLI_PC_g_lTickBudget;
+        ulBudget = GLI_g_ulFrameLength;
         if ((unsigned char)lMode != 0) {
             ulVal = stCount.m_ulLowPart + ulBudget;
         } else {
@@ -609,7 +609,7 @@ long __cdecl GLD_fn_lComputeWaitFrameForSmoothSynchro(long lMode)
         ulQuotient = ulVal / ulBudget;
 
         if (ulQuotient > 1 && ulQuotient < 6) {
-            float xParam = GLI_PC_g_stGliCaps.xRefreshRate;
+            float xParam = GLI_g_stCaps.xRefreshRate;
 
             GLD_PC_s_bSmoothWaitArmed = 1;
             GLD_PC_s_ulSmoothWaitFrames = (unsigned long)((long)xParam * 15);
@@ -633,7 +633,7 @@ void __cdecl GLD_vSimulateFlipSynchroWithoutVSync(long lFrameCount)
     unsigned long ulTarget;
 
     TMR_fn_wReadTimer((short)GLD_PC_s_wTimerHandle, &stCount);
-    ulBudget = (unsigned long)GLI_PC_g_lTickBudget;
+    ulBudget = GLI_g_ulFrameLength;
 
     ulTarget = (unsigned long)(lFrameCount * (long)ulBudget)
              - stCount.m_ulLowPart % ulBudget;

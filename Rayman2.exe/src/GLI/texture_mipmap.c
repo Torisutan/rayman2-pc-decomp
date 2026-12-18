@@ -92,12 +92,12 @@ long __cdecl TEX_lComputeCompression(void)
     unsigned short usDim;
 
     lBudget = GLI_lComputeTexturesSize();
-    ulThreshold = GLI_PC_g_stGliCaps.ulTextureMaxSize;
-    lLimit = (long)GLI_PC_g_stGliCaps.ulTotalTextureMemory;
-    if ((GLI_PC_g_stGliCaps.ulDriverCaps & GLI_PC_C_ulDrvCapsReserveTextureMemory) != 0)
+    ulThreshold = GLI_g_stCaps.ulTextureMaxSize;
+    lLimit = (long)GLI_g_stCaps.ulTotalTextureMemory;
+    if ((GLI_g_stCaps.ulDriverCaps & GLI_PC_C_ulDrvCapsReserveTextureMemory) != 0)
         lLimit -= 0x8000;
 
-    if ((GLI_PC_g_stGliCaps.ulTextureCaps & E_TEX_SupportNonSquare) == 0) {
+    if ((GLI_g_stCaps.ulTextureCaps & E_TEX_SupportNonSquare) == 0) {
         lIdx = 0;
         do {
             if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != GLI_TEXIsUnallocated) {

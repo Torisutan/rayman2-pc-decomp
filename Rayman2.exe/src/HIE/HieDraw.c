@@ -715,9 +715,9 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
             hBV = (GEO_tdxHandleToBoundingSphere)PO_fn_hGetBoundingVolume(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_hSprObj)));
             MTH3D_M_vCopyVector(&stCenter, GEO_fn_pGetCenterPointOfBoundingSphere(hBV));
             hRLI = IPO_fn_hGetRadiosity(HIE_fn_hGetSuperObjectObject(_hSprObj));
-            GLI_PC_fn_vSetAMirrorIsDetected(1);
+            GLI_fn_vDrawMirror(1);
             GLI_lSendVisualSetToViewportWithRLI2(_hVpt, PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_hSprObj))), &stCenter, _lDrawMask, hRLI);
-            GLI_PC_fn_vSetAMirrorIsDetected(0);
+            GLI_fn_vDrawMirror(0);
             GLI_vSetGlobalAlpha(fGlobalAlphaTemp); return;
         }
     }

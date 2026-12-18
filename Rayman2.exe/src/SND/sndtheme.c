@@ -422,10 +422,10 @@ long SND_fn_lPlayTheme(long canal,tduRefRes theme_res,struct _SoundParam* par,lo
 		if (change_theme(theme,theme_res))
 		{
 			NextRes=SND_fn_tduGetLowestResourceSnd(theme->uNextRes,theme->pstParam,TRUE);
-			if (!SND_PC_g_ulSoundFixedValueUsed)
+			if (!g_bFadeOutUsed)
 			{
-				SND_PC_g_ulSoundFixedValueUsed=1;
-				SND_fn_bDoTransitionWithFadeSnd2(theme->lVoice,NextRes,SND_pc_g_lSoundFixedValue);
+				g_bFadeOutUsed=1;
+				SND_fn_bDoTransitionWithFadeSnd2(theme->lVoice,NextRes,g_xFadeOutDuration);
 			}
 			else
 				SND_fn_bDoTransitionWithFadeSnd(theme->lVoice,NextRes);

@@ -828,7 +828,7 @@ void __cdecl GLI_vSendObjectToHotSpotLight(struct GLI_tdstLight_ *p_stLight, GEO
     }
 }
 
-void __cdecl GLI_PC_fn_vAccumulateLightColor(struct GLI_tdstLight_ *p_stLight, void *p_vUnused, float *p_xAccum)
+void __cdecl GLI_vSendObjectToAmbientLight(struct GLI_tdstLight_ *p_stLight, void *p_vUnused, float *p_xAccum)
 {
     unsigned char ucMode = p_stLight->ucIsAlpha;
 
@@ -844,7 +844,7 @@ void __cdecl GLI_PC_fn_vAccumulateLightColor(struct GLI_tdstLight_ *p_stLight, v
     }
 }
 
-void __cdecl GLI_PC_fn_vOffsetVerticesByLightProjection(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stVtxBlock,
+void __cdecl GLI_vSendObjectToParallelLight(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stVtxBlock,
                                                         float *p_xOut, GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals)
 {
     float axProj[2500];
@@ -1084,11 +1084,11 @@ void __cdecl GLI_vSendObjectToLights(struct GLI_tdstLight_ **p_stLight, GEO_tdst
     for (lLight = 0; lLight < lNumberOfLights; lLight++) {
         if (p_stLight[lLight]->b_lOnOff && p_stLight[lLight]->bValid && GLI_PC_g_aucActiveLightForChar[lLight]) {
             if (p_stLight[lLight]->lTypeOfLight == GLI_C_lAmbientLight)
-                GLI_PC_fn_vAccumulateLightColor(p_stLight[lLight], p_stObject, &p_stColorRLIA->xR);
+                GLI_vSendObjectToAmbientLight(p_stLight[lLight], p_stObject, &p_stColorRLIA->xR);
             else if (p_stLight[lLight]->lTypeOfLight == GLI_C_lSphericalLight)
                 GLI_vSendObjectToSphericalLightMain(p_stLight[lLight], p_stObject, &p_stColorRLID->xR, p_stGlobaleMT);
             else if (p_stLight[lLight]->lTypeOfLight == GLI_C_lParallelLight)
-                GLI_PC_fn_vOffsetVerticesByLightProjection(p_stLight[lLight], p_stObject, &p_stColorRLID->xR, p_stGlobaleMT);
+                GLI_vSendObjectToParallelLight(p_stLight[lLight], p_stObject, &p_stColorRLID->xR, p_stGlobaleMT);
             else if (p_stLight[lLight]->lTypeOfLight == GLI_C_lParallelLight_With_Limit)
                 GLI_vSendObjectToParallelLightOtherType(p_stLight[lLight], p_stObject, &p_stColorRLID->xR, p_stGlobaleMT);
             else if (p_stLight[lLight]->lTypeOfLight == GLI_C_lHotSpotLight)

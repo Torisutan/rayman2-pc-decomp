@@ -130,7 +130,7 @@ long __cdecl GLI_fnl_InitDll(void)
 
     GLI_g_pfn_SetCommonData("DrawSem",                 (void *)fn_hGetDrawSemaphore());
 
-    GLI_g_pfn_SetCommonData("GliCaps",                 (void *)&GLI_PC_g_stGliCaps);
+    GLI_g_pfn_SetCommonData("GliCaps",                 (void *)&GLI_g_stCaps);
     /* 0x00501644 */
     GLI_g_pfn_SetCommonData("NumberOfTextureToCreate", (void *)&GLI_gs_lNumberOfTextureToCreate);
 
@@ -294,7 +294,7 @@ void __cdecl GLI_vWrite16bBitmapToBackBuffer(void *p_vBuffer, long lPitch, long 
 }
 
 /* 0x00422000 */
-void __cdecl GLI_PC_fn_vSetAMirrorIsDetected(int bDetected)
+void __cdecl GLI_fn_vDrawMirror(int bDetected)
 {
     GLI_BIG_GLOBALS->lAMirrorIsDetected = (bDetected != 0) ? 3 : 0;
 }

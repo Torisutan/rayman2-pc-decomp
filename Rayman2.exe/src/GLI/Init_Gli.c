@@ -129,24 +129,24 @@ void __cdecl GLI_xInitGli(void)
     }
 
     GLI_BIG_GLOBALS->p_TheZListe = 0;
-    GLI_PC_g_stGliCaps.xRefreshRate = 0.0f;
+    GLI_g_stCaps.xRefreshRate = 0.0f;
 
     GLI_DRV_g_xInitDriver((HWND)GAM_fn_hGetWindowHandle(), GLI_fn_lIsFullScreenMode(),
                           GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight(), GLI_fn_lDisplayModeBPP());
 
-    if ((GLI_PC_g_stGliCaps.xRefreshRate < GLI_K_xRefreshRateMin) ||
-        !(GLI_PC_g_stGliCaps.xRefreshRate < GLI_K_xRefreshRateMax)) {
+    if ((GLI_g_stCaps.xRefreshRate < GLI_K_xRefreshRateMin) ||
+        !(GLI_g_stCaps.xRefreshRate < GLI_K_xRefreshRateMax)) {
         long lCapsFlags;
-        lCapsFlags = GLI_PC_g_stGliCaps.ulDriverCaps;
+        lCapsFlags = GLI_g_stCaps.ulDriverCaps;
         lCapsFlags |= GLI_PC_C_ulDrvCapsRefreshRateDefaulted;
-        GLI_PC_g_stGliCaps.xRefreshRate = 60.0f;
-        GLI_PC_g_stGliCaps.ulDriverCaps = (tdeDriverCaps)lCapsFlags;
+        GLI_g_stCaps.xRefreshRate = 60.0f;
+        GLI_g_stCaps.ulDriverCaps = (tdeDriverCaps)lCapsFlags;
     }
 
     {
         __int64 i64Ticks = (__int64)(unsigned __int64)fn_ulTimerTickPerSecond(1);
-        double  dBudget  = (double)i64Ticks / (double)GLI_PC_g_stGliCaps.xRefreshRate;
-        GLI_PC_g_lTickBudget = (long)dBudget;   /* 0x004a7218 */
+        double  dBudget  = (double)i64Ticks / (double)GLI_g_stCaps.xRefreshRate;
+        GLI_g_ulFrameLength = (long)dBudget;   /* 0x004a7218 */
     }
 
     fn_vInitFrameLenght();

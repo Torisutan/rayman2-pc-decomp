@@ -76,7 +76,7 @@ void __cdecl fn_vInitFrameLenght(void)
 {
     MTH_tdxReal xTicks;
 
-    xTicks = (MTH_tdxReal)(unsigned long)GLI_PC_g_lTickBudget;   /* 0x004a7218 */
+    xTicks = (MTH_tdxReal)GLI_g_ulFrameLength;   /* 0x004a7218 */
     GAM_g_xFrameLength = xTicks / (MTH_tdxReal)fn_ulTimerTickPerSecond(1);   /* 0x0045e8a0 */
 }
 

@@ -22,7 +22,7 @@ float                GLI_PC_g_xFloatToIntMagic;          /* 0x004A7244 */
 static MTH_tdxReal   GLI_PC_s_xWaterUnusedCoef1 = 0.6f;  /* 0x004A06EC */
 static MTH_tdxReal   GLI_PC_s_xWaterUnusedCoef2 = 2.0f;  /* 0x004A06F0 */
 static MTH_tdxReal   GLI_PC_s_xWaterUnusedCoef3 = -1.0f; /* 0x004A06F4 */
-MTH_tdxReal          GLI_PC_g_xWaterDepthColorRange = 2.0f;   /* 0x004A06F8 */
+MTH_tdxReal          GLI_gsfWaterPlaneFogStart = 2.0f;   /* 0x004A06F8 */
 static unsigned char GLI_PC_s_bCosTableNotInit = 1;      /* 0x004A06FC */
 static long GLI_PC_s_lWaterUnused1;     /* 0x0050405C */
 static long GLI_PC_s_lWaterUnused2;     /* 0x00504084 */
@@ -41,17 +41,17 @@ void __cdecl GLI_vSetWaterplane(struct GLD_tdstViewportAttributes_ *p_stVpt, MTH
 
 void __cdecl GLI_vSetWaterplaneOn(void)
 {
-    GLI_M_WaterDepthColorFlags |= GLI_C_l2DPlaneIsEnable;
+    bWaterPlaneState |= GLI_C_l2DPlaneIsEnable;
 }
 
 void __cdecl GLI_vSetWaterplaneOff(void)
 {
-    GLI_M_WaterDepthColorFlags &= ~GLI_C_l2DPlaneIsEnable;
+    bWaterPlaneState &= ~GLI_C_l2DPlaneIsEnable;
 }
 
 void __cdecl GLI_vWaterplaneDisable2DSinus(void)
 {
-    GLI_M_WaterDepthColorFlags |= GLI_C_lWaterPlaneNoSinusMoves;
+    bWaterPlaneState |= GLI_C_lWaterPlaneNoSinusMoves;
 }
 
 void __cdecl GLI_vFogWaterPlaneEffect(GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals,
@@ -64,8 +64,8 @@ void __cdecl GLI_vFogWaterPlaneEffect(GLI_tdstInternalGlobalValuesFor3dEngine *p
     MTH_tdxReal   *p_xDepth;
     GEO_tdstColor *p_stLastColor;
 
-    if (((GLI_M_WaterDepthColorFlags & 1UL) != 0) && ((GLI_M_WaterDepthColorFlags & GLI_C_lWaterPlaneNoFog) == 0)) {
-        fVar1 = -1.0f / GLI_PC_g_xWaterDepthColorRange;
+    if (((bWaterPlaneState & GLI_C_l2DPlaneIsEnable) != 0) && ((bWaterPlaneState & GLI_C_lWaterPlaneNoFog) == 0)) {
+        fVar1 = -1.0f / GLI_gsfWaterPlaneFogStart;
         p_stColor = p_stGlobals->GLI_aDEF_stColorsRLID + lFirstVertex;
         p_stLastColor = p_stColor + lNbVertices;
         p_xDepth = p_stGlobals->GLI_aDEF_xWaterPlaneDepth + lFirstVertex;
@@ -73,15 +73,15 @@ void __cdecl GLI_vFogWaterPlaneEffect(GLI_tdstInternalGlobalValuesFor3dEngine *p
 
             if (*(long *)p_xDepth < 0) {
                 /* 0x504070 */
-                if (*p_xDepth <= -GLI_PC_g_xWaterDepthColorRange) {
-                    p_stColor->xR = p_stColor->xR + GLI_M_pWaterDepthColorCoef[0];
-                    p_stColor->xG = GLI_M_pWaterDepthColorCoef[1] + p_stColor->xG;
-                    fVar2 = GLI_M_pWaterDepthColorCoef[2];
+                if (*p_xDepth <= -GLI_gsfWaterPlaneFogStart) {
+                    p_stColor->xR = p_stColor->xR + GLI_gsfWaterPlaneFogColor.xR;
+                    p_stColor->xG = GLI_gsfWaterPlaneFogColor.xG + p_stColor->xG;
+                    fVar2 = GLI_gsfWaterPlaneFogColor.xB;
                 } else {
                     fVar2 = *p_xDepth * fVar1;
-                    p_stColor->xR = fVar2 * GLI_M_pWaterDepthColorCoef[0] + p_stColor->xR;
-                    p_stColor->xG = fVar2 * GLI_M_pWaterDepthColorCoef[1] + p_stColor->xG;
-                    fVar2 = fVar2 * GLI_M_pWaterDepthColorCoef[2];
+                    p_stColor->xR = fVar2 * GLI_gsfWaterPlaneFogColor.xR + p_stColor->xR;
+                    p_stColor->xG = fVar2 * GLI_gsfWaterPlaneFogColor.xG + p_stColor->xG;
+                    fVar2 = fVar2 * GLI_gsfWaterPlaneFogColor.xB;
                 }
                 p_stColor->xB = fVar2 + p_stColor->xB;
             }
@@ -106,16 +106,16 @@ void __cdecl GLI_vInitWaterplaneModule(void)
     }
     GLI_PC_s_bCosTableNotInit = 0;
 
-    GLI_M_WaterDepthColorFlags = 0;     /* 0x504080 */
+    bWaterPlaneState = 0;     /* 0x504080 */
     GLI_PC_s_lWaterUnused1 = 0;
     GLI_PC_s_lWaterUnused2 = 0x20;
-    GLI_M_pWaterDepthColorCoef[0] = -0.6f;   /* 0x504070 */
-    GLI_M_pWaterDepthColorCoef[1] = -0.3f;   /* 0x504074 */
-    GLI_M_pWaterDepthColorCoef[2] = -0.4f;   /* 0x504078 */
+    GLI_gsfWaterPlaneFogColor.xR = -0.6f;   /* 0x504070 */
+    GLI_gsfWaterPlaneFogColor.xG = -0.3f;   /* 0x504074 */
+    GLI_gsfWaterPlaneFogColor.xB = -0.4f;   /* 0x504078 */
     GLI_PC_s_xWaterUnusedCoef1 = 0.7f;
     GLI_PC_s_xWaterUnusedCoef2 = 1.4f;
     GLI_PC_s_xWaterUnusedCoef3 = -5.0f;
-    GLI_PC_g_xWaterDepthColorRange = 7.0f;
+    GLI_gsfWaterPlaneFogStart = 7.0f;
     GLI_PC_g_a3_xMirrorPlaneNormal[0] = 0;
     GLI_PC_g_a3_xMirrorPlaneNormal[2] = 0;
     GLI_PC_g_a3_xMirrorPlaneNormal[1] = 1.0f;

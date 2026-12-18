@@ -248,7 +248,7 @@ void __cdecl GLI_vComputeNZFiltering(GLI_tdstTexture *p_stTexture, uint32_t *p_u
 #include "GLI/Init_Gli.h"
 
 /* 0x00503D58 */
-unsigned long GLI_PC_g_ulSizeOfConvertBufferMipMapping;
+long GLI_gs_lConvertBufferMipMappingSizeInBytes;
 #include "GLI/misc_trivial.h"
 
 #include "GLI/misc_trivial.h"
@@ -815,7 +815,7 @@ void __cdecl GLI_xLoadTextureBMP(void *p_stTexture, char *p_szFileName, uint32_t
         }
     } else if (ucBpp_shifted == 8) {
 
-        if ((GLI_PC_g_stGliCaps.ulTextureCaps & E_TEX_Support8P) == 0) {
+        if ((GLI_g_stCaps.ulTextureCaps & E_TEX_Support8P) == 0) {
 
             void          *p_vPalToFree = pTex->p_vColorTable;
             unsigned char *p_ucPal      = (unsigned char *)p_vPalToFree;
@@ -994,7 +994,7 @@ void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
         pTex->ucCyclingMode |= GLI_C_lMirrorUV;
     }
     ucCyclingMode = pTex->ucCyclingMode;
-    if ((ucCyclingMode & GLI_C_lMirrorUV) != 0 && (GLI_PC_g_stGliCaps.ulTextureCaps & E_TEX_SupportMirror) == 0) {
+    if ((ucCyclingMode & GLI_C_lMirrorUV) != 0 && (GLI_g_stCaps.ulTextureCaps & E_TEX_SupportMirror) == 0) {
         if ((ucCyclingMode & GLI_C_lMirrorU) != 0) {
             if ((ucCyclingMode & 0x10) != 0) {
                 pTex->ucCyclingMode = ucCyclingMode & ~GLI_C_lMirrorU;
@@ -1059,7 +1059,7 @@ void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
 
     ulCaps = pTex->ulTextureCaps;
     if ((ulCaps & (GLI_C_lNZTexture | GLI_C_lAlphaTest | GLI_C_lProceduralTexture)) != 0) {
-        if ((GLI_PC_g_stGliCaps.ulDriverCaps & E_DRV_SupportAlphaTest) != 0) {
+        if ((GLI_g_stCaps.ulDriverCaps & E_DRV_SupportAlphaTest) != 0) {
             if ((ulCaps & (GLI_C_lAlphaTexture | GLI_C_lProceduralTexture)) != 0) {
                 pTex->ulTextureCaps = (ulCaps & ~(GLI_C_lNZFilteredTexture | GLI_C_lAlphaTexture | GLI_C_lNZTexture))
                                     | (GLI_C_lProceduralTexture | GLI_C_lAlphaTest);
@@ -1139,9 +1139,9 @@ void __cdecl GLI_vUnloadTexture(void)
 /* 0x004269B0 */
 void __cdecl GLI_vAllocLoadingBloc(void)
 {
-    GLI_PC_g_ulSizeOfConvertBufferMipMapping = GLI_lGetBigestSizeOfTexture();
-    if (GLI_PC_g_ulSizeOfConvertBufferMipMapping != 0) {
-        GLI_gs_p_ConvertBufferMipMapping = TMP_fnp_vMalloc(GLI_PC_g_ulSizeOfConvertBufferMipMapping);
+    GLI_gs_lConvertBufferMipMappingSizeInBytes = GLI_lGetBigestSizeOfTexture();
+    if (GLI_gs_lConvertBufferMipMappingSizeInBytes != 0) {
+        GLI_gs_p_ConvertBufferMipMapping = TMP_fnp_vMalloc(GLI_gs_lConvertBufferMipMappingSizeInBytes);
         (*GLI_g_pfn_SetCommonData)("ConvertBufferMipMapping", GLI_gs_p_ConvertBufferMipMapping);
     }
 }
@@ -1149,7 +1149,7 @@ void __cdecl GLI_vAllocLoadingBloc(void)
 /* 0x004269E0 */
 void __cdecl GLI_vUnAllocLoadingBloc(void)
 {
-    if (GLI_PC_g_ulSizeOfConvertBufferMipMapping != 0)
+    if (GLI_gs_lConvertBufferMipMappingSizeInBytes != 0)
         TMP_fn_vFree(&GLI_gs_p_ConvertBufferMipMapping);
     FIL_fn_vFreeGlobalHandleToFileInConcatFile();
 }

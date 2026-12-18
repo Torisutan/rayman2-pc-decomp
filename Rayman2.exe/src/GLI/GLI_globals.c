@@ -107,10 +107,10 @@ unsigned long GLI_PC_g_ulRequestedBpp;
 tdstLensFlareTab GLI_PC_g_stLensFlareTab;   /* 0x005036C0 */
 
 #include "GLI/devinfo.h"
-tdstGliCaps GLI_PC_g_stGliCaps;   /* 0x00503680 */
+tdstGliCaps GLI_g_stCaps;   /* 0x00503680 */
 
-MTH_tdxReal   GLI_PC_g_a3_xWaterDepthColorCoef[3];
-unsigned long GLI_PC_g_ulWaterDepthColorFlags;
+GLI_tdstColor GLI_gsfWaterPlaneFogColor;
+long          bWaterPlaneState;
 
 MTH3D_tdstVector GLI_PC_stSinEffectAmp;
 float GLI_PC_a64_x2CosTable[64];
@@ -143,4 +143,4 @@ unsigned long GLI_gsCurrentMemoryChannel;   /* 0x00503D54 */
 /* 0x004A7238 */
 unsigned long GLI_gs_lNumberOfDisplayModes;
 
-long GLI_PC_g_lTickBudget;   /* 0x004A7218 */
+unsigned long GLI_g_ulFrameLength;   /* 0x004A7218 */

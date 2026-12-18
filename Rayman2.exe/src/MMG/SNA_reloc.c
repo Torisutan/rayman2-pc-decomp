@@ -684,7 +684,7 @@ L_epi:;
 }
 
 /* 0x0044DBE0 */
-unsigned char __cdecl GAM_PC_fn_ucFindLevelNameIndex(char *szName)
+unsigned char __cdecl SNA_fn_ucGetLevelID(char *szName)
 {
     unsigned int uLen;
     unsigned int uIdx;

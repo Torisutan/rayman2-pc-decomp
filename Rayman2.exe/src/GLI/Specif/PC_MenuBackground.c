@@ -117,7 +117,7 @@ void __cdecl GLI_fn_vDisplayMenuBackground(void *pvParam)
     GLI_BIG_GLOBALS->p_stVpt = 0;
     GLI_BIG_GLOBALS->lHierachDrawMask = ~(GLI_C_lIsWriteZBuffer | GLI_C_lIsTestingBackface);
     GLI_BIG_GLOBALS->lClippingModeMask = 0;
-    GLI_BIG_GLOBALS->p_stObj = GLI_PC_g_p_stMenuBackgroundGeometricObject;
+    GLI_BIG_GLOBALS->p_stObj = GLI_g_hMenuBackgroundObject;
     GLI_BIG_GLOBALS->gs_st_CurrentMatrix = 0;
     GLI_BIG_GLOBALS->gs_st_CameraMatrix = 0;
     GLI_BIG_GLOBALS->p_stCurrentCamera = 0;
@@ -158,5 +158,5 @@ void __cdecl GLI_fn_vDisplayMenuBackground(void *pvParam)
 
     GLI_fn_vComputeColorsForMenuBackground();
 
-    (*GLI_DRV_xSendElementTIToClip_TRIANGLES)(GLI_PC_g_hMenuBackgroundObject, GLI_BIG_GLOBALS);
+    (*GLI_DRV_xSendElementTIToClip_TRIANGLES)(GLI_gp_stMenuBackgroundElement, GLI_BIG_GLOBALS);
 }

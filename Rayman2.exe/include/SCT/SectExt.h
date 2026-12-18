@@ -109,6 +109,9 @@ extern CPA_EXPORT void SCT_fn_vTestChangeSectorWithHistory(
                                                             HIE_tdstSuperObject **_p_hSectorSOWhereIWas
                                                           );
 
+/* 0x0044ADB0 */
+extern CPA_EXPORT void SCT_fn_vInitMaterialForGoThrough(void);
+
 /* 0x0044C2C0 */
 extern CPA_EXPORT ACP_tdxBool SECT_fn_bIsThisSectorVirtual (HIE_tdstSuperObject *_hSprObjSector);
 

@@ -100,7 +100,7 @@ unsigned char __cdecl SNA_PC_fn_bProtectionGate(void);
 
 void          __cdecl SNA_PC_vVerifyCdLevelsFile(void);                 /* 0x0044DE60 */
 
-unsigned char __cdecl GAM_PC_fn_ucFindLevelNameIndex(char *szName);              /* 0x0044DBE0 */
+unsigned char __cdecl SNA_fn_ucGetLevelID(char *szName);              /* 0x0044DBE0 */
 
 struct AI_tdstMind_;
 void __cdecl MMG_PC_fn_vInstallTableDsgVars(struct AI_tdstMind_ *p_stMind);      /* 0x00467210 */

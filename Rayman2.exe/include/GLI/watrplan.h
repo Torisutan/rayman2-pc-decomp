@@ -46,6 +46,6 @@ extern void GLI_vRestoreSinusContext ( void ) ;                                 
 void GLI_vUpdateEffectData( unsigned long _ulDeltaT );   /* 0x00423C90 */
 
 extern float       GLI_PC_g_xFloatToIntMagic;        /* 0x004A7244 */
-extern MTH_tdxReal GLI_PC_g_xWaterDepthColorRange;   /* 0x004A06F8 */
+extern MTH_tdxReal GLI_gsfWaterPlaneFogStart;   /* 0x004A06F8 */
 
 #endif

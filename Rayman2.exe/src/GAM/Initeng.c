@@ -511,7 +511,7 @@ void fn_vInitEngineWhenInitApplication(void)
     VIG_fn_vFirstInit();
     fn_vFirstInitAIMemory();
     fn_vFirstInitGameMemory();
-    SND_PrintUsedStaticMemory();
+    fn_vInitAndRegisterAllScriptSections();   /* 0x403290 */
     SNA_fn_vSetSaveLoadFix();
 
     ucCond = SNA_fn_ucGetLoadDscType();
@@ -537,6 +537,7 @@ static unsigned long GAM_PC_g_ulBeforeFirstInitLevelLoop = 1;
 
 #include "GAM/Objinit.h"
 #include "GAM/Initeng.h"
+#include "SCT/SectExt.h"
 #include "GAM/Actions/SectInfo.h"
 #include "SHW/ShwConst.h"
 
@@ -578,7 +579,7 @@ void fn_vInitLevelLoop(void)
     GLI_tdstCamera *p_stCam;
     char  cTableId;
 
-    GAM_PC_fn_vSetLevelLoadFlag();
+    SCT_fn_vInitMaterialForGoThrough();
     fn_v_ClearLoadedAnims(FALSE);
     GLI_g_bSaveFog = 0;
     GLD_bSetBackgroundColorForDevice((unsigned long)fn_hGetGLDDevice(0), 0);
@@ -610,7 +611,7 @@ void fn_vInitLevelLoop(void)
         unsigned int  uIdx;
         unsigned int *p_ulObjSlot;
 
-        cTableId = (char)GAM_PC_fn_ucFindLevelNameIndex(fn_p_szGetLevelName());
+        cTableId = (char)SNA_fn_ucGetLevelID(fn_p_szGetLevelName());
 
         /* 0x500456 */
         GLI_xGetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.hGLDViewport, &p_stCam);
@@ -846,8 +847,8 @@ void fn_vInitLevelLoop(void)
                           (int)(tdstStacks[eStackMorphData].ulStackPos - tdstStacks[eStackMorphData].ulResetPos), sizeof(tdstMorphData));
 
         g_AlphabetCharacterPointer = (void *)SNA_ulReadAndRelocateLong();
-        GLI_PC_g_p_stMenuBackgroundGeometricObject = (struct GEO_tdstGeometricObject_ *)SNA_ulReadAndRelocateLong();
-        GLI_PC_g_hMenuBackgroundObject = GLI_PC_g_p_stMenuBackgroundGeometricObject->d_stListOfElements[0];
+        GLI_g_hMenuBackgroundObject = (struct GEO_tdstGeometricObject_ *)SNA_ulReadAndRelocateLong();
+        GLI_gp_stMenuBackgroundElement = GLI_g_hMenuBackgroundObject->d_stListOfElements[0];
         g_bBeginMapSoundEventFlag = (ACP_tdxBool)SNA_ulReadAndRelocateLong();
         g_stBeginMapSoundEvent.Id = (tdxId)SNA_ulReadAndRelocateLong();
         g_stBeginMapSoundEvent.pstPtr = (SND_tdstBlockEvent *)SND_fn_pGetBinEvent(g_stBeginMapSoundEvent.Id);

@@ -259,12 +259,3 @@ static void __cdecl fn_vFlushBitstream(FILE *p_File)
         SAI_g_ucBitstreamCount = 0;
     }
 }
-
-/* 0x004A1FB4 */
-static long GAM_PC_g_lLevelLoadFlag = 1;
-
-/* 0x0044ADB0 */
-void __cdecl GAM_PC_fn_vSetLevelLoadFlag(void)
-{
-    GAM_PC_g_lLevelLoadFlag = 1;
-}

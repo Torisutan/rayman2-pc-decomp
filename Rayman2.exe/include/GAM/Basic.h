@@ -29,6 +29,8 @@ extern CPA_EXPORT long fn_lGetSubMapNumber(void);
 
 unsigned char GAM_fn_bIsSlotValid(short _wSlotdId);
 
+void fn_vInitAndRegisterAllScriptSections(void);
+
 extern CPA_EXPORT void fn_vChangeViewPortPercent
 (
 	unsigned long	_ulMode,

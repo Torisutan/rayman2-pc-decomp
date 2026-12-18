@@ -130,6 +130,10 @@ long __cdecl fn_lAToI(const char *szString)
     return atoi(szString);
 }
 
+void fn_vInitAndRegisterAllScriptSections(void)
+{
+}
+
 void fn_vSetFirstLevelName(char *_szName)
 {
     strcpy(g_stEngineStructure.szFirstLevelName, _szName);

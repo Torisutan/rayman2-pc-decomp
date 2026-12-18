@@ -2020,7 +2020,7 @@
 "name": "fn_bIsThisZdeInClashWithCharacterZdeOfTypes",
 "src": "src/GAM/ZdxStuff.c",
 "len": 743,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040D290",
@@ -6287,7 +6287,7 @@
 },
 {
 "addr": "0x00422000",
-"name": "GLI_PC_fn_vSetAMirrorIsDetected",
+"name": "GLI_fn_vDrawMirror",
 "src": "src/GLI/Specif/PC_DllInterface.c",
 "len": 24,
 "verdict": "EXACT"
@@ -7435,14 +7435,14 @@
 },
 {
 "addr": "0x00428460",
-"name": "GLI_PC_fn_vAccumulateLightColor",
+"name": "GLI_vSendObjectToAmbientLight",
 "src": "src/GLI/Light.c",
 "len": 91,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004284C0",
-"name": "GLI_PC_fn_vOffsetVerticesByLightProjection",
+"name": "GLI_vSendObjectToParallelLight",
 "src": "src/GLI/Light.c",
 "len": 492,
 "verdict": "MISMATCH"
@@ -7752,7 +7752,7 @@
 "addr": "0x0042B480",
 "name": "GLD_vCompressLineAddToDestAA",
 "src": "src/GLI/PixFmt.c",
-"len": 548,
+"len": 546,
 "verdict": "MISMATCH"
 },
 {
@@ -8009,28 +8009,28 @@
 },
 {
 "addr": "0x0042D520",
-"name": "GLI_PC_fn_vPackVertexColoursIdx",
+"name": "GLI_vSerialComputeVertexColorIndexedNoAlpha",
 "src": "src/GLI/Specif/PC_VertexColours.c",
 "len": 380,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042D680",
-"name": "GLI_PC_fn_vPackVertexColoursAll",
+"name": "GLI_vSerialComputeVertexColor2NoAlpha",
 "src": "src/GLI/Specif/PC_VertexColours.c",
 "len": 352,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042D7D0",
-"name": "GLI_PC_fn_vPackVertexColoursIdxRaw",
+"name": "GLI_vSerialComputeVertexColorIndexedAlpha",
 "src": "src/GLI/Specif/PC_VertexColours.c",
 "len": 392,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042D940",
-"name": "GLI_PC_fn_vPackVertexColoursAllRaw",
+"name": "GLI_vSerialComputeVertexColor2Alpha",
 "src": "src/GLI/Specif/PC_VertexColours.c",
 "len": 386,
 "verdict": "MISMATCH"
@@ -10900,8 +10900,8 @@
 },
 {
 "addr": "0x0044ADB0",
-"name": "GAM_PC_fn_vSetLevelLoadFlag",
-"src": "src/SAI/SAI_Save.c",
+"name": "SCT_fn_vInitMaterialForGoThrough",
+"src": "src/SCT/Sectdraw.c",
 "len": 11,
 "verdict": "EXACT"
 },
@@ -11264,7 +11264,7 @@
 },
 {
 "addr": "0x0044DBE0",
-"name": "GAM_PC_fn_ucFindLevelNameIndex",
+"name": "SNA_fn_ucGetLevelID",
 "src": "src/MMG/SNA_reloc.c",
 "len": 96,
 "verdict": "EXACT"
@@ -12104,7 +12104,7 @@
 },
 {
 "addr": "0x00453850",
-"name": "SND_pc_fn_vSetSoundFixedGlobal",
+"name": "SND_fn_vSetMusicFadeOut",
 "src": "src/SND/sndldbin.c",
 "len": 31,
 "verdict": "EXACT"
@@ -15942,7 +15942,7 @@
 "addr": "0x0045F030",
 "name": "VIG_fn_vSetPointToMemoryBuffer",
 "src": "src/VIG/Vignette.c",
-"len": 943,
+"len": 952,
 "verdict": "MISMATCH"
 },
 {
@@ -15978,7 +15978,7 @@
 "name": "GLI_PC_fn_szStristr",
 "src": "src/VIG/Vignette.c",
 "len": 92,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045FBF0",
@@ -18512,7 +18512,7 @@
 "name": "fn_lAddColor",
 "src": "src/AI/Function.c",
 "len": 200,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0047D6A0",

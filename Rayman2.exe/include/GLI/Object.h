@@ -29,8 +29,8 @@ unsigned char __cdecl fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_st
 /* 0x00424440 */
 void __cdecl GLI_fn_vDisplayMenuBackground(void *pvParam);
 /* 0x004A724C */
-extern struct GEO_tdstGeometricObject_ *GLI_PC_g_p_stMenuBackgroundGeometricObject;
-extern void                            *GLI_PC_g_hMenuBackgroundObject;
+extern struct GEO_tdstGeometricObject_ *GLI_g_hMenuBackgroundObject;
+extern void                            *GLI_gp_stMenuBackgroundElement;
 /* 0x004A727C */
 extern struct tdstEngineObject_        *g_AlphabetCharacterPointer;
 
