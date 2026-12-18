@@ -12,6 +12,10 @@
 #include "GLI/Vpt3D.h"
 
 #define HIE_g_a_hMatrixStack (HIE_g_a_hMatrixStack_backing + 1)
+/* 0x004B98D4 */
+void *HIE_g_hCurrentMatrix;
+long HIE_g_lNbMatrixInStack = 0;
+long HIE_g_lNbMatrixInCameraStack;   /* 0x0051606C */
 
 void *GEO_fn_hCreateMatrix(void)
 {

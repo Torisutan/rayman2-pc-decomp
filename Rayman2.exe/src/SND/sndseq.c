@@ -163,9 +163,9 @@ struct SND_pc_tdstSeqCallbackArg_
     long lParCallback;
 };
 
-static void *SND_pc_g_hSeqCallbackThread;                     /* 0x00514D3C */
-static unsigned long SND_pc_g_dwSeqCallbackThreadId;          /* 0x00514D40 */
-static SND_pc_tdstSeqCallbackArg SND_pc_g_stSeqCallbackArg;   /* 0x00514D48 */
+void *SND_pc_g_hSeqCallbackThread;                     /* 0x00514D3C */
+unsigned long SND_pc_g_dwSeqCallbackThreadId;          /* 0x00514D40 */
+SND_pc_tdstSeqCallbackArg SND_pc_g_stSeqCallbackArg;   /* 0x00514D48 */
 
 #include "SND/SND.h"
 

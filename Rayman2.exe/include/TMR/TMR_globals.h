@@ -17,7 +17,7 @@ extern short       TMR_g_wErmOK;
 #endif
 
 EXTERN unsigned long  TMR_PC_g_ulTimerPeriod;
-EXTERN unsigned short TMR_PC_g_bTimerPeriodSet;
+extern unsigned short TMR_PC_g_bTimerPeriodSet;
 
 /* 0x004A3FE4 */
 EXTERN unsigned char TMR_PC_g_aucCpuVendor[16];

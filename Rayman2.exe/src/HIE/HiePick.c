@@ -9,8 +9,10 @@
 #include "PCS/PCS_Prt.h"
 #include "GLI/VisuSet.h"
 
-/* 0x4B9A94 */
 MTH_tdxReal VoidReal;
+
+/* 0x004B9A94 */
+unsigned long g_ulSpoMask = 0;
 
 #include "HIE/HieSpObj.h"
 

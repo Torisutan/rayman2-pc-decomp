@@ -23,9 +23,12 @@ unsigned long a3_ulTimerFrequency[3];
 unsigned long a3_ulEventFrequency[3];
 
 tdstTimer   a_stTimerTab[C_uwTimerMaxCount];
-short       wTimerCount;
-short       TimerLibOk;
-short       TMR_g_wErmOK;
+short       wTimerCount = 0;
+short       TimerLibOk = 0;
+short       TMR_g_wErmOK = 0;
+
+/* 0x004B9AA8 */
+unsigned short TMR_PC_g_bTimerPeriodSet = 0;
 
 #include "GLI/cpu_timer.h"
 #include "TMR/TMR_globals.h"

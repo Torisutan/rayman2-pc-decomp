@@ -41,8 +41,6 @@ unsigned long g_ulOverRideRayTraceSpoMask = HIE_C_Flag_ulNotHitByRayTrace;   /* 
 char                 AI_PC_szSlotScoreBuf[16];        /* 0x004E93C0 */
 char                 AI_PC_szSlotDateBuf[16];         /* 0x004E93E0 */
 char                 AI_PC_szSlotNameBuf[8];          /* 0x004E93F0 */
-/* 0x004B9A94 */
-unsigned long        g_ulSpoMask;
 
 #include "GAM/TextFrmt.h"
 

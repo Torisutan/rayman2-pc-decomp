@@ -117,12 +117,7 @@ MTH_tdxReal a3_lSinRLIAmp[3];
 MTH_tdxReal a3_lSinRLIBase[3];
 MTH_tdxReal GLI_fSinEffectBase;
 
-unsigned short GLI_PC_g_uwOverlayDevice;     /* 0x004B9AAC */
-unsigned short GLI_PC_g_uwOverlayViewport;   /* 0x004B9AB0 */
-void          *GLI_PC_g_hOverlaySemaphore;
 GLI_PC_tdstProgressUi VIG_g_stActualVignette;   /* 0x005163E0 */
-unsigned char *GLI_PC_g_p_ucLoadingScreenBitmap;
-struct FIL_tdstConcatFile_ *GLI_PC_g_hCdFallbackFile;
 
 /* 0x0050409C */
 char g_cSinusEffectState;

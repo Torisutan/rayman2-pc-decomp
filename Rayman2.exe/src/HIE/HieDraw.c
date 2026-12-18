@@ -29,6 +29,15 @@
 
 POS_tdstCompletePosition *g_p_stCurrentInCamCoordsMatrix;   /* 0x00514D64 */
 
+/* 0x004B98DC */
+ACP_tdxIndex g_xFixIndex	= 0;
+ACP_tdxIndex g_xFixIndexSave	= 0;
+
+unsigned char HIE_g_ucRenderMode = 0;
+unsigned char HIE_g_ucShadowIdx = 0;
+unsigned char HIE_g_ucMirrorIdx = 0;
+float HIE_g_xMirrorBlend;
+
 #include "GAM/Actions/StdGame.h"
 
 #include "SPO/HieExt.h"

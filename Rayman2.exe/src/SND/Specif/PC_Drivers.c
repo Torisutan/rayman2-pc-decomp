@@ -301,16 +301,6 @@ typedef void *(__stdcall *t_SND_PtrPerTypeFn)(long);
 
 #endif
 
-#if defined(_DLL_COMPILATION_MODE)
-
-HMODULE SND_pc_hModuleSxd;               /* 0x004B88D8 */
-HMODULE SND_pc_hModuleCd;                /* 0x004B88DC */
-HMODULE SND_pc_hModuleMpeg;              /* 0x004B88E0 */
-HMODULE SND_pc_hModuleDbg;               /* 0x004B88E4 */
-HMODULE SND_pc_hModuleAdpcm;             /* 0x004B88E8 */
-HMODULE SND_pc_hModuleRecord;            /* 0x004B88EC */
-#endif
-
 static long SND_pc_lMpegOn = 0;                 /* 0x004B94A0 */
 static long SND_pc_lCdOn = 0;                   /* 0x004B94A4 */
 static long SND_pc_lWavOn = 0;                  /* 0x004B94A8 */

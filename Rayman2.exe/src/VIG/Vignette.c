@@ -34,6 +34,12 @@
 /* 0x004A4024 */
 unsigned char g_ucVIGModuleId = C_ucModuleNotInitialized;
 
+unsigned short GLI_PC_g_uwOverlayDevice = 0;
+unsigned short GLI_PC_g_uwOverlayViewport = 0;
+void          *GLI_PC_g_hOverlaySemaphore = NULL;
+unsigned char *GLI_PC_g_p_ucLoadingScreenBitmap = NULL;
+struct FIL_tdstConcatFile_ *GLI_PC_g_hCdFallbackFile = NULL;
+
 #include "GLI/CdFileLoader.h"
 
 void __cdecl VIG_fn_vLoadVignetteInStructure(struct GLI_PC_stProgressUi *p_stUiObject, char *p_szName, int iFmt);
