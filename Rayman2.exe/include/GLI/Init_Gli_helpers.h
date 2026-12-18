@@ -5,7 +5,7 @@ unsigned long __cdecl GLI_fn_lDisplayModeWidth(void);
 unsigned long __cdecl GLI_fn_lDisplayModeHeight(void);
 unsigned long __cdecl GLI_fn_lDisplayModeBPP(void);
 
-void __cdecl GLI_fn_lAddDisplayMode(long lModeId, long lWidth, long lHeight, long lBpp);
+long __cdecl GLI_fn_lAddDisplayMode(long lModeId, long lWidth, long lHeight, long lBpp);
 
 long __cdecl GLI_PC_lFindDisplayMode(unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBpp);
 

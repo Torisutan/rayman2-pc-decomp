@@ -327,19 +327,28 @@ void __cdecl GLI_vComputeNZFiltering(GLI_tdstTexture *p_stTexture, uint32_t *p_u
 
     ulRowOffset = 0;
     while (ulRowOffset < ulPixCount) {
-
-        lYPrev = (ulRowOffset == 0) ? (int)ulWidth : -(int)ulWidth;
-        lYNext = (ulRowOffset == (ulHeight - 1) * ulWidth)
-                     ? -(int)ulWidth : (int)ulWidth;
-
         ulCol = 0;
         while (ulCol < ulWidth) {
             int       lOff_self;
             uint32_t  ulAcc;
             uint32_t  ulNeigh;
 
-            lXPrev = (ulCol == 0)            ?  1 : -1;
-            lXNext = (ulCol == ulWidth - 1)  ? -1 :  1;
+            lXNext = 1;
+            lXPrev = -1;
+            lYNext = (int)ulWidth;
+            lYPrev = -(int)ulWidth;
+            if (ulRowOffset == 0) {
+                lYPrev = (int)ulWidth;
+            }
+            if (ulRowOffset == (ulHeight - 1) * ulWidth) {
+                lYNext = lYPrev;
+            }
+            if (ulCol == 0) {
+                lXPrev = 1;
+            }
+            if (ulCol == ulWidth - 1) {
+                lXNext = lXPrev;
+            }
             lOff_self = (int)ulCol + (int)ulRowOffset;
             ulAcc = 0;
 
@@ -396,7 +405,6 @@ void __cdecl GLI_fn_vFilterNZForAlphaTest(uint32_t *pPixels,
                               uint32_t  ulKey)
 {
     uint32_t *p_ulCursor;
-    uint32_t *p_ulRow;
     uint32_t  ulPixCount;
     uint32_t  ulRowOffset;
     uint32_t  ulCol;
@@ -418,15 +426,14 @@ void __cdecl GLI_fn_vFilterNZForAlphaTest(uint32_t *pPixels,
         }
     }
 
-    p_ulRow = pPixels;
-    for (ulRowOffset = 0; ulRowOffset < ulPixCount; ulRowOffset += ulWidth, p_ulRow += ulWidth) {
+    for (ulRowOffset = 0; ulRowOffset < ulPixCount; ulRowOffset += ulWidth) {
 
         lYPrev = ((ulRowOffset != 0) ? -1 : 1) * ulWidth;
 
         lYNext = ((ulRowOffset == ((uint32_t)(lHeight - 1)) * ulWidth) ? -1 : 1) * ulWidth;
 
         ulCol      = 0;
-        p_ulCursor = p_ulRow;
+        p_ulCursor = pPixels + ulRowOffset;
         while (ulCol < ulWidth) {
 
             lXNext = (ulCol == ulWidth - 1) ? -1 : 1;

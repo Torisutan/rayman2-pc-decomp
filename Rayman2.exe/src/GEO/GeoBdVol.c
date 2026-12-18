@@ -27,115 +27,50 @@ void __cdecl GEO_fn_vInitBoundingVolumeMaterial(void)
 void __cdecl GEO_fn_vAddObjectToBox(GEO_tdstGeometricObject *p_stObj, POS_tdstCompletePosition *p_stMatrix,
                                                      MTH3D_tdstVector *p_stMax, MTH3D_tdstVector *p_stMin)
 {
-    float  *pfPoint;
-    float  *pfM;
-    float  *pfSpriteSize;
-    GEO_tdstElementSprite *piSpriteSet;
-    float  *pfSpritePt;
-    float   fX, fY;
-    float   fRadius;
-    float   fScale;
-    MTH3D_tdstVector stPt;
-    MTH3D_tdstVector stSp;
-    int     iPoint;
-    int     iElem;
-    int     iOffset;
-    int     iSprite;
 
-    pfPoint = (float *)p_stObj->d_stListOfPoints;
-    iPoint = 0;
-    if (0 < (short)p_stObj->xNbPoints) {
-        pfM = (float *)&p_stMatrix->stTransformMatrixPriv;
-        do {
-            MTH3D_M_vMulMatrixVector(&stPt, (MTH3D_tdstMatrix *)pfM, (MTH3D_tdstVector *)pfPoint);
-            if (stPt.xX < p_stMin->xX) {
-                p_stMin->xX = stPt.xX;
-            }
-            if (stPt.xX > p_stMax->xX) {
-                p_stMax->xX = stPt.xX;
-            }
-            if (p_stMin->xY > stPt.xY) {
-                p_stMin->xY = stPt.xY;
-            }
-            if (p_stMax->xY < stPt.xY) {
-                p_stMax->xY = stPt.xY;
-            }
-            if (p_stMin->xZ > stPt.xZ) {
-                p_stMin->xZ = stPt.xZ;
-            }
-            if (p_stMax->xZ < stPt.xZ) {
-                p_stMax->xZ = stPt.xZ;
-            }
-            iPoint = iPoint + 1;
-            pfPoint = pfPoint + 3;
-        } while (iPoint < (short)p_stObj->xNbPoints);
+    MTH3D_tdstVector      *p_stPoint;
+    MTH3D_tdstVector       stVertex;
+    MTH3D_tdstVector       stCenter;
+    GEO_tdstElementSprite *p_stElementSprite;
+    MTH2D_tdstVector      *p_stSize;
+    MTH_tdxReal            xRadius;
+    long                   lIndex;
+    long                   lElement;
+
+    p_stPoint = p_stObj->d_stListOfPoints;
+    for (lIndex = 0; lIndex < p_stObj->xNbPoints; lIndex++)
+    {
+        MTH3D_M_vMulMatrixVector(&stVertex, &p_stMatrix->stTransformMatrixPriv, p_stPoint);
+        /* 0x41B588 */
+        if (stVertex.xX < p_stMin->xX) p_stMin->xX = stVertex.xX;
+        if (stVertex.xX > p_stMax->xX) p_stMax->xX = stVertex.xX;
+        if (p_stMin->xY > stVertex.xY) p_stMin->xY = stVertex.xY;
+        if (p_stMax->xY < stVertex.xY) p_stMax->xY = stVertex.xY;
+        if (p_stMin->xZ > stVertex.xZ) p_stMin->xZ = stVertex.xZ;
+        if (p_stMax->xZ < stVertex.xZ) p_stMax->xZ = stVertex.xZ;
+        p_stPoint++;
     }
 
-    iElem = 0;
-    if (0 < p_stObj->xNbElements) {
-        do {
-            if (p_stObj->d_xListOfElementsTypes[iElem] == GEO_C_xElementSprites) {
-                piSpriteSet = (GEO_tdstElementSprite *)p_stObj->d_stListOfElements[iElem];
-                iSprite = 0;
-                if (0 < piSpriteSet->xNbSprites) {
-                    pfM = (float *)&p_stMatrix->stTransformMatrixPriv;
-                    iOffset = 0;
-                    do {
-                        pfSpriteSize = &((GEO_tdstIndexedSprite *)((char *)piSpriteSet->d_stListOfSprites + iOffset))->hSprite->d_xSizeOfSprite->xX;
-                        fX = pfSpriteSize[0];
-                        fY = pfSpriteSize[1];
-                        fScale = POS_fn_xGetMaxScale(p_stMatrix);
-                        pfSpritePt = (float *)(p_stObj->d_stListOfPoints +
-                                               ((GEO_tdstIndexedSprite *)((char *)piSpriteSet->d_stListOfSprites + iOffset))->xCenterPoint);
-                        fRadius = MTH_M_xSqrt(fY * fY + fX * fX) * 0.5f * fScale;
-                        {
-                            float  tX;
-                            float  tY;
-                            float  tZ;
-                            float  lo;
-                            float  hi;
-                            MTH3D_M_vMulMatrixVector(&stSp, (MTH3D_tdstMatrix *)pfM, (MTH3D_tdstVector *)pfSpritePt);
-                            tX = stSp.xX;
-                            tY = stSp.xY;
-                            tZ = stSp.xZ;
-                            lo = tX - fRadius;
-                            if (p_stMin->xX < lo) {
-                                lo = p_stMin->xX;
-                            }
-                            p_stMin->xX = lo;
-                            lo = tY - fRadius;
-                            if (p_stMin->xY < lo) {
-                                lo = p_stMin->xY;
-                            }
-                            p_stMin->xY = lo;
-                            lo = tZ - fRadius;
-                            if (p_stMin->xZ < lo) {
-                                lo = p_stMin->xZ;
-                            }
-                            p_stMin->xZ = lo;
-                            hi = tX + fRadius;
-                            if (hi < p_stMax->xX) {
-                                hi = p_stMax->xX;
-                            }
-                            p_stMax->xX = hi;
-                            hi = tY + fRadius;
-                            if (hi < p_stMax->xY) {
-                                hi = p_stMax->xY;
-                            }
-                            p_stMax->xY = hi;
-                            hi = tZ + fRadius;
-                            if (hi < p_stMax->xZ) {
-                                hi = p_stMax->xZ;
-                            }
-                            p_stMax->xZ = hi;
-                        }
-                        iOffset = iOffset + sizeof(GEO_tdstIndexedSprite);
-                        iSprite = iSprite + 1;
-                    } while (iSprite < piSpriteSet->xNbSprites);
-                }
+    for (lElement = 0; lElement < p_stObj->xNbElements; lElement++)
+    {
+        if (p_stObj->d_xListOfElementsTypes[lElement] == GEO_C_xElementSprites)
+        {
+            p_stElementSprite = (GEO_tdstElementSprite *)p_stObj->d_stListOfElements[lElement];
+            for (lIndex = 0; lIndex < p_stElementSprite->xNbSprites; lIndex++)
+            {
+                p_stSize = p_stElementSprite->d_stListOfSprites[lIndex].hSprite->d_xSizeOfSprite;
+                xRadius = MTH_M_xMul(MTH_M_xSqrt(MTH_M_xSqr(p_stSize->xX) + MTH_M_xSqr(p_stSize->xY)), MTH_C_Inv2);
+                xRadius = MTH_M_xMul(POS_fn_xGetMaxScale(p_stMatrix), xRadius);
+                MTH3D_M_vMulMatrixVector(&stCenter, &p_stMatrix->stTransformMatrixPriv,
+                                         &p_stObj->d_stListOfPoints[p_stElementSprite->d_stListOfSprites[lIndex].xCenterPoint]);
+                p_stMin->xX = MTH_M_xMin(p_stMin->xX, stCenter.xX - xRadius);
+                p_stMin->xY = MTH_M_xMin(p_stMin->xY, stCenter.xY - xRadius);
+                p_stMin->xZ = MTH_M_xMin(p_stMin->xZ, stCenter.xZ - xRadius);
+                p_stMax->xX = MTH_M_xMax(p_stMax->xX, stCenter.xX + xRadius);
+                p_stMax->xY = MTH_M_xMax(p_stMax->xY, stCenter.xY + xRadius);
+                p_stMax->xZ = MTH_M_xMax(p_stMax->xZ, stCenter.xZ + xRadius);
             }
-            iElem = iElem + 1;
-        } while (iElem < p_stObj->xNbElements);
+        }
     }
 }
 

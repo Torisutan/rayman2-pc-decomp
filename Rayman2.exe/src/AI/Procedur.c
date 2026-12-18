@@ -4918,6 +4918,7 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
     MTH_tdxReal xSquare;
     MTH_tdxReal xDt;
     float xPow, xCoeff;
+    MTH_tdxReal xTmp;
 
     MTH3D_tdstVector stJoyVector;
     MTH3D_tdstVector stSightVector;
@@ -5181,7 +5182,7 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
                 MTH3D_tdstVector stI, stJ, stK;
                 MTH3D_tdstMatrix stSystem;
                 ACP_tdxBool bVectorToTargetIsNull;
-                MTH_tdxReal xDotProd, xDynamicRotation;
+                MTH_tdxReal xDynamicRotation;
 
                 stK.xX = MTH_C_ZERO; stK.xY = MTH_C_ZERO; stK.xZ = MTH_C_ONE;
 
@@ -5251,15 +5252,15 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
                 }
                 MTH3D_M_vNormalizeVector(&stSightVector, &stSightVector);
 
-                xDotProd = MTH3D_M_xDotProductVector(&stSightVector, &stJoyVector);
-                if (MTH_M_bGreater(xDotProd, MTH_C_ONE))
-                    xDotProd = MTH_C_ONE;
-                else if (MTH_M_bLess(xDotProd, MTH_C_MinusONE))
-                    xDotProd = MTH_C_MinusONE;
-                xAngleRotation = MTH_M_xACos(xDotProd);
+                xTmp = MTH3D_M_xDotProductVector(&stSightVector, &stJoyVector);
+                if (MTH_M_bGreater(xTmp, MTH_C_ONE))
+                    xTmp = MTH_C_ONE;
+                else if (MTH_M_bLess(xTmp, MTH_C_MinusONE))
+                    xTmp = MTH_C_MinusONE;
+                xAngleRotation = MTH_M_xACos(xTmp);
 
-                xDotProd = MTH_M_xSub(MTH_M_xMul(stSightVector.xX, stJoyVector.xY), MTH_M_xMul(stSightVector.xY, stJoyVector.xX));
-                if (MTH_M_bLessZero(xDotProd))
+                xTmp = MTH_M_xSub(MTH_M_xMul(stSightVector.xX, stJoyVector.xY), MTH_M_xMul(stSightVector.xY, stJoyVector.xX));
+                if (MTH_M_bLessZero(xTmp))
                     xAngleRotation = MTH_M_xNeg(xAngleRotation);
 
                 MTH3D_M_vMulScalarVector(&stJoyVector, xAnalogForce, &stJoyVector);
@@ -7083,9 +7084,11 @@ tdstNodeInterpret *__cdecl fn_p_stPlayDemo(
         p_cDollar = strchr(szMapName, '$');
         if (p_cDollar != NULL)
         {
+            /* 0x00471E80 */
+            char cNext = p_cDollar[1];
             *p_cDollar = '\0';
             p_cDollar++;
-            if (*p_cDollar != '*')
+            if (cNext != '*')
                 atol(p_cDollar);
         }
     }

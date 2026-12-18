@@ -107,7 +107,7 @@ POS_tdstCompletePosition *HIE_hRetrieveCurrentMatrix(void);
 ACP_tdxBool HIE_fn_bLoadIdentity(void);
 
 void HIE_fn_hFindAllMirrorsInHierarchy(void *hVpt, HIE_tdstSuperObject *hSprObj,
-    HIE_tdstSuperObject **p_hHandleOfMirror, void **p_hHandleOfGeometricMirror,
+    HIE_tdstSuperObject **p_hHandleOfMirror, ACP_tdxHandleOfObject *p_hHandleOfGeometricMirror,
     short *p_shNbOfMirrors, short shNbMaxOfMirrors);
 
 void *HIE_fn_p_stGetGeometricObjectFromSuperObject(HIE_tdstSuperObject *h_SuperObject);

@@ -73,18 +73,17 @@ void __cdecl GLI_vFogWaterPlaneEffect(GLI_tdstInternalGlobalValuesFor3dEngine *p
         for (; p_stColor < p_stLastColor; p_stColor++) {
 
             if (*(long *)p_xDepth < 0) {
-                /* 0x504070 */
+                /* 0x423A52 */
                 if (*p_xDepth > -GLI_gsfWaterPlaneFogStart) {
                     xCoef = *p_xDepth * xInvFogStart;
-                    p_stColor->xR = xCoef * GLI_gsfWaterPlaneFogColor.xR + p_stColor->xR;
-                    p_stColor->xG = xCoef * GLI_gsfWaterPlaneFogColor.xG + p_stColor->xG;
-                    xCoef = xCoef * GLI_gsfWaterPlaneFogColor.xB;
+                    p_stColor->xR = p_stColor->xR + GLI_gsfWaterPlaneFogColor.xR * xCoef;
+                    p_stColor->xG = p_stColor->xG + GLI_gsfWaterPlaneFogColor.xG * xCoef;
+                    p_stColor->xB = p_stColor->xB + GLI_gsfWaterPlaneFogColor.xB * xCoef;
                 } else {
                     p_stColor->xR = p_stColor->xR + GLI_gsfWaterPlaneFogColor.xR;
-                    p_stColor->xG = GLI_gsfWaterPlaneFogColor.xG + p_stColor->xG;
-                    xCoef = GLI_gsfWaterPlaneFogColor.xB;
+                    p_stColor->xG = p_stColor->xG + GLI_gsfWaterPlaneFogColor.xG;
+                    p_stColor->xB = p_stColor->xB + GLI_gsfWaterPlaneFogColor.xB;
                 }
-                p_stColor->xB = xCoef + p_stColor->xB;
             }
             p_xDepth++;
         }
@@ -230,29 +229,24 @@ void __cdecl GLI_DoSinusEffetOnRLI(struct GLI_tdstInternalGlobalValuesFor3dEngin
 
 void __cdecl GLI_vSinusEffetOn3DVertex(float *p_xPoint)
 {
-    float  fVar1;
-    float  fNewX;
-    float  fNewY;
-    float  fIdx;
-    MTH_tdxReal *pfBase = a3_xSinEffectBase;
+    MTH_tdxReal xBase;
+    MTH_tdxReal xNewX, xNewY;
+    MTH_tdxReal xIndex;
 
     if (GLI_BIG_GLOBALS->lDisplayMenuIsDetected != 0) {
-        fVar1 = GLI_fSinEffectBase;
+        xBase = GLI_fSinEffectBase;
     } else {
-        fVar1 = GLI_PC_g_xFloatToIntMagic;
+        xBase = GLI_PC_g_xFloatToIntMagic;
     }
 
-    fIdx = p_xPoint[2] + (p_xPoint[1] + (fVar1 + pfBase[0]));
-    fNewX = a64_fSinTable[(*(unsigned long *)&fIdx) & 0x3f] * stSinEffectAmp.xX
-            + p_xPoint[0];
-    fIdx = p_xPoint[2] + (p_xPoint[0] + fVar1 + pfBase[1]);
-    fNewY = a64_fSinTable[(*(unsigned long *)&fIdx) & 0x3f] * stSinEffectAmp.xY
-            + p_xPoint[1];
-    fIdx = p_xPoint[1] + (p_xPoint[0] + fVar1 + pfBase[2]);
-    p_xPoint[2] = a64_fSinTable[(*(unsigned long *)&fIdx) & 0x3f] * stSinEffectAmp.xZ
-                + p_xPoint[2];
-    p_xPoint[0] = fNewX;
-    p_xPoint[1] = fNewY;
+    xIndex = xBase + a3_xSinEffectBase[0] + p_xPoint[1] + p_xPoint[2];
+    xNewX = p_xPoint[0] + a64_fSinTable[(*(unsigned long *)&xIndex) & 0x3f] * stSinEffectAmp.xX;
+    xIndex = p_xPoint[0] + xBase + a3_xSinEffectBase[1] + p_xPoint[2];
+    xNewY = p_xPoint[1] + a64_fSinTable[(*(unsigned long *)&xIndex) & 0x3f] * stSinEffectAmp.xY;
+    xIndex = p_xPoint[0] + xBase + a3_xSinEffectBase[2] + p_xPoint[1];
+    p_xPoint[2] = p_xPoint[2] + a64_fSinTable[(*(unsigned long *)&xIndex) & 0x3f] * stSinEffectAmp.xZ;
+    p_xPoint[0] = xNewX;
+    p_xPoint[1] = xNewY;
 }
 
 /* 0x00423E60 */

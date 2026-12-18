@@ -221,19 +221,17 @@ unsigned long __cdecl GLI_lGetBigestSizeOfTexture(void)
     int lMax = 0;
 
     for (i = 0; i < C_lMaxNumberOfTexture; i++) {
-        if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] != GLI_TEXIsUnallocated) {
-            GLI_tdstTexture *p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[i];
+        if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] != GLI_TEXIsUnallocated &&
+            GLI_gs_aDEFTableOfTextureAlreadyRead[i] != NULL) {
+            int lPixels = (int)GLI_gs_aDEFTableOfTextureAlreadyRead[i]->uwRealHeight *
+                          (int)GLI_gs_aDEFTableOfTextureAlreadyRead[i]->uwRealWidth;
+            int lBytes = lPixels * 6;
 
-            if (p_stTex != NULL) {
-                int lPixels = (int)p_stTex->uwRealHeight * (int)p_stTex->uwRealWidth;
-                int lBytes = lPixels * 6;
-
-                if ((p_stTex->ulTextureCaps & GLI_C_Tex_lMAATexture) != 0) {
-                    lBytes += lBytes;
-                }
-                if (lMax < lBytes) {
-                    lMax = lBytes;
-                }
+            if ((GLI_gs_aDEFTableOfTextureAlreadyRead[i]->ulTextureCaps & GLI_C_Tex_lMAATexture) != 0) {
+                lBytes += lBytes;
+            }
+            if (lMax < lBytes) {
+                lMax = lBytes;
             }
         }
     }

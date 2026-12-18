@@ -751,8 +751,9 @@ void __cdecl fn_vImplementChannelUpdate(HIE_tdstSuperObject *p_stSO, short wChan
     MTH_tdxReal                   xHalfCharWidth;
 
     h_Current3dData         = M_GetMSHandle(p_stSO, 3dData);
-    hChannelArray           = fn_h3dDataGetChannelSOList(h_Current3dData);
+    /* 0x409507 */
     d_stCurrentObjectsTable = fn_h3dDataGetCurrentObjectsTable(h_Current3dData)->d_stObjectsTable;
+    hChannelArray           = fn_h3dDataGetChannelSOList(h_Current3dData);
 
     p_stSO_Child = PLA_fn_hFindNextFreeSupObj();
 

@@ -640,10 +640,10 @@ int GLI_vDrawWorldPlanarSprite(MTH3D_tdstVector *pPosition,
     aPts[4] = pPosition->xY - fscaleY;
     aPts[5] = pPosition->xZ;
     aPts[6] = pPosition->xX + fscaleX;
-    aPts[7] = fscaleY + pPosition->xY;
+    aPts[7] = pPosition->xY + fscaleY;
     aPts[8] = pPosition->xZ;
     aPts[9] = pPosition->xX - fscaleX;
-    aPts[10] = fscaleY + pPosition->xY;
+    aPts[10] = pPosition->xY + fscaleY;
     aPts[11] = pPosition->xZ;
     aPts[12] = pPosition->xX;
     aPts[13] = pPosition->xY;

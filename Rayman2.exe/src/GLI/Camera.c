@@ -205,9 +205,9 @@ void GLI_xAdjustCameraToViewport2 ( GLD_tdstDeviceAttributes *p_stDev,
     unsigned long ulHalf;
 
     xWidth        = MTH_M_xLongToReal(p_stVpt->dwWidth);
-    xWidthScaled  = p_stDev->xInvPixelDimensionX * xWidth;
+    xWidthScaled  = xWidth * p_stDev->xInvPixelDimensionX;
     xHeight       = MTH_M_xLongToReal(p_stVpt->dwHeight);
-    xHeightScaled = p_stDev->xInvPixelDimensionY * xHeight;
+    xHeightScaled = xHeight * p_stDev->xInvPixelDimensionY;
 
     xHalf = xWidth * 0.5f;
     p_stCam->stTrans.xX = xHalf + p_stVpt->iOffsetPosX;

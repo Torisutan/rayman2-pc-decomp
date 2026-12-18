@@ -207,7 +207,7 @@ void __cdecl GLI_ComputeClippingMask(struct GLI_tdstInternalGlobalValuesFor3dEng
                             &p_stObj->xBoudingSphereCenter);
     p_stObj = p_stG->p_stObj;
     p_stG->stRadiusOfCurrentBoundingSphere =
-        POS_fn_xGetMaxScale(p_stG->gs_st_CurrentMatrix) * p_stObj->xBoudingSphereRadius;
+        p_stObj->xBoudingSphereRadius * POS_fn_xGetMaxScale(p_stG->gs_st_CurrentMatrix);
     p_stG->lClippingModeMask = 0;
     if (p_stG->stRadiusOfCurrentBoundingSphere == 0.0f) {
         p_stG->lClippingModeMask = 0x10f;
@@ -238,7 +238,7 @@ void __cdecl GLI_ComputeClippingMask(struct GLI_tdstInternalGlobalValuesFor3dEng
     if (p_stCam->stNormPlaneUp.xY * stCentre.xY
          + p_stCam->stNormPlaneUp.xZ * stCentre.xZ
          + p_stCam->stNormPlaneUp.xX * stCentre.xX
-        >= p_stCam->xDistPlaneUp - p_stG->stRadiusOfCurrentBoundingSphere) {
+        >= GLI_BIG_GLOBALS->p_stCurrentCamera->xDistPlaneUp - p_stG->stRadiusOfCurrentBoundingSphere) {
         p_stG->lClippingModeMask |= 4UL;
     }
     if (p_stCam->stNormPlaneDown.xY * stCentre.xY
@@ -394,7 +394,7 @@ void __cdecl GLI_xSendObjectToViewportWithLights(
     p_stCam = ((GLI_tdstSpecificAttributesFor3D *)p_stVpt->p_vSpecificToXD)->p_stCam;
     GLI_BIG_GLOBALS->gs_st_CameraMatrix = &p_stCam->stMatrix;
     GLI_BIG_GLOBALS->p_stCurrentCamera = p_stCam;
-    (*GLI_DRV_vSetZClip_PTR)(p_stCam->xNear, GLI_BIG_GLOBALS);
+    (*GLI_DRV_vSetZClip_PTR)(GLI_BIG_GLOBALS->p_stCurrentCamera->xNear, GLI_BIG_GLOBALS);
     (*GLI_DRV_vSetClipWindow_PTR)(
         (float)(__int64)p_stVpt->dwClipLeftInPix,
         (float)(__int64)p_stVpt->dwClipRightInPix,

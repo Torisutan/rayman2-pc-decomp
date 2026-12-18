@@ -594,7 +594,6 @@ unsigned long __fastcall GLI_bIsObjectIntersectWithHotSpotLight(struct GLI_tdstL
                                                            GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals)
 {
     MTH3D_tdstVector stTrs;
-    float            xDist;
 
     if (p_stGlobals->stRadiusOfCurrentBoundingSphere == 0.0f) {
         return 1UL;
@@ -602,9 +601,7 @@ unsigned long __fastcall GLI_bIsObjectIntersectWithHotSpotLight(struct GLI_tdstL
     POS_fn_vGetTranslationVector(&p_stLight->stMatrix, &stTrs);
     /* 0x427B5B */
     MTH3D_M_vSubVector(&stTrs, &stTrs, &p_stGlobals->stCenterOfCurrentBoundingSphere);
-    xDist = MTH_fn_fSquareRootOpt(MTH3D_M_xSqrVector(&stTrs));
-
-    if (xDist < p_stLight->xFar + p_stGlobals->stRadiusOfCurrentBoundingSphere) {
+    if (p_stLight->xFar + p_stGlobals->stRadiusOfCurrentBoundingSphere > MTH_fn_fSquareRootOpt(MTH3D_M_xSqrVector(&stTrs))) {
         return 1UL;
     }
     return 0UL;
@@ -927,17 +924,20 @@ float __cdecl GLI_xGetParallelBoxCoefficient(float xValue, float xOuterLo, float
                                          float xInnerHi, float xOuterHi)
 {
     float xDenom;
-    float xRes = MTH_C_ONE;
+    float xRes;
 
+    xRes = MTH_C_ONE;
     if ((xValue < xOuterLo) || (xValue > xOuterHi)) {
-        return 0.0f;
+        xRes = MTH_C_ZERO;
     }
-    if (xValue < xInnerLo) {
+    else if (xValue < xInnerLo) {
         xDenom = xInnerLo - xOuterLo;
         if (MTH_M_bDifferentZero(xDenom)) {
+            /* 0x4286B0 */
             xRes = (xValue - xOuterLo) * GLI_PC_xFastRecip(xDenom);
         }
-    } else if (xValue > xInnerHi) {
+    }
+    else if (xValue > xInnerHi) {
         xDenom = xInnerHi - xOuterHi;
         if (MTH_M_bDifferentZero(xDenom)) {
             xRes = (xValue - xOuterHi) * GLI_PC_xFastRecip(xDenom);

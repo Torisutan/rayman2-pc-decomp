@@ -333,8 +333,8 @@ void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
                 stHit.xZ = stOrigin.xZ - 0.3f;
             }
 
-            stVertex.xX = (xAxisX - xDepthY) + stHit.xX;
-            stVertex.xY = (xAxisY + xDepthX) + stHit.xY;
+            stVertex.xX = stHit.xX + (xAxisX - xDepthY);
+            stVertex.xY = (stHit.xY + xAxisY) + xDepthX;
             stHit.xZ = stHit.xZ - -0.03f;
             stVertex.xZ = SHW_fn_vComputeZofShadowPoint(&stHit, &stNormal, xInvZ,
                                                       stVertex.xX, stVertex.xY);
@@ -355,8 +355,8 @@ void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
             stUV.xV = 1.0f;
             GEO_vSetUVOfIndexedTriangles(p_ucElem, 0, 2, &stUV);
 
-            stVertex.xX = xDepthY + xAxisX + stHit.xX;
-            stVertex.xY = (xAxisY - xDepthX) + stHit.xY;
+            stVertex.xX = (stHit.xX + xAxisX) + xDepthY;
+            stVertex.xY = stHit.xY + (xAxisY - xDepthX);
             stVertex.xZ = SHW_fn_vComputeZofShadowPoint(&stHit, &stNormal, xInvZ,
                                                       stVertex.xX, stVertex.xY);
             GEO_vSetPointOfObject(p_ucElem, &stVertex, 1);

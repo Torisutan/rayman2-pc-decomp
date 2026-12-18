@@ -133,14 +133,16 @@ void fn_vChooseTheGoodInit(void)
         int           lRNGCount = g_stEngineStructure.ucNumberOfLevels;
         int           lSeed;
 
-        lSeed = MMG_g_ulLCGState;
+        /* 0x404739 */
         if (lRNGCount != 0)
         {
+            lSeed = MMG_g_ulLCGState;
             MMG_PC_M_vStepLcgSeed(lSeed);
             SNA_g_ucNextRelocationTableToLoad = (unsigned char)(lSeed % lRNGCount);
         }
         else
         {
+            lSeed = MMG_g_ulLCGState;
             SNA_g_ucNextRelocationTableToLoad = 0;
         }
         MMG_PC_M_vStepLcgSeed(lSeed);

@@ -83,7 +83,6 @@ void GLI_lSendVisualSetToViewportWithRLI2(struct GLD_tdstViewportAttributes_ *_h
     short sIndex;
     short sCount;
     int   iLast;
-    int   iIdx;
     GLI_tdstCamera *pCamera;
     void *hObject;
 
@@ -101,21 +100,15 @@ void GLI_lSendVisualSetToViewportWithRLI2(struct GLD_tdstViewportAttributes_ *_h
                                 (MTH3D_tdstVector *)aVector);
         fDistance = MTH_M_xSqrt(aVector[2] * aVector[2] + aVector[0] * aVector[0] + aVector[1] * aVector[1]);
         if (GLI_BIG_GLOBALS->xFogIsOn != 0 &&
-            GLI_BIG_GLOBALS->p_stActiveFog->xInfinite <= fDistance)
+            fDistance >= GLI_BIG_GLOBALS->p_stActiveFog->xInfinite)
         {
             return;
         }
         iLast = _hVS->xNbLodDefinitions - 1;
-        sIndex = 0;
-        if (0 < iLast) {
-            iIdx = 0;
-            do {
-                if (fDistance < _hVS->d_xThresholdsTable[iIdx + 1]) {
-                    break;
-                }
-                sIndex = sIndex + 1;
-                iIdx = (int)sIndex;
-            } while (iIdx < iLast);
+        for (sIndex = 0; sIndex < iLast; sIndex++) {
+            if (_hVS->d_xThresholdsTable[sIndex + 1] > fDistance) {
+                break;
+            }
         }
     }
     else {
@@ -124,10 +117,11 @@ void GLI_lSendVisualSetToViewportWithRLI2(struct GLD_tdstViewportAttributes_ *_h
     if (hISI != NULL) {
         sCount = ISI_fn_xGetNbLOD(hISI);
         if (sIndex <= sCount) {
-            GLI_xSetRLIForNextObjectToDraw(ISI_fn_dGetVertexRLILOD(hISI, sIndex), NULL);
+            /* 0x0042af70 */
+            GLI_xSetRLIForNextObjectToDraw(ISI_fn_dGetVertexRLILOD(hISI, sIndex), _hVS->d_p_stLodDefinitions[sIndex]);
         }
     }
-    hObject = ((void **)(_hVS->d_p_stLodDefinitions))[sIndex];
+    hObject = _hVS->d_p_stLodDefinitions[sIndex];
     if (hObject != NULL) {
         GLI_xSendObjectToViewportWithLights(_hVpt, hObject,
                                             _lDrawMask);
@@ -159,25 +153,21 @@ void GLI_lSendVisualSetToViewportBV2(struct GLD_tdstViewportAttributes_ *_hVpt, 
                                 (MTH3D_tdstVector *)aVector);
         fDistance = MTH_M_xSqrt(aVector[2] * aVector[2] + aVector[0] * aVector[0] + aVector[1] * aVector[1]);
         if (GLI_BIG_GLOBALS->xFogIsOn != 0 &&
-            GLI_BIG_GLOBALS->p_stActiveFog->xInfinite <= fDistance)
+            fDistance >= GLI_BIG_GLOBALS->p_stActiveFog->xInfinite)
         {
             return;
         }
         iLast = _hVS->xNbLodDefinitions - 1;
-        iIdx = 0;
-        if (0 < iLast) {
-            do {
-                if (fDistance < _hVS->d_xThresholdsTable[iIdx + 1]) {
-                    break;
-                }
-                iIdx = iIdx + 1;
-            } while (iIdx < iLast);
+        for (iIdx = 0; iIdx < iLast; iIdx++) {
+            if (_hVS->d_xThresholdsTable[iIdx + 1] > fDistance) {
+                break;
+            }
         }
     }
     else {
         iIdx = 0;
     }
-    hObject = ((void **)(_hVS->d_p_stLodDefinitions))[iIdx];
+    hObject = _hVS->d_p_stLodDefinitions[iIdx];
     if (hObject != NULL) {
         GLI_xSendObjectToViewportWithLights(_hVpt, hObject,
                                             _lDrawMask);
@@ -190,23 +180,16 @@ void GLI_lSendVisualSetToViewport(struct GLD_tdstViewportAttributes_ *_hVpt, GEO
 {
     int    iLastIndex;
     int    iIndex;
-    float *pfThreshold;
     void  *hObject;
 
     GLI_xSetRLIForNextObjectToDraw(NULL, NULL);
     iLastIndex = _hVS->xNbLodDefinitions - 1;
-    iIndex = 0;
-    if (0 < iLastIndex) {
-        pfThreshold = _hVS->d_xThresholdsTable;
-        do {
-            pfThreshold = pfThreshold + 1;
-            if (_xDistance < *pfThreshold) {
-                break;
-            }
-            iIndex = iIndex + 1;
-        } while (iIndex < iLastIndex);
+    for (iIndex = 0; iIndex < iLastIndex; iIndex++) {
+        if (_hVS->d_xThresholdsTable[iIndex + 1] > _xDistance) {
+            break;
+        }
     }
-    hObject = ((void **)(_hVS->d_p_stLodDefinitions))[iIndex];
+    hObject = _hVS->d_p_stLodDefinitions[iIndex];
     if (hObject != NULL) {
         GLI_xSendObjectToViewportWithLights(_hVpt, hObject,
                                             _lDrawMask);

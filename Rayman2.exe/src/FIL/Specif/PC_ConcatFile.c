@@ -121,7 +121,8 @@ void FIL_fn_vSaveBMPInFile(char *p_szFileName,unsigned char *p_ucSource,unsigned
     if (pFile != NULL) {
         fwrite(&stHeader.stFileHeader, sizeof(stHeader.stFileHeader), 1, pFile);
         fwrite(&stHeader.stInfoHeader, sizeof(stHeader.stInfoHeader), 1, pFile);
-        for (lY = (long)ulHeight - 1; lY >= 0; lY--)
+        lY = (long)ulHeight;
+        while (--lY >= 0)
         {
             for (lX = 0; lX < (long)ulWidth; lX++)
             {

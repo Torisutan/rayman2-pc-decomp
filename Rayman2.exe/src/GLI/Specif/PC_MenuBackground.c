@@ -17,8 +17,7 @@ void __cdecl GLI_fn_vComputeColorsForMenuBackground(void)
     signed char   a_cColumnSample[6];
     signed char   a_cRowSample[5];
     MTH_tdxReal   xA, xB, xC, xD, xE, xS;
-    long          lSum, lCol2, lR1, lR2, lR3;
-    unsigned long ulEdi, ulEbx;
+    long          lSum;
     GLI_tdstAligned2DVector *pstCell;
     int           i, j;
 
@@ -27,6 +26,7 @@ void __cdecl GLI_fn_vComputeColorsForMenuBackground(void)
     xC = GLI_PC_g_afColourGridAngle[2];
     for (i = 0; i < 6; i++)
     {
+        /* 0x49C530 */
         a_cColumnSample[i] = (signed char)(long)(MTH_M_xSin(xB) * 8.0f
                                            - MTH_M_xSin(xA) * (-14.0f)
                                            - MTH_M_xSin(xC) * (-6.0f));
@@ -54,39 +54,30 @@ void __cdecl GLI_fn_vComputeColorsForMenuBackground(void)
     pstCell = GLI_BIG_GLOBALS->GLI_ScreenPoint;
     for (i = 0; i < 5; i++)
     {
-        lCol2 = (long)a_cRowSample[i];
         for (j = 0; j < 6; j++)
         {
-            lSum = (long)a_cColumnSample[j] + lCol2;
+
             pstCell->ulPackedColor = 0xff000000UL;
+            lSum = (long)a_cRowSample[i] + (long)a_cColumnSample[j];
             xS = MTH_M_xLongToReal(lSum);
             if (lSum >= 0)
             {
-                lR1 = (long)(GLI_PC_g_afColourGridParams[4]
-                             - ((GLI_PC_g_afColourGridParams[8] - GLI_PC_g_afColourGridParams[4]) * xS) * (-0.01923077f));
-                ulEdi = ((unsigned long)lR1 | 0xffffff00UL) << 16;
-                pstCell->ulPackedColor =ulEdi;
-                lR2 = (long)(GLI_PC_g_afColourGridParams[5]
-                             - ((GLI_PC_g_afColourGridParams[9] - GLI_PC_g_afColourGridParams[5]) * xS) * (-0.01923077f));
-                ulEbx = ((unsigned long)lR2 << 8) | ulEdi;
-                pstCell->ulPackedColor =ulEbx;
-                lR3 = (long)(GLI_PC_g_afColourGridParams[6]
+                pstCell->ulPackedColor |= (unsigned long)(long)(GLI_PC_g_afColourGridParams[4]
+                             - ((GLI_PC_g_afColourGridParams[8] - GLI_PC_g_afColourGridParams[4]) * xS) * (-0.01923077f)) << 16;
+                pstCell->ulPackedColor |= (unsigned long)(long)(GLI_PC_g_afColourGridParams[5]
+                             - ((GLI_PC_g_afColourGridParams[9] - GLI_PC_g_afColourGridParams[5]) * xS) * (-0.01923077f)) << 8;
+                pstCell->ulPackedColor |= (unsigned long)(long)(GLI_PC_g_afColourGridParams[6]
                              - ((GLI_PC_g_afColourGridParams[10] - GLI_PC_g_afColourGridParams[6]) * xS) * (-0.01923077f));
             }
             else
             {
-                lR1 = (long)(GLI_PC_g_afColourGridParams[4]
-                             - ((GLI_PC_g_afColourGridParams[4] - GLI_PC_g_afColourGridParams[0]) * xS) * (-0.01923077f));
-                ulEdi = ((unsigned long)lR1 | 0xffffff00UL) << 16;
-                pstCell->ulPackedColor =ulEdi;
-                lR2 = (long)(GLI_PC_g_afColourGridParams[5]
-                             - ((GLI_PC_g_afColourGridParams[5] - GLI_PC_g_afColourGridParams[1]) * xS) * (-0.01923077f));
-                ulEbx = ((unsigned long)lR2 << 8) | ulEdi;
-                pstCell->ulPackedColor =ulEbx;
-                lR3 = (long)(GLI_PC_g_afColourGridParams[6]
+                pstCell->ulPackedColor |= (unsigned long)(long)(GLI_PC_g_afColourGridParams[4]
+                             - ((GLI_PC_g_afColourGridParams[4] - GLI_PC_g_afColourGridParams[0]) * xS) * (-0.01923077f)) << 16;
+                pstCell->ulPackedColor |= (unsigned long)(long)(GLI_PC_g_afColourGridParams[5]
+                             - ((GLI_PC_g_afColourGridParams[5] - GLI_PC_g_afColourGridParams[1]) * xS) * (-0.01923077f)) << 8;
+                pstCell->ulPackedColor |= (unsigned long)(long)(GLI_PC_g_afColourGridParams[6]
                              - ((GLI_PC_g_afColourGridParams[6] - GLI_PC_g_afColourGridParams[2]) * xS) * (-0.01923077f));
             }
-            pstCell->ulPackedColor =(unsigned long)lR3 | ulEbx;
             pstCell++;
         }
     }

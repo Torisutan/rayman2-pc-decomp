@@ -111,13 +111,13 @@ void __cdecl GLD_vCompressLineAddToDestAA(float *p_xTable, float *p_xOut,
     if (ulCountA == ulCountB) {
 
         if (ulCountA != 0) {
-            p_xOutCur = p_xOut + 2;
+            p_xOutCur = p_xOut;
             ulLoop = ulCountA;
             do {
                 p_xTable[0] = xWeight;
-                p_xOutCur[-1] = p_xTable[1] * xWeight + p_xOutCur[-1];
-                p_xOutCur[0] = p_xTable[2] * xWeight + p_xOutCur[0];
-                p_xOutCur[1] = p_xTable[3] * xWeight + p_xOutCur[1];
+                p_xOutCur[1] = p_xTable[1] * xWeight + p_xOutCur[1];
+                p_xOutCur[2] = p_xTable[2] * xWeight + p_xOutCur[2];
+                p_xOutCur[3] = p_xTable[3] * xWeight + p_xOutCur[3];
                 p_xOutCur += 4;
                 p_xTable += 4;
                 ulLoop--;
@@ -233,9 +233,9 @@ void __cdecl GLD_vBitmapConvert16bPixelFormat(GLD_tdpstPixelFormat p_stDstPixelF
 {
     if (p_stDstPixelFormat->xFormatNumber != p_stSrcPixelFormat->xFormatNumber) {
         long lSrcRedBits   = 8 - p_stSrcPixelFormat->lRedNbBits;
+        long lSrcGreenBits = 8 - p_stSrcPixelFormat->lGreenNbBits;
         long lSrcBlueBits  = 8 - p_stSrcPixelFormat->lBlueNbBits;
         long lDstRedBits   = 8 - p_stDstPixelFormat->lRedNbBits;
-        long lSrcGreenBits = 8 - p_stSrcPixelFormat->lGreenNbBits;
         long lDstGreenBits = 8 - p_stDstPixelFormat->lGreenNbBits;
         long lDstBlueBits  = 8 - p_stDstPixelFormat->lBlueNbBits;
         unsigned short *p_usEnd = p_usBuffer + lBufferSize / 2;
@@ -281,8 +281,8 @@ void __cdecl GLD_vBitmapConvert24bTo16bPixelFormat(unsigned short *p_usDstBuffer
 
     if (lHeight > 0) {
         do {
-            long lCount = lWidth;
             unsigned short *p_usDst = p_usDstBuffer;
+            long lCount = lWidth;
 
             if (lCount > 0) {
                 do {

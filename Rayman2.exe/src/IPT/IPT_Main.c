@@ -124,9 +124,9 @@ IPT_tdfn_bIsKeyWordValid *IPT_p_fn_bIsKeyWordValid[38] =
 #include "IPT/IPT_Def.h"
 
 #define IPT_PC_M_pKbState()           ((INO_tdstKeyboardState *)((INO_tdstDevice *)IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent])->m_p_stState)
-#define IPT_PC_M_bKeyJustPressed(swKey)                                                     \
-    (IPT_PC_M_pKbState()->a_ucTabKey[IPT_PC_M_pKbState()->wCurrentTab][swKey]                \
-     && !IPT_PC_M_pKbState()->a_ucTabKey[1 - IPT_PC_M_pKbState()->wCurrentTab][swKey])
+#define IPT_PC_M_bKeyJustPressed(pKb, swKey)                                                \
+    ((pKb)->a_ucTabKey[(pKb)->wCurrentTab][swKey]                                           \
+     && !(pKb)->a_ucTabKey[1 - (pKb)->wCurrentTab][swKey])
 
 #define IPT_PC_M_bJoystickButtonJustPressed(hDevice, ulFlag)                                       \
     ((((INO_PC_tdstJoyState *)(hDevice)->m_p_stState)->ulButtons & (ulFlag)) == (ulFlag)             \
@@ -453,15 +453,19 @@ unsigned char __cdecl IPT_fn_bChangeIPTValue(IPT_tdxHandleToEntryElement _hEleme
     unsigned long i;
     unsigned char bFlag = FALSE;
     INO_tdstDevice *hDevice;
+    INO_tdstDevice *hKeyboardDevice;
+    INO_tdstKeyboardState *pKbState;
 
     IPT_tdxHandleToEntryElement hExchangeEntry;
     IPT_tdxHandleToKeyWordElement hExchangeNextElement;
     IPT_tdxHandleToKeyWordElement hNextElement;
 
     hNextElement = &(_hElement->d_stKeyWordElementArray)[0];
+    hKeyboardDevice = IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent];   /* 0x42E317 */
     if (hNextElement->u_ElementUnion.swKeyWord == IPT_E_KeyWord_KeyPressed)
     {
-        for (i = 0; IPT_g_hScriptKeyValue[i].swKeyValue != -1 && !IPT_PC_M_bKeyJustPressed(IPT_g_hScriptKeyValue[i].swKeyValue); i++);
+        pKbState = (INO_tdstKeyboardState *)hKeyboardDevice->m_p_stState;
+        for (i = 0; IPT_g_hScriptKeyValue[i].swKeyValue != -1 && !IPT_PC_M_bKeyJustPressed(pKbState, IPT_g_hScriptKeyValue[i].swKeyValue); i++);
         if (IPT_g_hScriptKeyValue[i].swKeyValue != -1
             && IPT_fn_p_szGetNameOfKeyName(IPT_g_hScriptKeyValue[i].swKeyValue, 0) != NULL)
         {
@@ -576,6 +580,7 @@ char *__cdecl IPT_fn_p_szGetNameOfKeyName(unsigned short uwKeyCode, unsigned cha
 /* 0x0042E600 */
 unsigned char __cdecl IPT_fn_bAKeyJustPressed(void)
 {
+    INO_tdstDevice          *pDevice;
     INO_tdstKeyboardState   *pState;
     unsigned char           *pTabDown;
     unsigned char           *pTabUp;
@@ -584,9 +589,10 @@ unsigned char __cdecl IPT_fn_bAKeyJustPressed(void)
     IPT_tdstKeyAndPadDefine *hDefine;
 
     hKeyList = IPT_g_hScriptKeyValue;
+    pDevice  = (INO_tdstDevice *)IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent];   /* 0x42E606 */
     if (hKeyList->swKeyValue == -1)
         return IPT_C_FALSE;
-    pState   = (INO_tdstKeyboardState *)((INO_tdstDevice *)IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent])->m_p_stState;
+    pState   = (INO_tdstKeyboardState *)pDevice->m_p_stState;
     swTab    = pState->wCurrentTab;
     pTabDown = pState->a_ucTabKey[swTab];
     pTabUp   = pState->a_ucTabKey[1 - swTab];

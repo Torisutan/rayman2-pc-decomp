@@ -74,19 +74,21 @@ void __cdecl MGT_fn_vAddObjectToMagnetList(struct HIE_tdstSuperObject_ *p_stObje
     short   sCount = MGT_g_xMaxIndexOfActivatedMagnet;
     short   sSlot  = sCount;
     short   sLoop;
-    struct HIE_tdstSuperObject_ *p_stMagnetObject;
     MS_tdxHandleToMSMagnet    hMagnet;
     POS_tdstCompletePosition *p_stMatrix;
     MTH3D_tdstVector         *p_stPosition;
 
-    for (sLoop = 0; sLoop < sCount; sLoop++) {
-        p_stMagnetObject = MGT_g_aDEF_hActivatedMagnets[sLoop];
-        if (p_stMagnetObject == p_stObject) {
+    sLoop = 0;
+    for (;;) {
+        if (MGT_g_xMaxIndexOfActivatedMagnet <= sLoop)
+            break;
+        if (MGT_g_aDEF_hActivatedMagnets[sLoop] == p_stObject) {
             sSlot = sLoop;
             break;
         }
-        if (sSlot == sCount && p_stMagnetObject == NULL)
+        if (sSlot == MGT_g_xMaxIndexOfActivatedMagnet && MGT_g_aDEF_hActivatedMagnets[sLoop] == NULL)
             sSlot = sLoop;
+        sLoop++;
     }
 
     if (sSlot != 5) {
@@ -207,6 +209,7 @@ void __cdecl MGT_fn_vTreatMagnets(void)
     MGT_tdstModifiedObject **pp_stObj;
     short   sMagnetIdx;
     short   sPendingIdx;
+    long    sStatus;
     MTH3D_tdstVector  stPos;
     MTH3D_tdstVector  stDiff;
     MTH3D_tdstVector *p_stTargetOffset;
@@ -237,38 +240,32 @@ void __cdecl MGT_fn_vTreatMagnets(void)
                     fn_vMSMagnetSetPosition(p_target, &stPos);
                     MGT_fn_vComputeInfluence(*piMagnetEntry, p_target, sMagnetIdx);
                 } else {
-                    switch (fn_lMSMagnetGetStatus(p_target)) {
-                        case MAGNETOFF:
-                        case MAGNETRECOVERING:
+                    sStatus = fn_lMSMagnetGetStatus(p_target);
+                    if (sStatus == MAGNETOFF) {
+                        fn_vMSMagnetSetPositionModification(p_target, 0);
+                        MGT_fn_vClearTargetModificationsInfluencedBits(p_target, 0);
+                        MGT_fn_vSetTargetModificationsUsed(p_target, 1);
+                    } else if (sStatus == MAGNETON || sStatus == MAGNETGROWING) {
+                        POS_fn_vGetTranslationVector(
+                            (POS_tdstCompletePosition *)(*piMagnetEntry)->hGlobalMatrix,
+                            &stPos);
+                        p_stTargetOffset = fn_hMSMagnetGetPosition(p_target);
+
+                        MTH3D_M_vSubVector(&stDiff, &stPos, p_stTargetOffset);
+                        if (MTH3D_M_xSqrVector(&stDiff) <= 0.04  ) {
                             fn_vMSMagnetSetPositionModification(p_target, 0);
-                            MGT_fn_vClearTargetModificationsInfluencedBits(p_target, 0);
                             MGT_fn_vSetTargetModificationsUsed(p_target, 1);
-                            break;
-
-                        case MAGNETON:
-                        case MAGNETGROWING: {
-
-                            POS_fn_vGetTranslationVector(
-                                (POS_tdstCompletePosition *)(*piMagnetEntry)->hGlobalMatrix,
-                                &stPos);
-                            p_stTargetOffset = fn_hMSMagnetGetPosition(p_target);
-
-                            MTH3D_M_vSubVector(&stDiff, &stPos, p_stTargetOffset);
-                            if (MTH3D_M_xSqrVector(&stDiff) <= 0.04  ) {
-                                fn_vMSMagnetSetPositionModification(p_target, 0);
-                                MGT_fn_vSetTargetModificationsUsed(p_target, 1);
-                            } else {
-                                fn_vMSMagnetSetPosition(p_target, &stPos);
-                                fn_vMSMagnetSetPositionModification(p_target, 1);
-                                MGT_fn_vComputeInfluence(*piMagnetEntry, p_target, sMagnetIdx);
-                            }
-                            break;
+                        } else {
+                            fn_vMSMagnetSetPosition(p_target, &stPos);
+                            fn_vMSMagnetSetPositionModification(p_target, 1);
+                            MGT_fn_vComputeInfluence(*piMagnetEntry, p_target, sMagnetIdx);
                         }
-
-                        default:
-
-                            break;
+                    } else if (sStatus == MAGNETRECOVERING) {
+                        fn_vMSMagnetSetPositionModification(p_target, 0);
+                        MGT_fn_vClearTargetModificationsInfluencedBits(p_target, 0);
+                        MGT_fn_vSetTargetModificationsUsed(p_target, 1);
                     }
+
                 }
             }
 
@@ -673,7 +670,6 @@ unsigned char __cdecl MGT_fn_bMorphMagnetModif(MGT_tdstMagnetModification *p_stM
     MTH_tdxReal                      xNear;
     MTH_tdxReal                      xStrength;
     MTH_tdxReal                      xFalloff;
-    MTH_tdxReal                      xScale;
     MTH3D_tdstVector                 stDisp;
     POS_tdstCompletePosition         stInv;
 
@@ -736,8 +732,6 @@ unsigned char __cdecl MGT_fn_bMorphMagnetModif(MGT_tdstMagnetModification *p_stM
         else
             xFalloff = MTH_C_ONE;
 
-        xScale = MTH_M_xInv((MTH_tdxReal)hTarget->ulDuration);
-
         POS_fn_vInvertMatrix(&stInv, HIE_fn_hGetSuperObjectGlobalMatrix(p_stMod->h_SuperObject));
         p_stOffset = fn_hMSMagnetGetPosition(hTarget);
         POS_fn_vMulMatrixVertex(&stDisp, &stInv, p_stOffset);
@@ -761,7 +755,8 @@ unsigned char __cdecl MGT_fn_bMorphMagnetModif(MGT_tdstMagnetModification *p_stM
                         MGT_fn_vComputeNewPosition(p_stMod, sPt, p_cObjBits,
                                                                *pulDur, p_stPosA,
                                                                p_stOut, p_stOffset,
-                                                               xNear, xStrength, xFalloff, xScale);
+                                                               xNear, xStrength, xFalloff,
+                                                               MTH_M_xInv((MTH_tdxReal)hTarget->ulDuration));
                         ucRet = 1;
                     }
                 } else if (ulVal > 0) {
@@ -838,7 +833,7 @@ void __cdecl MGT_fn_vComputePreviousPosition(MGT_tdstMagnetModification *p_stUnu
                                                      unsigned long ulDelta, MTH3D_tdstVector *p_stPosA,
                                                      MTH3D_tdstVector *p_stOut)
 {
-    MTH3D_tdstVector stDiff, stDelta, stTmp;
+    MTH3D_tdstVector stDiff, stDelta;
     MTH_tdxReal      xRatio;
     char            *p_cByte;
     int              iBit;
@@ -850,8 +845,8 @@ void __cdecl MGT_fn_vComputePreviousPosition(MGT_tdstMagnetModification *p_stUnu
     p_cByte = (sPointIdx >> 3) + p_cBitmap;
     if (*p_cByte & (1 << iBit))
     {
-        MTH3D_M_vAddVector(&stTmp, p_stPosA, &stDelta);
-        MTH3D_M_vAddVector(p_stOut, p_stOut, &stTmp);
+        MTH3D_M_vAddVector(p_stOut, p_stOut, p_stPosA);
+        MTH3D_M_vAddVector(p_stOut, p_stOut, &stDelta);
         MTH3D_M_vMulScalarVector(p_stOut, MTH_C_Inv2, p_stOut);
         return;
     }

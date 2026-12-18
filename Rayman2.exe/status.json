@@ -1403,7 +1403,7 @@
 "addr": "0x00409500",
 "name": "fn_vImplementChannelUpdate",
 "src": "src/GAM/TextFrmt.c",
-"len": 538,
+"len": 537,
 "verdict": "MISMATCH"
 },
 {
@@ -5344,7 +5344,7 @@
 "addr": "0x0041B4F0",
 "name": "GEO_fn_vAddObjectToBox",
 "src": "src/GEO/GeoBdVol.c",
-"len": 700,
+"len": 707,
 "verdict": "MISMATCH"
 },
 {
@@ -5366,7 +5366,7 @@
 "name": "GEO_xComputeSpriteRadius",
 "src": "src/GEO/GeoBdVol.c",
 "len": 65,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0041BA30",
@@ -6352,8 +6352,8 @@
 "addr": "0x004220A0",
 "name": "GLI_fn_lAddDisplayMode",
 "src": "src/GLI/Specif/PC_DisplayMode.c",
-"len": 332,
-"verdict": "MISMATCH"
+"len": 304,
+"verdict": "EXACT"
 },
 {
 "addr": "0x004221D0",
@@ -6674,7 +6674,7 @@
 "addr": "0x00423DA0",
 "name": "GLI_vSinusEffetOn3DVertex",
 "src": "src/GLI/WatrPlan.c",
-"len": 186,
+"len": 182,
 "verdict": "MISMATCH"
 },
 {
@@ -6996,14 +6996,14 @@
 "addr": "0x00425240",
 "name": "GLI_vComputeNZFiltering",
 "src": "src/GLI/Texture.c",
-"len": 665,
+"len": 612,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x004254B0",
 "name": "GLI_fn_vFilterNZForAlphaTest",
 "src": "src/GLI/Texture.c",
-"len": 1480,
+"len": 1485,
 "verdict": "MISMATCH"
 },
 {
@@ -7052,7 +7052,7 @@
 "addr": "0x00425D10",
 "name": "GLI_vDivideBitmapSurfaceBy2Palette",
 "src": "src/GLI/Texture.c",
-"len": 544,
+"len": 527,
 "verdict": "MISMATCH"
 },
 {
@@ -7451,8 +7451,8 @@
 "addr": "0x004286B0",
 "name": "GLI_xGetParallelBoxCoefficient",
 "src": "src/GLI/Light.c",
-"len": 255,
-"verdict": "MISMATCH"
+"len": 259,
+"verdict": "EXACT"
 },
 {
 "addr": "0x004287C0",
@@ -7619,7 +7619,7 @@
 "addr": "0x0042A720",
 "name": "GLI_ComputeClippingMask",
 "src": "src/GLI/Object.c",
-"len": 402,
+"len": 414,
 "verdict": "MISMATCH"
 },
 {
@@ -7661,7 +7661,7 @@
 "addr": "0x0042AAE0",
 "name": "GLI_xSendObjectToViewportWithLights",
 "src": "src/GLI/Object.c",
-"len": 911,
+"len": 878,
 "verdict": "MISMATCH"
 },
 {
@@ -7696,21 +7696,21 @@
 "addr": "0x0042AF70",
 "name": "GLI_lSendVisualSetToViewportWithRLI2",
 "src": "src/GLI/VisuaSet.c",
-"len": 329,
+"len": 325,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042B0C0",
 "name": "GLI_lSendVisualSetToViewportBV2",
 "src": "src/GLI/VisuaSet.c",
-"len": 282,
+"len": 268,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042B1D0",
 "name": "GLI_lSendVisualSetToViewport",
 "src": "src/GLI/VisuaSet.c",
-"len": 102,
+"len": 88,
 "verdict": "MISMATCH"
 },
 {
@@ -7900,7 +7900,7 @@
 "name": "GLI_lGetBigestSizeOfTexture",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 87,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042C780",
@@ -8004,35 +8004,35 @@
 "addr": "0x0042D270",
 "name": "TEX_lComputeCompression",
 "src": "src/GLI/texture_mipmap.c",
-"len": 700,
+"len": 689,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042D520",
 "name": "GLI_vSerialComputeVertexColorIndexedNoAlpha",
 "src": "src/GLI/Specif/PC_VertexColours.c",
-"len": 380,
+"len": 371,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042D680",
 "name": "GLI_vSerialComputeVertexColor2NoAlpha",
 "src": "src/GLI/Specif/PC_VertexColours.c",
-"len": 352,
+"len": 350,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042D7D0",
 "name": "GLI_vSerialComputeVertexColorIndexedAlpha",
 "src": "src/GLI/Specif/PC_VertexColours.c",
-"len": 392,
+"len": 380,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042D940",
 "name": "GLI_vSerialComputeVertexColor2Alpha",
 "src": "src/GLI/Specif/PC_VertexColours.c",
-"len": 386,
+"len": 371,
 "verdict": "MISMATCH"
 },
 {
@@ -8326,7 +8326,7 @@
 "addr": "0x0042E310",
 "name": "IPT_fn_bChangeIPTValue",
 "src": "src/IPT/IPT_Main.c",
-"len": 549,
+"len": 551,
 "verdict": "MISMATCH"
 },
 {
@@ -9649,7 +9649,7 @@
 "addr": "0x00440D80",
 "name": "MGT_fn_vTreatMagnets",
 "src": "src/MGT/MGT.c",
-"len": 660,
+"len": 647,
 "verdict": "MISMATCH"
 },
 {
@@ -9726,7 +9726,7 @@
 "addr": "0x004417A0",
 "name": "MGT_fn_bMorphMagnetModif",
 "src": "src/MGT/MGT.c",
-"len": 875,
+"len": 872,
 "verdict": "MISMATCH"
 },
 {
@@ -9740,7 +9740,7 @@
 "addr": "0x00441CD0",
 "name": "MGT_fn_vComputePreviousPosition",
 "src": "src/MGT/MGT.c",
-"len": 330,
+"len": 314,
 "verdict": "MISMATCH"
 },
 {
@@ -10972,7 +10972,7 @@
 "addr": "0x0044B740",
 "name": "SCT_fn_vSendSectorWhereIAmToViewportWithMirror",
 "src": "src/SCT/Sectmir.c",
-"len": 1200,
+"len": 1227,
 "verdict": "MISMATCH"
 },
 {
@@ -17405,7 +17405,7 @@
 "addr": "0x00471E80",
 "name": "fn_p_stPlayDemo",
 "src": "src/AI/Procedur.c",
-"len": 290,
+"len": 292,
 "verdict": "MISMATCH"
 },
 {

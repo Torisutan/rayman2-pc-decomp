@@ -80,7 +80,6 @@ int __cdecl GLI_lCompressTextureSize(struct GLI_tdstTexture_ *hTexture)
 /* 0x0042D270 */
 long __cdecl TEX_lComputeCompression(void)
 {
-    GLI_tdstTexture *p_stTex;
     long lBudget;
     long lLimit;
     long lDelta;
@@ -89,7 +88,6 @@ long __cdecl TEX_lComputeCompression(void)
     long lCredit;
     long lRound;
     unsigned long ulThreshold;
-    unsigned short usDim;
 
     lBudget = GLI_lComputeTexturesSize();
     ulThreshold = GLI_g_stCaps.ulTextureMaxSize;
@@ -98,118 +96,76 @@ long __cdecl TEX_lComputeCompression(void)
         lLimit -= 0x8000;
 
     if ((GLI_g_stCaps.ulTextureCaps & E_TEX_SupportNonSquare) == 0) {
-        lIdx = 0;
-        do {
+        for (lIdx = 0; lIdx < 1024; lIdx = lIdx + 1) {
             if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != GLI_TEXIsUnallocated) {
-                p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
-                if (p_stTex->uwHeight < p_stTex->uwWidth) {
-                    do {
-                        lDelta = GLI_lCompressTexturesSizeInX(p_stTex);
-                        lBudget -= lDelta;
-                        p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
-                    } while (p_stTex->uwHeight < p_stTex->uwWidth);
+                while (GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->uwHeight < GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->uwWidth) {
+                    lDelta = GLI_lCompressTexturesSizeInX(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
+                    lBudget -= lDelta;
                 }
-                p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
-                if (p_stTex->uwWidth < p_stTex->uwHeight) {
-                    do {
-                        lDelta = GLI_lCompressTexturesSizeInY(p_stTex);
-                        lBudget -= lDelta;
-                        p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
-                    } while (p_stTex->uwWidth < p_stTex->uwHeight);
+                while (GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->uwWidth < GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->uwHeight) {
+                    lDelta = GLI_lCompressTexturesSizeInY(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
+                    lBudget -= lDelta;
                 }
-                p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
-                usDim = p_stTex->uwWidth;
-                while (ulThreshold < usDim) {
-                    lDelta = GLI_lCompressTexturesSizeInX(p_stTex);
+                while (ulThreshold < GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->uwWidth) {
+                    lDelta = GLI_lCompressTexturesSizeInX(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
                     lDelta2 = GLI_lCompressTexturesSizeInY(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
                     lBudget = (lBudget - lDelta) - lDelta2;
-                    p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
-                    usDim = p_stTex->uwWidth;
                 }
             }
-            lIdx++;
-        } while (lIdx < 1024);
+        }
     } else {
-        lIdx = 0;
-        do {
+        for (lIdx = 0; lIdx < 1024; lIdx = lIdx + 1) {
             if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != GLI_TEXIsUnallocated) {
-                p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
-                usDim = p_stTex->uwWidth;
-                while (ulThreshold < usDim) {
-                    lDelta = GLI_lCompressTexturesSizeInX(p_stTex);
+                while (ulThreshold < GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->uwWidth) {
+                    lDelta = GLI_lCompressTexturesSizeInX(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
                     lBudget -= lDelta;
-                    p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
-                    usDim = p_stTex->uwWidth;
                 }
             }
-            lIdx++;
-        } while (lIdx < 1024);
-        lIdx = 0;
-        do {
+        }
+        for (lIdx = 0; lIdx < 1024; lIdx = lIdx + 1) {
             if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != GLI_TEXIsUnallocated) {
-                p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
-                usDim = p_stTex->uwHeight;
-                while (ulThreshold < usDim) {
-                    lDelta = GLI_lCompressTexturesSizeInY(p_stTex);
+                while (ulThreshold < GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->uwHeight) {
+                    lDelta = GLI_lCompressTexturesSizeInY(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
                     lBudget -= lDelta;
-                    p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
-                    usDim = p_stTex->uwHeight;
                 }
             }
-            lIdx++;
-        } while (lIdx < 1024);
+        }
     }
 
     if (lLimit != -1) {
         lCredit = 1;
         lRound = 10;
-        if (lLimit < lBudget) {
-            while (0 < lRound) {
-                if (lCredit != 0) {
-                    lCredit = lCredit - 1;
-                    lIdx = 1023;
-                    do {
-                        if (lBudget <= lLimit)
-                            break;
-                        if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != GLI_TEXIsUnallocated &&
-                            TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) == TEX_C_QLOW) {
-                            lCredit = lCredit + 1;
+        while (lLimit < lBudget && 0 < lRound) {
+            lRound = lRound - 1;
+            if (lCredit != 0) {
+                lCredit = lCredit - 1;
+                for (lIdx = 1023; lIdx >= 0 && lLimit < lBudget; lIdx = lIdx - 1) {
+                    if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != GLI_TEXIsUnallocated &&
+                        TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) == TEX_C_QLOW) {
+                        lCredit = lCredit + 1;
+                        lDelta = GLI_lCompressTextureSize(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
+                        lBudget -= lDelta;
+                        if (lLimit <= lBudget) {
                             lDelta = GLI_lCompressTextureSize(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
                             lBudget -= lDelta;
-                            if (lLimit <= lBudget) {
-                                lDelta = GLI_lCompressTextureSize(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
-                                lBudget -= lDelta;
-                            }
                         }
-                        lIdx--;
-                    } while (lIdx >= 0);
+                    }
                 }
-                lIdx = 0;
-                do {
-                    if (lBudget <= lLimit)
-                        break;
-                    if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != GLI_TEXIsUnallocated &&
-                        TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) != TEX_C_QLOW &&
-                        TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) != TEX_C_QHIGH) {
-                        lDelta = GLI_lCompressTextureSize(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
-                        lBudget -= lDelta;
-                    }
-                    lIdx++;
-                } while (lIdx < 1024);
-                lIdx = 0;
-                do {
-                    if (lBudget <= lLimit)
-                        return 0;
-                    if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != GLI_TEXIsUnallocated &&
-                        TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) == TEX_C_QHIGH) {
-                        lDelta = GLI_lCompressTextureSize(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
-                        lBudget -= lDelta;
-                    }
-                    lIdx++;
-                } while (lIdx < 1024);
-                lRound = lRound - 1;
-                if (lBudget <= lLimit)
-                    return 0;
+            }
+            for (lIdx = 0; lIdx < 1024 && lLimit < lBudget; lIdx = lIdx + 1) {
+                if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != GLI_TEXIsUnallocated &&
+                    TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) != TEX_C_QLOW &&
+                    TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) != TEX_C_QHIGH) {
+                    lDelta = GLI_lCompressTextureSize(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
+                    lBudget -= lDelta;
+                }
+            }
+            for (lIdx = 0; lIdx < 1024 && lLimit < lBudget; lIdx = lIdx + 1) {
+                if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != GLI_TEXIsUnallocated &&
+                    TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) == TEX_C_QHIGH) {
+                    lDelta = GLI_lCompressTextureSize(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
+                    lBudget -= lDelta;
+                }
             }
         }
     }

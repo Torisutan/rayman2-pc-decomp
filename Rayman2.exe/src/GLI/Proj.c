@@ -68,7 +68,7 @@ void __cdecl GLI_xSerialProjection ( struct GLI_tdstCamera_ *p_stCam ,
                 p_stDest->xOoZ = xInv;
                 xInter = p_stCam->xScreen * xInv;
                 p_stDest->xOoZ = xInv * 0.25f;
-                p_stDest->xX = p_stCam->stScale.xX * xInter * p_stSource->xX + p_stCam->stTrans.xX;
+                p_stDest->xX = p_stSource->xX * p_stCam->stScale.xX * xInter + p_stCam->stTrans.xX;
                 p_stDest->xY = p_stCam->stScale.xY * p_stSource->xY * xInter + p_stCam->stTrans.xY;
             }
         }
@@ -104,7 +104,6 @@ void GLI_xSerialLinearOp(long lCount, float *p_xSrc, float *p_xDst, void *p_stOb
     MTH3D_tdstMatrix stMat;
     MTH3D_tdstVector stT;
     float *p_xDstEnd;
-    float *p_xDstCur;
 
     /* 0x42CA5D */
     POS_fn_vGetTransformMatrix((POS_tdstCompletePosition *)p_stObj, &stMat.stCol_0, &stMat.stCol_1, &stMat.stCol_2);
@@ -112,14 +111,13 @@ void GLI_xSerialLinearOp(long lCount, float *p_xSrc, float *p_xDst, void *p_stOb
     POS_fn_vGetTranslationVector((POS_tdstCompletePosition *)p_stObj, &stT);
 
     p_xDstEnd = p_xDst + lCount * 4;
-    p_xDstCur = p_xDst;
-    for (; p_xDstCur < p_xDstEnd; p_xDstCur = p_xDstCur + 4)
+    for (; p_xDst < p_xDstEnd; p_xDst += 4)
     {
 
-        p_xDstCur[0] = p_xSrc[1] * stMat.stCol_0.xY + p_xSrc[0] * stMat.stCol_0.xX + p_xSrc[2] * stMat.stCol_0.xZ + stT.xX;
-        p_xDstCur[1] = p_xSrc[1] * stMat.stCol_1.xY + p_xSrc[0] * stMat.stCol_1.xX + p_xSrc[2] * stMat.stCol_1.xZ + stT.xY;
-        p_xDstCur[2] = p_xSrc[1] * stMat.stCol_2.xY + p_xSrc[0] * stMat.stCol_2.xX + p_xSrc[2] * stMat.stCol_2.xZ + stT.xZ;
-        p_xSrc = p_xSrc + 3;
+        p_xDst[0] = p_xSrc[1] * stMat.stCol_0.xY + p_xSrc[0] * stMat.stCol_0.xX + p_xSrc[2] * stMat.stCol_0.xZ + stT.xX;
+        p_xDst[1] = p_xSrc[1] * stMat.stCol_1.xY + p_xSrc[0] * stMat.stCol_1.xX + p_xSrc[2] * stMat.stCol_1.xZ + stT.xY;
+        p_xDst[2] = p_xSrc[1] * stMat.stCol_2.xY + p_xSrc[0] * stMat.stCol_2.xX + p_xSrc[2] * stMat.stCol_2.xZ + stT.xZ;
+        p_xSrc += 3;
     }
 }
 
@@ -151,9 +149,10 @@ void __cdecl GLI_xNewSerialLinearProjOpZClip(struct GLI_tdstInternalGlobalValues
     if (p_stPoint < p_stLast) {
         p_stScreen = p_stGlobals->GLI_ScreenPoint;
         do {
-            p_stPoint->xX = p_stSrc->xZ * stI.xZ + p_stSrc->xX * stI.xX + p_stSrc->xY * stI.xY + stT.xX;
-            p_stPoint->xY = p_stSrc->xZ * stJ.xZ + p_stSrc->xX * stJ.xX + p_stSrc->xY * stJ.xY + stT.xY;
-            p_stPoint->xZ = p_stSrc->xZ * stK.xZ + p_stSrc->xX * stK.xX + p_stSrc->xY * stK.xY + stT.xZ;
+
+            p_stPoint->xX = p_stSrc->xY * stI.xY + p_stSrc->xX * stI.xX + p_stSrc->xZ * stI.xZ + stT.xX;
+            p_stPoint->xY = p_stSrc->xY * stJ.xY + p_stSrc->xX * stJ.xX + p_stSrc->xZ * stJ.xZ + stT.xY;
+            p_stPoint->xZ = p_stSrc->xY * stK.xY + p_stSrc->xX * stK.xX + p_stSrc->xZ * stK.xZ + stT.xZ;
 
             if (*(int *)&p_stPoint->xZ < *(int *)&p_stGlobals->p_stCurrentCamera->xNear) {
                 *(unsigned long *)&p_stScreen->xOoZ |= 0x80000000UL;

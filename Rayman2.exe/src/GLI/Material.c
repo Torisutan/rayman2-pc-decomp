@@ -301,9 +301,9 @@ void __cdecl GLI_xRefreshAnimatedTexture( ACP_tdxHandleOfMaterial hMaterial )
         if (p_stMat->lIncrementIsEnable == 1 &&
             p_stMat->dwActualRefreshNumber != gs_lActualRefreshNumberForScolledTextures) {
             p_stMat->fAddU =
-                p_stMat->fConstantAddU * GLI_M_gs_fCoefMulScrolledTex + p_stMat->fAddU;
+                p_stMat->fAddU + p_stMat->fConstantAddU * GLI_M_gs_fCoefMulScrolledTex;
             p_stMat->fAddV =
-                p_stMat->fConstantAddV * GLI_M_gs_fCoefMulScrolledTex + p_stMat->fAddV;
+                p_stMat->fAddV + p_stMat->fConstantAddV * GLI_M_gs_fCoefMulScrolledTex;
 
             if (p_stMat->fAddU >= GLI_M_xUVScrollThreshold)
                 p_stMat->fAddU = p_stMat->fAddU - (float)(long)p_stMat->fAddU;

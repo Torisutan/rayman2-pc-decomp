@@ -6361,19 +6361,18 @@ tdstNodeInterpret *__cdecl fn_p_st_SPO_GetDrawFlag(
     long                  lBit;
     long                  lReturn = -1;
 
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    hSpo     = (HIE_tdstSuperObject *)stParam.uParam.p_stEngObjValue;
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    lBit     = stParam.uParam.lValue;
+    M_EvalNextParameter(&stParam);
+    hSpo=M_GetSetParam_SuperObjectValue(&stParam);
+    M_EvalNextParameter(&stParam);
+    lBit = M_GetSetParam_lValue(&stParam);
 
     if ( (hSpo != NULL) && (lBit >= 0) && (lBit <= 31 ) )
     {
         lReturn = (HIE_fn_lGetSuperObjectDrawMask( hSpo ) & (1 << lBit) ) ? 1 : 0;
     }
 
-    p_stValue->uParam.lValue = lReturn;
-    p_stValue->eType         = 6;
-    return p_stTree;
+    M_Full_GetSetParam_Integer(p_stValue,lReturn );
+    return(p_stTree);
 }
 
 /* 0x0047D710 */
