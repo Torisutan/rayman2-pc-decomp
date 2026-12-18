@@ -14,6 +14,12 @@ extern CPA_EXPORT void GEO_fn_vAddObjectToBox
 								MTH3D_tdstVector*				_p_stMin
 							);
 
+/* 0x0041B4E0 */
+extern CPA_EXPORT void GEO_fn_vInitBoundingVolumeMaterial
+							(
+								void
+							);
+
 static __inline
 void GEO_fn_vSetMaxPointOfParallelBox( GEO_tdxHandleToParallelBox _hParallelBox, MTH3D_tdstVector* _p_stPoint)
 {

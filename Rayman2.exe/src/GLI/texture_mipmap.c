@@ -91,7 +91,7 @@ long __cdecl TEX_lComputeCompression(void)
     unsigned long ulThreshold;
     unsigned short usDim;
 
-    lBudget = GLI_PC_fn_lSumSizeOfLoadedTextures();
+    lBudget = GLI_lComputeTexturesSize();
     ulThreshold = GLI_PC_g_stGliCaps.ulTextureMaxSize;
     lLimit = (long)GLI_PC_g_stGliCaps.ulTotalTextureMemory;
     if ((GLI_PC_g_stGliCaps.ulDriverCaps & GLI_PC_C_ulDrvCapsReserveTextureMemory) != 0)

@@ -2020,7 +2020,7 @@
 "name": "fn_bIsThisZdeInClashWithCharacterZdeOfTypes",
 "src": "src/GAM/ZdxStuff.c",
 "len": 743,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040D290",
@@ -2307,7 +2307,7 @@
 "name": "PLA_fn_vSetCurrFrame",
 "src": "src/GAM/PlayAnim/PlayAnim.c",
 "len": 277,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040FE50",
@@ -2601,21 +2601,21 @@
 "name": "RetMicroSonoreDNX",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00411800",
 "name": "RetMicroSonoreDNY",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00411890",
 "name": "RetMicroSonoreDNZ",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00411920",
@@ -2629,7 +2629,7 @@
 "name": "RetMicroSonoreDTY",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00411A40",
@@ -5335,8 +5335,8 @@
 },
 {
 "addr": "0x0041B4E0",
-"name": "GAM_PC_fn_vCreateEngineGameMaterial",
-"src": "src/GAM/ToolMatr.c",
+"name": "GEO_fn_vInitBoundingVolumeMaterial",
+"src": "src/GEO/GeoBdVol.c",
 "len": 11,
 "verdict": "EXACT"
 },
@@ -7052,7 +7052,7 @@
 "addr": "0x00425D10",
 "name": "GLI_vDivideBitmapSurfaceBy2NonZero",
 "src": "src/GLI/Texture.c",
-"len": 527,
+"len": 544,
 "verdict": "MISMATCH"
 },
 {
@@ -7876,7 +7876,7 @@
 },
 {
 "addr": "0x0042C670",
-"name": "GLI_PC_fn_vReleaseTextureSlotsOfKey",
+"name": "GLI_fn_vUnallocTextureInChannel",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 52,
 "verdict": "EXACT"
@@ -7890,21 +7890,21 @@
 },
 {
 "addr": "0x0042C6E0",
-"name": "GLI_PC_fn_lSumSizeOfLoadedTextures",
+"name": "GLI_lComputeTexturesSize",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 59,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042C720",
-"name": "GLI_PC_fn_vTrackMaxTextureBytes",
+"name": "GLI_lGetBigestSizeOfTexture",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 87,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042C780",
-"name": "GLI_PC_fn_vResetAllTexturesToFullSize",
+"name": "GLI_vUnCompressExistantTexture",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 73,
 "verdict": "EXACT"
@@ -8936,7 +8936,7 @@
 "name": "DNM_p_stObstacleCameraObstacle",
 "src": "src/MEC/DNMCame.c",
 "len": 4054,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00435640",
@@ -9580,7 +9580,7 @@
 "name": "MTH_fn_vVectorPlaneProjection",
 "src": "src/MEC/DNMMTH.c",
 "len": 231,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004407A0",
@@ -9654,14 +9654,14 @@
 },
 {
 "addr": "0x00441010",
-"name": "MGT_PC_fn_vResetPendingBitmapsAndUsed",
+"name": "MGT_fn_vInitTreatement",
 "src": "src/MGT/MGT.c",
 "len": 78,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00441060",
-"name": "MGT_PC_fn_vDestroyUnusedPendingModifs",
+"name": "MGT_fn_vEndTreatement",
 "src": "src/MGT/MGT.c",
 "len": 107,
 "verdict": "EXACT"
@@ -9766,7 +9766,7 @@
 },
 {
 "addr": "0x00441F80",
-"name": "MGT_PC_fn_vClearModifiedObjectBitmap",
+"name": "MGT_fn_vClearAlreadyInfluencedPointsOfModifiedObject",
 "src": "src/MGT/MGT.c",
 "len": 51,
 "verdict": "EXACT"
@@ -9794,7 +9794,7 @@
 },
 {
 "addr": "0x004420D0",
-"name": "MGT_fn_vReleasePendingIfEmpty",
+"name": "MGT_fn_vDeleteModifiedObjectIfNeeded",
 "src": "src/MGT/MGT_pending.c",
 "len": 54,
 "verdict": "EXACT"
@@ -16026,7 +16026,7 @@
 "addr": "0x004600C0",
 "name": "AGO_vCreatePart",
 "src": "src/AGO/AGO.c",
-"len": 937,
+"len": 923,
 "verdict": "MISMATCH"
 },
 {
@@ -16557,28 +16557,28 @@
 {
 "addr": "0x00467050",
 "name": "MMG_PC_fn_vTamperRandomEntry",
-"src": "src/AI/Specif/PC_Protect.c",
+"src": "src/AI/Procedur.c",
 "len": 221,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00467130",
 "name": "MMG_PC_fn_vFillTamperApiTable",
-"src": "src/AI/Specif/PC_Protect.c",
+"src": "src/AI/Procedur.c",
 "len": 214,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00467210",
 "name": "MMG_PC_fn_vInstallTableDsgVars",
-"src": "src/AI/Specif/PC_Protect.c",
+"src": "src/AI/Procedur.c",
 "len": 307,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00467350",
 "name": "MMG_PC_fn_vRunTamperCodeBlock",
-"src": "src/AI/Specif/PC_Protect.c",
+"src": "src/AI/Procedur.c",
 "len": 590,
 "verdict": "EXACT"
 },
@@ -16825,7 +16825,7 @@
 "name": "fn_p_stCustomBitsProc",
 "src": "src/AI/Procedur.c",
 "len": 192,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00469960",
@@ -17160,7 +17160,7 @@
 "addr": "0x00470000",
 "name": "fn_p_stMiscProtectProcedure",
 "src": "src/AI/Procedur.c",
-"len": 563,
+"len": 565,
 "verdict": "MISMATCH"
 },
 {
@@ -17217,7 +17217,7 @@
 "name": "fn_p_stCode4ChangeCaractere",
 "src": "src/AI/Procedur.c",
 "len": 260,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00470770",

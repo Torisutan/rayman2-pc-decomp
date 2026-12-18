@@ -142,7 +142,7 @@ long __cdecl GLI_fnl_InitDll(void)
     pfn_SetCommonFct("TmpMalloc",                        (void *)&GLI_PC_fn_p_vTmpMallocSlot);
     pfn_SetCommonFct("TmpFree",                          (void *)&GLI_fn_vTmpFree);
     pfn_SetCommonFct("ErmPrintMessage",                  (void *)&Erm_fn_v_PrintErrMsg);
-    pfn_SetCommonFct("ComputeTextureSize",               (void *)&GLI_PC_fn_lSumSizeOfLoadedTextures);
+    pfn_SetCommonFct("ComputeTextureSize",               (void *)&GLI_lComputeTexturesSize);
     pfn_SetCommonFct("CompressTex565",                   (void *)&GLI_PC_fn_vCompressTex565);
     pfn_SetCommonFct("CompressTex4444",                  (void *)&GLI_PC_fn_vCompressTex4444);
     pfn_SetCommonFct("CompressTex1555",                  (void *)&GLI_PC_fn_vCompressTex1555);

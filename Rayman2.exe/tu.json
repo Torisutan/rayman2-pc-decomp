@@ -848,11 +848,6 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/AI/Specif/PC_Protect.c",
-   "flags": [],
-   "toolchain": "vc5sp3"
-  },
-  {
    "src": "src/AI/Procedur.c",
    "flags": [],
    "toolchain": "vc5sp3"

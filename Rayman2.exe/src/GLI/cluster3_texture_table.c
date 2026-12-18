@@ -169,7 +169,7 @@ void __cdecl GLI_PC_fn_vCompressTex1555(GLI_PC_tdstTexelPackSrc *p_st, unsigned 
 }
 
 /* 0x0042c670 */
-void __cdecl GLI_PC_fn_vReleaseTextureSlotsOfKey(unsigned char ucChannel)
+void __cdecl GLI_fn_vUnallocTextureInChannel(unsigned char ucChannel)
 {
     int i;
 
@@ -193,7 +193,7 @@ void __cdecl GLI_PC_fn_vResetTextureSlotTables(void)
     }
 }
 
-int __cdecl GLI_PC_fn_lSumSizeOfLoadedTextures(void)
+int __cdecl GLI_lComputeTexturesSize(void)
 {
     int   lTotal = 0;
     int   i;
@@ -213,7 +213,7 @@ int __cdecl GLI_PC_fn_lSumSizeOfLoadedTextures(void)
     }
     return lTotal;
 }
-unsigned long __cdecl GLI_PC_fn_vTrackMaxTextureBytes(void)
+unsigned long __cdecl GLI_lGetBigestSizeOfTexture(void)
 {
     int i;
     int lMax = 0;
@@ -238,7 +238,7 @@ unsigned long __cdecl GLI_PC_fn_vTrackMaxTextureBytes(void)
     return (unsigned long)lMax;
 }
 
-void __cdecl GLI_PC_fn_vResetAllTexturesToFullSize(void)
+void __cdecl GLI_vUnCompressExistantTexture(void)
 {
     int i;
     for (i = 0; i < C_lMaxNumberOfTexture; i++) {

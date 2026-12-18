@@ -14,6 +14,14 @@
 #include "POS/PosProto.h"
 #include "HDL/HDL.h"
 #include "GEO/GeoSprit.h"
+/* 0x004A71A4 */
+GMT_tdxHandleToGameMaterial gs_hMaterial;
+
+/* 0x0041B4E0 */
+void __cdecl GEO_fn_vInitBoundingVolumeMaterial(void)
+{
+    gs_hMaterial = GMT_fn_hCreateGameMaterial();
+}
 
 /* 0x0041B4F0 */
 void __cdecl GEO_fn_vAddObjectToBox(GEO_tdstGeometricObject *p_stObj, POS_tdstCompletePosition *p_stMatrix,

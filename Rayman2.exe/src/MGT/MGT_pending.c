@@ -15,7 +15,7 @@
 /* 0x00441FC0 */
 void __cdecl MGT_PC_fn_vUnlinkMagnetModification(MGT_tdstMagnetModification *p_stMod)
 {
-    MGT_tdstModifiedObject *p_stObj = g_aModifiedObjects[p_stMod->xIndexOfModifiedObject];
+    MGT_tdstModifiedObject *p_stObj = MGT_g_aDEF_hModifiedObjects[p_stMod->xIndexOfModifiedObject];
     short sIdx;
 
     for (sIdx = 0; sIdx < MGT_MAX_NUMBEROF_MAGNETS; sIdx++) {
@@ -29,7 +29,7 @@ void __cdecl MGT_PC_fn_vUnlinkMagnetModification(MGT_tdstMagnetModification *p_s
 /* 0x00441FF0 */
 void __cdecl MGT_fn_vDeleteModifiedObject(short sModuleIdx)
 {
-    MGT_tdstModifiedObject *p_stObj = g_aModifiedObjects[sModuleIdx];
+    MGT_tdstModifiedObject *p_stObj = MGT_g_aDEF_hModifiedObjects[sModuleIdx];
     GEO_tdstGeometricObject *p_stGeo = p_stObj->p_stMorphedObject;
 
     TMP_fn_vFree((void **)&p_stObj->d_cFieldBitsAlreadyInfluencedPoints);
@@ -37,9 +37,9 @@ void __cdecl MGT_fn_vDeleteModifiedObject(short sModuleIdx)
     TMP_fn_vFree((void **)&p_stObj->d_stOriginalPosition);
     p_stGeo->p_stOctree = p_stObj->p_stOctree;
     GEO_vEndModifyObject2(p_stGeo);
-    g_aModifiedObjects[sModuleIdx] = 0;
-    if (sModuleIdx == g_lNbPendingMagnets - 1)
-        g_lNbPendingMagnets--;
+    MGT_g_aDEF_hModifiedObjects[sModuleIdx] = 0;
+    if (sModuleIdx == MGT_g_xMaxIndexOfModifiedObject - 1)
+        MGT_g_xMaxIndexOfModifiedObject--;
     TMP_fn_vFree((void **)&p_stObj);
 }
 
@@ -48,7 +48,7 @@ void __cdecl MGT_fn_vDeleteModifiedObject(short sModuleIdx)
 /* 0x00442090 */
 void __cdecl MGT_fn_vDestroySubByTag(short sModuleIdx, short sSubTag)
 {
-    MGT_tdstMagnetModification **p_pstSlot = g_aModifiedObjects[sModuleIdx]->aDEF_hMagnet;
+    MGT_tdstMagnetModification **p_pstSlot = MGT_g_aDEF_hModifiedObjects[sModuleIdx]->aDEF_hMagnet;
     short                        sIdx;
 
     for (sIdx = 0; sIdx < MGT_MAX_NUMBEROF_MAGNETS; sIdx++, p_pstSlot++)
@@ -62,9 +62,9 @@ void __cdecl MGT_fn_vDestroySubByTag(short sModuleIdx, short sSubTag)
 }
 
 /* 0x004420D0 */
-void __cdecl MGT_fn_vReleasePendingIfEmpty(short sModuleIdx)
+void __cdecl MGT_fn_vDeleteModifiedObjectIfNeeded(short sModuleIdx)
 {
-    MGT_tdstModifiedObject *p_stObj = g_aModifiedObjects[sModuleIdx];
+    MGT_tdstModifiedObject *p_stObj = MGT_g_aDEF_hModifiedObjects[sModuleIdx];
     short                   sIdx;
 
     for (sIdx = 0; sIdx < MGT_MAX_NUMBEROF_MAGNETS; sIdx++) {
@@ -79,7 +79,7 @@ void __cdecl MGT_fn_vReleasePendingIfEmpty(short sModuleIdx)
 /* 0x00442110 */
 MGT_tdstMagnetModification *__cdecl MGT_PC_fn_p_stFindOrAllocMagnetModification(short sSubTag, short sModuleIdx, void *p_stGeo)
 {
-    MGT_tdstModifiedObject *p_stObj   = g_aModifiedObjects[sModuleIdx];
+    MGT_tdstModifiedObject *p_stObj   = MGT_g_aDEF_hModifiedObjects[sModuleIdx];
     short                   sFreeSlot = MGT_MAX_NUMBEROF_MODIFIEDOBJECTS;
     short                   sIdx      = 0;
 
@@ -104,7 +104,7 @@ MGT_tdstMagnetModification *__cdecl MGT_PC_fn_p_stFindOrAllocMagnetModification(
 /* 0x00442160 */
 MGT_tdstMagnetModification *__cdecl MGT_fn_hCreateMagnetModification(short sActivatedMagnet, short sModuleIdx)
 {
-    MGT_tdstModifiedObject *p_stObj = g_aModifiedObjects[sModuleIdx];
+    MGT_tdstModifiedObject *p_stObj = MGT_g_aDEF_hModifiedObjects[sModuleIdx];
     MS_tdxHandleToMSMagnet  hMagnet = M_GetMSHandle(MGT_g_aDEF_hActivatedMagnets[sActivatedMagnet], MSMagnet);
     MGT_tdstMagnetModification *p_stMod;
     uint32_t               *p_ulDur;

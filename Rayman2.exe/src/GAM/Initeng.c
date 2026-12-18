@@ -15,6 +15,7 @@
 #include "GAM/Actions/StdGame.h"
 #include "GAM/TextFrmt.h"
 #include "GMT/GMT_types.h"
+#include "GEO/GeoBdVol.h"
 #include "ERM/CpaError.h"
 
 #include "GAM/ErrGame.h"
@@ -480,7 +481,7 @@ void fn_vFirstInitEngine(void)
     SND_PrintUsedStaticMemory();
     SHW_fn_vInitShadow(g_stEngineStructure.hGLDDevice);
     HIE_fn_vCreateMatrixStack();   /* 0x0045b740 */
-    GAM_PC_fn_vCreateEngineGameMaterial();
+    GEO_fn_vInitBoundingVolumeMaterial();
     SNA_PC_fn_vSetSaveLoadLevel();
     TFMT_vSetDefaultValuesCharacter(1.0f, 2.0f, 0.0f);   /* 0x00408590 */
 }

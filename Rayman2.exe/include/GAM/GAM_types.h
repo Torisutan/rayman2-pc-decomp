@@ -236,7 +236,6 @@ void                SNA_fn_vOpenDscFileForReading(unsigned long ulArg); /* 0x004
 void __cdecl        SNA_fn_vReadSectionFromDscFile(unsigned short nCount);
 void                fnIncDeltaTime(void);
 void                GAM_PC_fn_vInitEngineModules(void);  /* 0x00403690 */
-void __cdecl        GAM_PC_fn_vCreateEngineGameMaterial(void);  /* 0x0041B4E0 */
 
 void               *CS_fn_hGetZdxList(unsigned char ucZoneType, void *hSuperObject);
 void               *CS_fn_hGetActivationList(unsigned char ucZoneType, void *hSuperObject);

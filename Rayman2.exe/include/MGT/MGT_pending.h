@@ -13,7 +13,7 @@ void __cdecl MGT_fn_vDeleteMagnetModification(MGT_tdstMagnetModification *p_stMo
 MGT_tdstMagnetModification *__cdecl MGT_fn_hCreateMagnetModification(short sActivatedMagnet, short sModuleIdx);
 
 void __cdecl MGT_fn_vDestroySubByTag(short sModuleIdx, short sSubTag);
-void __cdecl MGT_fn_vReleasePendingIfEmpty(short sModuleIdx);
+void __cdecl MGT_fn_vDeleteModifiedObjectIfNeeded(short sModuleIdx);
 MGT_tdstMagnetModification *__cdecl MGT_PC_fn_p_stFindOrAllocMagnetModification(short sSubTag, short sModuleIdx, void *p_stGeo);
 void __cdecl MGT_fn_vClearSubBitmapA(void *p_stSub);
 void __cdecl MGT_fn_vClearSubBitmapB(void *p_stSub);

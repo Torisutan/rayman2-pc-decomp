@@ -65,7 +65,7 @@ void __cdecl GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucChannel)
 void __cdecl GLI_TEX_vKillMemoryChannel(unsigned char ucChannel)
 {
     GLI_vUnloadTexture();
-    GLI_PC_fn_vReleaseTextureSlotsOfKey(ucChannel);
+    GLI_fn_vUnallocTextureInChannel(ucChannel);
 }
 
 long __cdecl GLI_lGetLog2n(long lSize)
@@ -1125,7 +1125,7 @@ void __cdecl TEX_fn_vComputeLODForAllTextures(void)
 void __cdecl GLI_vComputeTextures(void)
 {
     GLI_vUnloadTexture();       /* 0x004269a0 */
-    GLI_PC_fn_vResetAllTexturesToFullSize();
+    GLI_vUnCompressExistantTexture();
     TEX_lComputeCompression(); /* 0x0042d270 */
     TEX_fn_vComputeLODForAllTextures();        /* 0x00426940 */
     GLI_vDownLoadTexture(0);       /* 0x00426a00 */
@@ -1140,7 +1140,7 @@ void __cdecl GLI_vUnloadTexture(void)
 /* 0x004269B0 */
 void __cdecl GLI_vAllocLoadingBloc(void)
 {
-    GLI_PC_g_ulSizeOfConvertBufferMipMapping = GLI_PC_fn_vTrackMaxTextureBytes();
+    GLI_PC_g_ulSizeOfConvertBufferMipMapping = GLI_lGetBigestSizeOfTexture();
     if (GLI_PC_g_ulSizeOfConvertBufferMipMapping != 0) {
         GLI_gs_p_ConvertBufferMipMapping = TMP_fnp_vMalloc(GLI_PC_g_ulSizeOfConvertBufferMipMapping);
         (*GLI_g_pfn_SetCommonData)("ConvertBufferMipMapping", GLI_gs_p_ConvertBufferMipMapping);
