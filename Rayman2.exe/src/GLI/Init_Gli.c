@@ -3,6 +3,8 @@
 #include "GLI/Init_Gli.h"
 #include "GLI/Init_Gli_helpers.h"
 #include "GLI/sprite.h"
+#include "GLI/light.h"
+#include "GLI/object.h"
 #include "GLI/Material.h"
 #include "GLI/matstack.h"
 #include "GLI/watrplan.h"
@@ -120,9 +122,9 @@ void __cdecl GLI_xInitGli(void)
 
         GLI_xCreateMaterial( &gs_hDefaultMaterial );
         GLI_vIniTextRead();
-        SND_PrintUsedStaticMemory();
+        GLI_vCreateObjectsReference();                             /* 0x403290 */
         GLI_vInitWaterplaneModule();
-        SND_PrintUsedStaticMemory();
+        GLI_vSpecularOff();                                        /* 0x403290 */
         GLI_vInitLensFlare();
         GLI_xInitMatrixStack();
         SND_PrintUsedStaticMemory();

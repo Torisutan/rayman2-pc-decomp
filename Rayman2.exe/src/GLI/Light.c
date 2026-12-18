@@ -221,6 +221,10 @@ void __cdecl GLI_vRemoveLightForInit(struct GLI_tdstLight_ *p_stLight, SAI_tdeFl
     SAI_fn_bRemoveValueFromTable((char *)&p_stLight->ucObjectLighted, eUserFlags);
 }
 
+void GLI_vSpecularOff()
+{
+}
+
 void __cdecl GLI_xSetLightState(struct GLI_tdstLight_ *p_stLight, long b_lOnOff)   /* 0x00426F40 */
 {
     p_stLight->b_lOnOff = b_lOnOff;

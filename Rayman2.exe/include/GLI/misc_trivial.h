@@ -14,10 +14,6 @@ void          __cdecl GLI_vCopyRLI2ComputeBufferISI(struct GLI_tdstInternalGloba
 void          __cdecl TEX_vLoadGlobales(void);     /* 0x00423640 */
 void          __cdecl TEX_vLoadGlobalesFix(void);     /* 0x004237f0 */
 
-/* 0x005040B0 */
-extern MTH_tdxReal GLI_PC_g_a3_xMirrorPlaneNormal[3];
-extern MTH_tdxReal GLI_PC_g_xMirrorPlaneDistance;
-
 void          __cdecl GLI_fnv_SetDllName(const char *name); /* 0x00504564 */
 
 void GLI_fnv_SetDriverName( char *);     /* 0x00421EB0 */

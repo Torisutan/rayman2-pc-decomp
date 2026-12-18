@@ -130,7 +130,7 @@ short __cdecl INO_fn_wInit(HINSTANCE hInstance, HWND hWindow)
 void __cdecl INO_PC_fn_vReleaseDirectInput(void);
 
 /* 0x00494D50 */
-void __cdecl INO_PC_fn_vShutdown(void)
+void __cdecl INO_fn_vRelease(void)
 {
     int i;
 

@@ -103,9 +103,6 @@ unsigned long __cdecl INO_PC_ulGetHistoricRecordFirstDword(INO_tdstDevice *pDevi
 /* 0x004960B0 */
 unsigned short __cdecl INO_PC_uwGetHistoricRecordSecondWord(INO_tdstDevice *pDevice, short wHistoryNum);
 
-/* 0x00494D50 */
-void __cdecl INO_PC_fn_vShutdown(void);
-
 short __cdecl INO_PC_wCheckInitReturnZero(void *_pvIgnored);
 
 /* 0x00495870 */

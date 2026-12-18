@@ -235,7 +235,7 @@ void IPT_fn_vDesinitInput(void)
         INO_PC_wCheckInitReturnZero((void *)ppDevice);
         ppDevice = ppDevice + 1;
     } while ((intptr_t)ppDevice < (intptr_t)&GAM_PC_a_hINODevice[GAM_PC_C_lNbINODevice]);
-    INO_PC_fn_vShutdown();
+    INO_fn_vRelease();
 }
 
 void IPT_fn_vDesinitInputWhenLoadSnapshot()
@@ -247,7 +247,7 @@ void IPT_fn_vDesinitInputWhenLoadSnapshot()
         INO_PC_wCheckInitReturnZero((void *)ppDevice);
         ppDevice = ppDevice + 1;
     } while ((intptr_t)ppDevice < (intptr_t)&GAM_PC_a_hINODevice[GAM_PC_C_lNbINODevice]);
-    INO_PC_fn_vShutdown();
+    INO_fn_vRelease();
 }
 
 /* 0x0042E040 */

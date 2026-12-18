@@ -26,8 +26,8 @@ ISI_tdstColor *GLI_PC_g_p_stListOfRLI;   /* 0x004A72B0 */
 #include "ERM/CpaError.h"
 
 /* 0x005040B0 */
-MTH_tdxReal GLI_PC_g_a3_xMirrorPlaneNormal[3];
-MTH_tdxReal GLI_PC_g_xMirrorPlaneDistance;
+MTH3D_tdstVector stWaterPlaneNormale;
+MTH_tdxReal      fWaterPlaneDistance;
 
 #include "GLI/GLI_BigGlobals.h"
 

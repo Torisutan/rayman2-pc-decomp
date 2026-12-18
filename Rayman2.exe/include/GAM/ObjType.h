@@ -23,6 +23,7 @@ typedef struct tdstObjectType_
 } tdstObjectType;
 
 void fn_vFirstInitObjectTypeStructure();
+void fn_vLastDesinitObjectTypeStructure();
 
 /* 0x00407B00 */
 char *fn_szFindPersonalTypeNameOfPersonalType(tdObjectType otPersonalType);

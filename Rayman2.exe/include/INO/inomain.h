@@ -100,6 +100,7 @@ extern "C"
 #endif
 
 INO_EXTERN CPA_EXPORT short INO_fn_wInit(HINSTANCE hInstance, HWND hWindow);                          /* 0x00494CF0 */
+INO_EXTERN CPA_EXPORT void  INO_fn_vRelease();                                                         /* 0x00494D50 */
 INO_EXTERN CPA_EXPORT INO_tdhDevice INO_fn_hCreateDevice(unsigned short uwType, short wHistoricSize); /* 0x00494D90 */
 INO_EXTERN CPA_EXPORT short INO_fn_wReleaseDevice(INO_tdhDevice hDevice);                             /* 0x00494F90 */
 INO_EXTERN CPA_EXPORT short INO_fn_wGetNbDevices(unsigned short uwType);                              /* 0x004955B0 */

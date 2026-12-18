@@ -15,6 +15,9 @@ GLI_xSendObjectToViewport ( struct GLD_tdstViewportAttributes_ *p_stVpt ,
                             struct GLI_tdstLight_ *p_stLight ,
                             long lDrawModeMask);
 
+extern CPA_EXPORT  void
+GLI_vCreateObjectsReference();
+
 struct GLI_tdstCamera_;
 unsigned short __cdecl GLI_vAdjustCameraToMirror(
                             struct GEO_tdstGeometricObject_ *hHandleOfGometricMirror,

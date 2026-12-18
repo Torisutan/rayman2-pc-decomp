@@ -251,10 +251,10 @@ void fn_vLastDesinitEngine(void)
         GAM_fn_vSetEngineInFixMode();
     VIG_fn_vCloseBigFileVignette();
     SND_fn_vDesInitSound();
-    SND_PrintUsedStaticMemory();
+    fn_vLastDesinitObjectTypeStructure();   /* 0x403290 */
     if (SNA_fn_ucGetLoadType() != 1)
         fn_vLastDesinitFamilyStructure();
-    SND_PrintUsedStaticMemory();
+    fn_vLastDesinitGameMemory();            /* 0x403290 */
     FON_fn_vDesInitFonts();
 }
 
@@ -412,6 +412,10 @@ void fn_vVerifySomeProgramVariables()
 	}
 }
 
+void fn_vInitAllLinkTables(void)
+{
+}
+
 void fn_vFirstInitEngine(void)
 {
 
@@ -467,7 +471,7 @@ void fn_vFirstInitEngine(void)
     fn_lInitSoundForAnim();          /* 0x0040a3e0 */
     fn_vInitMicrosFunction();        /* 0x00411c20 */
     GAM_PC_fn_bDeleteSaveSlot(0);
-    SND_PrintUsedStaticMemory();
+    fn_vInitAllLinkTables();         /* 0x403290 */
     GAM_fn_vCreateListOfLevel();
     fn_vFirstInitObjectTypeStructure();
     fn_v_UnclearPreviousLoadedAnims();

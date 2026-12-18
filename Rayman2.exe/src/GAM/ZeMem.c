@@ -10,6 +10,10 @@ void __cdecl fn_vFirstInitGameMemory(void)
     Mmg_M_InitMmg(Game);
     Mmg_fn_cCheckAlignmentValidity();
 }
+
+void fn_vLastDesinitGameMemory(void)
+{
+}
 #include "GAM/GAM_globals.h"
 
 /* 0x004077c0 */

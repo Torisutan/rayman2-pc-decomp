@@ -112,10 +112,10 @@ tdstGliCaps GLI_g_stCaps;   /* 0x00503680 */
 GLI_tdstColor GLI_gsfWaterPlaneFogColor;
 long          bWaterPlaneState;
 
-MTH3D_tdstVector GLI_PC_stSinEffectAmp;
-float GLI_PC_a64_x2CosTable[64];
-long  GLI_PC_a3_lSinEffectFreq[3];
-MTH_tdxReal GLI_PC_a3_xSinEffectBase[3];
+MTH3D_tdstVector stSinEffectAmp;
+float a64_fSinTable[64];
+long  a3_lSinEffectFreq[3];
+MTH_tdxReal a3_xSinEffectBase[3];
 MTH_tdxReal a3_lSinRLIAmp[3];
 MTH_tdxReal a3_lSinRLIBase[3];
 MTH_tdxReal GLI_fSinEffectBase;

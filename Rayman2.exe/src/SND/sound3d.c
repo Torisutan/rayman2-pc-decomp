@@ -1191,7 +1191,7 @@ void __cdecl SND_fn_vDesInitSound(void)
         SND_fn_vDesInitSnd();
         SND_fn_vDesInitThreadSnd();
         SND_fn_vDesInitMallocSnd();
-        SND_PrintUsedStaticMemory();
+        SND_fn_vDesInitErrorSnd();   /* 0x403290 */
 #if defined(_DLL_COMPILATION_MODE)
         SND_pc_fn_vFreeDriverDlls();
 #endif

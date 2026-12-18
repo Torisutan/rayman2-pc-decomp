@@ -111,6 +111,8 @@ extern CPA_EXPORT void GLI_vSendObjectToLights
 								struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobaleMT
 							);
 
+extern CPA_EXPORT void GLI_vSpecularOff();
+
 struct GLI_tdstInternalGlobalValuesFor3dEngine_;
 void GLI_vSerialComputeVertexColorIndexedNoAlpha(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stThis, short sCount, short *psIdx);       /* 0x0042D520 */
 void GLI_vSerialComputeVertexColor2NoAlpha(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stThis, short sCount);                     /* 0x0042D680 */

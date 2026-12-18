@@ -10,6 +10,10 @@ void fn_vFirstInitObjectTypeStructure(void)
     LST2_M_DynamicInitAnchor(&g_stObjectTypes.hPersonalType);
 }
 
+void fn_vLastDesinitObjectTypeStructure(void)
+{
+}
+
 /* 0x00407B00 */
 char *fn_szFindPersonalTypeNameOfPersonalType(tdObjectType otType)
 {

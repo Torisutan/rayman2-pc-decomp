@@ -423,7 +423,7 @@ void __cdecl GLI_xSendObjectToViewportWithLights(
     {
         ulSavedRadius = *(unsigned long *)&p_stGeo->xBoudingSphereRadius;
         p_stGeo->xBoudingSphereRadius = p_stGeo->xBoudingSphereRadius
-            - (((GLI_PC_stSinEffectAmp.xX + GLI_PC_stSinEffectAmp.xY) + GLI_PC_stSinEffectAmp.xZ)
+            - (((stSinEffectAmp.xX + stSinEffectAmp.xY) + stSinEffectAmp.xZ)
                * (*(const float *)&GLI_OBJ_K_xMinus2_bits));
         GLI_ComputeClippingMask(GLI_BIG_GLOBALS);
         *(unsigned long *)&p_stGeo->xBoudingSphereRadius = ulSavedRadius;
@@ -512,4 +512,8 @@ void GLI_xComputeLightForObject(GEO_tdstGeometricObject *p_stObj, GEO_tdstColor 
 {
     p_stObj = p_stObj;
     Tab_stColor = Tab_stColor;
+}
+
+void GLI_vCreateObjectsReference()
+{
 }
