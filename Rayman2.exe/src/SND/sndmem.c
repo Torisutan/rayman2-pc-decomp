@@ -70,6 +70,10 @@ typedef void (__stdcall *t_SND_fn_vFreeSndEx)(unsigned char, void *);
 #define SND_RT_fn_vFreeSndEx SND_fn_vFreeSndEx
 #include "SND/sndmem.h"
 
+#include "MMG/CpaMmg.h"
+#define __DeclareGlobalVariableMmgSnd_h__
+#include "SNX/mmgsnd.h"
+
 /* 0x004B749C */
 typedef SndReal (*td_pc_pfn_rRetSoundCoordKey)(long key,long obj);
 typedef struct SND_pc_tdstAllRetObjectSoundKey_ SND_pc_tdstAllRetObjectSoundKey;

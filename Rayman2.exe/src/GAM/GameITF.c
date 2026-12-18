@@ -55,8 +55,7 @@ unsigned long g_ulDeviceWidth,g_ulDeviceHeight;
 
 unsigned long GAM_g_ulQuitFlag = 0;
 
-/* 0x004A6A94 */
-unsigned long GAM_PC_g_ulMainThreadId = 0;
+unsigned long GAM_PC_g_ulMainThreadId = 0;    /* 0x004A6A94 */
 
 /* 0x004A6A98 */
 static int GAM_PC_g_bDesktopNot16Bpp = 0;
@@ -924,12 +923,13 @@ int __stdcall GAM_PC_fn_WinMain(HINSTANCE hInstance,
     }
     GetWindowsDirectoryA(szIniPath, sizeof(szIniPath));
     strcat(szIniPath, "\\UbiSoft");
+    /* 0x49C1B4 */
     if (access(szIniPath, 0) != 0)
     {
         CreateDirectoryA(szIniPath, NULL);
     }
     strcat(szIniPath, "\\ubi.ini");
-    if (access(szIniPath, 0) != 0)
+    if (_access(szIniPath, 0) != 0)
     {
         pFile = fopen(szIniPath, "wt");
         if (pFile != NULL)

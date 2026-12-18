@@ -921,6 +921,7 @@ unsigned char __cdecl SNA_fn_bGetHandleToRelocationTableInBigFile(SNA_PC_tdstStr
     unsigned long  ulWord;
     unsigned long  ulX;
     unsigned long  ulPos;
+    int            lStep;
     unsigned char  ucOk;
 
     if (SNA_g_lProtectionGate != 0) {
@@ -958,7 +959,8 @@ L_body:
     SNA_g_ulTableIndex++;
 
     MMG_PC_M_vStepLcg();
-    SNA_PC_g_uLoadKey.a_ucByte[2] = (unsigned char)(SNA_PC_g_uLoadKey.a_ucByte[2] + (int)MMG_g_ulLCGState % 5 + 1);
+    lStep = (int)MMG_g_ulLCGState % 5 + 1;
+    SNA_PC_g_uLoadKey.a_ucByte[2] = (unsigned char)(SNA_PC_g_uLoadKey.a_ucByte[2] + lStep);
     ucOk = 1;
 L_epi:
     return ucOk;

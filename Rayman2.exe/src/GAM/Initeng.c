@@ -112,17 +112,15 @@ void __cdecl fn_vLoadFix(void)
     extern POS_tdstCompletePosition *POS_g_p_stIdentityMatrix; /* 0x510BA0 */
     extern long HIE_g_lNbMatrixInStack;                     /* 0x4B98D4 */
 
-    char szFixSnaPath[0x218];
-    char szFixGptPath[0x114];
+    char szFixSnaPath[_MAX_PATH];
+    char szFixGptPath[_MAX_PATH];
     FIL_tdxHandleToFileNameList hSavedLevelNameList;
     struct IPT_tdstHistoricElement_ *hSavedEventHistoric;   /* 0x50A578 */
     struct stDevice **a_hSavedINODevice;     /* 0x509E74 */
     unsigned char *aucSavedFlagsB;           /* 0x509E61 */
-    unsigned char ucSavedOnePad;             /* 0x509E60 */
-    unsigned char ucSavedAzerty;             /* 0x50A53E */
-    unsigned long *pulCur;
-    unsigned long *pulEnd;
-    unsigned int   uiIdx;
+    unsigned char ucSavedOnePadActivate;     /* 0x509E60 */
+    unsigned char ucSavedKeyboardType;       /* 0x50A53E */
+    long          lIdx;
 
     hSavedLevelNameList = g_stEngineStructure.hLevelNameList;
     SNA_PC_vVerifyCdLevelsFile();
@@ -165,12 +163,9 @@ void __cdecl fn_vLoadFix(void)
     POS_g_p_stIdentityMatrix->stTransformMatrixPriv.stCol_2.xY = MTH_C_ZERO;
     POS_g_p_stIdentityMatrix->stTransformMatrixPriv.stCol_2.xZ = MTH_C_ONE;
 
-    pulCur = (unsigned long *)&HIE_g_a_hMatrixStack_backing[1];
-    pulEnd = pulCur + 50;
-    do {
-        *pulCur = SNA_fn_vReadPointerFromGlobalPointersFile();
-        pulCur++;
-    } while (pulCur != pulEnd);
+    /* 0x402C4C */
+    for (lIdx = 0; lIdx < HIE_C_lMaxMatrixInStack; lIdx++)
+        HIE_g_a_hMatrixStack_backing[1 + lIdx] = (void *)SNA_fn_vReadPointerFromGlobalPointersFile();
 
     SNA_fn_vReadStructureFromGlobalPointersFile((int *)&HIE_g_lNbMatrixInStack, 4);
     g_hCollisionGeoObj = (ACP_tdxHandleOfObject)SNA_fn_vReadPointerFromGlobalPointersFile();
@@ -180,8 +175,8 @@ void __cdecl fn_vLoadFix(void)
     hSavedEventHistoric = IPT_g_hInputStructure.hEventHistoric;
     a_hSavedINODevice = (struct stDevice **)_alloca(sizeof(IPT_g_hInputStructure.a_hINODevice));
     aucSavedFlagsB = (unsigned char *)_alloca(sizeof(IPT_g_hInputStructure.p_ucValideAndActiveDevice));
-    ucSavedAzerty = IPT_g_hInputStructure.ucKeyboardType;
-    ucSavedOnePad = IPT_g_hInputStructure.ucOnePadActivate;
+    ucSavedKeyboardType = IPT_g_hInputStructure.ucKeyboardType;
+    ucSavedOnePadActivate = IPT_g_hInputStructure.ucOnePadActivate;
     memcpy(a_hSavedINODevice, IPT_g_hInputStructure.a_hINODevice, sizeof(IPT_g_hInputStructure.a_hINODevice));
     memcpy(aucSavedFlagsB, IPT_g_hInputStructure.p_ucValideAndActiveDevice, sizeof(IPT_g_hInputStructure.p_ucValideAndActiveDevice));
 
@@ -192,8 +187,8 @@ void __cdecl fn_vLoadFix(void)
     IPT_g_hInputStructure.hEventHistoric = hSavedEventHistoric;
     memcpy(IPT_g_hInputStructure.a_hINODevice, a_hSavedINODevice, sizeof(IPT_g_hInputStructure.a_hINODevice));
     memcpy(IPT_g_hInputStructure.p_ucValideAndActiveDevice, aucSavedFlagsB, sizeof(IPT_g_hInputStructure.p_ucValideAndActiveDevice));
-    IPT_g_hInputStructure.ucOnePadActivate = ucSavedOnePad;
-    IPT_g_hInputStructure.ucKeyboardType = ucSavedAzerty;
+    IPT_g_hInputStructure.ucKeyboardType = ucSavedKeyboardType;
+    IPT_g_hInputStructure.ucOnePadActivate = ucSavedOnePadActivate;
     SNA_fn_vReadStructureFromGlobalPointersFile((int *)&FON_g_stGeneral, sizeof(FON_g_stGeneral));
 
     SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(tdstStacks, eStackNbMax, sizeof(tdstStackInfos));
@@ -539,6 +534,7 @@ static unsigned char GAM_PC_g_ucFirstLevelLoadDone = 0;
 static unsigned long GAM_PC_g_ulBeforeFirstInitLevelLoop = 1;
 
 #include "GAM/Objinit.h"
+#include "GAM/Macros.h"
 #include "GAM/Initeng.h"
 #include "SCT/SectExt.h"
 #include "GAM/Actions/SectInfo.h"
@@ -575,9 +571,7 @@ void fn_vInitLevelLoop(void)
     char  szSaveFirstName[260];
     char  szSaveNextName[260];
     unsigned char abSaveTimer[sizeof(GAM_tdstEngineTimerStructure)];  /* 0x5003e4 */
-    int   iSaveBlock488;
     int   iIndex;
-    MTH_tdxReal xSaveNear;
     void *pvSaveDrawSem;
     GLI_tdstCamera *p_stCam;
     char  cTableId;
@@ -610,9 +604,7 @@ void fn_vInitLevelLoop(void)
 
     if (SNA_fn_ucGetLoadType() == 1)
     {
-        unsigned int  uReadCount;
         unsigned int  uIdx;
-        unsigned int *p_ulObjSlot;
 
         cTableId = (char)SNA_fn_ucGetLevelID(fn_p_szGetLevelName());
 
@@ -641,24 +633,21 @@ void fn_vInitLevelLoop(void)
         sprintf(szPath480, "%s\\%s\\%s.gpt",fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());
         SNA_vOpenGptFile(szPath480);
 
-        uReadCount = SNA_ulReadAndRelocateLong();
-        GAM_PC_g_ulNbFixObject = uReadCount;
-        uIdx = 0;
-        if (uReadCount != 0)
+        GAM_PC_g_ulNbFixObject = SNA_ulReadAndRelocateLong();
         {
-            p_ulObjSlot = (unsigned int *)GAM_PC_g_a_ulFixObject;
-            do
+            /* 0x403a97 */
+            for (uIdx = 0; uIdx < GAM_PC_g_ulNbFixObject; uIdx++)
             {
                 struct tdstEngineObject_ *p_stObject = (struct tdstEngineObject_ *)SNA_ulReadAndRelocateLong();
-                *p_ulObjSlot = (unsigned int)p_stObject;
+                GAM_PC_g_a_ulFixObject[uIdx] = (unsigned long)p_stObject;
                 if (fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame) != 0)
                 {
+                    int iSaveBlock488;
                     HIE_tdstSuperObject *p_stSuperObj = (HIE_tdstSuperObject *)SNA_ulReadAndRelocateLong();
-                    struct tdstEngineObject_ *p_stActor = (p_stSuperObj->ulTypeOfLinkedObject == HIE_C_ulActor)
-                        ? (struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(p_stSuperObj) : NULL;
+                    struct tdstEngineObject_ *p_stActor = M_GetEngineObject(p_stSuperObj);
 
                     fn_vStandardGameSetSuperObject(p_stActor->h_StandardGame, p_stSuperObj);
-                    *p_ulObjSlot = (unsigned int)p_stActor;
+                    GAM_PC_g_a_ulFixObject[uIdx] = (unsigned long)p_stActor;
                     SNA_fn_vReadStructureFromGlobalPointersFile((int *)&p_stActor->h_3dData->stGLIObjectMatrix, sizeof(POS_tdstCompletePosition));
                     p_stSuperObj->ulFlags = SNA_ulReadAndRelocateLong();
                     SNA_fn_vReadStructureFromGlobalPointersFile(&iSaveBlock488, 4);
@@ -671,9 +660,7 @@ void fn_vInitLevelLoop(void)
                     else if (((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(p_stSuperObj))->h_Dynam != NULL)
                         fn_vDynamInit(p_stActor, 0);
                 }
-                uIdx++;
-                p_ulObjSlot++;
-            } while (uIdx < GAM_PC_g_ulNbFixObject);
+            }
         }
         GAM_PC_g_ucFirstLevelLoadDone = 1;
 
@@ -763,16 +750,22 @@ void fn_vInitLevelLoop(void)
         }
 
         {
-            unsigned char ucSaveMode = g_stEngineStructure.eEngineMode;
-            FIL_tdxHandleToFileNameList hSaveLevelNameList = g_stEngineStructure.hLevelNameList;
-            unsigned char ucSaveFa4  = g_stEngineStructure.ucPreviousLevel;
-            unsigned char ucSaveFa5  = g_stEngineStructure.ucExitIdToQuitPrevLevel;
+            unsigned char ucSaveMode;
+            FIL_tdxHandleToFileNameList hSaveLevelNameList;
+            unsigned char ucSaveFa4;
+            unsigned char ucSaveFa5;
+            MTH_tdxReal xSaveNear;
 
+            /* 0x403ca3 */
             strcpy(szSaveFirstName, g_stEngineStructure.szFirstLevelName);
+            hSaveLevelNameList = g_stEngineStructure.hLevelNameList;
+            ucSaveMode = g_stEngineStructure.eEngineMode;
             strcpy(szSaveNextName,  g_stEngineStructure.szNextLevelName);
+            ucSaveFa4  = g_stEngineStructure.ucPreviousLevel;
+            ucSaveFa5  = g_stEngineStructure.ucExitIdToQuitPrevLevel;
+            pvSaveDrawSem = g_stEngineStructure.hDrawSem;
             xSaveNear = ((GLI_tdstSpecificAttributesFor3D *)g_stEngineStructure.stFixViewportAttr.p_vSpecificToXD)->xNear;
             memcpy(abSaveTimer, &g_stEngineStructure.stEngineTimer, sizeof(g_stEngineStructure.stEngineTimer));
-            pvSaveDrawSem = g_stEngineStructure.hDrawSem;
 
             SNA_fn_vReadStructureFromGlobalPointersFile((void *)&g_stEngineStructure, sizeof(g_stEngineStructure));
 
@@ -888,16 +881,21 @@ void fn_vInitLevelLoop(void)
         SNA_g_ulTableIndex = MMG_g_ulLCGState;
         fn_vInitDeadLoop();                       /* 0x403150 */
 
-        if (g_stEngineStructure.eEngineMode == 5)
+        if ( g_stEngineStructure.eEngineMode==EM_ModeEnterLevel )
         {
-            char cSave450 = fn_bLoadLevelSaveGameAfterLoadLevel();
-            char cSave410;
-            if (cSave450 != 0)
-                SAI_fn_bInitAllWhen(SAI_eInitWhenLevelGameSavedLoaded);   /* 0x449e80 */
-            cSave410 = (char)fn_bLoadPlayerSaveGameAfterLoadLevel();
-            if (cSave410 != 0)
-                SAI_fn_bInitAllWhen(SAI_eInitWhenPlayerGameSavedLoaded);  /* 0x449e80 */
-            if (cSave410 != 0 || cSave450 != 0)
+            char cDoInit = 0;
+            if( fn_bLoadLevelSaveGameAfterLoadLevel() )
+            {
+                SAI_fn_bInitAllWhen(SAI_eInitWhenLevelGameSavedLoaded);
+                cDoInit = 1;
+            }
+            if( fn_bLoadPlayerSaveGameAfterLoadLevel() )
+            {
+                SAI_fn_bInitAllWhen(SAI_eInitWhenPlayerGameSavedLoaded);
+                cDoInit = 1;
+            }
+
+            if( cDoInit )
                 fn_vInitAllObjectsWhenSavedGameJustLoaded();
         }
         SNA_fn_vSetLoadType(1);
@@ -936,7 +934,7 @@ void fn_vInitLevelLoop(void)
 
     szSaveFirstName[0] = '\0';
     GLI_PC_fn_vReadIniString("RAYMAN2", "Language",sizeof(szSaveFirstName), szSaveFirstName);
-    for (GAM_g_ucCurrentLanguage = 0, iIndex = 0; iIndex < g_stEngineStructure.ucNbLanguages; iIndex++)
+    for (iIndex = 0, GAM_g_ucCurrentLanguage = 0; iIndex < g_stEngineStructure.ucNbLanguages; iIndex++)
     {
         if (_stricmp(szSaveFirstName, ((tdstLanguageStructure *)g_stEngineStructure.p_stLanguageTable)[iIndex].szLanguageCode) == 0)
         {

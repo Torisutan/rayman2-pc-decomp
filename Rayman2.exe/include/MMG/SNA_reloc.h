@@ -40,12 +40,13 @@ extern SNA_PC_tdstGptTable *SNA_g_PTCRelocationTable;
 
 #define SNA_PC_M_vRekeyRelocationTable()                                                         \
     {                                                                                            \
+        int lStep_;    \
         SNA_g_ucNextRelocationTableToLoad = (unsigned char)(g_stEngineStructure.ucNumberOfLevels \
             - SNA_g_ucNextRelocationTableToLoad - SNA_PC_g_ucNextRelocationTableKind);           \
         SNA_PC_g_ucNextRelocationTableKind = (unsigned char)(4 - SNA_PC_g_ucNextRelocationTableKind); \
-        MMG_PC_M_vStepLcg();                                                                     \
-        GAM_PC_g_ucAlwaysSpawnCounter = (unsigned char)(GAM_PC_g_ucAlwaysSpawnCounter            \
-            + (int)(MMG_g_ulLCGState) % 5 + 1);                                                  \
+        MMG_PC_M_vStepLcg();                                                                   \
+        lStep_ = (int)MMG_g_ulLCGState % 5 + 1;                                                  \
+        GAM_PC_g_ucAlwaysSpawnCounter = (unsigned char)(GAM_PC_g_ucAlwaysSpawnCounter + lStep_); \
         if (SNA_g_PTCRelocationTable != NULL)                                                           \
             SNA_fn_pFreeRelocationTable(SNA_g_PTCRelocationTable);                                             \
         SNA_g_PTCRelocationTable = NULL;                                                                \

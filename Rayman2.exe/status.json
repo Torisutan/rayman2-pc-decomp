@@ -325,7 +325,7 @@
 "addr": "0x00401D40",
 "name": "GAM_PC_fn_WinMain",
 "src": "src/GAM/GameITF.c",
-"len": 714,
+"len": 716,
 "verdict": "MISMATCH"
 },
 {
@@ -416,8 +416,8 @@
 "addr": "0x00402960",
 "name": "fn_vLoadFix",
 "src": "src/GAM/Initeng.c",
-"len": 1791,
-"verdict": "MISMATCH"
+"len": 1787,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00403060",
@@ -640,7 +640,7 @@
 "addr": "0x00403730",
 "name": "fn_vInitLevelLoop",
 "src": "src/GAM/Initeng.c",
-"len": 3454,
+"len": 3438,
 "verdict": "MISMATCH"
 },
 {
@@ -11301,7 +11301,7 @@
 "addr": "0x0044E8A0",
 "name": "SNA_fn_bGetHandleToRelocationTableInBigFile",
 "src": "src/MMG/SNA_reloc.c",
-"len": 656,
+"len": 655,
 "verdict": "MISMATCH"
 },
 {
