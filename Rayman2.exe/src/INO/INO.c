@@ -1,7 +1,6 @@
 #include <stdint.h>
 #include "INO/INO.h"
 #include "GLI/Memory.h"
-#include "INO/INO_globals.h"
 #ifdef USE_SDL
 #include "INO/sdl_ino.h"
 #else
@@ -30,7 +29,7 @@ typedef struct INO_PC_tdstDeviceSlot_ {
     INO_tdstDevice     *p_stDevice;
 } INO_PC_tdstDeviceSlot;
 
-static INO_PC_tdstDeviceSlot INO_PC_g_aSlotTable[INO_C_wNbMaxDevice];   /* 0x00506F40 */
+INO_PC_tdstDeviceSlot INO_PC_g_aSlotTable[INO_C_wNbMaxDevice];   /* 0x00506F40 */
 
 #define INO_PC_SLOT_SUBTYPE(i)    GET_DIDEVICE_TYPE(INO_PC_g_aSlotTable[i].stInstance.dwDevType)
 #define INO_PC_SLOT_DIDEV_A(i)    (INO_PC_g_aSlotTable[i].lpDIDevice)
@@ -62,17 +61,17 @@ float __cdecl INO_PC_xGetMouseAxis(INO_tdstDevice *pDevice);
 /* 0x00494F90 */
 short __cdecl INO_PC_wReleaseDeviceSlot(INO_tdstDevice *pDevice);
 
-/* 0x495600 */
-static DIDEVCAPS     INO_PC_stDevCapsDX5;
-static DIDEVCAPS_DX3 INO_PC_stDevCapsDX3;
-static unsigned char INO_PC_aucScanToVK[0x100];
-static unsigned char INO_PC_aucToAsciiKeyState[0x100];
-static unsigned char INO_PC_aucKeyboardLayoutName[0x20];
-static HKL           INO_PC_g_hKeyboardLayout;
-static unsigned char INO_PC_ucShiftDown;
-static unsigned char INO_PC_ucCtrlDown;
-static unsigned char INO_PC_ucAltDown;
-static unsigned char INO_PC_ucCapsOn;
+/* 0x506B80 */
+DIDEVCAPS     INO_PC_stDevCapsDX5;
+DIDEVCAPS_DX3 INO_PC_stDevCapsDX3;
+unsigned char INO_PC_aucScanToVK[0x100];
+unsigned char INO_PC_aucToAsciiKeyState[0x100];
+unsigned char INO_PC_aucKeyboardLayoutName[0x20];
+HKL           INO_PC_g_hKeyboardLayout;
+unsigned char INO_PC_ucShiftDown;
+unsigned char INO_PC_ucCtrlDown;
+unsigned char INO_PC_ucAltDown;
+unsigned char INO_PC_ucCapsOn;
 
 #define INO_PC_M_lClampMouseAxis(pDevice, lAxis) \
     max(-0xff, min(0xff, (long)(INO_PC_xGetMouseAxis(pDevice) * (lAxis))))
@@ -81,8 +80,16 @@ int __cdecl INO_PC_lGetStoredValue(void);
 
 #include "IPT/IPT.h"
 
-/* 0x004B9C58 */
-int INO_PC_g_lStoredValue;
+short INO_PC_g_bInited;
+int INO_PC_g_lDInputVersion;
+unsigned short INO_PC_g_uwActiveKeyCount;
+
+short INO_PC_g_wDeviceCount = 0;
+int INO_PC_g_lStoredValue = 0;
+int INO_PC_g_bInputProduced = 0;
+struct IDirectInputA *INO_PC_g_pDirectInput = NULL;
+short INO_PC_g_wEnumDeviceCount = 0;
+int IPT_PC_g_bMouseEnabled = 0;
 
 /* 0x00494CB0 */
 int __cdecl INO_PC_lGetInputProduced(void)

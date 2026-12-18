@@ -42,9 +42,6 @@ tdstEvent      *p_stEvents;
 #define GAM_g_ucMmgMode           g_ucGEOMMemMallocMode  /* 0x0049fbc0 */
 #define GAM_g_bDynamicAllocation  GEO_g_bDynamicAllocation  /* 0x00501524 */
 
-/* 0x4a7104 */
-unsigned long GAM_g_ulSkipStackAlloc;
-
 #include "GEO/GeoMem.h"
 
 #include "GAM/PlayAnim/Interpol/a3x_int.h"

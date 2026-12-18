@@ -208,6 +208,9 @@ void __cdecl AI_fn_vAIUseLevelMemory(void)
     AI_g_ucMemoryBlockUsed = 1;
 }
 
+/* 0x4B9B4C */
+unsigned char AI_g_ucDynamicAlloc = FALSE;
+
 
 
 

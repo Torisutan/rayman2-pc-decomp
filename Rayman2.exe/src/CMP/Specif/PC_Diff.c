@@ -8,9 +8,10 @@
 static char *CompressionName = "Differential method";
 
 unsigned char SAI_PC_g_ucScrambleKey = 0x53;          /* 0x004A6798 */
-char SAI_PC_g_cEndOfStream;                          /* 0x004B9C38 */
-int  SAI_PC_g_lNbScrambledBytes;                          /* 0x004B9C3C */
-int  SAI_PC_g_lDataLength;                          /* 0x004B9C40 */
+/* 0x4B9C38 */
+char SAI_PC_g_cEndOfStream = 0;
+int  SAI_PC_g_lNbScrambledBytes = 0;
+int  SAI_PC_g_lDataLength = 0;
 char SAI_PC_g_a256_a8_cBlockDictionary[256][8];                  /* 0x004F6760 */
 
 signed char SAI_PC_g_cChecksum;                   /* 0x004F6F68 */

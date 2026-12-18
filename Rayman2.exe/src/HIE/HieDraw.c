@@ -448,13 +448,13 @@ void HIE_fn_hFindAllMirrorsInHierarchy(void *hVpt, HIE_tdstSuperObject *hSprObj,
                     p_hHandleOfGeometricMirror[*p_shNbOfMirrors] = HIE_fn_hGetSuperObjectObject(hSprObj);
                 else if (lType == HIE_C_ulPO_Mirror)
                 {
-                    GLI_vGetVisualSetLOD(PO_fn_hGetVisualSet(HIE_fn_hGetSuperObjectObject(hSprObj)), 0, &HiePick_VoidReal, &HiePick_GeoHandle);
-                    p_hHandleOfGeometricMirror[*p_shNbOfMirrors] = HiePick_GeoHandle;
+                    GLI_vGetVisualSetLOD(PO_fn_hGetVisualSet(HIE_fn_hGetSuperObjectObject(hSprObj)), 0, &VoidReal, &GeoHandle);
+                    p_hHandleOfGeometricMirror[*p_shNbOfMirrors] = GeoHandle;
                 }
                 else if (lType == HIE_C_ulIPO_Mirror)
                 {
-                    GLI_vGetVisualSetLOD(PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(hSprObj))), 0, &HiePick_VoidReal, &HiePick_GeoHandle);
-                    p_hHandleOfGeometricMirror[*p_shNbOfMirrors] = HiePick_GeoHandle;
+                    GLI_vGetVisualSetLOD(PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(hSprObj))), 0, &VoidReal, &GeoHandle);
+                    p_hHandleOfGeometricMirror[*p_shNbOfMirrors] = GeoHandle;
                 }
                 (*p_shNbOfMirrors)++;
             }
@@ -594,8 +594,8 @@ ACP_tdxBool HIE_fn_bSendSPOToFixViewport(void *_hVpt, long _lDrawMask)
 
     HIE_fn_bInitCameraMatrixStack(_hVpt);
 
-    ppSPO = (HIE_tdstSuperObject **)HIE_gd_hFixSPO;
-    for (xI = 0; xI < HIE_g_xFixIndex; xI++, ppSPO++) {
+    ppSPO = (HIE_tdstSuperObject **)gd_hFixSPO;
+    for (xI = 0; xI < g_xFixIndex; xI++, ppSPO++) {
         HIE_fn_vSendSPOToFixViewport(_hVpt, *ppSPO,
             (long)((unsigned long)(*ppSPO)->lDrawModeMask & (unsigned long)_lDrawMask), 0);
     }

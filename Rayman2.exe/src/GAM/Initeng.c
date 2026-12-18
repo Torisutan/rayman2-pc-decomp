@@ -69,11 +69,16 @@
 #include "MGT/MGTProto.h"
 #include "GLI/Object.h"
 
+HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot = NULL;
+
+ACP_tdxBool g_bBeginMapSoundEventFlag=FALSE;
+
 #include "AI/AI_Proto.h"
 #include "GAM/GamSave.h"
 
 #include "IPT/IPT_Str.h"
 #include "IPT/IPT.h"
+#include "GAM/STRUCTUR/Input_s.h"
 
 #define GAM_g_stMainCharacterPosition (g_stEngineStructure.stMainCharacterPosition)
 #define GAM_g_stMainCameraPosition    (g_stEngineStructure.stMainCameraPosition)
@@ -115,11 +120,6 @@ void __cdecl fn_vLoadFix(void)
     unsigned char *aucSavedFlagsB;           /* 0x509E61 */
     unsigned char ucSavedOnePad;             /* 0x509E60 */
     unsigned char ucSavedAzerty;             /* 0x50A53E */
-    struct
-    {
-        IPT_tdstEntryElement *hEngineMonitoredEntry;   /* 0x5002C0 */
-        unsigned char a_ucUnreferenced[0xA8];        /* 0x5002C4 */
-    } stFixIptBlock;                         /* 0x5002C0 */
     unsigned long *pulCur;
     unsigned long *pulEnd;
     unsigned int   uiIdx;
@@ -175,8 +175,7 @@ void __cdecl fn_vLoadFix(void)
     SNA_fn_vReadStructureFromGlobalPointersFile((int *)&HIE_g_lNbMatrixInStack, 4);
     g_hCollisionGeoObj = (ACP_tdxHandleOfObject)SNA_fn_vReadPointerFromGlobalPointersFile();
     g_hStaticCollisionGeoObj = (ACP_tdxHandleOfObject)SNA_fn_vReadPointerFromGlobalPointersFile();
-    SNA_fn_vReadStructureFromGlobalPointersFile((int *)&stFixIptBlock, sizeof(stFixIptBlock));
-    IPT_g_hEngineMonitoredEntry = stFixIptBlock.hEngineMonitoredEntry;
+    SNA_fn_vReadStructureFromGlobalPointersFile((int *)&g_st_3DOS_EntryActions, sizeof(struct tdst_EntryActions_));
 
     hSavedEventHistoric = IPT_g_hInputStructure.hEventHistoric;
     a_hSavedINODevice = (struct stDevice **)_alloca(sizeof(IPT_g_hInputStructure.a_hINODevice));
@@ -379,7 +378,7 @@ void fn_vReinitTheMap(void)
     GLI_cGlobalFogIsOn = 0;
     SPO_ReinitSuperimposedArray();
     g_hSOCurrentMainSector = NULL;
-    AI_g_iNumLoop = 0;
+    iNumLoop = 0;
     IPT_fn_vActivateAllEntryElements();
     TFMT_vInitTextAfficheStructure();
     AGO_vInit();   /* 0x0045ffa0 */
@@ -588,7 +587,7 @@ void fn_vInitLevelLoop(void)
     GLI_g_bSaveFog = 0;
     GLD_bSetBackgroundColorForDevice((unsigned long)fn_hGetGLDDevice(0), 0);
     g_AlphabetCharacterPointer = 0;
-    GAM_g_bInGameMenu = 0;
+    g_bInGameMenu = 0;
 
     if (SNA_fn_ucGetLoadDscType() == 1)
     {
@@ -962,7 +961,7 @@ void fn_vDesInitLevelLoop(void)
     MGT_fn_vLastDesInitMagnet();
     fn_vDesinitFamilyStructureForPriority(1);
     fn_vDestroyAllHierarchy(gp_stActualWorld);
-    MOR_PC_fn_vCleanAllMorphTasks();
+    fn_vLastDeinitMorphTaskList();
     g_hLoadedSuperObjectRoot = NULL;
     fn_vRemoveAllMicros();
     fn_vFreeLevelAllowedMemory();

@@ -310,6 +310,8 @@ void __cdecl fn_vMakeCharacterMechanicallyReact(HIE_tdstSuperObject *p_stSuperOb
     }
 }
 
+char gcGlobAleat = 0;   /* 0x4A7070 */
+
 void __cdecl fn_vMakeCharacterReact(HIE_tdstSuperObject *p_stSuperObj)
 {
     unsigned long              ulCurrentBits;

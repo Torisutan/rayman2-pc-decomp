@@ -14,4 +14,5 @@ tdstGeneralChannelInfo g_stGeneralChannelInfo;
 /* 0x0050b1e8 */
 struct tdstCurrentModeInfo_ * g_d_stCurrentModeInfo;
 
-unsigned int *MMG_PC_g_p_ulMMGTable = 0;   /* 0x00510BA4 */
+/* 0x004a6ab4 */
+unsigned int *MMG_PC_g_p_ulMMGTable;

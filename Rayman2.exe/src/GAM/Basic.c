@@ -42,6 +42,11 @@ void fn_vReinitEngineClock(void)
 #include "FIL/File.h"
 
 /* 0x0049F394 */
+char g_cCDROM = 0;
+
+long GAM_PC_g_lSoundOnHD = 0;
+long GAM_PC_g_lComplete = 0;
+
 void GAM_fn_vCreateListOfLevel(void)
 {
     char  szPath[260];
@@ -451,6 +456,8 @@ void fn_vCreateGameViewPortCamera(void)
 	GLI_xSetViewportCamera( g_stEngineStructure.hGLDDevice,g_stEngineStructure.hGLDViewport,g_stEngineStructure.p_stGameViewportCamera);
 }
 
+unsigned char g_bChangeMapRequested=0;
+
 /* 0x004054D0 */
 void __cdecl GAM_fn_vAskToChangeLevel(char *szNewLevelName, ACP_tdxBool _bAskForAutosave)
 {
@@ -746,18 +753,20 @@ void GAM_fn_vReadUbiIniFileForGame(void)
     sscanf(szValue, "%d", (int *)&GAM_PC_g_lComplete);
 }
 
+long g_lCurrentFrameSave = 0;   /* 0x4A6AE8 */
+
 void fn_vSetEngineInPaused(void)
 {
     /* 0x00405CC0 */
     GAM_g_bEngineIsInPaused = 1;
-    GAM_g_lCurrentFrameSave = HIE_gs_lCurrentFrame;
+    g_lCurrentFrameSave = HIE_gs_lCurrentFrame;
     fn_vSaveEngineClock();
 }
 
 void fn_vResetEngineFromPaused(void)
 {
     GAM_g_bEngineIsInPaused = 0;
-    HIE_gs_lCurrentFrame = GAM_g_lCurrentFrameSave;
+    HIE_gs_lCurrentFrame = g_lCurrentFrameSave;
 
     fn_vLoadEngineClock();
 }

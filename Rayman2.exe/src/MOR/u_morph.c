@@ -153,7 +153,7 @@ ACP_tdxIndex __cdecl MOR_fn_xStopMorph(HIE_tdstSuperObject *_hActorSuperObject,
 
     MOR_fn_vDeletePhysicalObject(mp->p_stMorphPO);
     mp->p_stMorphPO = NULL;
-    MOR_fn_vCleanMorphTask(mp);
+    MOR_fn_vCleanMorph(mp);
     if (j == MaxMorphTask)
         MaxMorphTask--;
 
@@ -280,13 +280,16 @@ void __cdecl MOR_fn_vMorphTo(MOR_tdstMorphStruct *mp)
     }
 }
 
-void __cdecl MOR_fn_vCleanMorphTask(MOR_tdstMorphStruct *mp)
+void MOR_fn_vCleanMorph (MOR_tdstMorphStruct * mp)
 {
-    if (mp->bInUse != FALSE)
-    {
-        memset(mp, 0, sizeof(MOR_tdstMorphStruct));
-        mp->bInUse = FALSE;
-    }
+	if( mp -> bInUse == FALSE)
+	{
+		return;
+	}
+
+	memset(mp , 0 , sizeof (MOR_tdstMorphStruct));
+
+	mp -> bInUse = FALSE;
 }
 
 void __cdecl GEO_fn_vMorphAddInMainLoop(void)
@@ -315,7 +318,7 @@ void __cdecl GEO_fn_vMorphAddInMainLoop(void)
                     fn_h3dDataGetCurrentObjectsTable(M_GetMSHandle(mp->hActorSuperObject, 3dData))->d_stObjectsTable[mp->xEndIndexInObjectTable].h_Target);
                 MOR_fn_vDeletePhysicalObject(mp->p_stMorphPO);
                 fn_vRemoveChannelFromMorphList(fn_h3dDataGetMorphList(M_GetMSHandle(mp->hActorSuperObject, 3dData)), mp->xChannelIndex);
-                MOR_fn_vCleanMorphTask(mp);
+                MOR_fn_vCleanMorph(mp);
                 if (i == MaxMorphTask)
                     MaxMorphTask--;
                 break;
@@ -360,13 +363,17 @@ void __cdecl GEO_fn_vMorphAddInMainLoop(void)
     }
 }
 
-void __cdecl MOR_PC_fn_vCleanAllMorphTasks(void)
+void  fn_vLastDeinitMorphTaskList()
 {
-    short i;
+	ACP_tdxIndex i;
+	for(i=0 ; i<=MaxMorphTask ; i++)
+	{
 
-    for (i = 0; (int)i <= MaxMorphTask; i++)
-        if (*((unsigned char *)MorphList + (int)i * sizeof(MOR_tdstMorphStruct)) != 0)
-            MOR_fn_vCleanMorphTask((MOR_tdstMorphStruct *)((char *)MorphList + (int)i * sizeof(MOR_tdstMorphStruct)));
+		if(MorphList[i] . bInUse != FALSE )
+		{
+			MOR_fn_vCleanMorph (MorphList + i);
+		}
+	}
 }
 
 /* 0x0045dc60 */
@@ -412,7 +419,7 @@ void __cdecl MOR_fn_vRemoveAllMorphedObjects(void)
                     (unsigned short)mp->xChannelIndex);
             }
             MOR_fn_vDeletePhysicalObject(mp->p_stMorphPO);
-            MOR_fn_vCleanMorphTask(mp);
+            MOR_fn_vCleanMorph(mp);
         }
     }
     MaxMorphTask = -1;

@@ -57,7 +57,7 @@ void fn_vDesinitInactivePerso();
 #define GAM_g_hDrawSemaphore        (g_stEngineStructure.hDrawSem)               /* 0x5004CC */
 /* 0x0049F81C */
 char gc_EraseBackground=1;
-#define GAM_g_ucMirrorDisplayMode   GAM_g_bInGameMenu   /* 0x004B9BC8 */
+#define GAM_g_ucMirrorDisplayMode   g_bInGameMenu   /* 0x004B9BC8 */
 #include <windows.h>
 #include "GAM/Specif/PC_DrawLock.h"
 
@@ -838,7 +838,7 @@ void fn_vFillDynamicHierarchy(HIE_tdstSuperObject *_hSOCurrentSector, ACP_tdxBoo
         }
     }
 
-    xIndexMax = HIE_g_xFixIndex;
+    xIndexMax = g_xFixIndex;
     for ( xIndex=0 ; xIndex<xIndexMax ; xIndex++)
     {
         HIE_tdxHandleToSuperObject hFixSPO ;

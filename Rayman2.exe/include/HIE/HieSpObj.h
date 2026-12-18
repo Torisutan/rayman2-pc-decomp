@@ -11,6 +11,8 @@
 #include "SPO/HieDef.h"
 #include "SPO/HieConst.h"
 
+extern ACP_tdxIndex	g_xFixIndex;
+
 typedef union HIE_tduLinkedObject_
 {
 	struct HIE_tdstSuperObject_					* p_stSuperObject;

@@ -199,7 +199,7 @@ extern unsigned long GAM_g_ulQuitFlag;
 #define GAM_g_ulPauseTimeLow         (g_stEngineStructure.stEngineTimer.ulPauseRealTimeLow) /* 0x500448 */
 #define GAM_g_ulPauseTimeHigh        (g_stEngineStructure.stEngineTimer.ulPauseRealTimeHigh)/* 0x50044c */
 
-extern long GAM_g_lCurrentFrameSave;
+extern long g_lCurrentFrameSave;
 
 extern unsigned char g_ucGameModuleId;
 

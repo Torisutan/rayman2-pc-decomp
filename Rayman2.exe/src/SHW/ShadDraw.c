@@ -213,7 +213,7 @@ void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
         POS_fn_vGetTranslationVector(p_stMatrix, &stOrigin);
         p_ucElem = p_hHandleOfGeometricShadowObject[g_xIndexOfShadow];
 
-        AI_g_ulSpoMask = 0;
+        g_ulSpoMask = 0;
         stOrigin.xZ = stOrigin.xZ + 1.8f;
         p_ucFather = p_ucSO->hFatherDyn;
         xSizeA = SCT_PC_ABS_F(((MS_tdxHandleTo3dData)p_ucEngine->h_3dData)->xShadowScaleX);
@@ -238,14 +238,14 @@ void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
                 }
             }
 
-            AI_g_ulSpoMask = HIE_C_Flag_ulNoShadowOnMe;
+            g_ulSpoMask = HIE_C_Flag_ulNoShadowOnMe;
             if (HIE_bIntersectSegmentWithFirstSuperObject(&stOrigin, &stEnd,
                     p_ucSectorSO, &stHit, &stNormal,
                     &hHitSO) != 0)
             {
                 bHit |= MTH_M_bGreater(stNormal.xZ, SHW_C_xMinZValueForShadowedFace);
             }
-            AI_g_ulSpoMask = 0;
+            g_ulSpoMask = 0;
 
             SECT_M_ForEachActivityNodeInActivityInteractionList(p_ucSectorSO, hInteractionElement, i)
             {
@@ -274,7 +274,7 @@ void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
                 }
             }
 
-            AI_g_ulSpoMask = HIE_C_Flag_ulNoShadowOnMe;
+            g_ulSpoMask = HIE_C_Flag_ulNoShadowOnMe;
             SECT_M_ForEachCollisionNodeInCollisionInteractionList(p_ucSectorSO, hCollisionElement, i)
             {
                 if (HIE_bIntersectSegmentWithFirstSuperObject(&stOrigin, &stEnd,

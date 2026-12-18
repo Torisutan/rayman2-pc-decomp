@@ -134,15 +134,6 @@ IPT_tdfn_bIsKeyWordValid *IPT_p_fn_bIsKeyWordValid[38] =
 
 #define IPT_PC_ulMemSizeStash LST2_M_DynamicGetNumberOfElements(&IPT_g_hInputStructure.hEntryElement)
 
-/* 0x004B9B68 */
-MTH3D_tdstVector IPT_g_FieldPadGlobalVector;
-short IPT_g_FieldPadHorizontalAxis;
-short IPT_g_FieldPadVerticalAxis;
-float IPT_g_FieldPadAnalogForce;
-float IPT_g_FieldPadTrueAnalogForce;
-float IPT_g_FieldPadRotationAngle;
-int   IPT_g_FieldPadSector;
-
 /* 0x0042DE50 */
 void __cdecl IPT_fn_vFirstInitInput(void)
 {

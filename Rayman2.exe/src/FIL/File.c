@@ -32,7 +32,7 @@ typedef char FIL_RiffScratch_size_check[
     (sizeof(FIL_tdstRiffHeaderScratch) == 0x0C &&
      sizeof(FIL_tdstRiffChunkScratch)  == 0x08) ? 1 : -1];
 
-unsigned char FIL_PC_g_ucInitMarker;
+unsigned char g_stInternalGeneral;
 #define FIL_g_aucRiffHeaderScratch ((char *)&FIL_g_stRiffHeaderScratch)
 #define FIL_g_ulRiffPayloadSize    (FIL_g_stRiffHeaderScratch.ulPayloadSize)
 #define FIL_g_aucRiffTypeScratch   ((char *)FIL_g_stRiffHeaderScratch.aucType)
@@ -42,7 +42,7 @@ unsigned char FIL_PC_g_ucInitMarker;
 #include "FIL/FIL_Pub.h"
 
 /* 0x004a68ec */
-unsigned char FIL_g_ucFILModuleId = 0xFF;
+unsigned char g_ucFILModuleId = 0xFF;
 
 #include "FIL/Specif/PC_Directory.h"
 
@@ -151,9 +151,9 @@ char *__cdecl FIL_PC_fn_szGetTempPath(void)          { return FIL_PATH_BUFFER(10
 /* 0x004928d0 */
 void FIL_fn_vFirstInit(void)
 {
-    if (FIL_g_ucFILModuleId == C_ucModuleNotInitialized)
-        FIL_g_ucFILModuleId = Erm_fn_ucInitErrMsg();
-    FIL_PC_g_ucInitMarker = 0xff;
+    if (g_ucFILModuleId == C_ucModuleNotInitialized)
+        g_ucFILModuleId = Erm_fn_ucInitErrMsg();
+    g_stInternalGeneral = 0xff;
 }
 
 /* 0x004928f0 */

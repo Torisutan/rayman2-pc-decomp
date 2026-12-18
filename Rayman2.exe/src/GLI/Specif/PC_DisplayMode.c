@@ -82,10 +82,11 @@ typedef struct GLI_PC_tdstDisplayMode_
     unsigned long ulBpp;
 } GLI_PC_tdstDisplayMode;
 
-static long          GLI_gs_lCurrentDisplayMode;
-static GLI_PC_tdstStandardDisplayMode a3_xThreeModesArray[3];   /* 0x00504300 */
+unsigned long GLI_gs_lNumberOfDisplayModes = 0;
+long          GLI_gs_lCurrentDisplayMode;         /* 0x00504318 */
+GLI_PC_tdstStandardDisplayMode a3_xThreeModesArray[3];   /* 0x00504300 */
 
-static GLI_PC_tdstDisplayMode GLI_gs_a_stDisplayMode[36];   /* 0x00504320 */
+GLI_PC_tdstDisplayMode GLI_gs_a_stDisplayMode[36];   /* 0x00504320 */
 
 #include "ACP/ACP_types.h"
 #include "GLI/VisuS_st.h"

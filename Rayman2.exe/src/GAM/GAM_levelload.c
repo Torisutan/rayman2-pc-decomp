@@ -23,8 +23,6 @@
 #include "IPT/IPT.h"
 
 #include "GLI/Object.h"
-struct GEO_tdstGeometricObject_ *GLI_g_hMenuBackgroundObject;   /* 0x004A724C */
-void                            *GLI_gp_stMenuBackgroundElement;               /* 0x004A7250 */
 /* 0x004A727C */
 struct tdstEngineObject_ *g_AlphabetCharacterPointer;
 

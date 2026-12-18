@@ -176,6 +176,8 @@ typedef struct COL_tdstGVForCollision_
 /* 0x004F8C40 */
 extern COL_tdstCollisionCase COL_g_stCollisionCase [COL_C_xMaxNumberOfCollisions + 1];
 
+extern COL_tdstGVForCollision COL_g_stGVForCol;
+
 void __cdecl COL_fn_vAddInStaticCollisionTable(MTH_tdxReal       _xT,
                                                MTH3D_tdstVector *_p_stTranslation,
                                                MTH3D_tdstVector *_p_stHit,

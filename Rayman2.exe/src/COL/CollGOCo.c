@@ -19,6 +19,8 @@
 
 COL_tdstCollisionCase COL_g_stCollisionCase[COL_C_xMaxNumberOfCollisions + 1]; /* 0x004F8C40 */
 COL_tdstCollisionCase *COL_g_stCollisionCaseReal = COL_g_stCollisionCase;
+
+COL_tdstGVForCollision COL_g_stGVForCol;   /* 0x004F6F80 */
 long COL_g_lNbElementsInTable = 75;
 
 extern long COL_g_lMaxNumberOfCollisions;

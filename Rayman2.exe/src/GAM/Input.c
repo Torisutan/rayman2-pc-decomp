@@ -47,12 +47,13 @@ void fnIncDeltaTime(void)
 #include "IPT/IPT.h"
 #include "GAM/GAM_types.h"
 #include "GAM/PlayAnim/PlayEvts.h"
+#include "GAM/STRUCTUR/Input_s.h"
 
 /* 0x00413860 */
 void __cdecl fn_vAnalyse3DOSSpecialInputActions(void)
 {
 
-    unsigned char bSnapShot = ((unsigned char)IPT_fn_bIsJustValidated(IPT_g_hEngineMonitoredEntry) == IPT_C_TRUE);
+    unsigned char bSnapShot = ((unsigned char)IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hScreenSnapShot) == IPT_C_TRUE);
 
     if (bSnapShot)
     {
@@ -75,7 +76,7 @@ void __cdecl fn_vEngineReadInput(void)
 	}
 }
 
-unsigned char g_ucDisplayWaypoints = 0;   /* 0x0049F9E4 */
+unsigned char g_ucDisplayWaypoints = 0;   /* 0x4A7078 */
 
 #define				PRF_C_lMaxNbCheatCodeVariable 4
 #define				CHEAT_CODE0	0
@@ -84,5 +85,5 @@ unsigned char g_ucDisplayWaypoints = 0;   /* 0x0049F9E4 */
 #define				CHEAT_CODE_RANDOM_PAD 3
 
 /* 0x004A7080 */
-BOOL				a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable];
+BOOL				a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable] = {FALSE, FALSE, FALSE, FALSE};
 void				(*a_p_fnCheatCodeFonction[PRF_C_lMaxNbCheatCodeVariable] )(void)= {NULL, fnIncDeltaTime, fnInvertPad, fnRandomPad};

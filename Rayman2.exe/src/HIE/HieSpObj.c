@@ -12,9 +12,9 @@
 /* 0x00514EE0 */
 POS_tdstCompletePosition HIE_g_a_stCameraMatrixStack[HIE_C_lMaxMatrixInStack + 1];
 
-HIE_tdstSuperObject *HIE_gd_hFixSPO[HIE_C_MaxNumberOfSPOInTheFix];
-HIE_tdstSuperObject *HIE_gd_hFixSPOSave[HIE_C_MaxNumberOfSPOInTheFix];
-unsigned char HIE_gd_ucContextOfSPOSave[HIE_C_MaxNumberOfSPOInTheFix];
+HIE_tdxHandleToSuperObject	gd_hFixSPO[HIE_C_MaxNumberOfSPOInTheFix] ;
+HIE_tdxHandleToSuperObject	gd_hFixSPOSave[HIE_C_MaxNumberOfSPOInTheFix] ;
+unsigned char gd_ucContextOfSPOSave[HIE_C_MaxNumberOfSPOInTheFix] ;
 /* 0x00514EA0 */
 long HIE_gs_lCurrentFrame;
 
@@ -64,21 +64,21 @@ void SPO_ReinitSuperimposedArray(void)
 {
     short xIndex;
 
-    for (xIndex = 0; xIndex < HIE_g_xFixIndex; xIndex++)
+    for (xIndex = 0; xIndex < g_xFixIndex; xIndex++)
     {
-        HIE_gd_hFixSPO[xIndex]->ulFlags &= ~(HIE_C_Flag_ulSuperimposed | HIE_C_Flag_ulNotPickable);
+        gd_hFixSPO[xIndex]->ulFlags &= ~(HIE_C_Flag_ulSuperimposed | HIE_C_Flag_ulNotPickable);
     }
 
-    HIE_g_xFixIndex = 0;
-    HIE_g_ucContext = 0;
-    HIE_g_xFixIndexSave = 0;
+    g_xFixIndex = 0;
+    g_ucContext = 0;
+    g_xFixIndexSave = 0;
 }
 
 HIE_tdstSuperObject * HIE_fn_hGetElementFormFixViewport(short xIndex)
 {
-    if (xIndex < HIE_g_xFixIndex)
+    if (xIndex < g_xFixIndex)
     {
-        return HIE_gd_hFixSPO[xIndex];
+        return gd_hFixSPO[xIndex];
     }
 
     return NULL;
@@ -93,10 +93,10 @@ void HIE_fn_SO_vSetSuperimposedFlag(HIE_tdstSuperObject *_hSO)
 
     _hSO->ulFlags |= (HIE_C_Flag_ulSuperimposed | HIE_C_Flag_ulNotPickable);
 
-    if (HIE_g_xFixIndex < HIE_C_MaxNumberOfSPOInTheFix)
+    if (g_xFixIndex < HIE_C_MaxNumberOfSPOInTheFix)
     {
-        HIE_gd_hFixSPO[HIE_g_xFixIndex] = _hSO;
-        HIE_g_xFixIndex++;
+        gd_hFixSPO[g_xFixIndex] = _hSO;
+        g_xFixIndex++;
     }
 }
 
@@ -111,21 +111,21 @@ void HIE_fn_SO_vClearSuperimposedFlag(HIE_tdstSuperObject *_hSO)
 
     _hSO->ulFlags &= ~(HIE_C_Flag_ulSuperimposed | HIE_C_Flag_ulNotPickable);
 
-    if (HIE_g_xFixIndex == 0)
+    if (g_xFixIndex == 0)
     {
         return;
     }
 
     for (xIndex = 0; xIndex < HIE_C_MaxNumberOfSPOInTheFix; xIndex++)
     {
-        if (HIE_gd_hFixSPO[xIndex] == _hSO)
+        if (gd_hFixSPO[xIndex] == _hSO)
         {
-            HIE_g_xFixIndex--;
-            if (HIE_g_xFixIndex != 0)
+            g_xFixIndex--;
+            if (g_xFixIndex != 0)
             {
-                HIE_gd_hFixSPO[xIndex] = HIE_gd_hFixSPO[HIE_g_xFixIndex];
+                gd_hFixSPO[xIndex] = gd_hFixSPO[g_xFixIndex];
             }
-            HIE_gd_hFixSPO[HIE_g_xFixIndex] = NULL;
+            gd_hFixSPO[g_xFixIndex] = NULL;
             break;
         }
     }
@@ -137,30 +137,30 @@ void HIE_fn_SO_SwitchSuperImposedTab(long lParam)
 
     if (lParam != 0)
     {
-        if (HIE_g_xFixIndex != 0)
+        if (g_xFixIndex != 0)
         {
-            for (i = 0; i < HIE_g_xFixIndex; i++)
+            for (i = 0; i < g_xFixIndex; i++)
             {
-                HIE_gd_hFixSPOSave[HIE_g_xFixIndexSave++] = HIE_gd_hFixSPO[i];
-                HIE_gd_ucContextOfSPOSave[i] = HIE_g_ucContext;
+                gd_hFixSPOSave[g_xFixIndexSave++] = gd_hFixSPO[i];
+                gd_ucContextOfSPOSave[i] = g_ucContext;
             }
-            HIE_g_xFixIndex = 0;
+            g_xFixIndex = 0;
         }
-        HIE_g_ucContext++;
+        g_ucContext++;
         return;
     }
 
-    HIE_g_ucContext--;
-    if (HIE_g_xFixIndexSave != 0)
+    g_ucContext--;
+    if (g_xFixIndexSave != 0)
     {
-        HIE_g_xFixIndex = 0;
-        for (; (HIE_g_xFixIndexSave > 0) &&
-               (HIE_gd_ucContextOfSPOSave[HIE_g_xFixIndexSave - 1] == HIE_g_ucContext);
-             HIE_g_xFixIndexSave--)
+        g_xFixIndex = 0;
+        for (; (g_xFixIndexSave > 0) &&
+               (gd_ucContextOfSPOSave[g_xFixIndexSave - 1] == g_ucContext);
+             g_xFixIndexSave--)
         {
-            if (fn_ucStdGameCheckValidity((struct HIE_tdstSuperObject_ *)HIE_gd_hFixSPOSave[HIE_g_xFixIndexSave - 1]) != 0)
+            if (fn_ucStdGameCheckValidity((struct HIE_tdstSuperObject_ *)gd_hFixSPOSave[g_xFixIndexSave - 1]) != 0)
             {
-                HIE_gd_hFixSPO[HIE_g_xFixIndex++] = HIE_gd_hFixSPOSave[HIE_g_xFixIndexSave - 1];
+                gd_hFixSPO[g_xFixIndex++] = gd_hFixSPOSave[g_xFixIndexSave - 1];
             }
         }
     }

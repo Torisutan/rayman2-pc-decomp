@@ -18,9 +18,9 @@ EXTERN int g_lActiveLightCount;
 /* 0x005115C9 */
 EXTERN ACP_tdxBool bViewingInMirror;
 EXTERN long HIE_g_lNbMatrixInCameraStack;
-EXTERN unsigned char HIE_g_ucContext;
-EXTERN short HIE_g_xFixIndex;
-EXTERN short HIE_g_xFixIndexSave;
+EXTERN unsigned char g_ucContext;
+EXTERN ACP_tdxIndex g_xFixIndex;
+EXTERN ACP_tdxIndex g_xFixIndexSave;
 
 #endif
 
@@ -32,6 +32,6 @@ EXTERN short HIE_g_xFixIndexSave;
 #endif
 
 EXTERN void * HIE_g_hCurrentMatrix;
-EXTERN struct GEO_tdstGeometricObject_ * HiePick_GeoHandle;
+EXTERN struct GEO_tdstGeometricObject_ * GeoHandle;
 /* 0x00514D60 */
-extern MTH_tdxReal HiePick_VoidReal;
+extern MTH_tdxReal VoidReal;

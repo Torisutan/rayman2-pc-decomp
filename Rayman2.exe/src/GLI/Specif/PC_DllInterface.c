@@ -245,7 +245,7 @@ void GLI_fnv_SetDeviceName(char *name)
     strcpy((char *)GLI_PC_g_szEnumModesDevice, name);
 }
 
-static unsigned long GLI_PC_g_ulModeRequestedFlag;   /* 0x00504804 */
+unsigned long GLI_PC_g_ulModeRequestedFlag;   /* 0x00504804 */
 
 void GLI_fnv_SetModeByString(char *szMode)
 {

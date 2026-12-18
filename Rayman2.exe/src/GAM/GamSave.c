@@ -17,7 +17,10 @@
 #include "IPT/IPT_Save.h"
 #include "FIL/File.h"
 
-unsigned long GAM_PC_g_ulSaveSlotCount2;   /* 0x4A7068 */
+/* 0x4A7068 */
+long              GAM_PC_g_lNbSaveSlots = 0;
+unsigned long     GAM_PC_g_ulSaveSlotCount2 = 0;
+GAM_tdstSaveSlot *GAM_PC_g_p_stSaveSlotHead = NULL;
 
 /* 0x0049F8C0 */
 char *GAM_PC_g_a_szSlotDirName[4] = { "HiddenSlot", "Slot1", "Slot2", "Slot3" };

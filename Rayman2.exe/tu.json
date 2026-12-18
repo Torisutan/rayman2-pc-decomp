@@ -23,6 +23,11 @@
    "toolchain": "vc5sp3"
   },
   {
+   "src": "src/ERM/Specif/cpaer.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
    "src": "src/GAM/Initeng.c",
    "flags": [],
    "toolchain": "vc5sp3"
@@ -1164,17 +1169,7 @@
    "toolchain": "vc5sp3"
   },
   {
-   "src": "src/AGO/AGO_globals.c",
-   "flags": [],
-   "toolchain": "vc5sp3"
-  },
-  {
    "src": "src/AI/AI_globals.c",
-   "flags": [],
-   "toolchain": "vc5sp3"
-  },
-  {
-   "src": "src/ALW/ALW_globals.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },
@@ -1230,11 +1225,6 @@
   },
   {
    "src": "src/HIE/HIE_globals.c",
-   "flags": [],
-   "toolchain": "vc5sp3"
-  },
-  {
-   "src": "src/INO/INO_globals.c",
    "flags": [],
    "toolchain": "vc5sp3"
   },

@@ -21,7 +21,11 @@ unsigned char g_ucAIModuleId = 0xFF;
 
 #include "AI/DsgMem.h"
 
-tdstNodeInterpret *g_p_stTreeMacro;
+/* 0x4B9C18 */
+unsigned char ucIsInSchedule = FALSE;
+
+unsigned char g_ucIsInMacro = 0;
+tdstNodeInterpret *g_p_stTreeMacro = NULL;
 
 /* 0x00480220 */
 tdstNodeInterpret *__cdecl fn_p_stEvalMacro(
@@ -475,13 +479,14 @@ tdstNodeInterpret *__cdecl fn_p_stEvalOperator(
 }
 
 /* 0x004808E0 */
+tducActionReturn ucProcedureActionReturn=C_ACTION_ENGINE_CONTINUE;
 void fn_vSetProcedureActionReturn(tducActionReturn ucActionReturn)
 {
-    AI_g_ucProcedureActionReturn = ucActionReturn;
+    ucProcedureActionReturn = ucActionReturn;
 }
 tducActionReturn fn_ucGetProcedureActionReturn(void)
 {
-    return AI_g_ucProcedureActionReturn;
+    return ucProcedureActionReturn;
 }
 
 /* 0x00480900 */

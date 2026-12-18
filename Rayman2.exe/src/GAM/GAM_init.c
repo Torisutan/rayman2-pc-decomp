@@ -50,9 +50,6 @@
 void *GAM_PC_g_pvGliLoadResume;   /* 0x00511414 */
 void *GAM_PC_g_pvGliLoadExit;     /* 0x00511334 */
 
-long GAM_PC_g_lSoundOnHD;    /* 0x004A6ADC */
-long GAM_PC_g_lComplete;     /* 0x004A6AE0 */
-
 #include "GAM/GamOpt.h"
 #include "GLD/GLD_Pu1.h"
 #include "GLI/CdFileLoader.h"

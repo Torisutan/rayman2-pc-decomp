@@ -8,14 +8,11 @@
 #define EXTERN
 #endif
 
-EXTERN unsigned char AI_g_ucProcedureActionReturn;
-
-EXTERN char gcGlobAleat;   /* 0x004A7070 */
+extern char gcGlobAleat;   /* 0x004A7070 */
 
 /* 0x004A544C */
 extern char AI_CAM_gs_cCanTestStatic;
 
-EXTERN char gcSimulateNotU64;   /* 0x004B9C34 */
 EXTERN char AI_CAM_c_RefAxisIsAlreadyComputed;
 EXTERN char AI_CAM_c_NoDynChangeTheta;
 EXTERN long AI_MAGIC_iPoints;
@@ -23,30 +20,10 @@ EXTERN long AI_MAGIC_iPointsMax;
 EXTERN float AI_AIR_xPoints;
 EXTERN float AI_AIR_xPointsMax;
 EXTERN unsigned long AI_g_xMask;
-EXTERN unsigned long AI_g_ulCollideTimeCounter;
-EXTERN unsigned long AI_PC_g_ulReinitAIAtLevelChange;   /* 0x004B9C10 */
+extern unsigned long AI_PC_g_ulReinitAIAtLevelChange;
 EXTERN unsigned char bSomethingDone;
-EXTERN unsigned char ucIsInSchedule;
-EXTERN unsigned char g_ucIsInMacro;
 
-EXTERN unsigned char AI_PAD_bResetInertia;   /* 0x004B9B9C */
-extern float AI_PAD_xPadVectorX;
-extern float AI_PAD_xPadVectorY;
-extern float AI_PAD_xPadVectorZ;
-extern short AI_PAD_wAxisValueX;
-extern short AI_PAD_wAxisValueY;
-extern float AI_PAD_xAnalogForceG;
-extern float AI_PAD_xTrueAnalogForceG;
-extern float AI_PAD_xRotationAngleG;
-extern long AI_PAD_lDirectionSector;
-/* 0x4B9B88 */
-EXTERN struct IPT_tdstEntryElement_ *AI_PAD_hKeyLeft;
-EXTERN struct IPT_tdstEntryElement_ *AI_PAD_hKeyRight;
-EXTERN struct IPT_tdstEntryElement_ *AI_PAD_hKeyDown;
-EXTERN struct IPT_tdstEntryElement_ *AI_PAD_hKeyUp;
-EXTERN struct IPT_tdstEntryElement_ *AI_PAD_hKeySlow;
-EXTERN float AI_PAD_xPrevY;
-EXTERN float AI_PAD_xPrevX;
+/* 0x4B9B68 */
 EXTERN long AI_PAD_lCurXValue;
 EXTERN long AI_PAD_lCurYValue;
 
@@ -59,16 +36,7 @@ EXTERN long AI_PAD_lCurYValue;
 #define EXTERN
 #endif
 
-EXTERN unsigned char AI_g_ucDynamicAlloc;
-
-#undef EXTERN
-#if !defined(D_AI_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
-
-EXTERN long AI_g_iNumLoop;
+extern int iNumLoop;
 
 #define AI_g_p_stMainActor             (g_stEngineStructure.g_hNextMainActor)
 

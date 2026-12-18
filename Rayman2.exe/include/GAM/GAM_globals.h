@@ -27,7 +27,6 @@ EXTERN float TFMT_g_xFallbackScale;
 
 EXTERN long GAM_g_lSoundVolumeLineSound;
 EXTERN long GAM_g_lSoundVolumeLineMusic;
-EXTERN void * CAM_g_hOldTargetedPerso;
 
 #include "GAM/Header.h"
 
@@ -39,16 +38,13 @@ EXTERN long GAM_g_lSoundObjectTypeMusic;
 EXTERN long GAM_g_lSoundObjectTypeAnim;
 
 #include "GAM/Header.h"
-EXTERN unsigned char GAM_g_bInGameMenu;
+extern ACP_tdxBool g_bInGameMenu;
 
 #include "GAM/Header.h"
 EXTERN char GAM_g_aszCmdLine[260];
 #define GAM_g_szCmdLine (GAM_g_aszCmdLine)
 
 #include "acp_opfi.h"
-#if defined(D_GameGlobals)
-char g_cCDROM;
-#endif
 
 #include "GAM/Header.h"
 
@@ -60,7 +56,7 @@ EXTERN unsigned char SNA_PC_g_ucMemDescSnapshot;
 EXTERN unsigned long SNA_PC_g_eFileCurrentlyOpened;
 
 #include "GAM/Header.h"
-EXTERN HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot;
+extern HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot;
 
 #include "GAM/Header.h"
 

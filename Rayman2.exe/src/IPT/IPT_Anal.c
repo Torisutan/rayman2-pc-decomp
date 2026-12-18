@@ -3,10 +3,8 @@
 #include "GAM/GAM_types.h"
 #include "ERM/CpaError.h"
 
-IPT_tdstEntryElement   *IPT_g_hEngineMonitoredEntry;  /* 0x005002C0 */
 IPT_tdstEntryElement   *IPT_g_h_ActualEntryInput;     /* 0x00509E34 */
 IPT_tdstKeyWordElement *IPT_g_hNextParameter;         /* 0x00509E38 */
-int                     IPT_PC_g_bMouseEnabled;       /* 0x004B9C68 */
 
 #include "INO/INO.h"
 

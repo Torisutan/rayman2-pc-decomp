@@ -30,6 +30,9 @@
 #include "GAM/PlayAnim/PlayAnim.h"
 #include "GAM/Actions/StdGame.h"
 
+/* 0x0040DF10 */
+unsigned long GAM_g_ulSkipStackAlloc = 0;
+
 #include "RND/RND_Main.h"
 
 #define PLA_M_SuperObjectIsolate(hSO)                                               \

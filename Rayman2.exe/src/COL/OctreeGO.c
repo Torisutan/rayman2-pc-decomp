@@ -3,8 +3,9 @@
 #include "COL/Inters.h"
 #include "MTH/MTH3D.h"
 
-static ACP_tdxIndex COL_g_xDepth;          /* 0x004FAAB8 */
-static ACP_tdxIndex COL_g_xSelectedDepth;  /* 0x004FAABA */
+/* 0x4FAAB8 */
+ACP_tdxIndex COL_g_xDepth;
+ACP_tdxIndex COL_g_xSelectedDepth;
 
 void __cdecl
 COL_fn_vExploreRecursiveOctreeWithBox(COL_tdpstOctreeNode  p_stNodeToBeExplored,

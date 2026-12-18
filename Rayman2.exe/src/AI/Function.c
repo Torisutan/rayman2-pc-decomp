@@ -29,20 +29,20 @@
 extern unsigned long g_xMask;   /* 0x004B9C44 */
 #define AI_g_xMask  g_xMask
 
-MTH3D_tdstVector     AI_g_stCollideParameterPoint;   /* 0x004E93D0 */
-MTH3D_tdstVector     AI_g_stCollideParameterVector;  /* 0x004E93B0 */
-MTH3D_tdstVector     AI_g_stCollideResultPoint;      /* 0x004E9400 */
-MTH3D_tdstVector     AI_g_stCollideResultVector;     /* 0x004E93A0 */
-HIE_tdstSuperObject *AI_g_hSuperObjectHit;           /* 0x004E93F8 */
-unsigned long AI_g_ulMode=0xFFFFFFFF;                 /* 0x004A40E4 */
+MTH3D_tdstVector     g_stCollideParameterPoint;   /* 0x004E93D0 */
+MTH3D_tdstVector     g_stCollideParameterVector;  /* 0x004E93B0 */
+MTH3D_tdstVector     g_stCollideResultPoint;      /* 0x004E9400 */
+MTH3D_tdstVector     g_stCollideResultVector;     /* 0x004E93A0 */
+HIE_tdxHandleToSuperObject g_hSuperObjectHit;     /* 0x004E93F8 */
+unsigned long g_ulMode=0xFFFFFFFF;                 /* 0x004A40E4 */
 
-unsigned long AI_g_ulOverRideRayTraceSpoMask = HIE_C_Flag_ulNotHitByRayTrace;   /* 0x004A40E8 */
+unsigned long g_ulOverRideRayTraceSpoMask = HIE_C_Flag_ulNotHitByRayTrace;   /* 0x004A40E8 */
 
 char                 AI_PC_szSlotScoreBuf[16];        /* 0x004E93C0 */
 char                 AI_PC_szSlotDateBuf[16];         /* 0x004E93E0 */
 char                 AI_PC_szSlotNameBuf[8];          /* 0x004E93F0 */
 /* 0x004B9A94 */
-unsigned long        AI_g_ulSpoMask;
+unsigned long        g_ulSpoMask;
 
 #include "GAM/TextFrmt.h"
 
@@ -103,6 +103,9 @@ struct WP_tdstWayPoint_;
 #include "AI/StrIntel.h"
 #include "AI/AITools.h"
 
+/* 0x4B9C0C */
+unsigned long g_ulCollideTimeCounter=0;
+
 #include "RND/RND_Main.h"
 
 #include "AI/AI_types.h"
@@ -120,11 +123,11 @@ AI_fn_v_RayTestPersoAndStoreActorHit(HIE_tdstSuperObject *hCurrentPerso)
     HIE_tdstSuperObject *hSuperObjectHit = NULL;
 
     if (HIE_bIntersectSegmentWithFirstSuperObject(
-            &AI_g_stCollideParameterPoint,
-            &AI_g_stCollideParameterVector,
+            &g_stCollideParameterPoint,
+            &g_stCollideParameterVector,
             hCurrentPerso,
-            &AI_g_stCollideResultPoint,
-            &AI_g_stCollideResultVector,
+            &g_stCollideResultPoint,
+            &g_stCollideResultVector,
             &hSuperObjectHit))
     {
 
@@ -134,7 +137,7 @@ AI_fn_v_RayTestPersoAndStoreActorHit(HIE_tdstSuperObject *hCurrentPerso)
             hSuperObjectHit = hSuperObjectHit->hFatherDyn;
         }
         if (hSuperObjectHit != NULL)
-            AI_g_hSuperObjectHit = hSuperObjectHit;
+            g_hSuperObjectHit = hSuperObjectHit;
     }
 }
 
@@ -258,8 +261,6 @@ static __inline HIE_tdstSuperObject *fn_hGetSuperObjectInChannel(CHN_tdxHandleTo
 
 #include "GLI/Init_Gli_helpers.h"
 #include "GAM/Specif/PC_SaveSlot.h"
-
-char AI_PC_szResolutionNameBuf[60];
 
 /* 0x004194B0 */
 long WPG_fn_lNumberOfWaypointOfGraph (WP_tdHandleOfGraph hGraph) {
@@ -468,31 +469,31 @@ void __cdecl fn_vComputeCollideResult(HIE_tdstSuperObject *hSender)
     long                 i, j;
     ACP_tdxBool          bDynamCollide = 0;
 
-    AI_g_stCollideResultPoint.xX  = 0;
-    AI_g_stCollideResultPoint.xY  = 0;
-    AI_g_stCollideResultPoint.xZ  = 0;
-    AI_g_stCollideResultVector.xX = 0;
-    AI_g_stCollideResultVector.xY = 0;
-    AI_g_stCollideResultVector.xZ = 0;
-    AI_g_hSuperObjectHit = NULL;
+    g_stCollideResultPoint.xX  = 0;
+    g_stCollideResultPoint.xY  = 0;
+    g_stCollideResultPoint.xZ  = 0;
+    g_stCollideResultVector.xX = 0;
+    g_stCollideResultVector.xY = 0;
+    g_stCollideResultVector.xZ = 0;
+    g_hSuperObjectHit = NULL;
     hSaveSO = NULL;
     hSuperObjectHit = NULL;
 
-    hSector1 = SECT_fn_hResearchInWhatSectorIAm(SECT_hFatherSector, &AI_g_stCollideParameterPoint);
+    hSector1 = SECT_fn_hResearchInWhatSectorIAm(SECT_hFatherSector, &g_stCollideParameterPoint);
 
-    if (AI_g_ulMode != 1)
+    if (g_ulMode != 1)
     {
 
-        AI_g_ulSpoMask = AI_g_ulOverRideRayTraceSpoMask;
+        g_ulSpoMask = g_ulOverRideRayTraceSpoMask;
         if (hSector1 == NULL)
         {
 
-            HIE_bIntersectSegmentWithFirstSuperObject(&AI_g_stCollideParameterPoint, &AI_g_stCollideParameterVector, SECT_hFatherSector, &AI_g_stCollideResultPoint, &AI_g_stCollideResultVector, &AI_g_hSuperObjectHit);
+            HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, SECT_hFatherSector, &g_stCollideResultPoint, &g_stCollideResultVector, &g_hSuperObjectHit);
         }
         else
         {
 
-            HIE_bIntersectSegmentWithFirstSuperObject(&AI_g_stCollideParameterPoint, &AI_g_stCollideParameterVector, hSector1, &AI_g_stCollideResultPoint, &AI_g_stCollideResultVector, &AI_g_hSuperObjectHit);
+            HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hSector1, &g_stCollideResultPoint, &g_stCollideResultVector, &g_hSuperObjectHit);
 
             SECT_M_ForEachGraphicNodeInGraphicInteractionList(hSector1, hList, i)
             {
@@ -503,18 +504,18 @@ void __cdecl fn_vComputeCollideResult(HIE_tdstSuperObject *hSender)
 
                 if (!SECT_fn_bIsThisSectorVirtual(hSector))
                 {
-                    HIE_bIntersectSegmentWithFirstSuperObject(&AI_g_stCollideParameterPoint, &AI_g_stCollideParameterVector, hSector, &AI_g_stCollideResultPoint, &AI_g_stCollideResultVector, &AI_g_hSuperObjectHit);
+                    HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hSector, &g_stCollideResultPoint, &g_stCollideResultVector, &g_hSuperObjectHit);
                 }
             }
         }
 
-        if (AI_g_ulMode == 0)
+        if (g_ulMode == 0)
         {
             return;
         }
     }
 
-    AI_g_ulSpoMask = 0;
+    g_ulSpoMask = 0;
 
     SECT_M_ForEachCharListInSector(hSector1,hCharacterList,i)
     {
@@ -525,7 +526,7 @@ void __cdecl fn_vComputeCollideResult(HIE_tdstSuperObject *hSender)
             if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & GAM_C_CustBitRayHit) != 0 &&
                 (fn_bf1StandardGameGetIsActive(M_GetMSHandle(hCurrentPerso,StandardGame))))
             {
-                if (HIE_bIntersectSegmentWithFirstSuperObject(&AI_g_stCollideParameterPoint, &AI_g_stCollideParameterVector, hCurrentPerso, &AI_g_stCollideResultPoint, &AI_g_stCollideResultVector, &hSuperObjectHit))
+                if (HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hCurrentPerso, &g_stCollideResultPoint, &g_stCollideResultVector, &hSuperObjectHit))
                 {
                     bDynamCollide = 1;
 
@@ -536,7 +537,7 @@ void __cdecl fn_vComputeCollideResult(HIE_tdstSuperObject *hSender)
                     }
 
                     if (hSuperObjectHit != NULL)
-                        AI_g_hSuperObjectHit = hSuperObjectHit;
+                        g_hSuperObjectHit = hSuperObjectHit;
                 }
             }
         }
@@ -552,7 +553,7 @@ void __cdecl fn_vComputeCollideResult(HIE_tdstSuperObject *hSender)
 
         SECT_fn_vGetMinPointInBorder(hSectorObject, &stMin);
         SECT_fn_vGetMaxPointInBorder(hSectorObject, &stMax);
-        if (INT_fn_bDetectIntersectSegmentWithBox(&AI_g_stCollideParameterPoint, &AI_g_stCollideParameterVector, &stMin, &stMax, NULL))
+        if (INT_fn_bDetectIntersectSegmentWithBox(&g_stCollideParameterPoint, &g_stCollideParameterVector, &stMin, &stMax, NULL))
         {
 
             SECT_M_ForEachCharListInSector(hSector,hCharacterList,j)
@@ -563,7 +564,7 @@ void __cdecl fn_vComputeCollideResult(HIE_tdstSuperObject *hSender)
                     if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & GAM_C_CustBitRayHit) != 0 &&
                         (fn_bf1StandardGameGetIsActive(M_GetMSHandle(hCurrentPerso,StandardGame))))
                     {
-                        if (HIE_bIntersectSegmentWithFirstSuperObject(&AI_g_stCollideParameterPoint, &AI_g_stCollideParameterVector, hCurrentPerso, &AI_g_stCollideResultPoint, &AI_g_stCollideResultVector, &hSuperObjectHit))
+                        if (HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hCurrentPerso, &g_stCollideResultPoint, &g_stCollideResultVector, &hSuperObjectHit))
                         {
 
                             while (hSuperObjectHit != NULL && hSuperObjectHit->ulTypeOfLinkedObject != AI_C_HIE_C_ulActor)
@@ -573,7 +574,7 @@ void __cdecl fn_vComputeCollideResult(HIE_tdstSuperObject *hSender)
                             }
 
                             if (hSuperObjectHit != NULL)
-                                AI_g_hSuperObjectHit = hSuperObjectHit;
+                                g_hSuperObjectHit = hSuperObjectHit;
                         }
                     }
                 }
@@ -3918,17 +3919,17 @@ tdstNodeInterpret *__cdecl fn_p_stGetCollision(
 
 	M_EvalNextParameter(p_stValue);
 	p_stPoint=&M_GetSetParam_stVectorValue(p_stValue);
-	if (!MTH3D_M_bEqualVector (&AI_g_stCollideParameterPoint,p_stPoint))
+	if (!MTH3D_M_bEqualVector (&g_stCollideParameterPoint,p_stPoint))
 	{
-		MTH3D_M_vCopyVector (&AI_g_stCollideParameterPoint,p_stPoint);
+		MTH3D_M_vCopyVector (&g_stCollideParameterPoint,p_stPoint);
 		bCompute = TRUE;
 	}
 
 	M_EvalNextParameter(p_stValue);
 	p_stVector=&M_GetSetParam_stVectorValue(p_stValue);
-	if (!MTH3D_M_bEqualVector (&AI_g_stCollideParameterVector,p_stVector))
+	if (!MTH3D_M_bEqualVector (&g_stCollideParameterVector,p_stVector))
 	{
-		MTH3D_M_vCopyVector (&AI_g_stCollideParameterVector,p_stVector);
+		MTH3D_M_vCopyVector (&g_stCollideParameterVector,p_stVector);
 		bCompute = TRUE;
 	}
 
@@ -3936,38 +3937,38 @@ tdstNodeInterpret *__cdecl fn_p_stGetCollision(
 	ulMode=M_GetSetParam_ulValue (p_stValue);
 
 	if (bCompute ||
-		AI_g_ulCollideTimeCounter != AI_GCM_ulCurrentTimerCount ||
-		AI_g_ulMode != ulMode
+		g_ulCollideTimeCounter != AI_GCM_ulCurrentTimerCount ||
+		g_ulMode != ulMode
 	)
 	{
-		MTH3D_M_vCopyVector (&stVectorSave,&AI_g_stCollideParameterVector);
-		AI_g_ulCollideTimeCounter = AI_GCM_ulCurrentTimerCount;
-		AI_g_hSuperObjectHit = NULL;
-		AI_g_ulMode = ulMode;
+		MTH3D_M_vCopyVector (&stVectorSave,&g_stCollideParameterVector);
+		g_ulCollideTimeCounter = AI_GCM_ulCurrentTimerCount;
+		g_hSuperObjectHit = NULL;
+		g_ulMode = ulMode;
 		AI_g_xMask = 0;
 		fn_vComputeCollideResult (p_SuperObjPerso);
-		MTH3D_M_vCopyVector (&AI_g_stCollideParameterVector,&stVectorSave);
+		MTH3D_M_vCopyVector (&g_stCollideParameterVector,&stVectorSave);
 	}
 
 	switch (eFuncId)
 	{
 		case eFunc_GetCollisionPoint:
-		M_Full_GetSetParam_p_stVertex(p_stValue,&AI_g_stCollideResultPoint);
+		M_Full_GetSetParam_p_stVertex(p_stValue,&g_stCollideResultPoint);
 		break;
 
 		case eFunc_GetCollisionVector:
-		M_Full_GetSetParam_p_stVertex(p_stValue,&AI_g_stCollideResultVector);
+		M_Full_GetSetParam_p_stVertex(p_stValue,&g_stCollideResultVector);
 		break;
 
 		case eFunc_GetCollisionPerso:
-		M_Full_GetSetParam_Perso(p_stValue,AI_g_hSuperObjectHit);
+		M_Full_GetSetParam_Perso(p_stValue,g_hSuperObjectHit);
 		break;
 
 		default:
 break;
 	}
 
-	AI_g_ulOverRideRayTraceSpoMask = HIE_C_Flag_ulNotHitByRayTrace;
+	g_ulOverRideRayTraceSpoMask = HIE_C_Flag_ulNotHitByRayTrace;
 
 	return(p_stTree);
 }
@@ -3985,17 +3986,17 @@ tdstNodeInterpret *__cdecl fn_p_stGetCollisionWithCollideMaterial(
 
 	M_EvalNextParameter(p_stValue);
 	p_stPoint=&M_GetSetParam_stVectorValue(p_stValue);
-	if (!MTH3D_M_bEqualVector (&AI_g_stCollideParameterPoint,p_stPoint))
+	if (!MTH3D_M_bEqualVector (&g_stCollideParameterPoint,p_stPoint))
 	{
-		MTH3D_M_vCopyVector (&AI_g_stCollideParameterPoint,p_stPoint);
+		MTH3D_M_vCopyVector (&g_stCollideParameterPoint,p_stPoint);
 		bCompute = TRUE;
 	}
 
 	M_EvalNextParameter(p_stValue);
 	p_stVector=&M_GetSetParam_stVectorValue(p_stValue);
-	if (!MTH3D_M_bEqualVector (&AI_g_stCollideParameterVector,p_stVector))
+	if (!MTH3D_M_bEqualVector (&g_stCollideParameterVector,p_stVector))
 	{
-		MTH3D_M_vCopyVector (&AI_g_stCollideParameterVector,p_stVector);
+		MTH3D_M_vCopyVector (&g_stCollideParameterVector,p_stVector);
 		bCompute = TRUE;
 	}
 
@@ -4006,23 +4007,23 @@ tdstNodeInterpret *__cdecl fn_p_stGetCollisionWithCollideMaterial(
 	 xTestedMask = (unsigned long) M_GetSetParam_xMaskValue(p_stValue);
 
 	if (bCompute ||
-		AI_g_ulCollideTimeCounter != AI_GCM_ulCurrentTimerCount ||
-		AI_g_ulMode != ulMode
+		g_ulCollideTimeCounter != AI_GCM_ulCurrentTimerCount ||
+		g_ulMode != ulMode
 	)
 	{
-		MTH3D_M_vCopyVector (&stVectorSave,&AI_g_stCollideParameterVector);
+		MTH3D_M_vCopyVector (&stVectorSave,&g_stCollideParameterVector);
 		AI_g_xMask = xTestedMask;
-		AI_g_ulCollideTimeCounter = AI_GCM_ulCurrentTimerCount;
-		AI_g_hSuperObjectHit = NULL;
-		AI_g_ulMode = ulMode;
+		g_ulCollideTimeCounter = AI_GCM_ulCurrentTimerCount;
+		g_hSuperObjectHit = NULL;
+		g_ulMode = ulMode;
 		fn_vComputeCollideResult (p_SuperObjPerso);
-		MTH3D_M_vCopyVector (&AI_g_stCollideParameterVector,&stVectorSave);
+		MTH3D_M_vCopyVector (&g_stCollideParameterVector,&stVectorSave);
 		AI_g_xMask = 0;
 	}
 
-	AI_g_ulOverRideRayTraceSpoMask = HIE_C_Flag_ulNotHitByRayTrace;
+	g_ulOverRideRayTraceSpoMask = HIE_C_Flag_ulNotHitByRayTrace;
 
-	M_Full_GetSetParam_p_stVertex(p_stValue,&AI_g_stCollideResultPoint);
+	M_Full_GetSetParam_p_stVertex(p_stValue,&g_stCollideResultPoint);
 	return(p_stTree);
 }
 
@@ -4829,13 +4830,14 @@ tdstNodeInterpret *__cdecl AI_PC_fn_p_stIsResolutionAvailable(
 tdstNodeInterpret *__cdecl fn_p_stGetNameResolution(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    long lValue;
+	long	lValue;
+	static char	szName[60];
 
     M_EvalNextParameter(p_stValue);
     lValue = M_GetSetParam_lValue(p_stValue);
 
-    GLI_fn_lGetDisplayModeDescription(lValue, AI_PC_szResolutionNameBuf);
-    M_Full_GetSetParam_String(p_stValue, AI_PC_szResolutionNameBuf);
+    GLI_fn_lGetDisplayModeDescription(lValue, szName);
+    M_Full_GetSetParam_String(p_stValue, szName);
 
     return(p_stTree);
 }
@@ -6435,7 +6437,9 @@ tdstNodeInterpret * __cdecl fn_p_stIsAValidSlotName(HIE_tdstSuperObject *p_Super
     return(p_stTree);
 }
 
-/* 0x0047D830 */
+/* 0x4B9C10 */
+unsigned long AI_PC_g_ulReinitAIAtLevelChange = 0;
+
 tdstNodeInterpret *__cdecl fn_p_stSaveGameFunction(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {

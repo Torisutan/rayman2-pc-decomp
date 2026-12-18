@@ -2,8 +2,6 @@
 #include "POS/POS_types.h"
 #include "GLI/light.h"
 
-char GLI_cGlobalFogIsOn;   /* 0x004A7248 */
-
 GEO_tdstColor GLI_stFogColor;   /* 0x00504000 */
 MTH_tdxReal GLI_xFogNear;   /* 0x00503D74 */
 MTH_tdxReal GLI_xFogFar;   /* 0x00503D70 */

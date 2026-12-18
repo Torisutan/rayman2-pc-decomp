@@ -10,7 +10,7 @@
 #include "GLI/VisuSet.h"
 
 /* 0x4B9A94 */
-MTH_tdxReal HiePick_VoidReal;
+MTH_tdxReal VoidReal;
 
 #include "HIE/HieSpObj.h"
 
@@ -30,7 +30,7 @@ MTH_tdxReal HiePick_VoidReal;
 #include "GAM/Actions/SectInfo.h"
 
 #define M_hGetRepositionZoneFromPo(Po) \
-    (GLI_vGetVisualSetLOD(PO_fn_hGetVisualSet(Po), 0, &HiePick_VoidReal, &HiePick_GeoHandle), HiePick_GeoHandle)
+    (GLI_vGetVisualSetLOD(PO_fn_hGetVisualSet(Po), 0, &VoidReal, &GeoHandle), GeoHandle)
 
 /* 0x0045D390 */
 static __inline void HiePick_vCopyTranslationVector(MTH3D_tdstVector *_p_stTrs, MTH3D_tdstVector *_p_stMatrixTrs)
@@ -147,7 +147,7 @@ static short fn_xIntersectSegmentWithRepositioningSuperObject(
 
     if (lType != HIE_C_ulActor)
     {
-        if (ulSpoFlags & AI_g_ulSpoMask)
+        if (ulSpoFlags & g_ulSpoMask)
             return *p_xNbPickInfo;
     }
     else

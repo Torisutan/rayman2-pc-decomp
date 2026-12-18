@@ -14,6 +14,9 @@
 #include "MEC/MecBase.h"
 #include "GAM/STRUCTUR/Engmode.h"
 
+/* 0x4B9C14 */
+HIE_tdstSuperObject *g_hOldTargetedPerso = NULL;
+
 /* 0x0047DA40 */
 tdstNodeInterpret *__cdecl CAM_fn_p_stUpdatePosition(
     HIE_tdstSuperObject *_hSuperObjPerso, tdstNodeInterpret *p_stTree)
@@ -29,7 +32,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stUpdatePosition(
     CAM_fn_vSetCineinfoWorkFromCurrent(hCineinfo);
     CAM_fn_vInitCameraStructure(_hSuperObjPerso,&stStruct);
 
-    if ((CAM_g_hOldTargetedPerso) && (CAM_g_hOldTargetedPerso != hCineinfo->hWork->hSuperObjectTargeted))
+    if ((g_hOldTargetedPerso) && (g_hOldTargetedPerso != hCineinfo->hWork->hSuperObjectTargeted))
             CAM_fn_vUpdateTargetPosition(hCineinfo);
 
     MEC_fn_vUpdateSpeed (stStruct.hCineinfoWork->hSuperObjectTargeted);
@@ -55,7 +58,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stUpdatePosition(
 
     CAM_fn_vSendParametersToParsing(&stStruct);
 
-    CAM_g_hOldTargetedPerso = hCineinfo->hWork->hSuperObjectTargeted;
+    g_hOldTargetedPerso = hCineinfo->hWork->hSuperObjectTargeted;
 
     hCineinfo->ucVolIAFlags = 0;
 
@@ -519,7 +522,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stChangeTgtPerso(
         hCineInfo->hWork->hSuperObjectTargeted = hNewSuperObjectTargeted;
     }
 
-    if ((CAM_g_hOldTargetedPerso) && (CAM_g_hOldTargetedPerso != hNewSuperObjectTargeted))
+    if ((g_hOldTargetedPerso) && (g_hOldTargetedPerso != hNewSuperObjectTargeted))
         CAM_fn_vUpdateTargetPosition(hCineInfo);
 
     return p_stTree;

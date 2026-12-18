@@ -122,6 +122,8 @@ tdstNodeInterpret *__cdecl fn_p_stSkipThenElseParameter(tdstNodeInterpret *p_stT
 }
 
 char gcSimulateRelease = 1;   /* 0x004A66BC */
+/* 0x4B9C34 */
+char gcSimulateNotU64 = 0;
 
 /* 0x004891D0 */
 tdstNodeInterpret *__cdecl fn_p_stIfDebug(

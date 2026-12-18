@@ -11,7 +11,19 @@ extern signed char g_cJoystickXmin;
 extern signed char g_cJoystickXmax;
 extern signed char g_cJoystickYmin;
 extern signed char g_cJoystickYmax;
-extern signed char IPT_g_cJoystickXcenter;
-extern signed char IPT_g_cJoystickYcenter;
+extern signed char g_cJoystickXcenter;
+extern signed char g_cJoystickYcenter;
+
+struct stPadOutput_
+{
+	MTH3D_tdstVector stPadVector;
+	short wAxisValueX;
+	short wAxisValueY;
+	MTH_tdxReal xAnalogForce;
+	MTH_tdxReal xTrueAnalogForce;
+	MTH_tdxReal xRotationAngle;
+	long lDirectionSector;
+};
+extern struct stPadOutput_ g_stPadOutput;
 
 #endif

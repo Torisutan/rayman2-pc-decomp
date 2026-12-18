@@ -40,8 +40,9 @@ typedef struct {
 typedef char FIL_RiffScratch_size_check[
     (sizeof(FIL_tdstRiffHeaderScratch) == 0x0C &&
      sizeof(FIL_tdstRiffChunkScratch)  == 0x08) ? 1 : -1];
-static FIL_tdstRiffHeaderScratch FIL_g_stRiffHeaderScratch;
-static FIL_tdstRiffChunkScratch  FIL_g_stRiffChunkScratch;
+/* 0x4FB640 */
+FIL_tdstRiffHeaderScratch FIL_g_stRiffHeaderScratch;
+FIL_tdstRiffChunkScratch  FIL_g_stRiffChunkScratch;
 #define FIL_g_aucRiffHeaderScratch ((char *)&FIL_g_stRiffHeaderScratch)
 #define FIL_g_ulRiffPayloadSize    (FIL_g_stRiffHeaderScratch.ulPayloadSize)
 #define FIL_g_aucRiffTypeScratch   ((char *)FIL_g_stRiffHeaderScratch.aucType)
@@ -50,7 +51,7 @@ static FIL_tdstRiffChunkScratch  FIL_g_stRiffChunkScratch;
 
 #include "FIL/FIL_Pub.h"
 
-FIL_tdstFileInConcatFile *FIL_g_hGlobalFileInConcatFile;   /* 0x004b9c48 */
+FIL_tdxHandleToFileInConcatFile FIL_g_hHandleToFileInConcatFile = NULL;
 
 #define FIL_g_szSearchPathPrefix ("")
 
@@ -375,7 +376,7 @@ FIL_tdxHandleToConcatFile __cdecl FIL_fn_vOpenConcatFile(char *p_szFilename)
         if (hConcatFile->ucPathCheckSum != ucComputedCheckSum)
         {
             Erm_fn_ClearLastError(0);
-            Erm_fn_v_UpdateLastError(6, FIL_g_ucFILModuleId, 0, 4,
+            Erm_fn_v_UpdateLastError(6, g_ucFILModuleId, 0, 4,
                                     (long)-1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, p_szFilename);
         }
 
@@ -547,7 +548,7 @@ void __cdecl FIL_fn_vCloseFileInConcatFile(FIL_tdxHandleToFileInConcatFile *hHan
         ((*hHandleToFile)->ulFileCheckSum != 0) &&
         ((*hHandleToFile)->ulCacheCheckSum != (*hHandleToFile)->ulFileCheckSum)) {
         Erm_fn_ClearLastError(0);
-        Erm_fn_v_UpdateLastError(6, FIL_g_ucFILModuleId, 0, 5,
+        Erm_fn_v_UpdateLastError(6, g_ucFILModuleId, 0, 5,
                                 (long)-1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
     }
 
@@ -699,30 +700,30 @@ void __cdecl FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(void       *hConca
 /* 0x00493c20 */
 void __cdecl FIL_fn_vInitGlobalHandleToFileInConcatFile(void)
 {
-    if (FIL_g_hGlobalFileInConcatFile == NULL) {
-        FIL_g_hGlobalFileInConcatFile =
+    if (FIL_g_hHandleToFileInConcatFile == NULL) {
+        FIL_g_hHandleToFileInConcatFile =
             (FIL_tdstFileInConcatFile *)TMP_fnp_vMalloc(sizeof(FIL_tdstFileInConcatFile));
-        FIL_g_hGlobalFileInConcatFile->bUseConcatFile = 1;
-        FIL_g_hGlobalFileInConcatFile->ulCacheCheckSum = 0;
-        FIL_g_hGlobalFileInConcatFile->p_ucCache =
+        FIL_g_hHandleToFileInConcatFile->bUseConcatFile = 1;
+        FIL_g_hHandleToFileInConcatFile->ulCacheCheckSum = 0;
+        FIL_g_hHandleToFileInConcatFile->p_ucCache =
             (unsigned char *)TMP_fnp_vMalloc(0x40000);
-        FIL_g_hGlobalFileInConcatFile->ulCacheSize = 0x40000;
-        FIL_g_hGlobalFileInConcatFile->ulCacheSeek =
-            FIL_g_hGlobalFileInConcatFile->ulCacheSize;
+        FIL_g_hHandleToFileInConcatFile->ulCacheSize = 0x40000;
+        FIL_g_hHandleToFileInConcatFile->ulCacheSeek =
+            FIL_g_hHandleToFileInConcatFile->ulCacheSize;
     }
 }
 
 /* 0x00493c80 */
 void __cdecl FIL_fn_vFreeGlobalHandleToFileInConcatFile(void)
 {
-    if (FIL_g_hGlobalFileInConcatFile != NULL) {
+    if (FIL_g_hHandleToFileInConcatFile != NULL) {
 
-        FIL_g_hGlobalFileInConcatFile->ulCacheCheckSum =
-            FIL_g_hGlobalFileInConcatFile->ulFileCheckSum;
+        FIL_g_hHandleToFileInConcatFile->ulCacheCheckSum =
+            FIL_g_hHandleToFileInConcatFile->ulFileCheckSum;
 
-        FIL_g_hGlobalFileInConcatFile->ulCacheSize  = 0x40000;
-        FIL_g_hGlobalFileInConcatFile->ulCacheSeek  =
-            FIL_g_hGlobalFileInConcatFile->ulCacheSize;
-        FIL_fn_vCloseFileInConcatFile(&FIL_g_hGlobalFileInConcatFile);
+        FIL_g_hHandleToFileInConcatFile->ulCacheSize  = 0x40000;
+        FIL_g_hHandleToFileInConcatFile->ulCacheSeek  =
+            FIL_g_hHandleToFileInConcatFile->ulCacheSize;
+        FIL_fn_vCloseFileInConcatFile(&FIL_g_hHandleToFileInConcatFile);
     }
 }

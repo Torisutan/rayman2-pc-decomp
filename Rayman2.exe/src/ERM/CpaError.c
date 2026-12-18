@@ -7,12 +7,9 @@
 
 /* 0x004fb620 */
 ERM_tdstLastErrorInfo g_stErmTheLastErrorInfo[C_ucErmNbOfErrorChannel];
-/* 0x004a6ab4 */
-unsigned char g_ucErmNbOfModule;
-/* 0x004a6ac0 */
-HWND g_hWndHdl4Request;
-/* 0x004a6ab8 */
-ERM_fn_ExitCallback_t p_fn_ExitAppliCallBack;
+
+unsigned char g_ucErmNbOfModule = 0;
+ERM_fn_ExitCallback_t p_fn_ExitAppliCallBack = NULL;
 
 unsigned char g_ucErmModuleId = 0xFF;
 
@@ -272,32 +269,6 @@ void Erm_fn_v_UpdateLastError(unsigned short uwStartOfWarningsId,
         }
     }
     Erm_M_PrintSeparationEnd();
-}
-
-int Erm_fn_iMessageBox(char *_szText, char *_szTitle, unsigned int _uiStyle)
-{
-    HWND hWnd = g_hWndHdl4Request;
-
-    if (hWnd != C_hNoWindowTreatment)
-    {
-        tdstMsgBox stMsgBox;
-
-        stMsgBox.szText  = _szText;
-        stMsgBox.szTitle = _szTitle;
-        stMsgBox.uiStyle = _uiStyle;
-
-        SendMessage(hWnd, WM_MESSAGEBOX, C_uiWinCm_RequestMessageBox, (LPARAM)&stMsgBox);
-
-        return stMsgBox.iResult;
-    }
-
-    else
-        return MessageBox(NULL, _szText, _szTitle, _uiStyle);
-}
-
-void Erm_fn_vSetWndHdl4Request(HWND hWin)
-{
-    g_hWndHdl4Request = hWin;
 }
 
 void Erm_fn_vAnErrorWasRaised(void)

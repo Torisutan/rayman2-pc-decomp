@@ -9,6 +9,8 @@ tdstFogParams GLI_ga_stFogTable[ GLI_C_lMaxFog ];   /* 0x00503DC0 */
 tdstFogParams *GLI_gp_stCurrentFog = GLI_ga_stFogTable;   /* 0x004A0714 */
 tdstFogParams *GLI_gp_stLastFog    = GLI_ga_stFogTable + GLI_C_lMaxFog;   /* 0x004A0718 */
 
+char			GLI_cGlobalFogIsOn = 0;
+
 void __cdecl GLI_vSetFog2(MTH_tdxReal xBlendStart, MTH_tdxReal xDepthStart, MTH_tdxReal xBlendEnd,
                           MTH_tdxReal xDepthEnd, MTH_tdxReal xInfinite, GEO_tdstColor *p_stFogColor)
 {

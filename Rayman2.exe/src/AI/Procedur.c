@@ -34,6 +34,7 @@ void *MMG_PC_g_pvTamperExitC;     /* 0x00510C4C */
 #include <stdlib.h>
 #include "MMG/MMG_globals.h"
 #include "AI/AI_globals.h"
+#include "AI/Procedur.h"
 #include "AI/GSParam.h"
 #include "GAM/GAM_types.h"
 #include "GAM/Actions/StdGame.h"
@@ -459,11 +460,11 @@ static __inline void fn_v3dDataSetAnimMatrixHasChanged(MS_tdxHandleTo3dData h_3d
 
 #include "GLI/Brightness.h"
 
-static IPT_tdxHandleToEntryElement g_xJoystickAxeX;   /* 0x4B9B54 */
-static IPT_tdxHandleToEntryElement g_xJoystickAxeY;   /* 0x4B9B58 */
+IPT_tdxHandleToEntryElement g_xJoystickAxeX=0;
+IPT_tdxHandleToEntryElement g_xJoystickAxeY=0;
 
-signed char IPT_g_cJoystickXcenter;         /* 0x4B9B5C */
-signed char IPT_g_cJoystickYcenter;         /* 0x4B9B60 */
+signed char g_cJoystickXcenter = 0;
+signed char g_cJoystickYcenter = 0;
 
 #define C_Pad_DefaultXMinCalibration -50
 #define C_Pad_DefaultXMaxCalibration 50
@@ -473,6 +474,15 @@ signed char g_cJoystickXmin = C_Pad_DefaultXMinCalibration;   /* 0x4A40A4 */
 signed char g_cJoystickXmax = C_Pad_DefaultXMaxCalibration;   /* 0x4A40A8 */
 signed char g_cJoystickYmin = C_Pad_DefaultYMinCalibration;   /* 0x4A40AC */
 signed char g_cJoystickYmax = C_Pad_DefaultYMaxCalibration;   /* 0x4A40B0 */
+
+struct stPadOutput_ g_stPadOutput = { { MTH_C_ZERO, MTH_C_ZERO, MTH_C_ZERO }, 0, 0, MTH_C_ZERO, MTH_C_ZERO, MTH_C_ZERO, 0 };
+
+IPT_tdxHandleToEntryElement g_xKeyUp = 0;
+IPT_tdxHandleToEntryElement g_xKeyDown = 0;
+IPT_tdxHandleToEntryElement g_xKeyLeft = 0;
+IPT_tdxHandleToEntryElement g_xKeyRight = 0;
+IPT_tdxHandleToEntryElement g_xKeySpeedUp = 0;
+unsigned char g_bCancelKeyboardInertia = 0;
 
 #ifndef CHEAT_CODE_DELTA_TIME
 	 #define	CHEAT_CODE_DELTA_TIME	1
@@ -554,7 +564,7 @@ tdstNodeInterpret *__cdecl fn_p_stMiscNoProcedure(
     switch (eProcedureId)
     {
     case eProc_IgnoreTraceFlagForNextPicking:
-        AI_g_ulOverRideRayTraceSpoMask = 0;
+        g_ulOverRideRayTraceSpoMask = 0;
         break;
 
     case eProc_BreakAI:
@@ -572,7 +582,7 @@ tdstNodeInterpret *__cdecl fn_p_stMiscNoProcedure(
             AI_M_GetCurrentSchedule((AI_tdstIntelligence *)p_stIntel) = NULL;
         else
             AI_M_GetCurrentSchedule((AI_tdstIntelligence *)p_stIntel) = AI_M_GetTreeComportSchedule((AI_tdstComport *)p_stComport);
-        AI_g_iNumLoop = 0;
+        iNumLoop = 0;
 
         fn_vSetProcedureActionReturn(C_ACTION_ENGINE_STOP | C_ACTION_ENGINE_STOP_RULE | C_ACTION_CHANGE_COMPORT);
         break;
@@ -1986,7 +1996,7 @@ static void AI_v_InternalChangeComportProcedure(
                                         (AI_tdstComport *)p_stComport) != 0
             && bContinueExecution == 0)
         {
-            AI_g_iNumLoop = 0;
+            iNumLoop = 0;
             fn_vSetProcedureActionReturn(AI_C_ACTION_CHANGE_COMPORT);
         }
     }
@@ -4915,6 +4925,9 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
     POS_tdstCompletePosition *pPersoGlobal;
     void *hDynam;
 
+    static MTH_tdxReal xPrevKeyXValue = MTH_C_ZERO;
+    static MTH_tdxReal xPrevKeyYValue = MTH_C_ZERO;
+
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
     M_EvalNextParameter(&stParam);
     xCenterValue = M_ReturnParam_xValue(&stParam);
@@ -4945,14 +4958,14 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
             )
         );
 
-        if (AI_PAD_hKeyUp    && IPT_fn_bIsValidated(AI_PAD_hKeyUp))    { xKbdY = -100.0f;              bKeyboardUsed = 1; }
-        if (AI_PAD_hKeyDown  && IPT_fn_bIsValidated(AI_PAD_hKeyDown))  { xKbdY += 100.0f;              bKeyboardUsed = 1; }
-        if (AI_PAD_hKeyRight && IPT_fn_bIsValidated(AI_PAD_hKeyRight)) { xKbdX = 100.0f;               bKeyboardUsed = 1; }
-        if (AI_PAD_hKeyLeft  && IPT_fn_bIsValidated(AI_PAD_hKeyLeft))  { xKbdX -= 100.0f;              bKeyboardUsed = 1; }
+        if (g_xKeyUp    && IPT_fn_bIsValidated(g_xKeyUp))    { xKbdY = -100.0f;              bKeyboardUsed = 1; }
+        if (g_xKeyDown  && IPT_fn_bIsValidated(g_xKeyDown))  { xKbdY += 100.0f;              bKeyboardUsed = 1; }
+        if (g_xKeyRight && IPT_fn_bIsValidated(g_xKeyRight)) { xKbdX = 100.0f;               bKeyboardUsed = 1; }
+        if (g_xKeyLeft  && IPT_fn_bIsValidated(g_xKeyLeft))  { xKbdX -= 100.0f;              bKeyboardUsed = 1; }
 
         if (bKeyboardUsed)
         {
-            if (AI_PAD_hKeySlow && IPT_fn_bIsValidated(AI_PAD_hKeySlow))
+            if (g_xKeySpeedUp && IPT_fn_bIsValidated(g_xKeySpeedUp))
             {
                 xKbdY *= 0.5f;
                 xKbdX *= 0.5f;
@@ -4965,9 +4978,9 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
                 xKbdY *= 0.70710677f;
                 xKbdX *= 0.70710677f;
             }
-            if (AI_PAD_bResetInertia)
+            if (g_bCancelKeyboardInertia)
             {
-                AI_PAD_bResetInertia = 0;
+                g_bCancelKeyboardInertia = 0;
             }
             else
             {
@@ -4989,8 +5002,8 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
                     break;
                 }
                 /* 0x0046E70B */
-                xKbdX = MTH_M_xAdd(MTH_M_xMul(MTH_M_xSub(AI_PAD_xPrevX, xKbdX), xPow), xKbdX);
-                xKbdY = MTH_M_xAdd(MTH_M_xMul(MTH_M_xSub(AI_PAD_xPrevY, xKbdY), xPow), xKbdY);
+                xKbdX = MTH_M_xAdd(MTH_M_xMul(MTH_M_xSub(xPrevKeyXValue, xKbdX), xPow), xKbdX);
+                xKbdY = MTH_M_xAdd(MTH_M_xMul(MTH_M_xSub(xPrevKeyYValue, xKbdY), xPow), xKbdY);
             }
             iXValue = (int)xKbdX;
             iYValue = (int)xKbdY;
@@ -5007,8 +5020,8 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
             else
                 iYValue = 0;
         }
-        AI_PAD_xPrevX = xKbdX;
-        AI_PAD_xPrevY = xKbdY;
+        xPrevKeyXValue = xKbdX;
+        xPrevKeyYValue = xKbdY;
 
         if (iMovementPlane == 2)
         {
@@ -5018,8 +5031,8 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
 
         if (!bKeyboardUsed)
         {
-            int iCentreX = (int)IPT_g_cJoystickXcenter;
-            int iCentreY = (int)IPT_g_cJoystickYcenter;
+            int iCentreX = (int)g_cJoystickXcenter;
+            int iCentreY = (int)g_cJoystickYcenter;
 
             if ((short)iYValue > (short)g_cJoystickYmax)      g_cJoystickYmax = (signed char)iYValue;
             else if ((short)iYValue < (short)g_cJoystickYmin) g_cJoystickYmin = (signed char)iYValue;
@@ -5067,7 +5080,7 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
 
         xTrueAnalogForce = MTH3D_M_xNormVector(&stJoyVector);
 
-        xOldAnalogForce = IPT_g_FieldPadAnalogForce;
+        xOldAnalogForce = g_stPadOutput.xAnalogForce;
 
         if ( MTH_M_bLessEqual(xTrueAnalogForce, xCenterValue) )
         {
@@ -5356,15 +5369,15 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
 
 fin:
 
-    IPT_g_FieldPadHorizontalAxis   = (short)iXValue;
-    IPT_g_FieldPadRotationAngle    = xAngleRotation;
-    IPT_g_FieldPadVerticalAxis     = (short)iYValue;
-    IPT_g_FieldPadGlobalVector.xX  = stJoyVector.xX;
-    IPT_g_FieldPadGlobalVector.xY  = stJoyVector.xY;
-    IPT_g_FieldPadGlobalVector.xZ  = stJoyVector.xZ;
-    IPT_g_FieldPadSector           = iComputeStrafeSector;
-    IPT_g_FieldPadAnalogForce      = xAnalogForce;
-    IPT_g_FieldPadTrueAnalogForce  = xTrueAnalogForce;
+    g_stPadOutput.wAxisValueX   = (short)iXValue;
+    g_stPadOutput.xRotationAngle    = xAngleRotation;
+    g_stPadOutput.wAxisValueY     = (short)iYValue;
+    g_stPadOutput.stPadVector.xX  = stJoyVector.xX;
+    g_stPadOutput.stPadVector.xY  = stJoyVector.xY;
+    g_stPadOutput.stPadVector.xZ  = stJoyVector.xZ;
+    g_stPadOutput.lDirectionSector           = iComputeStrafeSector;
+    g_stPadOutput.xAnalogForce      = xAnalogForce;
+    g_stPadOutput.xTrueAnalogForce  = xTrueAnalogForce;
     return p_stTree;
 }
 
@@ -5378,7 +5391,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetAnalogJoystickAxes(
 	switch ( eProcedureId )
 	{
 	case eProc_CancelKeyboardInertia:
-		AI_PAD_bResetInertia = 1;
+		g_bCancelKeyboardInertia = 1;
 		break;
 
 	case eProc_GetPadCalibration:
@@ -5390,7 +5403,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetAnalogJoystickAxes(
 
 			M_vEvalNextVarId(p_stMind, ucVarId);
 
-			uwCenter = ((unsigned short)IPT_g_cJoystickYcenter << 8) + (unsigned short)IPT_g_cJoystickXcenter;
+			uwCenter = ((unsigned short)g_cJoystickYcenter << 8) + (unsigned short)g_cJoystickXcenter;
 			M_Full_GetSetParam_Integer(&stParam, uwCenter);
 			ucVarId = fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
 
@@ -5409,8 +5422,8 @@ tdstNodeInterpret *__cdecl fn_p_stSetAnalogJoystickAxes(
 			M_EvalNextParameter(&stParam);
 			/* 0x4B9B5C */
 			uwCenter = (unsigned short)M_GetSetParam_ulValue(&stParam);
-			IPT_g_cJoystickXcenter = uwCenter & 0xFF;
-			IPT_g_cJoystickYcenter = uwCenter >> 8;
+			g_cJoystickXcenter = uwCenter & 0xFF;
+			g_cJoystickYcenter = uwCenter >> 8;
 
 			M_EvalNextParameter( &stParam );
 			ulBounds = M_GetSetParam_ulValue(&stParam);
@@ -5427,14 +5440,14 @@ tdstNodeInterpret *__cdecl fn_p_stSetAnalogJoystickAxes(
 			if ( g_cJoystickYmax == 0 )
 				g_cJoystickYmax = C_Pad_DefaultYMaxCalibration;
 
-			if ( IPT_g_cJoystickXcenter <= g_cJoystickXmin )
-				IPT_g_cJoystickXcenter = g_cJoystickXmin + 1;
-			if ( IPT_g_cJoystickXcenter >= g_cJoystickXmax )
-				IPT_g_cJoystickXcenter = g_cJoystickXmax - 1;
-			if ( IPT_g_cJoystickYcenter <= g_cJoystickYmin )
-				IPT_g_cJoystickYcenter = g_cJoystickYmin + 1;
-			if ( IPT_g_cJoystickYcenter >= g_cJoystickYmax )
-				IPT_g_cJoystickYcenter = g_cJoystickYmax - 1;
+			if ( g_cJoystickXcenter <= g_cJoystickXmin )
+				g_cJoystickXcenter = g_cJoystickXmin + 1;
+			if ( g_cJoystickXcenter >= g_cJoystickXmax )
+				g_cJoystickXcenter = g_cJoystickXmax - 1;
+			if ( g_cJoystickYcenter <= g_cJoystickYmin )
+				g_cJoystickYcenter = g_cJoystickYmin + 1;
+			if ( g_cJoystickYcenter >= g_cJoystickYmax )
+				g_cJoystickYcenter = g_cJoystickYmax - 1;
 		}
 		break;
 
@@ -5462,15 +5475,15 @@ tdstNodeInterpret *__cdecl fn_p_stInitKeyBoardDirections(
     tdstNodeInterpret *p_stNext;
 
     p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    AI_PAD_hKeyUp    = (IPT_tdxHandleToEntryElement) M_GetSetParam_lValue(&stParam);
+    g_xKeyUp    = (IPT_tdxHandleToEntryElement) M_GetSetParam_lValue(&stParam);
     p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stNext, &stParam);
-    AI_PAD_hKeyDown  = (IPT_tdxHandleToEntryElement) M_GetSetParam_lValue(&stParam);
+    g_xKeyDown  = (IPT_tdxHandleToEntryElement) M_GetSetParam_lValue(&stParam);
     p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stNext, &stParam);
-    AI_PAD_hKeyLeft  = (IPT_tdxHandleToEntryElement) M_GetSetParam_lValue(&stParam);
+    g_xKeyLeft  = (IPT_tdxHandleToEntryElement) M_GetSetParam_lValue(&stParam);
     p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stNext, &stParam);
-    AI_PAD_hKeyRight = (IPT_tdxHandleToEntryElement) M_GetSetParam_lValue(&stParam);
+    g_xKeyRight = (IPT_tdxHandleToEntryElement) M_GetSetParam_lValue(&stParam);
     p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stNext, &stParam);
-    AI_PAD_hKeySlow  = (IPT_tdxHandleToEntryElement) M_GetSetParam_lValue(&stParam);
+    g_xKeySpeedUp  = (IPT_tdxHandleToEntryElement) M_GetSetParam_lValue(&stParam);
     return p_stNext;
 }
 
@@ -5486,8 +5499,8 @@ tdstNodeInterpret *__cdecl fn_p_stSetCenterPosition(
     char cY = (char)lY;
     (void)p_SuperObjPerso;
 
-    IPT_g_cJoystickXcenter = cX;
-    IPT_g_cJoystickYcenter = cY;
+    g_cJoystickXcenter = cX;
+    g_cJoystickYcenter = cY;
     if (cX >= g_cJoystickXmax) g_cJoystickXmax = (char)(cX + 1);
     if (cX <= g_cJoystickXmin) g_cJoystickXmin = (char)(cX - 1);
     if (cY >= g_cJoystickYmax) g_cJoystickYmax = (char)(cY + 1);
@@ -7793,6 +7806,9 @@ tdstNodeInterpret *__cdecl fn_p_st_ACT_SetDrawFlag(
     return p_stNext;
 }
 
+/* 0x4B9BC4 */
+int iNumLoop = 0;
+
 /* 0x00472E20 */
 tdstNodeInterpret *__cdecl fn_p_stSkipLoop(tdstNodeInterpret *p_stTreeInit)
 {
@@ -7833,15 +7849,15 @@ tdstNodeInterpret *__cdecl fn_p_stLoopKeyWord(
     tdstNodeInterpret *p_stTreeInit = p_stTree - 1;
     AI_tdstGetSetParam    stValue;
 
-    AI_g_a_p_stLoopInit[AI_g_iNumLoop] = p_stTreeInit;
+    AI_g_a_p_stLoopInit[iNumLoop] = p_stTreeInit;
 
     M_EvalNextParameter(&stValue);
-    AI_g_a_lLoopCpt[AI_g_iNumLoop] = M_GetSetParam_lValue(&stValue);
-    if (AI_g_a_lLoopCpt[AI_g_iNumLoop] == 0)
+    AI_g_a_lLoopCpt[iNumLoop] = M_GetSetParam_lValue(&stValue);
+    if (AI_g_a_lLoopCpt[iNumLoop] == 0)
         return fn_p_stSkipLoop(p_stTreeInit);
 
-    AI_g_a_p_stLoopTree[AI_g_iNumLoop] = p_stTree;
-    AI_g_iNumLoop++;
+    AI_g_a_p_stLoopTree[iNumLoop] = p_stTree;
+    iNumLoop++;
     return p_stTree;
 }
 
@@ -7851,14 +7867,14 @@ tdstNodeInterpret *__cdecl fn_p_stEndLoopKeyWord(
 {
     (void)p_SuperObjPerso;
 
-    if (AI_g_iNumLoop == 0)
+    if (iNumLoop == 0)
         return p_stTree;
 
-    AI_g_a_lLoopCpt[AI_g_iNumLoop - 1]--;
-    if (AI_g_a_lLoopCpt[AI_g_iNumLoop - 1] > 0)
-        return AI_g_a_p_stLoopTree[AI_g_iNumLoop - 1];
+    AI_g_a_lLoopCpt[iNumLoop - 1]--;
+    if (AI_g_a_lLoopCpt[iNumLoop - 1] > 0)
+        return AI_g_a_p_stLoopTree[iNumLoop - 1];
 
-    AI_g_iNumLoop--;
+    iNumLoop--;
     return p_stTree;
 }
 
@@ -7871,10 +7887,10 @@ tdstNodeInterpret *__cdecl fn_p_stBreakKeyword(
 
     fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     lValue = stValue.uParam.lValue;
-    if (lValue > AI_g_iNumLoop - 1)
-        lValue = AI_g_iNumLoop - 1;
-    p_stTree = fn_p_stSkipLoop(AI_g_a_p_stLoopInit[AI_g_iNumLoop - lValue - 1]);
-    AI_g_iNumLoop -= (lValue + 1);
+    if (lValue > iNumLoop - 1)
+        lValue = iNumLoop - 1;
+    p_stTree = fn_p_stSkipLoop(AI_g_a_p_stLoopInit[iNumLoop - lValue - 1]);
+    iNumLoop -= (lValue + 1);
     return p_stTree;
 }
 
@@ -7939,6 +7955,9 @@ tdstNodeInterpret *__cdecl fn_p_stAGOProcedure(
     return(p_stTree);
 }
 
+/* 0x4B9BC8 */
+ACP_tdxBool  g_bInGameMenu=FALSE;
+
 /* 0x004730A0 */
 tdstNodeInterpret *__cdecl fn_p_stInGameMenuProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
@@ -7949,7 +7968,7 @@ tdstNodeInterpret *__cdecl fn_p_stInGameMenuProcedure(
     if (eProcedureId != eProc_SetInGameMenu)
         return p_stTree;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    if (stParam.uParam.ulValue) GAM_g_bInGameMenu = TRUE; else GAM_g_bInGameMenu = FALSE;
+    if (stParam.uParam.ulValue) g_bInGameMenu = TRUE; else g_bInGameMenu = FALSE;
     return p_stTree;
 }
 tdstNodeInterpret *__cdecl AI_fn_p_stSetPcEngineFlags(

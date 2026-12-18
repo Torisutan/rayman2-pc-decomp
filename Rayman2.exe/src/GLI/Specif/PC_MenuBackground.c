@@ -9,7 +9,9 @@
 
 /* 0x004A0730 */
 static float GLI_PC_g_afColourGridParams[11];
-static float GLI_PC_g_afColourGridAngle[5];
+struct GEO_tdstGeometricObject_ *GLI_g_hMenuBackgroundObject = NULL;   /* 0x004A724C */
+void                            *GLI_gp_stMenuBackgroundElement = NULL;   /* 0x004A7250 */
+static float GLI_PC_g_afColourGridAngle[5] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
 
 void __cdecl GLI_fn_vComputeColorsForMenuBackground(void)
 {

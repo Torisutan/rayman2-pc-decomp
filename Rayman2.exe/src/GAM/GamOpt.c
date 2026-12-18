@@ -18,9 +18,6 @@
 #include "IPT/IPT_Save.h"
 #include "FIL/File.h"
 
-long  GAM_PC_g_lNbSaveSlots;                     /* 0x4A7064 */
-GAM_tdstSaveSlot *GAM_PC_g_p_stSaveSlotHead;     /* 0x4A706C */
-
 #include "FIL/File.h"
 
 #define GAM_RT_pvAllocZeroed(n) TMP_fnp_vMalloc(n)
@@ -94,8 +91,8 @@ unsigned char __cdecl fn_bSaveCurrentGameOptions(void)
         fwrite(&g_cJoystickXmax, 1, 1, p_stFile);
         fwrite(&g_cJoystickYmin, 1, 1, p_stFile);
         fwrite(&g_cJoystickYmax, 1, 1, p_stFile);
-        fwrite(&IPT_g_cJoystickXcenter, 1, 1, p_stFile);
-        fwrite(&IPT_g_cJoystickYcenter, 1, 1, p_stFile);
+        fwrite(&g_cJoystickXcenter, 1, 1, p_stFile);
+        fwrite(&g_cJoystickYcenter, 1, 1, p_stFile);
         IPT_fn_bSaveOptionsInFile(p_stFile);
         fclose(p_stFile);
         SAI_PC_fn_vEncodeFile(szTmpPath, szOptPath, 2);
@@ -249,8 +246,8 @@ unsigned char __cdecl fn_bLoadGameOptions(char *pszFileName)
             fread(&g_cJoystickXmax, 1, 1, p_stFile);
             fread(&g_cJoystickYmin, 1, 1, p_stFile);
             fread(&g_cJoystickYmax, 1, 1, p_stFile);
-            fread(&IPT_g_cJoystickXcenter, 1, 1, p_stFile);
-            fread(&IPT_g_cJoystickYcenter, 1, 1, p_stFile);
+            fread(&g_cJoystickXcenter, 1, 1, p_stFile);
+            fread(&g_cJoystickYcenter, 1, 1, p_stFile);
             IPT_fn_bLoadOptionsFromFile(p_stFile);
             fclose(p_stFile);
             fn_vValidateAllOption();

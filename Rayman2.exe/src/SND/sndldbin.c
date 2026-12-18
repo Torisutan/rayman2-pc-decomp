@@ -89,7 +89,7 @@ void fn_vGetBankFileName(int lBankId, char *szOut, int iMaxChar)
 }
 
 /* 0x004538C0 */
-SND_pc_tdstBankDescElt *__cdecl SND_fn_pStGetBankDescriptor(long lId)
+SND_pc_tdstBankDescElt *__cdecl fn_pstGetBankDescriptor(long lId)
 {
     SND_pc_tdstBankDescElt *pElt;
 
@@ -449,7 +449,7 @@ int SND_CALL SND_fn_iGetNumberOfEventInBank(int bank)
 {
     SND_pc_tdstBankDescElt *pBankdesc;
 
-    pBankdesc = SND_fn_pStGetBankDescriptor(bank);
+    pBankdesc = fn_pstGetBankDescriptor(bank);
     if (pBankdesc != NULL)
     {
         return pBankdesc->p_stData->stEventList.lNumberOfElementsOpt;
@@ -490,7 +490,7 @@ SND_tdstBlockEvent *SND_CALL SND_fn_pGetBinEvent(unsigned long _ulBinId)
 
     ulEventPos = _ulBinId & 0xFFFF;
 
-    pBankdesc = SND_fn_pStGetBankDescriptor(_ulBinId >> 16);
+    pBankdesc = fn_pstGetBankDescriptor(_ulBinId >> 16);
     if (pBankdesc != NULL)
     {
         pBank = pBankdesc->p_stData;
@@ -516,7 +516,7 @@ tdstBlockResourceMem *SND_CALL SND_fn_pGetBinRes(unsigned long _ulBinId)
 
     ulResPos = _ulBinId&0xFFFF;
 
-    pBankdesc = SND_fn_pStGetBankDescriptor(_ulBinId>>16);
+    pBankdesc = fn_pstGetBankDescriptor(_ulBinId>>16);
     if (pBankdesc != NULL)
     {
         /* 0x453FB0 */
@@ -566,7 +566,7 @@ SndBool SND_CALL SND_fn_bInitBank2(int _iBankNum, int level)
     int iState;
 
     SND_pc_g_iBankLoadCount = SND_pc_g_iBankLoadCount + 1;
-    pElt = SND_fn_pStGetBankDescriptor(_iBankNum);
+    pElt = fn_pstGetBankDescriptor(_iBankNum);
     if (pElt == NULL)
     {
         pElt = fn_pstAddBankDescriptor(_iBankNum, level);
@@ -662,7 +662,7 @@ SndBool SND_CALL SND_fn_bLoadBinaryBank(int _iBankNum)
     SND_pc_tdstBankDescElt *pElt;
     int iVar2;
 
-    pElt = SND_fn_pStGetBankDescriptor((long)_iBankNum);
+    pElt = fn_pstGetBankDescriptor((long)_iBankNum);
     if (pElt == NULL)
     {
         pElt = fn_pstAddBankDescriptor(_iBankNum, -1);
@@ -693,7 +693,7 @@ SndBool SND_CALL SND_fn_bUnLoadBinaryBank(int _iBankNum)
     tduBlockResource *pRes;
     int iPos;
 
-    pElt = SND_fn_pStGetBankDescriptor(_iBankNum);
+    pElt = fn_pstGetBankDescriptor(_iBankNum);
     if (pElt == NULL)
         return 0;
 

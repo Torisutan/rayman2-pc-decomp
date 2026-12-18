@@ -16,28 +16,28 @@
 #include "GAM/Specif/PC_DrawLock.h"
 #include "GLI/Init_Gli_helpers.h"
 
-static GLD_tdpstDevice g_pstGLDDevices[ C_NB_MAX_DEVICES ];   /* 0x506B20 */
+GLD_tdpstDevice g_pstGLDDevices[ C_NB_MAX_DEVICES ];
 
 static unsigned char g_ucGLDModuleId = C_ucModuleNotInitialized;   /* 0x0049FC30 */
 
 static unsigned short GLD_PC_s_wTimerHandle = 0xBEEFu;   /* 0x0049FC50 */
-static float         GLD_PC_s_xTickToMsScale;           /* 0x004A7228 */
-static unsigned long GLD_PC_s_bSmoothWaitArmed;         /* 0x004A722C */
-static unsigned long GLD_PC_s_ulSmoothWaitFrames;       /* 0x004A7230 */
 
-static unsigned long GLD_PC_g_bSwapingDevice;      /* 0x4A720C */
-static unsigned long GLD_PC_g_bBlockSwaping;       /* 0x4A7210 */
-unsigned long        GLD_PC_g_lRenderingCounter;   /* 0x4A7208 */
+unsigned long        GLD_PC_g_lRenderingCounter = 0;   /* 0x4A7208 */
+static unsigned long GLD_PC_g_bSwapingDevice = 0;      /* 0x4A720C */
+static unsigned long GLD_PC_g_bBlockSwaping = 0;       /* 0x4A7210 */
+unsigned long        GLI_g_ulFrameLength = 0;          /* 0x4A7218 */
+static unsigned long GLD_PC_s_ulBackgroundColor = 0;   /* 0x004A721C */
+static unsigned char GLD_PC_s_ucFrameSynchro = 0;      /* 0x004A7220 */
+static float         GLD_PC_s_xTickToMsScale = 0;      /* 0x004A7228 */
+static unsigned long GLD_PC_s_bSmoothWaitArmed = 0;    /* 0x004A722C */
+static unsigned long GLD_PC_s_ulSmoothWaitFrames = 0;  /* 0x004A7230 */
 
 #include "GLI/devinfo.h"
 
-static unsigned char GLD_PC_s_ucFrameSynchro;          /* 0x004A7220 */
-static unsigned char GLD_PC_s_ucPctLowLimit = 70;      /* 0x0049FC48 */
+static unsigned char GLD_PC_s_ucPctLowLimit = 70;     /* 0x0049FC48 */
 
 #include <string.h>
 #include <stdlib.h>
-
-static unsigned long GLD_PC_s_ulBackgroundColor;   /* 0x004A721C */
 
 #include "SND/SND.h"
 #define GLD_PC_fn_vDebugReport                                                     \

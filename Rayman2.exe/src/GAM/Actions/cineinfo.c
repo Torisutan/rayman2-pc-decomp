@@ -12,6 +12,8 @@
 #include "GAM/InitEnum.h"
 #include "GAM/ZeMem.h"
 
+extern HIE_tdxHandleToSuperObject	g_hOldTargetedPerso;
+
 CAM_tdstCameraConstants CAM_g_stCameraConstants;       /* 0x004FF660 */
 CAM_tdstCameraConstants CAM_g_stCopyCameraConstants;   /* 0x004FF6E0 */
 
@@ -202,7 +204,7 @@ void __cdecl CAM_fn_vInitCompleteCineinfo(struct tdstCineinfo_ *hCineinfo)
     hCineinfo->bCanDoBestPos = TRUE;
 
     CAM_fn_vUpdateTargetPosition(hCineinfo);
-    CAM_g_hOldTargetedPerso = NULL;
+    g_hOldTargetedPerso = NULL;
 
     CAM_fn_vSetCineinfoCurrentFromInit(hCineinfo);
 }

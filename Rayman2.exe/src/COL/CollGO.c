@@ -31,8 +31,6 @@ COL_CT_ASSERT(gv_off_dyneltidx, offsetof(COL_tdstGVForCollision, xDynamicElement
 COL_CT_ASSERT(gv_off_dyneltsph, offsetof(COL_tdstGVForCollision, p_stDynamicElementSpheres) == 0x20C);
 #endif
 
-static COL_tdstGVForCollision COL_gs_stGVForCol;   /* 0x004F6F80 */
-
 ACP_tdxBool __cdecl COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj(
     GEO_tdxHandleToBoundingSphere  _hDynamicGeometricObject,
     POS_tdstCompletePosition      *_p_stDynamicGeometricObjectMatrix,
@@ -175,7 +173,6 @@ void __cdecl COL_fn_vComputeCollisionStaticGeomObjWithStaticGeomObj(COL_tdstGVFo
         }
     }
 }
-#define COL_g_stGVForCol  COL_gs_stGVForCol
 
 void __cdecl COL_fn_vCollideStaticGeomObj1WithStaticGeomObj2(
     ACP_tdxHandleOfObject     _hGeometricObject1,

@@ -237,7 +237,7 @@ void __cdecl SCT_fn_vSendSectorToViewportDynamic(void *_p_stAbsolutePositionOfCa
 	long lDrawmaskOfCharacter;
 	unsigned long ulCustomBits ;
 
-	if (_lCullingResult == GEO_C_lCullingOut && !GAM_g_bInGameMenu) {
+	if (_lCullingResult == GEO_C_lCullingOut && !g_bInGameMenu) {
 
 		LST2_M_DynamicForEachElementOf(&(hSectorObject->stListOfCharacters), hCharacter, xI)
 		{
@@ -261,7 +261,7 @@ void __cdecl SCT_fn_vSendSectorToViewportDynamic(void *_p_stAbsolutePositionOfCa
 		lDrawmaskOfCharacter = HIE_fn_lGetSuperObjectDrawMask(hCharacterSO);
 		ulCustomBits = fn_ulStandardGameGetCustomBitsSO(hCharacterSO) ;
 
-		if ((!GAM_g_bInGameMenu) || (ulCustomBits & GAM_C_CustBitUnfreezable))
+		if ((!g_bInGameMenu) || (ulCustomBits & GAM_C_CustBitUnfreezable))
 
 		if ( lDrawmaskOfCharacter & GLI_C_lDrawNothing )
 		{
@@ -303,14 +303,14 @@ void SCT_fn_vSendSectorWhereIAmToViewport(
 	SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(_p_stVpt, _hSprObjSector);
 	HIE_fn_bInitCameraMatrixStack(_p_stVpt);
 
-	if (!GAM_g_bInGameMenu)
+	if (!g_bInGameMenu)
 	{
 
 		a_lCullingResultArray[0] = SCT_fn_lSendSectorToViewportStatic(_p_stAbsolutePositionOfCamera,_p_stVpt,_hSprObjSector,_lDrawMask);
 
 	}
 
-	if (!GAM_g_bInGameMenu)
+	if (!g_bInGameMenu)
 	{
 
 	LST2_M_StaticForEachElementOf(&(hSectorObject->stListOfSectorsInGraphicInteraction),hGraphicInteractionChild,xI)
@@ -329,7 +329,7 @@ void SCT_fn_vSendSectorWhereIAmToViewport(
 	LST2_M_StaticForEachElementOf(&(hSectorObject->stListOfSectorsInGraphicInteraction),hGraphicInteractionChild,xI)
 	{
 
-		if ((GAM_g_bInGameMenu) || ( !( (g_stEngineStructure.cCameraMode != C_CamModeLook) && (hGraphicInteractionChild->cDisplayMode == C_SECT_ModeLookOnly) ) ))
+		if ((g_bInGameMenu) || ( !( (g_stEngineStructure.cCameraMode != C_CamModeLook) && (hGraphicInteractionChild->cDisplayMode == C_SECT_ModeLookOnly) ) ))
 		{
 				SCT_fn_vSendSectorToViewportDynamic(_p_stAbsolutePositionOfCamera,
 													_p_stVpt,

@@ -39,8 +39,8 @@
 HINSTANCE GAM_PC_g_hInstance = (HINSTANCE)-1;
 
 /* 0x004e0d80 */
-static HANDLE GAM_PC_g_hSemDraw, GAM_PC_g_hEventMsgBox, GAM_PC_g_hEventExeFrame,
-              GAM_PC_g_hEventExit, GAM_PC_g_hEventIsDead, GAM_PC_g_hEventIsPaused;
+HANDLE GAM_PC_g_hSemDraw, GAM_PC_g_hEventMsgBox, GAM_PC_g_hEventExeFrame,
+       GAM_PC_g_hEventExit, GAM_PC_g_hEventIsDead, GAM_PC_g_hEventIsPaused;
 
 #define GAM_PC_SZ_PAUSE_TITLE    "Rayman2 - pause"
 
@@ -53,38 +53,44 @@ HANDLE GAM_PC_g_hEngineEventExeFrame, GAM_PC_g_hEngineEventExit,
 
 unsigned long g_ulDeviceWidth,g_ulDeviceHeight;
 
-static unsigned long GAM_PC_g_ulHwndGoneFlag;   /* 0x004A6AA8 */
+unsigned long GAM_g_ulQuitFlag = 0;
+
+/* 0x004A6A94 */
+unsigned long GAM_PC_g_ulMainThreadId = 0;
+
+/* 0x004A6A98 */
+static int GAM_PC_g_bDesktopNot16Bpp = 0;
 
 static unsigned long GAM_PC_g_ulPauseFlag = 1;
 static unsigned long GAM_PC_g_ulPausePending = 1;
 
-static unsigned long GAM_PC_g_ulPauseFlagMirror;
-static unsigned long GAM_PC_g_ulDebounce2s;
-static unsigned long GAM_PC_g_ulDebounce30s;
+static unsigned long GAM_PC_g_ulPauseFlagMirror = 0;
+static unsigned long GAM_PC_g_ulDebounce2s = 0;
+static unsigned long GAM_PC_g_ulDebounce30s = 0;
+
+/* 0x004A6AA8 */
+static unsigned long GAM_PC_g_ulHwndGoneFlag = 0;
 
 /* 0x004A6AAC */
-static unsigned long GAM_PC_g_ulNoPauseThisTime;
+static unsigned long GAM_PC_g_ulNoPauseThisTime = 0;
 
 /* 0x0049F0E4 */
 static unsigned long GAM_PC_g_ulPendingCompan = 1;
 
-static unsigned long GAM_PC_g_bDisplayFullScreen;
+unsigned long GAM_PC_g_bDisplayFullScreen;   /* 0x004E0EA8 */
 
-static GLI_tdstSpecificAttributesFor3D g_Attributes3D;   /* 0x004E0EB0 */
-static GLD_tdhViewport                 g_hViewport;      /* 0x004E0EB8 */
-static GLD_tdhDevice                   g_hDeviceHandle;  /* 0x004E0EA4 */
+GLI_tdstSpecificAttributesFor3D g_Attributes3D;
+GLD_tdhViewport                 g_hViewport;
+GLD_tdhDevice                   g_hDeviceHandle;
 
 #include "GLI/ui_state.h"
 
 #include "SND/sound3D.h"
 
-/* 0x004A6A98 */
-static int GAM_PC_g_bDesktopNot16Bpp;
-
 #include "GAM/GameEng.h"
 
 /* 0x004E0ED8 */
-static void *GAM_PC_g_a4_pfnEngineCallback[4];
+void *GAM_PC_g_a4_pfnEngineCallback[4];
 
 /* 0x004A6AAC */
 typedef struct GAM_PC_tdstMessageBoxRequest_
@@ -101,7 +107,6 @@ typedef struct GAM_PC_tdstMessageBoxRequest_
 
 #include "GLD/GLD_Pub.h"
 
-unsigned long GAM_PC_g_ulMainThreadId;   /* 0x004A6A94 */
 #include "MMG/CpaMmg.h"
 /* 0x0049F01C */
 static unsigned char GAM_PC_gs_ucErmChannelIdB = 0xFF;

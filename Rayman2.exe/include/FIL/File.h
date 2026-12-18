@@ -32,7 +32,7 @@ extern char FIL_g_aaszPathRegistry[FIL_PATH_BUFFER_COUNT][FIL_PATH_BUFFER_SIZE];
 #define FIL_PATH_BUFFER(i) (FIL_g_aaszPathRegistry[i])
 
 /* 0x004A68EC */
-extern unsigned char FIL_g_ucFILModuleId;
+extern unsigned char g_ucFILModuleId;
 
 /* 0x00492860 */
 void fn_vComputeTempDataPath(void);

@@ -1050,15 +1050,15 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stOperatorGetPerso(
 void __cdecl fn_vSetUltraOperatorPerso(HIE_tdstSuperObject *hCurrentSuperObjPerso,
                                        HIE_tdstSuperObject *hNewCurrentSuperObjPerso);
 
-extern unsigned long AI_g_ulSpoMask;
-extern unsigned long AI_g_ulOverRideRayTraceSpoMask;
+extern unsigned long g_ulSpoMask;
+extern unsigned long g_ulOverRideRayTraceSpoMask;
 
-extern MTH3D_tdstVector       AI_g_stCollideParameterPoint;
-extern MTH3D_tdstVector       AI_g_stCollideParameterVector;
-extern MTH3D_tdstVector       AI_g_stCollideResultPoint;
-extern MTH3D_tdstVector       AI_g_stCollideResultVector;
-extern HIE_tdstSuperObject   *AI_g_hSuperObjectHit;
-extern unsigned long AI_g_ulMode;
+extern MTH3D_tdstVector       g_stCollideParameterPoint;
+extern MTH3D_tdstVector       g_stCollideParameterVector;
+extern MTH3D_tdstVector       g_stCollideResultPoint;
+extern MTH3D_tdstVector       g_stCollideResultVector;
+extern HIE_tdxHandleToSuperObject g_hSuperObjectHit;
+extern unsigned long g_ulMode;
 
 #define AI_C_HIE_C_ulActor          ((unsigned long)2)
 #define AI_C_SECT_ModeLookOnly      ((char)0x02)

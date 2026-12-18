@@ -44,7 +44,7 @@ float __cdecl IPT_fn_lGetAnalogicValue(IPT_tdstEntryElement *_hEntryElement);
 void __cdecl IPT_fn_vReadInput(void);
 unsigned char __cdecl IPT_fn_bIsEntryActionValid(IPT_tdstEntryElement *_hEntryElement);
 
-extern IPT_tdstEntryElement *IPT_g_hEngineMonitoredEntry;
+/* 0x005002C0 */
 unsigned char __cdecl IPT_fn_bIsKeyWordValid(IPT_tdstKeyWordElement *hKeyWordElement);
 
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_And(IPT_tdstKeyWordElement *_hKeyWordElement);

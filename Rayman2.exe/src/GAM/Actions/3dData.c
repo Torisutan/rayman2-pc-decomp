@@ -51,9 +51,9 @@ static __inline unsigned short fn_w3dDataGetSizeOfArrayOfElts3d(MS_tdxHandleTo3d
 }
 
 /* 0x004194B0 */
-void *__cdecl GAM_PC_fn_pvGetInitObjectsTable(tdstObjectsTablesList *p_stList)
+tdxHandleToObjectsTableElement fn_d_hGetInitObjectsTable(tdxHandleToObjectsTablesList h_ObjectsTablesListElement)
 {
-    return p_stList->d_stInitObjectsTable;
+    return h_ObjectsTablesListElement->d_stInitObjectsTable;
 }
 
 /* 0x00403290 */
@@ -239,7 +239,7 @@ void __cdecl fn_v3dDataInit(struct tdstEngineObject_ *p_stObject, enum tdeObject
         fn_vInitMorphList((CHN_tdxHandleToMorphList *)&C3D_M_h3dData(p_stObject)->hMorphChannelList);
 
         hOTLE = fn_h3dDataGetInitialObjectsTable(C3D_M_h3dData(p_stObject));
-        if (hOTLE != NULL && GAM_PC_fn_pvGetInitObjectsTable(hOTLE) != NULL)
+        if (hOTLE != NULL && fn_d_hGetInitObjectsTable(hOTLE) != NULL)
             fn_vReInitObjectTable(hOTLE);
 
         C3D_M_h3dData(p_stObject)->uwBrainMainCounter = (unsigned short)RND_fn_lGetLongRandomValue(0, 1, 0x11);

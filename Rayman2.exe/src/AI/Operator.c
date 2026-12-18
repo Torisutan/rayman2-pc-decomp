@@ -50,8 +50,6 @@ static const unsigned long AI_OPER_xZero_bits = 0x00000000u;
 #include "AI/AI_types.h"
 #include "GAM/GAM_types.h"
 
-HIE_tdstSuperObject *g_hCurrentSuperObjPerso;
-
 #include <stddef.h>
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH3D.h"
@@ -737,6 +735,9 @@ void __cdecl fn_vBuildVectorForAffectOperator(unsigned char ucXYZflag, AI_tdstGe
 	fn_vSetVectorComponentForAffectOperator(ucXYZflag,p_stVector,xReal);
 	M_GetSetParam_Type(p_stParam)=E_vt_Vector;
 }
+
+/* 0x4B9C28 */
+HIE_tdstSuperObject *g_hCurrentSuperObjPerso=NULL;
 
 /* 0x00482590 */
 void __cdecl fn_vSetUltraOperatorPerso(HIE_tdstSuperObject *hCurrentSuperObjPerso, HIE_tdstSuperObject *hNewCurrentSuperObjPerso)

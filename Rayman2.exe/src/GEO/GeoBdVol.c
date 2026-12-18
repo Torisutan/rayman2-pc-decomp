@@ -15,7 +15,7 @@
 #include "HDL/HDL.h"
 #include "GEO/GeoSprit.h"
 /* 0x004A71A4 */
-GMT_tdxHandleToGameMaterial gs_hMaterial;
+GMT_tdxHandleToGameMaterial gs_hMaterial = NULL;
 
 /* 0x0041B4E0 */
 void __cdecl GEO_fn_vInitBoundingVolumeMaterial(void)
