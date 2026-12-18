@@ -174,10 +174,10 @@ void __cdecl GLI_vEndofGeometricLoad(void)
     } else {
         GLI_PC_fn_vLoadTexGlobalsFull();
     }
-    if (SNA_g_pGptContext != NULL) {
-        SNA_fn_pFreeRelocationTable(SNA_g_pGptContext);
+    if (SNA_g_PTCRelocationTable != NULL) {
+        SNA_fn_pFreeRelocationTable(SNA_g_PTCRelocationTable);
     }
-    SNA_g_pGptContext = NULL;
+    SNA_g_PTCRelocationTable = NULL;
 }
 #include "GLI/misc_trivial.h"
 

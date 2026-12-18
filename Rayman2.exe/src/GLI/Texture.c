@@ -99,7 +99,7 @@ long __cdecl GLI_lGetLog2n(long lSize)
 
 void __cdecl GLI_PC_fn_vEmptyTextureCache(void)
 {
-    GLI_PC_fn_vResetTextureSlotTables();
+    GLI_fn_vUnallocAllTextures();
     GLI_gs_lNumberOfTextureToCreate = 0;
 }
 void __cdecl GLI_fn_vOpenBigFileTextures(char *p_szArchivePath)

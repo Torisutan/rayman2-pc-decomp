@@ -115,7 +115,8 @@ void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short p_uArg1, unsigned short 
     GLI_PC_g_hOverlaySemaphore = h_pGdiHandle;
 }
 
-void __cdecl GLI_PC_fn_vShowProgressUiIfOverlay(void)
+/* 0x0045edf0 */
+void __cdecl VIG_fn_vRefreshActualVignette(void)
 {
     if (GLI_PC_g_p_vOverlayBuffer != (void *)0) {
         VIG_fn_vDisplayVignette(&VIG_g_stActualVignette);

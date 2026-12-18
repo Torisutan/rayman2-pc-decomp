@@ -602,7 +602,7 @@ unsigned long __cdecl GAM_PC_fn_vHandleActivateEnterFullScreen(int bRebuildMode)
             switch ((unsigned char)GAM_fn_ucGetEngineMode())
             {
                 case 1: case 3: case 5:
-                    GLI_PC_fn_vShowProgressUiIfOverlay();
+                    VIG_fn_vRefreshActualVignette();
                     break;
             }
             return 1;
@@ -639,7 +639,7 @@ unsigned long __cdecl GAM_PC_fn_vHandleActivateExitToWindowed(int bRebuildMode)
             ReleaseSemaphore(GAM_PC_g_hSemDraw, 1, NULL);
             if ((unsigned char)GAM_fn_ucGetEngineMode() != EM_ModePlaying)
             {
-                GLI_PC_fn_vShowProgressUiIfOverlay();
+                VIG_fn_vRefreshActualVignette();
             }
             GAM_PC_g_ulPauseFlag = 1;
             return 1;

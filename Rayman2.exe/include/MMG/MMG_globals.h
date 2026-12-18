@@ -37,8 +37,8 @@ EXTERN void * SNA_g_pGptErrorFrame1;
 EXTERN void * SNA_g_pGptErrorFrame2;
 EXTERN void * SNA_g_pOpenErrorFrame1;
 EXTERN void * SNA_g_pOpenErrorFrame2;
-EXTERN struct SNA_PC_tdstRelocSlot_ * SNA_g_pRelocCursor;
-EXTERN struct SNA_PC_tdstRelocSlot_ * SNA_g_pRelocCursorEnd;
+EXTERN struct SNA_PC_tdstRelocSlot_ * g_p_stNextPtrRelocInfo;
+EXTERN struct SNA_PC_tdstRelocSlot_ * g_p_stAfterLastPtrRelocInfo;
 
 /* 0x00510BF0 */
 EXTERN unsigned int MMG_g_ulLCGState;

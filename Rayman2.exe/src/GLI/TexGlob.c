@@ -74,7 +74,7 @@ void __cdecl GLI_PC_fn_vLoadTexGlobalsTail(void)
     fread(GLI_gs_aDEFTableOfTextureMemoryChannels, ulTotal, 4, pFile);
     fread(&GLI_PC_g_ulCurrentTextureMemoryChannel, 1, 4, pFile);
     fclose(pFile);
-    SNA_PC_vReloadGptTable();
+    SNA_fn_xReadOpenGlobalTextureFile();
     ulIdx = ulTotal - ulCount;
     if (ulIdx < ulTotal)
     {
@@ -86,7 +86,7 @@ void __cdecl GLI_PC_fn_vLoadTexGlobalsTail(void)
             pulSlot++;
         } while (ulIdx < ulTotal);
     }
-    SNA_PC_vReleaseGptTable();
+    SNA_fn_vCloseGlobalTextureFile();
 }
 
 /* 0x004237f0 */
@@ -100,7 +100,7 @@ void __cdecl GLI_PC_fn_vLoadTexGlobalsFull(void)
     unsigned long *pulSlot;
     char szBase[256];
 
-    GLI_PC_fn_vResetTextureSlotTables();
+    GLI_fn_vUnallocAllTextures();
     pFile = fopen(GLI_PC_g_aszTexArchiveFileName, "rb");
     if (pFile == NULL)
     {
@@ -125,7 +125,7 @@ void __cdecl GLI_PC_fn_vLoadTexGlobalsFull(void)
     fread(GLI_gs_aDEFTableOfTextureMemoryChannels, ulCount, 4, pFile);
     fread(&GLI_PC_g_ulCurrentTextureMemoryChannel, 1, 4, pFile);
     fclose(pFile);
-    SNA_PC_vReloadGptTable();
+    SNA_fn_xReadOpenGlobalTextureFile();
     ulIdx = 0;
     if (ulIdx < ulTotal)
     {
@@ -137,7 +137,7 @@ void __cdecl GLI_PC_fn_vLoadTexGlobalsFull(void)
             pulSlot++;
         } while (ulIdx < ulTotal);
     }
-    SNA_PC_vReleaseGptTable();
+    SNA_fn_vCloseGlobalTextureFile();
 }
 
 #include "GEO/GeoSprit.h"

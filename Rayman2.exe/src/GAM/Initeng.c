@@ -913,7 +913,7 @@ void fn_vInitLevelLoop(void)
     PLA_fn_vInitHeaps();
     GAM_PC_g_ulBeforeFirstInitLevelLoop = 0;
     VIG_fn_vAddToProgressBar(1);
-    GLI_PC_fn_vShowProgressUiIfOverlay();
+    VIG_fn_vRefreshActualVignette();
     VIG_fn_vFreeVignette(&VIG_g_stActualVignette);
     GLI_cGlobalFogIsOn = 0;
     GLI_vInitWaterplaneModule();

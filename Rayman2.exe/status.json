@@ -7736,21 +7736,21 @@
 },
 {
 "addr": "0x0042B320",
-"name": "GLD_PC_fn_vUnpackScanline16ToFloat",
+"name": "GLD_vConvert16bColors2FloatColorMultipliedByFactorAndAddToDest",
 "src": "src/GLI/PixFmt.c",
 "len": 268,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042B430",
-"name": "GLD_PC_fn_vWriteScanlineRgb24",
+"name": "GLD_vConvertFloatColors2ARGBColor",
 "src": "src/GLI/PixFmt.c",
 "len": 68,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042B480",
-"name": "GLI_PC_fn_vBlendScanlineRGB",
+"name": "GLD_vCompressLineAddToDestAA",
 "src": "src/GLI/PixFmt.c",
 "len": 548,
 "verdict": "MISMATCH"
@@ -7883,7 +7883,7 @@
 },
 {
 "addr": "0x0042C6B0",
-"name": "GLI_PC_fn_vResetTextureSlotTables",
+"name": "GLI_fn_vUnallocAllTextures",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 34,
 "verdict": "EXACT"
@@ -9633,7 +9633,7 @@
 },
 {
 "addr": "0x00440CF0",
-"name": "MGT_fn_vReleaseAllEmptyModifiedObjects",
+"name": "MGT_fn_vUpdateModifiedObjectsList",
 "src": "src/MGT/MGT.c",
 "len": 48,
 "verdict": "EXACT"
@@ -9703,7 +9703,7 @@
 },
 {
 "addr": "0x00441630",
-"name": "MGT_PC_fn_ucMarkInfluencedPoints",
+"name": "MGT_fn_bComputeInfluenceOnObject",
 "src": "src/MGT/MGT.c",
 "len": 271,
 "verdict": "EXACT"
@@ -9731,35 +9731,35 @@
 },
 {
 "addr": "0x00441B10",
-"name": "MGT_PC_fn_vAccumulatePointDisplacement",
+"name": "MGT_fn_vComputeNewPosition",
 "src": "src/MGT/MGT.c",
 "len": 437,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00441CD0",
-"name": "MGT_PC_fn_vBlendPointDisplacementByRatio",
+"name": "MGT_fn_vComputePreviousPosition",
 "src": "src/MGT/MGT.c",
 "len": 330,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00441E20",
-"name": "MGT_PC_fn_sAllocModifiedObject",
+"name": "MGT_fn_xCreateModifiedObject",
 "src": "src/MGT/MGT.c",
 "len": 219,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00441F00",
-"name": "MGT_PC_fn_sFindModifiedObjectSlot",
+"name": "MGT_fn_xFindModifiedObject",
 "src": "src/MGT/MGT.c",
 "len": 51,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00441F40",
-"name": "MGT_PC_fn_vLinkMagnetModification",
+"name": "MGT_fn_vAddMagnetModificationToModifiedObject",
 "src": "src/MGT/MGT.c",
 "len": 49,
 "verdict": "EXACT"
@@ -9773,7 +9773,7 @@
 },
 {
 "addr": "0x00441FC0",
-"name": "MGT_PC_fn_vUnlinkMagnetModification",
+"name": "MGT_fn_vDeleteMagnetModificationToModifiedObject",
 "src": "src/MGT/MGT_pending.c",
 "len": 48,
 "verdict": "EXACT"
@@ -9801,7 +9801,7 @@
 },
 {
 "addr": "0x00442110",
-"name": "MGT_PC_fn_p_stFindOrAllocMagnetModification",
+"name": "MGT_fn_hFindOrAddMagnetModification",
 "src": "src/MGT/MGT_pending.c",
 "len": 76,
 "verdict": "EXACT"
@@ -9815,14 +9815,14 @@
 },
 {
 "addr": "0x00442260",
-"name": "MGT_fn_vClearSubBitmapA",
+"name": "MGT_fn_vClearModifiedPointsOfMagnetModification",
 "src": "src/MGT/MGT_pending.c",
 "len": 49,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004422A0",
-"name": "MGT_fn_vClearSubBitmapB",
+"name": "MGT_fn_vClearInfluencedPointsOfMagnetModification",
 "src": "src/MGT/MGT_pending.c",
 "len": 49,
 "verdict": "EXACT"
@@ -9836,7 +9836,7 @@
 },
 {
 "addr": "0x00442370",
-"name": "MGT_fn_bIsSubBitmapANonZero",
+"name": "MGT_fn_bIsExistModifiedPointsOnMagnetModification",
 "src": "src/MGT/MGT_pending.c",
 "len": 63,
 "verdict": "EXACT"
@@ -11145,14 +11145,14 @@
 },
 {
 "addr": "0x0044CF10",
-"name": "SNA_PC_vReloadGptTable",
+"name": "SNA_fn_xReadOpenGlobalTextureFile",
 "src": "src/MMG/SNA_reloc.c",
 "len": 66,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0044CF60",
-"name": "SNA_PC_vReleaseGptTable",
+"name": "SNA_fn_vCloseGlobalTextureFile",
 "src": "src/MMG/SNA_reloc.c",
 "len": 49,
 "verdict": "EXACT"
@@ -15912,7 +15912,7 @@
 },
 {
 "addr": "0x0045EDF0",
-"name": "GLI_PC_fn_vShowProgressUiIfOverlay",
+"name": "VIG_fn_vRefreshActualVignette",
 "src": "src/VIG/Vignette.c",
 "len": 23,
 "verdict": "EXACT"

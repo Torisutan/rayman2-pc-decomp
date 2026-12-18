@@ -36,7 +36,7 @@ typedef struct SNA_PC_tdstGptTable_
 } SNA_PC_tdstGptTable;
 
 /* 0x004B7358 */
-extern SNA_PC_tdstGptTable *SNA_g_pGptContext;
+extern SNA_PC_tdstGptTable *SNA_g_PTCRelocationTable;
 
 #define SNA_PC_M_vRekeyRelocationTable()                                                         \
     {                                                                                            \
@@ -46,10 +46,10 @@ extern SNA_PC_tdstGptTable *SNA_g_pGptContext;
         MMG_PC_M_vStepLcg();                                                                     \
         GAM_PC_g_ucAlwaysSpawnCounter = (unsigned char)(GAM_PC_g_ucAlwaysSpawnCounter            \
             + (int)(MMG_g_ulLCGState) % 5 + 1);                                                  \
-        if (SNA_g_pGptContext != NULL)                                                           \
-            SNA_fn_pFreeRelocationTable(SNA_g_pGptContext);                                             \
-        SNA_g_pGptContext = NULL;                                                                \
-        SNA_g_pGptContext = SNA_fn_pLoadRelocationTable();                                       \
+        if (SNA_g_PTCRelocationTable != NULL)                                                           \
+            SNA_fn_pFreeRelocationTable(SNA_g_PTCRelocationTable);                                             \
+        SNA_g_PTCRelocationTable = NULL;                                                                \
+        SNA_g_PTCRelocationTable = SNA_fn_pLoadRelocationTable();                                       \
     }
 
 #define SNA_C_lMaxLoadedTables  20
@@ -107,8 +107,8 @@ void __cdecl MMG_PC_fn_vInstallTableDsgVars(struct AI_tdstMind_ *p_stMind);     
 void __cdecl MMG_PC_fn_vRunTamperCodeBlock(struct AI_tdstMind_ *p_stMind);   /* 0x00467350 */
 void __cdecl MMG_PC_fn_vFillTamperApiTable(unsigned long *_p_ulTable);   /* 0x00467130 */
 
-void __cdecl SNA_PC_vReloadGptTable(void);                        /* 0x0044CF10 */
-void __cdecl SNA_PC_vReleaseGptTable(void);                       /* 0x0044CF60 */
+void __cdecl SNA_fn_xReadOpenGlobalTextureFile(void);                        /* 0x0044CF10 */
+void __cdecl SNA_fn_vCloseGlobalTextureFile(void);                       /* 0x0044CF60 */
 void __cdecl SNA_PC_vRelocateGptSlot(unsigned long *_p_ulSlot);   /* 0x0044D040 */
 
 #ifdef __cplusplus

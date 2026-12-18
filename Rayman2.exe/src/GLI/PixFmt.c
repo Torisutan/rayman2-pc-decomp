@@ -33,7 +33,7 @@ static short GLI_PC_wNbDefinedPixelFormat = 14;
 
 #include "GLI/devinfo.h"
 
-void __cdecl GLD_PC_fn_vUnpackScanline16ToFloat(GLD_tdpstPixelFormat p_stFmt, unsigned short *p_usSrc,
+void __cdecl GLD_vConvert16bColors2FloatColorMultipliedByFactorAndAddToDest(GLD_tdpstPixelFormat p_stFmt, unsigned short *p_usSrc,
                                                 float *p_xDst, long lCount, float xScale)
 {
     unsigned short *p_usEnd;
@@ -67,7 +67,7 @@ void __cdecl GLD_PC_fn_vUnpackScanline16ToFloat(GLD_tdpstPixelFormat p_stFmt, un
     *p_xDst = p_xDst[-4];
 }
 
-void __cdecl GLD_PC_fn_vWriteScanlineRgb24(float *p_xSrc, unsigned char *p_ucDst, unsigned long ulCount)
+void __cdecl GLD_vConvertFloatColors2ARGBColor(float *p_xSrc, unsigned char *p_ucDst, unsigned long ulCount)
 {
     float *p_xEnd;
 
@@ -86,7 +86,7 @@ void __cdecl GLD_PC_fn_vWriteScanlineRgb24(float *p_xSrc, unsigned char *p_ucDst
 static const float GLI_PC_g_xBlendZero = 0.0f;   /* 0x0049C670 */
 static const float GLI_PC_g_xBlendOne  = 1.0f;   /* 0x0049C674 */
 
-void __cdecl GLI_PC_fn_vBlendScanlineRGB(float *p_xTable, float *p_xOut,
+void __cdecl GLD_vCompressLineAddToDestAA(float *p_xTable, float *p_xOut,
                                          unsigned long ulCountA, unsigned long ulCountB, float xWeight)
 {
     float *p_xOutCur;
@@ -448,11 +448,11 @@ void __cdecl GLD_vGetFrontBufferIn24BitsAA(
                                 *p_ulZero++ = 0;
                             }
                         }
-                        GLD_PC_fn_vUnpackScanline16ToFloat(&stFmt, p_usSrc,
+                        GLD_vConvert16bColors2FloatColorMultipliedByFactorAndAddToDest(&stFmt, p_usSrc,
                             (float *)GLD_PC_g_a_ucFloatRgbScanline, (long)ulWidth, 1.0f);
-                        GLI_PC_fn_vBlendScanlineRGB((float *)GLD_PC_g_a_ucFloatRgbScanline,
+                        GLD_vCompressLineAddToDestAA((float *)GLD_PC_g_a_ucFloatRgbScanline,
                             (float *)GLD_PC_g_a_ucRgbScanline, p_stAttr->dwWidth, lWidth, 1.0f);
-                        GLD_PC_fn_vWriteScanlineRgb24((float *)GLD_PC_g_a_ucRgbScanline,
+                        GLD_vConvertFloatColors2ARGBColor((float *)GLD_PC_g_a_ucRgbScanline,
                             p_lBufferDst, lWidth);
                         p_lBufferDst += lWidth * 3;
                         p_usSrc += lPitchWords;
@@ -479,17 +479,17 @@ void __cdecl GLD_vGetFrontBufferIn24BitsAA(
                                 *p_ulZero++ = 0;
                             }
                         }
-                        GLD_PC_fn_vUnpackScanline16ToFloat(&stFmt, p_usSrc,
+                        GLD_vConvert16bColors2FloatColorMultipliedByFactorAndAddToDest(&stFmt, p_usSrc,
                             (float *)GLD_PC_g_a_ucFloatRgbScanline, (long)ulWidth, 1.0f);
                         xW = xPos - (float)lIdx;
-                        GLI_PC_fn_vBlendScanlineRGB((float *)GLD_PC_g_a_ucFloatRgbScanline,
+                        GLD_vCompressLineAddToDestAA((float *)GLD_PC_g_a_ucFloatRgbScanline,
                             (float *)GLD_PC_g_a_ucRgbScanline, p_stAttr->dwWidth, lWidth,
                             GLI_PC_g_xBlendOne - xW);
-                        GLD_PC_fn_vUnpackScanline16ToFloat(&stFmt, p_usSrc + lPitchWords,
+                        GLD_vConvert16bColors2FloatColorMultipliedByFactorAndAddToDest(&stFmt, p_usSrc + lPitchWords,
                             (float *)GLD_PC_g_a_ucFloatRgbScanline, (long)ulWidth, 1.0f);
-                        GLI_PC_fn_vBlendScanlineRGB((float *)GLD_PC_g_a_ucFloatRgbScanline,
+                        GLD_vCompressLineAddToDestAA((float *)GLD_PC_g_a_ucFloatRgbScanline,
                             (float *)GLD_PC_g_a_ucRgbScanline, p_stAttr->dwWidth, lWidth, xW);
-                        GLD_PC_fn_vWriteScanlineRgb24((float *)GLD_PC_g_a_ucRgbScanline,
+                        GLD_vConvertFloatColors2ARGBColor((float *)GLD_PC_g_a_ucRgbScanline,
                             p_lBufferDst, lWidth);
                         xPos = xPos + xStep;
                         p_lBufferDst += lWidth * 3;
@@ -520,10 +520,10 @@ void __cdecl GLD_vGetFrontBufferIn24BitsAA(
                         xStep = (float)lHeight / (float)(long)p_stAttr->dwHeight;
                         xW = xStep;
                         if ((unsigned long)lIdx != ulPrevIdx) {
-                            GLI_PC_fn_vBlendScanlineRGB((float *)GLD_PC_g_a_ucFloatRgbScanline,
+                            GLD_vCompressLineAddToDestAA((float *)GLD_PC_g_a_ucFloatRgbScanline,
                                 (float *)GLD_PC_g_a_ucRgbScanline, p_stAttr->dwWidth, lWidth,
                                 (float)lIdx - xPrevPos);
-                            GLD_PC_fn_vWriteScanlineRgb24((float *)GLD_PC_g_a_ucRgbScanline,
+                            GLD_vConvertFloatColors2ARGBColor((float *)GLD_PC_g_a_ucRgbScanline,
                                 p_lBufferDst, lWidth);
                             if (ulRowBytes != 0) {
                                 p_ulZero = (unsigned long *)GLD_PC_g_a_ucRgbScanline;
@@ -535,9 +535,9 @@ void __cdecl GLD_vGetFrontBufferIn24BitsAA(
                             xW = xPos - (float)lIdx;
                         }
                         xPrevPos = xPos;
-                        GLD_PC_fn_vUnpackScanline16ToFloat(&stFmt, p_usSrc,
+                        GLD_vConvert16bColors2FloatColorMultipliedByFactorAndAddToDest(&stFmt, p_usSrc,
                             (float *)GLD_PC_g_a_ucFloatRgbScanline, (long)ulWidth, 1.0f);
-                        GLI_PC_fn_vBlendScanlineRGB((float *)GLD_PC_g_a_ucFloatRgbScanline,
+                        GLD_vCompressLineAddToDestAA((float *)GLD_PC_g_a_ucFloatRgbScanline,
                             (float *)GLD_PC_g_a_ucRgbScanline, p_stAttr->dwWidth, lWidth, xW);
                         xPos = xPos + xStep;
                         p_usSrc += lPitchWords;

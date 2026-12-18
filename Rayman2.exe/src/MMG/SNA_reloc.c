@@ -61,7 +61,7 @@ unsigned char __cdecl SNA_fn_bGetHandleToRelocationTableInBigFile(SNA_PC_tdstStr
 
 #define SNA_C_lRelocTableSize   2560
 
-SNA_PC_tdstGptTable *SNA_g_pGptContext;   /* 0x004B7358 */
+SNA_PC_tdstGptTable *SNA_g_PTCRelocationTable;   /* 0x004B7358 */
 /* 0x5121D6 */
 unsigned char  SNA_PC_g_bSaveLoadFix;
 SNA_PC_tduLoadKey SNA_PC_g_uLoadKey;      /* 0x005116F0 */
@@ -71,7 +71,7 @@ unsigned long  SNA_PC_g_a_ulTableKey[SNA_C_lMaxLoadedTables];     /* 0x00511760 
 unsigned char SNA_PC_g_a_ucRelocFlag[SNA_C_lRelocTableSize];    /* 0x005117E0 */
 int           SNA_PC_g_a_lRelocDelta[SNA_C_lRelocTableSize];    /* 0x005121E0 */
 
-SNA_PC_tdhFile SNA_g_hGptFile;   /* 0x005149BC */
+SNA_PC_tdhFile g_hPointersFile;   /* 0x005149BC */
 
 static const char SNA_C_szModeRb[] = "rb";   /* 0x0049F75C */
 
@@ -184,34 +184,34 @@ void __cdecl SNA_fn_xReadOpenGlobalPointersFile(char *_szPath)
     char a_cTemp[256];
 
     SNA_fn_vInitArrays();
-    SNA_g_hGptFile = SNA_PC_M_hOpenFile(_szPath, SNA_PC_C_ulAccessRead, SNA_PC_C_ulOpenExisting,
+    g_hPointersFile = SNA_PC_M_hOpenFile(_szPath, SNA_PC_C_ulAccessRead, SNA_PC_C_ulOpenExisting,
                                         SNA_PC_C_ulAttributeNormal);
-    if (SNA_g_hGptFile == SNA_PC_C_hInvalidFile) {
+    if (g_hPointersFile == SNA_PC_C_hInvalidFile) {
         strcpy(a_cTemp, _szPath);
         sprintf(_szPath, SNA_C_szFmtCd, (int)g_cCDROM, a_cTemp);
-        SNA_g_hGptFile = SNA_PC_M_hOpenFile(_szPath, SNA_PC_C_ulAccessRead, SNA_PC_C_ulOpenExisting,
+        g_hPointersFile = SNA_PC_M_hOpenFile(_szPath, SNA_PC_C_ulAccessRead, SNA_PC_C_ulOpenExisting,
                                             SNA_PC_C_ulAttributeNormal);
-        while (SNA_g_hGptFile == SNA_PC_C_hInvalidFile) {
+        while (g_hPointersFile == SNA_PC_C_hInvalidFile) {
             int iResponse = SNA_p_iAskInsertCd(SNA_C_szInsertCd,
                                                SNA_C_szInsertCd, MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL);
             if (iResponse == 2) {
                 GLI_FatalExitOrSleep();
             }
-            SNA_g_hGptFile = SNA_PC_M_hOpenFile(_szPath, SNA_PC_C_ulAccessRead, SNA_PC_C_ulOpenExisting,
+            g_hPointersFile = SNA_PC_M_hOpenFile(_szPath, SNA_PC_C_ulAccessRead, SNA_PC_C_ulOpenExisting,
                                                 SNA_PC_C_ulAttributeNormal);
         }
         strcpy(_szPath, a_cTemp);
     }
 
-    if (SNA_g_pGptContext != NULL) {
-        SNA_fn_pFreeRelocationTable(SNA_g_pGptContext);
+    if (SNA_g_PTCRelocationTable != NULL) {
+        SNA_fn_pFreeRelocationTable(SNA_g_PTCRelocationTable);
     }
-    SNA_g_pGptContext = NULL;
-    SNA_g_pGptContext = SNA_fn_pLoadRelocationTable();
+    SNA_g_PTCRelocationTable = NULL;
+    SNA_g_PTCRelocationTable = SNA_fn_pLoadRelocationTable();
 
-    SNA_g_pRelocCursor    = SNA_g_pGptContext->d_stRecord[0].d_stSlot;
-    SNA_g_pRelocCursorEnd = SNA_g_pGptContext->d_stRecord[0].d_stSlot
-                          + SNA_g_pGptContext->d_stRecord[0].ulNbSlots;
+    g_p_stNextPtrRelocInfo    = SNA_g_PTCRelocationTable->d_stRecord[0].d_stSlot;
+    g_p_stAfterLastPtrRelocInfo = SNA_g_PTCRelocationTable->d_stRecord[0].d_stSlot
+                          + SNA_g_PTCRelocationTable->d_stRecord[0].ulNbSlots;
 
     VIG_fn_vAddToProgressBar(1);
 }
@@ -219,45 +219,45 @@ void __cdecl SNA_fn_xReadOpenGlobalPointersFile(char *_szPath)
 /* 0x0044CEC0 */
 void __cdecl SNA_fn_vCloseGlobalPointersFile(void)
 {
-    if (SNA_g_pGptContext != NULL) {
-        SNA_fn_pFreeRelocationTable(SNA_g_pGptContext);
+    if (SNA_g_PTCRelocationTable != NULL) {
+        SNA_fn_pFreeRelocationTable(SNA_g_PTCRelocationTable);
     }
-    SNA_g_pGptContext = NULL;
-    SNA_PC_M_bCloseFile(SNA_g_hGptFile);
+    SNA_g_PTCRelocationTable = NULL;
+    SNA_PC_M_bCloseFile(g_hPointersFile);
     VIG_fn_vAddToProgressBar(1);
-    SNA_g_pRelocCursorEnd = NULL;
-    SNA_g_pRelocCursor    = NULL;
+    g_p_stAfterLastPtrRelocInfo = NULL;
+    g_p_stNextPtrRelocInfo    = NULL;
 }
 
 /* 0x0044CF10 */
-void __cdecl SNA_PC_vReloadGptTable(void)
+void __cdecl SNA_fn_xReadOpenGlobalTextureFile(void)
 {
-    if (SNA_g_pGptContext != NULL) {
-        SNA_fn_pFreeRelocationTable(SNA_g_pGptContext);
+    if (SNA_g_PTCRelocationTable != NULL) {
+        SNA_fn_pFreeRelocationTable(SNA_g_PTCRelocationTable);
     }
-    SNA_g_pGptContext = NULL;
-    SNA_g_pGptContext = SNA_fn_pLoadRelocationTable();
+    SNA_g_PTCRelocationTable = NULL;
+    SNA_g_PTCRelocationTable = SNA_fn_pLoadRelocationTable();
 
-    SNA_g_pRelocCursor    = SNA_g_pGptContext->d_stRecord[0].d_stSlot;
-    SNA_g_pRelocCursorEnd = SNA_g_pGptContext->d_stRecord[0].d_stSlot
-                          + SNA_g_pGptContext->d_stRecord[0].ulNbSlots;
+    g_p_stNextPtrRelocInfo    = SNA_g_PTCRelocationTable->d_stRecord[0].d_stSlot;
+    g_p_stAfterLastPtrRelocInfo = SNA_g_PTCRelocationTable->d_stRecord[0].d_stSlot
+                          + SNA_g_PTCRelocationTable->d_stRecord[0].ulNbSlots;
 }
 
 /* 0x0044CF60 */
-void __cdecl SNA_PC_vReleaseGptTable(void)
+void __cdecl SNA_fn_vCloseGlobalTextureFile(void)
 {
-    if (SNA_g_pGptContext != NULL) {
-        SNA_fn_pFreeRelocationTable(SNA_g_pGptContext);
+    if (SNA_g_PTCRelocationTable != NULL) {
+        SNA_fn_pFreeRelocationTable(SNA_g_PTCRelocationTable);
     }
-    SNA_g_pGptContext = NULL;
-    SNA_g_pRelocCursorEnd = NULL;
-    SNA_g_pRelocCursor    = NULL;
+    SNA_g_PTCRelocationTable = NULL;
+    g_p_stAfterLastPtrRelocInfo = NULL;
+    g_p_stNextPtrRelocInfo    = NULL;
 }
 
 /* 0x0044CFA0 */
 void __cdecl SNA_PC_vRawReadGptFile(void *_p_vBuffer, unsigned long _dwBytes)
 {
-    SNA_PC_M_bReadFile(SNA_g_hGptFile, _p_vBuffer, _dwBytes, &_dwBytes);
+    SNA_PC_M_bReadFile(g_hPointersFile, _p_vBuffer, _dwBytes, &_dwBytes);
 }
 
 /* 0x0044CFC0 */
@@ -268,14 +268,14 @@ unsigned long __cdecl SNA_PC_ulReadAndRelocateLong(void)
     unsigned char ucBlock;
 
     SNA_PC_vRawReadGptFile(&ulValue, 4);
-    if (SNA_g_pRelocCursor < SNA_g_pRelocCursorEnd
-            && ulValue == SNA_g_pRelocCursor->ulValue) {
-        ucModule = SNA_g_pRelocCursor->ucModule;
-        ucBlock  = SNA_g_pRelocCursor->ucBlock;
+    if (g_p_stNextPtrRelocInfo < g_p_stAfterLastPtrRelocInfo
+            && ulValue == g_p_stNextPtrRelocInfo->ulValue) {
+        ucModule = g_p_stNextPtrRelocInfo->ucModule;
+        ucBlock  = g_p_stNextPtrRelocInfo->ucBlock;
         if (SNA_PC_g_a_ucRelocFlag[ucBlock + ucModule * 10] != 0) {
             ulValue += SNA_PC_g_a_lRelocDelta[ucBlock + ucModule * 10];
         }
-        SNA_g_pRelocCursor++;
+        g_p_stNextPtrRelocInfo++;
     }
     return ulValue;
 }
@@ -286,14 +286,14 @@ void __cdecl SNA_PC_vRelocateGptSlot(unsigned long *_p_ulSlot)
     unsigned char ucModule;
     unsigned char ucBlock;
 
-    if (SNA_g_pRelocCursor < SNA_g_pRelocCursorEnd
-            && *_p_ulSlot == SNA_g_pRelocCursor->ulValue) {
-        ucModule = SNA_g_pRelocCursor->ucModule;
-        ucBlock  = SNA_g_pRelocCursor->ucBlock;
+    if (g_p_stNextPtrRelocInfo < g_p_stAfterLastPtrRelocInfo
+            && *_p_ulSlot == g_p_stNextPtrRelocInfo->ulValue) {
+        ucModule = g_p_stNextPtrRelocInfo->ucModule;
+        ucBlock  = g_p_stNextPtrRelocInfo->ucBlock;
         if (SNA_PC_g_a_ucRelocFlag[ucBlock + ucModule * 10] != 0) {
             *_p_ulSlot += SNA_PC_g_a_lRelocDelta[ucBlock + ucModule * 10];
         }
-        SNA_g_pRelocCursor++;
+        g_p_stNextPtrRelocInfo++;
     }
 }
 
@@ -309,13 +309,13 @@ void __cdecl SNA_PC_vReadAndRelocateBlock(int *_p_iBuffer, unsigned int _uiBytes
         SNA_PC_vRawReadGptFile(&_uiBytes, 4 - (_uiBytes & 3));
     piEnd = _p_iBuffer + (_uiBytes >> 2);
     for (; _p_iBuffer < piEnd; _p_iBuffer++) {
-        if (SNA_g_pRelocCursor < SNA_g_pRelocCursorEnd
-                && (unsigned long)*_p_iBuffer == SNA_g_pRelocCursor->ulValue) {
-            ucModule = SNA_g_pRelocCursor->ucModule;
-            ucBlock  = SNA_g_pRelocCursor->ucBlock;
+        if (g_p_stNextPtrRelocInfo < g_p_stAfterLastPtrRelocInfo
+                && (unsigned long)*_p_iBuffer == g_p_stNextPtrRelocInfo->ulValue) {
+            ucModule = g_p_stNextPtrRelocInfo->ucModule;
+            ucBlock  = g_p_stNextPtrRelocInfo->ucBlock;
             if (SNA_PC_g_a_ucRelocFlag[ucBlock + ucModule * 10] != 0)
                 *_p_iBuffer += SNA_PC_g_a_lRelocDelta[ucBlock + ucModule * 10];
-            SNA_g_pRelocCursor++;
+            g_p_stNextPtrRelocInfo++;
         }
     }
 }
@@ -371,11 +371,11 @@ void __cdecl SNA_fn_xReadOpenSoundTableFile(char *_szPath)
         strcpy(_szPath, a_cTemp);
     }
 
-    if (SNA_g_pGptContext != NULL) {
-        SNA_fn_pFreeRelocationTable(SNA_g_pGptContext);
+    if (SNA_g_PTCRelocationTable != NULL) {
+        SNA_fn_pFreeRelocationTable(SNA_g_PTCRelocationTable);
     }
-    SNA_g_pGptContext = NULL;
-    SNA_g_pGptContext = SNA_fn_pLoadRelocationTable();
+    SNA_g_PTCRelocationTable = NULL;
+    SNA_g_PTCRelocationTable = SNA_fn_pLoadRelocationTable();
 }
 
 /* 0x0044D2F0 */
@@ -386,7 +386,7 @@ void __cdecl SNA_fn_vReadAndUpdateSoundPointers(char *_szPath)
     int           *p_iPtr;
     unsigned int   ulId;
 
-    p_stSlot = SNA_g_pGptContext->d_stRecord[0].d_stSlot;
+    p_stSlot = SNA_g_PTCRelocationTable->d_stRecord[0].d_stSlot;
 
     while (!feof(SNA_g_pSndFile)) {
         if (fread(&ulId, 4, 1, SNA_g_pSndFile) == 0
@@ -510,11 +510,11 @@ int __cdecl SNA_fn_bReadAllMemoryBlocks(char *_szFile)
 
     iReadOk = SNA_PC_M_bReadFile(stStream.hFile, &ulMainHeader, 4, &ulRead);
 
-    if (SNA_g_pGptContext != NULL) {
-        SNA_fn_pFreeRelocationTable(SNA_g_pGptContext);
+    if (SNA_g_PTCRelocationTable != NULL) {
+        SNA_fn_pFreeRelocationTable(SNA_g_PTCRelocationTable);
     }
-    SNA_g_pGptContext = NULL;
-    SNA_g_pGptContext = SNA_fn_pLoadRelocationTable();
+    SNA_g_PTCRelocationTable = NULL;
+    SNA_g_PTCRelocationTable = SNA_fn_pLoadRelocationTable();
     VIG_fn_vAddToProgressBar(1);
 
     while (iReadOk != 0) {
@@ -560,11 +560,11 @@ int __cdecl SNA_fn_bReadAllMemoryBlocks(char *_szFile)
                 VIG_fn_vAddToProgressBar(1);
 
                 {
-                    unsigned int   uCount = SNA_g_pGptContext->ucNbRecords;
+                    unsigned int   uCount = SNA_g_PTCRelocationTable->ucNbRecords;
                     unsigned int   uRec = 0;
 
                     if (uCount != 0) {
-                        SNA_PC_tdstGptRecord *p_stScan = SNA_g_pGptContext->d_stRecord;
+                        SNA_PC_tdstGptRecord *p_stScan = SNA_g_PTCRelocationTable->d_stRecord;
                         do {
                             if (p_stScan->ucModule == ucModule &&
                                 p_stScan->ucBlock == ucBlock) {
@@ -576,11 +576,11 @@ int __cdecl SNA_fn_bReadAllMemoryBlocks(char *_szFile)
                     }
 
                     if (uRec < uCount) {
-                        if (SNA_g_pGptContext->d_stRecord[uRec].ulNbSlots != 0) {
+                        if (SNA_g_PTCRelocationTable->d_stRecord[uRec].ulNbSlots != 0) {
                             unsigned int uSlot = 0;
                             do {
                                 SNA_PC_tdstRelocSlot *p_stSlot =
-                                    &SNA_g_pGptContext->d_stRecord[uRec].d_stSlot[uSlot];
+                                    &SNA_g_PTCRelocationTable->d_stRecord[uRec].d_stSlot[uSlot];
                                 unsigned char  ucTargetBlock  = p_stSlot->ucBlock;
                                 unsigned char  ucTargetModule = p_stSlot->ucModule;
                                 int           *p_iPtr;
@@ -601,7 +601,7 @@ int __cdecl SNA_fn_bReadAllMemoryBlocks(char *_szFile)
                                 }
 
                                 uSlot++;
-                            } while (uSlot < SNA_g_pGptContext->d_stRecord[uRec].ulNbSlots);
+                            } while (uSlot < SNA_g_PTCRelocationTable->d_stRecord[uRec].ulNbSlots);
                         }
                         VIG_fn_vAddToProgressBar(1);
                     }
@@ -610,10 +610,10 @@ int __cdecl SNA_fn_bReadAllMemoryBlocks(char *_szFile)
         }
     }
 
-    if (SNA_g_pGptContext != NULL) {
-        SNA_fn_pFreeRelocationTable(SNA_g_pGptContext);
+    if (SNA_g_PTCRelocationTable != NULL) {
+        SNA_fn_pFreeRelocationTable(SNA_g_PTCRelocationTable);
     }
-    SNA_g_pGptContext = NULL;
+    SNA_g_PTCRelocationTable = NULL;
 
     if (stStream.ulChecksum != SNA_g_ulGptHeaderScratch && SNA_PC_fn_bProtectionGate())
         SNA_PC_g_a_ulTableState[SNA_g_ulTableIndex - 1] = ~SNA_PC_g_a_ulTableState[SNA_g_ulTableIndex - 1];

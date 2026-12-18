@@ -13,7 +13,7 @@
      (unsigned int)((int)(xNbPoints) >> 3))
 
 /* 0x00441FC0 */
-void __cdecl MGT_PC_fn_vUnlinkMagnetModification(MGT_tdstMagnetModification *p_stMod)
+void __cdecl MGT_fn_vDeleteMagnetModificationToModifiedObject(MGT_tdstMagnetModification *p_stMod)
 {
     MGT_tdstModifiedObject *p_stObj = MGT_g_aDEF_hModifiedObjects[p_stMod->xIndexOfModifiedObject];
     short sIdx;
@@ -77,13 +77,12 @@ void __cdecl MGT_fn_vDeleteModifiedObjectIfNeeded(short sModuleIdx)
 }
 
 /* 0x00442110 */
-MGT_tdstMagnetModification *__cdecl MGT_PC_fn_p_stFindOrAllocMagnetModification(short sSubTag, short sModuleIdx, void *p_stGeo)
+MGT_tdstMagnetModification *__cdecl MGT_fn_hFindOrAddMagnetModification(short sSubTag, short sModuleIdx, void *p_stGeo)
 {
     MGT_tdstModifiedObject *p_stObj   = MGT_g_aDEF_hModifiedObjects[sModuleIdx];
     short                   sFreeSlot = MGT_MAX_NUMBEROF_MODIFIEDOBJECTS;
     short                   sIdx      = 0;
 
-    /* 0x00441630 */
     (void)p_stGeo;
 
     do {
@@ -114,14 +113,14 @@ MGT_tdstMagnetModification *__cdecl MGT_fn_hCreateMagnetModification(short sActi
     p_stMod->xIndexOfModifiedObject  = sModuleIdx;
     p_stMod->h_SuperObject = 0;
     p_stMod->xNbPoints = p_stObj->p_stMorphedObject->xNbPoints;
-    MGT_PC_fn_vLinkMagnetModification(p_stMod);
+    MGT_fn_vAddMagnetModificationToModifiedObject(p_stMod);
     fn_vMSMagnetAddMagnetModification(hMagnet, p_stMod);
     p_stMod->d_cFieldBitsInfluencedPoints =
         (char *)TMP_fnp_vMalloc(MGT_M_uiBitmapByteCount(p_stMod->xNbPoints));
-    MGT_fn_vClearSubBitmapB(p_stMod);
+    MGT_fn_vClearInfluencedPointsOfMagnetModification(p_stMod);
     p_stMod->d_cFieldBitsModifiedPoints =
         (char *)TMP_fnp_vMalloc(MGT_M_uiBitmapByteCount(p_stMod->xNbPoints));
-    MGT_fn_vClearSubBitmapA(p_stMod);
+    MGT_fn_vClearModifiedPointsOfMagnetModification(p_stMod);
     p_ulDur = (uint32_t *)TMP_fnp_vMalloc((unsigned int)((int)p_stMod->xNbPoints << 2));
     p_stMod->d_ulCurrentDuration = (unsigned long *)p_ulDur;
     memset(p_ulDur, 0, (unsigned int)((int)p_stMod->xNbPoints << 2));
@@ -129,7 +128,7 @@ MGT_tdstMagnetModification *__cdecl MGT_fn_hCreateMagnetModification(short sActi
 }
 
 /* 0x00442260 */
-void __cdecl MGT_fn_vClearSubBitmapA(void *p_stSub)
+void __cdecl MGT_fn_vClearModifiedPointsOfMagnetModification(void *p_stSub)
 {
     MGT_tdstMagnetModification *p_stMod = (MGT_tdstMagnetModification *)p_stSub;
 
@@ -138,7 +137,7 @@ void __cdecl MGT_fn_vClearSubBitmapA(void *p_stSub)
 }
 
 /* 0x004422A0 */
-void __cdecl MGT_fn_vClearSubBitmapB(void *p_stSub)
+void __cdecl MGT_fn_vClearInfluencedPointsOfMagnetModification(void *p_stSub)
 {
     MGT_tdstMagnetModification *p_stMod = (MGT_tdstMagnetModification *)p_stSub;
 
@@ -153,7 +152,7 @@ void __cdecl MGT_fn_vDeleteMagnetModification(MGT_tdstMagnetModification *p_stMo
     TMP_fn_vFree((void **)&p_stMod->d_cFieldBitsModifiedPoints);
     TMP_fn_vFree((void **)&p_stMod->d_ulCurrentDuration);
     if (p_stMod->xIndexOfModifiedObject != -1)
-        MGT_PC_fn_vUnlinkMagnetModification(p_stMod);
+        MGT_fn_vDeleteMagnetModificationToModifiedObject(p_stMod);
     if (p_stMod->xIndexOfActivatedMagnet != -1 &&
         MGT_g_aDEF_hActivatedMagnets[p_stMod->xIndexOfActivatedMagnet] != 0) {
         MS_tdxHandleToMSMagnet hMagnet = M_GetMSHandle(MGT_g_aDEF_hActivatedMagnets[p_stMod->xIndexOfActivatedMagnet], MSMagnet);
@@ -164,7 +163,7 @@ void __cdecl MGT_fn_vDeleteMagnetModification(MGT_tdstMagnetModification *p_stMo
 }
 
 /* 0x00442370 */
-unsigned char __cdecl MGT_fn_bIsSubBitmapANonZero(void *p_stSub)
+unsigned char __cdecl MGT_fn_bIsExistModifiedPointsOnMagnetModification(void *p_stSub)
 {
     MGT_tdstMagnetModification *p_stMod = (MGT_tdstMagnetModification *)p_stSub;
     short          sByteCount = (short)MGT_M_uiBitmapByteCount(p_stMod->xNbPoints);
