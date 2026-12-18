@@ -9619,7 +9619,7 @@
 },
 {
 "addr": "0x00440C60",
-"name": "MGT_PC_fn_vClearActiveMagnet",
+"name": "MGT_fn_vDeleteMagnetFromMagnetList",
 "src": "src/MGT/MGT.c",
 "len": 36,
 "verdict": "EXACT"
@@ -9682,7 +9682,7 @@
 },
 {
 "addr": "0x004413F0",
-"name": "MGT_PC_fn_vClearMagnetModificationTree",
+"name": "MGT_fn_vClearMagnetModificationFlagInHierarchy",
 "src": "src/MGT/MGT.c",
 "len": 41,
 "verdict": "EXACT"

@@ -105,7 +105,7 @@ MGT_tdstMagnetModification *__cdecl MGT_PC_fn_p_stFindOrAllocMagnetModification(
 MGT_tdstMagnetModification *__cdecl MGT_fn_hCreateMagnetModification(short sActivatedMagnet, short sModuleIdx)
 {
     MGT_tdstModifiedObject *p_stObj = g_aModifiedObjects[sModuleIdx];
-    MS_tdxHandleToMSMagnet  hMagnet = M_GetMSHandle(g_aActiveMagnets[sActivatedMagnet], MSMagnet);
+    MS_tdxHandleToMSMagnet  hMagnet = M_GetMSHandle(MGT_g_aDEF_hActivatedMagnets[sActivatedMagnet], MSMagnet);
     MGT_tdstMagnetModification *p_stMod;
     uint32_t               *p_ulDur;
 
@@ -155,8 +155,8 @@ void __cdecl MGT_fn_vDeleteMagnetModification(MGT_tdstMagnetModification *p_stMo
     if (p_stMod->xIndexOfModifiedObject != -1)
         MGT_PC_fn_vUnlinkMagnetModification(p_stMod);
     if (p_stMod->xIndexOfActivatedMagnet != -1 &&
-        g_aActiveMagnets[p_stMod->xIndexOfActivatedMagnet] != 0) {
-        MS_tdxHandleToMSMagnet hMagnet = M_GetMSHandle(g_aActiveMagnets[p_stMod->xIndexOfActivatedMagnet], MSMagnet);
+        MGT_g_aDEF_hActivatedMagnets[p_stMod->xIndexOfActivatedMagnet] != 0) {
+        MS_tdxHandleToMSMagnet hMagnet = M_GetMSHandle(MGT_g_aDEF_hActivatedMagnets[p_stMod->xIndexOfActivatedMagnet], MSMagnet);
         if (hMagnet != NULL)
             fn_vMSMagnetDeleteMagnetModification(hMagnet, p_stMod);
     }

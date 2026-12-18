@@ -71,7 +71,7 @@ void __cdecl MGT_fn_vLastDesInitMagnet(void)
 /* 0x00440B50 */
 void __cdecl MGT_fn_vAddObjectToMagnetList(struct HIE_tdstSuperObject_ *p_stObject)
 {
-    short   sCount = g_lNbActiveMagnets;
+    short   sCount = MGT_g_xMaxIndexOfActivatedMagnet;
     short   sSlot  = sCount;
     short   sLoop;
     struct HIE_tdstSuperObject_ *p_stMagnetObject;
@@ -80,7 +80,7 @@ void __cdecl MGT_fn_vAddObjectToMagnetList(struct HIE_tdstSuperObject_ *p_stObje
     MTH3D_tdstVector         *p_stPosition;
 
     for (sLoop = 0; sLoop < sCount; sLoop++) {
-        p_stMagnetObject = g_aActiveMagnets[sLoop];
+        p_stMagnetObject = MGT_g_aDEF_hActivatedMagnets[sLoop];
         if (p_stMagnetObject == p_stObject) {
             sSlot = sLoop;
             break;
@@ -90,9 +90,9 @@ void __cdecl MGT_fn_vAddObjectToMagnetList(struct HIE_tdstSuperObject_ *p_stObje
     }
 
     if (sSlot != 5) {
-        g_aActiveMagnets[sSlot] = p_stObject;
+        MGT_g_aDEF_hActivatedMagnets[sSlot] = p_stObject;
         if (sSlot == sCount)
-            g_lNbActiveMagnets = (short)(sCount + 1);
+            MGT_g_xMaxIndexOfActivatedMagnet = (short)(sCount + 1);
         hMagnet = M_GetMSHandle(p_stObject, MSMagnet);
         if (hMagnet != NULL) {
             fn_vMSMagnetSetStatus(hMagnet, 2);
@@ -109,14 +109,14 @@ void __cdecl MGT_fn_vDeleteObjectFromMagnetList(struct HIE_tdstSuperObject_ *p_s
 {
     short sIdx;
 
-    for (sIdx = 0; sIdx < g_lNbActiveMagnets; sIdx++) {
-        if (g_aActiveMagnets[sIdx] == p_stObject) {
-            short sNewCount = (short)(g_lNbActiveMagnets - 1);
+    for (sIdx = 0; sIdx < MGT_g_xMaxIndexOfActivatedMagnet; sIdx++) {
+        if (MGT_g_aDEF_hActivatedMagnets[sIdx] == p_stObject) {
+            short sNewCount = (short)(MGT_g_xMaxIndexOfActivatedMagnet - 1);
 
-            g_aActiveMagnets[sIdx] = NULL;
+            MGT_g_aDEF_hActivatedMagnets[sIdx] = NULL;
 
             if (sNewCount != 0)
-                g_lNbActiveMagnets = sNewCount;
+                MGT_g_xMaxIndexOfActivatedMagnet = sNewCount;
 
             fn_vMSMagnetSetStatus(M_GetMSHandle(p_stObject, MSMagnet), 0);
             return;
@@ -125,14 +125,14 @@ void __cdecl MGT_fn_vDeleteObjectFromMagnetList(struct HIE_tdstSuperObject_ *p_s
 }
 
 /* 0x00440C60 */
-void __cdecl MGT_PC_fn_vClearActiveMagnet(short sMagnetIdx)
+void __cdecl MGT_fn_vDeleteMagnetFromMagnetList(short sMagnetIdx)
 {
     short sCount;
 
-    sCount = g_lNbActiveMagnets;
-    g_aActiveMagnets[sMagnetIdx] = NULL;
+    sCount = MGT_g_xMaxIndexOfActivatedMagnet;
+    MGT_g_aDEF_hActivatedMagnets[sMagnetIdx] = NULL;
     if ((int)sMagnetIdx == (int)sCount - 1) {
-        g_lNbActiveMagnets = (short)(g_lNbActiveMagnets - 1);
+        MGT_g_xMaxIndexOfActivatedMagnet = (short)(MGT_g_xMaxIndexOfActivatedMagnet - 1);
     }
 }
 
@@ -143,7 +143,7 @@ void __cdecl MGT_fn_vDeleteMSMagnetIfNeeded(short sMagnetIdx)
     short         sSlot;
     unsigned char ucStatus;
 
-    hTarget = M_GetMSHandle(g_aActiveMagnets[sMagnetIdx], MSMagnet);
+    hTarget = M_GetMSHandle(MGT_g_aDEF_hActivatedMagnets[sMagnetIdx], MSMagnet);
     if (hTarget != NULL) {
         for (sSlot = 0; sSlot < MGT_MAX_NUMBEROF_MODIFIEDOBJECTS; sSlot++) {
             if (fn_hMSMagnetGetMagnetModification(hTarget, sSlot) != (MGT_tdstMagnetModification *)0)
@@ -156,7 +156,7 @@ void __cdecl MGT_fn_vDeleteMSMagnetIfNeeded(short sMagnetIdx)
             return;
         fn_vMSMagnetSetStatus(hTarget, 0);
     }
-    MGT_PC_fn_vClearActiveMagnet(sMagnetIdx);
+    MGT_fn_vDeleteMagnetFromMagnetList(sMagnetIdx);
 }
 
 /* 0x00440CF0 */
@@ -183,8 +183,8 @@ void __cdecl MGT_fn_vUpdateActivatedMagnetsList(void)
     MS_tdxHandleToMSMagnet hTarget;
 
     sIdx = 0;
-    pp_stActive = g_aActiveMagnets;
-    if (0 < g_lNbActiveMagnets) {
+    pp_stActive = MGT_g_aDEF_hActivatedMagnets;
+    if (0 < MGT_g_xMaxIndexOfActivatedMagnet) {
         do {
             if (*pp_stActive != NULL) {
                 hTarget = M_GetMSHandle(*pp_stActive, MSMagnet);
@@ -196,7 +196,7 @@ void __cdecl MGT_fn_vUpdateActivatedMagnetsList(void)
             }
             sIdx = (short)(sIdx + 1);
             pp_stActive++;
-        } while (sIdx < g_lNbActiveMagnets);
+        } while (sIdx < MGT_g_xMaxIndexOfActivatedMagnet);
     }
 }
 
@@ -215,8 +215,8 @@ void __cdecl MGT_fn_vTreatMagnets(void)
         MGT_PC_fn_vResetPendingBitmapsAndUsed();
 
     sMagnetIdx    = 0;
-    piMagnetEntry = g_aActiveMagnets;
-    if (0 < g_lNbActiveMagnets) {
+    piMagnetEntry = MGT_g_aDEF_hActivatedMagnets;
+    if (0 < MGT_g_xMaxIndexOfActivatedMagnet) {
         do {
             MS_tdxHandleToMSMagnet p_target;
 
@@ -274,7 +274,7 @@ void __cdecl MGT_fn_vTreatMagnets(void)
 
             piMagnetEntry++;
             sMagnetIdx = (short)(sMagnetIdx + 1);
-        } while ((short)sMagnetIdx < g_lNbActiveMagnets);
+        } while ((short)sMagnetIdx < MGT_g_xMaxIndexOfActivatedMagnet);
     }
 
     if (g_lNbPendingMagnets != 0)
@@ -312,7 +312,7 @@ void __cdecl MGT_fn_vTreatMagnets(void)
         MGT_fn_vReleaseAllEmptyModifiedObjects();
     }
 
-    if (g_lNbActiveMagnets != 0)
+    if (MGT_g_xMaxIndexOfActivatedMagnet != 0)
         MGT_fn_vUpdateActivatedMagnetsList();
 }
 
@@ -375,7 +375,7 @@ void __cdecl MGT_PC_fn_vDestroyUnusedPendingModifs(void)
     }
 }
 
-void __cdecl MGT_PC_fn_vClearMagnetModificationTree(struct HIE_tdstSuperObject_ *p_stSuper);
+void __cdecl MGT_fn_vClearMagnetModificationFlagInHierarchy(struct HIE_tdstSuperObject_ *p_stSuper);
 unsigned char __cdecl MGT_fn_bComputeInfluenceOnSuperObject(MS_tdxHandleToMSMagnet p_stTarget, short sSubTag, float fRadiusSq, struct HIE_tdstSuperObject_ *p_stSuper);
 void __cdecl MGT_fn_vComputeInfluence(struct HIE_tdstSuperObject_ *hMagnetSO, MS_tdxHandleToMSMagnet p_stTarget, short sMagnetIdx)
 {
@@ -390,7 +390,7 @@ void __cdecl MGT_fn_vComputeInfluence(struct HIE_tdstSuperObject_ *hMagnetSO, MS
     MGT_fn_vSetTargetModificationsUsed(p_stTarget, 0);
     fFar = fn_xMSMagnetGetFar(p_stTarget);
     fFarSq = MTH_M_xSqr(fFar);
-    MGT_PC_fn_vClearMagnetModificationTree(SECT_hFatherSector);
+    MGT_fn_vClearMagnetModificationFlagInHierarchy(SECT_hFatherSector);
     p_stSector = fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hMagnetSO, SectInfo));
     MGT_fn_bComputeInfluenceOnSuperObject(p_stTarget, sMagnetIdx, fFarSq, p_stSector);
 
@@ -412,7 +412,7 @@ void __cdecl MGT_fn_vComputeInfluence(struct HIE_tdstSuperObject_ *hMagnetSO, MS
     if (sSlot == MGT_MAX_NUMBEROF_MODIFIEDOBJECTS) {
         if (fn_lMSMagnetGetStatus(p_stTarget) == 3) {
             fn_vMSMagnetSetStatus(p_stTarget, 0);
-            MGT_PC_fn_vClearActiveMagnet(sMagnetIdx);
+            MGT_fn_vDeleteMagnetFromMagnetList(sMagnetIdx);
         }
     }
 }
@@ -491,14 +491,14 @@ unsigned char __cdecl MGT_fn_bComputeInfluenceOnSuperObject(MS_tdxHandleToMSMagn
 }
 
 /* 0x004413F0 */
-void __cdecl MGT_PC_fn_vClearMagnetModificationTree(struct HIE_tdstSuperObject_ *p_stSuper)
+void __cdecl MGT_fn_vClearMagnetModificationFlagInHierarchy(struct HIE_tdstSuperObject_ *p_stSuper)
 {
     struct HIE_tdstSuperObject_ *iChild;
 
     HIE_fn_vSetMagnetModification(p_stSuper, 0);
     for (iChild = p_stSuper->hFirstElementDyn; iChild != NULL;
          iChild = iChild->hNextBrotherDyn) {
-        MGT_PC_fn_vClearMagnetModificationTree(iChild);
+        MGT_fn_vClearMagnetModificationFlagInHierarchy(iChild);
     }
 }
 
@@ -685,7 +685,7 @@ unsigned char __cdecl MGT_fn_bMorphMagnetModif(MGT_tdstMagnetModification *p_stM
     p_cObjBits = p_stObj->d_cFieldBitsAlreadyInfluencedPoints;
     p_stGeo    = p_stObj->p_stMorphedObject;
 
-    if (g_aActiveMagnets[p_stMod->xIndexOfActivatedMagnet] == NULL) {
+    if (MGT_g_aDEF_hActivatedMagnets[p_stMod->xIndexOfActivatedMagnet] == NULL) {
 
         p_stPosA = p_stObj->d_stOriginalPosition;
         p_stOut  = p_stGeo->d_stListOfPoints;
@@ -714,7 +714,7 @@ unsigned char __cdecl MGT_fn_bMorphMagnetModif(MGT_tdstMagnetModification *p_stM
         }
     } else {
 
-        hTarget = M_GetMSHandle(g_aActiveMagnets[p_stMod->xIndexOfActivatedMagnet], MSMagnet);
+        hTarget = M_GetMSHandle(MGT_g_aDEF_hActivatedMagnets[p_stMod->xIndexOfActivatedMagnet], MSMagnet);
         if (hTarget == NULL)
             return 0;
 

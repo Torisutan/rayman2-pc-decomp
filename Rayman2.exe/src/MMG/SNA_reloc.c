@@ -47,15 +47,15 @@ static SNA_tdstLoadListEntry SNA_gs_aLoadList[10] = {
 
 #include "GAM/GAM_globals.h"
 
-static const char SNA_C_szFmtFix[]   = "%s\\Fix";
-static const char SNA_C_szFmtLevel[] = "%s\\%s\\%s";
-static const char SNA_C_szFmtCd[]    = "%c\\\\%s";
-static const char SNA_C_szInsertCd[] = "Please insert the CD";
-static const char SNA_C_szExtRtb[]   = ".rtb";
-static const char SNA_C_szExtRtp[]   = ".rtp";
-static const char SNA_C_szExtRts[]   = ".rts";
-static const char SNA_C_szExtRtt[]   = ".rtt";
-static const char SNA_C_szExtRtl[]   = ".rtl";
+#define SNA_C_szFmtFix     "%s\\Fix"
+#define SNA_C_szFmtLevel   "%s\\%s\\%s"
+#define SNA_C_szFmtCd      "%c\\\\%s"
+#define SNA_C_szInsertCd   "Please insert the CD"
+#define SNA_C_szExtRtb     ".rtb"
+#define SNA_C_szExtRtp     ".rtp"
+#define SNA_C_szExtRts     ".rts"
+#define SNA_C_szExtRtt     ".rtt"
+#define SNA_C_szExtRtl     ".rtl"
 unsigned char __cdecl SNA_fn_bGetHandleToRelocationTableInBigFile(SNA_PC_tdstStream *_p_stFile);   /* 0x0044E8A0 */
 #define SNA_p_iAskInsertCd(t, c, s) Erm_fn_iMessageBox((char *)(t), (char *)(c), (unsigned int)(s))
 
@@ -139,7 +139,7 @@ FILE  *SNA_g_pSndFile;   /* 0x005149B8 */
         SNA_PC_M_vScrubStubCall(p_ucStub); \
     }
 
-static const char SNA_PC_szFmtCdLevels[] = "%c\\\\%s\\%s";
+#define SNA_PC_szFmtCdLevels "%c\\\\%s\\%s"
 
 extern char *SNA_PC_a_pszLevelFile[24];   /* 0x004A2090 */
 char *SNA_PC_a_pszLevelFile[24] = {
@@ -170,8 +170,7 @@ HANDLE __cdecl SNA_fn_hGetOffSetInBigFileWithSinusHeader(DWORD *p_ulOffset);
 
 HANDLE __cdecl SNA_fn_hGetOffSetInBigFileWithSinusHeader(DWORD *p_ulOffset);
 
-/* 0x004A2270 */
-static const char SNA_PC_szCdromNotFound[] = "CDROM not found!";
+#define SNA_PC_szCdromNotFound "CDROM not found!"
 
 /* 0x00492770 */
 unsigned char __cdecl SNA_PC_fn_bProtectionGate(void)
