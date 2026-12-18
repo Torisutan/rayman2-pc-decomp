@@ -2,6 +2,7 @@
 #include <pbt.h>
 #include "GAM/GAM_globals.h"
 #include "GAM/GAM_types.h"
+#include "GAM/Initeng.h"
 #include "GLI/misc_trivial.h"
 #include "GLI/Camera.h"
 #include "POS/POS_types.h"
@@ -105,7 +106,7 @@ unsigned long GAM_PC_g_ulMainThreadId;   /* 0x004A6A94 */
 /* 0x0049F01C */
 static unsigned char GAM_PC_gs_ucErmChannelIdB = 0xFF;
 
-void fn_vInitEngineWhenInitApplication(void)
+void GAM_PC_fn_vInitModulesWhenInitApplication(void)
 {
 
     if (g_ucErmModuleId == C_ucModuleNotInitialized)
@@ -122,7 +123,7 @@ void fn_vInitEngineWhenInitApplication(void)
     if (GAM_PC_gs_ucErmChannelIdB == C_ucModuleNotInitialized)
         GAM_PC_gs_ucErmChannelIdB = Erm_fn_ucInitErrMsg();
 
-    GAM_PC_fn_vInitEngineModules();
+    fn_vInitEngineWhenInitApplication();
 }
 void GAM_PC_fn_vClearAndFlipDevice(void)
 {
@@ -1005,7 +1006,7 @@ int __stdcall GAM_PC_fn_WinMain(HINSTANCE hInstance,
         _emit 0x90
     }
 
-    fn_vInitEngineWhenInitApplication();
+    GAM_PC_fn_vInitModulesWhenInitApplication();
 
     /* 0x401F41 */
     if (GAM_fn_bCreateMainWindow(hInstance, iShowCmd) == 0)

@@ -35,18 +35,18 @@ extern char FIL_g_aaszPathRegistry[FIL_PATH_BUFFER_COUNT][FIL_PATH_BUFFER_SIZE];
 extern unsigned char FIL_g_ucFILModuleId;
 
 /* 0x00492860 */
-void FIL_PC_fn_vInitTempPath(void);
+void fn_vComputeTempDataPath(void);
 
 void  __cdecl FIL_PC_fn_vSetSoundDir(char *szDirectory);   /* 0x00492650 */
 char *__cdecl FIL_PC_fn_szGetSoundDir(void);           /* 0x00492680 */
-void  __cdecl FIL_PC_fn_vSetDataDir(char *szDirectory);    /* 0x00492690 */
+void  __cdecl fn_vSetGameDataPath(char *szDirectory);    /* 0x00492690 */
 char *__cdecl fn_szGetGameDataPath(void);            /* 0x004926c0 */
 
-void  __cdecl FIL_PC_fn_vSetDirectoryOfSaveGame(char *szDirectory);  char *__cdecl FIL_PC_fn_szGetDirectoryOfSaveGame(void);  /* 0x4face8 */
-void  __cdecl FIL_PC_fn_vSetDirectoryOfWorld(char *szDirectory);                                                            /* 0x4fadec */
-void  __cdecl FIL_PC_fn_vSetDirectoryOfLevels(char *szDirectory);    char *__cdecl fn_szGetLevelsDataPath(void);    /* 0x4faef0 */
-void  __cdecl FIL_PC_fn_vSetSecondDirectoryOfSound(char *szDirectory);                                                    /* 0x4faff4 */
-void  __cdecl FIL_PC_fn_vSetDirectoryOfSound(char *szDirectory);                                                            /* 0x4fb0f8 */
-void  __cdecl FIL_PC_fn_vSetDirectoryOfVignettes(char *szDirectory); char *__cdecl fn_szGetVignettesDataPath(void); /* 0x4fb300 */
-void  __cdecl FIL_PC_fn_vSetDirectoryOfOptions(char *szDirectory);   char *__cdecl FIL_PC_fn_szGetDirectoryOfOptions(void);   /* 0x4fb404 */
+void  __cdecl fn_vSetSaveGameDataPath(char *szDirectory);  char *__cdecl FIL_PC_fn_szGetDirectoryOfSaveGame(void);  /* 0x4face8 */
+void  __cdecl fn_vSetWorldDataPath(char *szDirectory);                                                            /* 0x4fadec */
+void  __cdecl fn_vSetLevelsDataPath(char *szDirectory);    char *__cdecl fn_szGetLevelsDataPath(void);    /* 0x4faef0 */
+void  __cdecl fn_vSetSoundDataPath(char *szDirectory);                                                    /* 0x4faff4 */
+void  __cdecl fn_vSetGraphicsClassesDataPath(char *szDirectory);                                                            /* 0x4fb0f8 */
+void  __cdecl fn_vSetVignettesDataPath(char *szDirectory); char *__cdecl fn_szGetVignettesDataPath(void); /* 0x4fb300 */
+void  __cdecl fn_vSetOptionsDataPath(char *szDirectory);   char *__cdecl FIL_PC_fn_szGetDirectoryOfOptions(void);   /* 0x4fb404 */
 char *__cdecl FIL_PC_fn_szGetTempPath(void);                                                                            /* 0x4fb508 */

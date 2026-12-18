@@ -33,6 +33,12 @@ struct GLI_tdstTexture_;
 extern CPA_EXPORT void              TEX_vSetTextureQualityLevel     (struct GLI_tdstTexture_ *p_stTexture , char ucTextQuality);
 extern CPA_EXPORT unsigned char     TEX_ucGetTextureQualityLevel    (struct GLI_tdstTexture_ *p_stTexture);
 
+/* 0x004250C0 */
+void GLI_vIniTextRead( void );
+
+/* 0x00423610 */
+void TEX_SetNameOfBinaryFile(unsigned char *p_ucBinaryFile);
+
 #ifdef __cplusplus
 }
 #endif

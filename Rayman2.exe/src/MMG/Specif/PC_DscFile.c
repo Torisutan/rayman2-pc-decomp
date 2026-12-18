@@ -313,22 +313,22 @@ void __cdecl SNA_fn_vReadDirectoriesDescFromFile(void)
             SNA_fn_vReadStringFromFile(szName);
             strcpy(szPath0, fn_szGetGameDataPath());
             strcat(szPath0, szName);
-            FIL_PC_fn_vSetDirectoryOfWorld(szPath0);
+            fn_vSetWorldDataPath(szPath0);
             break;
         case 0x2c:
             SNA_fn_vReadStringFromFile(szName);
             strcpy(szPath0, fn_szGetGameDataPath());
             strcat(szPath0, szName);
-            FIL_PC_fn_vSetDirectoryOfLevels(szPath0);
+            fn_vSetLevelsDataPath(szPath0);
             break;
         case 0x2d:
             SNA_fn_vReadStringFromFile(szName);
             strcpy(szPath0, fn_szGetGameDataPath());
             strcat(szPath0, szName);
-            FIL_PC_fn_vSetDirectoryOfSound(szPath0);
+            fn_vSetGraphicsClassesDataPath(szPath0);
             strcpy(szPath1, fn_szGetGameDataPath());
             strcat(szPath1, szName);
-            FIL_PC_fn_vSetSecondDirectoryOfSound(szPath1);
+            fn_vSetSoundDataPath(szPath1);
             strcat(szPath1, "\\");
             SND_fn_vAddDataDirectory(szPath1);
             strcpy(szPath2, szPath1);
@@ -344,13 +344,13 @@ void __cdecl SNA_fn_vReadDirectoriesDescFromFile(void)
             strcpy(szPath0, fn_szGetGameDataPath());
             strcat(szPath0, szName);
 #endif
-            FIL_PC_fn_vSetDirectoryOfSaveGame(szPath0);
+            fn_vSetSaveGameDataPath(szPath0);
             break;
         case 0x30:
             SNA_fn_vReadStringFromFile(szName);
             strcpy(szPath0, fn_szGetGameDataPath());
             strcat(szPath0, szName);
-            FIL_PC_fn_vSetDirectoryOfVignettes(szPath0);
+            fn_vSetVignettesDataPath(szPath0);
             break;
         case 0x31:
             SNA_fn_vReadStringFromFile(szName);
@@ -360,7 +360,7 @@ void __cdecl SNA_fn_vReadDirectoriesDescFromFile(void)
             strcpy(szPath0, fn_szGetGameDataPath());
             strcat(szPath0, szName);
 #endif
-            FIL_PC_fn_vSetDirectoryOfOptions(szPath0);
+            fn_vSetOptionsDataPath(szPath0);
             break;
         default:
             break;

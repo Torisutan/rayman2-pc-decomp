@@ -11,9 +11,8 @@ void          __cdecl GLI_PC_fn_vEndScene(unsigned short hDevice);   /* 0x420b10
 void          __cdecl GLI_vCopyRLI2ComputeBufferISI(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals,
                                                 struct ISI_tdstColor_ *d_stColor, long lIndex, long lCount); /* 0x00428DA0 */
 
-void          __cdecl GLI_PC_fn_vSetTexArchiveFileName(const char *name);          /* 0x004a05c0 */
-void          __cdecl GLI_PC_fn_vLoadTexGlobalsTail(void);     /* 0x00423640 */
-void          __cdecl GLI_PC_fn_vLoadTexGlobalsFull(void);     /* 0x004237f0 */
+void          __cdecl TEX_vLoadGlobales(void);     /* 0x00423640 */
+void          __cdecl TEX_vLoadGlobalesFix(void);     /* 0x004237f0 */
 
 /* 0x005040B0 */
 extern MTH_tdxReal GLI_PC_g_a3_xMirrorPlaneNormal[3];

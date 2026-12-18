@@ -96,7 +96,7 @@ char *__cdecl FIL_PC_fn_szGetSoundDir(void)
 }
 
 /* 0x00492690 */
-void __cdecl FIL_PC_fn_vSetDataDir(char *szDirectory)
+void __cdecl fn_vSetGameDataPath(char *szDirectory)
 {
     strcpy(FIL_PATH_BUFFER(0), szDirectory);
 }
@@ -108,33 +108,33 @@ char *__cdecl fn_szGetGameDataPath(void)
 }
 
 /* 0x004926d0 */
-void  __cdecl FIL_PC_fn_vSetDirectoryOfSaveGame(char *szDirectory) { strcpy(FIL_PATH_BUFFER(2), szDirectory); }
+void  __cdecl fn_vSetSaveGameDataPath(char *szDirectory) { strcpy(FIL_PATH_BUFFER(2), szDirectory); }
 char *__cdecl FIL_PC_fn_szGetDirectoryOfSaveGame(void)          { return FIL_PATH_BUFFER(2); }
 
 /* 0x00492710 */
-void  __cdecl FIL_PC_fn_vSetDirectoryOfWorld(char *szDirectory) { strcpy(FIL_PATH_BUFFER(3), szDirectory); }
+void  __cdecl fn_vSetWorldDataPath(char *szDirectory) { strcpy(FIL_PATH_BUFFER(3), szDirectory); }
 
 /* 0x00492740 */
-void  __cdecl FIL_PC_fn_vSetDirectoryOfLevels(char *szDirectory) { strcpy(FIL_PATH_BUFFER(4), szDirectory); }
+void  __cdecl fn_vSetLevelsDataPath(char *szDirectory) { strcpy(FIL_PATH_BUFFER(4), szDirectory); }
 char *__cdecl fn_szGetLevelsDataPath(void)          { return FIL_PATH_BUFFER(4); }
 
 /* 0x00492780 */
-void  __cdecl FIL_PC_fn_vSetSecondDirectoryOfSound(char *szDirectory) { strcpy(FIL_PATH_BUFFER(5), szDirectory); }
+void  __cdecl fn_vSetSoundDataPath(char *szDirectory) { strcpy(FIL_PATH_BUFFER(5), szDirectory); }
 
 /* 0x004927b0 */
-void  __cdecl FIL_PC_fn_vSetDirectoryOfSound(char *szDirectory) { strcpy(FIL_PATH_BUFFER(6), szDirectory); }
+void  __cdecl fn_vSetGraphicsClassesDataPath(char *szDirectory) { strcpy(FIL_PATH_BUFFER(6), szDirectory); }
 
 /* 0x004927e0 */
-void  __cdecl FIL_PC_fn_vSetDirectoryOfVignettes(char *szDirectory) { strcpy(FIL_PATH_BUFFER(8), szDirectory); }
+void  __cdecl fn_vSetVignettesDataPath(char *szDirectory) { strcpy(FIL_PATH_BUFFER(8), szDirectory); }
 
 char *__cdecl fn_szGetVignettesDataPath(void)          { return FIL_PATH_BUFFER(8); }
 
 /* 0x00492820 */
-void  __cdecl FIL_PC_fn_vSetDirectoryOfOptions(char *szDirectory) { strcpy(FIL_PATH_BUFFER(9), szDirectory); }
+void  __cdecl fn_vSetOptionsDataPath(char *szDirectory) { strcpy(FIL_PATH_BUFFER(9), szDirectory); }
 char *__cdecl FIL_PC_fn_szGetDirectoryOfOptions(void)          { return FIL_PATH_BUFFER(9); }
 
 /* 0x00492860 */
-void FIL_PC_fn_vInitTempPath(void)
+void fn_vComputeTempDataPath(void)
 {
     char  *szTemp = FIL_PATH_BUFFER(10);   /* 0x004fb508 */
     size_t ulLen;

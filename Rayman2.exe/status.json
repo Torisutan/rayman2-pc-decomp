@@ -1,7 +1,7 @@
 [
 {
 "addr": "0x00401000",
-"name": "fn_vInitEngineWhenInitApplication",
+"name": "GAM_PC_fn_vInitModulesWhenInitApplication",
 "src": "src/GAM/GameITF.c",
 "len": 77,
 "verdict": "EXACT"
@@ -631,7 +631,7 @@
 },
 {
 "addr": "0x00403690",
-"name": "GAM_PC_fn_vInitEngineModules",
+"name": "fn_vInitEngineWhenInitApplication",
 "src": "src/GAM/Initeng.c",
 "len": 154,
 "verdict": "EXACT"
@@ -2020,7 +2020,7 @@
 "name": "fn_bIsThisZdeInClashWithCharacterZdeOfTypes",
 "src": "src/GAM/ZdxStuff.c",
 "len": 743,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040D290",
@@ -2055,7 +2055,7 @@
 "name": "fn_bThisTypeFromOneVsThisTypeFromTwo",
 "src": "src/GAM/ZdxStuff.c",
 "len": 549,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040D7A0",
@@ -2307,7 +2307,7 @@
 "name": "PLA_fn_vSetCurrFrame",
 "src": "src/GAM/PlayAnim/PlayAnim.c",
 "len": 277,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040FE50",
@@ -2601,21 +2601,21 @@
 "name": "RetMicroSonoreDNX",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00411800",
 "name": "RetMicroSonoreDNY",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00411890",
 "name": "RetMicroSonoreDNZ",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00411920",
@@ -2629,7 +2629,7 @@
 "name": "RetMicroSonoreDTY",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00411A40",
@@ -5366,7 +5366,7 @@
 "name": "GEO_xComputeSpriteRadius",
 "src": "src/GEO/GeoBdVol.c",
 "len": 65,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0041BA30",
@@ -6546,21 +6546,21 @@
 },
 {
 "addr": "0x00423610",
-"name": "GLI_PC_fn_vSetTexArchiveFileName",
+"name": "TEX_SetNameOfBinaryFile",
 "src": "src/GLI/TexGlob.c",
 "len": 41,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00423640",
-"name": "GLI_PC_fn_vLoadTexGlobalsTail",
+"name": "TEX_vLoadGlobales",
 "src": "src/GLI/TexGlob.c",
 "len": 417,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004237F0",
-"name": "GLI_PC_fn_vLoadTexGlobalsFull",
+"name": "TEX_vLoadGlobalesFix",
 "src": "src/GLI/TexGlob.c",
 "len": 405,
 "verdict": "EXACT"
@@ -6959,7 +6959,7 @@
 },
 {
 "addr": "0x004250C0",
-"name": "GLI_PC_fn_vEmptyTextureCache",
+"name": "GLI_vIniTextRead",
 "src": "src/GLI/Texture.c",
 "len": 16,
 "verdict": "EXACT"
@@ -7844,7 +7844,7 @@
 "name": "GLI_PC_ulVerifyTextureIsReallyAlpha",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 42,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0042C280",
@@ -9559,7 +9559,7 @@
 "name": "MEC_fn_vEdgeAnalysis",
 "src": "src/MEC/MECCol.c",
 "len": 1707,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x004405D0",
@@ -9580,7 +9580,7 @@
 "name": "MTH_fn_vVectorPlaneProjection",
 "src": "src/MEC/DNMMTH.c",
 "len": 231,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x004407A0",
@@ -11159,35 +11159,35 @@
 },
 {
 "addr": "0x0044CFA0",
-"name": "SNA_PC_vRawReadGptFile",
+"name": "SNA_fn_vReadBlockInGlobalPointersFile",
 "src": "src/MMG/SNA_reloc.c",
 "len": 30,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0044CFC0",
-"name": "SNA_PC_ulReadAndRelocateLong",
+"name": "SNA_fn_vReadPointerFromGlobalPointersFile",
 "src": "src/MMG/SNA_reloc.c",
 "len": 117,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0044D040",
-"name": "SNA_PC_vRelocateGptSlot",
+"name": "SNA_fn_vRelocateTexturePointer",
 "src": "src/MMG/SNA_reloc.c",
 "len": 113,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0044D0B0",
-"name": "SNA_PC_vReadAndRelocateBlock",
+"name": "SNA_fn_vReadStructureFromGlobalPointersFile",
 "src": "src/MMG/SNA_reloc.c",
 "len": 178,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0044D160",
-"name": "SNA_PC_vReadAndRelocateArray",
+"name": "SNA_fn_vReadArrayFromGlobalPointersFile",
 "src": "src/MMG/SNA_reloc.c",
 "len": 48,
 "verdict": "MISMATCH"
@@ -11215,28 +11215,28 @@
 },
 {
 "addr": "0x0044D3A0",
-"name": "SNA_PC_vSortLoadList",
+"name": "SNA_fn_vSortAnArray",
 "src": "src/MMG/SNA_reloc.c",
 "len": 102,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0044D410",
-"name": "SNA_PC_fn_vSetSaveLoadFix",
+"name": "SNA_fn_vSetSaveLoadFix",
 "src": "src/MMG/SNA_reloc.c",
 "len": 8,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0044D420",
-"name": "SNA_PC_fn_vSetSaveLoadLevel",
+"name": "SNA_fn_vSetSaveLoadLevel",
 "src": "src/MMG/SNA_reloc.c",
 "len": 8,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0044D430",
-"name": "SNA_PC_bIsBlockInLoadList",
+"name": "SNA_fn_bLoadThisModuleBloc",
 "src": "src/MMG/SNA_reloc.c",
 "len": 98,
 "verdict": "EXACT"
@@ -15956,7 +15956,7 @@
 "addr": "0x0045F530",
 "name": "VIG_fn_vRefreshBarToVignette",
 "src": "src/VIG/Vignette.c",
-"len": 678,
+"len": 688,
 "verdict": "MISMATCH"
 },
 {
@@ -15978,7 +15978,7 @@
 "name": "GLI_PC_fn_szStristr",
 "src": "src/VIG/Vignette.c",
 "len": 92,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0045FBF0",
@@ -16026,7 +16026,7 @@
 "addr": "0x004600C0",
 "name": "AGO_vCreatePart",
 "src": "src/AGO/AGO.c",
-"len": 923,
+"len": 937,
 "verdict": "MISMATCH"
 },
 {
@@ -16159,7 +16159,7 @@
 "addr": "0x004626B0",
 "name": "CreateType35AGO",
 "src": "src/AGO/AGO.c",
-"len": 458,
+"len": 464,
 "verdict": "MISMATCH"
 },
 {
@@ -20066,7 +20066,7 @@
 "name": "CAM_fn_vComputeSpeed",
 "src": "src/AI/CAM_Base.c",
 "len": 1580,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00485180",
@@ -21641,7 +21641,7 @@
 "name": "INT_fn_bIntersectSegmentWithFaceOfGeometricObject",
 "src": "src/INT/IntersGO.c",
 "len": 1613,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0048EE70",
@@ -21655,7 +21655,7 @@
 "name": "INT_fn_bGetInclusionPointInGeometricObject",
 "src": "src/INT/IntersGO.c",
 "len": 596,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0048F610",
@@ -21883,7 +21883,7 @@
 },
 {
 "addr": "0x00492690",
-"name": "FIL_PC_fn_vSetDataDir",
+"name": "fn_vSetGameDataPath",
 "src": "src/FIL/File.c",
 "len": 41,
 "verdict": "EXACT"
@@ -21897,7 +21897,7 @@
 },
 {
 "addr": "0x004926D0",
-"name": "FIL_PC_fn_vSetDirectoryOfSaveGame",
+"name": "fn_vSetSaveGameDataPath",
 "src": "src/FIL/File.c",
 "len": 41,
 "verdict": "EXACT"
@@ -21911,14 +21911,14 @@
 },
 {
 "addr": "0x00492710",
-"name": "FIL_PC_fn_vSetDirectoryOfWorld",
+"name": "fn_vSetWorldDataPath",
 "src": "src/FIL/File.c",
 "len": 41,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00492740",
-"name": "FIL_PC_fn_vSetDirectoryOfLevels",
+"name": "fn_vSetLevelsDataPath",
 "src": "src/FIL/File.c",
 "len": 41,
 "verdict": "EXACT"
@@ -21932,21 +21932,21 @@
 },
 {
 "addr": "0x00492780",
-"name": "FIL_PC_fn_vSetSecondDirectoryOfSound",
+"name": "fn_vSetSoundDataPath",
 "src": "src/FIL/File.c",
 "len": 41,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004927B0",
-"name": "FIL_PC_fn_vSetDirectoryOfSound",
+"name": "fn_vSetGraphicsClassesDataPath",
 "src": "src/FIL/File.c",
 "len": 41,
 "verdict": "EXACT"
 },
 {
 "addr": "0x004927E0",
-"name": "FIL_PC_fn_vSetDirectoryOfVignettes",
+"name": "fn_vSetVignettesDataPath",
 "src": "src/FIL/File.c",
 "len": 41,
 "verdict": "EXACT"
@@ -21960,7 +21960,7 @@
 },
 {
 "addr": "0x00492820",
-"name": "FIL_PC_fn_vSetDirectoryOfOptions",
+"name": "fn_vSetOptionsDataPath",
 "src": "src/FIL/File.c",
 "len": 41,
 "verdict": "EXACT"
@@ -21974,7 +21974,7 @@
 },
 {
 "addr": "0x00492860",
-"name": "FIL_PC_fn_vInitTempPath",
+"name": "fn_vComputeTempDataPath",
 "src": "src/FIL/File.c",
 "len": 87,
 "verdict": "EXACT"

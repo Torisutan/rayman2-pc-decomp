@@ -4,7 +4,7 @@
 extern "C" {
 #endif
 
-extern unsigned char  SNA_PC_g_bSaveLoadFix;
+extern unsigned char  g_bSaveLoadFix;
 /* 0x005116F0 */
 typedef union SNA_PC_tduLoadKey_
 {
@@ -64,9 +64,9 @@ typedef struct SNA_tdstLoadListEntry_
     long           lBlockId;
 } SNA_tdstLoadListEntry;
 
-void          __cdecl SNA_PC_vSortLoadList(SNA_tdstLoadListEntry *_p_stList,
+void          __cdecl SNA_fn_vSortAnArray(SNA_tdstLoadListEntry *_p_stList,
                                            int _iCount);          /* 0x0044D3A0 */
-unsigned long __cdecl SNA_PC_bIsBlockInLoadList(unsigned char _ucModuleId,
+unsigned long __cdecl SNA_fn_bLoadThisModuleBloc(unsigned char _ucModuleId,
                                                 char _cBlockId);  /* 0x0044D430 */
 void          __cdecl SNA_fn_vInitArrays(void);               /* 0x0044D4A0 */
 void          __cdecl SNA_fn_pFreeRelocationTable(SNA_PC_tdstGptTable *_p_stGpt); /* 0x0044DDE0 */
@@ -74,13 +74,13 @@ SNA_PC_tdstGptTable *__cdecl SNA_fn_pLoadRelocationTable(void);         /* 0x004
 unsigned char __cdecl SNA_fn_bGetHandleToRelocationTable(void *_p_stFile);/* 0x0044D990 */
 int           __cdecl SNA_fn_bReadAllMemoryBlocks(char *_szFile);    /* 0x0044D4F0 */
 
-void          __cdecl SNA_PC_vRawReadGptFile(void *_p_vBuffer,
+void          __cdecl SNA_fn_vReadBlockInGlobalPointersFile(void *_p_vBuffer,
                                              unsigned long _dwBytes);   /* 0x0044CFA0 */
 void          __cdecl SNA_fn_xReadOpenGlobalPointersFile(char *_szPath);               /* 0x0044CD60 */
-unsigned long __cdecl SNA_PC_ulReadAndRelocateLong(void);              /* 0x0044CFC0 */
-void          __cdecl SNA_PC_vReadAndRelocateBlock(int *_p_iBuffer,
+unsigned long __cdecl SNA_fn_vReadPointerFromGlobalPointersFile(void);              /* 0x0044CFC0 */
+void          __cdecl SNA_fn_vReadStructureFromGlobalPointersFile(int *_p_iBuffer,
                                                    unsigned int _uiBytes); /* 0x0044D0B0 */
-void          __cdecl SNA_PC_vReadAndRelocateArray(int *_p_iBuffer, int _iCount,
+void          __cdecl SNA_fn_vReadArrayFromGlobalPointersFile(int *_p_iBuffer, int _iCount,
                                                    unsigned int _uiElemSize); /* 0x0044D160 */
 void          __cdecl SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(void *_p_vBuffer, int _iCount,
                                            unsigned int _uiElemSize);   /* 0x0044D190 */
@@ -88,8 +88,8 @@ void          __cdecl SNA_fn_vCloseGlobalPointersFile(void);                    
 void          __cdecl SNA_fn_xReadOpenSoundTableFile(char *_szPath);              /* 0x0044D1E0 */
 void          __cdecl SNA_fn_vReadAndUpdateSoundPointers(char *_szPath);      /* 0x0044D2F0 */
 
-void          SNA_PC_fn_vSetSaveLoadFix(void);                          /* 0x0044D410 */
-void          __cdecl SNA_PC_fn_vSetSaveLoadLevel(void);                /* 0x0044D420 */
+void          SNA_fn_vSetSaveLoadFix(void);                          /* 0x0044D410 */
+void          __cdecl SNA_fn_vSetSaveLoadLevel(void);                /* 0x0044D420 */
 
 void          __cdecl SNA_fn_vSetLoadType(unsigned char ucValue);   /* 0x0044F4D0 */
 
@@ -109,7 +109,7 @@ void __cdecl MMG_PC_fn_vFillTamperApiTable(unsigned long *_p_ulTable);   /* 0x00
 
 void __cdecl SNA_fn_xReadOpenGlobalTextureFile(void);                        /* 0x0044CF10 */
 void __cdecl SNA_fn_vCloseGlobalTextureFile(void);                       /* 0x0044CF60 */
-void __cdecl SNA_PC_vRelocateGptSlot(unsigned long *_p_ulSlot);   /* 0x0044D040 */
+void __cdecl SNA_fn_vRelocateTexturePointer(unsigned long *_p_ulSlot);   /* 0x0044D040 */
 
 #ifdef __cplusplus
 }

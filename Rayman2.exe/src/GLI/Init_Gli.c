@@ -119,7 +119,7 @@ void __cdecl GLI_xInitGli(void)
         GLI_g_pfn_SetCommonData("GliBigGlobals", GLI_BIG_GLOBALS);
 
         GLI_xCreateMaterial( &gs_hDefaultMaterial );
-        GLI_PC_fn_vEmptyTextureCache();
+        GLI_vIniTextRead();
         SND_PrintUsedStaticMemory();
         GLI_vInitWaterplaneModule();
         SND_PrintUsedStaticMemory();
@@ -168,11 +168,11 @@ long __cdecl GLI_xIsGliInit(void)
 /* 0x00421820 */
 void __cdecl GLI_vEndofGeometricLoad(void)
 {
-    if (SNA_PC_g_bSaveLoadFix == 0) {
-        GLI_PC_fn_vLoadTexGlobalsTail();
+    if (g_bSaveLoadFix == 0) {
+        TEX_vLoadGlobales();
         GLI_vComputeTextures();
     } else {
-        GLI_PC_fn_vLoadTexGlobalsFull();
+        TEX_vLoadGlobalesFix();
     }
     if (SNA_g_PTCRelocationTable != NULL) {
         SNA_fn_pFreeRelocationTable(SNA_g_PTCRelocationTable);

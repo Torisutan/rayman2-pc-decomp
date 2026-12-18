@@ -58,7 +58,7 @@ long __cdecl GLI_lGetTextureMode(void)
 /* 0x00424fe0 */
 void __cdecl GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucChannel)
 {
-    GLI_PC_g_ulCurrentTextureMemoryChannel = ucChannel;
+    GLI_gsCurrentMemoryChannel = ucChannel;
 }
 
 /* 0x00424FF0 */
@@ -97,7 +97,8 @@ long __cdecl GLI_lGetLog2n(long lSize)
     return (lSize > 2);
 }
 
-void __cdecl GLI_PC_fn_vEmptyTextureCache(void)
+/* 0x004250c0 */
+void GLI_vIniTextRead( void )
 {
     GLI_fn_vUnallocAllTextures();
     GLI_gs_lNumberOfTextureToCreate = 0;

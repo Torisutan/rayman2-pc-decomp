@@ -94,7 +94,7 @@ void GAM_fn_vGetDataDirectoryInStartPrgIni(void)
     szData[3] = 'a';
     szData[4] = '\0';
     szData[2] = 't';
-    FIL_PC_fn_vSetDataDir(szData);
+    fn_vSetGameDataPath(szData);
     SNA_fn_vSetLoadDscType(1);
     SNA_fn_vSetLoadType(1);
 }

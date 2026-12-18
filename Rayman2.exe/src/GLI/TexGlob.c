@@ -34,13 +34,13 @@ char GLI_PC_g_aszTexArchiveFileName[0x100] = "BINARY_TEX_GLOBALS.BIN";
 #include "GLI/VisuS_st.h"
 
 /* 0x00423610 */
-void __cdecl GLI_PC_fn_vSetTexArchiveFileName(const char *name)
+void TEX_SetNameOfBinaryFile(unsigned char *p_ucBinaryFile)
 {
-    strcpy((char *)GLI_PC_g_szTexArchiveFileName, name);
+    strcpy((char *)GLI_PC_g_szTexArchiveFileName, (char *)p_ucBinaryFile);
 }
 
 /* 0x00423640 */
-void __cdecl GLI_PC_fn_vLoadTexGlobalsTail(void)
+void __cdecl TEX_vLoadGlobales(void)
 {
     FILE *pFile;
     int iDialog;
@@ -72,7 +72,7 @@ void __cdecl GLI_PC_fn_vLoadTexGlobalsTail(void)
     fread(&GLI_gs_aDEFTableOfTextureAlreadyRead[ulTotal - ulCount], ulCount, 4, pFile);
     fread(&GLI_gs_lNumberOfTextureToCreate, 1, 4, pFile);
     fread(GLI_gs_aDEFTableOfTextureMemoryChannels, ulTotal, 4, pFile);
-    fread(&GLI_PC_g_ulCurrentTextureMemoryChannel, 1, 4, pFile);
+    fread(&GLI_gsCurrentMemoryChannel, 1, 4, pFile);
     fclose(pFile);
     SNA_fn_xReadOpenGlobalTextureFile();
     ulIdx = ulTotal - ulCount;
@@ -81,7 +81,7 @@ void __cdecl GLI_PC_fn_vLoadTexGlobalsTail(void)
         pulSlot = (unsigned long *)GLI_gs_aDEFTableOfTextureAlreadyRead + ulIdx;
         do
         {
-            SNA_PC_vRelocateGptSlot(pulSlot);
+            SNA_fn_vRelocateTexturePointer(pulSlot);
             ulIdx++;
             pulSlot++;
         } while (ulIdx < ulTotal);
@@ -90,7 +90,7 @@ void __cdecl GLI_PC_fn_vLoadTexGlobalsTail(void)
 }
 
 /* 0x004237f0 */
-void __cdecl GLI_PC_fn_vLoadTexGlobalsFull(void)
+void __cdecl TEX_vLoadGlobalesFix(void)
 {
     FILE *pFile;
     int iDialog;
@@ -123,7 +123,7 @@ void __cdecl GLI_PC_fn_vLoadTexGlobalsFull(void)
     fread(GLI_gs_aDEFTableOfTextureAlreadyRead, ulCount, 4, pFile);
     fread(&GLI_gs_lNumberOfTextureToCreate, 1, 4, pFile);
     fread(GLI_gs_aDEFTableOfTextureMemoryChannels, ulCount, 4, pFile);
-    fread(&GLI_PC_g_ulCurrentTextureMemoryChannel, 1, 4, pFile);
+    fread(&GLI_gsCurrentMemoryChannel, 1, 4, pFile);
     fclose(pFile);
     SNA_fn_xReadOpenGlobalTextureFile();
     ulIdx = 0;
@@ -132,7 +132,7 @@ void __cdecl GLI_PC_fn_vLoadTexGlobalsFull(void)
         pulSlot = (unsigned long *)GLI_gs_aDEFTableOfTextureAlreadyRead;
         do
         {
-            SNA_PC_vRelocateGptSlot(pulSlot);
+            SNA_fn_vRelocateTexturePointer(pulSlot);
             ulIdx++;
             pulSlot++;
         } while (ulIdx < ulTotal);

@@ -141,7 +141,7 @@ void __cdecl fn_vLoadFix(void)
     sprintf(szFixGptPath, "%s\\Fix.gpt", fn_szGetLevelsDataPath());
     SNA_fn_xReadOpenGlobalPointersFile(szFixGptPath);
     /* 0x402B78 */
-    POS_g_p_stIdentityMatrix = (POS_tdstCompletePosition *)SNA_PC_ulReadAndRelocateLong();
+    POS_g_p_stIdentityMatrix = (POS_tdstCompletePosition *)SNA_fn_vReadPointerFromGlobalPointersFile();
     POS_g_p_stIdentityMatrix->ulType = POS_C_ulIdentityMatrixFlag;
     POS_g_p_stIdentityMatrix->stTranslationVectorPriv.xX = MTH_C_ZERO;
     POS_g_p_stIdentityMatrix->stTranslationVectorPriv.xY = MTH_C_ZERO;
@@ -168,14 +168,14 @@ void __cdecl fn_vLoadFix(void)
     pulCur = (unsigned long *)&HIE_g_a_hMatrixStack_backing[1];
     pulEnd = pulCur + 50;
     do {
-        *pulCur = SNA_PC_ulReadAndRelocateLong();
+        *pulCur = SNA_fn_vReadPointerFromGlobalPointersFile();
         pulCur++;
     } while (pulCur != pulEnd);
 
-    SNA_PC_vReadAndRelocateBlock((int *)&HIE_g_lNbMatrixInStack, 4);
-    g_hCollisionGeoObj = (ACP_tdxHandleOfObject)SNA_PC_ulReadAndRelocateLong();
-    g_hStaticCollisionGeoObj = (ACP_tdxHandleOfObject)SNA_PC_ulReadAndRelocateLong();
-    SNA_PC_vReadAndRelocateBlock((int *)&stFixIptBlock, sizeof(stFixIptBlock));
+    SNA_fn_vReadStructureFromGlobalPointersFile((int *)&HIE_g_lNbMatrixInStack, 4);
+    g_hCollisionGeoObj = (ACP_tdxHandleOfObject)SNA_fn_vReadPointerFromGlobalPointersFile();
+    g_hStaticCollisionGeoObj = (ACP_tdxHandleOfObject)SNA_fn_vReadPointerFromGlobalPointersFile();
+    SNA_fn_vReadStructureFromGlobalPointersFile((int *)&stFixIptBlock, sizeof(stFixIptBlock));
     IPT_g_hEngineMonitoredEntry = stFixIptBlock.hEngineMonitoredEntry;
 
     hSavedEventHistoric = IPT_g_hInputStructure.hEventHistoric;
@@ -186,39 +186,39 @@ void __cdecl fn_vLoadFix(void)
     memcpy(a_hSavedINODevice, IPT_g_hInputStructure.a_hINODevice, sizeof(IPT_g_hInputStructure.a_hINODevice));
     memcpy(aucSavedFlagsB, IPT_g_hInputStructure.p_ucValideAndActiveDevice, sizeof(IPT_g_hInputStructure.p_ucValideAndActiveDevice));
 
-    IPT_gd_hKeyAndPadDefine = (struct IPT_tdstKeyAndPadDefine_ *)SNA_PC_ulReadAndRelocateLong();
-    SNA_PC_vReadAndRelocateBlock((int *)&IPT_g_hInputStructure, sizeof(IPT_g_hInputStructure));
+    IPT_gd_hKeyAndPadDefine = (struct IPT_tdstKeyAndPadDefine_ *)SNA_fn_vReadPointerFromGlobalPointersFile();
+    SNA_fn_vReadStructureFromGlobalPointersFile((int *)&IPT_g_hInputStructure, sizeof(IPT_g_hInputStructure));
 
-    IPT_g_hInputStructure.d_stEntryElementArray = (struct IPT_tdstEntryElement_ *)SNA_PC_ulReadAndRelocateLong();
+    IPT_g_hInputStructure.d_stEntryElementArray = (struct IPT_tdstEntryElement_ *)SNA_fn_vReadPointerFromGlobalPointersFile();
     IPT_g_hInputStructure.hEventHistoric = hSavedEventHistoric;
     memcpy(IPT_g_hInputStructure.a_hINODevice, a_hSavedINODevice, sizeof(IPT_g_hInputStructure.a_hINODevice));
     memcpy(IPT_g_hInputStructure.p_ucValideAndActiveDevice, aucSavedFlagsB, sizeof(IPT_g_hInputStructure.p_ucValideAndActiveDevice));
     IPT_g_hInputStructure.ucOnePadActivate = ucSavedOnePad;
     IPT_g_hInputStructure.ucKeyboardType = ucSavedAzerty;
-    SNA_PC_vReadAndRelocateBlock((int *)&FON_g_stGeneral, sizeof(FON_g_stGeneral));
+    SNA_fn_vReadStructureFromGlobalPointersFile((int *)&FON_g_stGeneral, sizeof(FON_g_stGeneral));
 
     SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(tdstStacks, eStackNbMax, sizeof(tdstStackInfos));
 
-    p_stA3dGENERAL = (tdstA3dGENERAL *)SNA_PC_ulReadAndRelocateLong();      /* 0x500278 */
-    p_a3_xVectors = (tdxVector3 *)SNA_PC_ulReadAndRelocateLong();           /* 0x500294 */
-    p_a4_xQuaternions = (tdxSShortQuater4 *)SNA_PC_ulReadAndRelocateLong(); /* 0x5002A0 */
-    p_stHierarchies = (tdstHierarchy *)SNA_PC_ulReadAndRelocateLong();      /* 0x500284 */
-    p_stNTTO = (tdstNTTO *)SNA_PC_ulReadAndRelocateLong();                  /* 0x50029C */
-    p_stOnlyFrames = (tdstOnlyFrame *)SNA_PC_ulReadAndRelocateLong();       /* 0x500290 */
-    p_stChannels = (tdstChannel *)SNA_PC_ulReadAndRelocateLong();        /* 0x50027C */
-    p_stFrames = (tdstFrame *)SNA_PC_ulReadAndRelocateLong();            /* 0x500280 */
-    p_stFramesKF = (tdstFrameKF *)SNA_PC_ulReadAndRelocateLong();           /* 0x500274 */
-    p_stKeyFrames = (tdstKeyFrame *)SNA_PC_ulReadAndRelocateLong();         /* 0x50028C */
-    p_stEvents = (tdstEvent *)SNA_PC_ulReadAndRelocateLong();               /* 0x500298 */
-    p_stMorphData = (tdstMorphData *)SNA_PC_ulReadAndRelocateLong();        /* 0x500288 */
-    GAM_PC_g_p_ulFixInfo = (unsigned int *)SNA_PC_ulReadAndRelocateLong(); /* 0x4B72F0 */
+    p_stA3dGENERAL = (tdstA3dGENERAL *)SNA_fn_vReadPointerFromGlobalPointersFile();      /* 0x500278 */
+    p_a3_xVectors = (tdxVector3 *)SNA_fn_vReadPointerFromGlobalPointersFile();           /* 0x500294 */
+    p_a4_xQuaternions = (tdxSShortQuater4 *)SNA_fn_vReadPointerFromGlobalPointersFile(); /* 0x5002A0 */
+    p_stHierarchies = (tdstHierarchy *)SNA_fn_vReadPointerFromGlobalPointersFile();      /* 0x500284 */
+    p_stNTTO = (tdstNTTO *)SNA_fn_vReadPointerFromGlobalPointersFile();                  /* 0x50029C */
+    p_stOnlyFrames = (tdstOnlyFrame *)SNA_fn_vReadPointerFromGlobalPointersFile();       /* 0x500290 */
+    p_stChannels = (tdstChannel *)SNA_fn_vReadPointerFromGlobalPointersFile();        /* 0x50027C */
+    p_stFrames = (tdstFrame *)SNA_fn_vReadPointerFromGlobalPointersFile();            /* 0x500280 */
+    p_stFramesKF = (tdstFrameKF *)SNA_fn_vReadPointerFromGlobalPointersFile();           /* 0x500274 */
+    p_stKeyFrames = (tdstKeyFrame *)SNA_fn_vReadPointerFromGlobalPointersFile();         /* 0x50028C */
+    p_stEvents = (tdstEvent *)SNA_fn_vReadPointerFromGlobalPointersFile();               /* 0x500298 */
+    p_stMorphData = (tdstMorphData *)SNA_fn_vReadPointerFromGlobalPointersFile();        /* 0x500288 */
+    GAM_PC_g_p_ulFixInfo = (unsigned int *)SNA_fn_vReadPointerFromGlobalPointersFile(); /* 0x4B72F0 */
 
     SNA_fn_vCloseGlobalPointersFile();
     if (SNA_PC_fn_bProtectionGate() != 0)
         SNA_PC_M_vRekeyRelocationTable();
 
     sprintf(szFixSnaPath, "%s\\Fix.ptx", fn_szGetLevelsDataPath());
-    GLI_PC_fn_vSetTexArchiveFileName(szFixSnaPath);
+    TEX_SetNameOfBinaryFile(szFixSnaPath);
     SNA_g_ucNextRelocationTableToLoad = 0xff;
     SNA_PC_g_ucNextRelocationTableKind = 3;
     GLI_vEndofGeometricLoad();
@@ -423,7 +423,7 @@ void fn_vFirstInitEngine(void)
     /* 0x423610 */
     strcpy(szPath, fn_szGetGameDataPath());
     strcat(szPath, "\\world\\levels\\fix.ptx");
-    GLI_PC_fn_vSetTexArchiveFileName(szPath);
+    TEX_SetNameOfBinaryFile(szPath);
 
     g_stEngineStructure.hGLDDevice = fn_hGetGLDDevice(0);
     g_stEngineStructure.hGLDViewport = fn_hGetGLDViewport(0);
@@ -482,12 +482,12 @@ void fn_vFirstInitEngine(void)
     SHW_fn_vInitShadow(g_stEngineStructure.hGLDDevice);
     HIE_fn_vCreateMatrixStack();   /* 0x0045b740 */
     GEO_fn_vInitBoundingVolumeMaterial();
-    SNA_PC_fn_vSetSaveLoadLevel();
+    SNA_fn_vSetSaveLoadLevel();
     TFMT_vSetDefaultValuesCharacter(1.0f, 2.0f, 0.0f);   /* 0x00408590 */
 }
 #include "SAI/SAI_Codec.h"
 
-void GAM_PC_fn_vInitEngineModules(void)
+void fn_vInitEngineWhenInitApplication(void)
 {
     /* 0x004508a0 */
     unsigned char ucCond;
@@ -495,7 +495,7 @@ void GAM_PC_fn_vInitEngineModules(void)
     if (g_ucGameModuleId == C_ucModuleNotInitialized)
         g_ucGameModuleId = Erm_fn_ucInitErrMsg();
 
-    FIL_PC_fn_vInitTempPath();
+    fn_vComputeTempDataPath();
     GAM_fn_vReadUbiIniFileForGame();
     GAM_fn_vTreatExeParameters();
 
@@ -512,7 +512,7 @@ void GAM_PC_fn_vInitEngineModules(void)
     fn_vFirstInitAIMemory();
     fn_vFirstInitGameMemory();
     SND_PrintUsedStaticMemory();
-    SNA_PC_fn_vSetSaveLoadFix();
+    SNA_fn_vSetSaveLoadFix();
 
     ucCond = SNA_fn_ucGetLoadDscType();
     if (ucCond == 1)
@@ -560,7 +560,7 @@ void fn_vInitLevelLoop(void)
 
     /* 0x0044d4f0 */
     void          (__cdecl *SNA_vOpenGptFile)(char *)                   = SNA_fn_xReadOpenGlobalPointersFile;
-    unsigned long (__cdecl *SNA_ulReadAndRelocateLong)(void)            = SNA_PC_ulReadAndRelocateLong;
+    unsigned long (__cdecl *SNA_ulReadAndRelocateLong)(void)            = SNA_fn_vReadPointerFromGlobalPointersFile;
     void          (__cdecl *SNA_vReadRawArray)(void *, int, unsigned int)= SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile;
     void          (__cdecl *SNA_vCloseGptFile)(void)                    = SNA_fn_vCloseGlobalPointersFile;
     void          (__cdecl *SNA_vOpenSndFile)(char *)                   = SNA_fn_xReadOpenSoundTableFile;
@@ -600,7 +600,7 @@ void fn_vInitLevelLoop(void)
     }
 
     sprintf(szPath480, "%s\\%s\\%s.ptx",fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());   /* 0x4037c3 */
-    GLI_PC_fn_vSetTexArchiveFileName(szPath480);
+    TEX_SetNameOfBinaryFile(szPath480);
 
     sprintf(szPath208, "%s\\%s\\%s.sna",fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());   /* 0x4037f4 */
 
@@ -621,7 +621,7 @@ void fn_vInitLevelLoop(void)
             GLI_xSetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.hGLDViewport, p_stCam);
         }
 
-        SNA_PC_fn_vSetSaveLoadLevel();
+        SNA_fn_vSetSaveLoadLevel();
         SNA_g_ulTableIndex = 0;
 
         if (SNA_PC_fn_bProtectionGate() != 0)
@@ -655,9 +655,9 @@ void fn_vInitLevelLoop(void)
 
                     fn_vStandardGameSetSuperObject(p_stActor->h_StandardGame, p_stSuperObj);
                     *p_ulObjSlot = (unsigned int)p_stActor;
-                    SNA_PC_vReadAndRelocateBlock((int *)&p_stActor->h_3dData->stGLIObjectMatrix, sizeof(POS_tdstCompletePosition));
+                    SNA_fn_vReadStructureFromGlobalPointersFile((int *)&p_stActor->h_3dData->stGLIObjectMatrix, sizeof(POS_tdstCompletePosition));
                     p_stSuperObj->ulFlags = SNA_ulReadAndRelocateLong();
-                    SNA_PC_vReadAndRelocateBlock(&iSaveBlock488, 4);
+                    SNA_fn_vReadStructureFromGlobalPointersFile(&iSaveBlock488, 4);
                     p_stSuperObj->hNextBrotherDyn = (HIE_tdstSuperObject *)SNA_ulReadAndRelocateLong();
                     p_stSuperObj->hPrevBrotherDyn = (HIE_tdstSuperObject *)SNA_ulReadAndRelocateLong();
                     p_stSuperObj->hFatherDyn      = (HIE_tdstSuperObject *)SNA_ulReadAndRelocateLong();
@@ -682,7 +682,7 @@ void fn_vInitLevelLoop(void)
             SECT_hFatherSector = (HIE_tdstSuperObject *)v;
         }
         GAM_PC_g_p_stMapLinkPosList = (GAM_PC_tdstMapLinkPos *)SNA_ulReadAndRelocateLong();
-        SNA_PC_vReadAndRelocateBlock((void *)&g_stAlways, sizeof(g_stAlways));   /* 0x004a6b18 */
+        SNA_fn_vReadStructureFromGlobalPointersFile((void *)&g_stAlways, sizeof(g_stAlways));   /* 0x004a6b18 */
         g_stAlways.ALW_h_LstAlwaysModel.hFirstElementDyn = (ALW_tdxHandleToModelList)SNA_ulReadAndRelocateLong();  /* 0x004a6b1c */
         g_stAlways.ALW_h_LstAlwaysModel.hLastElementDyn = (ALW_tdxHandleToModelList)SNA_ulReadAndRelocateLong();   /* 0x004a6b20 */
 
@@ -722,7 +722,7 @@ void fn_vInitLevelLoop(void)
                 *(int *)(v + 4) = GAM_PC_g_lFixInfoAnchor3;
         }
 
-        SNA_PC_vReadAndRelocateBlock((void *)&g_stObjectTypes, sizeof(tdstObjectType));
+        SNA_fn_vReadStructureFromGlobalPointersFile((void *)&g_stObjectTypes, sizeof(tdstObjectType));
 
         {
             tdhHandleToObjectTypeElement prev = NULL;
@@ -770,7 +770,7 @@ void fn_vInitLevelLoop(void)
             memcpy(abSaveTimer, &g_stEngineStructure.stEngineTimer, sizeof(g_stEngineStructure.stEngineTimer));
             pvSaveDrawSem = g_stEngineStructure.hDrawSem;
 
-            SNA_PC_vReadAndRelocateBlock((void *)&g_stEngineStructure, sizeof(g_stEngineStructure));
+            SNA_fn_vReadStructureFromGlobalPointersFile((void *)&g_stEngineStructure, sizeof(g_stEngineStructure));
 
             g_stEngineStructure.stFixAttributes3D.p_stCam = g_stEngineStructure.p_stFixCamera;
             g_stEngineStructure.stFixAttributes3D.xNear = xSaveNear;
@@ -840,7 +840,7 @@ void fn_vInitLevelLoop(void)
                           (int)(tdstStacks[eStackFramesKF].ulStackPos - tdstStacks[eStackFramesKF].ulResetPos), sizeof(tdstFrameKF));
         SNA_vReadRawArray(&p_stKeyFrames[tdstStacks[eStackKeyFrames].ulResetPos],
                           (int)(tdstStacks[eStackKeyFrames].ulStackPos - tdstStacks[eStackKeyFrames].ulResetPos), sizeof(tdstKeyFrame));
-        SNA_PC_vReadAndRelocateArray((int *)&p_stEvents[tdstStacks[eStackEvents].ulResetPos],
+        SNA_fn_vReadArrayFromGlobalPointersFile((int *)&p_stEvents[tdstStacks[eStackEvents].ulResetPos],
                           (int)(tdstStacks[eStackEvents].ulStackPos - tdstStacks[eStackEvents].ulResetPos), sizeof(tdstEvent));
         SNA_vReadRawArray(&p_stMorphData[tdstStacks[eStackMorphData].ulResetPos],
                           (int)(tdstStacks[eStackMorphData].ulStackPos - tdstStacks[eStackMorphData].ulResetPos), sizeof(tdstMorphData));
