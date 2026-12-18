@@ -7,21 +7,19 @@
 
 #include "GLI/Object.h"
 
-/* 0x004A0730 */
-static float GLI_PC_g_afColourGridParams[11];
+static float GLI_PC_g_afColourGridParams[11];   /* 0x004A0730 */
 struct GEO_tdstGeometricObject_ *GLI_g_hMenuBackgroundObject = NULL;   /* 0x004A724C */
 void                            *GLI_gp_stMenuBackgroundElement = NULL;   /* 0x004A7250 */
-static float GLI_PC_g_afColourGridAngle[5] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+static float GLI_PC_g_afColourGridAngle[5] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f};   /* 0x004A7254 */
 
 void __cdecl GLI_fn_vComputeColorsForMenuBackground(void)
 {
     signed char   a_cColumnSample[6];
     signed char   a_cRowSample[5];
-    double        xA, xB, xC, xD, xE, xS;
+    MTH_tdxReal   xA, xB, xC, xD, xE, xS;
     long          lSum, lCol2, lR1, lR2, lR3;
     unsigned long ulEdi, ulEbx;
     GLI_tdstAligned2DVector *pstCell;
-    struct GLI_tdstInternalGlobalValuesFor3dEngine_ *pstBig;
     int           i, j;
 
     xA = GLI_PC_g_afColourGridAngle[0];
@@ -29,9 +27,9 @@ void __cdecl GLI_fn_vComputeColorsForMenuBackground(void)
     xC = GLI_PC_g_afColourGridAngle[2];
     for (i = 0; i < 6; i++)
     {
-        a_cColumnSample[i] = (signed char)(long)(sin(xB) * 8.0f
-                                           - sin(xA) * (-14.0f)
-                                           - sin(xC) * (-6.0f));
+        a_cColumnSample[i] = (signed char)(long)(MTH_M_xSin(xB) * 8.0f
+                                           - MTH_M_xSin(xA) * (-14.0f)
+                                           - MTH_M_xSin(xC) * (-6.0f));
         xA = xA + 1.0471976f;
         xB = xB + 1.5707964f;
         xC = xC + 2.0943952f;
@@ -41,8 +39,8 @@ void __cdecl GLI_fn_vComputeColorsForMenuBackground(void)
     xE = GLI_PC_g_afColourGridAngle[4];
     for (i = 0; i < 5; i++)
     {
-        a_cRowSample[i] = (signed char)(long)(sin(xE) * 10.0f
-                                            - sin(xD) * (-12.0f));
+        a_cRowSample[i] = (signed char)(long)(MTH_M_xSin(xE) * 10.0f
+                                            - MTH_M_xSin(xD) * (-12.0f));
         xD = xD + 1.5707964f;
         xE = xE + 0.9424778f;
     }
@@ -61,7 +59,7 @@ void __cdecl GLI_fn_vComputeColorsForMenuBackground(void)
         {
             lSum = (long)a_cColumnSample[j] + lCol2;
             pstCell->ulPackedColor = 0xff000000UL;
-            xS = (double)lSum;
+            xS = MTH_M_xLongToReal(lSum);
             if (lSum >= 0)
             {
                 lR1 = (long)(GLI_PC_g_afColourGridParams[4]
@@ -93,14 +91,17 @@ void __cdecl GLI_fn_vComputeColorsForMenuBackground(void)
         }
     }
 
-    pstBig = GLI_BIG_GLOBALS;
-    pstBig->GLI_ScreenPoint[14].ulPackedColor = 0xff050505UL;
-    pstBig->GLI_ScreenPoint[15].ulPackedColor = 0xff050505UL;
-    pstBig->GLI_ScreenPoint[20].ulPackedColor = 0xff050505UL;
-    pstBig->GLI_ScreenPoint[21].ulPackedColor = 0xff050505UL;
+    /* 0x424414 */
+    pstCell = &GLI_BIG_GLOBALS->GLI_ScreenPoint[14];
+    pstCell->ulPackedColor = 0xff050505UL;
+    pstCell++;
+    pstCell->ulPackedColor = 0xff050505UL;
+    pstCell += 5;
+    pstCell[0].ulPackedColor = 0xff050505UL;
+    pstCell[1].ulPackedColor = 0xff050505UL;
 }
 
-static float GLI_PC_g_afColourGridParams[11] =
+static float GLI_PC_g_afColourGridParams[11] =   /* 0x004A0730 */
 {
     8.0f, 23.0f, 34.0f, 0.0f, 5.0f, 5.0f, 5.0f, 0.0f, 94.0f, 17.0f, 9.0f
 };

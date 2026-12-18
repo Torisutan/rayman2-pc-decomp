@@ -59,32 +59,32 @@ void __cdecl GLI_vFogWaterPlaneEffect(GLI_tdstInternalGlobalValuesFor3dEngine *p
                                                     long   lFirstVertex,
                                                     long   lNbVertices)
 {
-    float          fVar1;
-    float          fVar2;
+    MTH_tdxReal    xInvFogStart;
+    MTH_tdxReal    xCoef;
     GEO_tdstColor *p_stColor;
     MTH_tdxReal   *p_xDepth;
     GEO_tdstColor *p_stLastColor;
 
     if (((bWaterPlaneState & GLI_C_l2DPlaneIsEnable) != 0) && ((bWaterPlaneState & GLI_C_lWaterPlaneNoFog) == 0)) {
-        fVar1 = -1.0f / GLI_gsfWaterPlaneFogStart;
         p_stColor = p_stGlobals->GLI_aDEF_stColorsRLID + lFirstVertex;
         p_stLastColor = p_stColor + lNbVertices;
         p_xDepth = p_stGlobals->GLI_aDEF_xWaterPlaneDepth + lFirstVertex;
+        xInvFogStart = -1.0f / GLI_gsfWaterPlaneFogStart;
         for (; p_stColor < p_stLastColor; p_stColor++) {
 
             if (*(long *)p_xDepth < 0) {
                 /* 0x504070 */
-                if (*p_xDepth <= -GLI_gsfWaterPlaneFogStart) {
+                if (*p_xDepth > -GLI_gsfWaterPlaneFogStart) {
+                    xCoef = *p_xDepth * xInvFogStart;
+                    p_stColor->xR = xCoef * GLI_gsfWaterPlaneFogColor.xR + p_stColor->xR;
+                    p_stColor->xG = xCoef * GLI_gsfWaterPlaneFogColor.xG + p_stColor->xG;
+                    xCoef = xCoef * GLI_gsfWaterPlaneFogColor.xB;
+                } else {
                     p_stColor->xR = p_stColor->xR + GLI_gsfWaterPlaneFogColor.xR;
                     p_stColor->xG = GLI_gsfWaterPlaneFogColor.xG + p_stColor->xG;
-                    fVar2 = GLI_gsfWaterPlaneFogColor.xB;
-                } else {
-                    fVar2 = *p_xDepth * fVar1;
-                    p_stColor->xR = fVar2 * GLI_gsfWaterPlaneFogColor.xR + p_stColor->xR;
-                    p_stColor->xG = fVar2 * GLI_gsfWaterPlaneFogColor.xG + p_stColor->xG;
-                    fVar2 = fVar2 * GLI_gsfWaterPlaneFogColor.xB;
+                    xCoef = GLI_gsfWaterPlaneFogColor.xB;
                 }
-                p_stColor->xB = fVar2 + p_stColor->xB;
+                p_stColor->xB = xCoef + p_stColor->xB;
             }
             p_xDepth++;
         }

@@ -4917,7 +4917,7 @@
 "addr": "0x00418E50",
 "name": "fn_v_RotDiaInvRot",
 "src": "src/GAM/PlayAnim/a3x_int.c",
-"len": 271,
+"len": 274,
 "verdict": "MISMATCH"
 },
 {
@@ -5981,8 +5981,8 @@
 "addr": "0x00420520",
 "name": "GLD_bCreateDevice",
 "src": "src/GLI/DevVpt.c",
-"len": 267,
-"verdict": "MISMATCH"
+"len": 265,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00420630",
@@ -6597,7 +6597,7 @@
 "addr": "0x004239F0",
 "name": "GLI_vFogWaterPlaneEffect",
 "src": "src/GLI/WatrPlan.c",
-"len": 188,
+"len": 186,
 "verdict": "MISMATCH"
 },
 {
@@ -6737,7 +6737,7 @@
 "addr": "0x004241C0",
 "name": "GLI_fn_vComputeColorsForMenuBackground",
 "src": "src/GLI/Specif/PC_MenuBackground.c",
-"len": 636,
+"len": 639,
 "verdict": "MISMATCH"
 },
 {

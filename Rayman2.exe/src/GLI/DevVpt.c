@@ -154,7 +154,6 @@ BOOL GLD_bSetFullScreenModeForDevice(GLD_tdhDevice hDev,
 
 BOOL GLD_bCreateDevice(GLD_tdstDeviceAttributes *pstDevAttrib, short *p_hDev)
 {
-    int            iInitOk;
     short          sScan;
     GLD_tdpstDevice pDevice;
     DWORD          ulTid;
@@ -166,10 +165,8 @@ BOOL GLD_bCreateDevice(GLD_tdstDeviceAttributes *pstDevAttrib, short *p_hDev)
 
     if ( bFirstTime )
     {
-        iInitOk = GLD_fn_bInitGLD();
-        if (iInitOk == 0) {
-            return 0;
-        }
+        if ( !GLD_fn_bInitGLD() )
+            return FALSE;
         bFirstTime = FALSE;
     }
 
