@@ -22,6 +22,9 @@
 
 static void *GLI_PC_g_p_vLensFlareRef;   /* 0x004A72A8 */
 
+char g_GLI_bForceAAAColor=0;
+unsigned char g_GLI_ForcedAAAColor[3];
+
 #include "ISI/ISI_Ext.h"
 #include "GLI/Cache.h"
 #include "ERM/CpaError.h"

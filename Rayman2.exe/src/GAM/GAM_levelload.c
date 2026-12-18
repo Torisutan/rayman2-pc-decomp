@@ -23,8 +23,6 @@
 #include "IPT/IPT.h"
 
 #include "GLI/Object.h"
-/* 0x004A727C */
-struct tdstEngineObject_ *g_AlphabetCharacterPointer;
 
 #include "GAM/Actions/SectInfo.h"
 

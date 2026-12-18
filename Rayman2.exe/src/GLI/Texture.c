@@ -30,6 +30,9 @@ long GLI_PC_g_lTexturesMemMode = 6;   /* 0x004a077c */
 
 #define GLI_HALF_SUM_MASK_32 0x7f7f7f7fu
 
+/* 0x4A7280 */
+struct FIL_tdstConcatFile_ *GLI_g_hConcatTexturesFile = NULL;
+
 void __cdecl GLI_PC_fn_vParseTexturesMemIni(char *szValue)
 {
     if (!_stricmp(szValue, "Vram"))

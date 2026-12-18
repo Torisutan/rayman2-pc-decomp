@@ -6,10 +6,11 @@
 #include "MTH/MTH_flt.h"
 #include "GEO/GeoMem.h"
 
-float gs_fCoefOfMultiplicationForAnimatedTexture;
+/* 0x503D5C */
+MTH_tdxReal gs_fCoefOfMultiplicationForScolledTextures;
+MTH_tdxReal gs_fCoefOfMultiplicationForAnimatedTexture = MTH_C_ZERO;
+unsigned long  gs_lActualRefreshNumberForScolledTextures = 0;
 #define GLI_g_ulDefaultHandle70     (*(unsigned long *)&gs_fCoefOfMultiplicationForAnimatedTexture)
-/* 0x4a726c */
-static unsigned long gs_lActualRefreshNumberForScolledTextures;
 
 /* 0x443360 */
 typedef void (__cdecl *pfn_FinalizeMaterial_t)(int);
@@ -18,9 +19,7 @@ typedef void (__cdecl *pfn_FinalizeMaterial_t)(int);
 
 #include "GLI/light.h"
 
-/* 0x00503D5C */
-static float gs_fCoefOfMultiplicationForScolledTextures;
-
+/* 0x00424bd0 */
 void __cdecl GLI_xSetMaterialType( ACP_tdxHandleOfMaterial hMaterial, unsigned long xMType )
 {
     hMaterial->ulMaterialType = xMType;
@@ -35,10 +34,12 @@ void __cdecl GLI_xGetMaterialType( ACP_tdxHandleOfMaterial hMaterial, unsigned l
 #define GLI_M_gs_fCoefMulAnimatedTex   (gs_fCoefOfMultiplicationForAnimatedTexture)
 
 #include "GLI/devinfo.h"
-unsigned char g_bHasTextureAnimationFinished;       /* 0x4a7270 */
-unsigned char g_bTakeCareOfAnimationCoordination;   /* 0x4a7274 */
-unsigned char g_bOneShotAnim;                       /* 0x4a7278 */
-float         g_BaseTimeForParticleAnimation;       /* 0x503d60 */
+/* 0x4A7270 */
+unsigned char g_bHasTextureAnimationFinished = 0;
+unsigned char g_bTakeCareOfAnimationCoordination = 0;
+unsigned char g_bOneShotAnim = 0;
+float         g_BaseTimeForParticleAnimation;
+struct tdstEngineObject_ *g_AlphabetCharacterPointer = NULL;
 
 #define GLI_M_xUVScrollThreshold  (0.0f)
 

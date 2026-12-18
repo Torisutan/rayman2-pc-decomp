@@ -29,9 +29,8 @@ void __cdecl GLI_PC_fn_vSendTriangleElement(
 #include "GLI/Brightness.h"
 static const float GLI_OBJ_K_xHalf = 0.5f;    /* 0x49c64c */
 
-unsigned char g_GLI_bForceAAAColor;   /* 0x004A72AC */
-
-unsigned char g_GLI_ForcedAAAColor[3];   /* 0x00503748 */
+/* 0x4A72B0 */
+ISI_tdstColor *GLI_PC_g_p_stListOfRLI = NULL;
 
 static const unsigned long GLI_OBJ_K_dOne_bits[2]   = { 0x00000000UL, 0x3FF00000UL }; /* 0x0049C650 */
 static const unsigned long GLI_OBJ_K_x255_bits      = 0x437F0000UL;   /* 0x0049C644 */

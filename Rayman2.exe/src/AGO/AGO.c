@@ -90,8 +90,8 @@ void AGO_vActivateLogoDisplay(MTH3D_tdstVector *pPosition, MTH3D_tdstVector *pDi
 
 #include "GLD/GLD_Pub.h"
 
+extern char g_GLI_bForceAAAColor;
 extern unsigned char g_GLI_ForcedAAAColor[3];
-extern unsigned char g_GLI_bForceAAAColor;
 #include "GLI/Material.h"
 
 void __cdecl JFFTXT_vGetStringExtents(AGO_JFFTXT *p, MTH3D_tdstVector *x1, MTH3D_tdstVector *x2);

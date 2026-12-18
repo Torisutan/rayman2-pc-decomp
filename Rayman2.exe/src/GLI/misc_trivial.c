@@ -19,7 +19,6 @@
 #include "GLI/Object.h"
 #include "GLI/Proj.h"
 #include "GLI/sprite.h"
-ISI_tdstColor *GLI_PC_g_p_stListOfRLI;   /* 0x004A72B0 */
 
 #include "ISI/ISI_Ext.h"
 #include "GLI/Cache.h"

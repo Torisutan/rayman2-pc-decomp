@@ -83,7 +83,7 @@ extern CPA_EXPORT void GLI_xComputeLightForObject(GEO_tdstGeometricObject *p_stO
                                 GEO_tdstColor *Tab_stColor);
 
 /* 0x004A72AC */
-extern unsigned char g_GLI_bForceAAAColor;
+extern char g_GLI_bForceAAAColor;
 extern unsigned char g_GLI_ForcedAAAColor[3];
 
 /* 0x00429670 */

@@ -36,11 +36,11 @@ unsigned char GLI_PC_g_aucActiveLightForChar[C_lMaxLightInViewport];
 
 #define GLI_PC_xFastRecip(xValue) MTH_fn_fInverseOpt(xValue)
 
-float        *GLI_PC_g_pxLightColour;                 /* 0x004A729C */
-float        *GLI_PC_g_pxAccumCursor;                 /* 0x004A72A0 */
-float         GLI_PC_g_xLightFactor;                  /* 0x004A72A4 */
-void        (*GLI_PC_g_pfnBlendLightColour)(void);    /* 0x004A7288 */
-MTH3D_tdstVector GLI_PC_g_stLocalOrigin;              /* 0x004A7290 */
+void        (*GLI_PC_g_pfnBlendLightColour)(void) = NULL;    /* 0x004A7288 */
+MTH3D_tdstVector GLI_PC_g_stLocalOrigin = { 0 };             /* 0x004A7290 */
+float        *GLI_PC_g_pxLightColour = NULL;                 /* 0x004A729C */
+float        *GLI_PC_g_pxAccumCursor = NULL;                 /* 0x004A72A0 */
+float         GLI_PC_g_xLightFactor = 0.0f;                  /* 0x004A72A4 */
 
 #include "MTH/MTH_fopt.h"
 #define GLI_PC_xFastInvSqrt  MTH_fn_fInvSquareRootOpt

@@ -1,9 +1,6 @@
 #include "GLI/GLI_globals.h"
 #include "GLI/watrplan.h"
 
-/* 0x004a7280 */
-struct FIL_tdstConcatFile_                    *GLI_g_hConcatTexturesFile;
-
 void                 *GLI_gs_p_ConvertBufferMipMapping;
 unsigned long         GLI_g_ulNumberOfLoadedTexture;
 long                  GLI_gs_lNumberOfTextureToCreate;

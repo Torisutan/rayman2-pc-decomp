@@ -378,8 +378,8 @@ void __cdecl GLD_fn_vBlitStretched16b(long lWDst, long lHDst, unsigned short *pu
     }
 }
 
-unsigned char GLD_PC_g_a_ucRgbScanline[0x8000];        /* 0x004A72B8 */
-unsigned char GLD_PC_g_a_ucFloatRgbScanline[0x8000];   /* 0x004AF2B8 */
+unsigned char GLD_PC_g_a_ucRgbScanline[0x8000] = { 0 };        /* 0x004A72B8 */
+unsigned char GLD_PC_g_a_ucFloatRgbScanline[0x8000] = { 0 };   /* 0x004AF2B8 */
 
 void __cdecl GLD_vGetFrontBufferIn24BitsAA(
     short hGLDDevice, short hGLDViewport,
