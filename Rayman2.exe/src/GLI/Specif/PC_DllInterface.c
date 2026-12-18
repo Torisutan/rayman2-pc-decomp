@@ -287,7 +287,7 @@ void __cdecl GLI_ClearZBufferRegion(long lXStart,long lXEnd,long lYStart,long lY
 }
 
 /* 0x00421fd0 */
-void __cdecl GLI_PC_fn_vWrite16bBitmapToBackBuffer(void *p_vBuffer, long lPitch, long lHeight,
+void __cdecl GLI_vWrite16bBitmapToBackBuffer(void *p_vBuffer, long lPitch, long lHeight,
                                                    long lArg4, long lArg5, long lArg6, long lArg7)
 {
     (*GLI_DRV_vWrite16bBitmapToBackBuffer)(p_vBuffer, lPitch, lHeight, lArg4, lArg5, lArg6, lArg7);

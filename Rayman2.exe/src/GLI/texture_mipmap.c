@@ -38,7 +38,7 @@ char *__cdecl GLI_fn_szGetPathOfTexture(void)
 }
 
 /* 0x0042d1c0 */
-int __cdecl GLI_PC_fn_lHalveTextureWidth(struct GLI_tdstTexture_ *hTexture)
+int __cdecl GLI_lCompressTexturesSizeInX(struct GLI_tdstTexture_ *hTexture)
 {
     int lSizeBefore;
 
@@ -49,7 +49,7 @@ int __cdecl GLI_PC_fn_lHalveTextureWidth(struct GLI_tdstTexture_ *hTexture)
 }
 
 /* 0x0042d1f0 */
-int __cdecl GLI_PC_fn_lHalveTextureHeight(struct GLI_tdstTexture_ *hTexture)
+int __cdecl GLI_lCompressTexturesSizeInY(struct GLI_tdstTexture_ *hTexture)
 {
     int lSizeBefore;
 
@@ -60,20 +60,21 @@ int __cdecl GLI_PC_fn_lHalveTextureHeight(struct GLI_tdstTexture_ *hTexture)
 }
 
 /* 0x0042d220 */
-int __cdecl GLI_PC_fn_lHalveTextureMipBoth(struct GLI_tdstTexture_ *hTexture)
+int __cdecl GLI_lCompressTextureSize(struct GLI_tdstTexture_ *hTexture)
 {
-    int lSizeBefore;
+    int lSize;
 
-    if (hTexture->uwHeight > 4 &&
-        hTexture->uwWidth > 4)
+    if (hTexture->uwHeight <= 4 || hTexture->uwWidth <= 4)
+        lSize = 0;
+    else
     {
-        lSizeBefore = (*GLI_DRV_lGetSizeOfTexture)(hTexture);
+        lSize = (*GLI_DRV_lGetSizeOfTexture)(hTexture);
+        hTexture->ulCompressionCounter += 1;
         hTexture->uwHeight >>= 1;
         hTexture->uwWidth >>= 1;
-        hTexture->ulCompressionCounter += 1;
-        return lSizeBefore - (*GLI_DRV_lGetSizeOfTexture)(hTexture);
+        lSize -= (*GLI_DRV_lGetSizeOfTexture)(hTexture);
     }
-    return 0;
+    return lSize;
 }
 
 /* 0x0042D270 */
@@ -103,7 +104,7 @@ long __cdecl TEX_lComputeCompression(void)
                 p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
                 if (p_stTex->uwHeight < p_stTex->uwWidth) {
                     do {
-                        lDelta = GLI_PC_fn_lHalveTextureWidth(p_stTex);
+                        lDelta = GLI_lCompressTexturesSizeInX(p_stTex);
                         lBudget -= lDelta;
                         p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
                     } while (p_stTex->uwHeight < p_stTex->uwWidth);
@@ -111,7 +112,7 @@ long __cdecl TEX_lComputeCompression(void)
                 p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
                 if (p_stTex->uwWidth < p_stTex->uwHeight) {
                     do {
-                        lDelta = GLI_PC_fn_lHalveTextureHeight(p_stTex);
+                        lDelta = GLI_lCompressTexturesSizeInY(p_stTex);
                         lBudget -= lDelta;
                         p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
                     } while (p_stTex->uwWidth < p_stTex->uwHeight);
@@ -119,8 +120,8 @@ long __cdecl TEX_lComputeCompression(void)
                 p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
                 usDim = p_stTex->uwWidth;
                 while (ulThreshold < usDim) {
-                    lDelta = GLI_PC_fn_lHalveTextureWidth(p_stTex);
-                    lDelta2 = GLI_PC_fn_lHalveTextureHeight(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
+                    lDelta = GLI_lCompressTexturesSizeInX(p_stTex);
+                    lDelta2 = GLI_lCompressTexturesSizeInY(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
                     lBudget = (lBudget - lDelta) - lDelta2;
                     p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
                     usDim = p_stTex->uwWidth;
@@ -135,7 +136,7 @@ long __cdecl TEX_lComputeCompression(void)
                 p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
                 usDim = p_stTex->uwWidth;
                 while (ulThreshold < usDim) {
-                    lDelta = GLI_PC_fn_lHalveTextureWidth(p_stTex);
+                    lDelta = GLI_lCompressTexturesSizeInX(p_stTex);
                     lBudget -= lDelta;
                     p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
                     usDim = p_stTex->uwWidth;
@@ -149,7 +150,7 @@ long __cdecl TEX_lComputeCompression(void)
                 p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
                 usDim = p_stTex->uwHeight;
                 while (ulThreshold < usDim) {
-                    lDelta = GLI_PC_fn_lHalveTextureHeight(p_stTex);
+                    lDelta = GLI_lCompressTexturesSizeInY(p_stTex);
                     lBudget -= lDelta;
                     p_stTex = GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx];
                     usDim = p_stTex->uwHeight;
@@ -173,10 +174,10 @@ long __cdecl TEX_lComputeCompression(void)
                         if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != GLI_TEXIsUnallocated &&
                             TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) == TEX_C_QLOW) {
                             lCredit = lCredit + 1;
-                            lDelta = GLI_PC_fn_lHalveTextureMipBoth(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
+                            lDelta = GLI_lCompressTextureSize(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
                             lBudget -= lDelta;
                             if (lLimit <= lBudget) {
-                                lDelta = GLI_PC_fn_lHalveTextureMipBoth(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
+                                lDelta = GLI_lCompressTextureSize(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
                                 lBudget -= lDelta;
                             }
                         }
@@ -190,7 +191,7 @@ long __cdecl TEX_lComputeCompression(void)
                     if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != GLI_TEXIsUnallocated &&
                         TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) != TEX_C_QLOW &&
                         TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) != TEX_C_QHIGH) {
-                        lDelta = GLI_PC_fn_lHalveTextureMipBoth(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
+                        lDelta = GLI_lCompressTextureSize(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
                         lBudget -= lDelta;
                     }
                     lIdx++;
@@ -201,7 +202,7 @@ long __cdecl TEX_lComputeCompression(void)
                         return 0;
                     if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != GLI_TEXIsUnallocated &&
                         TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) == TEX_C_QHIGH) {
-                        lDelta = GLI_PC_fn_lHalveTextureMipBoth(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
+                        lDelta = GLI_lCompressTextureSize(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
                         lBudget -= lDelta;
                     }
                     lIdx++;

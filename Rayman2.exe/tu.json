@@ -128,6 +128,11 @@
    "toolchain": "vc5sp3"
   },
   {
+   "src": "src/GAM/Actions/AllActs.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
    "src": "src/GAM/Actions/MS_Micro.c",
    "flags": [],
    "toolchain": "vc5sp3"

@@ -132,7 +132,7 @@ void __cdecl VIG_fn_vDisplayVignette(struct GLI_PC_stProgressUi *p_stUiObject)
     }
     GAM_PC_M_ulWaitDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
     GLD_bGetViewportAttributes(GLI_PC_g_uwOverlayDevice, GLI_PC_g_uwOverlayViewport, &stViewAttrib);
-    GLI_PC_fn_vWrite16bBitmapToBackBuffer(p_stUiObject->p_vBuffer,
+    GLI_vWrite16bBitmapToBackBuffer(p_stUiObject->p_vBuffer,
                                           p_stUiObject->lBufferDimC,
                                           p_stUiObject->lBufferDim8,
                                           stViewAttrib.dwLeftInPixForClip, stViewAttrib.dwTopInPixForClip,
@@ -161,7 +161,7 @@ void __cdecl VIG_fn_vDisplayBarToVignette(GLI_PC_tdstProgressUi *p_stUi)
     }
     GAM_PC_M_ulWaitDrawSemaphore(GLI_PC_g_hOverlaySemaphore);
     GLD_bGetViewportAttributes(GLI_PC_g_uwOverlayDevice, GLI_PC_g_uwOverlayViewport, &stViewAttr);
-    GLI_PC_fn_vWrite16bBitmapToBackBuffer(p_stUi->p_vBuffer, p_stUi->lBufferDimC, p_stUi->lBufferDim8,
+    GLI_vWrite16bBitmapToBackBuffer(p_stUi->p_vBuffer, p_stUi->lBufferDimC, p_stUi->lBufferDim8,
                                           stViewAttr.dwLeftInPixForClip, stViewAttr.dwTopInPixForClip,
                                           stViewAttr.dwRightInPixForClip, stViewAttr.dwBottomInPixForClip);
     GLD_bFlipDeviceWithSynchro(GLI_PC_g_uwOverlayDevice, C_NoSynchro);
@@ -177,7 +177,7 @@ void __cdecl GLI_RefreshUiSurfaceUnsynchronized(GLI_PC_tdstProgressUi *p_stUi)
         VIG_fn_vLoadVignetteInStructure(p_stUi, p_stUi->szName, p_stUi->lFormatKind);
     }
     GLD_bGetViewportAttributes(GLI_PC_g_uwOverlayDevice, GLI_PC_g_uwOverlayViewport, &stViewAttr);
-    GLI_PC_fn_vWrite16bBitmapToBackBuffer(p_stUi->p_vBuffer, p_stUi->lBufferDimC, p_stUi->lBufferDim8,
+    GLI_vWrite16bBitmapToBackBuffer(p_stUi->p_vBuffer, p_stUi->lBufferDimC, p_stUi->lBufferDim8,
                                           stViewAttr.dwLeftInPixForClip, stViewAttr.dwTopInPixForClip,
                                           stViewAttr.dwRightInPixForClip, stViewAttr.dwBottomInPixForClip);
 }
@@ -483,7 +483,7 @@ void __cdecl VIG_fn_vLoadVignetteInStructure(struct GLI_PC_stProgressUi *p_stUiO
     VIG_fn_vLoadBMPVignette(p_stUiObject, p_szName, iFmt);
 }
 
-void __cdecl GLI_PC_fn_vSetProgressUiNameAndFormat(struct GLI_PC_stProgressUi *p_stUiObject, char *p_szName, long lMode)
+void __cdecl VIG_fn_vPreLoadVignetteInStructure(struct GLI_PC_stProgressUi *p_stUiObject, char *p_szName, long lMode)
 {
     if (_stricmp(p_stUiObject->szName, p_szName) != 0)
     {

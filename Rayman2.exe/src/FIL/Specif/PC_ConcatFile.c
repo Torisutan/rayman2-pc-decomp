@@ -666,8 +666,8 @@ void __cdecl FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(void       *hConca
         pGF->p_ucPalette = (unsigned char *)TMP_fnp_vMalloc(pGF->stFileHeader.uwNbColorInPalette * pGF->stFileHeader.ucBpcInPalette);
         FIL_fn_lReadFileInConcatFile(
             pGF->p_ucPalette,
-            (long)pGF->stFileHeader.ucBpcInPalette,
-            (long)pGF->stFileHeader.uwNbColorInPalette,
+            pGF->stFileHeader.ucBpcInPalette,
+            pGF->stFileHeader.uwNbColorInPalette,
             hStream);
     }
 

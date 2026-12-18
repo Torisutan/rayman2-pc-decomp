@@ -59,7 +59,7 @@ void fn_vAskToDisplayVignette(char *szName)
     if (szName)
     {
         GAM_g_ucRefreshUi = 1;
-        GLI_PC_fn_vSetProgressUiNameAndFormat(&GAM_PC_g_stUiSurface, szName, 2);
+        VIG_fn_vPreLoadVignetteInStructure(&GAM_PC_g_stUiSurface, szName, 2);
     }
     else
     {

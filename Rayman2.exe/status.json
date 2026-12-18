@@ -6280,7 +6280,7 @@
 },
 {
 "addr": "0x00421FD0",
-"name": "GLI_PC_fn_vWrite16bBitmapToBackBuffer",
+"name": "GLI_vWrite16bBitmapToBackBuffer",
 "src": "src/GLI/Specif/PC_DllInterface.c",
 "len": 45,
 "verdict": "EXACT"
@@ -7981,23 +7981,23 @@
 },
 {
 "addr": "0x0042D1C0",
-"name": "GLI_PC_fn_lHalveTextureWidth",
+"name": "GLI_lCompressTexturesSizeInX",
 "src": "src/GLI/texture_mipmap.c",
 "len": 39,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042D1F0",
-"name": "GLI_PC_fn_lHalveTextureHeight",
+"name": "GLI_lCompressTexturesSizeInY",
 "src": "src/GLI/texture_mipmap.c",
 "len": 39,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042D220",
-"name": "GLI_PC_fn_lHalveTextureMipBoth",
+"name": "GLI_lCompressTextureSize",
 "src": "src/GLI/texture_mipmap.c",
-"len": 72,
+"len": 74,
 "verdict": "MISMATCH"
 },
 {
@@ -15989,7 +15989,7 @@
 },
 {
 "addr": "0x0045FC20",
-"name": "GLI_PC_fn_vSetProgressUiNameAndFormat",
+"name": "VIG_fn_vPreLoadVignetteInStructure",
 "src": "src/VIG/Vignette.c",
 "len": 77,
 "verdict": "EXACT"

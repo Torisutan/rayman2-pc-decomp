@@ -1,3 +1,4 @@
+#include "acp_base.h"
 #include <stddef.h>
 #include "GAM/ObjType.h"
 
