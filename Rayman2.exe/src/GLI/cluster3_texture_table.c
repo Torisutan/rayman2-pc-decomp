@@ -30,7 +30,8 @@ typedef struct GLI_PC_tdstTexelPackSrc {
 
 #include "GLI/devinfo.h"
 
-unsigned long __cdecl GLI_PC_ulVerifyTextureIsReallyAlpha(GLI_tdstTexture *p_stTexture)
+/* 0x0042C250 */
+unsigned long __cdecl GLI_vVerifyTextureIsRealyAlpha(GLI_tdstTexture *p_stTexture)
 {
     unsigned long  ulAlpha = 0xFF000000u;
     unsigned int   uiCount  = (unsigned int)p_stTexture->uwHeight * (unsigned int)p_stTexture->uwWidth;
@@ -44,7 +45,7 @@ unsigned long __cdecl GLI_PC_ulVerifyTextureIsReallyAlpha(GLI_tdstTexture *p_stT
     return ulAlpha;
 }
 
-void __cdecl GLI_PC_fn_vCompressTex565(GLI_PC_tdstTexelPackSrc *p_st, unsigned long *pulOut)
+void __cdecl GLI_vCompressTex565(GLI_PC_tdstTexelPackSrc *p_st, unsigned long *pulOut)
 {
     unsigned long  ulFirst;
     unsigned long  ulSecond;
@@ -53,7 +54,7 @@ void __cdecl GLI_PC_fn_vCompressTex565(GLI_PC_tdstTexelPackSrc *p_st, unsigned l
     unsigned long *pulPair;
 
     if ((p_st->ucFlags & 0x2) != 0) {
-        GLI_PC_fn_vPackColourKeyTexels(p_st, pulOut);
+        GLI_vCompressNZTex565(p_st, pulOut);
         return;
     }
     if (p_st->usSizeB == 1 && p_st->sSizeA == 1) {
@@ -76,7 +77,7 @@ void __cdecl GLI_PC_fn_vCompressTex565(GLI_PC_tdstTexelPackSrc *p_st, unsigned l
     }
 }
 
-void __cdecl GLI_PC_fn_vPackColourKeyTexels(GLI_PC_tdstTexelPackSrc *p_st, unsigned long *pulOut)
+void __cdecl GLI_vCompressNZTex565(GLI_PC_tdstTexelPackSrc *p_st, unsigned long *pulOut)
 {
     unsigned long  ulKey;
     unsigned long  ulKeyPacked;
@@ -118,7 +119,7 @@ void __cdecl GLI_PC_fn_vPackColourKeyTexels(GLI_PC_tdstTexelPackSrc *p_st, unsig
 #define GLI_PC_M_ulPack4444Texel(x) \
     ((((x) & 0xf000ul) + ((x) & 0xf0ul) * 0x1000ul) * 0x100ul + ((x) & 0xf0000000ul) + (((x) >> 4) & 0xf0000ul))
 
-void __cdecl GLI_PC_fn_vCompressTex4444(GLI_PC_tdstTexelPackSrc *p_st, unsigned long *pulOut)
+void __cdecl GLI_vCompressTex4444(GLI_PC_tdstTexelPackSrc *p_st, unsigned long *pulOut)
 {
     unsigned long  ulFirst;
     unsigned long  ulSecond;
@@ -140,7 +141,7 @@ void __cdecl GLI_PC_fn_vCompressTex4444(GLI_PC_tdstTexelPackSrc *p_st, unsigned 
 #define GLI_PC_M_ulPack1555Texel(x) \
     ((((x) & 0xf800ul) + ((x) & 0xf8ul) * 0x2000ul) * 0x400ul + ((x) & 0x80000000ul) + (((x) >> 3) & 0x1f0000ul))
 
-void __cdecl GLI_PC_fn_vCompressTex1555(GLI_PC_tdstTexelPackSrc *p_st, unsigned long *pulOut)
+void __cdecl GLI_vCompressTex1555(GLI_PC_tdstTexelPackSrc *p_st, unsigned long *pulOut)
 {
     unsigned long  ulFirst;
     unsigned long  ulSecond;

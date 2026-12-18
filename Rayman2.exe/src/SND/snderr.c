@@ -22,13 +22,13 @@ static SND_pc_tdstSndErrorOccurElement SND_g_astErrorOccurArray[69];
 /* 0x004B746C */
 static SND_pc_tdhWindow SND_pc_hMainWindow;
 
-static long SND_pc_g_lUnnamedA207C = 3;   /* 0x004A207C */
+static unsigned long SNA_g_ulNbBlocksInLevel = 3;   /* 0x004A207C */
 
 #define SNDERR_MAX_DISPLAYED_ERROR  E_uwSndEndOfWarningLevel2
 
-long __cdecl SND_pc_fn_lGetTwicePlus25(void)
+unsigned long __cdecl SNA_fn_ulGetMaxVignetteValueForLevel(void)
 {
-    return SND_pc_g_lUnnamedA207C * 2 + 0x19;
+    return SNA_g_ulNbBlocksInLevel * 2 + 25;
 }
 
 /* 0x00451450 */

@@ -346,7 +346,7 @@ AGO_Part *AGO_vCreatePart(unsigned long parm_ulType, MTH3D_tdstVector *pPosition
 }
 
 /* 0x00460490 */
-void AGO_PC_vRemoveMustDieParts(void)
+void AGO_vDestroyAllParts(void)
 {
     AGO_Part *pDst;
     AGO_Part *pSrc;
@@ -596,7 +596,7 @@ void AGO_vProcessAllParts(GLD_tdstViewportAttributes *p_stVpt)
             }
         }
     }
-    AGO_PC_vRemoveMustDieParts();
+    AGO_vDestroyAllParts();
 
     for (i = 0; i < AGO_g_ulNumberOfAgos; i++)
         AGO_vProcessPart(i, p_stVpt);

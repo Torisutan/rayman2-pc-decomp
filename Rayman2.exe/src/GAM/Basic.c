@@ -497,7 +497,7 @@ void __cdecl GAM_fn_vAskToChangeLevel(char *szNewLevelName, ACP_tdxBool _bAskFor
                 lEntry = 0;
                 if (p_szSepEntry != NULL)
                     lEntry = fn_lAToI(p_szSepEntry + 1);
-                p_stPosition = GAM_PC_fn_p_stFindMapLinkPos(lSubMap, lEntry);
+                p_stPosition = GAM_fn_hGetSubMapPosition(lSubMap, lEntry);
                 if (p_stPosition != NULL)
                 {
                     p_stSO = GAM_PC_g_hMainCharacterSO;

@@ -37,8 +37,8 @@ extern unsigned char FIL_g_ucFILModuleId;
 /* 0x00492860 */
 void fn_vComputeTempDataPath(void);
 
-void  __cdecl FIL_PC_fn_vSetSoundDir(char *szDirectory);   /* 0x00492650 */
-char *__cdecl FIL_PC_fn_szGetSoundDir(void);           /* 0x00492680 */
+void  __cdecl fn_vSetEngineDLLPath(char *szDirectory);   /* 0x00492650 */
+char *__cdecl fn_szGetEngineDLLPath(void);           /* 0x00492680 */
 void  __cdecl fn_vSetGameDataPath(char *szDirectory);    /* 0x00492690 */
 char *__cdecl fn_szGetGameDataPath(void);            /* 0x004926c0 */
 

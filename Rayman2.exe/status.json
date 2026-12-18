@@ -2836,7 +2836,7 @@
 },
 {
 "addr": "0x00412BA0",
-"name": "GAM_PC_fn_p_stFindMapLinkPos",
+"name": "GAM_fn_hGetSubMapPosition",
 "src": "src/GAM/Actions/SectInfo.c",
 "len": 47,
 "verdict": "EXACT"
@@ -6357,7 +6357,7 @@
 },
 {
 "addr": "0x004221D0",
-"name": "pc_GLI_lIsResolutionAvailable",
+"name": "GLI_lIsDisplayModeAvailable",
 "src": "src/GLI/Specif/PC_DisplayMode.c",
 "len": 25,
 "verdict": "EXACT"
@@ -6980,79 +6980,79 @@
 },
 {
 "addr": "0x004251C0",
-"name": "GLI_PC_fn_vReplaceLowAlphaPixels",
+"name": "GLI_vResetNZProperties",
 "src": "src/GLI/Texture.c",
 "len": 52,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00425200",
-"name": "GLI_PC_fn_vApplyColorKeyAlpha",
+"name": "GLI_vComputeAlphaChannelForNZ",
 "src": "src/GLI/Texture.c",
 "len": 61,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00425240",
-"name": "GLI_PC_fn_vColorKeyNeighborhoodPassB",
+"name": "GLI_vComputeNZFiltering",
 "src": "src/GLI/Texture.c",
 "len": 679,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x004254B0",
-"name": "GLI_PC_fn_vColorKeyNeighborhoodPassA",
+"name": "GLI_fn_vFilterNZForAlphaTest",
 "src": "src/GLI/Texture.c",
 "len": 1480,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00425A90",
-"name": "GLI_PC_fn_vAverageDwordPairs",
+"name": "GLI_vDivideBitmapBy2InX",
 "src": "src/GLI/Texture.c",
 "len": 71,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00425AE0",
-"name": "GLI_PC_fn_vAverageDwordPairsOfRows",
+"name": "GLI_vDivideBitmapBy2InY",
 "src": "src/GLI/Texture.c",
 "len": 100,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00425B50",
-"name": "GLI_PC_fn_vDownscalePairs32_ChromaH",
+"name": "GLI_vDivideBitmapBy2InXNonZero",
 "src": "src/GLI/Texture.c",
 "len": 129,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00425BE0",
-"name": "GLI_PC_fn_vDownscaleRows32_ChromaV",
+"name": "GLI_vDivideBitmapBy2InYNonZero",
 "src": "src/GLI/Texture.c",
 "len": 95,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00425C90",
-"name": "GLI_DivideBitmapSurfaceBy2",
+"name": "GLI_vDivideBitmapSurfaceBy2",
 "src": "src/GLI/Texture.c",
 "len": 51,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00425CD0",
-"name": "GLI_DivideBitmapSurfaceBy2NonZero",
+"name": "GLI_vDivideBitmapSurfaceBy2NonZero",
 "src": "src/GLI/Texture.c",
 "len": 61,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00425D10",
-"name": "GLI_vDivideBitmapSurfaceBy2NonZero",
+"name": "GLI_vDivideBitmapSurfaceBy2Palette",
 "src": "src/GLI/Texture.c",
-"len": 544,
+"len": 527,
 "verdict": "MISMATCH"
 },
 {
@@ -7841,35 +7841,35 @@
 },
 {
 "addr": "0x0042C250",
-"name": "GLI_PC_ulVerifyTextureIsReallyAlpha",
+"name": "GLI_vVerifyTextureIsRealyAlpha",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 42,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042C280",
-"name": "GLI_PC_fn_vCompressTex565",
+"name": "GLI_vCompressTex565",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 236,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042C370",
-"name": "GLI_PC_fn_vPackColourKeyTexels",
+"name": "GLI_vCompressNZTex565",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 315,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042C4B0",
-"name": "GLI_PC_fn_vCompressTex4444",
+"name": "GLI_vCompressTex4444",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 179,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042C570",
-"name": "GLI_PC_fn_vCompressTex1555",
+"name": "GLI_vCompressTex1555",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 240,
 "verdict": "MISMATCH"
@@ -11572,7 +11572,7 @@
 },
 {
 "addr": "0x00451440",
-"name": "SND_pc_fn_lGetTwicePlus25",
+"name": "SNA_fn_ulGetMaxVignetteValueForLevel",
 "src": "src/SND/snderr.c",
 "len": 10,
 "verdict": "EXACT"
@@ -14351,7 +14351,7 @@
 },
 {
 "addr": "0x00457D10",
-"name": "SND_pc_fn_vCopyResHdrTwo",
+"name": "SND_fn_vConvertResDiskToMemSplit",
 "src": "src/SND/sndplay.c",
 "len": 50,
 "verdict": "EXACT"
@@ -16031,7 +16031,7 @@
 },
 {
 "addr": "0x00460490",
-"name": "AGO_PC_vRemoveMustDieParts",
+"name": "AGO_vDestroyAllParts",
 "src": "src/AGO/AGO.c",
 "len": 91,
 "verdict": "EXACT"
@@ -21869,14 +21869,14 @@
 },
 {
 "addr": "0x00492650",
-"name": "FIL_PC_fn_vSetSoundDir",
+"name": "fn_vSetEngineDLLPath",
 "src": "src/FIL/File.c",
 "len": 41,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00492680",
-"name": "FIL_PC_fn_szGetSoundDir",
+"name": "fn_szGetEngineDLLPath",
 "src": "src/FIL/File.c",
 "len": 6,
 "verdict": "EXACT"

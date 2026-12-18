@@ -304,7 +304,7 @@ void __cdecl SNA_fn_vReadDirectoriesDescFromFile(void)
         {
         case 0x29:
             SNA_fn_vReadStringFromFile(szName);
-            FIL_PC_fn_vSetSoundDir(szName);
+            fn_vSetEngineDLLPath(szName);
             break;
         case 0x2a:
             SNA_fn_vReadStringFromFile(szName);
@@ -514,7 +514,7 @@ void __cdecl SNA_fn_vReadVignetteDescFromFile(void)
             break;
         case 0x51:
             SNA_fn_lReadLongFromFile();
-            GLI_PC_g_lProgressBarDivisor = SND_pc_fn_lGetTwicePlus25();
+            GLI_PC_g_lProgressBarDivisor = SNA_fn_ulGetMaxVignetteValueForLevel();
             GLI_PC_g_lProgressBarAccum = 0;
             break;
         default:

@@ -4820,7 +4820,7 @@ tdstNodeInterpret *__cdecl AI_PC_fn_p_stIsResolutionAvailable(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
     tdstNodeInterpret *p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-    p_stValue->uParam.lValue = pc_GLI_lIsResolutionAvailable(p_stValue->uParam.lValue);
+    p_stValue->uParam.lValue = GLI_lIsDisplayModeAvailable(p_stValue->uParam.lValue);
     p_stValue->eType = 6;
     return p_stNext;
 }

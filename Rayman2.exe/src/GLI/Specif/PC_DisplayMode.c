@@ -41,7 +41,7 @@ typedef long (__cdecl *pfn_SetCommonFct_t)(char const *, void *);
 #include "GLI/Brightness.h"
 
 /* 0x004A0484 */
-static long GLI_PC_gs_lDeferredModeSentinel = -1;
+static long GLI_gs_lRequestedDisplayMode = -1;
 
 MTH_tdxReal GLI_g_xBrightness = 0.5f;            /* 0x4A0488 */
 static const unsigned long GLI_K_xOneOver100_bits = 0x3C23D70Au;
@@ -82,10 +82,10 @@ typedef struct GLI_PC_tdstDisplayMode_
     unsigned long ulBpp;
 } GLI_PC_tdstDisplayMode;
 
-static long          GLI_PC_g_lCurrentModeIndex;
-static GLI_PC_tdstStandardDisplayMode GLI_PC_a_stStandardDisplayMode[3];   /* 0x00504300 */
+static long          GLI_gs_lCurrentDisplayMode;
+static GLI_PC_tdstStandardDisplayMode a3_xThreeModesArray[3];   /* 0x00504300 */
 
-static GLI_PC_tdstDisplayMode GLI_PC_a_stDisplayMode[36];   /* 0x00504320 */
+static GLI_PC_tdstDisplayMode GLI_gs_a_stDisplayMode[36];   /* 0x00504320 */
 
 #include "ACP/ACP_types.h"
 #include "GLI/VisuS_st.h"
@@ -103,40 +103,40 @@ static GLI_PC_tdstDisplayMode GLI_PC_a_stDisplayMode[36];   /* 0x00504320 */
 /* 0x00422060 */
 unsigned long __cdecl GLI_fn_lIsFullScreenMode(void)
 {
-    return GLI_PC_a_stDisplayMode[GLI_PC_g_lCurrentModeIndex].ulFullScreen;
+    return GLI_gs_a_stDisplayMode[GLI_gs_lCurrentDisplayMode].ulFullScreen;
 }
 
 unsigned long __cdecl GLI_fn_lDisplayModeWidth(void)
 {
-    return GLI_PC_a_stDisplayMode[GLI_PC_g_lCurrentModeIndex].ulWidth;
+    return GLI_gs_a_stDisplayMode[GLI_gs_lCurrentDisplayMode].ulWidth;
 }
 
 unsigned long __cdecl GLI_fn_lDisplayModeHeight(void)
 {
-    return GLI_PC_a_stDisplayMode[GLI_PC_g_lCurrentModeIndex].ulHeight;
+    return GLI_gs_a_stDisplayMode[GLI_gs_lCurrentDisplayMode].ulHeight;
 }
 
 unsigned long __cdecl GLI_fn_lDisplayModeBPP(void)
 {
-    return GLI_PC_a_stDisplayMode[GLI_PC_g_lCurrentModeIndex].ulBpp;
+    return GLI_gs_a_stDisplayMode[GLI_gs_lCurrentDisplayMode].ulBpp;
 }
 
 void __cdecl GLI_fn_lAddDisplayMode(long lModeId, long lWidth, long lHeight, long lBpp)
 {
-    GLI_PC_tdstDisplayMode         *p_stTable = GLI_PC_a_stDisplayMode;
-    GLI_PC_tdstStandardDisplayMode *p_stStd   = GLI_PC_a_stStandardDisplayMode;
+    GLI_PC_tdstDisplayMode         *p_stTable = GLI_gs_a_stDisplayMode;
+    GLI_PC_tdstStandardDisplayMode *p_stStd   = a3_xThreeModesArray;
     long           lIndex   = 0;
     int            bDid640or800 = 0;
 
-    while (lIndex < (long)GLI_PC_g_ulNbDisplayModes
+    while (lIndex < (long)GLI_gs_lNumberOfDisplayModes
            && (lWidth > (long)p_stTable[lIndex].ulWidth
                || (lWidth == (long)p_stTable[lIndex].ulWidth && lHeight > (long)p_stTable[lIndex].ulHeight))) {
         lIndex++;
     }
 
-    if (lIndex != (long)GLI_PC_g_ulNbDisplayModes) {
+    if (lIndex != (long)GLI_gs_lNumberOfDisplayModes) {
         memmove(&p_stTable[lIndex + 1], &p_stTable[lIndex],
-                (size_t)((GLI_PC_g_ulNbDisplayModes - lIndex) * sizeof(GLI_PC_tdstDisplayMode)));
+                (size_t)((GLI_gs_lNumberOfDisplayModes - lIndex) * sizeof(GLI_PC_tdstDisplayMode)));
     }
 
     if (lWidth == 0x280 && lHeight == 0x1E0 && lBpp == 0x10) {
@@ -163,25 +163,25 @@ void __cdecl GLI_fn_lAddDisplayMode(long lModeId, long lWidth, long lHeight, lon
         p_stStd[2].lModeIndex = lIndex;
     }
 
-    GLI_PC_a_stDisplayMode[lIndex].ulFullScreen = (unsigned long)lModeId;
-    GLI_PC_a_stDisplayMode[lIndex].ulWidth      = (unsigned long)lWidth;
-    GLI_PC_a_stDisplayMode[lIndex].ulHeight     = (unsigned long)lHeight;
-    GLI_PC_a_stDisplayMode[lIndex].ulBpp        = (unsigned long)lBpp;
-    GLI_PC_g_ulNbDisplayModes++;
+    GLI_gs_a_stDisplayMode[lIndex].ulFullScreen = (unsigned long)lModeId;
+    GLI_gs_a_stDisplayMode[lIndex].ulWidth      = (unsigned long)lWidth;
+    GLI_gs_a_stDisplayMode[lIndex].ulHeight     = (unsigned long)lHeight;
+    GLI_gs_a_stDisplayMode[lIndex].ulBpp        = (unsigned long)lBpp;
+    GLI_gs_lNumberOfDisplayModes++;
 }
 
 /* 0x004221D0 */
-long __cdecl pc_GLI_lIsResolutionAvailable(long lSlot)
+long __cdecl GLI_lIsDisplayModeAvailable(long lSlot)
 {
     if (lSlot < 0 || lSlot > 2)
         return 0;
-    return (char)GLI_PC_a_stStandardDisplayMode[lSlot].ucEnabled;
+    return (char)a3_xThreeModesArray[lSlot].ucEnabled;
 }
 
 /* 0x004221F0 */
 long __cdecl GLI_fn_lGetNumberOfDisplayModes(void)
 {
-    return (long)GLI_PC_g_ulNbDisplayModes;
+    return (long)GLI_gs_lNumberOfDisplayModes;
 }
 
 /* 0x00422200 */
@@ -191,8 +191,8 @@ long __cdecl GLI_fn_lGetCurrentDisplayMode(void)
 
     for (lSlot = 0; lSlot < 3; lSlot++)
     {
-        if (GLI_PC_a_stStandardDisplayMode[lSlot].ucEnabled != 0
-            && GLI_PC_a_stStandardDisplayMode[lSlot].lModeIndex == GLI_PC_g_lCurrentModeIndex)
+        if (a3_xThreeModesArray[lSlot].ucEnabled != 0
+            && a3_xThreeModesArray[lSlot].lModeIndex == GLI_gs_lCurrentDisplayMode)
             return lSlot;
     }
     return 3;
@@ -201,10 +201,10 @@ long __cdecl GLI_fn_lGetCurrentDisplayMode(void)
 /* 0x00422230 */
 long __cdecl GLI_fn_lGetDisplayModeParameters(long lMode, long *p_lWidth, long *p_lHeight)
 {
-    if (lMode < 0 || lMode >= (long)GLI_PC_g_ulNbDisplayModes)
+    if (lMode < 0 || lMode >= (long)GLI_gs_lNumberOfDisplayModes)
         return 0;
-    *p_lWidth  = GLI_PC_a_stDisplayMode[lMode].ulWidth;
-    *p_lHeight = GLI_PC_a_stDisplayMode[lMode].ulHeight;
+    *p_lWidth  = GLI_gs_a_stDisplayMode[lMode].ulWidth;
+    *p_lHeight = GLI_gs_a_stDisplayMode[lMode].ulHeight;
     return 1;
 }
 
@@ -221,31 +221,31 @@ long __cdecl GLI_fn_lGetDisplayModeDescription(long lMode, char *szName)
 
 long __cdecl GLI_fn_lRequestNewDisplayMode(long lSlot)
 {
-    if (GLI_PC_gs_lDeferredModeSentinel != -1) {
+    if (GLI_gs_lRequestedDisplayMode != -1) {
         return 0;
     }
-    if (GLI_PC_a_stStandardDisplayMode[lSlot].ucEnabled != 0 &&
-        GLI_PC_a_stStandardDisplayMode[lSlot].lModeIndex == GLI_PC_g_lCurrentModeIndex) {
+    if (a3_xThreeModesArray[lSlot].ucEnabled != 0 &&
+        a3_xThreeModesArray[lSlot].lModeIndex == GLI_gs_lCurrentDisplayMode) {
         return 1;
     }
-    GLI_PC_gs_lDeferredModeSentinel = lSlot;
+    GLI_gs_lRequestedDisplayMode = lSlot;
 
     GAM_PC_fn_vPostResumeAfterFocus();
 }
 long __cdecl GLI_PC_fn_bApplyDeferredMode(void)
 {
-    int idx = GLI_PC_gs_lDeferredModeSentinel;            /* 0x004a0484 */
+    int idx = GLI_gs_lRequestedDisplayMode;            /* 0x004a0484 */
     if (idx == -1 || idx > 2)
         return 0;
-    if (GLI_PC_a_stStandardDisplayMode[idx].ucEnabled == 0)
+    if (a3_xThreeModesArray[idx].ucEnabled == 0)
         return 0;
-    GLI_PC_g_lCurrentModeIndex = GLI_PC_a_stStandardDisplayMode[idx].lModeIndex;
+    GLI_gs_lCurrentDisplayMode = a3_xThreeModesArray[idx].lModeIndex;
     GLI_vCloseGli();
     GLI_xInitGli();
     GLI_vComputeTextures();
     GLD_fn_bChangeDeviceDisplayMode(0);
     GAM_fn_vActualizeAllGameViewportSize();
-    GLI_PC_gs_lDeferredModeSentinel = -1;                 /* 0x004a0484 */
+    GLI_gs_lRequestedDisplayMode = -1;                 /* 0x004a0484 */
     return 1;
 }
 
@@ -261,15 +261,15 @@ long __cdecl GLI_fn_iSaveCurrentDisplayMode(void)
 
 long __cdecl GLI_PC_lFindDisplayMode(unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBpp)
 {
-    GLI_PC_tdstDisplayMode *p_stTable = GLI_PC_a_stDisplayMode;
-    long           lCount   = (long)GLI_PC_g_ulNbDisplayModes;
+    GLI_PC_tdstDisplayMode *p_stTable = GLI_gs_a_stDisplayMode;
+    long           lCount   = (long)GLI_gs_lNumberOfDisplayModes;
     long           lIndex;
 
     for (lIndex = 0; lIndex < lCount; lIndex++) {
         if (ulWidth  == p_stTable[lIndex].ulWidth &&
             ulHeight == p_stTable[lIndex].ulHeight &&
             ulBpp    == p_stTable[lIndex].ulBpp) {
-            GLI_PC_g_lCurrentModeIndex = lIndex;
+            GLI_gs_lCurrentDisplayMode = lIndex;
             return lIndex;
         }
     }
@@ -280,14 +280,14 @@ long __cdecl GLI_fn_lChooseDisplayMode(void)
 {
     long (__cdecl *pfnFindMode)(unsigned long, unsigned long, unsigned long) =
         GLI_PC_lFindDisplayMode;
-    GLI_PC_g_lCurrentModeIndex = -1;
-    GLI_PC_g_lCurrentModeIndex = pfnFindMode(GLI_PC_g_ulRequestedWidth,
+    GLI_gs_lCurrentDisplayMode = -1;
+    GLI_gs_lCurrentDisplayMode = pfnFindMode(GLI_PC_g_ulRequestedWidth,
                                        GLI_PC_g_ulRequestedHeight,
                                        GLI_PC_g_ulRequestedBpp);
-    if (GLI_PC_g_lCurrentModeIndex == -1) {
-        GLI_PC_g_lCurrentModeIndex = pfnFindMode(0x280, 0x1E0, 0x10);
-        if (GLI_PC_g_lCurrentModeIndex == -1) {
-            GLI_PC_g_lCurrentModeIndex = 0;
+    if (GLI_gs_lCurrentDisplayMode == -1) {
+        GLI_gs_lCurrentDisplayMode = pfnFindMode(0x280, 0x1E0, 0x10);
+        if (GLI_gs_lCurrentDisplayMode == -1) {
+            GLI_gs_lCurrentDisplayMode = 0;
         }
     }
     return 1;
@@ -297,10 +297,10 @@ long __cdecl GLI_PC_bInitDisplayModes(void)
     char acTitle[256];
     char acBody[1024];
 
-    GLI_PC_g_ulNbDisplayModes = 0;        /* 0x004A7238 */
-    GLI_PC_a_stStandardDisplayMode[0].ucEnabled = 0;   /* 0x504300 */
-    GLI_PC_a_stStandardDisplayMode[1].ucEnabled = 0;   /* 0x504308 */
-    GLI_PC_a_stStandardDisplayMode[2].ucEnabled = 0;   /* 0x504310 */
+    GLI_gs_lNumberOfDisplayModes = 0;        /* 0x004A7238 */
+    a3_xThreeModesArray[0].ucEnabled = 0;   /* 0x504300 */
+    a3_xThreeModesArray[1].ucEnabled = 0;   /* 0x504308 */
+    a3_xThreeModesArray[2].ucEnabled = 0;   /* 0x504310 */
 
     /* 0x00504850 */
     if (!(*GLI_DRV_fnl_EnumModes)(
@@ -315,7 +315,7 @@ long __cdecl GLI_PC_bInitDisplayModes(void)
         return 0;
     }
 
-    if (GLI_PC_g_ulNbDisplayModes == 0) {   /* 0x004A7238 */
+    if (GLI_gs_lNumberOfDisplayModes == 0) {   /* 0x004A7238 */
 
         sprintf(acTitle, "%s setup error",
                 (const char *)GLI_PC_g_szConfiguredDllName);

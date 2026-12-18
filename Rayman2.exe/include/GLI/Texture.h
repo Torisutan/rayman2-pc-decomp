@@ -30,26 +30,27 @@ void __cdecl GLI_vUnloadTexture(void);
 /* 0x00426A00 */
 void __cdecl GLI_vDownLoadTexture(int bReload);
 
-void __cdecl GLI_DivideBitmapSurfaceBy2(uint32_t *pSrc,
-                                        uint32_t *pDst,
+/* 0x00425C90 */
+void __cdecl GLI_vDivideBitmapSurfaceBy2(unsigned long *p_ulSrc,
+                                        long *p_lDst,
                                         int lWidth,
                                         int lHeight);
 
-void __cdecl GLI_DivideBitmapSurfaceBy2NonZero(uint32_t *pSrc,
+void __cdecl GLI_vDivideBitmapSurfaceBy2NonZero(uint32_t *pSrc,
                                                uint32_t *pDst,
                                                int lWidth,
                                                int lHeight,
                                                uint32_t ulChroma);
 
 /* 0x00425b50 */
-void __cdecl GLI_PC_fn_vDownscalePairs32_ChromaH(uint32_t *pSrc,
+void __cdecl GLI_vDivideBitmapBy2InXNonZero(uint32_t *pSrc,
                               uint32_t *pDst,
                               int lWidth,
                               int lHeight,
                               uint32_t ulChroma);
 
 /* 0x00425be0 */
-void __cdecl GLI_PC_fn_vDownscaleRows32_ChromaV(uint32_t *pSrc,
+void __cdecl GLI_vDivideBitmapBy2InYNonZero(uint32_t *pSrc,
                               uint32_t *pDst,
                               int lWidth,
                               int lHeight,
@@ -65,25 +66,25 @@ void __cdecl TEX_vMirrorY_WithInversion(uint32_t *pBuffer, int lHeight, int lWid
 void __cdecl TEX_vMirrorY(uint32_t *pBuffer, int lHeight, int lWidth);
 
 /* 0x004251c0 */
-void __cdecl GLI_PC_fn_vReplaceLowAlphaPixels(uint32_t *pPixels,
+void __cdecl GLI_vResetNZProperties(uint32_t *pPixels,
                               int lHeight,
                               int lWidth,
                               uint32_t ulReplacement);
 
 /* 0x00425200 */
-void __cdecl GLI_PC_fn_vApplyColorKeyAlpha(uint32_t *pPixels,
+void __cdecl GLI_vComputeAlphaChannelForNZ(uint32_t *pPixels,
                               int lHeight,
                               int lWidth,
                               uint32_t ulKey);
 
 /* 0x004254b0 */
-void __cdecl GLI_PC_fn_vColorKeyNeighborhoodPassA(uint32_t *pPixels,
+void __cdecl GLI_fn_vFilterNZForAlphaTest(uint32_t *pPixels,
                               uint32_t  ulWidth,
                               int       lHeight,
                               uint32_t  ulKey);
 
 /* 0x00425240 */
-void __cdecl GLI_PC_fn_vColorKeyNeighborhoodPassB(int hTexture, uint32_t ulBuffer);
+void __cdecl GLI_vComputeNZFiltering(struct GLI_tdstTexture_ *p_stTexture, uint32_t *p_ulBuffer);
 
 /* 0x00426050 */
 void __cdecl GLI_xLoadTextureBMP(void *p_stTexture, char *p_szFileName, uint32_t *pBuffer);
@@ -92,7 +93,7 @@ void __cdecl GLI_xLoadTextureBMP(void *p_stTexture, char *p_szFileName, uint32_t
 void __cdecl GLI_xLoadTextureTGA(void *p_stTexture, char *p_szFileName, uint32_t *pBuffer);
 
 /* 0x00425d10 */
-void __cdecl GLI_vDivideBitmapSurfaceBy2NonZero(unsigned char *pIndexBuffer,
+void __cdecl GLI_vDivideBitmapSurfaceBy2Palette(unsigned char *pIndexBuffer,
                                                unsigned char *pPalette,
                                                int            lStride,
                                                int            lHeight);

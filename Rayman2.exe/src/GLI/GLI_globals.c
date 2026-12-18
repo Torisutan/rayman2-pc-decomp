@@ -141,6 +141,6 @@ struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
 unsigned long GLI_gsCurrentMemoryChannel;   /* 0x00503D54 */
 
 /* 0x004A7238 */
-unsigned long GLI_PC_g_ulNbDisplayModes;
+unsigned long GLI_gs_lNumberOfDisplayModes;
 
 long GLI_PC_g_lTickBudget;   /* 0x004A7218 */

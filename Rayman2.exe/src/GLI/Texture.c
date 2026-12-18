@@ -241,7 +241,7 @@ static void GLI_DownscaleRows32_Vertical(uint32_t *pSrc,
 
 #define GLI_PC_C_ulHalfSumMask  0x7f7f7f7fUL
 
-void __cdecl GLI_PC_fn_vColorKeyNeighborhoodPassB(int hTexture, uint32_t ulBuffer);
+void __cdecl GLI_vComputeNZFiltering(GLI_tdstTexture *p_stTexture, uint32_t *p_ulBuffer);
 #include "GLI/Cache.h"
 #include "GLI/cluster3_texture_table.h"
 #include "GLI/texture_lifecycle.h"
@@ -254,7 +254,7 @@ unsigned long GLI_PC_g_ulSizeOfConvertBufferMipMapping;
 #include "GLI/misc_trivial.h"
 #include "GLI/mater_st.h"
 
-void __cdecl GLI_PC_fn_vReplaceLowAlphaPixels(uint32_t *pPixels,
+void __cdecl GLI_vResetNZProperties(uint32_t *pPixels,
                               int lHeight,
                               int lWidth,
                               uint32_t ulReplacement)
@@ -269,7 +269,7 @@ void __cdecl GLI_PC_fn_vReplaceLowAlphaPixels(uint32_t *pPixels,
     }
 }
 
-void __cdecl GLI_PC_fn_vApplyColorKeyAlpha(uint32_t *pPixels,
+void __cdecl GLI_vComputeAlphaChannelForNZ(uint32_t *pPixels,
                               int lHeight,
                               int lWidth,
                               uint32_t ulKey)
@@ -286,17 +286,15 @@ void __cdecl GLI_PC_fn_vApplyColorKeyAlpha(uint32_t *pPixels,
         ++pPixels;
     }
 }
-void __cdecl GLI_PC_fn_vColorKeyNeighborhoodPassB(int hTexture, uint32_t ulBuffer)
+void __cdecl GLI_vComputeNZFiltering(GLI_tdstTexture *p_stTexture, uint32_t *p_ulBuffer)
 {
     uint32_t  ulWidth, ulHeight, ulKey;
     uint32_t  ulPixCount, ulRowOffset, ulCol;
     int       lYPrev, lYNext, lXPrev, lXNext;
     uint32_t *p_ulCursor;
     uint32_t *p_ulPix;
-    GLI_tdstTexture *p_stTexture;
 
-    p_ulPix     = (uint32_t *)(uintptr_t)ulBuffer;
-    p_stTexture = (GLI_tdstTexture *)(intptr_t)hTexture;
+    p_ulPix  = p_ulBuffer;
     ulWidth  = (uint32_t)p_stTexture->uwWidth;
     ulHeight = (uint32_t)p_stTexture->uwHeight;
     ulKey    = p_stTexture->ulChromakeyColorRGBA;
@@ -389,7 +387,7 @@ void __cdecl GLI_PC_fn_vColorKeyNeighborhoodPassB(int hTexture, uint32_t ulBuffe
 }
 
 /* 0x004254b0 */
-void __cdecl GLI_PC_fn_vColorKeyNeighborhoodPassA(uint32_t *pPixels,
+void __cdecl GLI_fn_vFilterNZForAlphaTest(uint32_t *pPixels,
                               uint32_t  ulWidth,
                               int       lHeight,
                               uint32_t  ulKey)
@@ -479,7 +477,7 @@ void __cdecl GLI_PC_fn_vColorKeyNeighborhoodPassA(uint32_t *pPixels,
 }
 
 /* 0x00425a90 */
-void __cdecl GLI_PC_fn_vAverageDwordPairs(unsigned long *p_ulSrc, long *p_lDst, int lStride, int lSize)
+void __cdecl GLI_vDivideBitmapBy2InX(unsigned long *p_ulSrc, long *p_lDst, int lStride, int lSize)
 {
     long *p_lEnd;
     long lHalf;
@@ -495,7 +493,7 @@ void __cdecl GLI_PC_fn_vAverageDwordPairs(unsigned long *p_ulSrc, long *p_lDst, 
 }
 
 /* 0x00425ae0 */
-void __cdecl GLI_PC_fn_vAverageDwordPairsOfRows(unsigned long *p_ulSrc, long *p_lDst, int lSize, int lRowLen)
+void __cdecl GLI_vDivideBitmapBy2InY(unsigned long *p_ulSrc, long *p_lDst, int lSize, int lRowLen)
 {
     int lRows;
     int lCol;
@@ -518,7 +516,7 @@ void __cdecl GLI_PC_fn_vAverageDwordPairsOfRows(unsigned long *p_ulSrc, long *p_
     }
 }
 
-void __cdecl GLI_PC_fn_vDownscalePairs32_ChromaH(uint32_t *pSrc,
+void __cdecl GLI_vDivideBitmapBy2InXNonZero(uint32_t *pSrc,
                               uint32_t *pDst,
                               int lWidth,
                               int lHeight,
@@ -540,7 +538,7 @@ void __cdecl GLI_PC_fn_vDownscalePairs32_ChromaH(uint32_t *pSrc,
     }
 }
 
-void __cdecl GLI_PC_fn_vDownscaleRows32_ChromaV(uint32_t *pSrc,
+void __cdecl GLI_vDivideBitmapBy2InYNonZero(uint32_t *pSrc,
                               uint32_t *pDst,
                               int lWidth,
                               int lHeight,
@@ -567,27 +565,27 @@ void __cdecl GLI_PC_fn_vDownscaleRows32_ChromaV(uint32_t *pSrc,
     } while (lOuter != 0);
 }
 
-void __cdecl GLI_DivideBitmapSurfaceBy2(uint32_t *pSrc,
-                                        uint32_t *pDst,
+void __cdecl GLI_vDivideBitmapSurfaceBy2(unsigned long *p_ulSrc,
+                                        long *p_lDst,
                                         int lWidth,
                                         int lHeight)
 {
-    GLI_DownscalePairs32_Horizontal(pSrc, pDst, lWidth, lHeight);
-    GLI_DownscaleRows32_Vertical(pSrc, pDst, lWidth >> 1, lHeight);
+    GLI_vDivideBitmapBy2InX(p_ulSrc, p_lDst, lWidth, lHeight);
+    GLI_vDivideBitmapBy2InY(p_ulSrc, p_lDst, lWidth >> 1, lHeight);
 }
 
-void __cdecl GLI_DivideBitmapSurfaceBy2NonZero(uint32_t *pSrc,
+void __cdecl GLI_vDivideBitmapSurfaceBy2NonZero(uint32_t *pSrc,
                                                uint32_t *pDst,
                                                int lWidth,
                                                int lHeight,
                                                uint32_t ulChroma)
 {
-    GLI_PC_fn_vDownscalePairs32_ChromaH(pSrc, pDst, lWidth, lHeight, ulChroma);
-    GLI_PC_fn_vDownscaleRows32_ChromaV(pSrc, pDst, lWidth >> 1, lHeight, ulChroma);
+    GLI_vDivideBitmapBy2InXNonZero(pSrc, pDst, lWidth, lHeight, ulChroma);
+    GLI_vDivideBitmapBy2InYNonZero(pSrc, pDst, lWidth >> 1, lHeight, ulChroma);
 }
 
 /* 0x00425d10 */
-void __cdecl GLI_vDivideBitmapSurfaceBy2NonZero(unsigned char *pIndexBuffer,
+void __cdecl GLI_vDivideBitmapSurfaceBy2Palette(unsigned char *pIndexBuffer,
                                                unsigned char *pPalette,
                                                int            lStride,
                                                int            lHeight)
@@ -1050,11 +1048,11 @@ void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
     } else {
 
         while (pTex->uwWidth < uwWorkH) {
-            GLI_PC_fn_vDownscalePairs32_ChromaH(pBuffer, pBuffer, (int)uwWorkW, (int)uwWorkH, pTex->ulChromakeyColorRGBA);
+            GLI_vDivideBitmapBy2InXNonZero(pBuffer, pBuffer, (int)uwWorkW, (int)uwWorkH, pTex->ulChromakeyColorRGBA);
             uwWorkH = (unsigned short)(uwWorkH >> 1);
         }
         while (pTex->uwHeight < uwWorkW) {
-            GLI_PC_fn_vDownscaleRows32_ChromaV(pBuffer, pBuffer, (int)uwWorkW, (int)uwWorkH, pTex->ulChromakeyColorRGBA);
+            GLI_vDivideBitmapBy2InYNonZero(pBuffer, pBuffer, (int)uwWorkW, (int)uwWorkH, pTex->ulChromakeyColorRGBA);
             uwWorkW = (unsigned short)(uwWorkW >> 1);
         }
     }
@@ -1068,12 +1066,12 @@ void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
                 return;
             }
             if ((ulCaps & GLI_C_lNZFilteredTexture) == 0) {
-                GLI_PC_fn_vApplyColorKeyAlpha(pBuffer,
+                GLI_vComputeAlphaChannelForNZ(pBuffer,
                                  (int)pTex->uwWidth,
                                  (int)pTex->uwHeight,
                                  pTex->ulChromakeyColorRGBA);
             } else {
-                GLI_PC_fn_vColorKeyNeighborhoodPassA(pBuffer,
+                GLI_fn_vFilterNZForAlphaTest(pBuffer,
                                  (uint32_t)pTex->uwWidth,
                                  (int)pTex->uwHeight,
                                  pTex->ulChromakeyColorRGBA);
@@ -1083,7 +1081,7 @@ void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
             return;
         }
         if ((ulCaps & (GLI_C_lAlphaTexture | GLI_C_lProceduralTexture)) != 0) {
-            GLI_PC_fn_vReplaceLowAlphaPixels(pBuffer,
+            GLI_vResetNZProperties(pBuffer,
                              (int)pTex->uwRealWidth,
                              (int)pTex->uwRealHeight,
                              pTex->ulChromakeyColorRGBA);
@@ -1092,7 +1090,7 @@ void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
             return;
         }
         if ((ulCaps & GLI_C_lNZFilteredTexture) != 0) {
-            GLI_PC_fn_vColorKeyNeighborhoodPassB((int)(intptr_t)p_stTexture, (uint32_t)(uintptr_t)pBuffer);
+            GLI_vComputeNZFiltering(pTex, pBuffer);
         }
     }
 }

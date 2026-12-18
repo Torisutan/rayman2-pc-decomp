@@ -84,13 +84,13 @@ char FIL_g_aaszPathRegistry[FIL_PATH_BUFFER_COUNT][FIL_PATH_BUFFER_SIZE];
 #include "FIL/Specif/PC_Ini.h"
 
 /* 0x00492650 */
-void __cdecl FIL_PC_fn_vSetSoundDir(char *szDirectory)
+void __cdecl fn_vSetEngineDLLPath(char *szDirectory)
 {
     strcpy(FIL_PATH_BUFFER(1), szDirectory);
 }
 
 /* 0x00492680 */
-char *__cdecl FIL_PC_fn_szGetSoundDir(void)
+char *__cdecl fn_szGetEngineDLLPath(void)
 {
     return FIL_PATH_BUFFER(1);
 }

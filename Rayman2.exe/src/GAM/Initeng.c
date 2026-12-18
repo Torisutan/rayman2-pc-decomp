@@ -453,7 +453,7 @@ void fn_vFirstInitEngine(void)
     fn_v_InitInterpol();   /* 0x00406820 */
     if (SNA_fn_ucGetLoadType() != 1)
         fn_vInitAI(FALSE);
-    SND_fn_vSetSoftDirectory(FIL_PC_fn_szGetSoundDir());
+    SND_fn_vSetSoftDirectory(fn_szGetEngineDLLPath());
     fn_vInitSoundStruct((void*)&SndInit);
     SND_fn_iInitSound(&SndInit);
     SND_fn_vSetDopplerFactorSound(0);   /* 0x452a90 */
@@ -681,7 +681,7 @@ void fn_vInitLevelLoop(void)
             g_hLoadedSuperObjectRoot = (HIE_tdxHandleToSuperObject)v;
             SECT_hFatherSector = (HIE_tdstSuperObject *)v;
         }
-        GAM_PC_g_p_stMapLinkPosList = (GAM_PC_tdstMapLinkPos *)SNA_ulReadAndRelocateLong();
+        gs_hFirstSubMapPosition = (GAM_PC_tdstMapLinkPos *)SNA_ulReadAndRelocateLong();
         SNA_fn_vReadStructureFromGlobalPointersFile((void *)&g_stAlways, sizeof(g_stAlways));   /* 0x004a6b18 */
         g_stAlways.ALW_h_LstAlwaysModel.hFirstElementDyn = (ALW_tdxHandleToModelList)SNA_ulReadAndRelocateLong();  /* 0x004a6b1c */
         g_stAlways.ALW_h_LstAlwaysModel.hLastElementDyn = (ALW_tdxHandleToModelList)SNA_ulReadAndRelocateLong();   /* 0x004a6b20 */

@@ -71,9 +71,9 @@ typedef struct GAM_PC_tdstMapLinkPos_
     struct POS_stCompletePosition    *p_stPosition;
     struct GAM_PC_tdstMapLinkPos_       *p_stNext;
 } GAM_PC_tdstMapLinkPos;
-EXTERN GAM_PC_tdstMapLinkPos *GAM_PC_g_p_stMapLinkPosList;
+EXTERN GAM_PC_tdstMapLinkPos *gs_hFirstSubMapPosition;
 /* 0x00412BA0 */
-struct POS_stCompletePosition *__cdecl GAM_PC_fn_p_stFindMapLinkPos(long lSubMap, long lEntry);
+struct POS_stCompletePosition *__cdecl GAM_fn_hGetSubMapPosition(long lSubMap, long lEntry);
 
 #include "GAM/Header.h"
 EXTERN unsigned char GAM_g_ucHLMMemoryBlock;

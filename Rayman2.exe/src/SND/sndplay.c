@@ -542,7 +542,7 @@ void __stdcall SND_pc_fn_vReleaseIndexedOwner(SND_tdstIndexedRequest *pOwner)
     SND_pc_fn_vReleaseIndexedRequest(pOwner);
 }
 
-void __cdecl SND_pc_fn_vCopyResHdrTwo(tdstBlockResourceDisk* disk,tdstBlockResourceMem* mem,void* ptrBegin)
+void __cdecl SND_fn_vConvertResDiskToMemSplit(tdstBlockResourceDisk* disk,tdstBlockResourceMem* mem,void* ptrBegin)
 {
         mem->Id=disk->Id;
         mem->eType=disk->eType;
@@ -571,7 +571,7 @@ SndBool __cdecl SND_fn_bLoadResBinarySplit(tdstBlockResourceDisk *_pBRDisk,tdstB
             SND_fn_vInitRangeSplit(pRangeElement);
         }
 
-        SND_pc_fn_vCopyResHdrTwo(_pBRDisk,_pBRMem,NULL);
+        SND_fn_vConvertResDiskToMemSplit(_pBRDisk,_pBRMem,NULL);
         return FALSE;
 }
 

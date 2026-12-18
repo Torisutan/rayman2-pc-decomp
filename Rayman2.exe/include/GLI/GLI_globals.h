@@ -152,7 +152,7 @@ extern void *GLI_DRV_g_lRequest;                      /* 0x0050452C */
 extern unsigned long GLI_gsCurrentMemoryChannel;
 
 /* 0x004A7238 */
-extern unsigned long GLI_PC_g_ulNbDisplayModes;
+extern unsigned long GLI_gs_lNumberOfDisplayModes;
 
 /* 0x004A7218 */
 extern long GLI_PC_g_lTickBudget;
