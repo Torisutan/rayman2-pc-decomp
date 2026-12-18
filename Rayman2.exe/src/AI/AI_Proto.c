@@ -167,91 +167,58 @@ void __cdecl fn_vInitAILevelMemory(unsigned long ulSize)
     Mmg_M_InitSpecificBlock(AI, E_ucAIBlockLevel, ulSize, C_ulDefaultMaxNbStaticMalloc, 4, C_BlockWithFreeFlag | C_Check_AlignementFlag | C_Check_OverflowFlag);
 }
 
-/* 0x00466800 */
-
-
-
-void __cdecl fn_vFreeAILevelMemory(void)
+void fn_vFreeAILevelMemory(void)
 {
-    Mmg_fn_vFreeBlock(1, g_ucAIModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucAIModuleId]);
-}
-
-/* 0x00466820 */
-
-
-
-void __cdecl fn_vDeleteAILevelMemory(void)
-{
-    Mmg_fn_vDeleteBlock(1, g_ucAIModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucAIModuleId]);
-}
-
-/* 0x00466840 */
-
-
-
-void __cdecl AI_fn_vAIUseFixMemory(void)
-{
-    AI_g_ucMemoryBlockUsed = 0;
+#ifdef MODE_STATIC_MEM_FOR_AI
+	Mmg_M_FreeBlock(AI, E_ucAIBlockLevel);
+#endif
 }
 
 
 
 
-
-
-
-
-
-
-void __cdecl AI_fn_vAIUseLevelMemory(void)
+void fn_vDeleteAILevelMemory(void)
 {
-    AI_g_ucMemoryBlockUsed = 1;
+#ifdef MODE_STATIC_MEM_FOR_AI
+	Mmg_M_DeleteBlock(AI, E_ucAIBlockLevel);
+#endif
+}
+
+
+
+
+void AI_fn_vAIUseFixMemory(void)
+{
+ AI_g_ucMemoryBlockUsed = E_ucAIBlockFix;
+}
+
+void AI_fn_vAIUseLevelMemory(void)
+{
+ AI_g_ucMemoryBlockUsed = E_ucAIBlockLevel;
 }
 
 /* 0x4B9B4C */
 unsigned char AI_g_ucDynamicAlloc = FALSE;
 
-
-
-
-
-
-
-
-
-
-
-
-void *__cdecl AI_fn_p_vTrueAlloc(unsigned long ulSize)
+void *AI_fn_p_vTrueAlloc(unsigned long ulSize)
 {
-    void *p_vPointer = NULL;
+ void *p_vPointer = NULL;
 
+ M_AIChooseMemoryBlock();
 
+ if (AI_g_ucDynamicAlloc||(p_vPointer = Mmg_fn_p_vAlloc4Ch(ulSize,C_ucMmgDefaultChannel))==NULL)
+ {
+ }
+ memset(p_vPointer,0,ulSize);
 
-    Mmg_fn_v_SetModeAlloc(g_ucAIModuleId, AI_g_ucMemoryBlockUsed, C_ucMmgDefaultChannel);
-
-    if (AI_g_ucDynamicAlloc ||
-        (p_vPointer = fn_p_vGenAlloc(ulSize, C_ucMmgDefaultChannel)) == NULL)
-    {
-
-    }
-    memset(p_vPointer, 0, ulSize);
-
-    return p_vPointer;
+ return (p_vPointer);
 }
 
 
-
-
-
-
-
-void __cdecl AI_fn_vTrueFree(void *p_vPointer)
+void AI_fn_vTrueFree(void *p_vPointer)
 {
-
-
-    Mmg_fn_v_SetModeAlloc(g_ucAIModuleId, AI_g_ucMemoryBlockUsed, C_ucMmgDefaultChannel);
-    fn_vGenFree(p_vPointer, C_ucMmgDefaultChannel);
+ M_AIChooseMemoryBlock();
+ Mmg_fn_vFree4Ch(p_vPointer,C_ucMmgDefaultChannel);
 }
 
 

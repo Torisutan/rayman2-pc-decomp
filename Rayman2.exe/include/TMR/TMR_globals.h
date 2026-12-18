@@ -21,4 +21,4 @@ extern unsigned short TMR_PC_g_bTimerPeriodSet;
 
 /* 0x004A3FE4 */
 EXTERN unsigned char TMR_PC_g_aucCpuVendor[16];
-EXTERN long TMR_PC_g_ulCpuSignature;
+EXTERN long TMR_PC_g_ulCpuSignature;   /* 0x00516160 */

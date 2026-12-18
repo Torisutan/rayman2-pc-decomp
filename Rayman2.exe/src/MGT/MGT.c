@@ -209,7 +209,6 @@ void __cdecl MGT_fn_vTreatMagnets(void)
     MGT_tdstModifiedObject **pp_stObj;
     short   sMagnetIdx;
     short   sPendingIdx;
-    long    sStatus;
     MTH3D_tdstVector  stPos;
     MTH3D_tdstVector  stDiff;
     MTH3D_tdstVector *p_stTargetOffset;
@@ -240,32 +239,33 @@ void __cdecl MGT_fn_vTreatMagnets(void)
                     fn_vMSMagnetSetPosition(p_target, &stPos);
                     MGT_fn_vComputeInfluence(*piMagnetEntry, p_target, sMagnetIdx);
                 } else {
-                    sStatus = fn_lMSMagnetGetStatus(p_target);
-                    if (sStatus == MAGNETOFF) {
+                    /* 0x440E66 */
+                    switch (fn_lMSMagnetGetStatus(p_target)) {
+                    case MAGNETOFF:
+                    case MAGNETRECOVERING:
                         fn_vMSMagnetSetPositionModification(p_target, 0);
-                        MGT_fn_vClearTargetModificationsInfluencedBits(p_target, 0);
-                        MGT_fn_vSetTargetModificationsUsed(p_target, 1);
-                    } else if (sStatus == MAGNETON || sStatus == MAGNETGROWING) {
+                        MGT_fn_vUpdateInfluence(p_target, 0);
+                        MGT_fn_vSetMagnetModificationUse(p_target, 1);
+                        break;
+                    case MAGNETON:
+                    case MAGNETGROWING:
                         POS_fn_vGetTranslationVector(
                             (POS_tdstCompletePosition *)(*piMagnetEntry)->hGlobalMatrix,
                             &stPos);
                         p_stTargetOffset = fn_hMSMagnetGetPosition(p_target);
 
                         MTH3D_M_vSubVector(&stDiff, &stPos, p_stTargetOffset);
-                        if (MTH3D_M_xSqrVector(&stDiff) <= 0.04  ) {
-                            fn_vMSMagnetSetPositionModification(p_target, 0);
-                            MGT_fn_vSetTargetModificationsUsed(p_target, 1);
-                        } else {
+                        /* 0x440EF3 */
+                        if (MTH3D_M_xSqrVector(&stDiff) > 0.04  ) {
                             fn_vMSMagnetSetPosition(p_target, &stPos);
                             fn_vMSMagnetSetPositionModification(p_target, 1);
                             MGT_fn_vComputeInfluence(*piMagnetEntry, p_target, sMagnetIdx);
+                        } else {
+                            fn_vMSMagnetSetPositionModification(p_target, 0);
+                            MGT_fn_vSetMagnetModificationUse(p_target, 1);
                         }
-                    } else if (sStatus == MAGNETRECOVERING) {
-                        fn_vMSMagnetSetPositionModification(p_target, 0);
-                        MGT_fn_vClearTargetModificationsInfluencedBits(p_target, 0);
-                        MGT_fn_vSetTargetModificationsUsed(p_target, 1);
+                        break;
                     }
-
                 }
             }
 
@@ -383,8 +383,8 @@ void __cdecl MGT_fn_vComputeInfluence(struct HIE_tdstSuperObject_ *hMagnetSO, MS
     int             iCount;
     long            lCount;
 
-    MGT_fn_vClearTargetModificationsInfluencedBits(p_stTarget, 1);
-    MGT_fn_vSetTargetModificationsUsed(p_stTarget, 0);
+    MGT_fn_vUpdateInfluence(p_stTarget, 1);
+    MGT_fn_vSetMagnetModificationUse(p_stTarget, 0);
     fFar = fn_xMSMagnetGetFar(p_stTarget);
     fFarSq = MTH_M_xSqr(fFar);
     MGT_fn_vClearMagnetModificationFlagInHierarchy(SECT_hFatherSector);
@@ -622,7 +622,7 @@ unsigned char __cdecl MGT_fn_bComputeInfluenceOnObject(short sSubTag, float fRad
 }
 
 /* 0x00441740 */
-void __cdecl MGT_fn_vClearTargetModificationsInfluencedBits(MS_tdxHandleToMSMagnet p_target, ACP_tdxBool bFlag)
+void __cdecl MGT_fn_vUpdateInfluence(MS_tdxHandleToMSMagnet p_target, ACP_tdxBool bFlag)
 {
     short sSlot = 0;
     do {
@@ -634,7 +634,7 @@ void __cdecl MGT_fn_vClearTargetModificationsInfluencedBits(MS_tdxHandleToMSMagn
 }
 
 /* 0x00441770 */
-void __cdecl MGT_fn_vSetTargetModificationsUsed(MS_tdxHandleToMSMagnet p_target, ACP_tdxBool bUsed)
+void __cdecl MGT_fn_vSetMagnetModificationUse(MS_tdxHandleToMSMagnet p_target, ACP_tdxBool bUsed)
 {
     short sSlot = 0;
     do {

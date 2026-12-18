@@ -2020,7 +2020,7 @@
 "name": "fn_bIsThisZdeInClashWithCharacterZdeOfTypes",
 "src": "src/GAM/ZdxStuff.c",
 "len": 743,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040D290",
@@ -9649,7 +9649,7 @@
 "addr": "0x00440D80",
 "name": "MGT_fn_vTreatMagnets",
 "src": "src/MGT/MGT.c",
-"len": 647,
+"len": 652,
 "verdict": "MISMATCH"
 },
 {
@@ -9710,14 +9710,14 @@
 },
 {
 "addr": "0x00441740",
-"name": "MGT_fn_vClearTargetModificationsInfluencedBits",
+"name": "MGT_fn_vUpdateInfluence",
 "src": "src/MGT/MGT.c",
 "len": 41,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00441770",
-"name": "MGT_fn_vSetTargetModificationsUsed",
+"name": "MGT_fn_vSetMagnetModificationUse",
 "src": "src/MGT/MGT.c",
 "len": 41,
 "verdict": "EXACT"

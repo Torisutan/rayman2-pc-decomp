@@ -13,7 +13,7 @@
 
 #include "MEC/MECDef.h"
 
-MTH_tdxReal g_xZWater = MTH_C_ZERO;
+MTH_tdxReal g_xZWater = MTH_C_ZERO;	/* 0x004B72D4 */
 
 #include "GAM/Collisio.h"
 

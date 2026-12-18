@@ -4926,8 +4926,8 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
     POS_tdstCompletePosition *pPersoGlobal;
     void *hDynam;
 
-    static MTH_tdxReal xPrevKeyXValue = MTH_C_ZERO;
-    static MTH_tdxReal xPrevKeyYValue = MTH_C_ZERO;
+    static MTH_tdxReal xPrevKeyXValue = MTH_C_ZERO;	/* 0x004B9BA0 */
+    static MTH_tdxReal xPrevKeyYValue = MTH_C_ZERO;	/* 0x004B9BA4 */
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
     M_EvalNextParameter(&stParam);

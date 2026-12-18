@@ -181,8 +181,7 @@ void fn_vChooseTheGoodInit(void)
         return;
 
     default:
-        Erm_fn_ClearLastError(0);
-        Erm_M_UpdateLastError(Game, C_ucErmDefaultChannel, E_uwGameChooseTheGoodInitInvalidMode, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+        M_GameFatalError(E_uwGameChooseTheGoodInitInvalidMode);
         return;
     }
 }

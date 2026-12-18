@@ -40,30 +40,29 @@ unsigned long g_ulNumberOfAgos = 0;
 AGO_Part g_AGO[AGO_MAX_NUMBER_OF_AGOS + 1];
 int g_AGO_MustReinitStaticVars = 1;
 
-int AGO_g_OddFrame = 0;
+int AGO_g_OddFrame = 0;						/* 0x004B9AD4 */
 
-MTH_tdxReal g_AGO_AnimTimeScale;
+MTH_tdxReal g_AGO_AnimTimeScale;			/* 0x004E1068 */
 
-MTH3D_tdstVector AGO_gExtraParameter1;
-MTH3D_tdstVector AGO_gExtraParameter2;
+MTH3D_tdstVector AGO_gExtraParameter1;	/* 0x004E0F00 */
+MTH3D_tdstVector AGO_gExtraParameter2;	/* 0x004E0EF0 */
 
-/* 0x004E57E8 */
-float AGO_gExtraFloatParameter;
+float AGO_gExtraFloatParameter;	/* 0x004E57E8 */
 
 void *g_AGO_PloufMaterial = NULL;
-void *AGO_gExtraMaterial = NULL;
+void *AGO_gExtraMaterial = NULL;	/* 0x004B9ADC */
 
 unsigned char g_bUsingMapMondeAGOs = 0;
 
 int g_AGO355_AlreadyCalled = 0;
-MTH3D_tdstVector g_AGO355_OldPosition = { MTH_C_ZERO, MTH_C_ZERO, MTH_C_ZERO };
+MTH3D_tdstVector g_AGO355_OldPosition = { MTH_C_ZERO, MTH_C_ZERO, MTH_C_ZERO };	/* 0x004B9AE8 */
 
-char g_bForceWhiteFog = 0;
+char g_bForceWhiteFog = 0;	/* 0x004B9AF4 */
 char g_DoSmallPlouf = 0;
 
-MTH_tdxReal g_ffFrameTime = MTH_C_ZERO;
-MTH_tdxReal g_ffLastFrameTime = MTH_C_ZERO;
-MTH_tdxReal g_fTimeDifference = MTH_C_ZERO;
+MTH_tdxReal g_ffFrameTime = MTH_C_ZERO;		/* 0x004B9AFC */
+MTH_tdxReal g_ffLastFrameTime = MTH_C_ZERO;	/* 0x004B9B00 */
+MTH_tdxReal g_fTimeDifference = MTH_C_ZERO;	/* 0x004B9B04 */
 
 int g_NumberOfZeldaAgos = 0;
 
@@ -2332,9 +2331,9 @@ void AGO_vAddParticleContd(unsigned long PartType,
 
         case 132:
         {
-            static MTH_tdxReal XAngle = MTH_C_ZERO;
-            static MTH_tdxReal YAngle = MTH_C_ZERO;
-            static MTH_tdxReal ZAngle = MTH_C_ZERO;
+            static MTH_tdxReal XAngle = MTH_C_ZERO;	/* 0x004B9B38 */
+            static MTH_tdxReal YAngle = MTH_C_ZERO;	/* 0x004B9B3C */
+            static MTH_tdxReal ZAngle = MTH_C_ZERO;	/* 0x004B9B40 */
 #define VECT_132_VALUE MTH_M_xConstFloatToReal(0.5773502691896f)
             MTH_tdxReal Norm;
 

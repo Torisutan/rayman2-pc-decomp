@@ -129,8 +129,7 @@ long __cdecl fn_lAToI(const char *szString)
 
     if ((szString[0]<'0'&&szString[0]>'9')&&szString[0]!='+'&&szString[0]!='-')
     {
-        Erm_fn_ClearLastError(0);
-        Erm_M_UpdateLastError(Game, C_ucErmDefaultChannel, E_uwGameAToIBadEntry, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+        M_GameFatalError(E_uwGameAToIBadEntry);
     }
     return atoi(szString);
 }

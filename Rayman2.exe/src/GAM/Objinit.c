@@ -457,8 +457,7 @@ void __cdecl fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, HIE_tdst
 
     if (p_stObject == NULL && (ulSuperObjectType & (HIE_C_ulSuperObject | HIE_C_ulNoAction)) == 0)
     {
-        Erm_fn_ClearLastError(0);
-        Erm_M_UpdateLastError(Game, C_ucErmDefaultChannel, E_uwGameInitAllObjectTreeNullPointer, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+        M_GameFatalError(E_uwGameInitAllObjectTreeNullPointer);
     }
 
     if (ulSuperObjectType == HIE_C_ulActor)

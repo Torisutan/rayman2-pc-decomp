@@ -12,7 +12,7 @@
 signed long		slNext[3]=	{ eQY, eQZ, eQX };
 signed short	ax_SinTab[lNbSin];
 tdxQuater4		a4_xQuater1=	{ xZero, xZero, xZero, xOne };
-SEB_xReal xEps = (SEB_xReal)1e-7;
+SEB_xReal xEps = (SEB_xReal)1e-7;	/* 0x0049FAC8 */
 SEB_xReal xOneSubEps = (SEB_xReal)0.9999999;
 
 static tdxMatrix33 MTH_PC_afMatrixTmp;   /* 0x004A70B0 */

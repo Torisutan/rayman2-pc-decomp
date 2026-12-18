@@ -6,6 +6,7 @@
 
 #include "GAM/GAM_types.h"
 #include "GAM/ZeMem.h"
+#include "GAM/Structur/MemGame.h"
 #include "GAM/GAM_globals.h"
 #include "GAM/Specif/PC_Session.h"
 #include "AI/AI_types.h"
@@ -24,6 +25,8 @@
 #include "IPT/IPT.h"
 #define D_RND_Input_StructureDefine
 #include "RND/RND_globals.h"
+#include "RND/MemRND.h"
+#include "MMG/CpaMmg.h"
 #undef D_RND_Input_StructureDefine
 #include "TMP/ErmTmp.h"
 #if defined(RAYMAN2_USER_FOLDER)
@@ -259,9 +262,10 @@ void __cdecl SNA_fn_vReadRandomDescFromFile(void)
 
     SNA_fn_vReadLongFromFile(&ulSize);
     RND_g_stRandomStructure.ulSizeOfTable = ulSize;
-    Mmg_M_InitSpecificBlock(RND, 0, ulSize * sizeof(unsigned long) + 4, 100000, 1, 0);
-    Mmg_fn_v_SetModeAlloc(g_ucRNDModuleId, 0, 0);
-    RND_g_stRandomStructure.p_ulTable = (unsigned long *)fn_p_vGenAlloc(RND_g_stRandomStructure.ulSizeOfTable * sizeof(unsigned long), 0);
+
+    Mmg_M_InitSpecificBlock(RND,E_ucRNDMemoryBlock, ulSize*sizeof(unsigned long)+4, C_ulDefaultMaxNbStaticMalloc, C_NoAlignement, C_BlockWithFreeFlag);
+    Mmg_M_SetModeAlloc4Ch(RND,E_ucRNDMemoryBlock,C_ucMmgDefaultChannel);
+    RND_g_stRandomStructure.p_ulTable = Mmg_fn_p_vAlloc4Ch(RND_g_stRandomStructure.ulSizeOfTable*sizeof(unsigned long),C_ucMmgDefaultChannel);
 
     SNA_fn_vReadLongFromFile(&ulTag);
     while (ulTag != 0xffff)
@@ -384,16 +388,15 @@ void __cdecl SNA_fn_vReadMemoryDescFromFile(void)
         switch (uCmd)
         {
         case 1:
-            Mmg_fn_vInitSpecificBlock(0, g_ucGameModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucGameModuleId],
-                                      SNA_fn_lReadLongFromFile(), 100000, 1, 0);
+            Mmg_M_InitSpecificBlock(Game,E_ucGameFixMemory, SNA_fn_lReadLongFromFile(), C_ulDefaultMaxNbStaticMalloc, C_NoAlignement, C_BlockWithFreeFlag);
             GAM_fn_vSetGameMemoryInFix();
             break;
         case 2:
-            GEO_xCreateMemoryChannel(1, SNA_fn_lReadLongFromFile());
-            GEO_xSelectMemoryChannel(1);
+            GEO_xCreateMemoryChannel(ACP_FixMemoryChannel, SNA_fn_lReadLongFromFile());
+            GEO_xSelectMemoryChannel(ACP_FixMemoryChannel);
             break;
         case 3:
-            GEO_xCreateMemoryChannel(0, SNA_fn_lReadLongFromFile());
+            GEO_xCreateMemoryChannel(ACP_TextMemoryChannel, SNA_fn_lReadLongFromFile());
             break;
         case 4:
             fn_vInitAIFixMemory(SNA_fn_lReadLongFromFile());
@@ -423,9 +426,7 @@ void __cdecl SNA_fn_vReadMemoryDescFromFile(void)
             {
                 unsigned int uSize = SNA_fn_lReadLongFromFile();
                 if (GAM_PC_g_ucLevelMemInitPasses)
-                    Mmg_fn_vInitSpecificBlock(1, g_ucGameModuleId,
-                                              g_a_p_stMmgModuleBlocksInfo[g_ucGameModuleId],
-                                              uSize, 100000, 1, 0);
+                    Mmg_M_InitSpecificBlock(Game,E_ucGameLevelMemory,uSize, C_ulDefaultMaxNbStaticMalloc, C_NoAlignement, C_BlockWithFreeFlag);
             }
             GAM_fn_vSetGameMemoryInLevel();
             break;
@@ -441,9 +442,9 @@ void __cdecl SNA_fn_vReadMemoryDescFromFile(void)
             {
                 unsigned int uSize = SNA_fn_lReadLongFromFile();
                 if (GAM_PC_g_ucLevelMemInitPasses)
-                    GEO_xCreateMemoryChannel(2, uSize);
+                    GEO_xCreateMemoryChannel(ACP_LevelMemoryChannel, uSize);
             }
-            GEO_xSelectMemoryChannel(2);
+            GEO_xSelectMemoryChannel(ACP_LevelMemoryChannel);
             break;
         case 14:
             {

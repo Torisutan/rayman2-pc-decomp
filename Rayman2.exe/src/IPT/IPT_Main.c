@@ -179,9 +179,9 @@ void __cdecl IPT_PC_fn_vInitInputDevices(short sHistoricSize, HINSTANCE hInstanc
         pDevice = INO_fn_hCreateDevice(INO_C_uwKeyboard, 2);
         if (pDevice != NULL)
         {
-            IPT_g_hInputStructure.p_ucValideAndActiveDevice[IPT_E_KeyboardDeviceEvent] = IPT_C_ValideDevice;
             IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent] = pDevice;
-            IPT_g_hInputStructure.ucKeyboardType = (unsigned char)(2 - (((INO_tdstKeyboardCaps *)pDevice->m_p_stCaps)->wIsAzerty != 0));
+            IPT_g_hInputStructure.p_ucValideAndActiveDevice[IPT_E_KeyboardDeviceEvent] = IPT_C_ValideDevice;
+            IPT_g_hInputStructure.ucKeyboardType = (unsigned char)(((INO_tdstKeyboardCaps *)pDevice->m_p_stCaps)->wIsAzerty ? 1 : 2);   /* 0x42DF8D */
         }
         IPT_g_hInputStructure.ucOnePadActivate = IPT_C_ValideDevice;
 
@@ -195,14 +195,14 @@ void __cdecl IPT_PC_fn_vInitInputDevices(short sHistoricSize, HINSTANCE hInstanc
                 pDevice = INO_fn_hCreateDevice(INO_C_uwJoystick, 2);
                 if (pDevice != NULL)
                 {
-                    if ((pDevice->m_p_stState->m_ucStatus & INO_C_ucConnected) == 0)
-                    {
-                        INO_fn_wReleaseDevice(pDevice);
-                    }
-                    else
+                    if ((pDevice->m_p_stState->m_ucStatus & INO_C_ucConnected) != 0)   /* 0x42DFD0 */
                     {
                         *pPadSlot = pDevice;
                         IPT_g_hInputStructure.p_ucValideAndActiveDevice[IPT_E_Pad00DeviceEvent + iPad] = IPT_C_ValideDevice;
+                    }
+                    else
+                    {
+                        INO_fn_wReleaseDevice(pDevice);
                     }
                 }
                 iPad = iPad + 1;

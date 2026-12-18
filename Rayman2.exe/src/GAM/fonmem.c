@@ -16,7 +16,7 @@ void FON_fn_vFirstInitFONMemory(unsigned long _ulFontTextMemorySize)
     Mmg_M_InitMmg(FON);
     Mmg_fn_cCheckAlignmentValidity();
 
-    Mmg_M_InitSpecificBlock(FON, E_ucFONTextMemoryBlock, _ulFontTextMemorySize, 100000, 1, 0);
+    Mmg_M_InitSpecificBlock(FON,E_ucFONTextMemoryBlock, _ulFontTextMemorySize, C_ulDefaultMaxNbStaticMalloc, C_NoAlignement, C_BlockWithFreeFlag);
 
     gs_ulFontTextMemorySize = _ulFontTextMemorySize;
 }
@@ -24,6 +24,6 @@ void FON_fn_vFirstInitFONMemory(unsigned long _ulFontTextMemorySize)
 /* 0x00419360 */
 void FON_fn_vDesinitFONMemory(void)
 {
-    Mmg_fn_vFreeBlock(0, g_ucFONModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucFONModuleId]);
-    Mmg_fn_vDeleteBlock(0, g_ucFONModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucFONModuleId]);
+    Mmg_M_FreeBlock(FON,E_ucFONTextMemoryBlock);
+    Mmg_M_DeleteBlock(FON,E_ucFONTextMemoryBlock);
 }

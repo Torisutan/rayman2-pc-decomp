@@ -99,8 +99,8 @@ struct IPT_tdstConvertValue_
 };
 
 extern struct IPT_tdstConvertValue_ IPT_g_ConvertAZERTYtoQWERTY[];
-extern struct IPT_tdstScriptValue_ IPT_g_hScriptKeyValue[];
-extern struct IPT_tdstScriptValue_ IPT_g_hScriptPadValue[];
+extern struct IPT_tdstScriptValue_ IPT_g_hScriptKeyValue[];	/* 0x004A0D20 */
+extern struct IPT_tdstScriptValue_ IPT_g_hScriptPadValue[];	/* 0x004A0DF0 */
 extern unsigned long IPT_g_ulPadAndJoyButtonFlag[];
 
 #endif

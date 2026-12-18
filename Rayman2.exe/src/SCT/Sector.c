@@ -11,8 +11,7 @@
 
 #include "SCT/SectExt.h"
 
-/* 0x005040D4 */
-float SCT_PC_g_xMirrorHeightOffset;
+float SCT_PC_g_xMirrorHeightOffset;	/* 0x005040D4 */
 
 /* 0x0044BC10 */
 void SECT_fn_vGetMinPointInBorder (SECT_tdxHandleOfSectorObject  _hSector,

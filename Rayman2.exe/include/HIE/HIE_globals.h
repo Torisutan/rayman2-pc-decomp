@@ -15,8 +15,8 @@ extern unsigned char HIE_g_ucMirrorIdx;
 extern float HIE_g_xMirrorBlend;
 EXTERN int g_lActiveLightCount;
 #include "acp_base.h"
-/* 0x005115C9 */
-EXTERN ACP_tdxBool bViewingInMirror;
+
+EXTERN ACP_tdxBool bViewingInMirror;	/* 0x005115C9 */
 extern long HIE_g_lNbMatrixInCameraStack;
 extern unsigned char g_ucContext;
 extern ACP_tdxIndex g_xFixIndex;

@@ -57,9 +57,6 @@ typedef struct AI_tdstIntelligence_
 
 #include "MMG/CpaMmg.h"
 
-#define AI_M_ChooseMemoryBlock() \
-    Mmg_fn_v_SetModeAlloc(g_ucAIModuleId, AI_g_ucMemoryBlockUsed, C_ucMmgDefaultChannel)
-
 char  *__cdecl fn_p_cSimulateAllocDsgMemBuffer(char **p_ptr,
                                                   unsigned long ulSize);
 AI_tdstDsgMem *__cdecl fn_p_stSimulateAllocDsgMem(

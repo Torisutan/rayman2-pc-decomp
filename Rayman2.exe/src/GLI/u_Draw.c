@@ -22,8 +22,8 @@
 
 static void *GLI_PC_g_p_vLensFlareRef;   /* 0x004A72A8 */
 
-char g_GLI_bForceAAAColor=0;
-unsigned char g_GLI_ForcedAAAColor[3];
+char g_GLI_bForceAAAColor=0;	/* 0x004A72AC */
+unsigned char g_GLI_ForcedAAAColor[3];	/* 0x00503748 */
 
 #include "ISI/ISI_Ext.h"
 #include "GLI/Cache.h"
@@ -406,8 +406,8 @@ void GLI_vDraw2DSprite(struct GLD_tdstViewportAttributes_ *p_stVpt,
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     (*GLI_DRV_g_vSendSpriteToClip)(a4_st2DVertex, MTH_C_ONE, GLI_BIG_GLOBALS);
 }
-/* 0x004A07D4 */
-MTH_tdxReal GLI_g_fZValueForSprite = MTH_C_ONE;
+
+MTH_tdxReal GLI_g_fZValueForSprite = MTH_C_ONE;	/* 0x004A07D4 */
 #define GLI_SPRITE_MATERIAL_MASK   (GLI_C_lAllIsEnable - GLI_C_lIsTestingBackface - GLI_C_lIsNotGrided)
 
 void __cdecl GLI_vDraw2DSpriteWithPercent(

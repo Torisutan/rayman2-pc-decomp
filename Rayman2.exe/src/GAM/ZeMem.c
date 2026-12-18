@@ -16,39 +16,43 @@ void fn_vLastDesinitGameMemory(void)
 }
 #include "GAM/GAM_globals.h"
 
-/* 0x004077c0 */
-void __cdecl GAM_fn_vSetGameMemoryInFix(void)
-{
-    GAM_g_ucHLMMemoryBlock = 0;
-}
 #include "GAM/GAM_globals.h"
-
-void __cdecl GAM_fn_vSetGameMemoryInLevel(void)
-{
-    GAM_g_ucHLMMemoryBlock = 1;
-}
 #include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
 #include "GAM/Macros.h"
 
-/* 0x004077E0 */
+void GAM_fn_vSetGameMemoryInFix(void)
+{
+	GAM_g_ucHLMMemoryBlock  = (unsigned char)E_ucGameFixMemory;
+}
+
+void GAM_fn_vSetGameMemoryInLevel(void)
+{
+	GAM_g_ucHLMMemoryBlock  = (unsigned char)E_ucGameLevelMemory;
+}
+
 void *fnp_vGameMallocInHLM(unsigned long ulSize)
 {
-    void *pMem;
+	void *p_vPointer = NULL;
 
-    if (ulSize == 0) {
-        M_GameFatalError(E_uwGameGameMallocBadSize);
-    }
-    if (GAM_g_ucHLMMemoryBlock > 1) {
-        M_GameFatalError(E_uwGameGameMallocBadBlock);
-    }
-    Mmg_fn_v_SetModeAlloc(g_ucGameModuleId, GAM_g_ucHLMMemoryBlock, 0);
-    pMem = fn_p_vGenAlloc(ulSize, 0);
-    if (pMem == NULL) {
-        M_GameFatalError(E_uwGameGameMallocAlloc);
-    }
-    memset(pMem, 0, ulSize);
-    return pMem;
+	if (ulSize==0)
+	{
+		M_GameFatalError(E_uwGameGameMallocBadSize);
+	}
+
+	if (GAM_g_ucHLMMemoryBlock<E_ucFirstMemoryBlock||GAM_g_ucHLMMemoryBlock>E_ucLastMemoryBlock)
+	{
+		M_GameFatalError(E_uwGameGameMallocBadBlock);
+	}
+
+	Mmg_M_SetModeAlloc4Ch(Game,(unsigned char)GAM_g_ucHLMMemoryBlock,C_ucMmgDefaultChannel);
+
+	if( (p_vPointer = Mmg_fn_p_vAlloc4Ch(ulSize,C_ucMmgDefaultChannel)) == NULL )
+		M_GameFatalError(E_uwGameGameMallocAlloc);
+
+	memset(p_vPointer,0,ulSize);
+
+	return (p_vPointer);
 }
 
 void __cdecl fn_vGameFreeInHLM(void *p_vPointer)

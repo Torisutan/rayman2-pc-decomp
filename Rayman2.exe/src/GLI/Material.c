@@ -34,11 +34,11 @@ void __cdecl GLI_xGetMaterialType( ACP_tdxHandleOfMaterial hMaterial, unsigned l
 #define GLI_M_gs_fCoefMulAnimatedTex   (gs_fCoefOfMultiplicationForAnimatedTexture)
 
 #include "GLI/devinfo.h"
-/* 0x4A7270 */
-unsigned char g_bHasTextureAnimationFinished = 0;
-unsigned char g_bTakeCareOfAnimationCoordination = 0;
-unsigned char g_bOneShotAnim = 0;
-float         g_BaseTimeForParticleAnimation;
+
+unsigned char g_bHasTextureAnimationFinished = 0;		/* 0x004A7270 */
+unsigned char g_bTakeCareOfAnimationCoordination = 0;	/* 0x004A7274 */
+unsigned char g_bOneShotAnim = 0;					/* 0x004A7278 */
+float         g_BaseTimeForParticleAnimation;		/* 0x00503D60 */
 struct tdstEngineObject_ *g_AlphabetCharacterPointer = NULL;
 
 #define GLI_M_xUVScrollThreshold  (0.0f)

@@ -31,7 +31,7 @@ extern MTH_tdxReal g_xZWater;
 /* 0x4B72CC */
 long g_lCallCounter = 0;
 extern long COL_g_lMaxNumberOfCollisions;
-ACP_tdxBool g_bHighSpeed = FALSE;
+ACP_tdxBool g_bHighSpeed = FALSE;	/* 0x004B72D0 */
 
 MTH3D_tdstVector g_stFirstMove;   /* 0x0050AC20 */
 

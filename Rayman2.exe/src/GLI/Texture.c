@@ -185,50 +185,6 @@ static uint32_t GLI_AveragePair32_Chroma(uint32_t ulA,
     return ulAverage;
 }
 
-static void GLI_DownscalePairs32_Horizontal(uint32_t *pSrc,
-                                            uint32_t *pDst,
-                                            int lWidth,
-                                            int lHeight)
-{
-    int lHalfHeight = lHeight >> 1;
-    uint32_t *pEnd;
-
-    if (lHalfHeight <= 1) {
-        return;
-    }
-
-    pEnd = pDst + (lHalfHeight * lWidth);
-    while (pDst < pEnd) {
-        *pDst++ = GLI_AveragePair32(pSrc[0], pSrc[1]);
-        pSrc += 2;
-    }
-}
-
-static void GLI_DownscaleRows32_Vertical(uint32_t *pSrc,
-                                         uint32_t *pDst,
-                                         int lWidth,
-                                         int lHeight)
-{
-    int lOuter = lWidth >> 1;
-
-    if (lOuter <= 1) {
-        return;
-    }
-
-    do {
-        int lInner = lHeight;
-        if (lInner > 0) {
-            do {
-                *pDst++ = GLI_AveragePair32(pSrc[0], pSrc[lHeight]);
-                ++pSrc;
-                --lInner;
-            } while (lInner != 0);
-        }
-        pSrc += lHeight;
-        --lOuter;
-    } while (lOuter != 0);
-}
-
 #define GLI_M_ColorKeySubNeighbour(ulPix)                                   \
     {                                                                       \
         ulNeigh = (ulPix);                                                  \
@@ -1048,11 +1004,11 @@ void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
     if ((ulCaps & 2u) == 0 || (ulCaps & 8u) != 0) {
 
         while (pTex->uwWidth < uwWorkH) {
-            GLI_DownscalePairs32_Horizontal(pBuffer, pBuffer, (int)uwWorkW, (int)uwWorkH);
+            GLI_vDivideBitmapBy2InX(pBuffer, (long *)pBuffer, (int)uwWorkW, (int)uwWorkH);
             uwWorkH = (unsigned short)(uwWorkH >> 1);
         }
         while (pTex->uwHeight < uwWorkW) {
-            GLI_DownscaleRows32_Vertical(pBuffer, pBuffer, (int)uwWorkW, (int)uwWorkH);
+            GLI_vDivideBitmapBy2InY(pBuffer, (long *)pBuffer, (int)uwWorkW, (int)uwWorkH);
             uwWorkW = (unsigned short)(uwWorkW >> 1);
         }
     } else {
@@ -1075,14 +1031,14 @@ void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
                                     | (GLI_C_lProceduralTexture | GLI_C_lAlphaTest);
                 return;
             }
-            if ((ulCaps & GLI_C_lNZFilteredTexture) == 0) {
-                GLI_vComputeAlphaChannelForNZ(pBuffer,
-                                 (int)pTex->uwWidth,
+            if ((ulCaps & GLI_C_lNZFilteredTexture) != 0) {
+                GLI_fn_vFilterNZForAlphaTest(pBuffer,
+                                 (uint32_t)pTex->uwWidth,
                                  (int)pTex->uwHeight,
                                  pTex->ulChromakeyColorRGBA);
             } else {
-                GLI_fn_vFilterNZForAlphaTest(pBuffer,
-                                 (uint32_t)pTex->uwWidth,
+                GLI_vComputeAlphaChannelForNZ(pBuffer,
+                                 (int)pTex->uwWidth,
                                  (int)pTex->uwHeight,
                                  pTex->ulChromakeyColorRGBA);
             }

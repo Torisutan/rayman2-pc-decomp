@@ -334,9 +334,8 @@ void fn_vCorrectActivationList(tdstCsaList *_p_stCsaList, long _lNumberOfState)
    }
    if (LST2_M_StaticGetNumberOfElements(&_p_stCsaList->hZoneSetEncapsulationList) > _lNumberOfState)
    {
-
-      Erm_M_UpdateLastError(Game, C_ucErmDefaultChannel, E_uwGameBadNumberOfStatesInActivationList, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
-      Erm_M_ClearLastError(C_ucErmDefaultChannel);
+		M_GameWarningError(E_uwGameBadNumberOfStatesInActivationList);
+		Erm_M_ClearLastError(C_ucErmDefaultChannel);
    }
 }
 

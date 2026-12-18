@@ -250,9 +250,9 @@ HIE_tdxHandleToSuperObject __cdecl fn_p_stAllocateAlways(
         }
     }
 
-    Erm_M_UpdateLastError(Game, C_ucErmDefaultChannel, E_uwGameAllocateAlwaysUnknownModel, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
-    Erm_M_ClearLastError(C_ucErmDefaultChannel);
-    return NULL;
+	M_GameWarningError(E_uwGameAllocateAlwaysUnknownModel);
+	Erm_M_ClearLastError(C_ucErmDefaultChannel);
+	return(NULL);
 }
 
 void __cdecl fn_vKillAlwaysByPersonalType(tdObjectType otPersonalType)

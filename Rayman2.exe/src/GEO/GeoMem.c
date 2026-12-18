@@ -27,18 +27,17 @@ void __cdecl GEO_xInitGEOError(void)
 }
 
 /* 0x0041BC20 */
-void __cdecl GEO_xCreateMemoryChannel(unsigned char ucChannel, unsigned long ulSize)
+void GEO_xCreateMemoryChannel(unsigned char ucChannel,unsigned long ulSize)
 {
-    Mmg_fn_vInitSpecificBlock(ucChannel, g_ucGEOModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucGEOModuleId],
-                              ulSize, 300000, 1, 0);
+	Mmg_M_InitSpecificBlock(GEO, ucChannel, ulSize, 300000, C_NoAlignement, C_BlockWithFreeFlag);
 }
 
 void GEO_xSelectMemoryChannel(unsigned char ucChannel)
 {
     if ((E_ucGEOMaxBlocksNb < ucChannel) && (ucChannel != E_ucDynamic))
     {
-        Erm_fn_ClearLastError(C_ucErmDefaultChannel);
-        Erm_M_UpdateLastError(GEO, C_ucErmDefaultChannel, E_uwGEOUnAvailableChannel, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, "Malloc allocation");
+        Erm_M_ClearLastError ( C_ucErmDefaultChannel );
+        Erm_M_UpdateLastError( GEO, C_ucErmDefaultChannel, E_uwGEOUnAvailableChannel , C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, "Malloc allocation");
     }
     g_ucGEOMMemMallocMode = ucChannel;
     GLI_vSignalCurrentMemoryChannel(ucChannel);
@@ -49,10 +48,10 @@ void GEO_xDeleteMemoryChannel(unsigned char ucChannel)
 {
     if ((E_ucGEOMaxBlocksNb < ucChannel) && (ucChannel != E_ucDynamic))
     {
-        Erm_fn_ClearLastError(C_ucErmDefaultChannel);
-        Erm_M_UpdateLastError(GEO, C_ucErmDefaultChannel, E_uwGEOUnAvailableChannel, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, "Malloc allocation");
+        Erm_M_ClearLastError ( C_ucErmDefaultChannel );
+        Erm_M_UpdateLastError( GEO, C_ucErmDefaultChannel, E_uwGEOUnAvailableChannel , C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, "Malloc allocation");
     }
 
     GLI_vKillMemoryChannel(ucChannel);
-    Mmg_fn_vDeleteBlock(ucChannel, g_ucGEOModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucGEOModuleId]);
+    Mmg_M_DeleteBlock(GEO, ucChannel);
 }

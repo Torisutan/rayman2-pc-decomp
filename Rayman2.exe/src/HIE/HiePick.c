@@ -126,18 +126,18 @@ static short fn_xIntersectSegmentWithRepositioningSuperObject(
     HIE_tdstPickInfo    *p_stPickInfo,
     short               *p_xNbPickInfo)
 {
-    static GEO_tdxHandleToBoundingSphere hBoundingSphere;
-    static GEO_tdxHandleToParallelBox    hParallelBox;
-    static void                         *hSentObject;
-    static MTH3D_tdstVector              stMinPoint;
-    static MTH3D_tdstVector              stMaxPoint;
-    static ACP_tdxBool                   bBoxBoundingVolume, bIntersect;
+    static GEO_tdxHandleToBoundingSphere hBoundingSphere;   /* 0x004B9964 */
+    static GEO_tdxHandleToParallelBox    hParallelBox;      /* 0x004B99F4 */
+    static void                         *hSentObject;       /* 0x004B99E0 */
+    static MTH3D_tdstVector              stMinPoint;        /* 0x004B99C0 */
+    static MTH3D_tdstVector              stMaxPoint;        /* 0x004B9958 */
+    static ACP_tdxBool                   bBoxBoundingVolume, bIntersect;   /* 0x004B99D4 */
     short                                i;
-    static long                          lType;
+    static long                          lType;             /* 0x004B99D8 */
     HIE_tdstSuperObject                 *hChild;
-    static MTH3D_tdstVector              stVertexALocal, stVectAB;
-    static POS_tdstCompletePosition      stInvMatrix;
-    static GLI_tdstPickedObject          stPickedObject;
+    static MTH3D_tdstVector              stVertexALocal, stVectAB;         /* 0x004B99F8 */
+    static POS_tdstCompletePosition      stInvMatrix;       /* 0x004B9968 */
+    static GLI_tdstPickedObject          stPickedObject;    /* 0x004B98F8 */
     register unsigned long               ulSpoFlags;
 
     ulSpoFlags = _hSprObj->ulFlags;

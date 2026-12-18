@@ -100,8 +100,7 @@ MMG_PC_tdstImport MMG_PC_g_a_stImport[MMG_PC_C_NbImport + 1] = {
     { 0 }
 };
 
-/* 0x00510BC0 */
-char MMG_PC_g_a_cModuleName[48];
+char MMG_PC_g_a_cModuleName[48];	/* 0x00510BC0 */
 
 void *MMG_PC_g_pvFindIatResume;          /* 0x00510DF4 */
 void *MMG_PC_g_pvFindIatExit;            /* 0x00510C34 */

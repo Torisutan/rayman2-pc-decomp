@@ -13,6 +13,17 @@ void fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum,char *szMsg);
 
 
 
+
+#define MODE_STATIC_MEM_FOR_AI
+#ifdef MODE_STATIC_MEM_FOR_AI
+  #define M_AIChooseMemoryBlock() Mmg_M_SetModeAlloc4Ch(AI,(unsigned char)AI_g_ucMemoryBlockUsed,C_ucMmgDefaultChannel)
+#else
+  #define M_AIChooseMemoryBlock() Mmg_M_SetModeAlloc4Ch(AI,E_ucDynamic,C_ucMmgDefaultChannel)
+#endif
+
+
+
+
 #if !defined(U64) && !defined(NITRO)
 #define M_AIAlloc(Var, cast, ucSize)\
 {\

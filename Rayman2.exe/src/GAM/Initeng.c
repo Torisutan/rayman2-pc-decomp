@@ -527,11 +527,9 @@ void fn_vInitEngineWhenInitApplication(void)
     GAM_fn_vSetEngineInFixMode();
 }
 
-/* 0x004A6AD4 */
-static unsigned char GAM_PC_g_ucFirstLevelLoadDone = 0;
+static unsigned char GAM_PC_g_ucFirstLevelLoadDone = 0;	/* 0x004A6AD4 */
 
-/* 0x0049F2B4 */
-static unsigned long GAM_PC_g_ulBeforeFirstInitLevelLoop = 1;
+static unsigned long GAM_PC_g_ulBeforeFirstInitLevelLoop = 1;	/* 0x0049F2B4 */
 
 #include "GAM/Objinit.h"
 #include "GAM/Macros.h"
