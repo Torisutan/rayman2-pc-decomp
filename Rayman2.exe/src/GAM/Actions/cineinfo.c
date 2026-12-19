@@ -17,8 +17,6 @@ extern HIE_tdxHandleToSuperObject	g_hOldTargetedPerso;
 CAM_tdstCameraConstants CAM_g_stCameraConstants;       /* 0x004FF660 */
 CAM_tdstCameraConstants CAM_g_stCopyCameraConstants;   /* 0x004FF6E0 */
 
-void fn_vInitAveragePositionDatasIfNecessary(MS_tdxHandleToCineinfo _hCineinfo);
-
 void CAM_fn_vLoadCameraConstants(void)
 {
 	CAM_g_stCameraConstants.xRayCameraSphereToGo1 = MTH_M_xConstFloatToReal(0.35f);

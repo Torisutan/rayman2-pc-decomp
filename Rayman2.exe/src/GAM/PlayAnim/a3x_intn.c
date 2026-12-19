@@ -213,6 +213,14 @@ void __cdecl fn_v_InterpolBetweenKeys(tdstKeyFrame *_p_stKey1, tdstKeyFrame *_p_
 #include "GAM/PlayAnim/Interpol/a3x_cach.h"
 #include "GAM/PlayAnim/Interpol/a3x_intn.h"
 #include "TMP/Tmp_Ext.h"
+#include "GAM/PlayAnim/PlayEvts.h"
+
+tdstEvent	*fn_p_GetEventsAddress(	tdstAnim3d		*_p_stAnim3d,
+									unsigned long	_ulFrame,
+									tdxHandleToObjectsTablesList _h_ObjectsTablesListElement)
+{
+	return	_p_stAnim3d->d_stAnimEvent;
+}
 
 /* 0x0041A400 */
 void fn_vUpdateFrame(void * _p_stSuperObject,tdstFrame3d * _p_stFrame,tdstAnim3d * _p_stAnim3d,unsigned short _uwFrame)

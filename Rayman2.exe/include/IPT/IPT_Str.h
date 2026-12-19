@@ -8,9 +8,6 @@
 #include "LST/LstDef2.h"
 #include "MTH/MTH3D.h"
 
-#define IPT_E_MouseDeviceEvent     18
-#define IPT_E_NumberOfDeviceEvent  19
-
 struct stDevice;
 
 LST2_M_DynamicUseListOf(IPT_tdxHandleToEntryElement);

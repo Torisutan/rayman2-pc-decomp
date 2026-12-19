@@ -226,8 +226,6 @@ void __cdecl check_micro_fct(void)
 {
 }
 
-SND_tdstBlockEvent* __cdecl SND_fn_pstGetLastEventForObjectTypeSound(long type);
-
 #include "SND/sound3D.h"
 
 SndReal fn_rRetMicroSoundSndReal0Default(long indice);
@@ -1021,8 +1019,6 @@ int SND_fn_iInitSound(SND_tdstInitStruct *pInitStruct)
 
     return iRet;
 }
-
-void __cdecl SND_fn_vDestroyAllMicroSound(void);
 
 void __cdecl SND_fn_vDesInitSound(void)
 {

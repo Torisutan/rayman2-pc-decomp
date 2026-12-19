@@ -62,8 +62,6 @@ POS_tdstCompletePosition *HIE_hRetrieveCurrentMatrix(void)
     return g_p_stCurrentInCamCoordsMatrix;
 }
 
-void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt, HIE_tdxHandleToSuperObject _hSprObj , long _lDrawMask);
-
 /* 0x00426B80 */
 void HIE_fn_vSendStaticWorldToViewport(void *_hVpt,
                                         HIE_tdstSuperObject *_hSprObj,

@@ -200,7 +200,6 @@ static uint32_t GLI_AveragePair32_Chroma(uint32_t ulA,
 
 #define GLI_PC_C_ulHalfSumMask  0x7f7f7f7fUL
 
-void __cdecl GLI_vComputeNZFiltering(GLI_tdstTexture *p_stTexture, uint32_t *p_ulBuffer);
 #include "GLI/Cache.h"
 #include "GLI/cluster3_texture_table.h"
 #include "GLI/texture_lifecycle.h"

@@ -39,13 +39,12 @@ static unsigned char g_ucSynchroLowLimit = 70;     /* 0x0049FC48 */
 #include <string.h>
 #include <stdlib.h>
 
-#include "SND/SND.h"
-#define GLD_PC_fn_vDebugReport                                                     \
-    ((void (__cdecl *)(const char *, const char *, const char *))SND_PrintUsedStaticMemory)
+/* 0x004A721C */
+void GLD_PC_fn_vDebugReport(char *szModule, char *szFunction, char *szMessage)
+{
+}
 
 static BOOL     fn_bGetVPHandle( GLD_tdhDevice, GLD_tdhViewport * );
-
-BOOL GLD_bSetViewportPosition(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP, GLD_tdpstViewportAttributes pstViewAttrib);
 
 void __cdecl GLD_vCloseErr(void)
 {

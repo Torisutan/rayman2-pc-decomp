@@ -115,12 +115,6 @@ IPT_tdfn_bIsKeyWordValid *IPT_p_fn_bIsKeyWordValid[38] =
     IPT_fn_bIsKeyWordValid_SequencePadEnd             /* 0x004303D0 */
 };
 
-#define IPT_E_KeyWord_ActionValidated  ((short)0xf00a)
-
-#define IPT_E_KeyWord_KeyPressed       ((short)0xf006)
-
-#define IPT_PC_E_KeyWord_JoystickOrPadPressed ((short)0xf01a)
-
 #include "IPT/IPT_Def.h"
 
 #define IPT_PC_M_pKbState()           ((INO_tdstKeyboardState *)((INO_tdstDevice *)IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent])->m_p_stState)
@@ -409,10 +403,10 @@ IPT_tdstEntryElement * __cdecl IPT_fn_hSearchElementInOptionWithKeyWord(signed s
                         hAction = hEntryElement;
                 }
             }
-            else if (_swEntryType == IPT_PC_E_KeyWord_JoystickOrPadPressed)
+            else if (_swEntryType == IPT_E_KeyWord_JoystickOrPadPressed)
             {
                 hNextElement = &(hEntryElement->d_stKeyWordElementArray)[0];
-                if (hNextElement->u_ElementUnion.swKeyWord == IPT_PC_E_KeyWord_JoystickOrPadPressed)
+                if (hNextElement->u_ElementUnion.swKeyWord == IPT_E_KeyWord_JoystickOrPadPressed)
                 {
                     hNextElement = &(hEntryElement->d_stKeyWordElementArray)[1];
                     if (hNextElement->u_ElementUnion.swPadNumber == swPadNumber)
@@ -491,7 +485,7 @@ unsigned char __cdecl IPT_fn_bChangeIPTValue(IPT_tdxHandleToEntryElement _hEleme
             }
         }
     }
-    else if (hNextElement->u_ElementUnion.swKeyWord == IPT_PC_E_KeyWord_JoystickOrPadPressed)
+    else if (hNextElement->u_ElementUnion.swKeyWord == IPT_E_KeyWord_JoystickOrPadPressed)
     {
         hNextElement++;
         swPadNumber = hNextElement->u_ElementUnion.swPadNumber;
@@ -500,7 +494,7 @@ unsigned char __cdecl IPT_fn_bChangeIPTValue(IPT_tdxHandleToEntryElement _hEleme
         for (i = IPT_E_PadFirstButton; i <= IPT_E_PadLastButton && !IPT_PC_M_bJoystickButtonJustPressed(hDevice, IPT_g_ulPadAndJoyButtonFlag[i - IPT_E_PadFirstButton]); i++);
         if (i <= IPT_E_PadLastButton)
         {
-            hExchangeEntry = IPT_fn_hSearchElementInOptionWithKeyWord(IPT_PC_E_KeyWord_JoystickOrPadPressed, swPadNumber, IPT_g_hScriptPadValue[i].swKeyValue);
+            hExchangeEntry = IPT_fn_hSearchElementInOptionWithKeyWord(IPT_E_KeyWord_JoystickOrPadPressed, swPadNumber, IPT_g_hScriptPadValue[i].swKeyValue);
             if (ucWhichTest == IPT_C_Duplicate)
                 bFlag = TRUE;
             else if (ucWhichTest == IPT_C_NoDuplicate)
@@ -545,7 +539,7 @@ char *__cdecl IPT_fn_szGetStringOf(IPT_tdxHandleToEntryElement hEntry)
             return IPT_fn_p_szGetNameOfKeyName((unsigned short)p_stKeyWord->u_ElementUnion.swKey, 0);
         return IPT_fn_p_szGetNameOfKeyName((unsigned short)p_stKeyWord->u_ElementUnion.swKey, 1);
     }
-    if (uwType == (unsigned short)IPT_PC_E_KeyWord_JoystickOrPadPressed)
+    if (uwType == (unsigned short)IPT_E_KeyWord_JoystickOrPadPressed)
         return IPT_fn_p_szGetNameOfKeyName((unsigned short)(p_stKeyWord[2].u_ElementUnion.swKey | 0x8000), 0);
     return (char *)p_stKeyWord;
 }

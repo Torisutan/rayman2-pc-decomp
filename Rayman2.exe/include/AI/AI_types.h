@@ -1085,7 +1085,7 @@ void __cdecl fn_vComputeCollideResult(HIE_tdstSuperObject *hSender);
 
 #include "AI/Intell.h"
 
-#define E_uwAIFatalNotValidFunction ((unsigned short)0x27)
+#include "AI/AI_Erm.h"
 
 #include "AI/AIMacros.h"
 

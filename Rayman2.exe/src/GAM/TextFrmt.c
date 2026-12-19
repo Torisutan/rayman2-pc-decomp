@@ -58,8 +58,6 @@ static __inline unsigned char fn_ucToTableElement ( int _n )
 MTH_tdxReal TFMT_ga_fLetterScale[TFMT_MAX_WIDTHTABLEELMENT] ;
 unsigned long TFMT_ga_ulNbScale = 0 ;
 
-void __cdecl TFMT_vInitScapingTable(MTH_tdxReal _xValue);
-
 /* 0x00408590 */
 void __cdecl TFMT_vSetDefaultValuesCharacter(
     MTH_tdxReal _xCharWidth, MTH_tdxReal _xLineHeight, MTH_tdxReal _xCharZoom)

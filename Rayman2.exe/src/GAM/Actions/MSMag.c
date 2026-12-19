@@ -22,10 +22,7 @@ void __cdecl fn_vMSMagnetSavedValueSAI(void *_h_MSMagnet)
     (void)_h_MSMagnet;
 }
 
-#define OTI_MapLoaded       1
-#define OTI_ReinitTheMap    2
-#define OTI_LoadSavedGame   3
-#define OTI_PlayerDead      4
+#include "GAM/InitEnum.h"
 
 void __cdecl fn_vMSMagnetAlloc(struct tdstEngineObject_ *p_stObject)
 {

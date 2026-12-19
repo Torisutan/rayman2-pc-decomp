@@ -86,8 +86,6 @@ void __cdecl SNA_fn_vReadLevelDescLevelSoundBanks(void);
 
 #include "GAM/ObjType.h"
 
-void __cdecl SNA_fn_vReadSectionFromDscFile(unsigned short nCount);
-
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"
 
 /* 0x0044f4d0 */

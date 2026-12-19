@@ -23,8 +23,6 @@ ACP_tdxHandleOfObject g_hStaticCollisionGeoObj;  /* 0x00501404 */
 #define D_ZdxStuff_StructureDefine
 #include "GAM/ZdxStuff.h"
 
-void *fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneType, void *hSuperObj);
-
 #include "PO/POProto.h"
 #include "PCS/PCS_Prt.h"
 #include "PCS/PCS_Fct.h"
@@ -38,23 +36,13 @@ void fn_vGetAllObjectsInModuleZdd( HIE_tdstSuperObject *hSuperObj, unsigned char
 
 void fn_vDetectAllObjectsInThisModule( HIE_tdstSuperObject *_hCharacter, ACP_tdxHandleOfObject _hModule, POS_tdstCompletePosition * _p_stMatrix, HIE_tdstSuperObject * * _p_hSuperObjTable, long _lMaxNumberOfObjects, long * _lCurrentNumberOfObjects);
 
-ACP_tdxHandleOfObject fn_hMakeOneObjectFromManyOthers(unsigned char _ucZoneType, void *_hCharacter, ACP_tdxHandleOfObject _hTargetObject);
-
 void fn_vGetAllCharacterInContactWithThisGeoObj( HIE_tdstSuperObject *_hSuperObj, ACP_tdxHandleOfObject _hGeoObj, POS_tdstCompletePosition *_hMatrix, HIE_tdstSuperObject **_hSuperObjTable, GMT_tdxMask _wMaterialMask, long _lMaxNumberOfObjects, long *_p_lCurrentNumberOfObjects);
-
-unsigned char fn_eGetPrivilegedActivationZoneOfCharacter(unsigned char ucZoneType, void *hCharacter, short xIndex);
 
 #include "GAM/ChanList.h"
 
 #define ZDX_M_hGetSuperObjectInChannel(hList, uwChannel)                                  \
     ((hList) ? ((CHN_tdxHandleToChannelArray)(hList))[(unsigned int)(uwChannel)].hSupObject \
              : (HIE_tdstSuperObject *)NULL)
-
-ACP_tdxBool fn_bIsAllDefaultPrivilegedActivationZoneOfCharacter(unsigned char ucZoneType, void *hCharacter);
-
-long fn_lGetZdxListNumberOfElements(unsigned char ucZoneType, void *hSuperObj);
-
-ACP_tdxBool fn_bThisTypeFromOneVsThisTypeFromTwo( HIE_tdstSuperObject *_hCharacterONE, GMT_tdxMask _wMaterialMaskOfONE, HIE_tdstSuperObject *_hCharacterTWO, GMT_tdxMask _wMaterialMaskOfTWO);
 
 #pragma warning (disable : 4706)
 #pragma warning (default : 4706)
@@ -205,7 +193,7 @@ ACP_tdxBool fn_bIsCharacterInZdd(ACP_tdxHandleOfObject _hGeoObj,POS_tdstComplete
 }
 
 /* 0x0040C9D0 */
-void *fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneType, void *hSuperObj)
+ZDX_tdxHandleToZoneSetList fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneType,HIE_tdxHandleToSuperObject hSuperObj)
 {
    if( M_GetMSHandle(hSuperObj,CollSet) )
       return( fn_hGetCurrentZoneSetOfType(ucZoneType,M_GetMSHandle(hSuperObj,CollSet)) );
@@ -1127,7 +1115,7 @@ ACP_tdxHandleOfObject fn_hStaticMakeOneObjectFromManyZdx(unsigned char ucZoneTyp
     return fn_hMakeOneObjectFromManyOthers(ucZoneType, hCharacter, g_hStaticCollisionGeoObj);
 }
 ACP_tdxHandleOfObject fn_hMakeOneObjectFromManyOthers(unsigned char _ucZoneType,
-                                                      void *_hCharacter,
+                                                      HIE_tdxHandleToSuperObject _hCharacter,
                                                       ACP_tdxHandleOfObject _hTargetObject)
 {
     ACP_tdxIndex          xIndex;
@@ -1225,30 +1213,27 @@ void fn_vFirstTimeInitCollisionGeometricObject(void)
     GEO_vComputeObjectListOfPointsMaterial(g_hStaticCollisionGeoObj);
 }
 
-unsigned char fn_eGetPrivilegedActivationZoneOfCharacter(unsigned char ucZoneType,
-                                                         void *hCharacter, short xIndex)
+tdeCollSetPrivilegedActivation fn_eGetPrivilegedActivationZoneOfCharacter(unsigned char _ucZoneType,
+																		  HIE_tdxHandleToSuperObject _hCharacter,
+																		  ACP_tdxIndex _xIndex)
 {
-   register MS_tdxHandleToCollSet hCollSet = M_GetMSHandle(hCharacter,CollSet);
-
-   if( hCollSet )
-      return( CS_fn_eGetPrivilegedActivationZone(ucZoneType,hCollSet,xIndex) );
-
-   return 3;
+	register MS_tdxHandleToCollSet hCollSet = M_GetMSHandle(_hCharacter,CollSet);
+	if( hCollSet )
+		return( CS_fn_eGetPrivilegedActivationZone(_ucZoneType,hCollSet,_xIndex) );
+	return edmNumberOfPrivilegedActivation;
 }
 
-ACP_tdxBool fn_bIsAllDefaultPrivilegedActivationZoneOfCharacter(unsigned char ucZoneType,
-                                                                void *hCharacter)
+ACP_tdxBool fn_bIsAllDefaultPrivilegedActivationZoneOfCharacter(    unsigned char _ucZoneType,
+                                                                    HIE_tdxHandleToSuperObject _hCharacter)
 {
-   register MS_tdxHandleToCollSet hCollSet = M_GetMSHandle(hCharacter,CollSet);
-
-   if( hCollSet )
-      return((ACP_tdxBool)( CS_fn_ulGetPrivilegedActivationZoneInCollSet(ucZoneType,hCollSet) == 0 ));
-
-   return TRUE;
+	register MS_tdxHandleToCollSet hCollSet = M_GetMSHandle(_hCharacter,CollSet);
+	if( hCollSet )
+		return((ACP_tdxBool)( CS_fn_ulGetPrivilegedActivationZoneInCollSet(_ucZoneType,hCollSet) == 0 ));
+	return TRUE;
 }
 
 /* 0x0040DED0 */
-long fn_lGetZdxListNumberOfElements(unsigned char ucZoneType, void *hSuperObj)
+long fn_lGetZdxListNumberOfElements(unsigned char ucZoneType,HIE_tdxHandleToSuperObject hSuperObj)
 {
    ZDX_tdxHandleToZdxList hZdxList;
 

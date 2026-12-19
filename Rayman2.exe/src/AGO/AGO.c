@@ -180,8 +180,6 @@ void __cdecl InitIcones(void);
 
 #define AGO_vVectorMulAdd(pfdest, pfsrc, mul) AGO_vVectorMulAddInternal((MTH_tdxReal *)(pfdest), (MTH_tdxReal *)(pfsrc), (MTH_tdxReal)(mul))
 
-MTH_tdxReal AGO_fGetTimeInSeconds(void);
-
 #define LIMIT_AGO_TO_EVERY(timelimit) \
 { \
 	static MTH_tdxReal NextBubble = MTH_C_ZERO;					 \

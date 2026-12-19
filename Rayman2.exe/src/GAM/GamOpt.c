@@ -29,8 +29,6 @@ tdstGameOptions g_stGameOptions;   /* 0x00500020 */
 /* 0x49F734 */
 static char GAM_SS_szOptionsVersion[] = "V1";
 
-unsigned char __cdecl fn_bLoadDefaultGameOptions(void);
-
 #include "GAM/GamSave.h"
 
 void __cdecl fn_vSetDefaultGameOptionsFileName(char *pszSrc)
@@ -101,8 +99,6 @@ unsigned char __cdecl fn_bSaveCurrentGameOptions(void)
     return bResult;
 }
 
-unsigned char __cdecl fn_bLoadGameOptions(char *pszFileName);
-
 /* 0x00407DD0 */
 unsigned char fn_bLoadCurrentGameOptions(void)
 {
@@ -137,8 +133,6 @@ unsigned char __cdecl fn_bLoadDefaultGameOptions(void)
 {
     return fn_bLoadGameOptions(g_stGameOptions.szDefaultFileName);
 }
-
-long __cdecl fn_lGetNbAvailableSlots(void);
 
 /* 0x00407E60 */
 unsigned char __cdecl fn_bLoadGameOptions(char *pszFileName)
@@ -416,9 +410,6 @@ unsigned char __cdecl GAM_PC_fn_ucGrowSaveSlotList(long lCount)
 
     return ucRet;
 }
-void __cdecl fn_vChangeDetailsValue(unsigned long ulValue);
-void __cdecl fn_vChangeMusicVolumeValue(unsigned long ulValue);
-void __cdecl fn_vChangeFxVolumeValue(unsigned long ulValue);
 
 /* 0x4084e0 */
 void fn_vValidateAllOption(void)

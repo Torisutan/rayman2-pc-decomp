@@ -50,8 +50,6 @@ void create_SoundParam_member(tdstActiveSequence *seq,SoundParam *new_par)
 	memcpy(seq->pstSoundParam,new_par,get_SoundParam_member_size(new_par));
 }
 
-void SND_CALL SND_fn_vFreeSndEx(unsigned char id_block, void *pvPtr);
-
 /* 0x0045AB10 */
 void free_SoundParam_member(tdstActiveSequence *seq)
 {

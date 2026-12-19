@@ -36,8 +36,6 @@ struct FIL_tdstConcatFile_ *VIG_g_hConcatVignetteFile = NULL;
 
 #include "GLI/CdFileLoader.h"
 
-void __cdecl VIG_fn_vLoadVignetteInStructure(struct GLI_PC_stProgressUi *p_stUiObject, char *p_szName, int iFmt);
-
 void __cdecl VIG_fn_vFirstInit(void)
 {
     VIG_g_bExtendedVignettesEnabled = 0;

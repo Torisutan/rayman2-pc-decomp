@@ -35,8 +35,6 @@ static tdpfnResNameCallback SND_pc_g_pfnResNameCallback;
 
 #include "SND/sndspace.h"
 
-void __cdecl SND_pc_fn_vInitErrorDisplayCs(void);
-
 void __stdcall SND_fn_vInitThreadSnd(void)
 {
     SND_pc_g_hSoundMutex      = SND_pc_M_hCreateLock(1);
@@ -45,8 +43,6 @@ void __stdcall SND_fn_vInitThreadSnd(void)
     SND_pc_g_ulMutexWaitFlag  = 0;
     SND_pc_fn_vInitErrorDisplayCs();
 }
-
-void __cdecl SND_pc_fn_vDesInitErrorDisplayCs(void);
 
 void __stdcall SND_fn_vDesInitThreadSnd(void)
 {

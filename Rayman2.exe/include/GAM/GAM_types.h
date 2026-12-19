@@ -222,17 +222,7 @@ void                CS_fn_vSetPrivilegedActivationZoneInCollSet(unsigned char uc
 void                CS_fn_vSetPrivilegedActivationZone(unsigned char ucZoneType, void *hCollSet, short wIndex, unsigned char ePrivilege);
 unsigned char       CS_fn_eGetPrivilegedActivationZone(unsigned char ucZoneType, void *hCollSet, short wIndex);
 
-long                fn_lGetZdxListNumberOfElements(unsigned char ucZoneType, void *hSuperObj);
-
-unsigned char       fn_eGetPrivilegedActivationZoneOfCharacter(unsigned char ucZoneType, void *hCharacter, short xIndex);
-
-ACP_tdxBool         fn_bIsAllDefaultPrivilegedActivationZoneOfCharacter(unsigned char ucZoneType, void *hCharacter);
-
-void               *fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneType, void *hSuperObj);
-
 ACP_tdxHandleOfObject fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType, unsigned short uwIndex, void *hSuperObj);
-
-ACP_tdxHandleOfObject fn_hMakeOneObjectFromManyOthers(unsigned char ucZoneType, void *hCharacter, ACP_tdxHandleOfObject hTargetObject);
 
 ACP_tdxHandleOfObject fn_hStaticMakeOneObjectFromManyZdx(unsigned char ucZoneType, void *hCharacter);
 void                fn_vCollSetInitValueSAI(void *hCollSet);

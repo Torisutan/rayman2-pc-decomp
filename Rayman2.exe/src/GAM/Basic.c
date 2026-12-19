@@ -1,5 +1,6 @@
 #define D_SectInfo_StructureDefine
 #include "GAM/GAM_types.h"
+#include "GAM/Basic.h"
 #include "SCT/Sector.h"
 #include "GAM/Actions/SectInfo.h"
 #include "HIE/HIE_types.h"
@@ -340,8 +341,6 @@ void fn_vChangeViewportRatio(unsigned long ulMode, MTH_tdxReal xRatio)
 
     GAM_PC_M_bReleaseDrawSemaphore((HANDLE)g_stEngineStructure.hDrawSem);
 }
-void __cdecl fn_vCreateFixViewPort(short _hDevice);
-void fn_vCreateGameViewPortCamera(void);
 void GAM_fn_vActualizeAllGameViewportSize(void)
 {
 
@@ -362,14 +361,12 @@ void __cdecl GAM_fn_vCreateGameDeviceAndViewPorts(void)
     fn_vCreateFixViewPort(g_stEngineStructure.hGLDDevice);
     fn_vCreateGameViewPortCamera();
 }
-void fn_vDestroyFixViewPort(short _hDevice);
 
 /* 0x00405170 */
 void GAM_fn_vDestroyGameDeviceAndViewPorts(void)
 {
     fn_vDestroyFixViewPort((short)g_stEngineStructure.hGLDDevice);
 }
-void __cdecl fn_vCreateFixCamera(void);
 #include "GLD/GLD_Pub.h"
 #include "GLI/misc_trivial.h"
 
@@ -592,7 +589,6 @@ void __cdecl GAM_fn_vSetEngineInLevelMode(void)
     __asm _emit 0x90 __asm _emit 0x90 __asm _emit 0x90 __asm _emit 0x90
 void GAM_fn_vGetDataDirectoryInStartPrgIni(void);
 #include "GLI/Init_Gli.h"
-#include "GAM/Basic.h"
 
 static char GAM_PC_c_szGliLoadErrMsg[]   = GLILOAD_ERR_MSG;     /* 0x0049F3C8 */
 

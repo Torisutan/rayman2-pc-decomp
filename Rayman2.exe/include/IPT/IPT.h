@@ -19,13 +19,6 @@ extern IPT_tdfn_bIsKeyWordValid *IPT_p_fn_bIsKeyWordValid[38]; /* 0x004A0F18 */
 /* 0x004A0CFC */
 extern unsigned char g_ucIPTModuleId;
 
-#define IPT_E_Stopped                 0
-#define IPT_E_Stopping                1
-#define IPT_E_InProgress              2
-#define IPT_E_KeyboardDeviceEvent     1
-#define IPT_E_Pad00DeviceEvent        2
-#define IPT_E_Pad15DeviceEvent        17
-
 /* 0x004A0D20 */
 void __cdecl IPT_fn_vActualizeHistoric(void);
 

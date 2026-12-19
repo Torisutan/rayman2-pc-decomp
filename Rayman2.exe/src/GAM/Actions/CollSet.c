@@ -150,7 +150,6 @@ void __cdecl fn_vCollSetDesinit(struct tdstEngineObject_ *p_stObject, enum tdeOb
         break;
     }
 }
-unsigned long __cdecl fn_ulCollSetSizeOf(void);
 
 void __cdecl fn_vCollSetCopyClone(struct tdstEngineObject_ * _p_stObjectDest,
                                       struct tdstEngineObject_ * _p_stObjectSrc)

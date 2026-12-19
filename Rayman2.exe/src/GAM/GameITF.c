@@ -392,8 +392,6 @@ int GAM_PC_fn_bInitDisplayAndSync(void)
     return 1;
 }
 
-DWORD WINAPI GAM_PC_fn_ulEngineThreadProc(LPVOID lpParameter);
-
 /* 0x00401540 */
 void GAM_PC_fn_vCreateEngineThread(void)
 {

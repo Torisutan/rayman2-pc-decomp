@@ -6,19 +6,11 @@
 #include "GAM/ObjsTbls.h"
 #include "TMP/Tmp_Ext.h"
 
-#define fn_p_GetEventsAddress(p_stAnim, ulFrame, hTable) \
-    ((tdstEvent *(__cdecl *)(tdstAnim3d *, unsigned long, tdxHandleToObjectsTablesList)) \
-        fn_hGetNextAlwaysActiveCharNode)((p_stAnim), (ulFrame), (hTable))
-
 #include "GAM/Actions/3dData.h"
 
 #include "GAM/PlayAnim/PlayEvts.h"
 
 #include "GAM/STRUCTUR/Anim_s.h"
-
-void *GAM_fn_p_xGetEventOfEvent(tdstEvent *_p_stEvent);
-unsigned char GAM_fn_ucGetPeriodOfEvent(tdstEvent *_p_stEvent);
-void __cdecl fn_vPlayEvent(tdstEvent *p_stEvent, unsigned char ucMode, HIE_tdstSuperObject *p_stSuperObject);
 
 #include "SND/SND.h"
 #include "SND/sound3D.h"

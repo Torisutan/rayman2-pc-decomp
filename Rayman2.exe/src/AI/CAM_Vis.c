@@ -507,8 +507,6 @@ char CAM_fn_cFindCorrectPosWithDir
 	}
 }
 
-void CAM_fn_vComputeCineinfoWorkForAPosition(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stPosition);
-
 MTH_tdxReal	CAM_fnx_ComputePosPound(CAM_tdstUpdateCamera *_pst_Struct, MTH3D_tdstVector *_pst_Dir)
 {
 
@@ -815,8 +813,6 @@ void CAM_fn_vForceFailureVisibility(CAM_tdstUpdateCamera *_p_stStruct)
 
 	MTH3D_M_vCopyVector(&_p_stStruct->hCineinfo->stLastFailedWanted, &stComputeVector);
 }
-
-void CAM_fn_vMakeAsNewIdealPosition(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stPosition);
 
 /* 0x00486F40 */
 void CAM_fn_vComputeFailureVisibility(CAM_tdstUpdateCamera *_p_stStruct)

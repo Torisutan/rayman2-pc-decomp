@@ -79,11 +79,7 @@ void __cdecl fn_vMSSoundFree(struct tdstEngineObject_ *p_stObject)
     p_stObject->h_MSSound = NULL;
 }
 
-#define OTI_WhenGameStart   0
-#define OTI_MapLoaded       1
-#define OTI_ReinitTheMap    2
-#define OTI_LoadSavedGame   3
-#define OTI_PlayerDead      4
+#include "GAM/InitEnum.h"
 
 void __cdecl fn_vMSSoundSavedValueSAI(void *h_MSSound);
 

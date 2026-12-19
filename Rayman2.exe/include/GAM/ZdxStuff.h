@@ -63,7 +63,11 @@ typedef struct tdstZoneSetEncapsulation_
 #define C_ucTypeZde                          (unsigned char)2
 #define C_ucTypeZdr                          (unsigned char)3
 
+long fn_lGetZdxListNumberOfElements(unsigned char ucZoneType,struct HIE_tdstSuperObject_ * hSuperObj);
+
 unsigned short fn_uwGetIndexFromZdxIndexList(struct tdstZdxIndexList_ * p_stZdxIndexList);
+
+extern CPA_EXPORT ZDX_tdxHandleToZoneSetList fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneType,struct HIE_tdstSuperObject_ * hSuperObj);
 
 struct HIE_tdstSuperObject_;
 void fn_vGetAllCharactersInContactWithThisZde(struct HIE_tdstSuperObject_ * _hSuperObj,unsigned char _ucModuleOrCharacter,unsigned char _ucChannelNumber,struct HIE_tdstSuperObject_ * * _hSuperObjTable,unsigned short * _p_wNumber,GMT_tdxMask _wMaterialMask);
@@ -112,6 +116,22 @@ ACP_tdxBool fn_bIsCharacterTWODetectedByCharacterOne(
 ACP_tdxHandleOfObject fn_hMakeOneObjectFromManyZdx(
             unsigned char _ucZoneType,
             struct HIE_tdstSuperObject_ * _hCharacter);
+
+/* 0x0040DBD0 */
+ACP_tdxHandleOfObject fn_hMakeOneObjectFromManyOthers(
+            unsigned char _ucZoneType,
+            struct HIE_tdstSuperObject_ * _hCharacter,
+			ACP_tdxHandleOfObject _hTargetObject);
+
+/* 0x0040DE70 */
+unsigned char fn_eGetPrivilegedActivationZoneOfCharacter(
+	unsigned char _ucZoneType,
+    struct HIE_tdstSuperObject_ * _hCharacter,
+    ACP_tdxIndex _xIndex);
+
+ACP_tdxBool fn_bIsAllDefaultPrivilegedActivationZoneOfCharacter(
+	unsigned char _ucZoneType,
+    struct HIE_tdstSuperObject_ * _hCharacter);
 
 /* 0x0040C9F0 */
 void fn_vUpdateCurrentActivationForCharacter(struct HIE_tdstSuperObject_ * _hCharacter);

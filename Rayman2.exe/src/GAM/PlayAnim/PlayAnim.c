@@ -13,10 +13,6 @@
 #include "GAM/GAM_globals.h"
 #include "MOR/MOR.h"
 
-#define fn_p_GetEventsAddress(p_stAnim, ulFrame, hTable) \
-    ((tdstEvent *(__cdecl *)(tdstAnim3d *, unsigned long, tdxHandleToObjectsTablesList)) \
-        fn_hGetNextAlwaysActiveCharNode)((p_stAnim), (ulFrame), (hTable))
-
 #include "GAM/ZdxStuff.h"
 #include "GAM/PlayAnim/PlayEvts.h"
 #include "GAM/ia_dnm.h"
