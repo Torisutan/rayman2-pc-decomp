@@ -824,7 +824,8 @@ void __cdecl GLI_vSendObjectToHotSpotLight(struct GLI_tdstLight_ *p_stLight, GEO
     }
 }
 
-void __cdecl GLI_vSendObjectToAmbientLight(struct GLI_tdstLight_ *p_stLight, void *p_vUnused, float *p_xAccum)
+void __cdecl GLI_vSendObjectToAmbientLight(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stObject,
+                                           float *p_xAccum, GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobaleMT)
 {
     unsigned char ucMode = p_stLight->ucIsAlpha;
 
@@ -1083,7 +1084,7 @@ void __cdecl GLI_vSendObjectToLights(struct GLI_tdstLight_ **p_stLight, GEO_tdst
     for (lLight = 0; lLight < lNumberOfLights; lLight++) {
         if (p_stLight[lLight]->b_lOnOff && p_stLight[lLight]->bValid && g_ucTableOfActiveLightsForChar[lLight]) {
             if (p_stLight[lLight]->lTypeOfLight == GLI_C_lAmbientLight)
-                GLI_vSendObjectToAmbientLight(p_stLight[lLight], p_stObject, &p_stColorRLIA->xR);
+                GLI_vSendObjectToAmbientLight(p_stLight[lLight], p_stObject, &p_stColorRLIA->xR, p_stGlobaleMT);
             else if (p_stLight[lLight]->lTypeOfLight == GLI_C_lSphericalLight)
                 GLI_vSendObjectToSphericalLightMain(p_stLight[lLight], p_stObject, &p_stColorRLID->xR, p_stGlobaleMT);
             else if (p_stLight[lLight]->lTypeOfLight == GLI_C_lParallelLight)

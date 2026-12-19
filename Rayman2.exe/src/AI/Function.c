@@ -61,7 +61,6 @@ char                 AI_PC_szSlotNameBuf[8];          /* 0x004E93F0 */
 #include "HIE/HIE_types.h"
 
 #include "SPO/HieDef.h"
-#define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 
 /* 0x00478380 */
 HIE_tdstSuperObject *fn_hGetNearestActorInSectorWithAnyCustombit(
@@ -206,9 +205,6 @@ extern unsigned short __cdecl fn_xMaskOfObstacle(void *_p_stObstacle);
 #define AI_DNM_OBS_xRate            0x00
 #define AI_DNM_OBS_stContact        0x10
 #define AI_DNM_OBS_hCollidedMat     0x20
-
-#include "SPO/HieDef.h"
-#define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 
 #include "AI/DsgMem.h"
 #define AI_GBA_C_VALID_GET  1
@@ -1171,7 +1167,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4TextAffiche(
                     case 'i':
                     case 'I':
                         i_Num = atoi(psz_Temp + 3);
-                        _itoa(AI_TEXT_gai_IntParameters[i_Num], asz_Num, 10);
+                        _itoa(TEXT_gai_IntParameters[i_Num], asz_Num, 10);
                         strcpy(psz_Copy, asz_Num);
                         psz_Copy += strlen(asz_Num);
                         while(*psz_Temp != ':')
@@ -1183,7 +1179,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4TextAffiche(
                     case 'f':
                     case 'F':
                         i_Num = atoi(psz_Temp + 3);
-                        sprintf(asz_Num, "%.3f", AI_TEXT_gax_RealParameters[i_Num]);
+                        sprintf(asz_Num, "%.3f", TEXT_gaf_FloatParameters[i_Num]);
                         strcpy(psz_Copy, asz_Num);
                         psz_Copy += strlen(asz_Num);
                         while(*psz_Temp != ':')
@@ -3151,19 +3147,21 @@ tdstNodeInterpret *__cdecl fn_p_stGetNearestActorInCurrentSector(
 tdstNodeInterpret *__cdecl fn_p_stDotProduct(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    tdstNodeInterpret *p_stNext;
-    MTH3D_tdstVector      stV1, *p_stV2;
-    MTH_tdxReal           xReturnValue;
 
-    p_stV2 = &M_GetSetParam_stVectorValue(p_stValue);
+	MTH3D_tdstVector	stV1, *p_stV2;
+	MTH_tdxReal			xReturnValue;
 
-    p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-    stV1 = *p_stV2;
-    p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stNext, p_stValue);
+	p_stV2 = &M_GetSetParam_stVectorValue(p_stValue);
 
-    xReturnValue = MTH3D_M_xDotProductVector(&stV1, p_stV2);
-    M_Full_GetSetParam_Float(p_stValue, xReturnValue);
-    return p_stNext;
+	M_EvalNextParameter(p_stValue);
+	stV1 = *p_stV2;
+
+	M_EvalNextParameter(p_stValue);
+
+	xReturnValue = MTH3D_M_xDotProductVector (&stV1,p_stV2);
+
+	M_Full_GetSetParam_Float(p_stValue, xReturnValue );
+    return p_stTree;
 }
 
 /* 0x00478560 */
@@ -4547,13 +4545,13 @@ tdstNodeInterpret *__cdecl fn_p_ComputeJumpImpulsion(
 
     MTH3D_M_vNullVector(&stNullVector);
 
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    M_EvalNextParameter(&stParam);
     stStartPosition = M_GetSetParam_stVectorValue(&stParam);
 
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    M_EvalNextParameter(&stParam);
     stEndPosition = M_GetSetParam_stVectorValue(&stParam);
 
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    M_EvalNextParameter(&stParam);
     xDeltaZ = M_ReturnParam_xValue(&stParam);
 
     if (MTH_M_bLess(xDeltaZ, MTH_C_ZERO))
@@ -4697,12 +4695,14 @@ tdstNodeInterpret *__cdecl fn_p_GetBooleanInArray(
 tdstNodeInterpret *__cdecl fn_p_stGetButtonName(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    AI_tdstGetSetParam stParam;
+	AI_tdstGetSetParam stParam;
+	IPT_tdxHandleToEntryElement IPT_xHandle;
+	M_EvalNextParameter(&stParam);
 
-    M_EvalNextParameter(&stParam);
-    M_Full_GetSetParam_String(p_stValue,
-                                 IPT_fn_szGetStringOf((struct IPT_tdstEntryElement_ *)M_GetSetParam_lValue(&stParam)));
-    return(p_stTree);
+    IPT_xHandle = (IPT_tdxHandleToEntryElement) M_GetSetParam_lValue(&stParam);
+
+	M_Full_GetSetParam_String(p_stValue, IPT_fn_szGetStringOf(IPT_xHandle));
+	return(p_stTree);
 }
 
 /* 0x0047AAB0 */
@@ -6324,7 +6324,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalRedOrGreenOrBlueOrAlpha(
 {
     AI_tdstGetSetParam stParam;
 
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    M_EvalNextParameter(&stParam);
     *lValue  = M_ReturnParam_lValue(&stParam);
     if (*lValue > 100)
         *lValue = 100;

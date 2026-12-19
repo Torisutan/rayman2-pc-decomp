@@ -64,4 +64,7 @@ extern CPA_EXPORT MTH_tdxReal fn_xComputeAngleOfPerso(struct HIE_tdstSuperObject
 /* 0x00416DB0 */
 extern CPA_EXPORT struct GLI_tdstLight_ *HIE_fn_hGetSuperObjectLight(struct HIE_tdstSuperObject_ *p_SuperObjPerso);
 
+/* 0x00416D40 */
+extern CPA_EXPORT unsigned char fn_ucGetNumberOfRLIFromCharacter (struct HIE_tdstSuperObject_ *hSprObj, unsigned char *p_ucIndex1, unsigned char *p_ucIndex2, MTH_tdxReal *p_xPercent) ;
+
 #endif

@@ -16,6 +16,7 @@
 #include "AI/StrIntel.h"
 #include "AI/WParc.h"
 #include "AI/WPgraphe.h"
+#include "AI/AIMacros.h"
 #include "TMP/Tmp_Ext.h"
 
 #include <string.h>
@@ -39,12 +40,8 @@ WP_tdHandleOfGraph WPG_fn_hCreate (char* _szName, char* _szReference)
 	WP_tdHandleOfGraph hNewGraph ;
 
 
-
-
-    hNewGraph = (WP_tdHandleOfGraph)AI_fn_p_vTrueAlloc(sizeof(WP_tdstGraph));
 #line 185 ".\\AIBase\\WPgraphe.c"
-    AI_fn_vMemoryLogFile(hNewGraph, 0, __FILE__, __LINE__);
-    fn_vErrorOnAIAlloc();
+	M_AIAlloc(hNewGraph, WP_tdHandleOfGraph, sizeof(WP_tdstGraph));
 
 	if (hNewGraph)
 	{
@@ -71,12 +68,8 @@ void __cdecl WPG_fn_vDestroy(WP_tdHandleOfGraph hGraph)
         WPG_fn_vDestroyNode(hElement);
     }
 
-
 #line 272 ".\\AIBase\\WPgraphe.c"
-    AI_fn_vMemoryLogFile(hGraph, AI_C_ActionFree, __FILE__, __LINE__);
-    AI_fn_vTrueFree(hGraph);
-    fn_vErrorOnAIFree();
-    hGraph = NULL;
+    M_AIFree(hGraph);
 }
 
 
@@ -607,11 +600,8 @@ WP_tdhGraphNode __cdecl WPG_fn_hCreateNode(WP_tdhWayPoint _hWayPoint, long _lTyp
     WP_tdhGraphNode hNewNode = NULL;
 
     if (_hWayPoint) {
-
-        hNewNode = (WP_tdhGraphNode)AI_fn_p_vTrueAlloc(sizeof(WP_tdstGraphNode));
 #line 1135 ".\\AIBase\\WPgraphe.c"
-        AI_fn_vMemoryLogFile(hNewNode, 0, __FILE__, __LINE__);
-        fn_vErrorOnAIAlloc();
+        M_AIAlloc(hNewNode, WP_tdhGraphNode, sizeof(WP_tdstGraphNode));
 
         if (hNewNode) {
             LST2_M_DynamicInitElement(hNewNode);
@@ -633,12 +623,8 @@ void __cdecl WPG_fn_vDestroyNode(WP_tdhGraphNode hNode)
     if (hNode) {
         WPARCLST_fn_vDestroy(hNode->m_hListOfArc);
 
-
 #line 1166 ".\\AIBase\\WPgraphe.c"
-        AI_fn_vMemoryLogFile(hNode, AI_C_ActionFree, __FILE__, __LINE__);
-        AI_fn_vTrueFree(hNode);
-        fn_vErrorOnAIFree();
-        hNode = NULL;
+        M_AIFree(hNode);
     }
 }
 

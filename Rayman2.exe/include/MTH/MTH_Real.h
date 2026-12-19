@@ -31,6 +31,7 @@ typedef MTH_tdxFloat            MTH_tdxReal;
 
 #ifdef MTH_RealIsFloat
 #define MTH_M_xRealToFixed16_16         MTH_M_xFloatToFixed16_16
+#define MTH_M_xRealToFloat              MTH_M_xFloatToFloat
 #define MTH_M_xRealToDouble             MTH_M_xFloatToDouble
 #define MTH_M_xFloatToReal              MTH_M_xFloatToFloat
 #define MTH_M_xDoubleToReal             MTH_M_xDoubleToFloat

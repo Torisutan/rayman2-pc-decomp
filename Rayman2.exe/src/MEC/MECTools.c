@@ -60,10 +60,6 @@ ACP_tdxBool __cdecl MEC_fn_bCeilObstacle (DNM_tdstDynamics *p_stDynamic, DNM_tds
 
 #include "GAM/Actions/StdGame.h"
 
-#ifndef HIE_fn_bIsSuperObjectValid
-#define HIE_fn_bIsSuperObjectValid(_hSO)  ((_hSO) != (HIE_tdstSuperObject *)0)
-#endif
-
 HIE_tdstSuperObject *__cdecl MEC_fn_hGetFatherActor (HIE_tdstSuperObject *hSupObj);
 
 ACP_tdxBool __cdecl MEC_fn_bCanCrashActor (DNM_tdstMecObstacle *p_stCollideObstacle)

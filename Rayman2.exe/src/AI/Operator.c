@@ -96,7 +96,7 @@ void fn_vGetFieldOrDsgVarForAffectOperator(HIE_tdstSuperObject *hSuperObjPerso,t
 void fn_vSetFieldOrDsgVarForAffectOperator(HIE_tdstSuperObject *hSuperObjPerso,tdeTypeInterpret eTypeInterpret,unsigned char ucVarId,unsigned char ucIndex,tdeFieldId eFieldId,AI_tdstGetSetParam *p_stValue);
 void fn_vSetVectorComponentForAffectOperator(unsigned char ucXYZflag,MTH3D_tdstVector *p_stVector,MTH_tdxReal xReal);
 void fn_vBuildVectorForAffectOperator(unsigned char ucXYZflag,AI_tdstGetSetParam *p_stParam,MTH_tdxReal xReal);
-void __cdecl fn_vOperatorSetField(unsigned long ulFieldId, void *p_stContext, void *p_stGetSetParam);
+void __cdecl fn_vOperatorSetField(enum tdeFieldId_ eFieldId,HIE_tdstSuperObject *hSuperObjPerso,AI_tdstGetSetParam *p_stValue);
 
 tdstNodeInterpret *__cdecl fn_p_stScalarOperator(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
@@ -172,12 +172,12 @@ tdstNodeInterpret *__cdecl fn_p_stVectorOperator(
     MTH3D_tdstVector     *p_stVector, *p_stVector1, *p_stVector2 = (MTH3D_tdstVector *)0;
     MTH_tdxReal           xFactor = MTH_C_ONE;
 
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam1);
+    M_EvalNextParameter(&stParam1);
     p_stVector1 = &M_GetSetParam_stVectorValue(&stParam1);
 
     if (eOperatorId != eOperator_VectorUnaryMinus)
     {
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
+        M_EvalNextParameter(&stParam2);
         if ((eOperatorId == eOperator_VectorPlusVector) || (eOperatorId == eOperator_VectorMinusVector))
         {
             p_stVector2 = &M_GetSetParam_stVectorValue(&stParam2);
@@ -701,11 +701,12 @@ void __cdecl fn_vSetFieldOrDsgVarForAffectOperator(HIE_tdstSuperObject *hSuperOb
   }
 }
 
-void __cdecl fn_vOperatorSetField(unsigned long ulFieldId, void *p_stContext,
-                                  void *p_stGetSetParam)
+void __cdecl fn_vOperatorSetField(enum tdeFieldId_ eFieldId,HIE_tdstSuperObject *hSuperObjPerso,AI_tdstGetSetParam *p_stValue)
 {
-    if (fn_ucSetFieldValue(ulFieldId, p_stContext, (AI_tdstGetSetParam *)p_stGetSetParam) == 0)
-        fn_vOnAIErm_M_UpdateLastError(E_uwAIFatalInvalidAccessToField, (char *)0);
+   if (fn_ucSetFieldValue(eFieldId, hSuperObjPerso, p_stValue) == C_INVALID_SET)
+   {
+	  M_AIFatalError(E_uwAIFatalInvalidAccessToField);
+   }
 }
 
 /* 0x00482520 */

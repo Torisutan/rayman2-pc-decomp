@@ -40,6 +40,24 @@ void fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum,char *szMsg);
 #endif
 
 
+#if !defined(U64) && !defined(NITRO)
+#define M_AIFree(p_cAdr) \
+{\
+ AI_fn_vMemoryLogFile(p_cAdr,AI_C_ActionFree,__FILE__,__LINE__); \
+		AI_fn_vTrueFree(p_cAdr);\
+		fn_vErrorOnAIFree(); \
+		p_cAdr=NULL; \
+	}
+#else
+	#define M_AIFree(p_cAdr) \
+	{\
+ AI_fn_vTrueFree(p_cAdr);\
+ fn_vErrorOnAIFree(); \
+ p_cAdr=NULL; \
+}
+#endif
+
+
 #define M_AIWarningErrorAndNeverStopForDebug(ErrorNum, ucOpenInfoWindow, szMytxt)\
  \
 { \

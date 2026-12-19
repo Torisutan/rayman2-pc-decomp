@@ -80,7 +80,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stIs(
 
     hCineInfo = ((struct tdstEngineObject_ *)(HIE_fn_hGetSuperObjectObject(hCamera)))->h_Cineinfo;
 
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    M_EvalNextParameter(&stValue);
     lCurrentValue = M_GetSetParam_lValue(&stValue);
 
     if (lCurrentValue == 1)
@@ -116,7 +116,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stIs(
         *p_lValue = (long)hIntCineInfo->bIsActive;
         return p_stTree;
     case eCond_Cam_IsViewportOwner:
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+        M_EvalNextParameter(&stValue);
         lViewport = M_GetSetParam_lValue(&stValue);
         *p_lValue = (long)(lViewport == (long)hIntCineInfo->eTypeOfViewport);
         return p_stTree;

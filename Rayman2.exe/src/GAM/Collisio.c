@@ -64,7 +64,6 @@ ACP_tdxBool fn_bIsGeometricObjectValidForCollision(ACP_tdxHandleOfObject _hGeoOb
 #define COL_M_hGetMechanicsMaterial(_hGameMat) \
     GMT_fn_hGetMechanicsMaterial((GMT_tdxHandleToGameMaterial)(_hGameMat))
 extern COL_tdstCollisionCase *COL_g_stCollisionCaseReal;
-extern long COL_g_lNbElementsInTable;
 
 long __cdecl COL_lHaveITakeSThgIntoTheMug(DNM_tdstMecObstacle *_a_stResultObstacle,
                                           HIE_tdstSuperObject *_p_stSupObj,

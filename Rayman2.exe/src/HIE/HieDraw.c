@@ -55,12 +55,6 @@ float HIE_g_xMirrorBlend;
 #include "GAM/Actions/MSlight.h"
 #include "GLI/light.h"
 
-/* 0x00416D40 */
-extern unsigned char fn_ucGetNumberOfRLIFromCharacter(HIE_tdstSuperObject *hSprObj,
-                                                      unsigned char *p_ucIndex1,
-                                                      unsigned char *p_ucIndex2,
-                                                      MTH_tdxReal *p_xPercent);
-
 #include "GAM/Actions/3dData.h"
 
 POS_tdstCompletePosition *HIE_hRetrieveCurrentMatrix(void)

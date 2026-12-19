@@ -54,7 +54,7 @@ EXTERN struct AI_tdstIntelligence_ *g_p_stIntelligence;
 
 EXTERN unsigned char g_ucNRule;
 
-extern long  AI_TEXT_gai_IntParameters[10];
-extern float AI_TEXT_gax_RealParameters[10];
+extern int		TEXT_gai_IntParameters[10];
+extern float	TEXT_gaf_FloatParameters[10];
 
 #define AI_OPT_p_stLanguageTable  ((char *)g_stEngineStructure.p_stLanguageTable)

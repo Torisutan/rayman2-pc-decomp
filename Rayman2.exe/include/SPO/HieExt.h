@@ -3,8 +3,6 @@
 
 #include "HIE/HieSpObj.h"
 
-#define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
-
 #include "cpa_expt.h"
 
 /* 0x0045BFF0 */

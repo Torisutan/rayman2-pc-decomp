@@ -305,10 +305,11 @@ void __cdecl SNA_fn_vReadStructureFromGlobalPointersFile(int *_p_iBuffer, unsign
     int          *piEnd;
     unsigned char ucModule;
     unsigned char ucBlock;
+    unsigned long ulPad;
 
     SNA_fn_vReadBlockInGlobalPointersFile(_p_iBuffer, _uiBytes);
     if ((_uiBytes & 3) != 0)
-        SNA_fn_vReadBlockInGlobalPointersFile(&_uiBytes, 4 - (_uiBytes & 3));
+        SNA_fn_vReadBlockInGlobalPointersFile(&ulPad, 4 - (_uiBytes & 3));
     piEnd = _p_iBuffer + (_uiBytes >> 2);
     for (; _p_iBuffer < piEnd; _p_iBuffer++) {
         if (g_p_stNextPtrRelocInfo < g_p_stAfterLastPtrRelocInfo

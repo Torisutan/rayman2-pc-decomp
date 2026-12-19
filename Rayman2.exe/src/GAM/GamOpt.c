@@ -29,8 +29,6 @@ tdstGameOptions g_stGameOptions;   /* 0x00500020 */
 /* 0x49F734 */
 static char GAM_SS_szOptionsVersion[] = "V1";
 
-extern void fn_vValidateAllOption(void);
-
 unsigned char __cdecl fn_bLoadDefaultGameOptions(void);
 
 #include "GAM/GamSave.h"

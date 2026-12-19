@@ -416,9 +416,9 @@ tdstNodeInterpret *__cdecl fn_p_stEvalGraph(
 tdstNodeInterpret *__cdecl fn_p_stEvalNULL(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    (void)p_SuperObjPerso;
-    (void)p_stValue;
-    return ++p_stTree;
+  p_SuperObjPerso=p_SuperObjPerso;
+  p_stValue=p_stValue;
+  return(++p_stTree);
 }
 
 tdstNodeInterpret *__cdecl fn_p_stEvalKeyWord(

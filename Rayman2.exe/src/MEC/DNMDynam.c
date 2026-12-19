@@ -16,10 +16,6 @@
 
 #include "GAM/Actions/StdGame.h"
 
-#ifndef HIE_fn_bIsSuperObjectValid
-#define HIE_fn_bIsSuperObjectValid(_hSO)  ((_hSO) != (HIE_tdstSuperObject *)0)
-#endif
-
 #include <string.h>
 
 #include "MEC/dnmdynam.h"
@@ -105,10 +101,7 @@ void __cdecl DNM_fn_vInitDynamic(DNM_tdstDynamics *p_stDynamic, DNM_tdxHandleToM
     DNM_M_vDynamicsSetNeverFall(p_stDynamic,FALSE);
     DNM_M_vDynamicsSetForceSafeWalk ( p_stDynamic, FALSE );
 
-    {
-        register MTH_tdxReal xSlopeLimit = MTH_M_xSqrt (MTH_M_xDiv (MTH_C_ONE,MTH_M_xAdd(MTH_C_ONE,MTH_M_xSqr(DNM_M_xDynamicsGetSlopeLimit(p_stDynamic)))));
-        DNM_M_vDynamicsSetCosSlope ( p_stDynamic, xSlopeLimit );
-    }
+    MEC_fn_vComputeSlopeLimit (p_stDynamic);
 
     if (DNM_M_bDynamicsIsAdvancedSize(p_stDynamic))
     {

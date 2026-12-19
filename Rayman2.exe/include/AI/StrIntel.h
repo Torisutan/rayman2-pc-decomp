@@ -54,6 +54,32 @@ typedef struct tdstNodeInterpret_
 
 } tdstNodeInterpret;
 
+#define M_GetNameComport(p_stComp)         ((p_stComp)->szName)
+#define M_GetComportSchedule(p_stComp)     ((p_stComp)->p_stSchedule)
+#define M_GetTreeComportSchedule(p_stComp) (M_GetNodeInterpret(M_GetComportSchedule(p_stComp)))
+#define M_GetComportRules(p_stComp)        ((p_stComp)->p_stRules)
+#define M_GetComportRuleN(p_stComp, NRule) (&(M_GetComportRules(p_stComp)[NRule]))
+#define M_GetComportNbRules(p_stComp)      ((p_stComp)->ucNbRules)
+#define M_GetComportNRules(p_stComp, N)    ((p_stComp)[N].p_stRules)
+
+#define M_GetScriptAINbComport(p_stScr)    ((p_stScr)->ulNbComport)
+#define M_GetScriptAIComport(p_stScr)      ((p_stScr)->p_stComport)
+#define M_GetScriptAIComportN(p_stScr, N)  (&(M_GetScriptAIComport(p_stScr)[N]))
+#define M_GetScriptAIActionTableNbEntry(p_stScr) ((p_stScr)->ucActionTableNbEntry)
+#define M_GetScriptAINoComportInitDefault(p_stScr)  ((p_stScr)->ulNoComportInitDefault)
+
+#define M_GetCurrentComport(p_stInt)       ((p_stInt)->p_stCurrentComport)
+#define M_GetPrevComport(p_stInt)		   ((p_stInt)->p_stPrevComport)
+#define M_GetRules(p_stInt)                (M_GetComportRules(M_GetCurrentComport(p_stInt)))
+#define M_GetRuleN(p_stInt, NRule)         (&(M_GetRules(p_stInt)[(NRule)]))
+#define M_GetNbRules(p_stInt)              (M_GetComportNbRules(M_GetCurrentComport(p_stInt)))
+#define M_GetScriptAI(p_stInt)             (*((p_stInt)->p_p_stScriptAI))
+#define M_GetNbComport(p_stInt)            (M_GetScriptAINbComport(M_GetScriptAI(p_stInt)))
+#define M_GetComport(p_stInt)              (M_GetScriptAIComport(M_GetScriptAI(p_stInt)))
+#define M_GetComportN(p_stInt, N)          (M_GetScriptAIComportN(M_GetScriptAI(p_stInt), N))
+#define M_GetCurrentSchedule(p_stInt)      ((p_stInt)->p_stCurrentSchedule)
+#define M_GetNoComportInit(p_stInt)        ((p_stInt)->ulNoComportInit)
+
 #define M_DepthInterpret(p_Tree)           ((p_Tree)->ucDepth)
 
 #if defined(__DEBUG_AI__)

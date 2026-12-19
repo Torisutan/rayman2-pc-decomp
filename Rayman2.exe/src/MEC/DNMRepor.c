@@ -16,10 +16,6 @@
 
 #include "GAM/Actions/StdGame.h"
 
-#ifndef HIE_fn_bIsSuperObjectValid
-#define HIE_fn_bIsSuperObjectValid(_hSO)  ((_hSO) != (HIE_tdstSuperObject *)0)
-#endif
-
 #include <string.h>
 DNM_tdstReport *__cdecl DNM_p_stReportDefaultInit(DNM_tdstReport *_p_stReport)
 {

@@ -334,6 +334,12 @@ void fn_v3dDataSetDrawMask(MS_tdxHandleTo3dData _h3dData,long _lDrawMask)
 }
 
 static __inline
+long fn_l3dDataGetDrawMask(MS_tdxHandleTo3dData _h3dData)
+{
+	return _h3dData->lDrawMask;
+}
+
+static __inline
 unsigned char fn_uc3dDataGetBrainComputationFrequency(MS_tdxHandleTo3dData h_3dData)
 {
 	return(unsigned char)(h_3dData ? h_3dData->ucBrainComputationFrequency : 1);

@@ -27,7 +27,7 @@ tdstNodeInterpret *__cdecl fn_p_stDefaultActionInit(HIE_tdstSuperObject *p_Super
         for (ucParam = 0; ucParam < ucNbParam; ucParam++)
         {
 
-            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            M_EvalNextParameter(&stParam);
 
             cType = (char) toupper(szTypeParam[ucParam]);
 

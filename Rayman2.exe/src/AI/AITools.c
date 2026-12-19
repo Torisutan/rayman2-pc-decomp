@@ -192,15 +192,24 @@ DNM_tdstReport *fn_pstGetDNMReport(HIE_tdxHandleToSuperObject p_SuperObjPerso)
 }
 
 /* 0x00482E50 */
-float __cdecl fn_xRealModuloAround(float xFrom, float xModulus, float xValue)
+MTH_tdxReal fn_xRealModuloAround(MTH_tdxReal xFrom,MTH_tdxReal xModulus,MTH_tdxReal xValue)
 {
-    xValue = xValue - xFrom;
-    while (xValue < 0.0f)
-        xValue = xValue + xModulus;
-    while (xValue >= xModulus)
-        xValue = xValue - xModulus;
-    xValue = xValue + xFrom;
-    return xValue;
+
+	xValue=MTH_M_xSub(xValue,xFrom);
+
+	while (MTH_M_bLess(xValue,MTH_C_ZERO))
+	{
+  		xValue=MTH_M_xAdd(xValue,xModulus);
+	}
+
+	while (MTH_M_bGreaterEqual(xValue,xModulus))
+	{
+		xValue=MTH_M_xSub(xValue,xModulus);
+	}
+
+	xValue=MTH_M_xAdd(xValue,xFrom);
+
+	return(xValue);
 }
 
 /* 0x00482EA0 */

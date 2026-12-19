@@ -66,8 +66,6 @@
 #include "AI/List.h"
 #include "HIE/HieSpObj.h"
 #include "SPO/HieDef.h"
-
-#define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 #include "GAM/Actions/3dData.h"
 
 #include "AI/AITools.h"
@@ -90,7 +88,6 @@
 
 #include "GAM/PlayAnim/PlayAnim.h"
 #include "DNM/DNM_types.h"
-#define AI_C_ACTION_ENGINE_STOP_RULE        2
 
 #include "GAM/Objinit.h"
 
@@ -209,7 +206,7 @@ tdstNodeInterpret *__cdecl fn_p_stStopMorph(
     HIE_tdstSuperObject  *hNewSuperObjPerso;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcId), p_SuperObjPerso, &hNewSuperObjPerso);
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    M_EvalNextParameter(&stParam);
     MOR_fn_xStopMorph(p_SuperObjPerso, (ACP_tdxIndex)M_GetSetParam_lModuleValue(&stParam));
     return p_stTree;
 }
@@ -225,7 +222,7 @@ tdstNodeInterpret *__cdecl fn_p_stIsMorphing(
     fn_vGetUltraOperatorPerso(
         fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
 
-    p_stTree  = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    M_EvalNextParameter(&stValue);
     *p_lValue = (long)MOR_fn_bIsChannelMorphed(
                            p_SuperObjPerso, M_GetSetParam_lValue(&stValue));
 

@@ -92,9 +92,6 @@ ACP_tdxBool g_bBeginMapSoundEventFlag=FALSE;
 
 #include "GAM/Micros.h"
 
-/* 0x40b950 */
-extern void __cdecl MOR_fn_vRemoveAllMorphedObjects(void);
-
 #include "IPT/IPT_globals.h"
 
 #include "GAM/Basic.h"

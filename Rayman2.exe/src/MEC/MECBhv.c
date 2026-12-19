@@ -23,10 +23,6 @@ extern MTH_tdxReal g_xZWater;
 
 #include "GAM/Actions/StdGame.h"
 
-#ifndef HIE_fn_bIsSuperObjectValid
-#define HIE_fn_bIsSuperObjectValid(_hSO)  ((_hSO) != (HIE_tdstSuperObject *)0)
-#endif
-
 #include "COL/CollGOCo.h"
 /* 0x4B72CC */
 long g_lCallCounter = 0;

@@ -36,6 +36,14 @@ static __inline ACP_tdxBool MEC_fn_bIsScale (DNM_tdstDynamics *p_stDynamic)
 }
 
 #include "MEC/dnmdynam.h"
+
+static __inline
+void MEC_fn_vComputeSlopeLimit (struct DNM_stDynamics *p_stDynamic)
+{
+	register MTH_tdxReal xSlopeLimit = MTH_M_xSqrt (MTH_M_xDiv (MTH_C_ONE,MTH_M_xAdd(MTH_C_ONE,MTH_M_xSqr(DNM_M_xDynamicsGetSlopeLimit(p_stDynamic)))));
+	DNM_M_vDynamicsSetCosSlope ( p_stDynamic, xSlopeLimit );
+}
+
 static __inline
 void MEC_fn_vRegisterCollisionTranslation (struct DNM_stDynamics *p_stDynamic, POS_tdxHandleToPosition hMatrix)
 {

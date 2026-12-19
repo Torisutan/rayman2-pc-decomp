@@ -17,9 +17,9 @@
 
 #include "AI/ProtFild.h"
 
-void __cdecl fn_vGetFieldTypeVector(AI_tdstGetSetParam *p_stValue)
+void __cdecl fn_vGetFieldTypeVector(AI_tdstGetSetParam *p_stGetSetParam)
 {
-    (void)p_stValue;
+	p_stGetSetParam=p_stGetSetParam;
 }
 
 /* 0x00455060 */

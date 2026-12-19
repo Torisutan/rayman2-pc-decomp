@@ -1683,9 +1683,10 @@ void CreateType67AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirec
 
 	LIMIT_AGO_TO_EVERY(MTH_M_xConstFloatToReal(0.05f));
 
-	Pos.xX = MTH_M_xAdd(p_stPosition->xX, MTH_M_xAdd(MTH_M_xMul(MTH_C_8, p_stDirection->xX), MTH_M_xMul(MTH_C_2, FLOAT_RANGED_RANDOM(-MTH_C_4, MTH_C_4))));
-	Pos.xY = p_stPosition->xY + MTH_M_xMul(MTH_C_8, p_stDirection->xY) + MTH_M_xMul(MTH_C_2, FLOAT_RANGED_RANDOM(-MTH_C_4, MTH_C_4));
-	Pos.xZ = p_stPosition->xZ + MTH_M_xMul(MTH_C_8, p_stDirection->xZ) + MTH_M_xMul(MTH_C_2, FLOAT_RANGED_RANDOM(-MTH_C_5, -MTH_C_4));
+	/* 0x0049CB60 */
+	Pos.xX = MTH_M_xSub(p_stPosition->xX, MTH_M_xAdd(MTH_M_xMul(p_stDirection->xX, -MTH_C_8), MTH_M_xMul(FLOAT_RANGED_RANDOM(-MTH_C_4, MTH_C_4), -MTH_C_2)));
+	Pos.xY = MTH_M_xSub(MTH_M_xSub(p_stPosition->xY, MTH_M_xMul(p_stDirection->xY, -MTH_C_8)), MTH_M_xMul(FLOAT_RANGED_RANDOM(-MTH_C_4, MTH_C_4), -MTH_C_2));
+	Pos.xZ = MTH_M_xSub(MTH_M_xSub(p_stPosition->xZ, MTH_M_xMul(p_stDirection->xZ, -MTH_C_8)), MTH_M_xMul(FLOAT_RANGED_RANDOM(-MTH_C_5, -MTH_C_4), -MTH_C_2));
 	scale = FLOAT_RANGED_RANDOM(MTH_M_xMul(parameter, MTH_M_xConstFloatToReal(0.10f)), MTH_M_xMul(parameter, MTH_M_xConstFloatToReal(0.15f)));
 	Direction.xX = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.2f), MTH_M_xConstFloatToReal(0.2f));
 	Direction.xY = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.2f), MTH_M_xConstFloatToReal(0.2f));
