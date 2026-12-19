@@ -67,21 +67,6 @@ void * __cdecl GLI_PC_fn_p_vTmpMallocSlot(uint32_t ulSize);
 
 #include "GLI/sprite.h"
 
-typedef struct GLI_PC_tdstStandardDisplayMode_
-{
-    unsigned char ucEnabled;
-    unsigned char aucPad1[3];
-    long          lModeIndex;
-} GLI_PC_tdstStandardDisplayMode;
-
-typedef struct GLI_PC_tdstDisplayMode_
-{
-    unsigned long ulFullScreen;
-    unsigned long ulWidth;
-    unsigned long ulHeight;
-    unsigned long ulBpp;
-} GLI_PC_tdstDisplayMode;
-
 #include "ACP/ACP_types.h"
 #include "GLI/VisuS_st.h"
 

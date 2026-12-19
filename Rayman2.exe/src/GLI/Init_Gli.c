@@ -69,21 +69,6 @@ static long GLI_PC_s_bFirstInitPending = 1;   /* 0x0049FD0C */
 
 #include "GLI/sprite.h"
 
-typedef struct GLI_PC_tdstStandardDisplayMode_
-{
-    unsigned char ucEnabled;
-    unsigned char aucPad1[3];
-    long          lModeIndex;
-} GLI_PC_tdstStandardDisplayMode;
-
-typedef struct GLI_PC_tdstDisplayMode_
-{
-    unsigned long ulFullScreen;
-    unsigned long ulWidth;
-    unsigned long ulHeight;
-    unsigned long ulBpp;
-} GLI_PC_tdstDisplayMode;
-
 #include "ACP/ACP_types.h"
 #include "GLI/VisuS_st.h"
 

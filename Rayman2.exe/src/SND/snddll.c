@@ -214,83 +214,6 @@ void __stdcall SND_pc_fn_vSetSupervisaterActiveDefault(void)                    
 /* 0x004584F0 */
 typedef void (__stdcall *t_SND_fn_vFreeSndEx)(unsigned char, void *);
 
-/* 0x004B749C */
-typedef SndReal (*td_pc_pfn_rRetSoundCoordKey)(long key,long obj);
-typedef SndBool (*td_pc_pfn_bRetSoundActiveKey)(long key,long obj);
-typedef struct SND_pc_tdstAllRetObjectSoundKey_ SND_pc_tdstAllRetObjectSoundKey;
-struct SND_pc_tdstAllRetObjectSoundKey_ {
-	td_pc_pfn_rRetSoundCoordKey	X,Y,Z,VX,VY,VZ;
-	td_pc_pfn_bRetSoundActiveKey	Active;
-	long				bAbsolute;
-};
-
-/* 0x00453370 */
-typedef struct tdstVolumeLine_ *ptdstVolumeLine;
-
-SNDLST2_M_DynamicUseListOf(ptdstVolumeLine);
-
-typedef struct tdstVolumeLine_{
-        long lVol;
-        long pc_lUnused;
-        SNDLST2_M_DynamicElementDeclaration(ptdstVolumeLine)
-}tdstVolumeLine;
-
-typedef struct LISTE_tdstVolumeLine_{
-        SNDLST2_M_DynamicAnchorDeclaration(ptdstVolumeLine) pList;
-}LISTE_tdstVolumeLine;
-
-typedef struct tdstVolumeChanged_ *ptdstVolumeChanged;
-
-SNDLST2_M_DynamicUseListOf(ptdstVolumeChanged);
-
-typedef struct tdstVolumeChanged_{
-        long lVolume;
-		long lIndice;
-        SNDLST2_M_DynamicElementDeclaration(ptdstVolumeChanged)
-}tdstVolumeChanged;
-
-typedef struct {
-        tdstAllRetObjectSound       pfnRetObjectSound;
-        SND_pc_tdstAllRetObjectSoundKey pc_stRetObjectSoundKey;
-        tdstVolumeLine*             pstVolumeLine;
-		td_pfn_vCopyString          pfnInfoObject;
-        td_pfn_bRetRollOffFactor    pfnRollOff;
-        SND_tdstBlockEvent*         pstLastEvent;
-        long                        lVolume;
-        SNDLST2_M_DynamicAnchorDeclaration(ptdstVolumeChanged)  pListVolumeChanged;
-} tdstTypeObjectInfos;
-/* 0x459C90 */
-typedef struct ASSOCIATION_DESCRIPTION_ *pASSOCIATION_DESCRIPTION;
-
-SNDLST2_M_DynamicUseListOf(pASSOCIATION_DESCRIPTION);
-
-typedef struct ASSOCIATION_DESCRIPTION_{
-                long                    pc_lKeyActive;
-                long                    pc_lKey;
-                long                    indice;
-                long                    type;
-                SND_tduRefEvt			evt;
-                long                    prio;
-                long                    voice;
-                tduRefRes               res_hi;
-				SndBool                 bValid;
-                SndReal                 rDeTune;
-                long                    lHandle;
-				RollOffParam            stRollOff;
-                SNDLST2_M_DynamicElementDeclaration(pASSOCIATION_DESCRIPTION)
-} ASSOCIATION_DESCRIPTION;
-
-typedef struct LISTE_ASSOCIATION_{
-                SNDLST2_M_DynamicAnchorDeclaration(pASSOCIATION_DESCRIPTION) pList;
-} LISTE_ASSOCIATION;
-
-#define NB_ASSOCIATION_MAX 65
-
-typedef void *(__stdcall *t_SND_fn_pvMallocSndEx)(unsigned char, long);
-#define SND_RT_fn_pvMallocSndEx(id, sz) \
-    SND_fn_pvMallocSndEx((id), (unsigned int)(sz))
-#define SND_M_g_astTypeObjectSoundInfosDefault (&g_astTypeObjectSoundInfosDefault)
-
 typedef void (__stdcall *t_SND_fn_vSetDopplerFactorSxd)(SndReal);
 #if defined(_DLL_COMPILATION_MODE)
 static t_SND_fn_vSetDopplerFactorSxd g_pfn_SND_SetDopplerFactorSxd;
@@ -360,19 +283,6 @@ static t_SND_SynchroFn g_pfn_SND_SynchroCD;
 #endif
 
 typedef void (__stdcall *t_SND_cbMicroPost)(long indice, void *param);  /* 0x455B80 */
-
-typedef struct MICRO_DESCRIPTION_ *pMICRO_DESCRIPTION;
-
-SNDLST2_M_DynamicUseListOf(pMICRO_DESCRIPTION);
-
-typedef struct MICRO_DESCRIPTION_{
-        long    sndId;
-        SNDLST2_M_DynamicElementDeclaration(pMICRO_DESCRIPTION)
-}MICRO_DESCRIPTION;
-
-typedef struct LISTE_MICRO_{
-        SNDLST2_M_DynamicAnchorDeclaration(pMICRO_DESCRIPTION) pList;
-}LISTE_MICRO;
 
 #if defined(_DLL_COMPILATION_MODE)
 t_SND_cbMicroPost g_pfn_SND_SetPosObject;
