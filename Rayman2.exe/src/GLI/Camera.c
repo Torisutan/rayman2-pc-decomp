@@ -348,268 +348,160 @@ void GLI_xAdjustCameraToViewport2 ( GLD_tdstDeviceAttributes *p_stDev,
 #include "GLI/u_Draw.h"
 #include "SCT/Sector.h"
 #include "GLI/Proj.h"
+#include "GLI/GLI_BigGlobals.h"
 
-unsigned short __cdecl GLI_vAdjustCameraToMirror(struct GEO_tdstGeometricObject_ *p_stObj,
-                                                        POS_tdstCompletePosition *p_stMatA,
-                                                        POS_tdstCompletePosition *p_stMatB,
-                                                        GLI_tdstCamera *p_stCam,
-                                                        GLD_tdstViewportAttributes *p_stRect,
-                                                        unsigned long ulFlags)
+ACP_tdxBool GLI_vAdjustCameraToMirror(
+                        ACP_tdxHandleOfObject hHandleOfGometricMirror,
+                        GEO_tdxHandleToMatrix hGlobalMatrixOfMirror,
+                        GEO_tdxHandleToMatrix hGlobalMatrixOfCamera,
+                        struct GLI_tdstCamera_ *pstCamera,
+                        GLD_tdstViewportAttributes *p_stVpt,
+                        long lDrawModeMask)
 {
-    float          afPtCam[12];
-    float          afPtXf[16];
-    float          afPtClip[20];
-    float          afPtScr[20];
-    unsigned long  aulMat[22];
-    unsigned char  aucFlag[4];
-    float         *pfVar8;
-    float          fZMin;
-    float          fZClip;
-    float          fThr;
-    float          fMinX;
-    float          fMaxX;
-    float          fMinY;
-    float          fMaxY;
-    float          xMinXB;
-    float          xMaxXB;
-    float          xMinYB;
-    float          xMaxYB;
-    float          xSel;
-    long           lSel;
-    long           lSelIdx;
-    short          sIdx;
-    short          sPtCount;
-    int            iVar9;
-    int            iVar12;
-    int            iNext;
-    int            iPrev;
-    int            iOut;
-    int            iInside;
-    int            nPts;
-    unsigned char  ucSinus;
-    float          fT;
-    float          fStatA;
-    float          fStatB;
+    MTH3D_tdstVector         a4_stPoint[4];
+    GLI_tdstAligned3DVector  a4_stCamPoint[4];
+    GLI_tdstAligned3DVector  a5_stClipPoint[5];
+    GLI_tdstAligned2DVector  a5_stProjPoint[5];
+    POS_tdstCompletePosition stMatrix;
+    char                     a4_cIsBehind[4];
+    ACP_tdxBool              bAllInFront;
+    MTH_tdxReal              xClipLeft, xClipRight, xClipTop, xClipBottom;
+    MTH_tdxReal              xMinX, xMaxX, xMinY, xMaxY;
+    MTH_tdxReal              xZMin, xNear, xRatio;
+    short                    xPointIndex, xNbPoints, i, j;
 
-    xMinXB = (float)p_stRect->dwClipLeftInPix;
-    xMaxXB = (float)p_stRect->dwClipRightInPix;
-    xMinYB = (float)p_stRect->dwClipTopInPix;
-    xMaxYB = (float)p_stRect->dwClipBottomInPix;
+    bAllInFront = TRUE;
+    xClipLeft   = (MTH_tdxReal)p_stVpt->dwClipLeftInPix;
+    xClipRight  = (MTH_tdxReal)p_stVpt->dwClipRightInPix;
+    xClipTop    = (MTH_tdxReal)p_stVpt->dwClipTopInPix;
+    xClipBottom = (MTH_tdxReal)p_stVpt->dwClipBottomInPix;
 
-    sPtCount = p_stObj->xNbPoints;
-    sIdx = sPtCount;
-    pfVar8 = afPtCam;
-    iVar9 = 4;
-    do {
-        sIdx = (short)(sIdx - 1);
-        GEO_vGetPointOfObject(p_stObj, (MTH3D_tdstVector *)pfVar8, sIdx);
-        pfVar8 += 3;
-        iVar9--;
-    } while (iVar9 != 0);
-    POS_fn_vSetIdentityMatrix((POS_tdstCompletePosition *)aulMat);
-    POS_fn_vMulMatrixMatrix((POS_tdstCompletePosition *)aulMat,
-                            p_stMatB,
-                            p_stMatA);
-    GLI_xSerialLinearOp(4, afPtCam, afPtXf, aulMat);
-
-    fZMin = p_stCam->xFar;
-    ucSinus = g_cSinusEffectState;
-    pfVar8 = afPtXf + 2;
-    lSelIdx = 0;
-    iVar9 = 4;
-    do {
-        if ((((ucSinus == 1) && ((ulFlags & GLI_C_lHasNotSinusEffect) == 0)) ||
-             ((ucSinus == 2) && ((ulFlags & GLI_C_lHasNotSinusEffect) != 0))) ||
-            (ucSinus == 3)) {
-            GLI_vSinusEffetOn3DVertex(pfVar8 - 2);
-            ucSinus = g_cSinusEffectState;
-        }
-        if (*pfVar8 <= fZMin) {
-            fZMin = *pfVar8;
-        }
-        if (p_stCam->xNear <= *pfVar8) {
-            aucFlag[lSelIdx] = 0;
-        } else {
-            aucFlag[lSelIdx] = 1;
-        }
-        pfVar8 += 4;
-        lSelIdx++;
-        iVar9--;
-    } while (iVar9 != 0);
-    fThr = p_stCam->xNear;
-    if (fZMin <= fThr) {
-        fZMin = fThr;
+    xPointIndex = hHandleOfGometricMirror->xNbPoints;
+    for ( i = 0 ; i < 4 ; i++ )
+    {
+        xPointIndex--;
+        GEO_vGetPointOfObject(hHandleOfGometricMirror, &a4_stPoint[i], xPointIndex);
     }
-    p_stCam->xNear = fZMin;
-    fZClip = fZMin;
+    POS_fn_vSetIdentityMatrix(&stMatrix);
+    POS_fn_vMulMatrixMatrix(&stMatrix, hGlobalMatrixOfCamera, hGlobalMatrixOfMirror);
+    GLI_xSerialLinearOp(4, a4_stPoint, a4_stCamPoint, &stMatrix);
 
-    iInside = (aucFlag[0] == 0) && (aucFlag[1] == 0) && (aucFlag[2] == 0) && (aucFlag[3] == 0);
+    xZMin = pstCamera->xFar;
+    for ( i = 0 ; i < 4 ; i++ )
+    {
+        if ( ( (g_cSinusEffectState == 1) && !(lDrawModeMask & GLI_C_lHasNotSinusEffect) ) ||
+             ( (g_cSinusEffectState == 2) && (lDrawModeMask & GLI_C_lHasNotSinusEffect) ) ||
+             (g_cSinusEffectState == 3) )
+            GLI_vSinusEffetOn3DVertex(&a4_stCamPoint[i].xX);
+        xZMin = MTH_M_xMin(xZMin, a4_stCamPoint[i].xZ);
+        if ( pstCamera->xNear > a4_stCamPoint[i].xZ )
+            a4_cIsBehind[i] = 1;
+        else
+            a4_cIsBehind[i] = 0;
+    }
+    pstCamera->xNear = MTH_M_xMax(xZMin, pstCamera->xNear);
+    xNear = pstCamera->xNear;
 
-    if (!iInside) {
+    if ( a4_cIsBehind[0] || a4_cIsBehind[1] || a4_cIsBehind[2] || a4_cIsBehind[3] )
+        bAllInFront = FALSE;
 
-        if ((aucFlag[0] != 0) && (aucFlag[1] != 0) && (aucFlag[2] != 0) && (aucFlag[3] != 0)) {
-            return (unsigned short)((unsigned short)aucFlag[1] << 8);
+    if ( bAllInFront )
+    {
+        GLI_xSerialProjection(pstCamera, 4, a4_stCamPoint, a5_stProjPoint);
+        xMinX = xClipRight;
+        xMaxX = xClipLeft;
+        xMinY = xClipBottom;
+        xMaxY = xClipLeft;
+        for ( i = 0 ; i < 4 ; i++ )
+        {
+            if ( a5_stProjPoint[i].xX < xMinX ) xMinX = a5_stProjPoint[i].xX;
+            if ( a5_stProjPoint[i].xX > xMaxX ) xMaxX = a5_stProjPoint[i].xX;
+            if ( a5_stProjPoint[i].xY < xMinY ) xMinY = a5_stProjPoint[i].xY;
+            if ( a5_stProjPoint[i].xY > xMaxY ) xMaxY = a5_stProjPoint[i].xY;
         }
+        if ( xMinX > xMaxX )
+            return FALSE;
+        if ( xMinY > xMaxY )
+            return FALSE;
+        xMinX -= MTH_C_ONE;
+        xMaxX += MTH_C_ONE;
+        xMinY -= MTH_C_ONE;
+        xMaxY += MTH_C_ONE;
+        if ( xMinX < xClipLeft )   xMinX = xClipLeft;
+        if ( xMaxX > xClipRight )  xMaxX = xClipRight;
+        if ( xMinY < xClipTop )    xMinY = xClipTop;
+        if ( xMaxY > xClipBottom ) xMaxY = xClipBottom;
+        p_stVpt->dwClipLeftInPix   = (long)xMinX;
+        p_stVpt->dwClipRightInPix  = (long)xMaxX;
+        p_stVpt->dwClipTopInPix    = (long)xMinY;
+        p_stVpt->dwClipBottomInPix = (long)xMaxY;
+        return TRUE;
+    }
+    else
+    {
+        if ( a4_cIsBehind[0] && a4_cIsBehind[1] && a4_cIsBehind[2] && a4_cIsBehind[3] )
+            return FALSE;
 
-        nPts = 0;
-        iVar12 = 1;
-        pfVar8 = afPtXf;
-        iVar9 = 4;
-        do {
-            if (aucFlag[iVar12 - 1] == 0) {
-                iOut = nPts;
-                afPtClip[iOut * 4]     = pfVar8[0];
-                afPtClip[iOut * 4 + 1] = pfVar8[1];
-                afPtClip[iOut * 4 + 2] = pfVar8[2];
-                nPts++;
-            } else {
-                iNext = iVar12 & 3;
-                if (aucFlag[iNext] == 0) {
-                    iOut = nPts;
-                    fT = (fZClip - pfVar8[2]) / afPtXf[iNext * 4 + 2];
-                    nPts++;
-                    afPtClip[iOut * 4]     = afPtXf[iNext * 4] * fT + pfVar8[0];
-                    afPtClip[iOut * 4 + 1] = afPtXf[iNext * 4 + 1] * fT + pfVar8[1];
-                    afPtClip[iOut * 4 + 2] = fZClip;
+        xNbPoints = 0;
+        for ( i = 0 ; i < 4 ; i++ )
+        {
+            if ( !a4_cIsBehind[i] )
+            {
+                a5_stClipPoint[xNbPoints].xX = a4_stCamPoint[i].xX;
+                a5_stClipPoint[xNbPoints].xY = a4_stCamPoint[i].xY;
+                a5_stClipPoint[xNbPoints].xZ = a4_stCamPoint[i].xZ;
+                xNbPoints++;
+            }
+            else
+            {
+                j = (short)((i + 1) % 4);
+                if ( !a4_cIsBehind[j] )
+                {
+                    xRatio = (xNear - a4_stCamPoint[i].xZ) / a4_stCamPoint[j].xZ;
+                    a5_stClipPoint[xNbPoints].xX = a4_stCamPoint[j].xX * xRatio + a4_stCamPoint[i].xX;
+                    a5_stClipPoint[xNbPoints].xY = a4_stCamPoint[j].xY * xRatio + a4_stCamPoint[i].xY;
+                    a5_stClipPoint[xNbPoints].xZ = xNear;
+                    xNbPoints++;
                 }
-                iPrev = (iVar12 + 2) & 3;
-                if (aucFlag[iPrev] == 0) {
-                    iOut = nPts;
-                    fT = (fZClip - pfVar8[2]) / afPtXf[iPrev * 4 + 2];
-                    afPtClip[iOut * 4]     = afPtXf[iPrev * 4] * fT + pfVar8[0];
-                    afPtClip[iOut * 4 + 1] = afPtXf[iPrev * 4 + 1] * fT + pfVar8[1];
-                    afPtClip[iOut * 4 + 2] = fZClip;
-                    nPts++;
+                j = (short)((i + 3) % 4);
+                if ( !a4_cIsBehind[j] )
+                {
+                    xRatio = (xNear - a4_stCamPoint[i].xZ) / a4_stCamPoint[j].xZ;
+                    a5_stClipPoint[xNbPoints].xX = a4_stCamPoint[j].xX * xRatio + a4_stCamPoint[i].xX;
+                    a5_stClipPoint[xNbPoints].xY = a4_stCamPoint[j].xY * xRatio + a4_stCamPoint[i].xY;
+                    a5_stClipPoint[xNbPoints].xZ = xNear;
+                    xNbPoints++;
                 }
             }
-            iVar12++;
-            pfVar8 += 4;
-            iVar9--;
-        } while (iVar9 != 0);
-        /* 0x42348D */
-        GLI_xSerialProjection(p_stCam, nPts, afPtClip, afPtScr);
-        fMinX = xMaxXB;
-        fMaxX = xMinXB;
-        fMinY = xMaxYB;
-        fMaxY = xMinXB;
-        if (0 < nPts) {
-            pfVar8 = afPtScr + 1;
-            iVar9 = nPts;
-            do {
-                if (pfVar8[-1] < fMinX) {
-                    fMinX = pfVar8[-1];
-                }
-                if (fMaxX < pfVar8[-1]) {
-                    fMaxX = pfVar8[-1];
-                }
-                if (*pfVar8 < fMinY) {
-                    fMinY = *pfVar8;
-                }
-                if (fMaxY < *pfVar8) {
-                    fMaxY = *pfVar8;
-                }
-                pfVar8 += 4;
-                iVar9--;
-            } while (iVar9 != 0);
         }
-        if ((fMinX >= fMaxX) && (fMinX != fMaxX)) {
-            fStatA = fMinX;
-            fStatB = fMaxX;
-            return (unsigned short)((((fStatA < fStatB) ? 1UL : 0UL) << 8) |
-                                    (((fStatA != fStatA || fStatB != fStatB) ? 1UL : 0UL) << 10) |
-                                    (((fStatA == fStatB) ? 1UL : 0UL) << 14));
+        GLI_xSerialProjection(pstCamera, xNbPoints, a5_stClipPoint, a5_stProjPoint);
+        xMinX = xClipRight;
+        xMaxX = xClipLeft;
+        xMinY = xClipBottom;
+        xMaxY = xClipLeft;
+        for ( i = 0 ; i < xNbPoints ; i++ )
+        {
+            if ( a5_stProjPoint[i].xX < xMinX ) xMinX = a5_stProjPoint[i].xX;
+            if ( a5_stProjPoint[i].xX > xMaxX ) xMaxX = a5_stProjPoint[i].xX;
+            if ( a5_stProjPoint[i].xY < xMinY ) xMinY = a5_stProjPoint[i].xY;
+            if ( a5_stProjPoint[i].xY > xMaxY ) xMaxY = a5_stProjPoint[i].xY;
         }
-        if ((fMinY >= fMaxY) && (fMinY != fMaxY)) {
-            fStatA = fMinY;
-            fStatB = fMaxY;
-            return (unsigned short)((((fStatA < fStatB) ? 1UL : 0UL) << 8) |
-                                    (((fStatA != fStatA || fStatB != fStatB) ? 1UL : 0UL) << 10) |
-                                    (((fStatA == fStatB) ? 1UL : 0UL) << 14));
-        }
-        fMinX = fMinX - 1.0f;
-        fMaxX = fMaxX + 1.0f;
-        fMinY = fMinY - 1.0f;
-        fMaxY = fMaxY + 1.0f;
-        if (fMinX < xMinXB) {
-            fMinX = xMinXB;
-        }
-        if (xMaxXB < fMaxX) {
-            fMaxX = xMaxXB;
-        }
-        if (fMinY < xMinYB) {
-            fMinY = xMinYB;
-        }
-        xSel = fMaxY;
-        if (xMaxYB < fMaxY) {
-            xSel = xMaxYB;
-        }
-        p_stRect->dwClipLeftInPix = (long)fMinX;
-        p_stRect->dwClipRightInPix = (long)fMaxX;
-        p_stRect->dwClipTopInPix = (long)fMinY;
-        lSel = (long)xSel;
-        p_stRect->dwClipBottomInPix = lSel;
-        return (unsigned short)((((unsigned long)lSel) & 0xff00UL) | 1UL);
-    } else {
-        GLI_xSerialProjection(p_stCam, 4, afPtXf, afPtScr);
-        fMinX = xMaxXB;
-        fMaxX = xMinXB;
-        fMinY = xMaxYB;
-        fMaxY = xMinXB;
-
-        pfVar8 = afPtScr + 1;
-        iVar9 = 4;
-        do {
-            if (pfVar8[-1] < fMinX) {
-                fMinX = pfVar8[-1];
-            }
-            if (fMaxX < pfVar8[-1]) {
-                fMaxX = pfVar8[-1];
-            }
-            if (*pfVar8 < fMinY) {
-                fMinY = *pfVar8;
-            }
-            if (fMaxY < *pfVar8) {
-                fMaxY = *pfVar8;
-            }
-            pfVar8 += 4;
-            iVar9--;
-        } while (iVar9 != 0);
-        if ((fMinX >= fMaxX) && (fMinX != fMaxX)) {
-            fStatA = fMinX;
-            fStatB = fMaxX;
-            return (unsigned short)((((fStatA < fStatB) ? 1UL : 0UL) << 8) |
-                                    (((fStatA != fStatA || fStatB != fStatB) ? 1UL : 0UL) << 10) |
-                                    (((fStatA == fStatB) ? 1UL : 0UL) << 14));
-        }
-        if ((fMinY >= fMaxY) && (fMinY != fMaxY)) {
-            fStatA = fMinY;
-            fStatB = fMaxY;
-            return (unsigned short)((((fStatA < fStatB) ? 1UL : 0UL) << 8) |
-                                    (((fStatA != fStatA || fStatB != fStatB) ? 1UL : 0UL) << 10) |
-                                    (((fStatA == fStatB) ? 1UL : 0UL) << 14));
-        }
-        fMinX = fMinX - 1.0f;
-        fMaxX = fMaxX + 1.0f;
-        fMinY = fMinY - 1.0f;
-        fMaxY = fMaxY + 1.0f;
-        if (fMinX < xMinXB) {
-            fMinX = xMinXB;
-        }
-        if (xMaxXB < fMaxX) {
-            fMaxX = xMaxXB;
-        }
-        if (fMinY < xMinYB) {
-            fMinY = xMinYB;
-        }
-        xSel = fMaxY;
-        if (xMaxYB < fMaxY) {
-            xSel = xMaxYB;
-        }
-        p_stRect->dwClipLeftInPix = (long)fMinX;
-        p_stRect->dwClipRightInPix = (long)fMaxX;
-        p_stRect->dwClipTopInPix = (long)fMinY;
-        lSel = (long)xSel;
-        p_stRect->dwClipBottomInPix = lSel;
-        return (unsigned short)((((unsigned long)lSel) & 0xff00UL) | 1UL);
+        if ( xMinX > xMaxX )
+            return FALSE;
+        if ( xMinY > xMaxY )
+            return FALSE;
+        xMinX -= MTH_C_ONE;
+        xMaxX += MTH_C_ONE;
+        xMinY -= MTH_C_ONE;
+        xMaxY += MTH_C_ONE;
+        if ( xMinX < xClipLeft )   xMinX = xClipLeft;
+        if ( xMaxX > xClipRight )  xMaxX = xClipRight;
+        if ( xMinY < xClipTop )    xMinY = xClipTop;
+        if ( xMaxY > xClipBottom ) xMaxY = xClipBottom;
+        p_stVpt->dwClipLeftInPix   = (long)xMinX;
+        p_stVpt->dwClipRightInPix  = (long)xMaxX;
+        p_stVpt->dwClipTopInPix    = (long)xMinY;
+        p_stVpt->dwClipBottomInPix = (long)xMaxY;
+        return TRUE;
     }
 }

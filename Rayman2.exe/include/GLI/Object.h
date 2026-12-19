@@ -19,13 +19,13 @@ extern CPA_EXPORT  void
 GLI_vCreateObjectsReference();
 
 struct GLI_tdstCamera_;
-unsigned short __cdecl GLI_vAdjustCameraToMirror(
-                            struct GEO_tdstGeometricObject_ *hHandleOfGometricMirror,
-                            POS_tdstCompletePosition *hGlobalMatrixOfMirror,
-                            POS_tdstCompletePosition *hGlobalMatrixOfCamera,
-                            struct GLI_tdstCamera_ *pstCamera,
-                            GLD_tdstViewportAttributes *p_stVpt,
-                            unsigned long lDrawModeMask);
+extern CPA_EXPORT ACP_tdxBool GLI_vAdjustCameraToMirror(
+							ACP_tdxHandleOfObject hHandleOfGometricMirror,
+						   GEO_tdxHandleToMatrix	hGlobalMatrixOfMirror,
+						   GEO_tdxHandleToMatrix	hGlobalMatrixOfCamera,
+						   struct GLI_tdstCamera_ *pstCamera,
+						   GLD_tdstViewportAttributes *p_stVpt,
+						   long lDrawModeMask);
 
 /* 0x00429F70 */
 unsigned char __cdecl fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt);

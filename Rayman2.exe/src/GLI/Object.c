@@ -2,6 +2,7 @@
 #include "GLI/Vpt3D.h"
 #include "GLI/Object.h"
 #include "GLI/GLI_globals.h"
+#include "GLI/matstack.h"
 #include "GLI/watrplan.h"
 #include "GLI/Material.h"
 #include "GLI/mater_st.h"

@@ -4,6 +4,7 @@
 #include "GEO/GEO_types.h"
 #include "GLI/GLI_types.h"
 #include "GLI/GLI_globals.h"
+#include "GLI/matstack.h"
 
 #include "INT/IntersGO.h"
 #include "PIC/Picking.h"

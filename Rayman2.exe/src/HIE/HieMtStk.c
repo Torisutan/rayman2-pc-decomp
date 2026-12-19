@@ -7,6 +7,7 @@
 #include "GEO/GeoMem.h"
 #include "HIE/HIE_globals.h"
 #include "GLI/GLI_globals.h"
+#include "GLI/matstack.h"
 #include "GLD/GLD_Pub.h"
 #include "SPO/HieMtStk.h"
 #include "GLI/Vpt3D.h"

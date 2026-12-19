@@ -64,6 +64,7 @@ long GLI_lGetVisualSetNumbertOfLOD(GEO_tdxHandleToVisualSet hVisualSet)
     return (long)hVisualSet->xNbLodDefinitions;
 }
 #include "GLI/Vpt3D.h"
+#include "GLI/matstack.h"
 #include "HIE/HIE_types.h"
 #include "GLI/Object.h"
 #include "POS/POS_types.h"

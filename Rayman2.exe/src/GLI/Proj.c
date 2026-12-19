@@ -1,3 +1,4 @@
+#include "GLI/Proj.h"
 #include "GLI/Camera.h"
 #include "MTH/MTH_fopt.h"
 #include "GLI/GLI_BigGlobals.h"
@@ -99,25 +100,25 @@ void __cdecl GLI_xSerialDotProductAligned(long lNbOfValues, GLI_tdstAligned3DVec
     }
 }
 
-void GLI_xSerialLinearOp(long lCount, float *p_xSrc, float *p_xDst, void *p_stObj)
+void GLI_xSerialLinearOp ( long lNbOfVertex , MTH3D_tdstVector *p_stSource , GLI_tdstAligned3DVector *p_stDest , POS_tdstCompletePosition *p_stMatrix )
 {
     MTH3D_tdstMatrix stMat;
     MTH3D_tdstVector stT;
-    float *p_xDstEnd;
+    GLI_tdstAligned3DVector *p_stLast;
 
     /* 0x42CA5D */
-    POS_fn_vGetTransformMatrix((POS_tdstCompletePosition *)p_stObj, &stMat.stCol_0, &stMat.stCol_1, &stMat.stCol_2);
+    POS_fn_vGetTransformMatrix(p_stMatrix, &stMat.stCol_0, &stMat.stCol_1, &stMat.stCol_2);
     MTH3D_M_vTranspMatrix(&stMat, &stMat);
-    POS_fn_vGetTranslationVector((POS_tdstCompletePosition *)p_stObj, &stT);
+    POS_fn_vGetTranslationVector(p_stMatrix, &stT);
 
-    p_xDstEnd = p_xDst + lCount * 4;
-    for (; p_xDst < p_xDstEnd; p_xDst += 4)
+    p_stLast = p_stDest + lNbOfVertex;
+    for ( ; p_stDest < p_stLast ; p_stDest++ )
     {
 
-        p_xDst[0] = p_xSrc[1] * stMat.stCol_0.xY + p_xSrc[0] * stMat.stCol_0.xX + p_xSrc[2] * stMat.stCol_0.xZ + stT.xX;
-        p_xDst[1] = p_xSrc[1] * stMat.stCol_1.xY + p_xSrc[0] * stMat.stCol_1.xX + p_xSrc[2] * stMat.stCol_1.xZ + stT.xY;
-        p_xDst[2] = p_xSrc[1] * stMat.stCol_2.xY + p_xSrc[0] * stMat.stCol_2.xX + p_xSrc[2] * stMat.stCol_2.xZ + stT.xZ;
-        p_xSrc += 3;
+        p_stDest->xX = p_stSource->xY * stMat.stCol_0.xY + p_stSource->xX * stMat.stCol_0.xX + p_stSource->xZ * stMat.stCol_0.xZ + stT.xX;
+        p_stDest->xY = p_stSource->xY * stMat.stCol_1.xY + p_stSource->xX * stMat.stCol_1.xX + p_stSource->xZ * stMat.stCol_1.xZ + stT.xY;
+        p_stDest->xZ = p_stSource->xY * stMat.stCol_2.xY + p_stSource->xX * stMat.stCol_2.xX + p_stSource->xZ * stMat.stCol_2.xZ + stT.xZ;
+        p_stSource++;
     }
 }
 

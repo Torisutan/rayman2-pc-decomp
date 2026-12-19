@@ -1670,7 +1670,7 @@
 "name": "fn_vTreatDynamicHierarchyOfPlatForms",
 "src": "src/GAM/GameEng.c",
 "len": 379,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040AB90",
@@ -6555,7 +6555,7 @@
 "addr": "0x00423050",
 "name": "GLI_vAdjustCameraToMirror",
 "src": "src/GLI/Camera.c",
-"len": 1482,
+"len": 1465,
 "verdict": "MISMATCH"
 },
 {
@@ -7858,7 +7858,7 @@
 "name": "GLI_vVerifyTextureIsRealyAlpha",
 "src": "src/GLI/cluster3_texture_table.c",
 "len": 42,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042C280",
@@ -8775,7 +8775,7 @@
 "name": "ISI_hComputeBlendRLI",
 "src": "src/ISI/ISI_Func.c",
 "len": 647,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00431880",
@@ -10986,7 +10986,7 @@
 "addr": "0x0044B740",
 "name": "SCT_fn_vSendSectorWhereIAmToViewportWithMirror",
 "src": "src/SCT/Sectmir.c",
-"len": 1227,
+"len": 1220,
 "verdict": "MISMATCH"
 },
 {
@@ -15991,7 +15991,7 @@
 "addr": "0x0045F030",
 "name": "VIG_fn_vSetPointToMemoryBuffer",
 "src": "src/VIG/Vignette.c",
-"len": 943,
+"len": 952,
 "verdict": "MISMATCH"
 },
 {
@@ -16020,14 +16020,14 @@
 "name": "VIG_fn_vLoadBMPVignette",
 "src": "src/VIG/Vignette.c",
 "len": 781,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0045FB90",
 "name": "GLI_PC_fn_szStristr",
 "src": "src/VIG/Vignette.c",
 "len": 92,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0045FBF0",

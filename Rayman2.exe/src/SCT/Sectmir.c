@@ -147,7 +147,6 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector *p_stAbsolu
     unsigned long  ulMinVpt0E;
     unsigned long  ulMaxVpt11;
     unsigned long  ulMaxVpt0F;
-    unsigned short usClip;
     float          fZFar;
     short          shCount;
     short          shIdx;
@@ -205,9 +204,8 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector *p_stAbsolu
                 GLI_xSetCameraMatrix(&stCamCopy, &stMatrix);
                 GLI_xSetViewportCamera(hDevice, hViewport, &stCamCopy);
 
-                usClip = GLI_vAdjustCameraToMirror(apvGeomMirror[shIdx], a_hMirrorMatrix[shIdx],
-                                                          &stMatrix, &stCamCopy, p_stVpt, lDrawMask);
-                if ((char)usClip == 0) {
+                if (!GLI_vAdjustCameraToMirror(apvGeomMirror[shIdx], a_hMirrorMatrix[shIdx],
+                                               &stMatrix, &stCamCopy, p_stVpt, lDrawMask)) {
                     acVisible[shIdx] = 0;
                 }
 

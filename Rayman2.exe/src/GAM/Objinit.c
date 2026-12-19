@@ -6,7 +6,7 @@
 #include "SND/SND.h"
 #include "ERM/CpaError.h"
 #include "MMG/MMG_alloc.h"
-#include "GLI/GLI_globals.h"
+#include "GLI/matstack.h"
 #include "SAI/SAI.h"
 #include <string.h>
 #include "ERM/CpaError.h"

@@ -30,9 +30,6 @@ extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
 /* 0x00501660 */
 extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
 
-/* 0x00506b00 */
-extern struct POS_stCompletePosition *g_p_stCurrentMatrix;
-
 /* 0x005036ac */
 extern struct GLI_tdstInternalGlobalValuesFor3dEngine_ *GLI_BIG_GLOBALS;
 

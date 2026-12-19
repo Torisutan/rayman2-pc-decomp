@@ -1,5 +1,6 @@
 #include "GLI/GLI_globals.h"
 #include "GLI/watrplan.h"
+#include "GLI/matstack.h"
 
 void                 *GLI_gs_p_ConvertBufferMipMapping;
 unsigned long         GLI_g_ulNumberOfLoadedTexture;
@@ -12,7 +13,7 @@ struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
 unsigned long           GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
 
 /* 0x00506b00 */
-struct POS_stCompletePosition              *g_p_stCurrentMatrix;
+POS_tdstCompletePosition *g_p_stCurrentMatrix;
 
 /* 0x005036ac */
 struct GLI_tdstInternalGlobalValuesFor3dEngine_ *GLI_BIG_GLOBALS;

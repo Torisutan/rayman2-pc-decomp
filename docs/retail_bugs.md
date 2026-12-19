@@ -5,7 +5,7 @@ the original binary that this decompilation keeps so the build stays byte-identi
 belong after the match (a source port fixes them in its own tree). Source of each row: a
 comment `RETAIL BUG: ...` at the given file:line.
 
-30 entries.
+31 entries.
 
 module | function | retail address | file:line | note
 ---|---|---|---|---
@@ -25,7 +25,8 @@ Rayman2.exe | GAM_fn_vReadUbiIniFileForGame | 0x00405A30 | Rayman2/src/GAM/Basic
 Rayman2.exe | GAM_PC_fn_szFormatSaveSlotDate | 0x00410DB0 | Rayman2/src/GAM/GamSave.c:495 | RETAIL BUG: the date is formatted into the stack buffer szDir and szDir is returned (0x410DB0): a dangling pointer. Harmless in practice, the sole caller (fn_p_stNamesFunc GetSlotDate) strncpy's it at once; kept until match.
 Rayman2.exe | GAM_PC_fn_vCreateEngineThread | 0x00401510 | Rayman2/src/GAM/GameITF.c:1225 | Retail bug kept: a thread handle is passed to the process-priority API (the call fails, priority unchanged).
 Rayman2.exe | fn_v_InitInterpol | 0x00406820 | Rayman2/src/GAM/PlayAnim/a3x_mem.c:122 | The 72-char message overflows it on the zero-count path (broken Game.dsc only): a retail bug, kept.
-Rayman2.exe | GLI_vDrawWorldPlanarSprite | 0x00429B20 | Rayman2/src/GLI/u_Draw.c:854 | Retail bug kept: only 5 BYTES of the turned-point table are saved and restored (dword + byte at +0x2C/+0x30), where GLI_vDrawWorldOrthoPlanarSprite saves the 5 vectors.
+Rayman2.exe | GLI_vAdjustCameraToMirror | 0x00423050 | Rayman2/src/GLI/Camera.c:537 | Retail bug kept (PC and iOS): the y maximum starts from the clip LEFT edge. ==========================================================================
+Rayman2.exe | GLI_vDrawWorldPlanarSprite | 0x00429B20 | Rayman2/src/GLI/u_Draw.c:844 | Retail bug kept: only 5 BYTES of the turned-point table are saved and restored (dword + byte at +0x2C/+0x30), where GLI_vDrawWorldOrthoPlanarSprite saves the 5 vectors.
 Rayman2.exe | INO_fn_hCreateDevice | 0x00494D90 | Rayman2/src/INO/INO.c:382 | retail bug kept: leaks pDevice
 Rayman2.exe | INO_PC_ulGetHistoricRecordFirstDword | 0x004960E0 | Rayman2/src/IPT/IPT_Hist.c:189 | RETAIL BUG: j runs IPT_E_PadFirstButton..IPT_E_JoyLastButton-1 (63 values, CPA IPT_Hist.c:112 the same) but IPT_g_ulPadAndJoyButtonFlag has 32 entries, so j >= 42 reads [j - IPT_E_PadFirstButton] = 32..62 past it, into IPT_p_fn_bIsKeyWordValid (retail 0x00430B48: cmp ebp,0x4A0E82; flag [edi+0x4A0E70], edi = 4*j); triggers whenever no pad button matched; near-harmless there (slot 0 is NULL and n...
 Rayman2.exe | IPT_fn_bIsKeyWordValid_JoystickTrueNormValue | 0x0042F590 | Rayman2/src/IPT/IPT_Kwan.c:675 | no default, as CPA JoystickAxeValue: an unknown action reads the uninitialised axis (retail fld of the dead slot, a retail bug kept)
