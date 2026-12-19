@@ -369,14 +369,6 @@ static long SND_g_lCanFreeADPCMLoaded;          /* 0x004B8904 */
 #if defined(_DLL_COMPILATION_MODE)
 #endif
 
-/* 0x00457DE0 */
-typedef struct SND_pc_tdstSndErrorOccurElement
-{
-    SndBool bOccured;
-    SndBool bDontDisplay;
-    SndBool bDONTAskToBeDisplayed;
-} SND_pc_tdstSndErrorOccurElement;
-
 #if defined(_DLL_COMPILATION_MODE)
 
 static long SND_g_lRecordProcsLoaded;           /* 0x004B8908 */

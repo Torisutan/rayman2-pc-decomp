@@ -10,14 +10,14 @@
 #include "SND/snderr.h"
 #include "ERM/CpaError.h"
 
-typedef struct SND_pc_tdstSndErrorOccurElement
+typedef struct tdstSndErrorOccurElement_
 {
-    SndBool bOccured;
-    SndBool bDontDisplay;
-    SndBool bDONTAskToBeDisplayed;
-} SND_pc_tdstSndErrorOccurElement;
+	SndBool bOccured;
+	SndBool bDontDisplay;
+	SndBool bDONTAskToBeDisplayed;
+} tdstSndErrorOccurElement;
 
-SND_pc_tdstSndErrorOccurElement SND_g_astErrorOccurArray[69];
+tdstSndErrorOccurElement SND_g_astErrorOccurArray[E_uwSndErrNumber];
 
 static SND_pc_tdhWindow SND_pc_hMainWindow = NULL;
 
