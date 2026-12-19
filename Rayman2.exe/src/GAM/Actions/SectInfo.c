@@ -372,7 +372,7 @@ void GAM_fn_vSectInfoTestChangeSectorForCharacter(HIE_tdstSuperObject *_hCharact
 
 		fn_vInsertObjectInSectorList(
 			p_stSectInfo->hCurrentSector,_hCharacter);
-		if( _hCharacter==GAM_PC_g_hMainCharacterSO )
+		if( _hCharacter==g_stEngineStructure.g_hMainActor )
 			fn_vInitObjectsWhenPlayerChangeSector(_hCharacter,p_stSectInfo->hCurrentSector,hPreviousSector);
 	}
 	MTH3D_M_vCopyVector(&p_stSectInfo->stPreviousPosition,&stCurrentPosition);

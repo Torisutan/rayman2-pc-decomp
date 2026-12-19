@@ -46,9 +46,6 @@
 
 #include "GLI/misc_trivial.h"
 
-#define GAM_g_stMainCharacterPosition (g_stEngineStructure.stMainCharacterPosition)
-#define GAM_g_stMainCameraPosition    (g_stEngineStructure.stMainCameraPosition)
-
 #include "MTH/MTH_fopt.h"
 #include "GLI/ui_state.h"
 #include "SND/sound3D.h"
@@ -57,8 +54,6 @@
 #include "GLI/GLI_Defn.h"
 
 #include "GAM/STRUCTUR/Engmode.h"
-
-#define GAM_g_h_StdCamCaracter (g_stEngineStructure.h_StdCamCaracter)
 
 #include "IPT/IPT_Main.h"
 #include "GAM/Micros.h"
@@ -70,8 +65,6 @@
 #include "GEO/GeoMem.h"
 
 #include "IPT/IPT_globals.h"
-#define GAM_PC_a_hINODevice   (IPT_g_hInputStructure.a_hINODevice)
-#define GAM_PC_C_lNbINODevice IPT_E_NumberOfDeviceEvent
 
 #include "INO/INO.h"
 

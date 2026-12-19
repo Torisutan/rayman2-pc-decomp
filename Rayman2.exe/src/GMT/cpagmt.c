@@ -7,8 +7,6 @@
 
 #include "GMT/GmtStruc.h"
 
-#define ERM_fn_ucInitErrMsg_call     Erm_fn_ucInitErrMsg
-
 /* 0x004A0CBC */
 unsigned char g_ucGmtModuleId = 0xFF;
 
@@ -18,7 +16,7 @@ unsigned char g_ucGmtModuleId = 0xFF;
 void __cdecl GMT_fn_vInitGameMaterialErrorAndMemory(void)
 {
     if (g_ucGmtModuleId == C_ucModuleNotInitialized)
-        g_ucGmtModuleId = ERM_fn_ucInitErrMsg_call();
+        g_ucGmtModuleId = Erm_fn_ucInitErrMsg();
 }
 
 /* 0x0042DAF0 */

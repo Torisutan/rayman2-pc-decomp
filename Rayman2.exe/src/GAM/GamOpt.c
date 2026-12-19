@@ -20,8 +20,6 @@
 
 #include "FIL/File.h"
 
-#define GAM_RT_pvAllocZeroed(n) TMP_fnp_vMalloc(n)
-
 #define GAM_SS_pszEmptyPrefix  ("")
 
 tdstGameOptions g_stGameOptions;   /* 0x00500020 */
@@ -322,7 +320,7 @@ int __cdecl GAM_PC_fn_lEnsureDefaultSaveSlot(void)
 
     p_stOldHead = GAM_PC_g_p_stSaveSlotHead;
     if (GAM_PC_g_lNbSaveSlots < 1) {
-        GAM_PC_g_p_stSaveSlotHead = (GAM_tdstSaveSlot *)GAM_RT_pvAllocZeroed(sizeof(GAM_tdstSaveSlot));
+        GAM_PC_g_p_stSaveSlotHead = (GAM_tdstSaveSlot *)TMP_fnp_vMalloc(sizeof(GAM_tdstSaveSlot));
         GAM_PC_g_p_stSaveSlotHead->pNext   = p_stOldHead;
         GAM_PC_g_lNbSaveSlots              = GAM_PC_g_lNbSaveSlots + 1;
         GAM_PC_g_p_stSaveSlotHead->lSlotId = GAM_PC_g_lNbSaveSlots;
@@ -406,7 +404,7 @@ unsigned char __cdecl GAM_PC_fn_ucGrowSaveSlotList(long lCount)
         do {
             GAM_tdstSaveSlot *p_stOldHead = GAM_PC_g_p_stSaveSlotHead;
 
-            GAM_PC_g_p_stSaveSlotHead = (GAM_tdstSaveSlot *)GAM_RT_pvAllocZeroed(sizeof(GAM_tdstSaveSlot));
+            GAM_PC_g_p_stSaveSlotHead = (GAM_tdstSaveSlot *)TMP_fnp_vMalloc(sizeof(GAM_tdstSaveSlot));
             GAM_PC_g_p_stSaveSlotHead->pNext = p_stOldHead;
             GAM_PC_g_lNbSaveSlots = GAM_PC_g_lNbSaveSlots + 1;
             GAM_PC_g_p_stSaveSlotHead->lSlotId = GAM_PC_g_lNbSaveSlots;
@@ -458,5 +456,5 @@ void __cdecl fn_vChangeFxVolumeValue(unsigned long ulValue)
 /* 0x00408580 */
 unsigned long __cdecl fn_ulGetTrameNumber(void)
 {
-    return GAM_g_ulEngineTrameNumber;
+    return g_stEngineStructure.stEngineTimer.ulTrameNumber;
 }

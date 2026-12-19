@@ -213,7 +213,6 @@ void __stdcall SND_pc_fn_vSetSupervisaterActiveDefault(void)                    
 
 /* 0x004584F0 */
 typedef void (__stdcall *t_SND_fn_vFreeSndEx)(unsigned char, void *);
-#define SND_RT_fn_vFreeSndEx SND_fn_vFreeSndEx
 
 /* 0x004B749C */
 typedef SndReal (*td_pc_pfn_rRetSoundCoordKey)(long key,long obj);
@@ -297,8 +296,6 @@ static t_SND_fn_vSetDopplerFactorSxd g_pfn_SND_SetDopplerFactorSxd;
 #endif
 typedef void (__cdecl *t_SND_fn_vSetDopplerFactorSnd)(long);
 
-#define SND_RT_fn_vSetDopplerFactorSnd SND_fn_vSetDopplerFactorSnd
-
 /* 0x00455B50 */
 typedef void (__stdcall *t_SND_fn_vKillEventToObject)(long indice, void *asso);
 
@@ -322,7 +319,6 @@ t_SND_fn_vAddHistoric g_pfn_SND_AddHistoric;
 #endif
 
 #define EVT_FANTOME_PTR NULL
-#define SND_RT_fn_rGetRandomSnd SND_fn_rGetRandomSnd
 
 #define SND_C_NO_DETUNING  0
 
@@ -351,7 +347,6 @@ t_SND_fn_vSetPosMicro g_pfn_SND_SetPosMicro;
 typedef void (__cdecl   *t_SND_fn_get_param_objet2)(long indice, long type,
                                                     void *evt, void *par,
                                                     long rDeTune, void *prefill);
-#define SND_RT_fn_get_param_objet2 get_param_objet2
 
 typedef void (__stdcall *t_SND_SynchroFn)(void);
 #if defined(_DLL_COMPILATION_MODE)
@@ -362,8 +357,6 @@ static t_SND_SynchroFn g_pfn_SND_SynchroMidi;
 /* 0x00455A60 */
 static t_SND_SynchroFn g_pfn_SND_SynchroCD;
 #endif
-
-#define SND_RT_fn_vSynchroSnd SND_fn_vSynchroSnd
 
 typedef void (__stdcall *t_SND_cbMicroPost)(long indice, void *param);  /* 0x455B80 */
 

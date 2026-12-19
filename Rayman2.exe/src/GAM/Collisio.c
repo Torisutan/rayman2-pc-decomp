@@ -209,7 +209,7 @@ void fn_vNewTestStaticCollideFor2Characters(HIE_tdstSuperObject *hCharacter,
     }
 
     /* 0x00500578 */
-    hMainChar = GAM_PC_g_hMainCharacterSO;
+    hMainChar = g_stEngineStructure.g_hMainActor;
 
     if ( hDynamicCollSet )
     {

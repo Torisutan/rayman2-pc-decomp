@@ -5,7 +5,6 @@
 #define C_NOTHING_CHOOSEN -1
 
 #include "SND/sndrnd.h"
-#define SND_RT_fn_rGetRandomSnd SND_fn_rGetRandomSnd
 
 tduRefRes SND_fn_tdGetEffectiveResourceRandom(tduRefRes res_random)
 {
@@ -37,7 +36,7 @@ tduRefRes SND_fn_tdGetEffectiveResourceRandom(tduRefRes res_random)
 			 (!pRandomList->bNothingCanBeChosenTwice))
 		lPreviousElementChoosen = C_NOTHING_CHOOSEN;
 
-	rOffset = SND_RT_fn_rGetRandomSnd(C_SNDREAL_1);
+	rOffset = SND_fn_rGetRandomSnd(C_SNDREAL_1);
 
 	bFound = FALSE;
 	if ((rOffset >= pRandomList->rProbNothing) || (lPreviousElementChoosen == C_NOTHING_CHOOSEN))

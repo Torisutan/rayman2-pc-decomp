@@ -34,7 +34,6 @@ void fn_vReinitEngineClock(void)
 
 #include "AI/AI_globals.h"
 #include "AI/AI_Proto.h"
-#define GAM_M_h_StdCamCaracter (g_stEngineStructure.h_StdCamCaracter)
 #include "GAM/Objinit.h"
 #include "MEC/MecBase.h"
 #include "GAM/Actions/cineinfo.h"
@@ -164,7 +163,7 @@ void fn_vSetLevelName(char *_szName)
 
         *p_cDelimiter++ = 0;
         /* 0x00404D00 */
-        if (GAM_g_lSubMapNumber == 0)
+        if (g_stEngineStructure.lSubMapNumber == 0)
             lSubMap = 0;
         else
             lSubMap = fn_lAToI(p_cDelimiter);
@@ -186,7 +185,7 @@ char *fn_p_szGetLevelName(void)
 
 long fn_lGetSubMapNumber(void)
 {
-    return GAM_g_lSubMapNumber;
+    return g_stEngineStructure.lSubMapNumber;
 }
 
 void fn_vSetNextLevelName(char *_szName)
@@ -502,7 +501,7 @@ void __cdecl GAM_fn_vAskToChangeLevel(char *szNewLevelName, ACP_tdxBool _bAskFor
             if (lSubMap != GAM_M_GetSubMap(fn_lGetSubMapNumber()))
             {
                 /* 0x405598 */
-                p_stSO = GAM_PC_g_hMainCharacterSO;
+                p_stSO = g_stEngineStructure.g_hMainActor;
                 p_szSepEntry = strchr(p_szSep + 1, '$');
                 lEntry = 0;
                 if (p_szSepEntry != NULL)
@@ -531,19 +530,19 @@ void __cdecl GAM_fn_vAskToChangeLevel(char *szNewLevelName, ACP_tdxBool _bAskFor
                     HIE_fn_vComputeNewRelativeMatrix(p_stSO);
                     MEC_fn_vImposeActorMatrix(p_stSO);
 
-                    CAM_fn_vUpdateTargetPosition(M_GetMSHandle(GAM_M_h_StdCamCaracter, Cineinfo));
-                    fn_vInitAveragePositionDatasIfNecessary(M_GetMSHandle(GAM_M_h_StdCamCaracter, Cineinfo));
+                    CAM_fn_vUpdateTargetPosition(M_GetMSHandle(g_stEngineStructure.h_StdCamCaracter, Cineinfo));
+                    fn_vInitAveragePositionDatasIfNecessary(M_GetMSHandle(g_stEngineStructure.h_StdCamCaracter, Cineinfo));
 
                     aVector[0] = 0.0f;
                     aVector[1] = 2.0f;
                     aVector[2] = 2.0f;
                     POS_fn_vMulMatrixVertex((MTH3D_tdstVector *)aVector, p_stMatrix, (MTH3D_tdstVector *)aVector);
-                    CAM_fn_vForceCameraPos(GAM_M_h_StdCamCaracter, (MTH3D_tdstVector *)aVector);
+                    CAM_fn_vForceCameraPos(g_stEngineStructure.h_StdCamCaracter, (MTH3D_tdstVector *)aVector);
                     aVector[3] = 0.0f;
                     aVector[4] = 0.0f;
                     aVector[5] = 1.0f;
-                    CAM_fn_vForceCameraTgt(GAM_M_h_StdCamCaracter, &p_stMatrix->stTranslationVectorPriv, (MTH3D_tdstVector *)&aVector[3]);
-                    CAM_fn_vForceBestPosition(GAM_M_h_StdCamCaracter);
+                    CAM_fn_vForceCameraTgt(g_stEngineStructure.h_StdCamCaracter, &p_stMatrix->stTranslationVectorPriv, (MTH3D_tdstVector *)&aVector[3]);
+                    CAM_fn_vForceBestPosition(g_stEngineStructure.h_StdCamCaracter);
 
                     h_NewSector = M_GetMSHandle(p_stSO, SectInfo)->hCurrentSector;
                     if (h_NewSector != h_OldSector)
@@ -754,14 +753,14 @@ long g_lCurrentFrameSave = 0;   /* 0x4A6AE8 */
 void fn_vSetEngineInPaused(void)
 {
     /* 0x00405CC0 */
-    GAM_g_bEngineIsInPaused = 1;
+    g_stEngineStructure.bEngineIsInPaused = 1;
     g_lCurrentFrameSave = HIE_gs_lCurrentFrame;
     fn_vSaveEngineClock();
 }
 
 void fn_vResetEngineFromPaused(void)
 {
-    GAM_g_bEngineIsInPaused = 0;
+    g_stEngineStructure.bEngineIsInPaused = 0;
     HIE_gs_lCurrentFrame = g_lCurrentFrameSave;
 
     fn_vLoadEngineClock();
@@ -769,6 +768,6 @@ void fn_vResetEngineFromPaused(void)
 
 unsigned char fn_bIsEngineInPause(void)
 {
-    return GAM_g_bEngineIsInPaused;
+    return g_stEngineStructure.bEngineIsInPaused;
 }
 #include "GLI/GLI_globals.h"

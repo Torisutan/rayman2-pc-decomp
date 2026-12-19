@@ -475,8 +475,6 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stComputeTargetWithTgtPerso(
     p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }
-#define AI_CAM_c_RefAxisIsAlreadyComputed cRefAxisIsAlreadyComputed
-#define AI_CAM_c_NoDynChangeTheta         cNoDynChangeTheta
 
 /* 0x00488DC0 */
 tdstNodeInterpret *__cdecl CAM_fn_p_stComputeCurrentTarget(

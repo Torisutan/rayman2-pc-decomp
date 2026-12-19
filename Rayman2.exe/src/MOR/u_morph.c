@@ -305,7 +305,7 @@ void __cdecl GEO_fn_vMorphAddInMainLoop(void)
         if (mp->bInUse == FALSE)
             continue;
 
-        iIncrement   = (long)GAM_g_ulUsefulDeltaTime * mp->iStep;
+        iIncrement   = (long)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime * mp->iStep;
         mp->iCurrent += iIncrement;
 
         switch (mp->ucMorphType)

@@ -677,7 +677,7 @@ unsigned char __cdecl MGT_fn_bMorphMagnetModif(MGT_tdstMagnetModification *p_stM
         return 0;
 
     p_stObj    = MGT_g_aDEF_hModifiedObjects[p_stMod->xIndexOfModifiedObject];
-    ulDelta    = GAM_g_ulUsefulDeltaTime;
+    ulDelta    = g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
     p_cObjBits = p_stObj->d_cFieldBitsAlreadyInfluencedPoints;
     p_stGeo    = p_stObj->p_stMorphedObject;
 

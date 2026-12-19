@@ -213,19 +213,17 @@ void __cdecl IPT_PC_fn_vInitInputDevices(short sHistoricSize, HINSTANCE hInstanc
         IPT_PC_fn_vCreateMouseDevice(lParam);
     }
 }
-#define GAM_PC_a_hINODevice   (IPT_g_hInputStructure.a_hINODevice)
-#define GAM_PC_C_lNbINODevice IPT_E_NumberOfDeviceEvent
 
 /* 0x0042E010 */
 void IPT_fn_vDesinitInput(void)
 {
     struct stDevice **ppDevice;
 
-    ppDevice = GAM_PC_a_hINODevice;
+    ppDevice = IPT_g_hInputStructure.a_hINODevice;
     do {
         INO_PC_wCheckInitReturnZero((void *)ppDevice);
         ppDevice = ppDevice + 1;
-    } while ((intptr_t)ppDevice < (intptr_t)&GAM_PC_a_hINODevice[GAM_PC_C_lNbINODevice]);
+    } while ((intptr_t)ppDevice < (intptr_t)&IPT_g_hInputStructure.a_hINODevice[IPT_E_NumberOfDeviceEvent]);
     INO_fn_vRelease();
 }
 
@@ -233,11 +231,11 @@ void IPT_fn_vDesinitInputWhenLoadSnapshot()
 {
     struct stDevice **ppDevice;
 
-    ppDevice = GAM_PC_a_hINODevice;
+    ppDevice = IPT_g_hInputStructure.a_hINODevice;
     do {
         INO_PC_wCheckInitReturnZero((void *)ppDevice);
         ppDevice = ppDevice + 1;
-    } while ((intptr_t)ppDevice < (intptr_t)&GAM_PC_a_hINODevice[GAM_PC_C_lNbINODevice]);
+    } while ((intptr_t)ppDevice < (intptr_t)&IPT_g_hInputStructure.a_hINODevice[IPT_E_NumberOfDeviceEvent]);
     INO_fn_vRelease();
 }
 

@@ -216,7 +216,7 @@ void __cdecl AGO_vInit(void)
 MTH_tdxReal AGO_fGetTimeInSeconds(void)
 {
 
-    return MTH_M_xMul(MTH_M_xLongToReal(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount), MTH_M_xConstFloatToReal(0.001f));
+	return (MTH_M_xDiv(MTH_M_xLongToReal(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount), MTH_M_xLongToReal(1000)));
 }
 
 /* 0x00460020 */
@@ -464,7 +464,7 @@ void AGO_vDisplayIcones(GLD_tdstViewportAttributes *p_stVpt)
 
     for (i = 0; i < MAX_ICONES; i++)
     {
-        if ((!GAM_g_bEngineFrozen) || ((i > 14) && (i < 25)))
+        if ((!g_stEngineStructure.bEngineFrozen) || ((i > 14) && (i < 25)))
             if (g_TheIcones[i].Transparency > 0)
             {
                 GLI_vSetGlobalAlpha((float)g_TheIcones[i].Transparency);
@@ -2603,7 +2603,7 @@ void AGO_vDisplayLogo(GLD_tdstViewportAttributes *p_stVpt)
     int i, j;
     MTH_tdxReal x, y, dx, dy, xNext, yNext;
 
-    if (GAM_g_bEngineFrozen)
+    if (g_stEngineStructure.bEngineFrozen)
         return;
 
     dx = (MTH_tdxReal)floor((g_LogoPosition[2] - g_LogoPosition[0])
@@ -2758,7 +2758,7 @@ void __cdecl JFFTXT_vAffiche(GLD_tdstViewportAttributes *p_stVpt)
 
         if ((p->ucTransparency != 0) && (p->pString != NULL))
         {
-            if ((i < 15) || (!GAM_g_bEngineFrozen))
+            if ((i < 15) || (!g_stEngineStructure.bEngineFrozen))
             {
                 if (p->bOther & JFFTXT_FADEIN)
                 {

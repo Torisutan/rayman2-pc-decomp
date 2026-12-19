@@ -589,10 +589,10 @@ MTH_tdxReal MEC_fn_xConvertScale ( MTH_tdxReal xValue, ACP_tdxBool _bFrameComp )
 	if (!_bFrameComp)
 		return xTmpValue;
 
-	if (MTH_M_xAbs(MTH_M_xSub(GAM_g_xFrameLength, MEC_C_xFrameNominal)) <= MEC_C_xFrameEpsilon)
+	if (MTH_M_xAbs(MTH_M_xSub(g_stEngineStructure.stEngineTimer.xFrameLength, MEC_C_xFrameNominal)) <= MEC_C_xFrameEpsilon)
 		return xTmpValue;
 
-	return pow((double)xTmpValue, (double)GAM_g_xFrameLength * MEC_C_dDecayExp);
+	return pow((double)xTmpValue, (double)g_stEngineStructure.stEngineTimer.xFrameLength * MEC_C_dDecayExp);
 }
 void __cdecl MEC_fn_vDeleteOnGroundBackFace ( long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stVector, DNM_tdstMecObstacle *p_stGroundObstacle )
 {

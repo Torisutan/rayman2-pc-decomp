@@ -27,8 +27,6 @@ char *GAM_PC_g_a_szSlotDirName[4] = { "HiddenSlot", "Slot1", "Slot2", "Slot3" };
 char GAM_g_szSlotNameWork[4] = "\\";
 unsigned char GAM_g_ucSaveGameBeforeChangeLevel = 1;
 
-#define GAM_RT_pvAllocZeroed(n) TMP_fnp_vMalloc(n)
-
 #define GAM_SS_pszEmptyPrefix  ("")
 
 #include "GAM/Macros.h"

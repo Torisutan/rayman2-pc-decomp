@@ -20,8 +20,6 @@
 
 #include "AI/EnumCond.h"
 
-#define AI_g_ulCurrentTimerCount GAM_g_ulAccumulatedTime  /* 0x5003EC */
-
 #define AI_M_GetEngineObject(p_stSO) \
     (((p_stSO)->ulTypeOfLinkedObject != HIE_C_ulActor) \
         ? (struct tdstEngineObject_ *)0 \
@@ -32,8 +30,6 @@
 #include "MEC/DNMSurSt.h"
 
 #include "AI/GSParam.h"
-
-#define AI_M_GetSetParam_p_stSupObjValue(p_stParam) M_GetSetParam_p_stSupObjValue(p_stParam)
 
 #include "GAM/ZdxStuff.h"
 
@@ -65,8 +61,6 @@ typedef unsigned short AI_GMT_tdxMask;
 #include "DNM/DNM_types.h"
 
 #define AI_MTH_C_EpsilonPlus  1.0e-5f
-
-#define AI_M_bIsNullWithEpsilon(x, eps)  MTH_M_bIsNullWithEpsilon(x, eps)
 
 #include "GAM/PlayAnim.h"
 

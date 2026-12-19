@@ -24,7 +24,7 @@ char *__cdecl FON_fn_szGetTextPointerForHandle(FON_tdxHandleOfText hString)
     if (hString < FON_C_HandleOffsetForCommonLanguage)
     {
 
-        return FON_g_stGeneral.d_sLanguageArray[GAM_g_ucCurrentLanguage].d_pTextsArray[hString];
+        return FON_g_stGeneral.d_sLanguageArray[g_stEngineStructure.ucCurrentLanguage].d_pTextsArray[hString];
     }
 
     return FON_g_stGeneral.p_stCommonLanguage->

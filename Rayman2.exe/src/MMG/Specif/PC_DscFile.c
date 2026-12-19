@@ -501,26 +501,26 @@ void __cdecl SNA_fn_vReadVignetteDescFromFile(void)
             SNA_fn_vReadBlockFromFile(VIG_g_stActualVignette.a_xCornerBlend[3], sizeof(VIG_g_stActualVignette.a_xCornerBlend[3]));
             break;
         case 0x4f:
-            GLI_PC_g_lProgressBarLastPos = 0;
-            GLI_PC_g_lProgressBarCurPos = 0;
+            VIG_g_stActualVignette.ulProgressBarLastPos = 0;
+            VIG_g_stActualVignette.ulProgressBarCurPos = 0;
 
-            GLI_PC_g_lProgressBarStart =
+            VIG_g_stActualVignette.lBarXStart =
                 (long)(SNA_fn_lReadLongFromFile() * (unsigned long)VIG_g_stActualVignette.lBufferDimC / 0x280);
             VIG_g_stActualVignette.lBarYStart =
                 (long)(SNA_fn_lReadLongFromFile() * (unsigned long)VIG_g_stActualVignette.lBufferDim8 / 0x1e0);
-            GLI_PC_g_lProgressBarEnd =
+            VIG_g_stActualVignette.lBarXEnd =
                 (long)(SNA_fn_lReadLongFromFile() * (unsigned long)VIG_g_stActualVignette.lBufferDimC / 0x280);
             VIG_g_stActualVignette.lBarYEnd =
                 (long)(SNA_fn_lReadLongFromFile() * (unsigned long)VIG_g_stActualVignette.lBufferDim8 / 0x1e0);
             break;
         case 0x50:
             VIG_fn_vAddBarToVignette(&VIG_g_stActualVignette);
-            GLI_PC_g_bProgressBarEnabled = 1;
+            VIG_g_stActualVignette.ucProgressBarEnabled = 1;
             break;
         case 0x51:
             SNA_fn_lReadLongFromFile();
-            GLI_PC_g_lProgressBarDivisor = SNA_fn_ulGetMaxVignetteValueForLevel();
-            GLI_PC_g_lProgressBarAccum = 0;
+            VIG_g_stActualVignette.ulProgressBarDivisor = SNA_fn_ulGetMaxVignetteValueForLevel();
+            VIG_g_stActualVignette.ulProgressBarAccum = 0;
             break;
         default:
             break;

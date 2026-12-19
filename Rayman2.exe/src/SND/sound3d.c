@@ -78,7 +78,6 @@ typedef void      (__stdcall *t_SND_RollOffFn)(RollOffParam *);
 
 /* 0x004584F0 */
 typedef void (__stdcall *t_SND_fn_vFreeSndEx)(unsigned char, void *);
-#define SND_RT_fn_vFreeSndEx SND_fn_vFreeSndEx
 #include "SND/sndmem.h"
 
 /* 0x004B749C */
@@ -310,8 +309,6 @@ SND_tdstBlockEvent* __cdecl SND_fn_pstGetLastEventForObjectTypeSound(long type);
 
 #include "SND/sound3D.h"
 
-#define SND_RT_fn_vSetDopplerFactorSnd SND_fn_vSetDopplerFactorSnd
-
 #if defined(_DLL_COMPILATION_MODE)
 #define SND_M_g_pfnKillEventToObject  (g_pfn_SND_KillEventToObject)
 #endif
@@ -321,7 +318,6 @@ SND_tdstBlockEvent* __cdecl SND_fn_pstGetLastEventForObjectTypeSound(long type);
 #endif
 
 #define EVT_FANTOME_PTR NULL
-#define SND_RT_fn_rGetRandomSnd SND_fn_rGetRandomSnd
 
 #define SND_C_NO_DETUNING  0
 
@@ -334,9 +330,6 @@ SND_tdstBlockEvent* __cdecl SND_fn_pstGetLastEventForObjectTypeSound(long type);
 #if defined(_DLL_COMPILATION_MODE)
 #define SND_M_g_pfnSetPosMicro  (g_pfn_SND_SetPosMicro)
 #endif
-#define SND_RT_fn_get_param_objet2 get_param_objet2
-
-#define SND_RT_fn_vSynchroSnd SND_fn_vSynchroSnd
 
 #if defined(_DLL_COMPILATION_MODE)
 #define SND_M_g_pfnSetPosObject  (g_pfn_SND_SetPosObject)
@@ -492,7 +485,7 @@ void fn_vResetVolumeForObject(long indice,long type)
 		if (bFound)
 		{
 			SNDLST2_M_DynamicIsolate(pVol);
-			SND_RT_fn_vFreeSndEx(E_ucSndBlockMain,pVol);
+			SND_fn_vFreeSndEx(E_ucSndBlockMain,pVol);
 		}
 }
 
@@ -611,7 +604,7 @@ void __cdecl erase_association(pASSOCIATION_DESCRIPTION asso)
 #endif
 
         SNDLST2_M_DynamicIsolate(asso);
-        SND_RT_fn_vFreeSndEx(E_ucSndBlockMain,asso);
+        SND_fn_vFreeSndEx(E_ucSndBlockMain,asso);
 }
 
 void __cdecl associe_sound(pASSOCIATION_DESCRIPTION asso, long lPcExtra,
@@ -1036,7 +1029,7 @@ SndReal __cdecl fn_rGetDeTune(SND_tduRefEvt evt)
         }
 
         if (delta!=NO_DETUNING)
-                return (C_SNDREAL_1+SND_RT_fn_rGetRandomSnd(delta*2)-delta);
+                return (C_SNDREAL_1+SND_fn_rGetRandomSnd(delta*2)-delta);
         else
                 return C_SNDREAL_1;
 }
@@ -1123,7 +1116,7 @@ void init_object_type(void)
 
 void desinit_object_type(void)
 {
-    SND_RT_fn_vFreeSndEx(E_ucSndBlockMain, g_d_pstTypeObjectSoundInfos);
+    SND_fn_vFreeSndEx(E_ucSndBlockMain, g_d_pstTypeObjectSoundInfos);
 }
 
 void desinit_volume_lines(void)
@@ -1133,7 +1126,7 @@ void desinit_volume_lines(void)
 
     SNDLST2_M_DynamicForEachMovingElementOf(&(g_VolumeLines.pList), pLine, pLineNext, i)
     {
-        SND_RT_fn_vFreeSndEx(E_ucSndBlockMain, pLine);
+        SND_fn_vFreeSndEx(E_ucSndBlockMain, pLine);
 #if defined(_DLL_COMPILATION_MODE) || defined(SUPERVISATER)
         SND_fn_vKillVolumeLine((long)pLine);
 #endif
@@ -1201,7 +1194,7 @@ void __cdecl SND_fn_vDesInitSound(void)
 void SND_fn_vSetDopplerFactorSound(SndReal factor)
 {
     g_bDopplerActive = (factor != SND_C_NO_DOPPLER);
-    SND_RT_fn_vSetDopplerFactorSnd(factor);
+    SND_fn_vSetDopplerFactorSnd(factor);
 }
 
 void __cdecl fn_vRajAllVolumeForLine(ptdstVolumeLine pVolumeLine)
@@ -1311,7 +1304,7 @@ void __cdecl SND_fn_vSynchroSound(void)
             }
         }
 
-		SND_RT_fn_vSynchroSnd();
+		SND_fn_vSynchroSnd();
         SND_RT_fn_vQuitCriticalSectionThreadSnd();
 }
 

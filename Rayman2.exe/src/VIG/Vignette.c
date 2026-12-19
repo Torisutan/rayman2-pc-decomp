@@ -10,11 +10,6 @@
 #include "GLI/ui_reset_redraw.h"
 #include "GLI/misc_trivial.h"
 
-#define GLI_PC_g_lOverlayBufferSize  (VIG_g_stActualVignette.lBufferSize)
-#define GLI_PC_g_p_vOverlayBuffer    (VIG_g_stActualVignette.p_vBuffer)
-#define GLI_PC_g_lOverlayBufferDimC  (VIG_g_stActualVignette.lBufferDimC)
-#define GLI_PC_g_lOverlayBufferDim8  (VIG_g_stActualVignette.lBufferDim8)
-
 #include "GLI/PixFmt.h"
 #include "GLI/Init_Gli_helpers.h"
 #include "GLI/cluster3_texture_table.h"
@@ -68,10 +63,10 @@ void __cdecl VIG_fn_vInitVignette(void)
                                &stViewAttrib);
 
     ulSize = stViewAttrib.dwWidth * stViewAttrib.dwHeight * 2;
-    GLI_PC_g_lOverlayBufferSize = (long)ulSize;
-    GLI_PC_g_p_vOverlayBuffer   = TMP_fnp_vMalloc(ulSize);
-    GLI_PC_g_lOverlayBufferDimC = (long)stViewAttrib.dwWidth;
-    GLI_PC_g_lOverlayBufferDim8 = (long)stViewAttrib.dwHeight;
+    VIG_g_stActualVignette.lBufferSize = (long)ulSize;
+    VIG_g_stActualVignette.p_vBuffer   = TMP_fnp_vMalloc(ulSize);
+    VIG_g_stActualVignette.lBufferDimC = (long)stViewAttrib.dwWidth;
+    VIG_g_stActualVignette.lBufferDim8 = (long)stViewAttrib.dwHeight;
 
     GAM_PC_M_bReleaseDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
 }
@@ -124,7 +119,7 @@ void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short p_uArg1, unsigned short 
 /* 0x0045edf0 */
 void __cdecl VIG_fn_vRefreshActualVignette(void)
 {
-    if (GLI_PC_g_p_vOverlayBuffer != (void *)0) {
+    if (VIG_g_stActualVignette.p_vBuffer != (void *)0) {
         VIG_fn_vDisplayVignette(&VIG_g_stActualVignette);
     }
 }
@@ -258,8 +253,8 @@ void __cdecl VIG_fn_vAddBarToVignette(GLI_PC_tdstProgressUi *p_stUi)
     long lYTop;
     long lYBottom;
 
-    if (GLI_PC_g_lProgressBarDivisor == 0) {
-        GLI_PC_g_lProgressBarDivisor = 100;
+    if (VIG_g_stActualVignette.ulProgressBarDivisor == 0) {
+        VIG_g_stActualVignette.ulProgressBarDivisor = 100;
     }
     ulY = (unsigned long)p_stUi->lBarYStart;
     ulYEnd = (unsigned long)p_stUi->lBarYEnd;
@@ -305,7 +300,7 @@ void __cdecl VIG_fn_vAddBarToVignette(GLI_PC_tdstProgressUi *p_stUi)
             ulY++;
         } while (ulY <= ulYEnd);
     }
-    VIG_fn_vRefreshBarToVignette(&VIG_g_stActualVignette, 0, GLI_PC_g_lProgressBarCurPos);
+    VIG_fn_vRefreshBarToVignette(&VIG_g_stActualVignette, 0, VIG_g_stActualVignette.ulProgressBarCurPos);
 }
 
 /* 0x0045f530 */
@@ -358,17 +353,17 @@ void __cdecl VIG_fn_vAddToProgressBar(long lIncrement)
 {
     unsigned long ulSpan;
 
-    ulSpan = GLI_PC_g_lProgressBarEnd - GLI_PC_g_lProgressBarStart - 3;
-    if (GLI_PC_g_bProgressBarEnabled)
+    ulSpan = VIG_g_stActualVignette.lBarXEnd - VIG_g_stActualVignette.lBarXStart - 3;
+    if (VIG_g_stActualVignette.ucProgressBarEnabled)
     {
-        GLI_PC_g_lProgressBarAccum += lIncrement;
-        GLI_PC_g_lProgressBarCurPos = ulSpan * GLI_PC_g_lProgressBarAccum / GLI_PC_g_lProgressBarDivisor;
-        if ((GLI_PC_g_lProgressBarCurPos > GLI_PC_g_lProgressBarLastPos)
-        &&  (GLI_PC_g_lProgressBarCurPos - GLI_PC_g_lProgressBarLastPos > ulSpan / 10 / 5))
+        VIG_g_stActualVignette.ulProgressBarAccum += lIncrement;
+        VIG_g_stActualVignette.ulProgressBarCurPos = ulSpan * VIG_g_stActualVignette.ulProgressBarAccum / VIG_g_stActualVignette.ulProgressBarDivisor;
+        if ((VIG_g_stActualVignette.ulProgressBarCurPos > VIG_g_stActualVignette.ulProgressBarLastPos)
+        &&  (VIG_g_stActualVignette.ulProgressBarCurPos - VIG_g_stActualVignette.ulProgressBarLastPos > ulSpan / 10 / 5))
         {
-            VIG_fn_vRefreshBarToVignette(&VIG_g_stActualVignette, GLI_PC_g_lProgressBarLastPos, GLI_PC_g_lProgressBarCurPos);
+            VIG_fn_vRefreshBarToVignette(&VIG_g_stActualVignette, VIG_g_stActualVignette.ulProgressBarLastPos, VIG_g_stActualVignette.ulProgressBarCurPos);
             VIG_fn_vDisplayBarToVignette(&VIG_g_stActualVignette);
-            GLI_PC_g_lProgressBarLastPos = GLI_PC_g_lProgressBarCurPos;
+            VIG_g_stActualVignette.ulProgressBarLastPos = VIG_g_stActualVignette.ulProgressBarCurPos;
         }
     }
 }

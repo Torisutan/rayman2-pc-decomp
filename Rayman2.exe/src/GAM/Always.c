@@ -316,8 +316,6 @@ void __cdecl fn_vKillAlwaysByPersonalType(tdObjectType otPersonalType)
     memset(p_stEngineObject,0,sizeof(struct tdstEngineObject_));
 }
 
-#define GAM_M_pc_hMainCharacterSO   GAM_PC_g_hMainCharacterSO
-
 void fn_vKillAllAlways(void)
 {
 
@@ -334,7 +332,7 @@ void fn_vKillAllAlways(void)
 
 		  fn_vSectInfoSetCurrentSector(
 			  M_GetMSHandle(hSO,SectInfo),
-			  fn_h_SectInfoGetCurrentSector(M_GetMSHandle(GAM_M_pc_hMainCharacterSO,SectInfo))
+			  fn_h_SectInfoGetCurrentSector(M_GetMSHandle(g_stEngineStructure.g_hMainActor,SectInfo))
       );
 		  fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hSO,SectInfo)),hSO);
     }

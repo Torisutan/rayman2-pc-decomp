@@ -27,7 +27,6 @@
 #include "GAM/Actions/StdGame.h"
 
 extern unsigned long g_xMask;   /* 0x004B9C44 */
-#define AI_g_xMask  g_xMask
 
 MTH3D_tdstVector     g_stCollideParameterPoint;   /* 0x004E93D0 */
 MTH3D_tdstVector     g_stCollideParameterVector;  /* 0x004E93B0 */
@@ -160,11 +159,7 @@ AI_fn_b_PersoIsRayTarget(HIE_tdstSuperObject *hCurrentPerso,
 
 #include "COL/Inters.h"
 
-#define AI_DT_ulUsefulDeltaTime   GAM_g_ulUsefulDeltaTime  /* 0x500434 */
-
 #define AI_VPA_xReadReal(v)  ((v)->eType == 8 ? (v)->uParam.xValue : (float)(v)->uParam.lValue)
-
-#define AI_GCM_ulCurrentTimerCount GAM_g_ulAccumulatedTime  /* 0x5003EC */
 
 #include "GAM/ia_dnm.h"
 
@@ -300,8 +295,7 @@ long WPG_fn_lNumberOfWaypointOfGraph (WP_tdHandleOfGraph hGraph) {
     (r)[0] = _cx; (r)[1] = _cy; (r)[2] = _cz;        \
 } while (0)
 
-#define AI_TA_ulCurrentTimerCount GAM_g_ulAccumulatedTime  /* 0x5003EC */
-
+/* 0x4E9500 */
 extern char		TEXT_gc_ViewportFixed;
 
 #include "GLD/GLD_Pub.h"
@@ -340,9 +334,6 @@ static void AI_fn_vStorePersoPosition(HIE_tdstSuperObject *p_SuperObj, AI_tdstGe
 #include "AI/WPWayPt.h"
 
 #define AI_FUNC_xReadReal(v)  ((v)->eType == 8 ? (v)->uParam.xValue : (float)(v)->uParam.lValue)
-
-#define AI_FUNC_ulUsefulDeltaTimeMs   GAM_g_ulUsefulDeltaTime  /* 0x500434 */
-#define AI_FUNC_xFrameLength          GAM_g_xFrameLength  /* 0x50043C */
 
 #define AI_FUNC_ulInfinitPlus   (0x7F7FFFF8u)
 
@@ -383,8 +374,6 @@ static const MTH3D_tdstVector *AI_fn_p_xComputePersoGlobalCenter(HIE_tdstSuperOb
 #define AI_FUNC_ucReadBit(v)  ((unsigned char)((v)->eType == 8 ? (long)(v)->uParam.xValue : (v)->uParam.lValue))
 
 #include "GAM/HitPts.h"
-
-#define AI_FUNC_ulCurrentTimerCount   GAM_g_ulAccumulatedTime  /* 0x5003EC */
 
 #include "HIE/HieSpObj.h"
 #include "AI/List.h"
@@ -1309,7 +1298,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4TextAffiche(
 
                     ucNumberOfCurrentTextAffiche = TFMT_ucSetNumber4CurrentTextAffiche();
 
-                    ulTimer = AI_TA_ulCurrentTimerCount;
+                    ulTimer = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
                     g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulTimer = ulTimer;
 
                     g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulCurrentDelay = ulDelay;
@@ -1396,7 +1385,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4TextAffiche(
     {
 
         ulTimer      = g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulTimer;
-        ulDeltaTimer = AI_TA_ulCurrentTimerCount-ulTimer;
+        ulDeltaTimer = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount-ulTimer;
 
         p_SuperObjPersoGenerated = p_SuperObjPersoTreated;
         bFirstTime               = g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].bFirstInit;
@@ -1417,7 +1406,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4TextAffiche(
             {
                 lEvent = TFMT_wPositionModulesAccordingToText2(&stStatus, p_SuperObjPersoGenerated, p_szString, lStart, lEnd, &bFirstTime, &wPositionInString, &ulDelay);
             }
-            g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulTimer = AI_TA_ulCurrentTimerCount;
+            g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulTimer = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
 
             if( ulDelay != ulTmpDelay )
             {
@@ -1426,7 +1415,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4TextAffiche(
                 else
                     g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulCurrentDelay = ulDelay;
             }
-            g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulTimer = AI_TA_ulCurrentTimerCount;
+            g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulTimer = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
         }
         else
         {
@@ -3172,7 +3161,7 @@ tdstNodeInterpret *__cdecl fn_p_stGetDTFunction(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
 
-    M_Full_GetSetParam_Float(p_stValue, MTH_M_xLongToReal(AI_DT_ulUsefulDeltaTime));
+    M_Full_GetSetParam_Float(p_stValue, MTH_M_xLongToReal(g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime));
     return (p_stTree);
 }
 /* 0x004785B0 */
@@ -3935,15 +3924,15 @@ tdstNodeInterpret *__cdecl fn_p_stGetCollision(
 	ulMode=M_GetSetParam_ulValue (p_stValue);
 
 	if (bCompute ||
-		g_ulCollideTimeCounter != AI_GCM_ulCurrentTimerCount ||
+		g_ulCollideTimeCounter != g_stEngineStructure.stEngineTimer.ulCurrentTimerCount ||
 		g_ulMode != ulMode
 	)
 	{
 		MTH3D_M_vCopyVector (&stVectorSave,&g_stCollideParameterVector);
-		g_ulCollideTimeCounter = AI_GCM_ulCurrentTimerCount;
+		g_ulCollideTimeCounter = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
 		g_hSuperObjectHit = NULL;
 		g_ulMode = ulMode;
-		AI_g_xMask = 0;
+		g_xMask = 0;
 		fn_vComputeCollideResult (p_SuperObjPerso);
 		MTH3D_M_vCopyVector (&g_stCollideParameterVector,&stVectorSave);
 	}
@@ -4005,18 +3994,18 @@ tdstNodeInterpret *__cdecl fn_p_stGetCollisionWithCollideMaterial(
 	 xTestedMask = (unsigned long) M_GetSetParam_xMaskValue(p_stValue);
 
 	if (bCompute ||
-		g_ulCollideTimeCounter != AI_GCM_ulCurrentTimerCount ||
+		g_ulCollideTimeCounter != g_stEngineStructure.stEngineTimer.ulCurrentTimerCount ||
 		g_ulMode != ulMode
 	)
 	{
 		MTH3D_M_vCopyVector (&stVectorSave,&g_stCollideParameterVector);
-		AI_g_xMask = xTestedMask;
-		g_ulCollideTimeCounter = AI_GCM_ulCurrentTimerCount;
+		g_xMask = xTestedMask;
+		g_ulCollideTimeCounter = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
 		g_hSuperObjectHit = NULL;
 		g_ulMode = ulMode;
 		fn_vComputeCollideResult (p_SuperObjPerso);
 		MTH3D_M_vCopyVector (&g_stCollideParameterVector,&stVectorSave);
-		AI_g_xMask = 0;
+		g_xMask = 0;
 	}
 
 	g_ulOverRideRayTraceSpoMask = HIE_C_Flag_ulNotHitByRayTrace;
@@ -4707,7 +4696,7 @@ tdstNodeInterpret *__cdecl fn_p_stGetDriversAvailable(
 tdstNodeInterpret *__cdecl fn_p_stGetCurrentLanguageId(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    M_Full_GetSetParam_Integer(p_stValue,(long)GAM_g_ucCurrentLanguage);
+    M_Full_GetSetParam_Integer(p_stValue,(long)g_stEngineStructure.ucCurrentLanguage);
     return(p_stTree);
 }
 
@@ -5798,8 +5787,8 @@ tdstNodeInterpret *__cdecl fn_p_stRealFunction(
     p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stNext, p_stValue);
     xValue2  = AI_FUNC_xReadReal(p_stValue);
 
-    iNbFrames = (long)((float)AI_FUNC_ulUsefulDeltaTimeMs
-                       / (AI_FUNC_xFrameLength * 1000.0f) + 0.5f);
+    iNbFrames = (long)((float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime
+                       / (g_stEngineStructure.stEngineTimer.xFrameLength * 1000.0f) + 0.5f);
 
     switch (iNbFrames)
     {
@@ -5874,7 +5863,7 @@ tdstNodeInterpret *__cdecl fn_p_stTimeFunction(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
     enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
-    unsigned long ulCurrentTime = AI_FUNC_ulCurrentTimerCount;
+    unsigned long ulCurrentTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
 
     switch (eFuncId)
     {
@@ -5952,7 +5941,7 @@ tdstNodeInterpret *__cdecl fn_p_stMiscFunction(
 		break;
 
   case eFunc_GetGlobalCounter:
-		M_Full_GetSetParam_Integer(p_stValue, GAM_g_ucLevelGlobalCounter);
+		M_Full_GetSetParam_Integer(p_stValue, g_stEngineStructure.ucLevelGlobalCounter);
     return p_stTree;
     break;
 

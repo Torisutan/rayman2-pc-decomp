@@ -18,8 +18,6 @@ void *GAM_ga_pstBlockEventSlotMemory[GAM_C_NBLOCKEVENTSLOTNUMBER];
 /* 0x0040A180 */
 long __cdecl RetObjetSonoreSwitchAnim(long indice, long toto);
 
-#define GAM_g_hMainCharacterSO_ML   GAM_PC_g_hMainCharacterSO
-
 #include "SCT/SectExt.h"
 #include "GAM/Actions/MS_Micro.h"
 #include "MTH/MTH_Real.h"
@@ -298,7 +296,7 @@ long __cdecl RetObjetSonoreLinkAnim(long objet, long micro)
         M_GetMSHandle((HIE_tdstSuperObject *)objet, SectInfo));
     hSuperObj = M_GetSuperObject(fn_hReturnHandleMicroFromIndex(micro));
 
-    if ((void *)objet == GAM_g_hMainCharacterSO_ML)
+    if ((void *)objet == g_stEngineStructure.g_hMainActor)
         return 1;
 
     hMicroSector = fn_h_SectInfoGetCurrentSector(

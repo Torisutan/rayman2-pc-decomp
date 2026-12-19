@@ -65,7 +65,7 @@ extern unsigned char fn_ucGetNumberOfRLIFromCharacter(HIE_tdstSuperObject *hSprO
 
 POS_tdstCompletePosition *HIE_hRetrieveCurrentMatrix(void)
 {
-    return HIE_g_p_stCurrentInCamCoordsMatrix;
+    return g_p_stCurrentInCamCoordsMatrix;
 }
 
 void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt, HIE_tdxHandleToSuperObject _hSprObj , long _lDrawMask);

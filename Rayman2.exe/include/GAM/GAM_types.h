@@ -79,11 +79,11 @@ typedef struct GAM_tdstEngineTimerStructure_
     unsigned long ulUsefulDeltaTime;                      /* 0x500434 */
     unsigned long ulPauseTime;                            /* 0x500438 */
     MTH_tdxReal   xFrameLength;                           /* 0x50043c */
-    unsigned long ulRealTimeCountLow;                     /* 0x500440 */
-    unsigned long ulRealTimeCountHigh;                    /* 0x500444 */
-    unsigned long ulPauseRealTimeLow;                     /* 0x500448 */
-    unsigned long ulPauseRealTimeHigh;                    /* 0x50044c */
-    unsigned long ulTickPerMS;                            /* 0x500450 */
+#if !defined(U64) && !defined(NITRO)
+    struct _stTimerCount stRealTimeCount;	    /* 0x500440 */
+    struct _stTimerCount stPauseTime;                                      /* 0x500448 */
+    unsigned long ulTickPerMS;                                             /* 0x500450 */
+#endif
 } GAM_tdstEngineTimerStructure;
 
 typedef struct GAM_tdstEngineStructure_
@@ -169,8 +169,6 @@ typedef char GAM_ct_assert_timer_sizeof[(sizeof(GAM_tdstEngineTimerStructure) ==
 
 extern GAM_tdstEngineStructure g_stEngineStructure;
 
-#define GAM_PC_g_hMainCharacterSO (g_stEngineStructure.g_hMainActor)
-
 #define GAM_AA_engine_D4   OFFSET g_stEngineStructure + 0xD4
 #define GAM_AA_engine_D6   OFFSET g_stEngineStructure + 0xD6
 #define GAM_AA_engine_14C  OFFSET g_stEngineStructure + 0x14C
@@ -178,32 +176,9 @@ extern GAM_tdstEngineStructure g_stEngineStructure;
 
 extern unsigned long GAM_g_ulQuitFlag;
 
-#define GAM_g_bEngineIsInPaused      (g_stEngineStructure.bEngineIsInPaused)
-#define GAM_g_lSubMapNumber          (g_stEngineStructure.lSubMapNumber)
-
-#define GAM_g_bEngineFrozen          (g_stEngineStructure.bEngineFrozen)        /* 0x500faa */
-#define GAM_g_ucCurrentLanguage      (g_stEngineStructure.ucCurrentLanguage)    /* 0x500fa8 */
-#define GAM_g_ucLevelGlobalCounter   (g_stEngineStructure.ucLevelGlobalCounter) /* 0x500fa6 */
-
-#define GAM_g_ulDeltaTimerCount      (g_stEngineStructure.stEngineTimer.ulDeltaTimerCount) /* 0x5003f0 */
-#define GAM_g_xFrameLength           (g_stEngineStructure.stEngineTimer.xFrameLength)       /* 0x50043c */
-#define GAM_g_sTimerHandle           (g_stEngineStructure.stEngineTimer.sTimerHandle)       /* 0x5003e8 */
-#define GAM_g_ulAccumulatedTime      (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount)/* 0x5003ec */
-#define GAM_g_a_ulCounter            (g_stEngineStructure.stEngineTimer.a_ulCounter)        /* 0x5003f4 */
-#define GAM_g_ulUsefulDeltaTime      (g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime)  /* 0x500434 */
-#define GAM_g_ulCurrentTimerCountLow (g_stEngineStructure.stEngineTimer.ulRealTimeCountLow) /* 0x500440 */
-#define GAM_g_ulCurrentTimerCountHigh (g_stEngineStructure.stEngineTimer.ulRealTimeCountHigh)/* 0x500444 */
-#define GAM_g_ulTimerScale           (g_stEngineStructure.stEngineTimer.ulTickPerMS)        /* 0x500450 */
-
-#define GAM_g_ulPauseTimeAccumulated (g_stEngineStructure.stEngineTimer.ulPauseTime)        /* 0x500438 */
-#define GAM_g_ulPauseTimeLow         (g_stEngineStructure.stEngineTimer.ulPauseRealTimeLow) /* 0x500448 */
-#define GAM_g_ulPauseTimeHigh        (g_stEngineStructure.stEngineTimer.ulPauseRealTimeHigh)/* 0x50044c */
-
 extern long g_lCurrentFrameSave;
 
 extern unsigned char g_ucGameModuleId;
-
-#define GAM_g_ulEngineTrameNumber   (g_stEngineStructure.stEngineTimer.ulTrameNumber) /* 0x5003e4 */
 
 tdxHandleToAlwaysActiveCharacterNode fn_hGetFirstAlwaysActiveCharNode(void);
 HIE_tdstSuperObject *fn_hGetCharacterInAlwaysActiveCharacterNode(tdxHandleToAlwaysActiveCharacterNode hCharNode);

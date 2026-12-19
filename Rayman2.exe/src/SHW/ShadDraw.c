@@ -82,8 +82,6 @@ void SHW_fn_vInitShadow(GLD_tdhDevice _hGLDDevice)
 #include "SPO/HieExt.h"
 #include "COL/Inters.h"
 
-#define SCT_PC_ABS_F(x)        MTH_M_xAbs(x)
-
 #define SHW_C_xMinZValueForShadowedFace  MTH_M_xConstFloatToReal(0.5f)
 
 #include "AI/AI_types.h"
@@ -216,8 +214,8 @@ void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
         g_ulSpoMask = 0;
         stOrigin.xZ = stOrigin.xZ + 1.8f;
         p_ucFather = p_ucSO->hFatherDyn;
-        xSizeA = SCT_PC_ABS_F(((MS_tdxHandleTo3dData)p_ucEngine->h_3dData)->xShadowScaleX);
-        xSizeB = SCT_PC_ABS_F(((MS_tdxHandleTo3dData)p_ucEngine->h_3dData)->xShadowScaleY);
+        xSizeA = MTH_M_xAbs(((MS_tdxHandleTo3dData)p_ucEngine->h_3dData)->xShadowScaleX);
+        xSizeB = MTH_M_xAbs(((MS_tdxHandleTo3dData)p_ucEngine->h_3dData)->xShadowScaleY);
         stEnd.xX = 0.0f;
         stEnd.xY = 0.0f;
         stEnd.xZ = -14.5f;
@@ -305,7 +303,7 @@ void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
         if (bHit && MTH_M_bGreater(stNormal.xZ, SHW_C_xMinZValueForShadowedFace)) {
             xInvZ = 1.0f / stNormal.xZ;
             POS_fn_vGetRotationMatrix(p_stMatrix, &stBoxMin, &stVertex, &stVertex);
-            if (SCT_PC_ABS_F(stBoxMin.xX) < 0.1f && SCT_PC_ABS_F(stBoxMin.xY) < 0.1f) {
+            if (MTH_M_xAbs(stBoxMin.xX) < 0.1f && MTH_M_xAbs(stBoxMin.xY) < 0.1f) {
                 stBoxMin.xX = 0.70710677f;
                 stBoxMin.xY = 0.70710677f;
             }

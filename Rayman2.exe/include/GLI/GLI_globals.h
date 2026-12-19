@@ -264,27 +264,3 @@ extern void (*GLI_DRV_g_vComputeFogEffect)(struct GLI_tdstInternalGlobalValuesFo
 
 /* 0x005036B0 */
 extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
-
-/* 0x0051663C */
-extern unsigned char GLI_PC_g_bProgressBarEnabled;
-extern unsigned long GLI_PC_g_lProgressBarDivisor;
-extern unsigned long GLI_PC_g_lProgressBarAccum;
-extern unsigned long GLI_PC_g_lProgressBarLastPos;
-extern unsigned long GLI_PC_g_lProgressBarCurPos;
-extern unsigned long GLI_PC_g_lProgressBarStart;
-extern unsigned long GLI_PC_g_lProgressBarEnd;
-#define GLI_PC_g_bProgressBarEnabled  (VIG_g_stActualVignette.ucProgressBarEnabled)
-#define GLI_PC_g_lProgressBarDivisor  (VIG_g_stActualVignette.ulProgressBarDivisor)
-#define GLI_PC_g_lProgressBarAccum    (VIG_g_stActualVignette.ulProgressBarAccum)
-#define GLI_PC_g_lProgressBarLastPos  (VIG_g_stActualVignette.ulProgressBarLastPos)
-#define GLI_PC_g_lProgressBarCurPos   (VIG_g_stActualVignette.ulProgressBarCurPos)
-#define GLI_PC_g_lProgressBarStart    (VIG_g_stActualVignette.lBarXStart)
-#define GLI_PC_g_lProgressBarEnd      (VIG_g_stActualVignette.lBarXEnd)
-
-#define GLI_AA_ProgressBarEnabled  VIG_g_stActualVignette.ucProgressBarEnabled
-#define GLI_AA_ProgressBarDivisor  VIG_g_stActualVignette.ulProgressBarDivisor
-#define GLI_AA_ProgressBarAccum    VIG_g_stActualVignette.ulProgressBarAccum
-#define GLI_AA_ProgressBarLastPos  VIG_g_stActualVignette.ulProgressBarLastPos
-#define GLI_AA_ProgressBarCurPos   VIG_g_stActualVignette.ulProgressBarCurPos
-#define GLI_AA_ProgressBarStart    VIG_g_stActualVignette.lBarXStart
-#define GLI_AA_ProgressBarEnd      VIG_g_stActualVignette.lBarXEnd

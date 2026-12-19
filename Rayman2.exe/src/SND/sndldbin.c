@@ -38,9 +38,6 @@ typedef struct SND_tdstSndBankDescriptorList_
 SND_tdstSndBankDescriptorList;
 
 SND_tdstSndBankDescriptorList SND_g_dBankDescriptionList;   /* 0x00514D50 */
-#define SND_pc_g_pstBankDescHead  (SND_g_dBankDescriptionList.hFirstElement)
-#define SND_pc_g_pstBankDescTail  (SND_g_dBankDescriptionList.hLastElement)
-#define SND_M_SND_g_iBankNumber   (SND_g_dBankDescriptionList.lNumberOfElements)
 
 typedef struct SND_pc_tdstBankDescElt_
 {
@@ -93,7 +90,7 @@ SND_pc_tdstBankDescElt *__cdecl fn_pstGetBankDescriptor(long lId)
 {
     SND_pc_tdstBankDescElt *pElt;
 
-    pElt = SND_pc_g_pstBankDescHead;
+    pElt = SND_g_dBankDescriptionList.hFirstElement;
     while (pElt != NULL)
     {
         if (pElt->lId == lId)
@@ -116,14 +113,14 @@ SND_pc_tdstBankDescElt *fn_pstAddBankDescriptor(int lBankId, int lLevel)
     pElt->pPrev = NULL;
     pElt->pvAnchor = NULL;
     pElt->pNext = NULL;
-    pElt->pPrev = SND_pc_g_pstBankDescTail;
+    pElt->pPrev = SND_g_dBankDescriptionList.hLastElement;
     pElt->pvAnchor = &SND_g_dBankDescriptionList;
-    if (SND_pc_g_pstBankDescHead == NULL)
-        SND_pc_g_pstBankDescHead = pElt;
+    if (SND_g_dBankDescriptionList.hFirstElement == NULL)
+        SND_g_dBankDescriptionList.hFirstElement = pElt;
     else
-        SND_pc_g_pstBankDescTail->pNext = pElt;
-    SND_M_SND_g_iBankNumber = SND_M_SND_g_iBankNumber + 1;
-    SND_pc_g_pstBankDescTail = pElt;
+        SND_g_dBankDescriptionList.hLastElement->pNext = pElt;
+    SND_g_dBankDescriptionList.lNumberOfElements = SND_g_dBankDescriptionList.lNumberOfElements + 1;
+    SND_g_dBankDescriptionList.hLastElement = pElt;
     pElt->lId = lBankId;
     fn_vGetBankFileName(lBankId, pElt->szFileName, 13);
     pElt->eState = 0;
@@ -442,7 +439,7 @@ int __cdecl fn_bInitBinEvent(SND_tdstBlockEvent *pEvent2)
 
 int SND_CALL SND_fn_iGetNumberOfBanks(void)
 {
-    return SND_M_SND_g_iBankNumber;
+    return SND_g_dBankDescriptionList.lNumberOfElements;
 }
 
 int SND_CALL SND_fn_iGetNumberOfEventInBank(int bank)
@@ -459,9 +456,9 @@ int SND_CALL SND_fn_iGetNumberOfEventInBank(int bank)
 
 void SND_CALL SND_fn_vInitBankSnd(char *czPathName)
 {
-    SND_pc_g_pstBankDescHead = NULL;
-    SND_pc_g_pstBankDescTail = NULL;
-    SND_M_SND_g_iBankNumber = 0;
+    SND_g_dBankDescriptionList.hFirstElement = NULL;
+    SND_g_dBankDescriptionList.hLastElement = NULL;
+    SND_g_dBankDescriptionList.lNumberOfElements = 0;
 }
 
 void SND_CALL SND_fn_vDesInitBankSnd(void)
@@ -469,7 +466,7 @@ void SND_CALL SND_fn_vDesInitBankSnd(void)
     SND_pc_tdstBankDescElt *pElt;
     SND_pc_tdstBankDescElt *pNext;
 
-    for (pElt = SND_pc_g_pstBankDescHead, pNext = (pElt != NULL) ? pElt->pNext : NULL;
+    for (pElt = SND_g_dBankDescriptionList.hFirstElement, pNext = (pElt != NULL) ? pElt->pNext : NULL;
          pElt != NULL;
          pElt = pNext, pNext = (pNext != NULL) ? pNext->pNext : NULL)
     {
@@ -541,7 +538,7 @@ SndBool SND_CALL SND_fn_bStartLoadBanks2(int level)
 
     SND_pc_g_iBankLoadProgress = 10;
     SND_pc_g_iBankLoadCount = 0;
-    for (pElt = SND_pc_g_pstBankDescHead; pElt != NULL; pElt = pElt->pNext)
+    for (pElt = SND_g_dBankDescriptionList.hFirstElement; pElt != NULL; pElt = pElt->pNext)
     {
         if (level == -1)
             pElt->ulLevel = 0;
@@ -602,7 +599,7 @@ SndBool SND_CALL SND_fn_bEndLoadBanks(void)
 
     long lProgressSum = 0;
     (void)pPrevCur;
-    for (pCur = SND_pc_g_pstBankDescHead, pNext = (pCur != NULL) ? pCur->pNext : NULL;
+    for (pCur = SND_g_dBankDescriptionList.hFirstElement, pNext = (pCur != NULL) ? pCur->pNext : NULL;
          pCur != NULL;
          pCur = pNext, pNext = (pNext != NULL) ? pNext->pNext : NULL)
     {
@@ -642,7 +639,7 @@ SndBool SND_CALL SND_fn_bEndLoadBanks(void)
         }
     }
     SND_pc_g_iBankEndFlag = 0;
-    for (pNext = SND_pc_g_pstBankDescHead; pNext != NULL; pNext = pNext->pNext)
+    for (pNext = SND_g_dBankDescriptionList.hFirstElement; pNext != NULL; pNext = pNext->pNext)
     {
         switch (pNext->eState)
         {
@@ -745,7 +742,7 @@ tdstBlockResourceMem *__cdecl SND_pc_fn_pstFindBankItemById(long lKey)
     tduBlockResource *pRes;
     long i;
 
-    pElt = SND_pc_g_pstBankDescHead;
+    pElt = SND_g_dBankDescriptionList.hFirstElement;
     while (pElt != NULL)
     {
         pHead = pElt->p_stData;

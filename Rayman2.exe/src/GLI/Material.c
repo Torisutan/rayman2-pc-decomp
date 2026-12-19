@@ -15,8 +15,6 @@ unsigned long  gs_lActualRefreshNumberForScolledTextures = 0;
 /* 0x443360 */
 typedef void (__cdecl *pfn_FinalizeMaterial_t)(int);
 
-#define GLI_fn_vFinalizeMaterial(h)    GLI_vUnLockAnimatedTexture(h)
-
 #include "GLI/light.h"
 
 /* 0x00424bd0 */
@@ -29,9 +27,6 @@ void __cdecl GLI_xGetMaterialType( ACP_tdxHandleOfMaterial hMaterial, unsigned l
 {
     *xMType = hMaterial->ulMaterialType;
 }
-#define GLI_M_gs_fCoefMulScrolledTex (gs_fCoefOfMultiplicationForScolledTextures)
-
-#define GLI_M_gs_fCoefMulAnimatedTex   (gs_fCoefOfMultiplicationForAnimatedTexture)
 
 #include "GLI/devinfo.h"
 
@@ -77,7 +72,7 @@ void __cdecl GLI_xCreateMaterial( ACP_tdxHandleOfMaterial *hMaterial )
     *(unsigned long *)&(*hMaterial)->xActualDisplayTimeSinceStartOfLastTexture = GLI_g_ulDefaultHandle70;
     (*hMaterial)->dwActualRefreshNumber = gs_lActualRefreshNumberForScolledTextures;
 
-    GLI_fn_vFinalizeMaterial(*hMaterial);
+    GLI_vUnLockAnimatedTexture(*hMaterial);
 }
 
 /* 0x00424770 */
@@ -280,8 +275,8 @@ void __cdecl GLI_vUnLockAnimatedTexture(ACP_tdxHandleOfMaterial _hMaterial)
 
 void __cdecl GLI_vRefreshAllCyclingTextures(MTH_tdxReal fCoef)
 {
-    GLI_M_gs_fCoefMulScrolledTex  = fCoef;
-    GLI_M_gs_fCoefMulAnimatedTex  = GLI_M_gs_fCoefMulAnimatedTex + fCoef;
+    gs_fCoefOfMultiplicationForScolledTextures  = fCoef;
+    gs_fCoefOfMultiplicationForAnimatedTexture  = gs_fCoefOfMultiplicationForAnimatedTexture + fCoef;
     gs_lActualRefreshNumberForScolledTextures = gs_lActualRefreshNumberForScolledTextures + 1;
 }
 
@@ -301,9 +296,9 @@ void __cdecl GLI_xRefreshAnimatedTexture( ACP_tdxHandleOfMaterial hMaterial )
         if (p_stMat->lIncrementIsEnable == 1 &&
             p_stMat->dwActualRefreshNumber != gs_lActualRefreshNumberForScolledTextures) {
             p_stMat->fAddU =
-                p_stMat->fAddU + p_stMat->fConstantAddU * GLI_M_gs_fCoefMulScrolledTex;
+                p_stMat->fAddU + p_stMat->fConstantAddU * gs_fCoefOfMultiplicationForScolledTextures;
             p_stMat->fAddV =
-                p_stMat->fAddV + p_stMat->fConstantAddV * GLI_M_gs_fCoefMulScrolledTex;
+                p_stMat->fAddV + p_stMat->fConstantAddV * gs_fCoefOfMultiplicationForScolledTextures;
 
             if (p_stMat->fAddU >= GLI_M_xUVScrollThreshold)
                 p_stMat->fAddU = p_stMat->fAddU - (float)(long)p_stMat->fAddU;
@@ -333,7 +328,7 @@ void __cdecl GLI_xRefreshAnimatedTexture( ACP_tdxHandleOfMaterial hMaterial )
 
         p_stNode = p_stMat->p_stFistAnimatedTExtureNode;
         p_stMat->p_stActualAnimatedTExtureNode = p_stNode;
-        while (GLI_M_gs_fCoefMulAnimatedTex - g_BaseTimeForParticleAnimation
+        while (gs_fCoefOfMultiplicationForAnimatedTexture - g_BaseTimeForParticleAnimation
                > p_stNode->xDisplayTime * GLI_g_stCaps.xRefreshRate) {
             g_BaseTimeForParticleAnimation =
                 p_stNode->xDisplayTime * GLI_g_stCaps.xRefreshRate + g_BaseTimeForParticleAnimation;
@@ -353,7 +348,7 @@ void __cdecl GLI_xRefreshAnimatedTexture( ACP_tdxHandleOfMaterial hMaterial )
         /* 0x424DAF */
         if (!MTH_M_bGreaterZero(p_stNode->xDisplayTime))
             goto swap_texture;
-        while (GLI_M_gs_fCoefMulAnimatedTex - p_stMat->xActualDisplayTimeSinceStartOfLastTexture
+        while (gs_fCoefOfMultiplicationForAnimatedTexture - p_stMat->xActualDisplayTimeSinceStartOfLastTexture
                > p_stNode->xDisplayTime * GLI_g_stCaps.xRefreshRate) {
             p_stMat->xActualDisplayTimeSinceStartOfLastTexture =
                 p_stNode->xDisplayTime * GLI_g_stCaps.xRefreshRate +p_stMat->xActualDisplayTimeSinceStartOfLastTexture;

@@ -41,9 +41,7 @@ MTH_tdxReal TFMT_ga_fLetterSpacing[TFMT_MAX_WIDTHTABLEELMENT] ;
 #define TFMT_RT_vCopyObjectBetweenTables(hTgt, hSrc, uwTgt, uwSrc) \
     fn_vCopyObjectFromObjectTabletoAnother((tdxHandleToObjectsTablesList)(hTgt), \
         (tdxHandleToObjectsTablesList)(hSrc), (unsigned short)(uwTgt), (unsigned short)(uwSrc))
-
-#define TFMT_RT_vSetTranslationVector POS_fn_vSetTranslationVector
-
+/* 0x00446590 */
 static __inline unsigned char fn_ucToTableElement ( int _n )
 {
 	if ( _n < ' ' )

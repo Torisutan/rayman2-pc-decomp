@@ -20,8 +20,6 @@
 
 #include "AI/EnumCond.h"
 
-#define AI_g_ulCurrentTimerCount GAM_g_ulAccumulatedTime  /* 0x5003EC */
-
 #define AI_M_GetEngineObject(p_stSO) \
     (((p_stSO)->ulTypeOfLinkedObject != HIE_C_ulActor) \
         ? (struct tdstEngineObject_ *)0 \
@@ -34,8 +32,6 @@ ACP_tdxBool __cdecl fn_bTestTypeOfGameMaterial(GMT_tdxHandleToGameMaterial hGame
 #include "MEC/DNMSurSt.h"
 
 #include "AI/GSParam.h"
-
-#define AI_M_GetSetParam_p_stSupObjValue(p_stParam) M_GetSetParam_p_stSupObjValue(p_stParam)
 
 #include "GAM/ZdxStuff.h"
 
@@ -70,8 +66,6 @@ ACP_tdxBool __cdecl fn_bIsTypeOfGMT(HIE_tdstSuperObject *p_SuperObjPerso, GMT_td
 #include "DNM/DNM_types.h"
 
 #define AI_MTH_C_EpsilonPlus  1.0e-5f
-
-#define AI_M_bIsNullWithEpsilon(x, eps)  MTH_M_bIsNullWithEpsilon(x, eps)
 
 #include "GAM/PlayAnim.h"
 
@@ -346,7 +340,7 @@ tdstNodeInterpret *__cdecl fn_p_stZDDCondition(
     HIE_tdstSuperObject *hCharacter2;
 
     p_stTree    = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    hCharacter1 = AI_M_GetSetParam_p_stSupObjValue(&stParam);
+    hCharacter1 = M_GetSetParam_p_stSupObjValue(&stParam);
 
     p_stTree    = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
 
@@ -360,7 +354,7 @@ tdstNodeInterpret *__cdecl fn_p_stZDDCondition(
             unsigned char ucChannelNumber = (unsigned char)M_GetSetParam_lValue(&stParam);
 
             p_stTree    = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            hCharacter2 = AI_M_GetSetParam_p_stSupObjValue(&stParam);
+            hCharacter2 = M_GetSetParam_p_stSupObjValue(&stParam);
 
             if (hCharacter1)
                 *p_lValue = (long)fn_bIsCharacterTWODetectedByThisZddOfCharacterOne(
@@ -371,7 +365,7 @@ tdstNodeInterpret *__cdecl fn_p_stZDDCondition(
         return p_stTree;
 
     case eCond_CollidePersoAllZDDWithPerso:
-        hCharacter2 = AI_M_GetSetParam_p_stSupObjValue(&stParam);
+        hCharacter2 = M_GetSetParam_p_stSupObjValue(&stParam);
         if (hCharacter1 && hCharacter2)
             *p_lValue = (long)fn_bIsCharacterTWODetectedByCharacterOne(
                                    hCharacter1, hCharacter2);
@@ -422,11 +416,11 @@ tdstNodeInterpret *__cdecl fn_p_stZDECondition(
             unsigned char ucModuleOrCharacter1 = 0, ucModuleOrCharacter2 = 0;
 
             p_stTree        = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            hCharacter1     = AI_M_GetSetParam_p_stSupObjValue(&stParam);
+            hCharacter1     = M_GetSetParam_p_stSupObjValue(&stParam);
             p_stTree        = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
             ucChannelNumber1 = (unsigned char)M_GetSetParam_lValue(&stParam);
             p_stTree        = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            hCharacter2     = AI_M_GetSetParam_p_stSupObjValue(&stParam);
+            hCharacter2     = M_GetSetParam_p_stSupObjValue(&stParam);
             p_stTree        = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
             ucChannelNumber2 = (unsigned char)M_GetSetParam_lValue(&stParam);
 
@@ -468,11 +462,11 @@ tdstNodeInterpret *__cdecl fn_p_stZDECondition(
             AI_GMT_tdxMask xMask;
 
             p_stTree        = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            hCharacter1     = AI_M_GetSetParam_p_stSupObjValue(&stParam);
+            hCharacter1     = M_GetSetParam_p_stSupObjValue(&stParam);
             p_stTree        = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
             ucChannelNumber = (unsigned char)M_GetSetParam_lValue(&stParam);
             p_stTree        = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            hCharacter2     = AI_M_GetSetParam_p_stSupObjValue(&stParam);
+            hCharacter2     = M_GetSetParam_p_stSupObjValue(&stParam);
             p_stTree        = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
             xMask           = AI_M_GetSetParam_xMaskValue(&stParam);
 
@@ -505,16 +499,16 @@ tdstNodeInterpret *__cdecl fn_p_stZDECondition(
             GMT_fn_vResetEntireMask(&xMask2);
 
             p_stTree    = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            hCharacter1 = AI_M_GetSetParam_p_stSupObjValue(&stParam);
+            hCharacter1 = M_GetSetParam_p_stSupObjValue(&stParam);
 
             p_stTree    = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
             if (eCondId == eCond_CollidePersoAllZDEWithPersoAllZDE)
             {
-                hCharacter2 = AI_M_GetSetParam_p_stSupObjValue(&stParam);
+                hCharacter2 = M_GetSetParam_p_stSupObjValue(&stParam);
             }
             else if (eCondId == eCond_CollidePersoAllZDEWithPersoTypeZDE)
             {
-                hCharacter2 = AI_M_GetSetParam_p_stSupObjValue(&stParam);
+                hCharacter2 = M_GetSetParam_p_stSupObjValue(&stParam);
                 p_stTree    = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
                 xMask2      = AI_M_GetSetParam_xMaskValue(&stParam);
             }
@@ -522,13 +516,13 @@ tdstNodeInterpret *__cdecl fn_p_stZDECondition(
             {
                 xMask1      = AI_M_GetSetParam_xMaskValue(&stParam);
                 p_stTree    = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-                hCharacter2 = AI_M_GetSetParam_p_stSupObjValue(&stParam);
+                hCharacter2 = M_GetSetParam_p_stSupObjValue(&stParam);
             }
             else if (eCondId == eCond_CollidePersoTypeZDEWithPersoTypeZDE)
             {
                 xMask1      = AI_M_GetSetParam_xMaskValue(&stParam);
                 p_stTree    = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-                hCharacter2 = AI_M_GetSetParam_p_stSupObjValue(&stParam);
+                hCharacter2 = M_GetSetParam_p_stSupObjValue(&stParam);
                 p_stTree    = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
                 xMask2      = AI_M_GetSetParam_xMaskValue(&stParam);
             }
@@ -550,7 +544,7 @@ tdstNodeInterpret *__cdecl fn_p_stZDECondition(
             AI_GMT_tdxMask xMask;
 
             p_stTree        = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            hCharacter1     = AI_M_GetSetParam_p_stSupObjValue(&stParam);
+            hCharacter1     = M_GetSetParam_p_stSupObjValue(&stParam);
             p_stTree        = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
             ucChannelNumber = (unsigned char)M_GetSetParam_lValue(&stParam);
             p_stTree        = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -616,7 +610,7 @@ tdstNodeInterpret *__cdecl fn_p_stReportThisPerso(
         fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
 
     p_stTree     = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    hPersoSupObj = AI_M_GetSetParam_p_stSupObjValue(&stParam);
+    hPersoSupObj = M_GetSetParam_p_stSupObjValue(&stParam);
 
     p_stDynamReport = fn_pstGetDNMReport(hNewSuperObjPerso);
     if (p_stDynamReport == NULL) { *p_lValue = (long)FALSE; return p_stTree; }
@@ -727,7 +721,7 @@ tdstNodeInterpret *__cdecl fn_p_stListCondition(
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
         *p_lValue = (long)(signed char)fn_bFindPersoInList(
                         AI_M_GetSetParam_Dsg_List(&stParam1),
-                        AI_M_GetSetParam_p_stSupObjValue(&stParam2));
+                        M_GetSetParam_p_stSupObjValue(&stParam2));
         return p_stTree;
 
     case eCond_IsModelInList:
@@ -764,7 +758,7 @@ tdstNodeInterpret *__cdecl fn_p_stTimeCondition(
 {
     AI_tdstGetSetParam stParam;
     unsigned long      ulSavedTime, ulDeltaTime, ulLimitDeltaTime;
-    unsigned long      ulCurrentTime = AI_g_ulCurrentTimerCount;
+    unsigned long      ulCurrentTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
 
     p_stTree    = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     ulSavedTime = stParam.uParam.ulValue;
@@ -881,7 +875,7 @@ tdstNodeInterpret *__cdecl fn_p_stMiscCondition(
             void                *p_stIntelligence;
 
             p_stTree   = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            hTempPerso = AI_M_GetSetParam_p_stSupObjValue(&stParam);
+            hTempPerso = M_GetSetParam_p_stSupObjValue(&stParam);
 
             p_stTree   = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
 
@@ -995,7 +989,7 @@ tdstNodeInterpret *__cdecl fn_p_stSectorCondition(
         MTH3D_tdstVector     stVertex1, stVertex2;
 
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        pPerso2  = AI_M_GetSetParam_p_stSupObjValue(&stParam);
+        pPerso2  = M_GetSetParam_p_stSupObjValue(&stParam);
 
         fn_vGetCenterOfBoundingVolume(pPerso1, &stVertex1);
         fn_vGetCenterOfBoundingVolume(pPerso2, &stVertex2);
@@ -1128,7 +1122,7 @@ tdstNodeInterpret *__cdecl fn_p_stAlw_IsMine(
 
     *p_lValue = (hAlwaysObject != NULL && hAlwaysObject->h_StandardGame != NULL)
         ? (long)fn_ucIsAlwaysGeneratedByMe(
-                     AI_M_GetSetParam_p_stSupObjValue(&stParam), hNewSuperObjPerso)
+                     M_GetSetParam_p_stSupObjValue(&stParam), hNewSuperObjPerso)
         : 0;
 
     return p_stTree;
@@ -1268,9 +1262,9 @@ tdstNodeInterpret *__cdecl fn_p_stNullVector(
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     p_stVector = &stParam.uParam.a_xVectorValue[0];
 
-    *p_lValue = (long)((   AI_M_bIsNullWithEpsilon(p_stVector[0], AI_MTH_C_EpsilonPlus)
-                        && AI_M_bIsNullWithEpsilon(p_stVector[1], AI_MTH_C_EpsilonPlus)
-                        && AI_M_bIsNullWithEpsilon(p_stVector[2], AI_MTH_C_EpsilonPlus)) ? TRUE : FALSE);
+    *p_lValue = (long)((   MTH_M_bIsNullWithEpsilon(p_stVector[0], AI_MTH_C_EpsilonPlus)
+                        && MTH_M_bIsNullWithEpsilon(p_stVector[1], AI_MTH_C_EpsilonPlus)
+                        && MTH_M_bIsNullWithEpsilon(p_stVector[2], AI_MTH_C_EpsilonPlus)) ? TRUE : FALSE);
     return p_stTree;
 }
 
@@ -1404,7 +1398,7 @@ tdstNodeInterpret *__cdecl fn_p_stHierarchySon(
     *p_lValue = (long)FALSE;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    hFather  = (HIE_tdstSuperObject *)AI_M_GetSetParam_p_stSupObjValue(&stParam);
+    hFather  = (HIE_tdstSuperObject *)M_GetSetParam_p_stSupObjValue(&stParam);
 
     h_Dynam = ((struct tdstEngineObject_ *)(HIE_fn_hGetSuperObjectObject(hNewSuperObjPerso)))->h_Dynam;
     if (h_Dynam != (void *)0)

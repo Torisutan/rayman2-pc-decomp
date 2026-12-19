@@ -257,7 +257,7 @@ void CAM_fn_vCineinfoInit(struct tdstEngineObject_ *_p_stObject, enum tdeObjectT
 		case OTI_LoadSavedGame:
 
 			/* 0x00500578 */
-			hTarget = GAM_PC_g_hMainCharacterSO;
+			hTarget = g_stEngineStructure.g_hMainActor;
 			hCineinfo->hInit->hSuperObjectTargeted = hTarget;
 			CAM_fn_vInitCompleteCineinfo(hCineinfo);
 			break;
@@ -273,7 +273,7 @@ void CAM_fn_vCineinfoInit(struct tdstEngineObject_ *_p_stObject, enum tdeObjectT
 
 	 		CAM_fn_vSetCameraInList(hSupObjectCamera);
 
-			hTarget = GAM_PC_g_hMainCharacterSO;
+			hTarget = g_stEngineStructure.g_hMainActor;
 			hCineinfo->hInit->hSuperObjectTargeted = hTarget;
 			CAM_fn_vInitCompleteCineinfo(hCineinfo);
 			break;

@@ -17,9 +17,6 @@ GLI_PC_tdstProgressUi GAM_PC_g_stUiSurface;
 #include "ERM/CpaError.h"
 #include "MOR/MOR.h"
 #include "GAM/AlwAct.h"
-#define GAM_g_hDevice3D             (g_stEngineStructure.hGLDDevice)             /* 0x500454 */
-#define GAM_g_hGLDFixViewport       (g_stEngineStructure.hGLDFixViewport)        /* 0x5004D0 */
-#define GAM_g_ulDisplayMode      (g_stEngineStructure.ulDisplayMode)           /* 0x5003E0 */
 
 void fn_vDisplayFix(void)
 {
@@ -35,7 +32,7 @@ void fn_vDisplayFix(void)
 
     GLI_xClearViewingList();
 
-    if (GLD_bRequestWriteToViewport(GAM_g_hDevice3D, GAM_g_hGLDFixViewport,
+    if (GLD_bRequestWriteToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.hGLDFixViewport,
                                     &g_stEngineStructure.stFixViewportAttr, (unsigned long *)&bEnabledWrite) == 0)
     {
         M_GameFatalError(E_uwGameCantWriteToViewPort);
@@ -43,11 +40,11 @@ void fn_vDisplayFix(void)
 
     GEO_fn_vComputeCameraParametersForCulling(&g_stEngineStructure.stFixViewportAttr, 0.0f);
 
-    HIE_fn_bSendSPOToFixViewport(&g_stEngineStructure.stFixViewportAttr, GAM_g_ulDisplayMode);
+    HIE_fn_bSendSPOToFixViewport(&g_stEngineStructure.stFixViewportAttr, g_stEngineStructure.ulDisplayMode);
     AGO_vDisplayGAUGES(&g_stEngineStructure.stFixViewportAttr);
     GLI_xSendListToViewport(&g_stEngineStructure.stFixViewportAttr);
 
-    if (GLD_bWriteToViewportFinished(GAM_g_hDevice3D, GAM_g_hGLDFixViewport) == 0)
+    if (GLD_bWriteToViewportFinished(g_stEngineStructure.hGLDDevice, g_stEngineStructure.hGLDFixViewport) == 0)
     {
         M_GameFatalError(E_uwGameCantWriteToViewPortFinished);
     }

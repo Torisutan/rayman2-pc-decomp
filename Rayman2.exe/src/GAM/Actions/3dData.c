@@ -323,8 +323,8 @@ void __cdecl fn_v3dDataSetFrameRate(MS_tdxHandleTo3dData h_3dData, unsigned char
 
     if (ucFrameRate > 1)
     {
-        ulNbFrames = (GAM_g_ulAccumulatedTime - h_3dData->ulStartTime) * h_3dData->ucFrameRate;
-        h_3dData->ulStartTime = GAM_g_ulAccumulatedTime - ulNbFrames / ucFrameRate;
+        ulNbFrames = (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - h_3dData->ulStartTime) * h_3dData->ucFrameRate;
+        h_3dData->ulStartTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - ulNbFrames / ucFrameRate;
     }
     h_3dData->ucFrameRate = ucFrameRate;
 }
@@ -338,8 +338,8 @@ void __cdecl fn_v3dDataFactorFrameRate(MS_tdxHandleTo3dData _h3dData, unsigned l
 
     if (ucFrameRate > 1)
     {
-        ulNbFrames = (GAM_g_ulAccumulatedTime - _h3dData->ulStartTime) * _h3dData->ucFrameRate;
-        _h3dData->ulStartTime = GAM_g_ulAccumulatedTime - ulNbFrames / ucFrameRate;
+        ulNbFrames = (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - _h3dData->ulStartTime) * _h3dData->ucFrameRate;
+        _h3dData->ulStartTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - ulNbFrames / ucFrameRate;
         _h3dData->ucFrameRate = ucFrameRate;
     }
 }

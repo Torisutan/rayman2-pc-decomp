@@ -67,7 +67,6 @@ typedef void      (__stdcall *t_SND_RollOffFn)(RollOffParam *);
 
 /* 0x004584F0 */
 typedef void (__stdcall *t_SND_fn_vFreeSndEx)(unsigned char, void *);
-#define SND_RT_fn_vFreeSndEx SND_fn_vFreeSndEx
 #include "SND/sndmem.h"
 
 #include "MMG/CpaMmg.h"
@@ -155,8 +154,6 @@ typedef void (__stdcall *t_SND_fn_vSetDopplerFactorSxd)(long);
 #include "SND/sound3D.h"
 typedef void (__cdecl *t_SND_fn_vSetDopplerFactorSnd)(long);
 
-#define SND_RT_fn_vSetDopplerFactorSnd SND_fn_vSetDopplerFactorSnd
-
 /* 0x00455B50 */
 typedef void (__stdcall *t_SND_fn_vKillEventToObject)(long indice, void *asso);
 
@@ -180,7 +177,6 @@ typedef void (__stdcall *t_SND_fn_vAddHistoric)(
 #define EVT_FANTOME_PTR NULL
 
 #include "SND/sndrnd.h"
-#define SND_RT_fn_rGetRandomSnd SND_fn_rGetRandomSnd
 
 #define SND_C_NO_DETUNING  0
 
@@ -206,11 +202,8 @@ typedef void (__stdcall *t_SND_fn_vSetPosMicro)(void *pMicro, MicroParam *par);
 typedef void (__cdecl   *t_SND_fn_get_param_objet2)(long indice, long type,
                                                     void *evt, void *par,
                                                     long rDeTune, void *prefill);
-#define SND_RT_fn_get_param_objet2 get_param_objet2
 
 typedef void (__stdcall *t_SND_SynchroFn)(void);
-
-#define SND_RT_fn_vSynchroSnd SND_fn_vSynchroSnd
 
 typedef void (__stdcall *t_SND_cbMicroPost)(long indice, void *param);  /* 0x455B80 */
 

@@ -114,8 +114,6 @@ float AI_TEXT_gax_RealParameters[10];  /* 0x004E9500 */
 #include "AI/CFast.h"
 #define AI_M_ucGetProcedureUltra(eProcedureId)   (a_stProcedureTable[eProcedureId].bUltraProcedureFlag)
 
-#define AI_g_p_stUltraOperatorPerso  g_hCurrentSuperObjPerso
-
 #define AI_MAGNET_ON           1
 #define AI_MAGNET_GROWING      2
 #define AI_MAGNET_RECOVERING   3
@@ -352,10 +350,10 @@ static HIE_tdstSuperObject *AI_p_stResolveUltraPerso(
     unsigned char ucUltra, HIE_tdstSuperObject *p_SuperObjPerso)
 {
     HIE_tdstSuperObject *p_stResult = p_SuperObjPerso;
-    if (AI_g_p_stUltraOperatorPerso != NULL && ucUltra != 0)
+    if (g_hCurrentSuperObjPerso != NULL && ucUltra != 0)
     {
-        p_stResult = AI_g_p_stUltraOperatorPerso;
-        AI_g_p_stUltraOperatorPerso = NULL;
+        p_stResult = g_hCurrentSuperObjPerso;
+        g_hCurrentSuperObjPerso = NULL;
     }
     return p_stResult;
 }
@@ -363,8 +361,6 @@ static HIE_tdstSuperObject *AI_p_stResolveUltraPerso(
 #define AI_PRT_hMSPrtSrc(perso)  M_GetMSHandle((perso), MSPrtSrc)
 
 #include "GLI/watrplan.h"
-
-#define AI_M_p_stMindRaw(obj)  AI_M_stGetMindOfSuperObj(obj)
 
 #define AI_C_ACTION_CHANGE_COMPORT            8
 
@@ -409,8 +405,6 @@ extern void fn_vAskToDisplayVignette(char *szName);
 
 #include "GAM/GamOpt.h"
 
-#define AI_M_g_h_StdCamCaracter    (g_stEngineStructure.h_StdCamCaracter)
-
 #define AI_3D_M_pGlobalMatrix(so)  HIE_fn_hGetSuperObjectGlobalMatrix((so))
 #define AI_3D_M_pEngineObj(so)     HIE_fn_hGetSuperObjectObject((so))
 #define AI_3D_M_hDynam(so)         (((struct tdstEngineObject_ *)AI_3D_M_pEngineObj(so))->h_Dynam)
@@ -426,7 +420,6 @@ static __inline void fn_v3dDataSetAnimMatrixHasChanged(MS_tdxHandleTo3dData h_3d
 
 #include "GAM/Basic.h"
 
-#define AI_SPO_g_p_stMainActor                 GAM_PC_g_hMainCharacterSO
 #include "GAM/Actions/SectInfo.h"
 #include "GLD/GLD_Pub.h"
 
@@ -448,9 +441,6 @@ static __inline void fn_v3dDataSetAnimMatrixHasChanged(MS_tdxHandleTo3dData h_3d
 #include "GLI/Init_Gli_helpers.h"
 
 #include "GAM/STRUCTUR/Engmode.h"
-
-#define AI_DAT_xGlobalMecReal0  MEC_g_xBaseCoeff
-#define AI_DAT_xGlobalMecReal1  MEC_g_xWalkCoeff
 
 #include "MEC/dnmdynam.h"
 
@@ -569,7 +559,7 @@ tdstNodeInterpret *__cdecl fn_p_stMiscNoProcedure(
 
     case eProc_BreakAI:
     {
-        AI_tdstMind *p_stMind  = AI_M_p_stMindRaw(p_SuperObjPerso);
+        AI_tdstMind *p_stMind  = AI_M_stGetMindOfSuperObj(p_SuperObjPerso);
         void        *p_stIntel = (p_stMind->bDoingIntel != 0)
                                      ? (void *)AI_M_p_stGetIntelligence(p_stMind)
                                      : (void *)AI_M_p_stGetReflex(p_stMind);
@@ -751,7 +741,7 @@ tdstNodeInterpret *__cdecl fn_p_stMiscProcedure(HIE_tdstSuperObject *p_SuperObjP
         break;
 
     case eProc_SetMainActor:
-        AI_g_p_stMainActor = M_GetSetParam_p_stSupObjValue(&stValue);
+        g_stEngineStructure.g_hNextMainActor = M_GetSetParam_p_stSupObjValue(&stValue);
         return p_stTree;
         break;
 
@@ -824,9 +814,9 @@ tdstNodeInterpret *__cdecl fn_p_stDynamProcedure(
     {
     case eProc_ForcePersoAveragePosition:
         {
-            if (AI_M_g_h_StdCamCaracter != NULL)
+            if (g_stEngineStructure.h_StdCamCaracter != NULL)
             {
-                MS_tdxHandleToCineinfo hCineinfo = M_GetMSHandle(AI_M_g_h_StdCamCaracter, Cineinfo);
+                MS_tdxHandleToCineinfo hCineinfo = M_GetMSHandle(g_stEngineStructure.h_StdCamCaracter, Cineinfo);
 
                 if (CAM_fn_hCineInfoGetSuperObjectTargeted(hCineinfo->hCurrent) == hNewSuperObjPerso)
                 {
@@ -1976,7 +1966,7 @@ tdstNodeInterpret *__cdecl fn_p_stChangeComportIntelligenceProcedure(
 
     M_EvalNextParameter(&stParam);
     p_stAimedObject = M_GetSetParam_p_stSupObjValue(&stParam);
-    p_stMind = AI_M_p_stMindRaw(p_stAimedObject);
+    p_stMind = AI_M_stGetMindOfSuperObj(p_stAimedObject);
 
     M_EvalNextParameter(&stParam);
 
@@ -2013,7 +2003,7 @@ tdstNodeInterpret *__cdecl fn_p_stChangeComportReflexProcedure(
 
     M_EvalNextParameter(&stParam);
     p_stAimedObject = M_GetSetParam_p_stSupObjValue(&stParam);
-    p_stMind = AI_M_p_stMindRaw(p_stAimedObject);
+    p_stMind = AI_M_stGetMindOfSuperObj(p_stAimedObject);
 
     M_EvalNextParameter(&stParam);
 
@@ -2028,7 +2018,7 @@ tdstNodeInterpret *__cdecl fn_p_stChangeMyComportIntelligenceProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     AI_tdstGetSetParam    stParam;
-    AI_tdstMind          *p_stMind = AI_M_p_stMindRaw(p_SuperObjPerso);
+    AI_tdstMind          *p_stMind = AI_M_stGetMindOfSuperObj(p_SuperObjPerso);
     tdstNodeInterpret *p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
 
     AI_v_InternalChangeComportProcedure(
@@ -2042,7 +2032,7 @@ tdstNodeInterpret *__cdecl fn_p_stChangeMyComportReflexProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     AI_tdstGetSetParam    stParam;
-    AI_tdstMind          *p_stMind = AI_M_p_stMindRaw(p_SuperObjPerso);
+    AI_tdstMind          *p_stMind = AI_M_stGetMindOfSuperObj(p_SuperObjPerso);
     tdstNodeInterpret *p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
 
     AI_v_InternalChangeComportProcedure(
@@ -2056,7 +2046,7 @@ tdstNodeInterpret *__cdecl fn_p_stChangeMyComportIntelligenceAndReflexProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     AI_tdstGetSetParam    stParam;
-    AI_tdstMind          *p_stMind = AI_M_p_stMindRaw(p_SuperObjPerso);
+    AI_tdstMind          *p_stMind = AI_M_stGetMindOfSuperObj(p_SuperObjPerso);
     void                 *p_stIntellComport, *p_stReflexComport;
     tdstNodeInterpret *p_stNext;
 
@@ -2196,7 +2186,7 @@ tdstNodeInterpret *__cdecl fn_p_stStringProc(
     switch (eProcedureId)
     {
     case eProc_ChangeLanguage:
-        GAM_g_ucCurrentLanguage = stParam.uParam.ucValue;
+        g_stEngineStructure.ucCurrentLanguage = stParam.uParam.ucValue;
         GAM_fn_vWriteStringInUbiIniFile(
             "RAYMAN2", "Language",
             ((tdstLanguageStructure *)g_stEngineStructure.p_stLanguageTable)[stParam.uParam.ucValue].szLanguageCode);
@@ -3231,7 +3221,7 @@ tdstNodeInterpret *__cdecl fn_p_stWorldMapProc(
     {
     case eProc_SetGlobalCounter:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        GAM_g_ucLevelGlobalCounter = stParam.uParam.ucValue;
+        g_stEngineStructure.ucLevelGlobalCounter = stParam.uParam.ucValue;
         break;
 
     case eProc_GetUsedExitIdentifier:
@@ -3249,7 +3239,7 @@ tdstNodeInterpret *__cdecl fn_p_stWorldMapProc(
         else
             M_Full_GetSetParam_Integer(&stParam, g_stEngineStructure.ucPreviousLevel);
 
-        ucVarId = fn_ucSetDsgVar(ucVarId, 0, AI_M_p_stMindRaw(p_SuperObjPerso), &stParam);
+        ucVarId = fn_ucSetDsgVar(ucVarId, 0, AI_M_stGetMindOfSuperObj(p_SuperObjPerso), &stParam);
 
         ucVarId  = (unsigned char)M_ucVarIdInterpret(p_stTree);
         p_stTree ++;
@@ -3261,7 +3251,7 @@ tdstNodeInterpret *__cdecl fn_p_stWorldMapProc(
         else
             M_Full_GetSetParam_Integer(&stParam, g_stEngineStructure.ucExitIdToQuitPrevLevel);
 
-        ucVarId = fn_ucSetDsgVar(ucVarId, 0, AI_M_p_stMindRaw(p_SuperObjPerso), &stParam);
+        ucVarId = fn_ucSetDsgVar(ucVarId, 0, AI_M_stGetMindOfSuperObj(p_SuperObjPerso), &stParam);
         break;
     }
 
@@ -3753,8 +3743,8 @@ tdstNodeInterpret *__cdecl fn_p_SetMechanicRealParameter(
         DNM_fn_vSetHangingLimit (pstDynamic,xValue);
         break;
 
-    case AI_PC_C_MecSetBaseCoeff : AI_DAT_xGlobalMecReal0 = xValue; break;
-    case AI_PC_C_MecSetWalkCoeff : AI_DAT_xGlobalMecReal1 = xValue; break;
+    case AI_PC_C_MecSetBaseCoeff : MEC_g_xBaseCoeff = xValue; break;
+    case AI_PC_C_MecSetWalkCoeff : MEC_g_xWalkCoeff = xValue; break;
 
     default:
         break;
@@ -6447,7 +6437,7 @@ tdstNodeInterpret *__cdecl fn_p_stSPOSuperimpoed(
 
 		fn_vSectInfoSetCurrentSector(
 			M_GetMSHandle(hNewSuperObjPerso,SectInfo),
-			fn_h_SectInfoGetCurrentSector(M_GetMSHandle(AI_SPO_g_p_stMainActor,SectInfo))
+			fn_h_SectInfoGetCurrentSector(M_GetMSHandle(g_stEngineStructure.g_hMainActor,SectInfo))
 		);
 		fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hNewSuperObjPerso,SectInfo)),hNewSuperObjPerso);
 		return p_stTree;

@@ -73,7 +73,7 @@ void __cdecl fn_vStdGameFree(struct tdstEngineObject_ *p_stObject)
         M_GameFatalError(E_uwGameMiniStructNull);
 
     fn_vStdGameFreeInitValueSAI(p_stObject->h_StandardGame);
-    if (p_stObject == HIE_fn_hGetSuperObjectObject(GAM_PC_g_hMainCharacterSO))
+    if (p_stObject == HIE_fn_hGetSuperObjectObject(g_stEngineStructure.g_hMainActor))
         fn_vStdGamePlayerFreeInitValueSAI(p_stObject->h_StandardGame);
     M_GameFreeInHLM(p_stObject->h_StandardGame);
 }

@@ -42,7 +42,7 @@ void __cdecl fn_vGenerateFoamInStreak(tdstWaterStreakEffect *_hWaterStreak, long
     unsigned long ulNow;
     tdstWaterFoam *p_stFoam;
 
-    ulNow = GAM_g_ulAccumulatedTime;
+    ulNow = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
     if ((_hWaterStreak->ulLastTimeOfShift - ulNow) <= (unsigned long)_hWaterStreak->lTimeBetweenTwoShifts)
         return;
     _hWaterStreak->ulLastTimeOfShift = ulNow;
@@ -76,7 +76,7 @@ void __cdecl fn_vWaterStreakEffect(void *_p_stViewportAttr, void *_hCharacter, l
         hWaterStreak = (tdstWaterStreakEffect *)fn_hMSPrtSrcGetWaterStreakGenerator(hMSPrtSrc);
         if (hWaterStreak == 0)
             return;
-        lElapsedTime = GAM_g_ulUsefulDeltaTime;
+        lElapsedTime = g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
         if (fn_bIsCharacterCrossingASurfaceOfWater((HIE_tdstSuperObject *)_hCharacter, &stV))
             fn_vGenerateFoamInStreak(hWaterStreak, lElapsedTime, &stV);
         fn_vTreatWaterStreak(hWaterStreak, lElapsedTime);

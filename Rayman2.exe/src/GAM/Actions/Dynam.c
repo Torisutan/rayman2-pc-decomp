@@ -18,8 +18,6 @@
 #define DNM_C_xCloneBaseBytes      0x154
 #define DNM_C_xCloneReportBytes    sizeof(DNM_tdstReport)
 
-#define DNM_fn_p_stDynamGetDynamics    fn_p_stDynamGetDynamics
-
 #include "DNM/DNM_types.h"
 #include "GMT/GMT_types.h"
 #include "TMP/Tmp_Ext.h"
@@ -287,7 +285,7 @@ DNM_tdstDynamics * __cdecl fn_p_stDynamGetDynamicsSO(HIE_tdstSuperObject *hSupOb
 
         h_Dynam = h_Object->h_Dynam;
         if (h_Dynam)
-            p_stDynamics = (DNM_tdstDynamics *)DNM_fn_p_stDynamGetDynamics(h_Dynam);
+            p_stDynamics = (DNM_tdstDynamics *)fn_p_stDynamGetDynamics(h_Dynam);
     }
 
     return p_stDynamics;

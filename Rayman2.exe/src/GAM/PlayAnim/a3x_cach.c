@@ -25,8 +25,6 @@
 #define A3X_xInterpParamScale (*(const float *)&A3X_xInterpParamScale_bits)
 #define A3X_xInterpParamOne   (-1.0f)
 
-#define g_ulCurrentTimerCount GAM_g_ulAccumulatedTime
-
 #include "GAM/PlayAnim/PlayAnim.h"
 #include "GAM/Actions/StdGame.h"
 

@@ -38,10 +38,6 @@ tdstStackInfos	tdstStacks[eStackNbMax]=
 tdstMorphData  *p_stMorphData;
 tdstEvent      *p_stEvents;
 
-#define GAM_g_ucMmgModuleId       g_ucGEOModuleId        /* 0x0049fbbc */
-#define GAM_g_ucMmgMode           g_ucGEOMMemMallocMode  /* 0x0049fbc0 */
-#define GAM_g_bDynamicAllocation  GEO_g_bDynamicAllocation  /* 0x00501524 */
-
 #include "GEO/GeoMem.h"
 
 #include "GAM/PlayAnim/Interpol/a3x_int.h"
@@ -79,7 +75,7 @@ void fn_v_InitInterpol(void)
     if (GAM_g_ulSkipStackAlloc != 0 || SNA_fn_ucGetLoadType() == 1)
         goto build_sine_table;
 
-    ucSavedMode = GAM_g_ucMmgMode;
+    ucSavedMode = g_ucGEOMMemMallocMode;
     GEO_xSelectMemoryChannel(1);
 
     iStack     = 0;

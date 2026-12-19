@@ -48,22 +48,20 @@ void __cdecl GLI_ComputeClippingMask(struct GLI_tdstInternalGlobalValuesFor3dEng
 
 #include "GLI/u_Draw.h"
 
-#define GLI_g_xInternalAlpha (GLI_BIG_GLOBALS->xGlobalAlpha)
-
 void __cdecl GLI_vSetGlobalAlpha(float xAlpha)
 {
-    GLI_g_xInternalAlpha = xAlpha * (1.0f / 255.0f);
-    if (GLI_g_xInternalAlpha > 1.0f) {
-        GLI_g_xInternalAlpha = 1.0f;
+    GLI_BIG_GLOBALS->xGlobalAlpha = xAlpha * (1.0f / 255.0f);
+    if (GLI_BIG_GLOBALS->xGlobalAlpha > 1.0f) {
+        GLI_BIG_GLOBALS->xGlobalAlpha = 1.0f;
     }
-    if (GLI_g_xInternalAlpha < 0.0f) {
-        GLI_g_xInternalAlpha = 0.0f;
+    if (GLI_BIG_GLOBALS->xGlobalAlpha < 0.0f) {
+        GLI_BIG_GLOBALS->xGlobalAlpha = 0.0f;
     }
 }
 
 MTH_tdxReal GLI_vGetGlobalAlpha(void)
 {
-    return GLI_g_xInternalAlpha * 255.0f;
+    return GLI_BIG_GLOBALS->xGlobalAlpha * 255.0f;
 }
 
 void __cdecl fn_vComputeChromeEffect(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals)

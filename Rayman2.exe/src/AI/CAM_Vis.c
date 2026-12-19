@@ -904,7 +904,7 @@ void CAM_fn_vTestBadVisibility(CAM_tdstUpdateCamera	*_p_stStruct)
 	)
 		return;
 
-	_p_stStruct->hCineinfo->xCounter2 = MTH_M_xAdd(_p_stStruct->hCineinfo->xCounter2,MTH_M_xLongToReal(GAM_g_ulUsefulDeltaTime));
+	_p_stStruct->hCineinfo->xCounter2 = MTH_M_xAdd(_p_stStruct->hCineinfo->xCounter2,MTH_M_xLongToReal(g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime));
 
 	if(MTH_M_bLess(_p_stStruct->hCineinfo->xCounter2 , CAM_C_xTickTimeTestVisibility))
 		return;
@@ -914,7 +914,7 @@ void CAM_fn_vTestBadVisibility(CAM_tdstUpdateCamera	*_p_stStruct)
 	if(MTH_M_bIsNull(_p_stStruct->hCineinfo->xCounter3))
 	{
 
-		if(MTH_M_bGreater(_p_stStruct->hCineinfo->xCounter4 , MTH_M_xMul(MTH_M_xLongToReal(10000),GAM_g_xFrameLength)))
+		if(MTH_M_bGreater(_p_stStruct->hCineinfo->xCounter4 , MTH_M_xMul(MTH_M_xLongToReal(10000),g_stEngineStructure.stEngineTimer.xFrameLength)))
 
 				cCanTestStatic = 0;
 			else
@@ -948,7 +948,7 @@ void CAM_fn_vTestBadVisibility(CAM_tdstUpdateCamera	*_p_stStruct)
 		return;
 	}
 
-	_p_stStruct->hCineinfo->xCounter3 = MTH_M_xAdd(_p_stStruct->hCineinfo->xCounter3,MTH_M_xLongToReal(GAM_g_ulUsefulDeltaTime));
+	_p_stStruct->hCineinfo->xCounter3 = MTH_M_xAdd(_p_stStruct->hCineinfo->xCounter3,MTH_M_xLongToReal(g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime));
 
 	if(MTH_M_bGreater(_p_stStruct->hCineinfo->xCounter3 , CAM_C_xTickTimeFailureCantSee))
 	{
@@ -1133,7 +1133,7 @@ void CAM_fn_vCheckForABetterPos(CAM_tdstUpdateCamera *_p_stStruct)
 	MTH3D_tdstVector	stComputeVector;
 	char				cRes;
 
-	_p_stStruct->hCineinfo->xCounter1 = MTH_M_xAdd((_p_stStruct->hCineinfo->xCounter1),MTH_M_xLongToReal(GAM_g_ulUsefulDeltaTime));
+	_p_stStruct->hCineinfo->xCounter1 = MTH_M_xAdd((_p_stStruct->hCineinfo->xCounter1),MTH_M_xLongToReal(g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime));
 
 	if(MTH_M_bGreaterEqual(_p_stStruct->hCineinfo->xCounter1 , CAM_C_xTickTimeFindBetterPos) && (!(CONSTANT_NOBETTERPOS)) && _p_stStruct->hCineinfo->bCanDoBestPos)
 	{

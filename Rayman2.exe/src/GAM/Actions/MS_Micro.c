@@ -203,7 +203,7 @@ long __cdecl RetMicroSonoreVX(long indice)
 		{
 			MTH_tdxReal xInvDTInSecond;
 
-			xInvDTInSecond = MTH_M_xDiv(MTH_M_xConstFloatToReal(1000.f),MTH_M_xLongToReal(GAM_g_ulUsefulDeltaTime));
+			xInvDTInSecond = MTH_M_xDiv(MTH_M_xConstFloatToReal(1000.f),MTH_M_xLongToReal(g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime));
 
 			xResult = MTH_M_xMul(MTH3D_M_xGetXofVector(DNM_M_p_stReportGetLastMove(DNM_M_p_stDynamicsGetReport(p_stDynamics))),xInvDTInSecond);
 		}
@@ -241,7 +241,7 @@ long __cdecl RetMicroSonoreVY(long indice)
 		{
 			MTH_tdxReal xInvDTInSecond;
 
-			xInvDTInSecond = MTH_M_xDiv(MTH_M_xConstFloatToReal(1000.f),MTH_M_xLongToReal(GAM_g_ulUsefulDeltaTime));
+			xInvDTInSecond = MTH_M_xDiv(MTH_M_xConstFloatToReal(1000.f),MTH_M_xLongToReal(g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime));
 
 			xResult = MTH_M_xMul(MTH3D_M_xGetYofVector(DNM_M_p_stReportGetLastMove(DNM_M_p_stDynamicsGetReport(p_stDynamics))),xInvDTInSecond);
 		}
@@ -279,7 +279,7 @@ long __cdecl RetMicroSonoreVZ(long indice)
 		{
 			MTH_tdxReal xInvDTInSecond;
 
-			xInvDTInSecond = MTH_M_xDiv(MTH_M_xConstFloatToReal(1000.f),MTH_M_xLongToReal(GAM_g_ulUsefulDeltaTime));
+			xInvDTInSecond = MTH_M_xDiv(MTH_M_xConstFloatToReal(1000.f),MTH_M_xLongToReal(g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime));
 
 			xResult = MTH_M_xMul(MTH3D_M_xGetZofVector(DNM_M_p_stReportGetLastMove(DNM_M_p_stDynamicsGetReport(p_stDynamics))),xInvDTInSecond);
 		}

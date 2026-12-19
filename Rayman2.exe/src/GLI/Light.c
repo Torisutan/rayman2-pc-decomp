@@ -34,8 +34,6 @@ unsigned char GLI_PC_g_aucActiveLightForChar[C_lMaxLightInViewport];
 #include "GLI/GLI_BigGlobals.h"
 #include "GLI/light.h"
 
-#define GLI_PC_xFastRecip(xValue) MTH_fn_fInverseOpt(xValue)
-
 void        (*GLI_PC_g_pfnBlendLightColour)(void) = NULL;    /* 0x004A7288 */
 MTH3D_tdstVector GLI_PC_g_stLocalOrigin = { 0 };             /* 0x004A7290 */
 float        *GLI_PC_g_pxLightColour = NULL;                 /* 0x004A729C */
@@ -43,7 +41,6 @@ float        *GLI_PC_g_pxAccumCursor = NULL;                 /* 0x004A72A0 */
 float         GLI_PC_g_xLightFactor = 0.0f;                  /* 0x004A72A4 */
 
 #include "MTH/MTH_fopt.h"
-#define GLI_PC_xFastInvSqrt  MTH_fn_fInvSquareRootOpt
 
 void __cdecl GLI_PC_fn_vBlendLightColorRGBA(void);
 
@@ -375,14 +372,14 @@ void __cdecl GLI_vSendObjectToSphericalLightNoScale(struct GLI_tdstLight_ *p_stL
             if (xRsq < xNear2) {
                 GLI_PC_g_xLightFactor = MTH3D_M_xDotProductVector(p_xNrm, &stDiff);
                 if (GLI_PC_g_xLightFactor < 0.0) {
-                    xInv = GLI_PC_xFastInvSqrt(xRsq);
+                    xInv = MTH_fn_fInvSquareRootOpt(xRsq);
                     GLI_PC_g_xLightFactor = -(xInv * GLI_PC_g_xLightFactor);
                     (*GLI_PC_g_pfnBlendLightColour)();
                 }
             } else if (xRsq < xFar2) {
                 GLI_PC_g_xLightFactor = MTH3D_M_xDotProductVector(p_xNrm, &stDiff);
                 if (GLI_PC_g_xLightFactor < 0.0) {
-                    xInv = GLI_PC_xFastInvSqrt(xRsq);
+                    xInv = MTH_fn_fInvSquareRootOpt(xRsq);
                     GLI_PC_g_xLightFactor = (xRsq - xFar2) * xInv * xInvSpan * GLI_PC_g_xLightFactor;
                     (*GLI_PC_g_pfnBlendLightColour)();
                 }
@@ -446,7 +443,7 @@ void __cdecl GLI_vSendObjectToSphericalLight(struct GLI_tdstLight_ *p_stLight, G
                         MTH3D_M_vSubVector(&stDiff, p_xVtx, &GLI_PC_g_stLocalOrigin);
                         GLI_PC_g_xLightFactor = MTH3D_M_xDotProductVector(p_xNrm, &stDiff);
                         if (GLI_PC_g_xLightFactor < 0.0) {
-                            xInv = GLI_PC_xFastInvSqrt(xRsq);
+                            xInv = MTH_fn_fInvSquareRootOpt(xRsq);
                             GLI_PC_g_xLightFactor = (xRsq - xFar2) * xInv * xScale * GLI_PC_g_xLightFactor;
                             (*GLI_PC_g_pfnBlendLightColour)();
                         }
@@ -458,7 +455,7 @@ void __cdecl GLI_vSendObjectToSphericalLight(struct GLI_tdstLight_ *p_stLight, G
                     MTH3D_M_vSubVector(&stDiff, p_xVtx, &GLI_PC_g_stLocalOrigin);
                     GLI_PC_g_xLightFactor = MTH3D_M_xDotProductVector(p_xNrm, &stDiff);
                     if (GLI_PC_g_xLightFactor < 0.0) {
-                        xInv = GLI_PC_xFastInvSqrt(xRsq);
+                        xInv = MTH_fn_fInvSquareRootOpt(xRsq);
                         GLI_PC_g_xLightFactor = -(xInv * xMaxScale * GLI_PC_g_xLightFactor);
                         (*GLI_PC_g_pfnBlendLightColour)();
                     }
@@ -703,7 +700,7 @@ void __cdecl GLI_vSendObjectToHotSpotLight(struct GLI_tdstLight_ *p_stLight, GEO
                 continue;
             }
             xSum = xDz * xDz + xDy * xDy;
-            xRatio = GLI_PC_xFastRecip(xSq) * xSum;
+            xRatio = MTH_fn_fInverseOpt(xSq) * xSum;
             if (!(xRatio < p_stLight->xBigTangent)) {
                 continue;
             }
@@ -732,7 +729,7 @@ void __cdecl GLI_vSendObjectToHotSpotLight(struct GLI_tdstLight_ *p_stLight, GEO
                 xW = MTH_fn_fSquareRootOpt(axP[0] * axP[0] + axP[1] * axP[1] + axP[2] * axP[2]) * xAbs;
             }
             if (0.0f < xW) {
-                xInv = GLI_PC_xFastRecip(xDx);
+                xInv = MTH_fn_fInverseOpt(xDx);
                 lCellX = (long)(p_stLight->stZBuffer.xCoefX * xDy * xInv);
                 lCellY = (long)(p_stLight->stZBuffer.xCoefY * xDz * xInv);
                 lHalf = p_stLight->stZBuffer.lSizeX >> 1;
@@ -782,7 +779,7 @@ void __cdecl GLI_vSendObjectToHotSpotLight(struct GLI_tdstLight_ *p_stLight, GEO
                 continue;
             }
             xSum = xDz * xDz + xDy * xDy;
-            xRatio = GLI_PC_xFastRecip(xSq) * xSum;
+            xRatio = MTH_fn_fInverseOpt(xSq) * xSum;
             if (!(xRatio < p_stLight->xBigTangent)) {
                 continue;
             }
@@ -934,13 +931,13 @@ float __cdecl GLI_xGetParallelBoxCoefficient(float xValue, float xOuterLo, float
         xDenom = xInnerLo - xOuterLo;
         if (MTH_M_bDifferentZero(xDenom)) {
             /* 0x4286B0 */
-            xRes = (xValue - xOuterLo) * GLI_PC_xFastRecip(xDenom);
+            xRes = (xValue - xOuterLo) * MTH_fn_fInverseOpt(xDenom);
         }
     }
     else if (xValue > xInnerHi) {
         xDenom = xInnerHi - xOuterHi;
         if (MTH_M_bDifferentZero(xDenom)) {
-            xRes = (xValue - xOuterHi) * GLI_PC_xFastRecip(xDenom);
+            xRes = (xValue - xOuterHi) * MTH_fn_fInverseOpt(xDenom);
         }
     }
     return xRes;

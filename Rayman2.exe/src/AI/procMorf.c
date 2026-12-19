@@ -78,8 +78,6 @@
 #include "AI/CFast.h"
 #define AI_M_ucGetProcedureUltra(eProcedureId)   (a_stProcedureTable[eProcedureId].bUltraProcedureFlag)
 
-#define AI_g_p_stUltraOperatorPerso  g_hCurrentSuperObjPerso
-
 #define AI_MAGNET_ON           1
 #define AI_MAGNET_GROWING      2
 #define AI_MAGNET_RECOVERING   3
@@ -91,8 +89,6 @@
 #define AI_PRT_hMSPrtSrc(perso)  M_GetMSHandle((perso), MSPrtSrc)
 
 #include "GLI/watrplan.h"
-
-#define AI_M_p_stMindRaw(obj)  AI_M_stGetMindOfSuperObj(obj)
 
 #define AI_C_ACTION_CHANGE_COMPORT            8
 
@@ -120,8 +116,6 @@
 
 #include "GAM/GamOpt.h"
 
-#define AI_M_g_h_StdCamCaracter    (g_stEngineStructure.h_StdCamCaracter)
-
 #define AI_3D_M_pGlobalMatrix(so)  HIE_fn_hGetSuperObjectGlobalMatrix((so))
 #define AI_3D_M_pEngineObj(so)     HIE_fn_hGetSuperObjectObject((so))
 #define AI_3D_M_hDynam(so)         (((struct tdstEngineObject_ *)AI_3D_M_pEngineObj(so))->h_Dynam)
@@ -132,7 +126,6 @@
 
 #include "GAM/Basic.h"
 
-#define AI_SPO_g_p_stMainActor                 GAM_PC_g_hMainCharacterSO
 #include "GAM/Actions/SectInfo.h"
 #include "GLD/GLD_Pub.h"
 
@@ -156,9 +149,6 @@
 #include "GLI/Init_Gli_helpers.h"
 
 #include "GAM/STRUCTUR/Engmode.h"
-
-#define AI_DAT_xGlobalMecReal0  MEC_g_xBaseCoeff
-#define AI_DAT_xGlobalMecReal1  MEC_g_xWalkCoeff
 
 #include "MEC/dnmdynam.h"
 

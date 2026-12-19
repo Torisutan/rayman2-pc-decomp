@@ -13,13 +13,13 @@ extern char gcGlobAleat;   /* 0x004A7070 */
 /* 0x004A544C */
 extern char AI_CAM_gs_cCanTestStatic;
 
-EXTERN char AI_CAM_c_RefAxisIsAlreadyComputed;
-EXTERN char AI_CAM_c_NoDynChangeTheta;
+EXTERN char cRefAxisIsAlreadyComputed;
+EXTERN char cNoDynChangeTheta;
 EXTERN long AI_MAGIC_iPoints;
 EXTERN long AI_MAGIC_iPointsMax;
 EXTERN float AI_AIR_xPoints;
 EXTERN float AI_AIR_xPointsMax;
-EXTERN unsigned long AI_g_xMask;
+EXTERN unsigned long g_xMask;
 extern unsigned long AI_PC_g_ulReinitAIAtLevelChange;
 EXTERN unsigned char bSomethingDone;
 
@@ -37,8 +37,6 @@ EXTERN long AI_PAD_lCurYValue;
 #endif
 
 extern int iNumLoop;
-
-#define AI_g_p_stMainActor             (g_stEngineStructure.g_hNextMainActor)
 
 #undef EXTERN
 #if !defined(D_AI_VariableDefine)

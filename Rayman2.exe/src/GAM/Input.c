@@ -29,19 +29,19 @@ void fnIncDeltaTime(void)
     unsigned long ulDelta;
     stTimerCount  stNow;
 
-    TMR_fn_wReadTimer(GAM_g_sTimerHandle, &stNow);
+    TMR_fn_wReadTimer(g_stEngineStructure.stEngineTimer.sTimerHandle, &stNow);
 
-    ulDelta = (stNow.m_ulHighPart == GAM_g_ulCurrentTimerCountHigh)
-              ? (stNow.m_ulLowPart - GAM_g_ulCurrentTimerCountLow)
-              : (stNow.m_ulLowPart - GAM_g_ulCurrentTimerCountLow);
-    if (GAM_g_ulCurrentTimerCountLow >= ulDelta)
+    ulDelta = (stNow.m_ulHighPart == g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulHighPart)
+              ? (stNow.m_ulLowPart - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart)
+              : (stNow.m_ulLowPart - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart);
+    if (g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart >= ulDelta)
     {
-        GAM_g_ulCurrentTimerCountLow = GAM_g_ulCurrentTimerCountLow - ulDelta;
+        g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart = g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart - ulDelta;
     }
     else
     {
-        GAM_g_ulCurrentTimerCountLow  = GAM_g_ulCurrentTimerCountLow - ulDelta;
-        GAM_g_ulCurrentTimerCountHigh = GAM_g_ulCurrentTimerCountHigh - 1;
+        g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart  = g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart - ulDelta;
+        g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulHighPart = g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulHighPart - 1;
     }
 }
 #include "IPT/IPT.h"

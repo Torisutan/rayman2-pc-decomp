@@ -374,7 +374,7 @@ void __cdecl fn_vSnifThePlayerIsDead(void)
 
 void __cdecl fn_vSnifThePlayerIsDeadWithResurrectionAt(HIE_tdxHandleToSuperObject _hCharacterPositionOne, HIE_tdxHandleToSuperObject _hCharacterPositionTwo)
 {
-    HIE_tdxHandleToSuperObject hMaincharacter = GAM_PC_g_hMainCharacterSO;
+    HIE_tdxHandleToSuperObject hMaincharacter = g_stEngineStructure.g_hMainActor;
 
     g_stEngineStructure.bResurection = FALSE;
 

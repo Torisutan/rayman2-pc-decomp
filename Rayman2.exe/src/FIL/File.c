@@ -34,10 +34,8 @@ typedef char FIL_RiffScratch_size_check[
 
 unsigned char g_stInternalGeneral;
 #define FIL_g_aucRiffHeaderScratch ((char *)&FIL_g_stRiffHeaderScratch)
-#define FIL_g_ulRiffPayloadSize    (FIL_g_stRiffHeaderScratch.ulPayloadSize)
 #define FIL_g_aucRiffTypeScratch   ((char *)FIL_g_stRiffHeaderScratch.aucType)
 #define FIL_g_aucRiffChunkScratch  ((char *)&FIL_g_stRiffChunkScratch)
-#define FIL_g_ulRiffChunkSize      (FIL_g_stRiffChunkScratch.ulChunkSize)
 
 #include "FIL/FIL_Pub.h"
 

@@ -44,10 +44,8 @@ typedef char FIL_RiffScratch_size_check[
 FIL_tdstRiffHeaderScratch FIL_g_stRiffHeaderScratch;
 FIL_tdstRiffChunkScratch  FIL_g_stRiffChunkScratch;
 #define FIL_g_aucRiffHeaderScratch ((char *)&FIL_g_stRiffHeaderScratch)
-#define FIL_g_ulRiffPayloadSize    (FIL_g_stRiffHeaderScratch.ulPayloadSize)
 #define FIL_g_aucRiffTypeScratch   ((char *)FIL_g_stRiffHeaderScratch.aucType)
 #define FIL_g_aucRiffChunkScratch  ((char *)&FIL_g_stRiffChunkScratch)
-#define FIL_g_ulRiffChunkSize      (FIL_g_stRiffChunkScratch.ulChunkSize)
 
 #include "FIL/FIL_Pub.h"
 
@@ -250,7 +248,7 @@ long __cdecl fn_lCheckForFileinAVI(FILE *pFile,
         (strncmp(FIL_g_aucRiffHeaderScratch, "RIFF", 4) == 0) &&
         (strncmp(FIL_g_aucRiffTypeScratch, "AVI ", 4) == 0))
     {
-        lScanEnd = (long)(FIL_g_ulRiffPayloadSize + 8);
+        lScanEnd = (long)(FIL_g_stRiffHeaderScratch.ulPayloadSize + 8);
         ucNameLength = 0;
         lPos = s_ftell(pFile);
         while ((lPos != -1) && (lPos < lScanEnd))
@@ -265,7 +263,7 @@ long __cdecl fn_lCheckForFileinAVI(FILE *pFile,
                 lResult = s_ftell(pFile);
                 break;
             }
-            if (s_fseek(pFile, (long)((FIL_g_ulRiffChunkSize & 1) + FIL_g_ulRiffChunkSize), SEEK_CUR) != 0)
+            if (s_fseek(pFile, (long)((FIL_g_stRiffChunkScratch.ulChunkSize & 1) + FIL_g_stRiffChunkScratch.ulChunkSize), SEEK_CUR) != 0)
                 break;
             lPos = s_ftell(pFile);
         }

@@ -1,6 +1,8 @@
 #ifndef GAM_STRUCTUR_ENGMODE_H
 #define GAM_STRUCTUR_ENGMODE_H
 
+#include "TMR/TMR.h"
+
 #define C_NumberOfCounter 16
 
 enum

@@ -10,8 +10,6 @@
 
 #include "HIE/HieSpObj.h"
 
-#define HIE_g_p_stCurrentInCamCoordsMatrix g_p_stCurrentInCamCoordsMatrix
-
 #include "SPO/HieMtStk.h"
 #include "SPO/HieConst.h"
 

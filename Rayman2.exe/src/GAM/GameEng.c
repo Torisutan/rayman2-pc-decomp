@@ -25,19 +25,14 @@
 #include "DNM/DNM_types.h"
 #include "GAM/ToolCam.h"
 
-#define GAM_M_pc_hMainCharacterSO   GAM_PC_g_hMainCharacterSO
-
+/* 0x0040b060 */
 void fn_vRecurseDestructChildLink(HIE_tdstSuperObject *_hSuperObjRoot);
 
 void fn_vClearDynamicHierarchy(HIE_tdstSuperObject *_hSOCurrentSector);
 
 void fn_vDesinitInactivePerso();
 
-#define GAM_g_hMainCharacterSO   (g_stEngineStructure.g_hMainActor)
-
-#define GAM_g_cCameraMode        (g_stEngineStructure.cCameraMode)             /* 0x500FAC */
 #include "GAM/STRUCTUR/Engmode.h"
-#define GAM_g_ulDisplayMode      (g_stEngineStructure.ulDisplayMode)           /* 0x5003E0 */
 
 #include "MEC/dnmcame.h"
 
@@ -51,13 +46,8 @@ void fn_vDesinitInactivePerso();
 #include "DNM/DNM_types.h"
 #include "GAM/Actions/cineinfo.h"
 
-#define GAM_g_hDevice3D             (g_stEngineStructure.hGLDDevice)             /* 0x500454 */
-#define GAM_g_hViewport3D           (g_stEngineStructure.hGLDViewport)           /* 0x500456 */
-#define GAM_g_hGLDFixViewport       (g_stEngineStructure.hGLDFixViewport)        /* 0x5004D0 */
-#define GAM_g_hDrawSemaphore        (g_stEngineStructure.hDrawSem)               /* 0x5004CC */
 /* 0x0049F81C */
 char gc_EraseBackground=1;
-#define GAM_g_ucMirrorDisplayMode   g_bInGameMenu   /* 0x004B9BC8 */
 #include <windows.h>
 #include "GAM/Specif/PC_DrawLock.h"
 
@@ -81,12 +71,12 @@ void __cdecl fn_vTreatCharactersInSector(HIE_tdstSuperObject *hCharacter)
     MS_tdxHandleToDynam h_Dynam;
     DNM_tdstDynamics *p_stDynamic;
     ACP_tdxBool      bSectorChange = TRUE;
-    unsigned long    ulTrameNow = GAM_g_ulEngineTrameNumber;
+    unsigned long    ulTrameNow = g_stEngineStructure.stEngineTimer.ulTrameNumber;
 
     M_GetMSHandle(hCharacter, StandardGame)->ulLastTrame = ulTrameNow;
     POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hCharacter), &stOldV);
 
-    if ((hCharacter != GAM_g_hMainCharacterSO) || !g_ucIsEdInGhostMode)
+    if ((hCharacter != g_stEngineStructure.g_hMainActor) || !g_ucIsEdInGhostMode)
     {
         MS_tdxHandleTo3dData h_Current3dData = M_GetMSHandle(hCharacter, 3dData);
 
@@ -132,7 +122,7 @@ void __cdecl fn_vTreatCharactersInSector(HIE_tdstSuperObject *hCharacter)
                 return;
         }
 
-        fn_vWaterStreakEffect(&g_stEngineStructure.stViewportAttr, hCharacter, GAM_g_ulDisplayMode);
+        fn_vWaterStreakEffect(&g_stEngineStructure.stViewportAttr, hCharacter, g_stEngineStructure.ulDisplayMode);
 
         fn_vMSPrtSrcSourceGenerateParticles(hCharacter);
 
@@ -142,7 +132,7 @@ void __cdecl fn_vTreatCharactersInSector(HIE_tdstSuperObject *hCharacter)
         {
             fn_vSectInfoSetCurrentSector(
                 M_GetMSHandle(hCharacter, SectInfo),
-                fn_h_SectInfoGetCurrentSector(M_GetMSHandle(GAM_g_hMainCharacterSO, SectInfo)));
+                fn_h_SectInfoGetCurrentSector(M_GetMSHandle(g_stEngineStructure.g_hMainActor, SectInfo)));
             fn_vInsertObjectInSectorList(
                 fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hCharacter, SectInfo)), hCharacter);
         }
@@ -154,7 +144,7 @@ void __cdecl fn_vTreatCharactersInSector(HIE_tdstSuperObject *hCharacter)
                     ||
                     (
                         CAM_fn_bSuperObjectIsACamera(hCharacter)
-                        && (GAM_g_cCameraMode == C_CamModeLook)
+                        && (g_stEngineStructure.cCameraMode == C_CamModeLook)
                         && (M_GetMSHandle(hCharacter, Cineinfo)->hWork->uwDNMFlags & DNM_CAM_C_NoObstacle)
                     )
                 ))
@@ -203,7 +193,7 @@ void fn_vTreatDynamicHierarchy(HIE_tdstSuperObject *hSuperObj,
         HIE_fn_vPushMatrix(hSuperObj);
         if (fn_ucStandardGameGetPlatFormType(hStdGame) == 0)
         {
-            if (!GAM_g_bEngineFrozen
+            if (!g_stEngineStructure.bEngineFrozen
                 || (fn_ulStandardGameGetCustomBits(hStdGame) & GAM_C_CustBitUnfreezable))
             {
 
@@ -235,7 +225,7 @@ void fn_vTreatDynamicHierarchy(HIE_tdstSuperObject *hSuperObj,
             HIE_fn_bPopMatrix();
             HIE_fn_vPushMatrix(hSuperObj);
 
-            if (hSuperObj == GAM_g_hMainCharacterSO)
+            if (hSuperObj == g_stEngineStructure.g_hMainActor)
             {
                 hChild     = hSuperObj->hFirstElementDyn;
                 hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild);
@@ -290,7 +280,7 @@ void fn_vTreatDynamicHierarchyOfPlatForms(HIE_tdstSuperObject *hSuperObj)
     unsigned long               ulCustomBits;
     MTH3D_tdstVector            stDist, *p_stMainCharTranslation;
 
-    hMainChar = GAM_g_hMainCharacterSO;
+    hMainChar = g_stEngineStructure.g_hMainActor;
     p_stMainCharTranslation = POS_fn_p_stGetTranslationVector(
         HIE_fn_hGetSuperObjectGlobalMatrix(hMainChar));
 
@@ -306,7 +296,7 @@ void fn_vTreatDynamicHierarchyOfPlatForms(HIE_tdstSuperObject *hSuperObj)
 
             if (!hStdGame
                 || !M_ObjectIsActive(p_stObj)
-                || (GAM_g_bEngineFrozen
+                || (g_stEngineStructure.bEngineFrozen
                     && (fn_ulStandardGameGetCustomBits(hStdGame) ^ GAM_C_CustBitUnfreezable)))
             {
 
@@ -367,7 +357,7 @@ void __cdecl fn_vTreatCameraHierarchy(HIE_tdstSuperObject *hSuperObj,
     if ((HIE_fn_ulGetSuperObjectType(hSuperObj) == HIE_C_ulActor)
         &&
         (
-          !GAM_g_bEngineFrozen
+          !g_stEngineStructure.bEngineFrozen
           || (fn_ulStandardGameGetCustomBits(M_GetMSHandle(hSuperObj, StandardGame))
               & GAM_C_CustBitUnfreezable)
         ))
@@ -385,7 +375,7 @@ void __cdecl fn_vTreatCameraHierarchy(HIE_tdstSuperObject *hSuperObj,
             unsigned long               ulCustomBits;
 
             p_stMainCharTranslation = POS_fn_p_stGetTranslationVector(
-                HIE_fn_hGetSuperObjectGlobalMatrix(GAM_g_hMainCharacterSO));
+                HIE_fn_hGetSuperObjectGlobalMatrix(g_stEngineStructure.g_hMainActor));
 
             hStdGame = M_GetMSHandle(hSuperObj, StandardGame);
             if (hStdGame)
@@ -455,8 +445,8 @@ void fn_vEngine(void)
 {
 
     /* 0x00429F70 */
-    GLD_tdhDevice mhDisplayDevice3D = GAM_g_hDevice3D;
-    GLD_tdhViewport mhDisplayViewport3D = GAM_g_hViewport3D;
+    GLD_tdhDevice mhDisplayDevice3D = g_stEngineStructure.hGLDDevice;
+    GLD_tdhViewport mhDisplayViewport3D = g_stEngineStructure.hGLDViewport;
     BOOL bEnabledWrite ;
 
     SND_fn_vSynchroSound();   /* 0x452B70 */
@@ -470,7 +460,7 @@ void fn_vEngine(void)
 
         if (g_stEngineStructure.g_hNextMainActor != NULL)
         {
-            GAM_g_hMainCharacterSO    = g_stEngineStructure.g_hNextMainActor;
+            g_stEngineStructure.g_hMainActor    = g_stEngineStructure.g_hNextMainActor;
             g_stEngineStructure.g_hNextMainActor = NULL;
         }
 
@@ -481,7 +471,7 @@ void fn_vEngine(void)
         if (bEnabledWrite)
             MGT_fn_vTreatMagnets();
 
-        hMainChar = GAM_g_hMainCharacterSO;
+        hMainChar = g_stEngineStructure.g_hMainActor;
         fn_vTreatDynamicHierarchyOfPlatForms(gp_stDynamicWorld);
         fn_vTreatDynamicHierarchy(
             gp_stDynamicWorld, hMainChar,
@@ -494,27 +484,27 @@ void fn_vEngine(void)
                 MTH_M_xMul(M_xGetFrameLength(g_stEngineStructure.stEngineTimer), MTH_M_xLongToReal(1000))));
     }
 
-    GAM_PC_M_ulWaitDrawSemaphore(GAM_g_hDrawSemaphore);
+    GAM_PC_M_ulWaitDrawSemaphore(g_stEngineStructure.hDrawSem);
 
-    if (!GLD_bFlipDeviceWithSynchro(GAM_g_hDevice3D, C_DefaultSynchro))
+    if (!GLD_bFlipDeviceWithSynchro(g_stEngineStructure.hGLDDevice, C_DefaultSynchro))
         M_GameFatalError(E_uwGameCantFlipDevice);
 
     fn_vActualizeEngineClock();
 
     if (gc_EraseBackground)
     {
-        if (!GLD_bClearViewportWithChoice(GAM_g_hDevice3D, GAM_g_hGLDFixViewport, GLD_C_CLEAR_BACKBUF | GLD_C_CLEAR_ZBUF))
+        if (!GLD_bClearViewportWithChoice(g_stEngineStructure.hGLDDevice, g_stEngineStructure.hGLDFixViewport, GLD_C_CLEAR_BACKBUF | GLD_C_CLEAR_ZBUF))
             M_GameFatalError(E_uwGameCantClearViewPort);
     }
     else
     {
-        if (!GLD_bClearViewportWithChoice(GAM_g_hDevice3D, GAM_g_hGLDFixViewport, GLD_C_CLEAR_ZBUF))
+        if (!GLD_bClearViewportWithChoice(g_stEngineStructure.hGLDDevice, g_stEngineStructure.hGLDFixViewport, GLD_C_CLEAR_ZBUF))
             M_GameFatalError(E_uwGameCantClearViewPort);
     }
 
     GLI_xClearViewingList();
     GLI_PC_fn_vBeginScene(mhDisplayDevice3D);
-    GLI_vUpdateEffectData(GAM_g_ulUsefulDeltaTime);
+    GLI_vUpdateEffectData(g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime);
 
     if (!GLD_bRequestWriteToViewport(mhDisplayDevice3D, mhDisplayViewport3D,
                                      &g_stEngineStructure.stViewportAttr, &bEnabledWrite))
@@ -535,10 +525,10 @@ void fn_vEngine(void)
         fn_vSendBackGroundColor(hCamCurrentSector);
 
         SCT_fn_vSendSectorWhereIAmToViewportWithMirror(
-            &stAbsolutePositionOfCamera, GAM_g_hDevice3D, GAM_g_hViewport3D, &g_stEngineStructure.stViewportAttr,
-            hCamCurrentSector, GAM_g_ulDisplayMode);
+            &stAbsolutePositionOfCamera, g_stEngineStructure.hGLDDevice, g_stEngineStructure.hGLDViewport, &g_stEngineStructure.stViewportAttr,
+            hCamCurrentSector, g_stEngineStructure.ulDisplayMode);
 
-        if (GAM_g_ucMirrorDisplayMode)
+        if (g_bInGameMenu)
             GLI_fn_vDisplayMenuBackground(&g_stEngineStructure.stFixViewportAttr);
         else
             fn_bDisplaySky(hCamCurrentSector, hSprObjCamera, &g_stEngineStructure.stViewportAttr);
@@ -586,7 +576,7 @@ void fn_vDestructAllFatherSonLinks(void)
 {
     HIE_tdstSuperObject *hChild, *hNextChild, *hMainCharacter;
 
-    hMainCharacter = GAM_M_pc_hMainCharacterSO;
+    hMainCharacter = g_stEngineStructure.g_hMainActor;
 
     for (hChild = hMainCharacter->hFirstElementDyn,
          hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild);
@@ -608,7 +598,7 @@ void fn_vDisplayAll(void)
 
     GLI_xSendListToViewport(&g_stEngineStructure.stViewportAttr);
 
-    if (GLD_bWriteToViewportFinished(GAM_g_hDevice3D, GAM_g_hViewport3D) == 0)
+    if (GLD_bWriteToViewportFinished(g_stEngineStructure.hGLDDevice, g_stEngineStructure.hGLDViewport) == 0)
     {
         M_GameFatalError(E_uwGameCantWriteToViewPortFinished);
     }
@@ -618,9 +608,9 @@ void fn_vDisplayAll(void)
     /* 0x403290 */
     CAM_vDisplayInfo();
 
-    GAM_PC_M_bReleaseDrawSemaphore(GAM_g_hDrawSemaphore);
+    GAM_PC_M_bReleaseDrawSemaphore(g_stEngineStructure.hDrawSem);
 
-    GLI_PC_fn_vEndScene(GAM_g_hDevice3D);
+    GLI_PC_fn_vEndScene(g_stEngineStructure.hGLDDevice);
 }
 
 long GAM_fn_lGetNbPersoActivableInSector(HIE_tdstSuperObject *hSector)
@@ -645,7 +635,7 @@ long __cdecl GAM_fn_lGetNbPersoActive(void)
     int                  i;
 
     hActiveSector = (HIE_tdstSuperObject *)fn_h_SectInfoGetCurrentSector(
-        ((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(GAM_M_pc_hMainCharacterSO))->h_SectInfo);
+        ((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(g_stEngineStructure.g_hMainActor))->h_SectInfo);
 
     lNbPerso = GAM_fn_lGetNbPersoActivableInSector(hActiveSector);
 
@@ -697,7 +687,7 @@ void fn_vClearDynamicHierarchy(HIE_tdstSuperObject *_hSOCurrentSector)
 
     if (_hSOCurrentSector)
     {
-        cCounter = (char)GAM_g_ulEngineTrameNumber;
+        cCounter = (char)g_stEngineStructure.stEngineTimer.ulTrameNumber;
 
         ((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSOCurrentSector))->cCounter = cCounter;
 
@@ -796,7 +786,7 @@ void fn_vFillDynamicHierarchy(HIE_tdstSuperObject *_hSOCurrentSector, ACP_tdxBoo
     char                                            cCounter;
     ACP_tdxBool                                     bNewSector;
 
-    cCounter = (char)GAM_g_ulEngineTrameNumber;
+    cCounter = (char)g_stEngineStructure.stEngineTimer.ulTrameNumber;
 
     bNewSector = (ACP_tdxBool) (_bInit || ( SECT_cGetCounterInSector(_hSOCurrentSector) != cCounter ));
 
@@ -858,7 +848,7 @@ void fn_vUpdateDynamicHierarchy(void)
 
     /* 0x00419B90 */
     hActualSector = (HIE_tdstSuperObject *)fn_h_SectInfoGetCurrentSector(
-        ((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(GAM_PC_g_hMainCharacterSO))->h_SectInfo);
+        ((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(g_stEngineStructure.g_hMainActor))->h_SectInfo);
 
     if (hActualSector != g_hSOCurrentMainSector)
     {

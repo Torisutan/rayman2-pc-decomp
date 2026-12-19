@@ -603,6 +603,4 @@ static __inline unsigned char __fastcall MTH_M_bGreaterEqualZeroAsm( float A)
     }
 #endif
 
-#define MTH_M_p_a2048_fInvSquareRootTable  MTH_g_a2048_fInvSquareRootTable
-
 #endif
