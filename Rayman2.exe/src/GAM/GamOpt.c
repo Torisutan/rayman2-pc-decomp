@@ -441,7 +441,7 @@ void __cdecl fn_vChangeMusicVolumeValue(unsigned long ulValue)
     if (ulValue > 127)
         ulValue = 127;
     g_stGameOptions.ulMusicVolume = ulValue;
-    SND_fn_vSetVolumeLineSound(GAM_g_lSoundVolumeLineMusic, ulValue);
+    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineMusic, ulValue);
 }
 
 /* 0x00408550 */
@@ -449,7 +449,7 @@ void __cdecl fn_vChangeFxVolumeValue(unsigned long ulValue)
 {
     ulValue = max(0,min(127,ulValue));
     g_stGameOptions.ulFxVolume = ulValue;
-    SND_fn_vSetVolumeLineSound(GAM_g_lSoundVolumeLineSound, ulValue);
+    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineSound, ulValue);
 }
 #include "GAM/GAM_types.h"
 

@@ -15,10 +15,7 @@ extern char AI_CAM_gs_cCanTestStatic;
 
 EXTERN char cRefAxisIsAlreadyComputed;
 EXTERN char cNoDynChangeTheta;
-EXTERN long AI_MAGIC_iPoints;
-EXTERN long AI_MAGIC_iPointsMax;
-EXTERN float AI_AIR_xPoints;
-EXTERN float AI_AIR_xPointsMax;
+/* 0x004E9300 */
 EXTERN unsigned long g_xMask;
 extern unsigned long g_bReInitAllDynamicActors;
 EXTERN unsigned char bSomethingDone;

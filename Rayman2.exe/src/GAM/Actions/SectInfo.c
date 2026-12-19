@@ -297,7 +297,7 @@ void __cdecl fn_vSectInfoLaunchEventsFromS1ToS2(long lKey, void *p_pObject)
     for (; ulCount > 0; ulCount--)
     {
         if ((long)plNode->hPointerOfSectorSO == lKey || plNode->hPointerOfSectorSO == NULL)
-            SND_fn_lSendRequestSound(SND_C_OBJET_FANTOME, GAM_g_lSoundObjectTypeMusic, plNode->uSoundEvent, 0, NULL);
+            SND_fn_lSendRequestSound(SND_C_OBJET_FANTOME, g_lSoundObjectTypeMusic, plNode->uSoundEvent, 0, NULL);
         plNode = LST2_M_StaticGetNextElement(plNode);
     }
 }

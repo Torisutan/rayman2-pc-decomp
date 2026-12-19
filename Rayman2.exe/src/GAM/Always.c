@@ -269,7 +269,7 @@ void __cdecl fn_vKillAlwaysByPersonalType(tdObjectType otPersonalType)
 
     TFMT_ucClearNumberOfCurrentTextAffiche(h_SuperObject);
 
-    SND_fn_vKillObjectSound2((long)h_SuperObject,GAM_g_lSoundObjectTypeAnim);
+    SND_fn_vKillObjectSound2((long)h_SuperObject,g_lSoundObjectTypeAnim);
 
     if( M_GetMSHandle( h_SuperObject, MSMagnet) )
         MGT_fn_vDeleteObjectFromMagnetList(h_SuperObject);

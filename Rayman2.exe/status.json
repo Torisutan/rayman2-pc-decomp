@@ -1404,7 +1404,7 @@
 "name": "TFMT_pszReadNextChar2",
 "src": "src/GAM/TextFrmt.c",
 "len": 1106,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x004094C0",
@@ -2125,7 +2125,7 @@
 "name": "fn_hMakeOneObjectFromManyOthers",
 "src": "src/GAM/ZdxStuff.c",
 "len": 353,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040DD40",
@@ -2321,7 +2321,7 @@
 "name": "PLA_fn_vSetCurrFrame",
 "src": "src/GAM/PlayAnim/PlayAnim.c",
 "len": 277,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040FE50",
@@ -5232,7 +5232,7 @@
 "addr": "0x0041A610",
 "name": "fn_vUpdateFrameMatrix",
 "src": "src/GAM/PlayAnim/a3x_intn.c",
-"len": 478,
+"len": 499,
 "verdict": "MISMATCH"
 },
 {
@@ -8859,7 +8859,7 @@
 "name": "MEC_vTurnAbsolute",
 "src": "src/MEC/MECBase.c",
 "len": 432,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004331D0",
@@ -9104,7 +9104,7 @@
 "name": "MEC_fn_pSelectGround",
 "src": "src/MEC/MECTools.c",
 "len": 517,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00436820",
@@ -9181,7 +9181,7 @@
 "name": "MEC_fn_vAdjustSpeed",
 "src": "src/MEC/MECTools.c",
 "len": 352,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00437040",
@@ -9230,7 +9230,7 @@
 "name": "MEC_fn_vDeleteBaseBackFace",
 "src": "src/MEC/MECTools.c",
 "len": 598,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00437780",
@@ -9461,7 +9461,7 @@
 "name": "MEC_fn_vAddTiltSpeed",
 "src": "src/MEC/MECOpt.c",
 "len": 431,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0043E250",
@@ -9594,7 +9594,7 @@
 "name": "MTH_fn_vVectorPlaneProjection",
 "src": "src/MEC/DNMMTH.c",
 "len": 231,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004407A0",
@@ -10049,7 +10049,7 @@
 "name": "MOR_fn_xMorphing",
 "src": "src/MOR/u_morph.c",
 "len": 619,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00443C00",
@@ -11182,21 +11182,21 @@
 "addr": "0x0044CFC0",
 "name": "SNA_fn_vReadPointerFromGlobalPointersFile",
 "src": "src/MMG/SNA_reloc.c",
-"len": 117,
-"verdict": "MISMATCH"
+"len": 115,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0044D040",
 "name": "SNA_fn_vRelocateTexturePointer",
 "src": "src/MMG/SNA_reloc.c",
-"len": 113,
-"verdict": "MISMATCH"
+"len": 111,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0044D0B0",
 "name": "SNA_fn_vReadStructureFromGlobalPointersFile",
 "src": "src/MMG/SNA_reloc.c",
-"len": 178,
+"len": 177,
 "verdict": "MISMATCH"
 },
 {
@@ -18043,7 +18043,7 @@
 "name": "fn_p_stDotProduct",
 "src": "src/AI/Function.c",
 "len": 100,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00478560",
@@ -18568,7 +18568,7 @@
 "name": "fn_p_st_SPO_GetDrawFlag",
 "src": "src/AI/Function.c",
 "len": 106,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0047D710",

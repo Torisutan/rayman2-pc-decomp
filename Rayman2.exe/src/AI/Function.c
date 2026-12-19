@@ -22,6 +22,7 @@
 #include "FON/fontext.h"
 #include "GLI/Brightness.h"
 #include "AI/AI_globals.h"
+#include "AI/DataRay2.h"
 #include "MTH/MTH_xNeg.h"
 #include "MEC/DNMSurSt.h"
 #include "GAM/Actions/StdGame.h"
@@ -61,10 +62,6 @@ char                 AI_PC_szSlotNameBuf[8];          /* 0x004E93F0 */
 
 #include "SPO/HieDef.h"
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
-
-#define AI_MAGIC_lReadLong(p)  ((p)->eType == 8 ? (long)(p)->uParam.xValue : (p)->uParam.lValue)
-
-#define AI_AIR_xReadReal(p)  ((p)->eType == 8 ? (p)->uParam.xValue : (float)(p)->uParam.lValue)
 
 /* 0x00478380 */
 HIE_tdstSuperObject *fn_hGetNearestActorInSectorWithAnyCustombit(
@@ -190,10 +187,7 @@ static __inline unsigned char AI_F1_uc3dDataGetLightComputationFrequency(MS_tdxH
 #include "GAM/STRUCTUR/Engmode.h"
 
 #include "SND/SND.h"
-
 #include "GAM/GAM_globals.h"
-#define AI_OPT_p_lSoundVolumeLineMusic  (GAM_g_lSoundVolumeLineMusic)
-#define AI_OPT_p_lSoundVolumeLineSound  (GAM_g_lSoundVolumeLineSound)
 #include "GAM/Basic.h"
 
 #include "AI/AITools.h"
@@ -1453,20 +1447,21 @@ tdstNodeInterpret *__cdecl fn_p_stCode4TextAffiche(
 tdstNodeInterpret *__cdecl fn_p_stCode4PointsDair(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    enum tdeFuncId_      eFuncId = M_eFuncIdInterpret(p_stTree-1);
-    float                xValue = MTH_C_ZERO;
-    float                xNumberOfAirPoints;
-    float                xSign = MTH_C_ONE;
-    AI_tdstGetSetParam   stParam;
+
+	MTH_tdxReal		xValue = MTH_C_ZERO;
+	MTH_tdxReal     xNumberOfAirPoints;
+	MTH_tdxReal     xSign = MTH_C_ONE;
+	AI_tdstGetSetParam stParam;
+	enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
 
     switch (eFuncId)
     {
     case eFunc_LitPointsDair:
-        xValue = AI_AIR_xPoints;
+        xValue = stExtendDatas4Ray.xAirPoints4Ray;
         break;
 
     case eFunc_LitPointsDairMax:
-        xValue = AI_AIR_xPointsMax;
+        xValue = stExtendDatas4Ray.xAirPointsMax4Ray;
         break;
 
     case eFunc_EnleveEtLitPointsDair:
@@ -1475,17 +1470,17 @@ tdstNodeInterpret *__cdecl fn_p_stCode4PointsDair(
     case eFunc_AjouteEtLitPointsDair:
         {
 
-            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            xNumberOfAirPoints = MTH_M_xMul(xSign, AI_AIR_xReadReal(&stParam));
+            M_EvalNextParameter( &stParam );
+            xNumberOfAirPoints = MTH_M_xMul(xSign, M_ReturnParam_xValue( &stParam ));
 
-            xValue = MTH_M_xAdd(AI_AIR_xPoints, xNumberOfAirPoints);
+            xValue = MTH_M_xAdd(stExtendDatas4Ray.xAirPoints4Ray, xNumberOfAirPoints);
 
-            if (MTH_M_bGreater(xValue, AI_AIR_xPointsMax))
-                xValue = AI_AIR_xPointsMax;
+            if (MTH_M_bGreater(xValue, stExtendDatas4Ray.xAirPointsMax4Ray))
+                xValue = stExtendDatas4Ray.xAirPointsMax4Ray;
             else if (MTH_M_bLessZero(xValue))
                 xValue = MTH_C_ZERO;
 
-            AI_AIR_xPoints = xValue;
+            stExtendDatas4Ray.xAirPoints4Ray = xValue;
         }
         break;
 
@@ -1495,106 +1490,106 @@ tdstNodeInterpret *__cdecl fn_p_stCode4PointsDair(
     case eFunc_AjouteEtLitPointsDairMax:
         {
 
-            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            xNumberOfAirPoints = MTH_M_xMul(xSign, AI_AIR_xReadReal(&stParam));
+            M_EvalNextParameter( &stParam );
+            xNumberOfAirPoints = MTH_M_xMul(xSign, M_ReturnParam_xValue( &stParam ));
 
-            xValue = MTH_M_xAdd(AI_AIR_xPointsMax, xNumberOfAirPoints);
+            xValue = MTH_M_xAdd(stExtendDatas4Ray.xAirPointsMax4Ray, xNumberOfAirPoints);
 
             if (MTH_M_bLessZero(xValue))
                 xValue = MTH_C_ZERO;
-            if (MTH_M_bLess(xValue, AI_AIR_xPoints))
-                AI_AIR_xPoints = xValue;
+            if (MTH_M_bLess(xValue, stExtendDatas4Ray.xAirPoints4Ray))
+                stExtendDatas4Ray.xAirPoints4Ray = xValue;
 
-            AI_AIR_xPointsMax = xValue;
+            stExtendDatas4Ray.xAirPointsMax4Ray = xValue;
         }
         break;
 
-    default:
-        return p_stTree;
-    }
+		default:
+			  return(p_stTree);
+		  break;
+  }
 
-    p_stValue->uParam.xValue = xValue;
-    p_stValue->eType         = 8;
-    return p_stTree;
+  M_Full_GetSetParam_Float(p_stValue, xValue );
+  return(p_stTree);
 }
 
 /* 0x00476130 */
 tdstNodeInterpret *__cdecl fn_p_stCode4PointsDeMagie(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    enum tdeFuncId_      eFuncId = M_eFuncIdInterpret(p_stTree-1);
-    long                 lValue = 0;
-    long                 lNumberOfMagicPoints;
-    AI_tdstGetSetParam   stParam;
+  long lValue=0,
+	   lNumberOfMagicPoints;
+  AI_tdstGetSetParam stParam		;
+  enum tdeFuncId_ eFuncId=M_eFuncIdInterpret(p_stTree-1);
 
     switch (eFuncId)
     {
     case eFunc_LitPointsDeMagie:
-        lValue = AI_MAGIC_iPoints;
+        lValue = stExtendDatas4Ray.iMagicPoints4Ray;
         break;
 
     case eFunc_LitPointsDeMagieMax:
-        lValue = AI_MAGIC_iPointsMax;
+        lValue = stExtendDatas4Ray.iMagicPointsMax4Ray;
         break;
 
     case eFunc_AjouteEtLitPointsDeMagie:
         {
 
-            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            M_EvalNextParameter( &stParam );
 
-            lNumberOfMagicPoints = AI_MAGIC_lReadLong(&stParam);
+            lNumberOfMagicPoints = M_ReturnParam_lValue( &stParam );
 
-            AI_MAGIC_iPoints += lNumberOfMagicPoints;
+            stExtendDatas4Ray.iMagicPoints4Ray += lNumberOfMagicPoints;
 
-            if (AI_MAGIC_iPoints > AI_MAGIC_iPointsMax)
-                AI_MAGIC_iPoints = AI_MAGIC_iPointsMax;
+            if (stExtendDatas4Ray.iMagicPoints4Ray > stExtendDatas4Ray.iMagicPointsMax4Ray)
+                stExtendDatas4Ray.iMagicPoints4Ray = stExtendDatas4Ray.iMagicPointsMax4Ray;
 
-            lValue = AI_MAGIC_iPoints;
+            lValue = stExtendDatas4Ray.iMagicPoints4Ray;
         }
         break;
 
     case eFunc_AjouteEtLitPointsDeMagieMax:
         {
-            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            lNumberOfMagicPoints = AI_MAGIC_lReadLong(&stParam);
-            AI_MAGIC_iPointsMax += lNumberOfMagicPoints;
+            M_EvalNextParameter( &stParam );
+            lNumberOfMagicPoints = M_ReturnParam_lValue( &stParam );
+            stExtendDatas4Ray.iMagicPointsMax4Ray += lNumberOfMagicPoints;
 
-            lValue = AI_MAGIC_iPointsMax;
+            lValue = stExtendDatas4Ray.iMagicPointsMax4Ray;
         }
         break;
 
     case eFunc_EnleveEtLitPointsDeMagie:
         {
-            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            lNumberOfMagicPoints = AI_MAGIC_lReadLong(&stParam);
+            M_EvalNextParameter( &stParam );
+            lNumberOfMagicPoints = M_ReturnParam_lValue( &stParam );
 
-            AI_MAGIC_iPoints -= lNumberOfMagicPoints;
+            stExtendDatas4Ray.iMagicPoints4Ray -= lNumberOfMagicPoints;
 
-            if (AI_MAGIC_iPoints < 0)
-                AI_MAGIC_iPoints = 0;
-            lValue = AI_MAGIC_iPoints;
+            if (stExtendDatas4Ray.iMagicPoints4Ray < 0)
+                stExtendDatas4Ray.iMagicPoints4Ray = 0;
+            lValue = stExtendDatas4Ray.iMagicPoints4Ray;
         }
         break;
 
     case eFunc_EnleveEtLitPointsDeMagieMax:
         {
-            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            lNumberOfMagicPoints = AI_MAGIC_lReadLong(&stParam);
-            AI_MAGIC_iPointsMax -= lNumberOfMagicPoints;
+            M_EvalNextParameter( &stParam );
+            lNumberOfMagicPoints = M_ReturnParam_lValue( &stParam );
+            stExtendDatas4Ray.iMagicPointsMax4Ray -= lNumberOfMagicPoints;
 
-            if (AI_MAGIC_iPointsMax < 0)
-                AI_MAGIC_iPointsMax = 0;
-            lValue = AI_MAGIC_iPointsMax;
+            if (stExtendDatas4Ray.iMagicPointsMax4Ray < 0)
+                stExtendDatas4Ray.iMagicPointsMax4Ray = 0;
+            lValue = stExtendDatas4Ray.iMagicPointsMax4Ray;
         }
         break;
 
-    default:
-        return p_stTree;
-    }
+		default:
+			  return(p_stTree);
+		  break;
+  }
 
-    p_stValue->uParam.lValue = lValue;
-    p_stValue->eType         = 6;
-    return p_stTree;
+  M_Full_GetSetParam_Integer(p_stValue, lValue );
+  return(p_stTree);
 }
 
 /* 0x476300 */
@@ -2230,143 +2225,196 @@ tdstNodeInterpret *__cdecl fn_p_stGraphToWayFunction(
 tdstNodeInterpret *__cdecl fn_p_stWayFunction(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree - 1);
-    HIE_tdstSuperObject  *hNewSuperObjPerso;
-    void                 *h_MSWay;
-    long                  lValue, lIndex, lWeight;
-    unsigned long         ulNewCaps;
+  enum tdeFuncId_ eFuncId=M_eFuncIdInterpret(p_stTree-1);
+  MS_tdxHandleToMSWay h_MSWay;
+  long lValue, lIndex;
+  long lWeight;
+  unsigned long ulNewCaps;
 
-    fn_vGetUltraOperatorPerso(
-        fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
-    h_MSWay = M_GetMSHandle(hNewSuperObjPerso, MSWay);
+  HIE_tdxHandleToSuperObject hNewSuperObjPerso;
+  fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId),p_SuperObjPerso,&hNewSuperObjPerso);
 
-    if (h_MSWay == NULL)
+  h_MSWay = M_GetMSHandle(hNewSuperObjPerso, MSWay);
+
+  if ( h_MSWay == NULL) {
+    switch(eFuncId)
+    {
+      case eFunc_ReseauLitWPAIndex :
+        M_Full_GetSetParam_WayPoint(p_stValue, NULL );
+        break;
+      case eFunc_ReseauLitCapaciteLiaisonAIndex :
+        M_Full_GetSetParam_Caps(p_stValue, (unsigned long)0);
+			default : break;
+    }
+    M_Full_GetSetParam_Integer(p_stValue, -1 );
+    return(p_stTree);
+  }
+
+  switch(eFuncId)
+  {
+  case eFunc_ReseauLitIndexCourant:
     {
 
-        switch (eFuncId)
-        {
-        case eFunc_ReseauLitWPAIndex:
-            p_stValue->uParam.ulValue = 0;
-            p_stValue->eType          = E_vt_WayPoint;
-            break;
-        case eFunc_ReseauLitCapaciteLiaisonAIndex:
-            p_stValue->uParam.ulValue = 0;
-            p_stValue->eType          = E_vt_Caps;
-            break;
-        default:
-            break;
-        }
-        p_stValue->uParam.lValue = -1;
-        p_stValue->eType         = 6;
-        return p_stTree;
+      lValue = MSWay_fn_lGetCurrentIndexInPath (h_MSWay) ;
+
+      M_Full_GetSetParam_Integer(p_stValue, lValue );
+      return(p_stTree);
+	  break;
+
     }
 
-    switch (eFuncId)
+  case eFunc_ReseauForceIndexCourant:
     {
-    case eFunc_ReseauLitIndexCourant:
-        lValue = MSWay_fn_lGetCurrentIndexInPath(h_MSWay);
-        p_stValue->uParam.lValue = lValue;
-        p_stValue->eType         = 6;
-        return p_stTree;
+      M_EvalNextParameter( p_stValue );
+      lValue = MSWay_fn_lSetCurrentIndexInPath(h_MSWay, M_GetSetParam_lValue(p_stValue) );
 
-    case eFunc_ReseauForceIndexCourant:
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        lValue   = MSWay_fn_lSetCurrentIndexInPath(h_MSWay, p_stValue->uParam.lValue);
-        p_stValue->uParam.lValue = lValue;
-        p_stValue->eType         = 6;
-        return p_stTree;
+      M_Full_GetSetParam_Integer(p_stValue, lValue );
+      return(p_stTree);
+	  break;
+    }
 
-    case eFunc_ReseauLitPremierIndex:
-        lValue = MSWay_fn_lGetFirstIndexInPath(h_MSWay);
-        p_stValue->uParam.lValue = lValue;
-        p_stValue->eType         = 6;
-        return p_stTree;
+  case eFunc_ReseauLitPremierIndex:
+    {
+      lValue = MSWay_fn_lGetFirstIndexInPath ( h_MSWay ) ;
 
-    case eFunc_ReseauLitDernierIndex:
-        lValue = MSWay_fn_lGetLastIndexInPath(h_MSWay);
-        p_stValue->uParam.lValue = lValue;
-        p_stValue->eType         = 6;
-        return p_stTree;
+      M_Full_GetSetParam_Integer(p_stValue, lValue );
+      return(p_stTree);
+	  break;
+    }
 
-    case eFunc_ReseauIncrementIndex:
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        lValue   = MSWay_fn_lIncrementCurrentIndexInPath(h_MSWay, p_stValue->uParam.lValue);
-        p_stValue->uParam.lValue = lValue;
-        p_stValue->eType         = 6;
-        return p_stTree;
+  case eFunc_ReseauLitDernierIndex:
+    {
+      lValue = MSWay_fn_lGetLastIndexInPath ( h_MSWay ) ;
 
-    case eFunc_ReseauDecrementIndex:
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        lValue   = MSWay_fn_lIncrementCurrentIndexInPath(h_MSWay, -(p_stValue->uParam.lValue));
-        p_stValue->uParam.lValue = lValue;
-        p_stValue->eType         = 6;
-        return p_stTree;
+      M_Full_GetSetParam_Integer(p_stValue, lValue );
+      return(p_stTree);
+	  break;
+    }
+		case eFunc_ReseauIncrementIndex :
+      {
 
-    case eFunc_ReseauLitWPAIndex:
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        p_stValue->uParam.ulValue = (unsigned long)MSWay_fn_hGetWayPointOfPath(h_MSWay, p_stValue->uParam.lValue);
-        p_stValue->eType          = E_vt_WayPoint;
-        return p_stTree;
+        M_EvalNextParameter( p_stValue );
+        lValue=MSWay_fn_lIncrementCurrentIndexInPath(h_MSWay, M_GetSetParam_lValue(p_stValue) );
 
-    case eFunc_ReseauLitCapaciteLiaisonAIndex:
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        ulNewCaps = MSWay_fn_ulGetCapsForNextWayPointOfPath(h_MSWay, p_stValue->uParam.lValue);
-        p_stValue->uParam.ulValue = ulNewCaps;
-        p_stValue->eType          = E_vt_Caps;
-        return p_stTree;
+        M_Full_GetSetParam_Integer(p_stValue, lValue );
+        return(p_stTree);
+		break;
+      }
+    case eFunc_ReseauDecrementIndex :
+      {
 
-    case eFunc_ReseauChangeCapaciteLiaisonAIndex:
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        lIndex   = p_stValue->uParam.lValue;
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        ulNewCaps = p_stValue->uParam.ulValue;
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        lValue   = p_stValue->uParam.lValue;
-        lValue   = MSWay_fn_lChangeCapsForNextWayPointOfPath(h_MSWay, lIndex, ulNewCaps, lValue);
-        p_stValue->uParam.lValue = lValue;
-        p_stValue->eType         = 6;
-        return p_stTree;
+        M_EvalNextParameter( p_stValue );
+        lValue=MSWay_fn_lIncrementCurrentIndexInPath(h_MSWay, -(M_GetSetParam_lValue(p_stValue)) );
 
-    case eFunc_ReseauLitPoidsLiaisonAIndex:
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        lWeight  = MSWay_fn_lGetWeightForNextWayPointOfPath(h_MSWay, p_stValue->uParam.lValue);
-        p_stValue->uParam.lValue = lWeight;
-        p_stValue->eType         = 6;
-        return p_stTree;
+        M_Full_GetSetParam_Integer(p_stValue, lValue );
+        return(p_stTree);
+		break;
+      }
+    case eFunc_ReseauLitWPAIndex :
+      {
+        WP_tdhWayPoint hWayPoint ;
 
-    case eFunc_ReseauChangePoidsLiaisonAIndex:
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        lIndex   = p_stValue->uParam.lValue;
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        lWeight  = p_stValue->uParam.lValue;
-        lValue   = MSWay_fn_lChangeWeightForNextWayPointOfPath(h_MSWay, lIndex, lWeight);
-        p_stValue->uParam.lValue = lValue;
-        p_stValue->eType         = 6;
-        return p_stTree;
+        M_EvalNextParameter( p_stValue );
+        hWayPoint=MSWay_fn_hGetWayPointOfPath(h_MSWay, M_GetSetParam_lValue(p_stValue) );
+
+        M_Full_GetSetParam_WayPoint(p_stValue, hWayPoint );
+        return(p_stTree);
+		break;
+      }
+    case eFunc_ReseauLitCapaciteLiaisonAIndex :
+      {
+
+        M_EvalNextParameter( p_stValue );
+        lIndex = M_GetSetParam_lValue(p_stValue) ;
+
+        ulNewCaps = MSWay_fn_ulGetCapsForNextWayPointOfPath (h_MSWay, lIndex) ;
+
+        M_Full_GetSetParam_Caps(p_stValue, ulNewCaps);
+        return(p_stTree);
+		break;
+      }
+
+    case eFunc_ReseauChangeCapaciteLiaisonAIndex :
+      {
+
+        M_EvalNextParameter( p_stValue );
+        lIndex = M_GetSetParam_lValue(p_stValue) ;
+        M_EvalNextParameter( p_stValue );
+        ulNewCaps = M_GetSetParam_CapsValue( p_stValue);
+        M_EvalNextParameter( p_stValue );
+        lValue = M_GetSetParam_lValue(p_stValue) ;
+
+        lValue = MSWay_fn_lChangeCapsForNextWayPointOfPath (h_MSWay, lIndex, ulNewCaps, lValue) ;
+
+        M_Full_GetSetParam_Integer(p_stValue, lValue);
+        return(p_stTree);
+		break;
+      }
+    case eFunc_ReseauLitPoidsLiaisonAIndex :
+      {
+
+        M_EvalNextParameter( p_stValue );
+        lIndex = M_GetSetParam_lValue(p_stValue) ;
+
+        lWeight = MSWay_fn_lGetWeightForNextWayPointOfPath (h_MSWay, lIndex) ;
+
+        M_Full_GetSetParam_Integer(p_stValue, lWeight);
+        return(p_stTree);
+		break;
+      }
+    case eFunc_ReseauChangePoidsLiaisonAIndex :
+      {
+
+        M_EvalNextParameter( p_stValue );
+        lIndex = M_GetSetParam_lValue(p_stValue) ;
+        M_EvalNextParameter( p_stValue );
+        lWeight = M_GetSetParam_lValue(p_stValue) ;
+
+        lValue = MSWay_fn_lChangeWeightForNextWayPointOfPath (h_MSWay, lIndex, lWeight) ;
+
+        M_Full_GetSetParam_Integer(p_stValue, lValue);
+        return(p_stTree);
+		break;
+      }
 
     case eFunc_NetworkGetIndexOfWPInMSWay:
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        lValue   = MSWay_fn_lLookForWPInMSWay(h_MSWay, (void *)p_stValue->uParam.ulValue);
-        p_stValue->uParam.lValue = lValue;
-        p_stValue->eType         = 6;
-        return p_stTree;
+      {
+
+        WP_tdhWayPoint hWayPoint;
+        M_EvalNextParameter( p_stValue );
+        hWayPoint = M_GetSetParam_WayPointValue(p_stValue);
+
+        lValue = MSWay_fn_lLookForWPInMSWay(h_MSWay, hWayPoint);
+
+        M_Full_GetSetParam_Integer(p_stValue, lValue );
+        return(p_stTree);
+		break;
+      }
 
     case eFunc_NetworkForceWPToCurrent:
-        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        lIndex   = MSWay_fn_lLookForWPInMSWay(h_MSWay, (void *)p_stValue->uParam.ulValue);
+      {
+        long lIndex;
+
+        WP_tdhWayPoint hWayPoint;
+        M_EvalNextParameter( p_stValue );
+        hWayPoint = M_GetSetParam_WayPointValue(p_stValue) ;
+
+        lIndex = MSWay_fn_lLookForWPInMSWay(h_MSWay, hWayPoint);
         if (lIndex != -1)
-            lValue = MSWay_fn_lSetCurrentIndexInPath(h_MSWay, lIndex);
+          lValue = MSWay_fn_lSetCurrentIndexInPath(h_MSWay, lIndex );
         else
-            lValue = -1;
-        p_stValue->uParam.lValue = lValue;
-        p_stValue->eType         = 6;
-        return p_stTree;
+          lValue = -1;
 
-    default:
-        break;
-    }
+        M_Full_GetSetParam_Integer(p_stValue, lValue );
+        return(p_stTree);
+		break;
+      }
 
-    M_AIFatalError(E_uwAIFatalNotValidFunction);
+	default:
+		break;
+  }
+
+  M_AIFatalError(E_uwAIFatalNotValidFunction);
     return p_stTree;
 }
 
@@ -2747,93 +2795,98 @@ tdstNodeInterpret *__cdecl fn_p_stMiscFuncOnTypeOfWP(
 tdstNodeInterpret *__cdecl fn_p_stGetSituationOnRail(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree-1);
-    HIE_tdstSuperObject *hNewPerso;
-    AI_tdstGetSetParam   stParam;
-    float                xDist;
-    void                *h_MSWay;
-    long                 lCurrentIndex;
-    long                 lNbWp;
-    void                *hWayPoint;
-    long                 lValue = 0;
-    MTH3D_tdstVector     stWpPosition;
-    MTH3D_tdstVector     stPersoPosition;
+	enum tdeFuncId_				eFuncId=M_eFuncIdInterpret(p_stTree-1);
+	HIE_tdxHandleToSuperObject	hNewPerso;
+    AI_tdstGetSetParam			stParam;
+	MTH_tdxReal					xDist;
+	MS_tdxHandleToMSWay			h_MSWay;
+	long						lCurrentIndex;
+	long						lNbWp;
+	WP_tdhWayPoint				hWayPoint;
+	long						lValue=0;
+	MTH3D_tdstVector			stWpPosition;
+	MTH3D_tdstVector			stPersoPosition;
 
-    fn_vGetUltraOperatorPerso(
-        fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewPerso);
+	fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId),p_SuperObjPerso,&hNewPerso);
 
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    xDist    = stParam.uParam.xValue;
+	M_EvalNextParameter(&stParam);
+	xDist = M_GetSetParam_xValue(&stParam);
 
-    h_MSWay = M_GetMSHandle(hNewPerso, MSWay);
-    if (h_MSWay == NULL)
-    {
-        p_stValue->uParam.lValue = -1;
-        p_stValue->eType         = 6;
-        return p_stTree;
-    }
+	h_MSWay = M_GetMSHandle(hNewPerso, MSWay);
+	if ( h_MSWay == NULL)
+	{
+		M_Full_GetSetParam_Integer(p_stValue, -1 );
+	    return (p_stTree);
+	}
 
-    lNbWp = MSWay_fn_lGetNumberWayPointInPath(h_MSWay);
+	lNbWp = MSWay_fn_lGetNumberWayPointInPath(h_MSWay);
 
-    lCurrentIndex = MSWay_fn_lGetCurrentIndexInPath(h_MSWay);
+	lCurrentIndex = MSWay_fn_lGetCurrentIndexInPath(h_MSWay);
 
-    if (lCurrentIndex == 1)
-    {
-        lValue = 1;
+	if (lCurrentIndex == 1)
+	{
+		lValue = 1;
 
-        hWayPoint = MSWay_fn_hGetWayPointOfPath(h_MSWay, 0);
-    }
-    else
-    {
-        if (lCurrentIndex == (lNbWp - 1))
-        {
-            lValue = 2;
+		hWayPoint = MSWay_fn_hGetWayPointOfPath (h_MSWay,0);
+	}
+	else
+	{
+		if (lCurrentIndex == (lNbWp -1))
+		{
+			lValue = 2;
 
-            hWayPoint = MSWay_fn_hGetWayPointOfPath(h_MSWay, lCurrentIndex);
-        }
-        else
-        {
-            p_stValue->uParam.lValue = 0;
-            p_stValue->eType         = 6;
-            return p_stTree;
-        }
-    }
+			hWayPoint = MSWay_fn_hGetWayPointOfPath (h_MSWay,lCurrentIndex);
+		}
+		else
+		{
+			M_Full_GetSetParam_Integer(p_stValue, 0 );
+		    return (p_stTree);
+		}
 
-    if (MTH_M_bEqualZero(xDist))
-        xDist = WP_fnx_WayPoint_GetRadius(hWayPoint);
+	}
 
-    POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectMatrix(hNewPerso), &stPersoPosition);
+	if (MTH_M_bEqualZero(xDist))
+		xDist = WP_fnx_WayPoint_GetRadius(hWayPoint);
 
-    WP_fnv_WayPoint_GetVertex(hWayPoint, &stWpPosition);
+ 	POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectMatrix(hNewPerso), &stPersoPosition);
 
-    if (!MTH3D_M_bEqualVector(&stWpPosition, &stPersoPosition) &&
-        MTH_M_bLess(MTH3D_M_xVectorGap(&stWpPosition, &stPersoPosition), xDist))
-    {
-        p_stValue->uParam.lValue = lValue;
-    }
-    else
-    {
-        p_stValue->uParam.lValue = 0;
-    }
-    p_stValue->eType = 6;
-    return p_stTree;
+	WP_fnv_WayPoint_GetVertex(hWayPoint, &stWpPosition);
+
+	if (
+		(!MTH3D_M_bEqualVector(&stWpPosition, &stPersoPosition))
+		&&
+		MTH_M_bLess(MTH3D_M_xVectorGap(&stWpPosition, &stPersoPosition), xDist)
+	   )
+	{
+		M_Full_GetSetParam_Integer(p_stValue, lValue);
+	}
+	else
+	{
+		M_Full_GetSetParam_Integer(p_stValue, 0 );
+	}
+
+	return(p_stTree);
 }
 
 /* 0x00477E90 */
 tdstNodeInterpret *__cdecl fn_p_stPersoCapabilityFunction(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    enum tdeFuncId_      eFuncId = M_eFuncIdInterpret(p_stTree - 1);
-    HIE_tdstSuperObject *hNewSuperObjPerso;
-    void                *hEngineObj;
+	enum tdeFuncId_ eFuncId=M_eFuncIdInterpret(p_stTree-1);
+  unsigned long ubf32Capabilities = 0;
 
-    fn_vGetUltraOperatorPerso(
-        fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+  struct tdstEngineObject_ * hEngineObj;
 
-    hEngineObj = M_GetEngineObject(hNewSuperObjPerso);
-    p_stValue->uParam.lValue = (long)fn_ulGetCapabilities(hEngineObj);
-    p_stValue->eType         = E_vt_Caps;
-    return p_stTree;
+  HIE_tdxHandleToSuperObject hNewSuperObjPerso;
+	fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId),p_SuperObjPerso,&hNewSuperObjPerso);
+
+  hEngineObj = M_GetEngineObject(hNewSuperObjPerso);
+
+  ubf32Capabilities = fn_ulGetCapabilities(hEngineObj);
+
+  M_Full_GetSetParam_Caps(p_stValue, ubf32Capabilities);
+
+	return(p_stTree);
 }
 
 /* 0x00477EE0 */
@@ -2888,20 +2941,19 @@ tdstNodeInterpret *__cdecl fn_p_stGetScrollSpeed(
 tdstNodeInterpret *__cdecl fn_p_stGetNbFrame(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    enum tdeFuncId_      eFuncId = M_eFuncIdInterpret(p_stTree-1);
-    HIE_tdstSuperObject *hNewSuperObjPerso;
+	enum tdeFuncId_ eFuncId=M_eFuncIdInterpret(p_stTree-1);
 
-    fn_vGetUltraOperatorPerso(
-        fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+	HIE_tdxHandleToSuperObject hNewSuperObjPerso;
+	fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId),p_SuperObjPerso,&hNewSuperObjPerso);
 
-    if (eFuncId == eFunc_GetNbFrame)
-    {
-        p_stValue->uParam.lValue = PLA_fn_uwGetNbFrameInCurrAnim(hNewSuperObjPerso);
-        p_stValue->eType         = 6;
-        return p_stTree;
-    }
-    M_AIFatalError(E_uwAIFatalNotValidFunction);
-    return p_stTree;
+	if (eFuncId==eFunc_GetNbFrame) {
+
+		M_Full_GetSetParam_Integer(p_stValue,PLA_fn_uwGetNbFrameInCurrAnim(hNewSuperObjPerso));
+		return (p_stTree);
+	}
+
+	M_AIFatalError(E_uwAIFatalNotValidFunction);
+	return(p_stTree);
 }
 
 /* 0x00478000 */
@@ -2998,24 +3050,30 @@ tdstNodeInterpret *__cdecl fn_p_stGetNbActivePerso(
 tdstNodeInterpret *__cdecl fn_p_stTractionFactorFunction(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    enum tdeFuncId_      eFuncId = M_eFuncIdInterpret(p_stTree - 1);
-    HIE_tdstSuperObject *hNewSuperObjPerso;
-    struct tdstEngineObject_ *hEngineObj;
-    unsigned char        ucTractionFactor = 0;
+	enum tdeFuncId_ eFuncId=M_eFuncIdInterpret(p_stTree-1);
+  unsigned char ucTractionFactor = 0;
 
-    fn_vGetUltraOperatorPerso(
-        fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+  struct tdstEngineObject_ * hEngineObj;
 
-    hEngineObj = M_GetEngineObject(hNewSuperObjPerso);
+  HIE_tdxHandleToSuperObject hNewSuperObjPerso;
+	fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId),p_SuperObjPerso,&hNewSuperObjPerso);
 
-    if (eFuncId == eFunc_GetTractionFactor)
+  hEngineObj = M_GetEngineObject(hNewSuperObjPerso);
 
-        ucTractionFactor =
-            hEngineObj->h_StandardGame->ucTractionFactor;
+  switch(eFuncId)
+	{
+	  case eFunc_GetTractionFactor :
+      ucTractionFactor = fn_ucStandardGameGetTractionFactor(hEngineObj->h_StandardGame);
+			break;
 
-    p_stValue->uParam.ucValue = ucTractionFactor;
-    p_stValue->eType          = 3;
-    return p_stTree;
+    default:
+			break;
+  }
+
+  M_GetSetParam_ucValue(p_stValue) = ucTractionFactor;
+  M_GetSetParam_Type(p_stValue) = E_vt_0To255;
+
+	return(p_stTree);
 }
 
 /* 0x004782C0 */
@@ -4750,27 +4808,29 @@ tdstNodeInterpret *__cdecl fn_p_stTextToInt(
 tdstNodeInterpret *__cdecl fn_p_stOptionRecupererFunc(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-    enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
-    long          lValue;
-    (void)p_SuperObjPerso;
+	enum tdeFuncId_				eFuncId = M_eFuncIdInterpret(p_stTree-1);
+	long lValue;
 
-    switch (eFuncId)
-    {
-    case eFunc_GetMusicVolume:
-        lValue = SND_fn_lGetVolumeLineSound(AI_OPT_p_lSoundVolumeLineMusic);
-        break;
+	switch (eFuncId)
+	{
+	case eFunc_GetMusicVolume:
+		lValue = SND_fn_lGetVolumeLineSound(g_lSoundVolumeLineMusic);
+		break;
 
-    case eFunc_GetSfxVolume:
-        lValue = SND_fn_lGetVolumeLineSound(AI_OPT_p_lSoundVolumeLineSound);
-        break;
+	case eFunc_GetSfxVolume:
+		lValue = SND_fn_lGetVolumeLineSound(g_lSoundVolumeLineSound);
 
-    default:
-        M_AIFatalError(E_uwAIFatalNotValidFunction);
-        return p_stTree;
-    }
-    p_stValue->uParam.lValue = lValue;
-    p_stValue->eType         = 6;
-    return p_stTree;
+		break;
+
+	default :
+		M_AIFatalError(E_uwAIFatalNotValidFunction);
+		return(p_stTree);
+		break;
+	}
+
+	M_Full_GetSetParam_Integer (p_stValue, lValue);
+	return(p_stTree);
+
 }
 
 /* 0x0047ABF0 */

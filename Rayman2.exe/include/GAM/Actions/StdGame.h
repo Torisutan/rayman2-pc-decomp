@@ -202,6 +202,34 @@ unsigned char fn_ucStandardGameGetPlatFormType(MS_tdxHandleToStandardGame h_StdG
     { return h_StdGame->ucPlatFormType; }
 
 INLINE
+void fn_ucStandardGameSetPlatFormType(MS_tdxHandleToStandardGame h_StdGame,unsigned char _ucPlatFormType)
+    { h_StdGame->ucPlatFormType = _ucPlatFormType; }
+
+INLINE
+void fn_vStandardGameSetCapabilities(MS_tdxHandleToStandardGame h_StdGame, unsigned long _ubf32Capabilities)
+    { h_StdGame->ubf32Capabilities = _ubf32Capabilities; }
+
+INLINE
+unsigned long fn_ulStandardGameGetCapabilities(MS_tdxHandleToStandardGame h_StdGame)
+    { return ( h_StdGame->ubf32Capabilities ); }
+
+INLINE
+void fn_vStandardGameAddCapabilities(MS_tdxHandleToStandardGame h_StdGame, unsigned long _ubf32Capabilities)
+    { h_StdGame->ubf32Capabilities |= _ubf32Capabilities; }
+
+INLINE
+void fn_vStandardGameSubCapabilities(MS_tdxHandleToStandardGame h_StdGame, unsigned long _ubf32Capabilities)
+    { h_StdGame->ubf32Capabilities -= (h_StdGame->ubf32Capabilities & _ubf32Capabilities); }
+
+INLINE
+void fn_vStandardGameSetTractionFactor(MS_tdxHandleToStandardGame h_StdGame,unsigned char _ucTractionFactor)
+    { h_StdGame->ucTractionFactor = _ucTractionFactor; }
+
+INLINE
+unsigned char fn_ucStandardGameGetTractionFactor(MS_tdxHandleToStandardGame h_StdGame)
+    { return ( h_StdGame->ucTractionFactor ); }
+
+INLINE
 unsigned char fn_bIsAllSecondPassDone(MS_tdxHandleToStandardGame h_StdGame)
     { return(unsigned char)(h_StdGame->ucMiscFlags & GAM_C_AllSecondPassDone ? TRUE : FALSE); }
 

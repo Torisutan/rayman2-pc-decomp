@@ -447,7 +447,7 @@ void __cdecl SND_fn_vUnLoadResSnd(tdstBlockResourceMem *mem)
         default:
             break;
     }
-    mem->eType = 0;
+	mem->eType = TYPE_INVALID;
 }
 
 void __cdecl SND_fn_vInitRangeSplit(tdstRangeSplitMem *pRange)

@@ -34,6 +34,7 @@ void *MMG_PC_g_pvTamperExitC;     /* 0x00510C4C */
 #include <stdlib.h>
 #include "MMG/MMG_globals.h"
 #include "AI/AI_globals.h"
+#include "AI/DataRay2.h"
 #include "AI/Procedur.h"
 #include "AI/GSParam.h"
 #include "GAM/GAM_types.h"
@@ -232,18 +233,15 @@ L_pc_body:
             if (SNA_g_ulTableIndex > 0) {
                 ulIdx = 0;
                 do {
-                    stVal.uParam.lValue = (long)SNA_PC_g_a_ulTableKey[ulIdx];
-                    stVal.eType = 6;
+                    M_Full_GetSetParam_Integer(&stVal, (long)SNA_PC_g_a_ulTableKey[ulIdx]);
                     fn_ucSetDsgVarArray(p_lDst1, ulSlot, &stVal);
-                    stVal.uParam.lValue = (long)SNA_PC_g_a_ulTableState[ulIdx];
-                    stVal.eType = 6;
+                    M_Full_GetSetParam_Integer(&stVal, (long)SNA_PC_g_a_ulTableState[ulIdx]);
                     fn_ucSetDsgVarArray(p_lDst2, ulSlot, &stVal);
                     *(unsigned char *)&ulSlot += 1;
                     ulIdx = ulSlot & 0xffu;
                 } while (ulIdx < SNA_g_ulTableIndex);
             }
-            stVal.uParam.lValue = (long)SNA_g_ulTableIndex;
-            stVal.eType = 6;
+            M_Full_GetSetParam_Integer(&stVal, (long)SNA_g_ulTableIndex);
             fn_ucSetDsgVarInteger((long *)M_GetDsgVarAddrDefault(p_stMind, 2), 0, &stVal);
         }
     }
@@ -329,8 +327,7 @@ L_pc_body3:
                 m += 1;
             }
 
-            a.uParam.lValue = k;
-            a.eType = 6;
+            M_Full_GetSetParam_Integer(&a, k);
 
             while (l < f) {
                 *(unsigned char *)l = (unsigned char)MMG_PC_fn_ulStepLcgState();
@@ -1812,16 +1809,16 @@ tdstNodeInterpret *__cdecl fn_p_stSoundProcedure(
     switch (eProcedureId)
     {
     case eProc_SendSoundRequest:
-        SND_fn_lSendRequestSound((long) hNewSuperObjPerso, GAM_g_lSoundObjectTypeAnim, uRefEvt, 0, NULL);
+        SND_fn_lSendRequestSound((long) hNewSuperObjPerso, g_lSoundObjectTypeAnim, uRefEvt, 0, NULL);
         break;
     case eProc_SendMusicRequest:
-        SND_fn_lSendRequestSound((long) SND_C_OBJET_FANTOME, GAM_g_lSoundObjectTypeMusic, uRefEvt, 0, NULL);
+        SND_fn_lSendRequestSound((long) SND_C_OBJET_FANTOME, g_lSoundObjectTypeMusic, uRefEvt, 0, NULL);
         break;
     case eProc_SendAmbianceRequest:
-        SND_fn_lSendRequestSound((long) SND_C_OBJET_FANTOME, GAM_g_lSoundObjectTypeAnim, uRefEvt, 0, NULL);
+        SND_fn_lSendRequestSound((long) SND_C_OBJET_FANTOME, g_lSoundObjectTypeAnim, uRefEvt, 0, NULL);
         break;
     case eProc_SendMenuSndRequest:
-        SND_fn_lSendRequestSound((long) SND_C_OBJET_FANTOME, GAM_g_lSoundObjectTypeMenu, uRefEvt, 0, NULL);
+        SND_fn_lSendRequestSound((long) SND_C_OBJET_FANTOME, g_lSoundObjectTypeMenu, uRefEvt, 0, NULL);
         break;
     }
     return p_stNext;
@@ -5702,7 +5699,7 @@ tdstNodeInterpret *__cdecl fn_p_stSaveCurrentSoundRequest(
     {
     case eProc_SaveSoundEventInSlotMemory:
     {
-        void *p_stBlockEvent = SND_fn_pstGetLastEventForObjectTypeSound(GAM_g_lSoundObjectTypeMusic);
+        void *p_stBlockEvent = SND_fn_pstGetLastEventForObjectTypeSound(g_lSoundObjectTypeMusic);
         GAM_fn_lSaveBlockEventSlotMemory(p_stBlockEvent, 0);
         break;
     }
@@ -6039,14 +6036,14 @@ tdstNodeInterpret *__cdecl fn_p_stCode4AirPointsProcedures(
         case eProc_InitPointsDair:
         case eProc_FixePointsDair:
             /* 0x4E9308 */
-            AI_AIR_xPoints = xAirPoints;
+            stExtendDatas4Ray.xAirPoints4Ray = xAirPoints;
             return(p_stTree);
             break;
 
         case eProc_InitPointsDairMax:
         case eProc_FixePointsDairMax:
             /* 0x4E930C */
-            AI_AIR_xPointsMax = xAirPoints;
+            stExtendDatas4Ray.xAirPointsMax4Ray = xAirPoints;
             return(p_stTree);
             break;
 
@@ -6054,12 +6051,12 @@ tdstNodeInterpret *__cdecl fn_p_stCode4AirPointsProcedures(
             xSign = MTH_C_MinusONE;
 
         case eProc_AjoutePointsDair:
-            AI_AIR_xPoints = MTH_M_xAdd(AI_AIR_xPoints, MTH_M_xMul(xSign, xAirPoints));
+            stExtendDatas4Ray.xAirPoints4Ray = MTH_M_xAdd(stExtendDatas4Ray.xAirPoints4Ray, MTH_M_xMul(xSign, xAirPoints));
 
-            if ( AI_AIR_xPoints > AI_AIR_xPointsMax )
-                AI_AIR_xPoints = AI_AIR_xPointsMax;
-            else if ( AI_AIR_xPoints < 0 )
-                AI_AIR_xPoints = 0;
+            if ( stExtendDatas4Ray.xAirPoints4Ray > stExtendDatas4Ray.xAirPointsMax4Ray )
+                stExtendDatas4Ray.xAirPoints4Ray = stExtendDatas4Ray.xAirPointsMax4Ray;
+            else if ( stExtendDatas4Ray.xAirPoints4Ray < 0 )
+                stExtendDatas4Ray.xAirPoints4Ray = 0;
             return(p_stTree);
             break;
 
@@ -6068,12 +6065,12 @@ tdstNodeInterpret *__cdecl fn_p_stCode4AirPointsProcedures(
 
         case eProc_AjoutePointsDairMax:
 
-            AI_AIR_xPointsMax = MTH_M_xAdd(AI_AIR_xPointsMax, MTH_M_xMul(xSign, xAirPoints));
+            stExtendDatas4Ray.xAirPointsMax4Ray = MTH_M_xAdd(stExtendDatas4Ray.xAirPointsMax4Ray, MTH_M_xMul(xSign, xAirPoints));
 
-            if ( AI_AIR_xPointsMax < 0 )
-                AI_AIR_xPointsMax = 0;
-            if ( AI_AIR_xPoints > AI_AIR_xPointsMax )
-                AI_AIR_xPoints = AI_AIR_xPointsMax;
+            if ( stExtendDatas4Ray.xAirPointsMax4Ray < 0 )
+                stExtendDatas4Ray.xAirPointsMax4Ray = 0;
+            if ( stExtendDatas4Ray.xAirPoints4Ray > stExtendDatas4Ray.xAirPointsMax4Ray )
+                stExtendDatas4Ray.xAirPoints4Ray = stExtendDatas4Ray.xAirPointsMax4Ray;
             return(p_stTree);
             break;
 
@@ -6099,29 +6096,29 @@ tdstNodeInterpret *__cdecl fn_p_stCode4MagicPointsProcedures(
     {
     case eProc_FixePointsDeMagie:
     case eProc_InitPointsDeMagie:
-        AI_MAGIC_iPoints = iMagicPoints;
+        stExtendDatas4Ray.iMagicPoints4Ray = iMagicPoints;
         return p_stTree;
     case eProc_FixePointsDeMagieMax:
     case eProc_InitPointsDeMagieMax:
-        AI_MAGIC_iPointsMax = iMagicPoints;
+        stExtendDatas4Ray.iMagicPointsMax4Ray = iMagicPoints;
         return p_stTree;
     case eProc_AjoutePointsDeMagie:
-        AI_MAGIC_iPoints += iMagicPoints;
-        if (AI_MAGIC_iPoints > AI_MAGIC_iPointsMax)
-            AI_MAGIC_iPoints = AI_MAGIC_iPointsMax;
+        stExtendDatas4Ray.iMagicPoints4Ray += iMagicPoints;
+        if (stExtendDatas4Ray.iMagicPoints4Ray > stExtendDatas4Ray.iMagicPointsMax4Ray)
+            stExtendDatas4Ray.iMagicPoints4Ray = stExtendDatas4Ray.iMagicPointsMax4Ray;
         return p_stTree;
     case eProc_EnlevePointsDeMagie:
-        AI_MAGIC_iPoints -= iMagicPoints;
-        if (AI_MAGIC_iPoints < 0)
-            AI_MAGIC_iPoints = 0;
+        stExtendDatas4Ray.iMagicPoints4Ray -= iMagicPoints;
+        if (stExtendDatas4Ray.iMagicPoints4Ray < 0)
+            stExtendDatas4Ray.iMagicPoints4Ray = 0;
         return p_stTree;
     case eProc_AjoutePointsDeMagieMax:
-        AI_MAGIC_iPointsMax += iMagicPoints;
+        stExtendDatas4Ray.iMagicPointsMax4Ray += iMagicPoints;
         return p_stTree;
     case eProc_EnlevePointsDeMagieMax:
-        AI_MAGIC_iPointsMax -= iMagicPoints;
-        if (AI_MAGIC_iPointsMax < 0)
-            AI_MAGIC_iPointsMax = 0;
+        stExtendDatas4Ray.iMagicPointsMax4Ray -= iMagicPoints;
+        if (stExtendDatas4Ray.iMagicPointsMax4Ray < 0)
+            stExtendDatas4Ray.iMagicPointsMax4Ray = 0;
         return p_stTree;
     default:
         break;
@@ -6993,18 +6990,18 @@ tdstNodeInterpret *__cdecl fn_p_stSetSoundVolume(
         fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcId), p_SuperObjPerso, &hNewSuperObjPerso);
         p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         lVolume  = stParam.uParam.lValue;
-        SND_fn_vChangeVolumeSound((long)hNewSuperObjPerso, GAM_g_lSoundObjectTypeAnim, lVolume);
+        SND_fn_vChangeVolumeSound((long)hNewSuperObjPerso, g_lSoundObjectTypeAnim, lVolume);
         return p_stNext;
     }
     case eProc_SetSoundVolumeMusic:
         p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         lVolume  = stParam.uParam.lValue;
-        SND_fn_vChangeVolumeSound(SND_C_OBJET_FANTOME, GAM_g_lSoundObjectTypeMusic, lVolume);
+        SND_fn_vChangeVolumeSound(SND_C_OBJET_FANTOME, g_lSoundObjectTypeMusic, lVolume);
         return p_stNext;
     case eProc_SetSoundVolumeAmbiance:
         p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         lVolume  = stParam.uParam.lValue;
-        SND_fn_vChangeVolumeSound(SND_C_OBJET_FANTOME, GAM_g_lSoundObjectTypeAnim, lVolume);
+        SND_fn_vChangeVolumeSound(SND_C_OBJET_FANTOME, g_lSoundObjectTypeAnim, lVolume);
         return p_stNext;
     default:
         break;
@@ -7039,7 +7036,7 @@ tdstNodeInterpret *__cdecl fn_p_stPauseSound(
         SND_fn_vResumeSound();
         break;
     case eProc_StopMenuSound:
-        SND_fn_vKillAllObjectTypeSound(GAM_g_lSoundObjectTypeMenu);
+        SND_fn_vKillAllObjectTypeSound(g_lSoundObjectTypeMenu);
         break;
     default:
         break;

@@ -298,9 +298,19 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stGetRealParameter(
         break;
     }
 
-    p_stValue->uParam.xValue = CAM_fn_xGetARealParameter(hCineInfo, p_xInitialValue,
-                                                         p_xCurrentValue, p_xWorkValue, p_xVisValue, lCurrentValue);
-    p_stValue->eType = 8;
+	M_Full_GetSetParam_Float
+	(
+		p_stValue,
+		CAM_fn_xGetARealParameter
+		(
+			hCineInfo,
+			p_xInitialValue,
+			p_xCurrentValue,
+			p_xWorkValue,
+			p_xVisValue,
+			lCurrentValue
+		)
+	);
     return p_stNext;
 }
 
@@ -406,10 +416,13 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stGetSectorCameraType(
     hCamCineinfo = M_GetMSHandle(hCamera, SectInfo);
     hCurrentSectorCamera = (HIE_tdstSuperObject *)fn_h_SectInfoGetCurrentSector(hCamCineinfo);
 
-    lType = (long)fn_cGetSectorCameraType(hCurrentSectorCamera);
-    p_stValue->uParam.lValue = lType;
-    p_stValue->eType = 6;
-    return p_stTree;
+	lType = (long) fn_cGetSectorCameraType(hCurrentSectorCamera);
+	M_Full_GetSetParam_Integer
+	(
+		p_stValue,
+		lType
+	);
+	return(p_stTree);
 }
 
 /* 0x00488BB0 */

@@ -383,9 +383,9 @@ void __cdecl fn_lInitSoundForAnim(void)
     st_pfnRetObjectSound.Switch = RetObjetSonoreSwitchAnim;
     st_pfnRetObjectSound.MicroLink = RetObjetSonoreLinkAnim;
 
-    GAM_g_lSoundVolumeLineSound=SND_fn_lAddVolumeLineSound();
-    GAM_g_lSoundObjectTypeAnim = SND_fn_lAddObjectTypeSound2(&st_pfnRetObjectSound,GAM_g_lSoundVolumeLineSound);
-    SND_fn_vSetInfoForTypeSound(GAM_g_lSoundObjectTypeAnim,(td_pfn_vCopyString)RetObjetInfoAnim);
+    g_lSoundVolumeLineSound=SND_fn_lAddVolumeLineSound();
+    g_lSoundObjectTypeAnim = SND_fn_lAddObjectTypeSound2(&st_pfnRetObjectSound,g_lSoundVolumeLineSound);
+    SND_fn_vSetInfoForTypeSound(g_lSoundObjectTypeAnim,(td_pfn_vCopyString)RetObjetInfoAnim);
 
     memset(&st_pfnRetObjectSound,0,sizeof(st_pfnRetObjectSound));
 
@@ -400,9 +400,9 @@ void __cdecl fn_lInitSoundForAnim(void)
     st_pfnRetObjectSound.Switch = RetObjetSonoreSwitchMusic;
     st_pfnRetObjectSound.MicroLink = (td_pfn_bRetSoundLink)SND_fn_bCanSetOptions;
 
-    GAM_g_lSoundVolumeLineMusic=SND_fn_lAddVolumeLineSound();
-    GAM_g_lSoundObjectTypeMusic = SND_fn_lAddObjectTypeSound2(&st_pfnRetObjectSound,GAM_g_lSoundVolumeLineMusic);
-    SND_fn_vSetInfoForTypeSound(GAM_g_lSoundObjectTypeMusic,RetObjetInfoMusic);
+    g_lSoundVolumeLineMusic=SND_fn_lAddVolumeLineSound();
+    g_lSoundObjectTypeMusic = SND_fn_lAddObjectTypeSound2(&st_pfnRetObjectSound,g_lSoundVolumeLineMusic);
+    SND_fn_vSetInfoForTypeSound(g_lSoundObjectTypeMusic,RetObjetInfoMusic);
 
     memset(&st_pfnRetObjectSound,0,sizeof(st_pfnRetObjectSound));
 
@@ -417,10 +417,10 @@ void __cdecl fn_lInitSoundForAnim(void)
     st_pfnRetObjectSound.Switch = RetObjetSonoreSwitchMusic;
     st_pfnRetObjectSound.MicroLink = (td_pfn_bRetSoundLink)SND_fn_bCanSetOptions;
 
-    GAM_g_lSoundObjectTypeMenu = SND_fn_lAddObjectTypeSound2(&st_pfnRetObjectSound,GAM_g_lSoundVolumeLineSound);
-    SND_fn_vSetInfoForTypeSound(GAM_g_lSoundObjectTypeMenu,RetObjetInfoMenu);
+    g_lSoundObjectTypeMenu = SND_fn_lAddObjectTypeSound2(&st_pfnRetObjectSound,g_lSoundVolumeLineSound);
+    SND_fn_vSetInfoForTypeSound(g_lSoundObjectTypeMenu,RetObjetInfoMenu);
 
-    SND_fn_vSetRollOffFunctionForTypeSound(GAM_g_lSoundObjectTypeAnim,fn_bRetRollOffFactor);
+    SND_fn_vSetRollOffFunctionForTypeSound(g_lSoundObjectTypeAnim,fn_bRetRollOffFactor);
 
     memset (GAM_ga_pstBlockEventSlotMemory , 0 ,GAM_C_NBLOCKEVENTSLOTNUMBER * sizeof(void *));
 }

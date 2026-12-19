@@ -334,7 +334,7 @@ void fn_vInitDeadLoop(void)
     if (g_stEngineStructure.eEngineMode == EM_ModeDeadLoop && g_bBeginMapSoundEventFlag)
     {
         uSoundEvent.pstPtr = GAM_p_stGetBlockEventSlotMemory(0);
-        SND_fn_lSendRequestSound(SND_C_OBJET_FANTOME, GAM_g_lSoundObjectTypeMusic, uSoundEvent, 0, NULL);
+        SND_fn_lSendRequestSound(SND_C_OBJET_FANTOME, g_lSoundObjectTypeMusic, uSoundEvent, 0, NULL);
     }
 }
 
@@ -349,7 +349,7 @@ void fn_vReinitTheMap(void)
 {
 
     GLD_bSetBackgroundColorForDevice((unsigned long)fn_hGetGLDDevice(0), 0);
-    SND_fn_vKillAllObjectTypeSound(GAM_g_lSoundObjectTypeAnim);
+    SND_fn_vKillAllObjectTypeSound(g_lSoundObjectTypeAnim);
     POS_fn_vSetIdentityMatrix(&g_stEngineStructure.stMainCharacterPosition);
     POS_fn_vSetIdentityMatrix(&g_stEngineStructure.stMainCameraPosition);
     g_stEngineStructure.bResurection = 0;
@@ -890,7 +890,7 @@ void fn_vInitLevelLoop(void)
         if (g_bBeginMapSoundEventFlag)
         {
             GAM_fn_lSaveBlockEventSlotMemory(g_stBeginMapSoundEvent.pstPtr, 0);
-            SND_fn_lSendRequestSound(SND_C_OBJET_FANTOME, GAM_g_lSoundObjectTypeMusic, g_stBeginMapSoundEvent, 0, NULL);
+            SND_fn_lSendRequestSound(SND_C_OBJET_FANTOME, g_lSoundObjectTypeMusic, g_stBeginMapSoundEvent, 0, NULL);
         }
     }
 
