@@ -91,15 +91,6 @@ GLD_tdhDevice                   g_hDeviceHandle;
 /* 0x004E0ED8 */
 void *GAM_PC_g_a4_pfnEngineCallback[4];
 
-/* 0x004A6AAC */
-typedef struct GAM_PC_tdstMessageBoxRequest_
-{
-    LPCSTR szText;
-    LPCSTR szTitle;
-    UINT   uiStyle;
-    int    iResult;
-} GAM_PC_tdstMessageBoxRequest;
-
 #include "IPT/IPT_Main.h"
 
 #include "GLD/Specif/DevVpt.h"
@@ -759,9 +750,9 @@ int GAM_PC_fn_vDispatchWmUser(WPARAM wParam, LPARAM lParam)
         case C_uiWinCm_RequestMessageBox:
         {
             int iResult;
-            DWORD uVar3 = GAM_PC_g_ulPendingCompan;
+            DWORD ulSavePendingCompan = GAM_PC_g_ulPendingCompan;
             HWND  hWnd  = (HWND)(*g_hWnd);
-            GAM_PC_tdstMessageBoxRequest *p_stRequest = (GAM_PC_tdstMessageBoxRequest *)lParam;
+            tdstMsgBox *p_stRequest = (tdstMsgBox *)lParam;
             GAM_PC_g_ulPendingCompan = 0;
             ShowCursor(TRUE);
             GAM_PC_fn_vEnterPauseOnDeactivate(1);
@@ -774,7 +765,7 @@ int GAM_PC_fn_vDispatchWmUser(WPARAM wParam, LPARAM lParam)
             p_stRequest->iResult = iResult;
             GAM_PC_g_ulNoPauseThisTime = 0;       /* 0x004A6AAC */
             ShowCursor(FALSE);
-            GAM_PC_g_ulPendingCompan = uVar3;
+            GAM_PC_g_ulPendingCompan = ulSavePendingCompan;
             return 1;
         }
 

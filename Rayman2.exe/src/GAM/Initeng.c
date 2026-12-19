@@ -550,13 +550,13 @@ void __cdecl GAM_PC_fn_vReseedLoadTables(void);
 void fn_vInitLevelLoop(void)
 {
 
-    char  szPath480[260];
-    char  szPath208[260];
+    char  szFileName[260];
+    char  szSnaFileName[260];
     char  szSaveFirstName[260];
     char  szSaveNextName[260];
-    unsigned char abSaveTimer[sizeof(GAM_tdstEngineTimerStructure)];  /* 0x5003e4 */
+    GAM_tdstEngineTimerStructure stSaveEngineTimer;
     int   iIndex;
-    void *pvSaveDrawSem;
+    void *hSaveDrawSem;
     GLI_tdstCamera *p_stCam;
     char  cTableId;
 
@@ -581,10 +581,10 @@ void fn_vInitLevelLoop(void)
         SNA_g_eFileCurrentlyOpened = 0;
     }
 
-    sprintf(szPath480, "%s\\%s\\%s.ptx",fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());   /* 0x4037c3 */
-    TEX_SetNameOfBinaryFile(szPath480);
+    sprintf(szFileName, "%s\\%s\\%s.ptx",fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());   /* 0x4037c3 */
+    TEX_SetNameOfBinaryFile(szFileName);
 
-    sprintf(szPath208, "%s\\%s\\%s.sna",fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());   /* 0x4037f4 */
+    sprintf(szSnaFileName,"%s\\%s\\%s.sna",fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());   /* 0x4037f4 */
 
     if (SNA_fn_ucGetLoadType() == 1)
     {
@@ -608,14 +608,14 @@ void fn_vInitLevelLoop(void)
             SNA_PC_M_vRekeyRelocationTable();
         SNA_g_ucNextRelocationTableToLoad = (unsigned char)cTableId;
         SNA_PC_g_ucNextRelocationTableKind = 0;
-        SNA_fn_bReadAllMemoryBlocks(szPath208);
+        SNA_fn_bReadAllMemoryBlocks(szSnaFileName);
 
         if (SNA_PC_fn_bProtectionGate() != 0)
             SNA_PC_M_vRekeyRelocationTable();
         SNA_g_ucNextRelocationTableToLoad = (unsigned char)cTableId;
         SNA_PC_g_ucNextRelocationTableKind = 1;
-        sprintf(szPath480, "%s\\%s\\%s.gpt",fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());
-        SNA_fn_xReadOpenGlobalPointersFile(szPath480);
+        sprintf(szFileName, "%s\\%s\\%s.gpt",fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());
+        SNA_fn_xReadOpenGlobalPointersFile(szFileName);
 
         SNA_g_stFixInfo.ulNbFixObject = SNA_fn_vReadPointerFromGlobalPointersFile();
         {
@@ -747,9 +747,9 @@ void fn_vInitLevelLoop(void)
             strcpy(szSaveNextName,  g_stEngineStructure.szNextLevelName);
             ucSaveFa4  = g_stEngineStructure.ucPreviousLevel;
             ucSaveFa5  = g_stEngineStructure.ucExitIdToQuitPrevLevel;
-            pvSaveDrawSem = g_stEngineStructure.hDrawSem;
+            hSaveDrawSem = g_stEngineStructure.hDrawSem;
             xSaveNear = ((GLI_tdstSpecificAttributesFor3D *)g_stEngineStructure.stFixViewportAttr.p_vSpecificToXD)->xNear;
-            memcpy(abSaveTimer, &g_stEngineStructure.stEngineTimer, sizeof(g_stEngineStructure.stEngineTimer));
+            memcpy(&stSaveEngineTimer, &g_stEngineStructure.stEngineTimer, sizeof(g_stEngineStructure.stEngineTimer));
 
             SNA_fn_vReadStructureFromGlobalPointersFile((void *)&g_stEngineStructure, sizeof(g_stEngineStructure));
 
@@ -760,8 +760,8 @@ void fn_vInitLevelLoop(void)
             strcpy(g_stEngineStructure.szNextLevelName, szSaveNextName);
             g_stEngineStructure.ucPreviousLevel = ucSaveFa4;
             g_stEngineStructure.ucExitIdToQuitPrevLevel = ucSaveFa5;
-            g_stEngineStructure.hDrawSem = pvSaveDrawSem;
-            memcpy(&g_stEngineStructure.stEngineTimer, abSaveTimer, sizeof(g_stEngineStructure.stEngineTimer));
+            g_stEngineStructure.hDrawSem = hSaveDrawSem;
+            memcpy(&g_stEngineStructure.stEngineTimer, &stSaveEngineTimer, sizeof(g_stEngineStructure.stEngineTimer));
             g_stEngineStructure.hLevelNameList = hSaveLevelNameList;
             g_stEngineStructure.eEngineMode = ucSaveMode;
         }
@@ -845,9 +845,9 @@ void fn_vInitLevelLoop(void)
 
         SNA_g_ucNextRelocationTableToLoad = (unsigned char)cTableId;
         SNA_PC_g_ucNextRelocationTableKind = 2;
-        sprintf(szPath480, "%s\\%s\\%s.snd",fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());
-        SNA_fn_xReadOpenSoundTableFile(szPath480);
-        SNA_fn_vReadAndUpdateSoundPointers(szPath480);
+        sprintf(szFileName, "%s\\%s\\%s.snd",fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());
+        SNA_fn_xReadOpenSoundTableFile(szFileName);
+        SNA_fn_vReadAndUpdateSoundPointers(szFileName);
 
         if (SNA_PC_fn_bProtectionGate() != 0)
             SNA_PC_M_vRekeyRelocationTable();
