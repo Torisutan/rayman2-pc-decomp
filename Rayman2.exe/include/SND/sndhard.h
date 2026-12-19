@@ -54,6 +54,15 @@ struct _tdstTypeSampleMem {
 	tdeTypeZip		eZip;
 };
 
+typedef enum _tdeBankState
+{
+        BANK_NOT_LOADED,
+        BANK_LOADED,
+        BANK_LOADING,
+        BANK_WAITING,
+        BANK_TO_BE_LOADED
+} tdeBankState;
+
 struct _tdstSndBankHeader
 {
 	long lVersion;

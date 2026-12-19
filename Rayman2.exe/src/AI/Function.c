@@ -6423,7 +6423,7 @@ tdstNodeInterpret * __cdecl fn_p_stIsAValidSlotName(HIE_tdstSuperObject *p_Super
     return(p_stTree);
 }
 
-unsigned long AI_PC_g_ulReinitAIAtLevelChange = 0;    /* 0x004B9C10 */
+unsigned long g_bReInitAllDynamicActors = 0;    /* 0x004B9C10 */
 
 tdstNodeInterpret *__cdecl fn_p_stSaveGameFunction(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
@@ -6485,7 +6485,7 @@ tdstNodeInterpret *__cdecl fn_p_stSaveGameFunction(
                 if (GAM_PC_g_ulSaveSlotCount2 == 0)
                     g_stGameOptions.ulCurrentSlot = 1;
                 fn_bSaveCurrentGameOptions();
-                AI_PC_g_ulReinitAIAtLevelChange = 1;
+                g_bReInitAllDynamicActors = 1;
                 break;
 
             default:

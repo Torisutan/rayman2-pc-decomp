@@ -9,12 +9,6 @@ long __cdecl GLI_fn_lAddDisplayMode(long lModeId, long lWidth, long lHeight, lon
 
 long __cdecl GLI_PC_lFindDisplayMode(unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBpp);
 
-/* 0x00405930 */
-void __cdecl GLI_PC_fn_vReadIniString(const char *szSection, const char *szKey,
-                                      unsigned long ulSize, char *szReturnBuf);
-void __cdecl GAM_fn_vWriteStringInUbiIniFile(const char *szSection, const char *szKey,
-                                       const char *szValue);
-
 #include "GAM/Clock.h"
 
 char *        __cdecl GLI_PC_fn_szStristr(char *szHaystack, char *szNeedle);

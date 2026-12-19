@@ -49,6 +49,7 @@ static const unsigned long GLI_K_xOneOver100_bits = 0x3C23D70Au;
 #define GLI_K_x100         (100.0f)
 
 #include "GLI/Init_Gli_helpers.h"
+#include "GAM/Basic.h"
 #include "GLI/GLI_globals.h"
 #include "GAM/GAM_types.h"
 #include "GAM/Specif/PC_WinMain.h"

@@ -925,7 +925,7 @@
 },
 {
 "addr": "0x00405930",
-"name": "GLI_PC_fn_vReadIniString",
+"name": "GAM_fn_vReadStringInUbiIniFile",
 "src": "src/GAM/Basic.c",
 "len": 125,
 "verdict": "EXACT"
@@ -1670,7 +1670,7 @@
 "name": "fn_vTreatDynamicHierarchyOfPlatForms",
 "src": "src/GAM/GameEng.c",
 "len": 379,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040AB90",
@@ -2034,7 +2034,7 @@
 "name": "fn_bIsThisZdeInClashWithCharacterZdeOfTypes",
 "src": "src/GAM/ZdxStuff.c",
 "len": 743,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040D290",
@@ -2069,7 +2069,7 @@
 "name": "fn_bThisTypeFromOneVsThisTypeFromTwo",
 "src": "src/GAM/ZdxStuff.c",
 "len": 549,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040D7A0",
@@ -2615,21 +2615,21 @@
 "name": "RetMicroSonoreDNX",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00411800",
 "name": "RetMicroSonoreDNY",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00411890",
 "name": "RetMicroSonoreDNZ",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00411920",
@@ -5232,7 +5232,7 @@
 "addr": "0x0041A610",
 "name": "fn_vUpdateFrameMatrix",
 "src": "src/GAM/PlayAnim/a3x_intn.c",
-"len": 499,
+"len": 478,
 "verdict": "MISMATCH"
 },
 {
@@ -8950,7 +8950,7 @@
 "name": "DNM_p_stObstacleCameraObstacle",
 "src": "src/MEC/DNMCame.c",
 "len": 4054,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00435640",
@@ -9111,7 +9111,7 @@
 "name": "MEC_fn_bDetectStep",
 "src": "src/MEC/MECTools.c",
 "len": 519,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00436A30",
@@ -9461,7 +9461,7 @@
 "name": "MEC_fn_vAddTiltSpeed",
 "src": "src/MEC/MECOpt.c",
 "len": 431,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0043E250",
@@ -10049,7 +10049,7 @@
 "name": "MOR_fn_xMorphing",
 "src": "src/MOR/u_morph.c",
 "len": 619,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00443C00",
@@ -10951,7 +10951,7 @@
 "addr": "0x0044AF30",
 "name": "SCT_fn_lSendSectorToViewportStatic",
 "src": "src/SCT/Sectdraw.c",
-"len": 638,
+"len": 640,
 "verdict": "MISMATCH"
 },
 {
@@ -11768,7 +11768,7 @@
 },
 {
 "addr": "0x00451FB0",
-"name": "SND_pc_fn_lCallTypeSubTableSlot6",
+"name": "fn_bIsChannelActive",
 "src": "src/SND/sound3d.c",
 "len": 37,
 "verdict": "EXACT"
@@ -11810,28 +11810,28 @@
 },
 {
 "addr": "0x00452820",
-"name": "SND_pc_fn_vSetThreeRealsToOne",
+"name": "fn_vRetObjectSoundExtraCoefDefault",
 "src": "src/SND/sound3d.c",
 "len": 43,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00452850",
-"name": "SND_pc_fn_vSetUnitVecX",
+"name": "fn_vRetObjectSoundVectorIDefault",
 "src": "src/SND/sound3d.c",
 "len": 23,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00452870",
-"name": "SND_pc_fn_vSetUnitVecY",
+"name": "fn_vRetObjectSoundVectorJDefault",
 "src": "src/SND/sound3d.c",
 "len": 29,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00452890",
-"name": "SND_pc_fn_vSetUnitVecZ",
+"name": "fn_vRetObjectSoundVectorKDefault",
 "src": "src/SND/sound3d.c",
 "len": 29,
 "verdict": "EXACT"
@@ -11992,7 +11992,7 @@
 },
 {
 "addr": "0x004534A0",
-"name": "SND_pc_fn_vCopyTypeSubTableDefault",
+"name": "fn_vSetDefaultRetChannelSound",
 "src": "src/SND/sound3d.c",
 "len": 40,
 "verdict": "EXACT"
@@ -12146,7 +12146,7 @@
 },
 {
 "addr": "0x00453990",
-"name": "SND_pc_fn_bLoadBankBnmFile",
+"name": "fn_bLoadDataBankWithoutResolve",
 "src": "src/SND/sndldbin.c",
 "len": 607,
 "verdict": "MISMATCH"
@@ -12260,6 +12260,20 @@
 "addr": "0x00454370",
 "name": "SND_fn_bCanSetOptions",
 "src": "src/SND/sndldbin.c",
+"len": 6,
+"verdict": "EXACT"
+},
+{
+"addr": "0x00454370",
+"name": "fn_bRetObjectSoundMicroLinkDefault",
+"src": "src/SND/sound3d.c",
+"len": 6,
+"verdict": "EXACT"
+},
+{
+"addr": "0x00454370",
+"name": "fn_bRetChannelSoundActiveDefault",
+"src": "src/SND/sound3d.c",
 "len": 6,
 "verdict": "EXACT"
 },
@@ -12722,6 +12736,27 @@
 "addr": "0x00454F30",
 "name": "RetObjetSonoreSwitchMusic",
 "src": "src/GAM/Micros.c",
+"len": 3,
+"verdict": "EXACT"
+},
+{
+"addr": "0x00454F30",
+"name": "fn_rRetObjectSoundSndRealDefault",
+"src": "src/SND/sound3d.c",
+"len": 3,
+"verdict": "EXACT"
+},
+{
+"addr": "0x00454F30",
+"name": "fn_lRetObjectSoundSwitchDefault",
+"src": "src/SND/sound3d.c",
+"len": 3,
+"verdict": "EXACT"
+},
+{
+"addr": "0x00454F30",
+"name": "fn_rRetChannelSoundSndReal0Default",
+"src": "src/SND/sound3d.c",
 "len": 3,
 "verdict": "EXACT"
 },
@@ -14291,7 +14326,7 @@
 "name": "SND_pc_fn_vCopyParamWithVolumeLines",
 "src": "src/SND/sndplay.c",
 "len": 159,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00457840",
@@ -15061,7 +15096,7 @@
 "name": "SND_fn_bSetParamSwitch",
 "src": "src/SND/sndswtch.c",
 "len": 312,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0045A830",
@@ -15970,7 +16005,7 @@
 "addr": "0x0045F530",
 "name": "VIG_fn_vRefreshBarToVignette",
 "src": "src/VIG/Vignette.c",
-"len": 688,
+"len": 694,
 "verdict": "MISMATCH"
 },
 {
@@ -15985,7 +16020,7 @@
 "name": "VIG_fn_vLoadBMPVignette",
 "src": "src/VIG/Vignette.c",
 "len": 781,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045FB90",
@@ -20080,7 +20115,7 @@
 "name": "CAM_fn_vComputeSpeed",
 "src": "src/AI/CAM_Base.c",
 "len": 1580,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00485180",

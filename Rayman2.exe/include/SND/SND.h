@@ -118,7 +118,7 @@ void __cdecl set_SwitchParam(long indice, long type,
                              struct _SoundParam *pstSoundParam);
 
 /* 0x00451FB0 */
-long __cdecl SND_pc_fn_lCallTypeSubTableSlot6(long objectid, long lTypeSwitch, long objecttype);
+SndBool fn_bIsChannelActive(long key,long indice,long type);
 
 /* 0x00458210 */
 void __cdecl SND_fn_vSetMicroParamSnd(long sndId, MicroParam *par);

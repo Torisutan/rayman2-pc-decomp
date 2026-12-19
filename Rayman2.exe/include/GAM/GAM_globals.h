@@ -14,7 +14,7 @@ extern HANDLE g_hWnd_storage;
 
 EXTERN unsigned char GAM_g_ucRefreshUi;
 /* 0x005010E8 */
-extern struct GLI_PC_stProgressUi GAM_PC_g_stUiSurface;
+extern struct GLI_PC_stProgressUi g_stDisplayVignetteDuringPlaying;
 
 typedef long GAM_globals_h_knob0;
 EXTERN long GAM_g_lSoundObjectTypeMenu;
@@ -50,10 +50,10 @@ EXTERN char GAM_g_aszCmdLine[260];
 
 #include "GAM/Header.h"
 EXTERN char g_cIsLevelOk;   /* 0x00500371 */
-extern unsigned char SNA_PC_g_ucMemDescSnapshot;
+extern unsigned char g_ucMemDescSnapshot;
 
 /* 0x004B7468 */
-extern unsigned long SNA_PC_g_eFileCurrentlyOpened;
+extern unsigned long SNA_g_eFileCurrentlyOpened;
 
 #include "GAM/Header.h"
 extern HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot;
@@ -74,4 +74,4 @@ struct POS_stCompletePosition *__cdecl GAM_fn_hGetSubMapPosition(long lSubMap, l
 #include "GAM/Header.h"
 EXTERN unsigned char GAM_g_ucHLMMemoryBlock;
 
-EXTERN struct SNA_PC_tdstStream_ GAM_PC_g_stExternalCtrlFile;   /* 0x005116C0 */
+EXTERN struct SNA_PC_tdstStream_ g_stDscFile;   /* 0x005116C0 */

@@ -9,7 +9,7 @@ struct GLD_stViewport;
 struct GLD_stViewport * __cdecl GLD_pGetViewport(GLD_tdhDevice hDev, GLD_tdhViewport hOldVP);
 
 /* 0x004A7208 */
-extern unsigned long GLD_PC_g_lRenderingCounter;
+extern unsigned long GLD_RenderingCounter;
 
 /* 0x420450 */
 struct GLD_stDevice * __cdecl GLD_pGetDevice(GLD_tdhDevice hDev);

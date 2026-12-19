@@ -388,7 +388,7 @@ void __cdecl GLI_xSendObjectToViewportWithLights(
     GLI_BIG_GLOBALS->lHierachDrawMask = lMask;
     GLI_BIG_GLOBALS->lClippingModeMask = 0;
     GLI_BIG_GLOBALS->p_stObj = p_stGeo;
-    GLI_BIG_GLOBALS->gs_st_CurrentMatrix = (POS_tdstCompletePosition *)GLI_g_p_stCurrentMatrix;
+    GLI_BIG_GLOBALS->gs_st_CurrentMatrix = (POS_tdstCompletePosition *)g_p_stCurrentMatrix;
     p_stCam = ((GLI_tdstSpecificAttributesFor3D *)p_stVpt->p_vSpecificToXD)->p_stCam;
     GLI_BIG_GLOBALS->gs_st_CameraMatrix = &p_stCam->stMatrix;
     GLI_BIG_GLOBALS->p_stCurrentCamera = p_stCam;
@@ -402,8 +402,8 @@ void __cdecl GLI_xSendObjectToViewportWithLights(
 
     if (GEO_bIsLookAt(p_stGeo))
     {
-        stSavedMatrix = *GLI_g_p_stCurrentMatrix;
-        GEO_vTurnLookAt(p_stGeo, p_stVpt, GLI_g_p_stCurrentMatrix);
+        stSavedMatrix = *g_p_stCurrentMatrix;
+        GEO_vTurnLookAt(p_stGeo, p_stVpt, g_p_stCurrentMatrix);
         POS_fn_vMulMatrixMatrix(&GLI_BIG_GLOBALS->gs_st_CurrentMatrixMultiplyedWithCameraMatrix,
                                 &p_stCam->stMatrix,
                                 GLI_BIG_GLOBALS->gs_st_CurrentMatrix);
@@ -501,7 +501,7 @@ void __cdecl GLI_xSendObjectToViewportWithLights(
     GLI_xSendObjectElement(GLI_BIG_GLOBALS);
     if (GEO_bIsLookAt(p_stGeo))
     {
-        *GLI_g_p_stCurrentMatrix = stSavedMatrix;
+        *g_p_stCurrentMatrix = stSavedMatrix;
     }
 }
 

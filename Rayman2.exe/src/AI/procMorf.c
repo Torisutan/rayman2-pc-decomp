@@ -146,8 +146,6 @@
 
 #include "MOR/MOR.h"
 
-#include "GLI/Init_Gli_helpers.h"
-
 #include "GAM/STRUCTUR/Engmode.h"
 
 #include "MEC/dnmdynam.h"

@@ -5,15 +5,15 @@
 #include <stddef.h>
 
 /* 0x005048A0 */
-POS_tdstCompletePosition GLI_PC_g_astMatrixStack[100];
-long                     GLI_PC_g_lMatrixStackDepth;
+POS_tdstCompletePosition g_aDEF_stMatrixStack[100];
+long                     g_lNbMatrixInStack;
 
 void __cdecl GLI_xInitMatrixStack(void)
 {
     POS_tdstCompletePosition *p;
     int                       i;
 
-    p = GLI_PC_g_astMatrixStack;
+    p = g_aDEF_stMatrixStack;
     for (i = 0; i < 100; i++) {
         p->stTranslationVectorPriv.xX = 0.0f;
         p->stTranslationVectorPriv.xY = 0.0f;
@@ -40,6 +40,6 @@ void __cdecl GLI_xInitMatrixStack(void)
         p++;
     }
     /* 0x00506b00 */
-    GLI_PC_g_lMatrixStackDepth = 1;
-    GLI_g_p_stCurrentMatrix = GLI_PC_g_astMatrixStack;
+    g_lNbMatrixInStack = 1;
+    g_p_stCurrentMatrix = g_aDEF_stMatrixStack;
 }

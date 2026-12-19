@@ -58,7 +58,7 @@
 #include "GLI/misc_trivial.h"
 #include "GLI/CdFileLoader.h"
 #include "GLI/ui_state.h"
-#include "GLI/Init_Gli_helpers.h"
+#include "GAM/Basic.h"
 #include "SND/SND.h"
 #include "AGO/AGO_pub.h"
 #include "GEO/GeoMem.h"
@@ -454,7 +454,7 @@ void fn_vFirstInitEngine(void)
     {
         SNA_fn_vReadSectionFromDscFile(0xffff);
         SNA_fn_vCloseDscFile();
-        SNA_PC_g_eFileCurrentlyOpened = 0;
+        SNA_g_eFileCurrentlyOpened = 0;
     }
     fn_lInitSoundForAnim();          /* 0x0040a3e0 */
     fn_vInitMicrosFunction();        /* 0x00411c20 */
@@ -510,7 +510,7 @@ void fn_vInitEngineWhenInitApplication(void)
     if (ucCond == 1)
     {
         SNA_fn_vOpenDscFileForReading(1);
-        SNA_PC_g_eFileCurrentlyOpened = 1;
+        SNA_g_eFileCurrentlyOpened = 1;
         SNA_fn_vReadSectionFromDscFile(1);
     }
     else
@@ -570,7 +570,7 @@ void fn_vInitLevelLoop(void)
     if (SNA_fn_ucGetLoadDscType() == 1)
     {
         SNA_fn_vOpenDscFileForReading(2);
-        SNA_PC_g_eFileCurrentlyOpened = 2;
+        SNA_g_eFileCurrentlyOpened = 2;
         SNA_fn_vReadSectionFromDscFile(1);
     }
     if (SNA_fn_ucGetLoadDscType() == 1)
@@ -578,7 +578,7 @@ void fn_vInitLevelLoop(void)
         SNA_fn_vReadSectionFromDscFile(1);
         SNA_fn_vReadSectionFromDscFile(0xffff);   /* 0x4037ab */
         SNA_fn_vCloseDscFile();
-        SNA_PC_g_eFileCurrentlyOpened = 0;
+        SNA_g_eFileCurrentlyOpened = 0;
     }
 
     sprintf(szPath480, "%s\\%s\\%s.ptx",fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());   /* 0x4037c3 */
@@ -917,7 +917,7 @@ void fn_vInitLevelLoop(void)
 #endif
 
     szSaveFirstName[0] = '\0';
-    GLI_PC_fn_vReadIniString("RAYMAN2", "Language",sizeof(szSaveFirstName), szSaveFirstName);
+    GAM_fn_vReadStringInUbiIniFile("RAYMAN2", "Language",sizeof(szSaveFirstName), szSaveFirstName);
     for (iIndex = 0, g_stEngineStructure.ucCurrentLanguage = 0; iIndex < g_stEngineStructure.ucNbLanguages; iIndex++)
     {
         if (_stricmp(szSaveFirstName, ((tdstLanguageStructure *)g_stEngineStructure.p_stLanguageTable)[iIndex].szLanguageCode) == 0)

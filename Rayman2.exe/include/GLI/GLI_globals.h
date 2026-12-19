@@ -31,7 +31,7 @@ extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
 extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
 
 /* 0x00506b00 */
-extern struct POS_stCompletePosition *GLI_g_p_stCurrentMatrix;
+extern struct POS_stCompletePosition *g_p_stCurrentMatrix;
 
 /* 0x005036ac */
 extern struct GLI_tdstInternalGlobalValuesFor3dEngine_ *GLI_BIG_GLOBALS;
@@ -174,8 +174,7 @@ extern char GLI_PC_g_aszEnumModesDevice[0x20];
 #define GLI_PC_g_szEnumModesDevice (GLI_PC_g_aszEnumModesDevice)
 
 /* 0x005166C0 */
-extern unsigned char GLI_PC_g_aucRandomPickEnabled;
-#define GLI_PC_g_ucRandomPickEnabled GLI_PC_g_aucRandomPickEnabled
+extern unsigned char VIG_g_bExtendedVignettesEnabled;
 
 /* 0x004A05C0 */
 extern char GLI_PC_g_aszTexArchiveFileName[0x100];
@@ -209,8 +208,8 @@ extern MTH_tdxReal a3_lSinRLIBase[3];   /* 0x5040A0 */
 
 extern MTH_tdxReal GLI_fSinEffectBase;    /* 0x004A7240 */
 
-extern unsigned short GLI_PC_g_uwOverlayDevice;            /* 0x004B9AAC */
-extern unsigned short GLI_PC_g_uwOverlayViewport;          /* 0x004B9AB0 */
+extern unsigned short VIG_g_hGLDDevice;            /* 0x004B9AAC */
+extern unsigned short VIG_g_hGLDViewport;          /* 0x004B9AB0 */
 extern void          *GLI_PC_g_hOverlaySemaphore;          /* 0x004B9AB4 */
 
 #include "GLI/PixFmt.h"
@@ -240,10 +239,10 @@ typedef struct GLI_PC_stProgressUi
 } GLI_PC_tdstProgressUi;
 extern GLI_PC_tdstProgressUi VIG_g_stActualVignette;   /* 0x005163E0 */
 
-extern unsigned char *GLI_PC_g_p_ucLoadingScreenBitmap;    /* 0x004B9AB8 */
-extern struct FIL_tdstConcatFile_ *GLI_PC_g_hCdFallbackFile; /* 0x004B9ABC */
-#define GLI_AA_uwOverlayWidth     OFFSET GLI_PC_g_uwOverlayDevice
-#define GLI_AA_uwOverlayHeight    OFFSET GLI_PC_g_uwOverlayViewport
+extern unsigned char *VIG_g_p_ucTmpBuffer;    /* 0x004B9AB8 */
+extern struct FIL_tdstConcatFile_ *VIG_g_hConcatVignetteFile; /* 0x004B9ABC */
+#define GLI_AA_uwOverlayWidth     OFFSET VIG_g_hGLDDevice
+#define GLI_AA_uwOverlayHeight    OFFSET VIG_g_hGLDViewport
 #define GLI_AA_hOverlaySemaphore  OFFSET GLI_PC_g_hOverlaySemaphore
 
 #define GLI_AA_cSinusEffectState  OFFSET g_cSinusEffectState

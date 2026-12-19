@@ -6,7 +6,7 @@
 #include "GAM/STRUCTUR/Input_s.h"
 #include "GAM/Specif/PC_Session.h"
 
-unsigned char SNA_PC_g_ucMemorySnapshot;    /* 0x005116EC */
+unsigned char g_ucMemorySnapshot;    /* 0x005116EC */
 
 /* 0x0049f080 */
 HANDLE g_hWnd_storage = (HANDLE)-1;

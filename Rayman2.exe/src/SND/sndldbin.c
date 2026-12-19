@@ -47,7 +47,7 @@ typedef struct SND_pc_tdstBankDescElt_
     unsigned long ulLevel;
     char szFileName[13];
     long lBNMCheckVersion;
-    int eState;
+    tdeBankState eState;
     struct _tdstSndBankHead *p_stData;
     void *pDataPrimary;
     void *pDataMPEG;
@@ -61,8 +61,8 @@ typedef struct SND_pc_tdstBankDescElt_
 SND_pc_tdstBankDescElt;
 
 /* 0x004B74F0 */
-static int SND_pc_g_iBankLoadProgress = 0;
-static int SND_pc_g_iBankLoadCount = 1;
+static int g_lCurrentSoundLevelBanksNb = 0;
+static int g_lTotalSoundLevelBanksNb = 1;
 
 #include "GLI/Texture.h"
 
@@ -123,7 +123,7 @@ SND_pc_tdstBankDescElt *fn_pstAddBankDescriptor(int lBankId, int lLevel)
     SND_g_dBankDescriptionList.hLastElement = pElt;
     pElt->lId = lBankId;
     fn_vGetBankFileName(lBankId, pElt->szFileName, 13);
-    pElt->eState = 0;
+    pElt->eState = BANK_NOT_LOADED;
     pElt->p_stData = NULL;
     pElt->pDataPrimary = NULL;
     pElt->pDataMPEG = NULL;
@@ -136,7 +136,7 @@ SND_pc_tdstBankDescElt *fn_pstAddBankDescriptor(int lBankId, int lLevel)
     return pElt;
 }
 
-int __cdecl SND_pc_fn_bLoadBankBnmFile(SND_pc_tdstBankDescElt *pElt)
+int __cdecl fn_bLoadDataBankWithoutResolve(SND_pc_tdstBankDescElt *pElt)
 {
     tdhSndFile hFile;
     tdstSndBankHead stHead;
@@ -148,9 +148,8 @@ int __cdecl SND_pc_fn_bLoadBankBnmFile(SND_pc_tdstBankDescElt *pElt)
     unsigned long ulSzAdpcm;
     unsigned long ulAcc;
     int iIdx;
-    int iVar2;
 
-    pElt->eState = 2;
+    pElt->eState = BANK_LOADING;
     SND_fn_vResolveFileName((char *)pElt->szFileName, szPath);
     hFile = SND_fn_hOpenFileReadSnd(szPath);
     if (hFile == OPENFILESND_FAILED)
@@ -173,26 +172,14 @@ int __cdecl SND_pc_fn_bLoadBankBnmFile(SND_pc_tdstBankDescElt *pElt)
         ulSzAdpcm = stHead.ulOffsetStreaming - stHead.ulOffsetADPCM;
     }
     ulSec0 = stHead.ulOffsetMPEG;
-    iVar2 = SND_fn_bCanFreeDataMPEG();
-    if (iVar2 == 0)
-    {
-        ulSec0 = ulSec0 + ulSzMpeg;
-    }
-    iVar2 = SND_fn_bCanFreeDataMidi();
-    if (iVar2 == 0)
-    {
-        ulSec0 = ulSec0 + ulSzMidi;
-    }
-    iVar2 = SND_fn_bCanFreeDataSample();
-    if (iVar2 == 0)
-    {
-        ulSec0 = ulSec0 + ulSzSample;
-    }
-    iVar2 = SND_fn_bCanFreeDataADPCM();
-    if (iVar2 == 0)
-    {
-        ulSec0 = ulSec0 + ulSzAdpcm;
-    }
+    if (!SND_fn_bCanFreeDataMPEG())
+        ulSec0 += ulSzMpeg;
+    if (!SND_fn_bCanFreeDataMidi())
+        ulSec0 += ulSzMidi;
+    if (!SND_fn_bCanFreeDataSample())
+        ulSec0 += ulSzSample;
+    if (!SND_fn_bCanFreeDataADPCM())
+        ulSec0 += ulSzAdpcm;
     pElt->p_stData = (tdstSndBankHead *)SND_fn_pvMallocSnd(ulSec0);
     *pElt->p_stData = stHead;
 
@@ -536,8 +523,8 @@ SndBool SND_CALL SND_fn_bStartLoadBanks2(int level)
 {
     SND_pc_tdstBankDescElt *pElt;
 
-    SND_pc_g_iBankLoadProgress = 10;
-    SND_pc_g_iBankLoadCount = 0;
+    g_lCurrentSoundLevelBanksNb = 10;
+    g_lTotalSoundLevelBanksNb = 0;
     for (pElt = SND_g_dBankDescriptionList.hFirstElement; pElt != NULL; pElt = pElt->pNext)
     {
         if (level == -1)
@@ -546,7 +533,7 @@ SndBool SND_CALL SND_fn_bStartLoadBanks2(int level)
             pElt->ulLevel = pElt->ulLevel & ~(1 << level);
         if ((pElt->ulLevel == 0) && (pElt->bLoadedInFirstPass == 0))
         {
-            pElt->eState = 3;
+            pElt->eState = BANK_WAITING;
         }
     }
     return 1;
@@ -562,7 +549,7 @@ SndBool SND_CALL SND_fn_bInitBank2(int _iBankNum, int level)
     SND_pc_tdstBankDescElt *pElt;
     int iState;
 
-    SND_pc_g_iBankLoadCount = SND_pc_g_iBankLoadCount + 1;
+    g_lTotalSoundLevelBanksNb = g_lTotalSoundLevelBanksNb + 1;
     pElt = fn_pstGetBankDescriptor(_iBankNum);
     if (pElt == NULL)
     {
@@ -579,12 +566,12 @@ SndBool SND_CALL SND_fn_bInitBank2(int _iBankNum, int level)
     (void)iState;
     switch (pElt->eState)
     {
-    case 0:
-        pElt->eState = 4;
+    case BANK_NOT_LOADED:
+        pElt->eState = BANK_TO_BE_LOADED;
         break;
-    case 1:
-    case 3:
-        pElt->eState = 1;
+    case BANK_LOADED:
+    case BANK_WAITING:
+        pElt->eState = BANK_LOADED;
         break;
     }
     return 1;
@@ -594,35 +581,33 @@ SndBool SND_CALL SND_fn_bEndLoadBanks(void)
 {
     SND_pc_tdstBankDescElt *pNext;
     SND_pc_tdstBankDescElt *pCur;
-    SND_pc_tdstBankDescElt *pPrevCur;
-    int iVar2;
+    int lStep;
 
     long lProgressSum = 0;
-    (void)pPrevCur;
     for (pCur = SND_g_dBankDescriptionList.hFirstElement, pNext = (pCur != NULL) ? pCur->pNext : NULL;
          pCur != NULL;
          pCur = pNext, pNext = (pNext != NULL) ? pNext->pNext : NULL)
     {
         switch (pCur->eState)
         {
-        case 1:
-            iVar2 = SND_pc_g_iBankLoadProgress / SND_pc_g_iBankLoadCount;
-            VIG_fn_vAddToProgressBar(iVar2);
-            lProgressSum += iVar2;
-            SND_pc_g_iBankLoadProgress = SND_pc_g_iBankLoadProgress + (10 - iVar2 * SND_pc_g_iBankLoadCount);
+        case BANK_LOADED:
+            lStep = g_lCurrentSoundLevelBanksNb / g_lTotalSoundLevelBanksNb;
+            VIG_fn_vAddToProgressBar(lStep);
+            lProgressSum += lStep;
+            g_lCurrentSoundLevelBanksNb = g_lCurrentSoundLevelBanksNb + (10 - lStep * g_lTotalSoundLevelBanksNb);
             break;
-        case 3:
+        case BANK_WAITING:
             SND_fn_bUnLoadBinaryBank(pCur->lId);
             break;
-        case 4:
-            iVar2 = SND_pc_fn_bLoadBankBnmFile(pCur);
-            if (iVar2 == 0)
+        case BANK_TO_BE_LOADED:
+            lStep = fn_bLoadDataBankWithoutResolve(pCur);
+            if (lStep == 0)
             {
                 SND_fn_bUnLoadBinaryBank(pCur->lId);
             }
             else
             {
-                pCur->eState = 2;
+                pCur->eState = BANK_LOADING;
             }
             if (SND_pc_g_iBankEndFlag != 0)
             {
@@ -630,10 +615,10 @@ SndBool SND_CALL SND_fn_bEndLoadBanks(void)
             }
             else
             {
-                iVar2 = SND_pc_g_iBankLoadProgress / SND_pc_g_iBankLoadCount;
-                VIG_fn_vAddToProgressBar(iVar2);
-                lProgressSum += iVar2;
-                SND_pc_g_iBankLoadProgress = SND_pc_g_iBankLoadProgress + (10 - iVar2 * SND_pc_g_iBankLoadCount);
+                lStep = g_lCurrentSoundLevelBanksNb / g_lTotalSoundLevelBanksNb;
+                VIG_fn_vAddToProgressBar(lStep);
+                lProgressSum += lStep;
+                g_lCurrentSoundLevelBanksNb = g_lCurrentSoundLevelBanksNb + (10 - lStep * g_lTotalSoundLevelBanksNb);
             }
             break;
         }
@@ -643,11 +628,11 @@ SndBool SND_CALL SND_fn_bEndLoadBanks(void)
     {
         switch (pNext->eState)
         {
-        case 1:
+        case BANK_LOADED:
             break;
-        case 2:
+        case BANK_LOADING:
             SND_fn_bEndInitBank(pNext);
-            pNext->eState = 1;
+            pNext->eState = BANK_LOADED;
             break;
         }
     }
@@ -657,31 +642,28 @@ SndBool SND_CALL SND_fn_bEndLoadBanks(void)
 SndBool SND_CALL SND_fn_bLoadBinaryBank(int _iBankNum)
 {
     SND_pc_tdstBankDescElt *pElt;
-    int iVar2;
 
     pElt = fn_pstGetBankDescriptor((long)_iBankNum);
     if (pElt == NULL)
     {
         pElt = fn_pstAddBankDescriptor(_iBankNum, -1);
     }
-    if (pElt->eState != 1)
+    if (pElt->eState != BANK_LOADED)
     {
-        pElt->eState = 4;
-        iVar2 = SND_pc_fn_bLoadBankBnmFile(pElt);
-        if (iVar2 != 0)
+        pElt->eState = BANK_TO_BE_LOADED;
+        if (fn_bLoadDataBankWithoutResolve(pElt))
         {
-            pElt->eState = 2;
-            iVar2 = SND_fn_bEndInitBank(pElt);
-            if (iVar2 != 0)
+            pElt->eState = BANK_LOADING;
+            if (SND_fn_bEndInitBank(pElt))
             {
-                pElt->eState = 1;
-                return 1;
+                pElt->eState = BANK_LOADED;
+                return TRUE;
             }
         }
         SND_fn_bUnLoadBinaryBank(_iBankNum);
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 SndBool SND_CALL SND_fn_bUnLoadBinaryBank(int _iBankNum)

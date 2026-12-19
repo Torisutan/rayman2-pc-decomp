@@ -48,6 +48,7 @@ typedef long (__cdecl *pfn_SetCommonFct_t)(char const *, void *);
 void * __cdecl GLI_PC_fn_p_vTmpMallocSlot(uint32_t ulSize);
 
 #include "GLI/Init_Gli_helpers.h"
+#include "GAM/Basic.h"
 #include "GLI/GLI_globals.h"
 #include "GAM/GAM_types.h"
 #include "GAM/Specif/PC_WinMain.h"
@@ -126,7 +127,7 @@ long __cdecl GLI_fnl_InitDll(void)
     /* 0x00503d50 */
     GLI_g_pfn_SetCommonData("ConvertBufferMipMapping", GLI_gs_p_ConvertBufferMipMapping);
     /* 0x004a7208 */
-    GLI_g_pfn_SetCommonData("RenderingCounterPointer", (void *)&GLD_PC_g_lRenderingCounter);
+    GLI_g_pfn_SetCommonData("RenderingCounterPointer", (void *)&GLD_RenderingCounter);
 
     GLI_g_pfn_SetCommonData("DrawSem",                 (void *)fn_hGetDrawSemaphore());
 
@@ -158,7 +159,7 @@ long __cdecl GLI_fnl_InitDll(void)
     pfn_SetCommonFct("AddDefinedPixelFormat",            (void *)&GLD_fn_lAddDefinedPixelFormat);
     pfn_SetCommonFct("ComputeWaitFrameForSmoothSynchro", (void *)&GLD_fn_lComputeWaitFrameForSmoothSynchro);
     pfn_SetCommonFct("SimulateFlipSynchroWithoutVSync",  (void *)&GLD_vSimulateFlipSynchroWithoutVSync);
-    pfn_SetCommonFct("ReadIniString",                    (void *)&GLI_PC_fn_vReadIniString);
+    pfn_SetCommonFct("ReadIniString",                    (void *)&GAM_fn_vReadStringInUbiIniFile);
     pfn_SetCommonFct("WriteIniString",                   (void *)&GAM_fn_vWriteStringInUbiIniFile);
     pfn_SetCommonFct("TimerGetCounter",                  (void *)&fn_vTimerGetCounter);
     pfn_SetCommonFct("TimerTickPerSecond",               (void *)&fn_ulTimerTickPerSecond);

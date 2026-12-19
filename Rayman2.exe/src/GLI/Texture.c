@@ -10,7 +10,7 @@
 #include "GLI/Init_Gli.h"
 #include "GLI/misc_trivial.h"
 
-long GLI_PC_g_lTexturesMemMode = 6;   /* 0x004a077c */
+long g_lTextureMode = 6;   /* 0x004a077c */
 
 #include "GLI/Texture.h"
 #include "GLI/Memory.h"
@@ -36,26 +36,26 @@ struct FIL_tdstConcatFile_ *GLI_g_hConcatTexturesFile = NULL;
 void __cdecl GLI_PC_fn_vParseTexturesMemIni(char *szValue)
 {
     if (!_stricmp(szValue, "Vram"))
-        GLI_PC_g_lTexturesMemMode = 0;
+        g_lTextureMode = 0;
     else if (!_stricmp(szValue, "Vram+"))
-        GLI_PC_g_lTexturesMemMode = 1;
+        g_lTextureMode = 1;
     else if (!_stricmp(szValue, "Vram4"))
-        GLI_PC_g_lTexturesMemMode = 2;
+        g_lTextureMode = 2;
     else if (!_stricmp(szValue, "Vram8"))
-        GLI_PC_g_lTexturesMemMode = 3;
+        g_lTextureMode = 3;
     else if (!_stricmp(szValue, "Agp"))
-        GLI_PC_g_lTexturesMemMode = 6;
+        g_lTextureMode = 6;
     else if (!_stricmp(szValue, "Agp4"))
-        GLI_PC_g_lTexturesMemMode = 4;
+        g_lTextureMode = 4;
     else if (!_stricmp(szValue, "Agp8"))
-        GLI_PC_g_lTexturesMemMode = 5;
+        g_lTextureMode = 5;
     else
-        GLI_PC_g_lTexturesMemMode = 6;
+        g_lTextureMode = 6;
 }
 
 long __cdecl GLI_lGetTextureMode(void)
 {
-    return GLI_PC_g_lTexturesMemMode;
+    return g_lTextureMode;
 }
 
 /* 0x00424fe0 */

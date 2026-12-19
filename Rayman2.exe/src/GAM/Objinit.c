@@ -441,7 +441,7 @@ void __cdecl fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, HIE_tdst
 
     HIE_fn_vPushMatrix(p_stSupObject);
     GEO_M_vCopyMatrix((POS_tdxHandleToPosition)HIE_fn_hGetSuperObjectGlobalMatrix(p_stSupObject),
-                      (POS_tdxHandleToPosition)GLI_g_p_stCurrentMatrix);
+                      (POS_tdxHandleToPosition)g_p_stCurrentMatrix);
     HIE_fn_vInvalidateOneGlobalMatrix(p_stSupObject);
 
     HIE_M_ForEachChildOf(p_stSupObject,p_stChild,i)

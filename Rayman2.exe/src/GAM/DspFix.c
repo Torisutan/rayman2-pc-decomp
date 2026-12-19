@@ -3,7 +3,7 @@
 #include "GLI/GLI_globals.h"
 
 /* 0x005010E8 */
-GLI_PC_tdstProgressUi GAM_PC_g_stUiSurface;
+GLI_PC_tdstProgressUi g_stDisplayVignetteDuringPlaying;
 #include "GLI/Texture.h"
 #include "GLI/misc_trivial.h"
 #include "GAM/GAM_types.h"
@@ -25,7 +25,7 @@ void fn_vDisplayFix(void)
     int bEnabledWrite;
 
     if (GAM_g_ucRefreshUi)
-        GLI_RefreshUiSurfaceUnsynchronized(&GAM_PC_g_stUiSurface);
+        GLI_RefreshUiSurfaceUnsynchronized(&g_stDisplayVignetteDuringPlaying);
 
     GLI_ClearZBufferRegion(g_stEngineStructure.stFixViewportAttr.dwLeftInPixForClip, g_stEngineStructure.stFixViewportAttr.dwRightInPixForClip,
                            g_stEngineStructure.stFixViewportAttr.dwTopInPixForClip, g_stEngineStructure.stFixViewportAttr.dwBottomInPixForClip);
@@ -56,11 +56,11 @@ void fn_vAskToDisplayVignette(char *szName)
     if (szName)
     {
         GAM_g_ucRefreshUi = 1;
-        VIG_fn_vPreLoadVignetteInStructure(&GAM_PC_g_stUiSurface, szName, 2);
+        VIG_fn_vPreLoadVignetteInStructure(&g_stDisplayVignetteDuringPlaying, szName, 2);
     }
     else
     {
         GAM_g_ucRefreshUi = 0;
-        VIG_fn_vFreeVignette(&GAM_PC_g_stUiSurface);
+        VIG_fn_vFreeVignette(&g_stDisplayVignetteDuringPlaying);
     }
 }

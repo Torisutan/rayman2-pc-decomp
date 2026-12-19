@@ -23,7 +23,7 @@ tdstFogParams	GLI_g_stSaveFog;   /* 0x00503D80 */
 
 struct GLI_tdstLight_ *GLI_gs_aDEF_p_CurrentListOfLight[C_lMaxLightInViewport];
 
-unsigned char GLI_PC_g_aucActiveLightForChar[C_lMaxLightInViewport];
+unsigned char g_ucTableOfActiveLightsForChar[C_lMaxLightInViewport];
 
 #include "GLI/Object.h"
 #include "GLI/GLI_globals.h"
@@ -71,12 +71,12 @@ long __cdecl GLI_lGetLightType(struct GLI_tdstLight_ *p_stLight)
 /* 0x0044AE80 */
 void __cdecl GLI_vResetTableOfActiveLightsForChar(char _cValue)
 {
-    memset((void *)GLI_PC_g_aucActiveLightForChar, (int)_cValue, C_lMaxLightInViewport);
+    memset((void *)g_ucTableOfActiveLightsForChar, (int)_cValue, C_lMaxLightInViewport);
 }
 
 void __cdecl GLI_vSetLightActivityForChar(int iNum, unsigned char ucState)
 {
-    GLI_PC_g_aucActiveLightForChar[iNum] = ucState;
+    g_ucTableOfActiveLightsForChar[iNum] = ucState;
 }
 
 #include "GLI/light_st.h"
@@ -1081,7 +1081,7 @@ void __cdecl GLI_vSendObjectToLights(struct GLI_tdstLight_ **p_stLight, GEO_tdst
 
     /* 0x428CEC */
     for (lLight = 0; lLight < lNumberOfLights; lLight++) {
-        if (p_stLight[lLight]->b_lOnOff && p_stLight[lLight]->bValid && GLI_PC_g_aucActiveLightForChar[lLight]) {
+        if (p_stLight[lLight]->b_lOnOff && p_stLight[lLight]->bValid && g_ucTableOfActiveLightsForChar[lLight]) {
             if (p_stLight[lLight]->lTypeOfLight == GLI_C_lAmbientLight)
                 GLI_vSendObjectToAmbientLight(p_stLight[lLight], p_stObject, &p_stColorRLIA->xR);
             else if (p_stLight[lLight]->lTypeOfLight == GLI_C_lSphericalLight)

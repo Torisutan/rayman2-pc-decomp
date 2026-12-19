@@ -20,7 +20,7 @@ EXTERN long AI_MAGIC_iPointsMax;
 EXTERN float AI_AIR_xPoints;
 EXTERN float AI_AIR_xPointsMax;
 EXTERN unsigned long g_xMask;
-extern unsigned long AI_PC_g_ulReinitAIAtLevelChange;
+extern unsigned long g_bReInitAllDynamicActors;
 EXTERN unsigned char bSomethingDone;
 
 /* 0x4B9B68 */

@@ -20,7 +20,7 @@
 #include "GLI/Proj.h"
 #include "GLI/sprite.h"
 
-static void *GLI_PC_g_p_vLensFlareRef;   /* 0x004A72A8 */
+static void *gp_vLensFlareRef;   /* 0x004A72A8 */
 
 char g_GLI_bForceAAAColor=0;	/* 0x004A72AC */
 unsigned char g_GLI_ForcedAAAColor[3];	/* 0x00503748 */
@@ -60,7 +60,7 @@ unsigned char g_GLI_ForcedAAAColor[3];	/* 0x00503748 */
 /* 0x00428dd0 */
 void __cdecl GLI_vSetLensFlareRef ( void *p_vRef )
 {
-    GLI_PC_g_p_vLensFlareRef = p_vRef;
+    gp_vLensFlareRef = p_vRef;
 }
 
 /* 0x00428de0 */
@@ -70,18 +70,18 @@ char __cdecl GLI_cRegisterLensFlare (void *p_vRef)
     long lNb;
 
     if (p_vRef != NULL) {
-        lNb = GLI_PC_g_stLensFlareTab.lNumberOfLensFlare;
+        lNb = g_stLensFlare.lNumberOfLensFlare;
         for (i = 0; i < lNb; i++) {
-            if (GLI_PC_g_stLensFlareTab.p_vReference[i] == p_vRef) return (char)i;
+            if (g_stLensFlare.p_vReference[i] == p_vRef) return (char)i;
         }
 
         if (lNb < GLI_C_MaxLensFlare) {
-            GLI_PC_g_stLensFlareTab.p_vReference[lNb] = p_vRef;
-            GLI_PC_g_stLensFlareTab.lApparitionTrame[GLI_PC_g_stLensFlareTab.lNumberOfLensFlare] =
+            g_stLensFlare.p_vReference[lNb] = p_vRef;
+            g_stLensFlare.lApparitionTrame[g_stLensFlare.lNumberOfLensFlare] =
                 (long)fn_ulGetTrameNumber();
-            GLI_PC_g_stLensFlareTab.lCounter[GLI_PC_g_stLensFlareTab.lNumberOfLensFlare] = 0;
-            GLI_PC_g_stLensFlareTab.bIntersect[GLI_PC_g_stLensFlareTab.lNumberOfLensFlare] = 0;
-            return (char)(++GLI_PC_g_stLensFlareTab.lNumberOfLensFlare - 1);
+            g_stLensFlare.lCounter[g_stLensFlare.lNumberOfLensFlare] = 0;
+            g_stLensFlare.bIntersect[g_stLensFlare.lNumberOfLensFlare] = 0;
+            return (char)(++g_stLensFlare.lNumberOfLensFlare - 1);
         }
     }
     return -1;
@@ -94,14 +94,14 @@ void __cdecl GLI_vUnregisterLensFlare(void *p_vRef)
     long lNb;
 
     if (p_vRef != NULL) {
-        lNb = GLI_PC_g_stLensFlareTab.lNumberOfLensFlare;
+        lNb = g_stLensFlare.lNumberOfLensFlare;
         for (i = 0; i < lNb; i++) {
-            if (GLI_PC_g_stLensFlareTab.p_vReference[i] == p_vRef) {
+            if (g_stLensFlare.p_vReference[i] == p_vRef) {
                 if (i + 1 < lNb)
-                    memcpy(&GLI_PC_g_stLensFlareTab.p_vReference[i],
-                           &GLI_PC_g_stLensFlareTab.p_vReference[i + 1],
+                    memcpy(&g_stLensFlare.p_vReference[i],
+                           &g_stLensFlare.p_vReference[i + 1],
                            (lNb - i) * sizeof(void *));
-                GLI_PC_g_stLensFlareTab.lNumberOfLensFlare--;
+                g_stLensFlare.lNumberOfLensFlare--;
                 return;
             }
         }
@@ -114,8 +114,8 @@ long __cdecl GLI_lLensFlareExist(void *p_vRef)
     long i;
 
     if (p_vRef != NULL) {
-        for (i = 0; i < GLI_PC_g_stLensFlareTab.lNumberOfLensFlare; i++) {
-            if (GLI_PC_g_stLensFlareTab.p_vReference[i] == p_vRef) {
+        for (i = 0; i < g_stLensFlare.lNumberOfLensFlare; i++) {
+            if (g_stLensFlare.p_vReference[i] == p_vRef) {
                 return i;
             }
         }
@@ -124,7 +124,7 @@ long __cdecl GLI_lLensFlareExist(void *p_vRef)
 }
 void __cdecl GLI_vInitLensFlare (void)
 {
-    GLI_PC_g_stLensFlareTab.lNumberOfLensFlare = 0;
+    g_stLensFlare.lNumberOfLensFlare = 0;
 }
 
 #include "GEO/GeoSprit.h"
@@ -164,7 +164,7 @@ void __cdecl GLI_vDrawLensFlare(struct GLD_tdstViewportAttributes_ *p_stVpt,
     (void)p_stVpt;
     (void)p_stObj;
 
-    lKey =GLI_lLensFlareExist(GLI_PC_g_p_vLensFlareRef);
+    lKey =GLI_lLensFlareExist(gp_vLensFlareRef);
     cIdx = (signed char)lKey;
     ulFrame = fn_ulGetTrameNumber();
     ulIdxU = (unsigned long)(long)cIdx;
@@ -172,8 +172,8 @@ void __cdecl GLI_vDrawLensFlare(struct GLD_tdstViewportAttributes_ *p_stVpt,
 
     if (((ulFrame ^ ulIdxU) & 1UL) == 0) {
         if (cIdx < 0) return;
-        if (ulFrame - (unsigned long)GLI_PC_g_stLensFlareTab.lApparitionTrame[ulIdxU] < 8UL) {
-            cFlagNew = GLI_PC_g_stLensFlareTab.bIntersect[ulIdxU];
+        if (ulFrame - (unsigned long)g_stLensFlare.lApparitionTrame[ulIdxU] < 8UL) {
+            cFlagNew = g_stLensFlare.bIntersect[ulIdxU];
             bSkipStore = 1;
         } else {
             ulRes = (unsigned long)HIE_fn_bIsSegmentIntersectedInCameraSector(
@@ -181,12 +181,12 @@ void __cdecl GLI_vDrawLensFlare(struct GLD_tdstViewportAttributes_ *p_stVpt,
                         p_stGlobals->gs_st_CurrentMatrix);
             cFlagNew = (unsigned char)ulRes;
             xW = (float)(ulRes & 0xffUL);
-            if ((float)(int)(signed char)GLI_PC_g_stLensFlareTab.bIntersect[ulIdxU] != xW) {
-                GLI_PC_g_stLensFlareTab.lCounter[ulIdxU] = 0;
+            if ((float)(int)(signed char)g_stLensFlare.bIntersect[ulIdxU] != xW) {
+                g_stLensFlare.lCounter[ulIdxU] = 0;
             }
         }
         if (!bSkipStore) {
-            GLI_PC_g_stLensFlareTab.bIntersect[ulIdxU] = cFlagNew;
+            g_stLensFlare.bIntersect[ulIdxU] = cFlagNew;
         }
     } else {
         ulRes = (unsigned long)HIE_fn_bIsSegmentIntersectedInCameraSector(
@@ -197,30 +197,30 @@ void __cdecl GLI_vDrawLensFlare(struct GLD_tdstViewportAttributes_ *p_stVpt,
         if (cIdx < 0) {
             bSkipStore = 1;
         } else {
-            if ((float)(int)(signed char)GLI_PC_g_stLensFlareTab.bIntersect[ulIdxU] != xW) {
-                GLI_PC_g_stLensFlareTab.lCounter[ulIdxU] = 0;
+            if ((float)(int)(signed char)g_stLensFlare.bIntersect[ulIdxU] != xW) {
+                g_stLensFlare.lCounter[ulIdxU] = 0;
             }
-            GLI_PC_g_stLensFlareTab.bIntersect[ulIdxU] = cFlagNew;
+            g_stLensFlare.bIntersect[ulIdxU] = cFlagNew;
         }
     }
     cFlagStored = cFlagNew;
 
     xW = 1.0f;
     if (cFlagStored == 0) {
-        iSlot = GLI_cRegisterLensFlare(GLI_PC_g_p_vLensFlareRef);
-        GLI_PC_g_stLensFlareTab.lApparitionTrame[iSlot] = (long)ulFrame;
-        iState = GLI_PC_g_stLensFlareTab.lCounter[iSlot];
+        iSlot = GLI_cRegisterLensFlare(gp_vLensFlareRef);
+        g_stLensFlare.lApparitionTrame[iSlot] = (long)ulFrame;
+        iState = g_stLensFlare.lCounter[iSlot];
         if (iState < 4) {
-            GLI_PC_g_stLensFlareTab.lCounter[iSlot] = iState + 1;
+            g_stLensFlare.lCounter[iSlot] = iState + 1;
             xW = (float)iState * 0.125f;
         }
     } else {
         if (cIdx < 0) return;
-        if (7UL < ulFrame - (unsigned long)GLI_PC_g_stLensFlareTab.lApparitionTrame[ulIdxU]) {
-            GLI_vUnregisterLensFlare(GLI_PC_g_p_vLensFlareRef);
+        if (7UL < ulFrame - (unsigned long)g_stLensFlare.lApparitionTrame[ulIdxU]) {
+            GLI_vUnregisterLensFlare(gp_vLensFlareRef);
             return;
         }
-        xW = (float)(unsigned long)(8UL - (ulFrame - (unsigned long)GLI_PC_g_stLensFlareTab.lApparitionTrame[ulIdxU])) * 0.125f;
+        xW = (float)(unsigned long)(8UL - (ulFrame - (unsigned long)g_stLensFlare.lApparitionTrame[ulIdxU])) * 0.125f;
     }
 
     pObj = p_lSprite->hSprite;
@@ -259,7 +259,7 @@ void __cdecl GLI_vDrawLensFlare(struct GLD_tdstViewportAttributes_ *p_stVpt,
     p_stGlobals->ulSpecularColorForSprite = ((unsigned long *)p_stGlobals->GLI_aDEF_stColorsRLIS)[sIdx];
     GLI_vDoMaterialSelection(p_stGlobals);
     (*GLI_DRV_vSendSpriteToClip_)((struct GLI_tdstAligned2DVector_ *)aQuad, 1.0f, p_stGlobals);
-    GLI_PC_g_p_vLensFlareRef = NULL;
+    gp_vLensFlareRef = NULL;
     p_stGlobals->lHierachDrawMask = (long)ulFlagsG;
 }
 

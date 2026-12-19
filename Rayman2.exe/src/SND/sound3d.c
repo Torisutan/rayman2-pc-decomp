@@ -82,10 +82,11 @@ typedef void (__stdcall *t_SND_fn_vFreeSndEx)(unsigned char, void *);
 
 /* 0x004B749C */
 typedef SndReal (*td_pc_pfn_rRetSoundCoordKey)(long key,long obj);
+typedef SndBool (*td_pc_pfn_bRetSoundActiveKey)(long key,long obj);
 typedef struct SND_pc_tdstAllRetObjectSoundKey_ SND_pc_tdstAllRetObjectSoundKey;
 struct SND_pc_tdstAllRetObjectSoundKey_ {
 	td_pc_pfn_rRetSoundCoordKey	X,Y,Z,VX,VY,VZ;
-	td_pfn_lRetSoundSwitch		Switch;
+	td_pc_pfn_bRetSoundActiveKey	Active;
 	long				bAbsolute;
 };
 
@@ -138,36 +139,47 @@ static tdstAllRetMicroSound g_st_pfnRetMicroSound={NULL,NULL,NULL,NULL,NULL,NULL
 
 static SndBool g_bInitDoneSound=FALSE;   /* 0x004B74EC */
 
+SndReal fn_rRetObjectSoundSndRealDefault(long indice);
 static unsigned char fn_ucRetObjectSoundREVERBDefault(long indice);
-void __cdecl SND_pc_fn_vSetThreeRealsToOne(long lUnused0, long lUnused1, long *pA, long *pB, long *pC);
-void __cdecl SND_pc_fn_vSetUnitVecX(long lUnused, long *pVec);
-void __cdecl SND_pc_fn_vSetUnitVecY(long lUnused, long *pVec);
-void __cdecl SND_pc_fn_vSetUnitVecZ(long lUnused, long *pVec);
+void fn_vRetObjectSoundExtraCoefDefault(long indice,SND_tduRefEvt evt,SndReal* pitch,SndReal* pan,SndReal* vol);
+long fn_lRetObjectSoundSwitchDefault(long indice,long type_switch);
+SndBool fn_bRetObjectSoundMicroLinkDefault(long indice,long micro);
+void fn_vRetObjectSoundVectorIDefault(long indice,SndVector* axis);
+void fn_vRetObjectSoundVectorJDefault(long indice,SndVector* axis);
+void fn_vRetObjectSoundVectorKDefault(long indice,SndVector* axis);
+SndReal fn_rRetChannelSoundSndReal0Default(long indice,long key);
+SndBool fn_bRetChannelSoundActiveDefault(long indice,long key);
 
 /* 0x004A2438 */
 unsigned long g_bFadeOutUsed = 1;
 
 /* 0x004A2480 */
-static tdstAllRetObjectSound g_astTypeObjectSoundInfosDefault =
-{
-    (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0, (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0,
-    (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0, (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0,
-    (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0, (td_pfn_rRetSoundCoord)SND_pc_fn_bNop0,
-    fn_ucRetObjectSoundREVERBDefault,
-    (td_pfn_vRetSoundExtraCoef)SND_pc_fn_vSetThreeRealsToOne,
-    (td_pfn_lRetSoundSwitch)SND_pc_fn_bNop0,
-    (td_pfn_bRetSoundLink)SND_fn_bCanSetOptions,
-    (td_pc_pfn_vRetSoundAxis)SND_pc_fn_vSetUnitVecX, (td_pc_pfn_vRetSoundAxis)SND_pc_fn_vSetUnitVecY,
-    (td_pc_pfn_vRetSoundAxis)SND_pc_fn_vSetUnitVecZ
+static tdstAllRetObjectSound g_astTypeObjectSoundInfosDefault={
+	fn_rRetObjectSoundSndRealDefault,
+	fn_rRetObjectSoundSndRealDefault,
+	fn_rRetObjectSoundSndRealDefault,
+	fn_rRetObjectSoundSndRealDefault,
+	fn_rRetObjectSoundSndRealDefault,
+	fn_rRetObjectSoundSndRealDefault,
+	fn_ucRetObjectSoundREVERBDefault,
+	fn_vRetObjectSoundExtraCoefDefault,
+	fn_lRetObjectSoundSwitchDefault,
+	fn_bRetObjectSoundMicroLinkDefault,
+	fn_vRetObjectSoundVectorIDefault,
+	fn_vRetObjectSoundVectorJDefault,
+	fn_vRetObjectSoundVectorKDefault
 };
 
 static SND_pc_tdstAllRetObjectSoundKey SND_pc_g_stRetObjectSoundKeyDefault =   /* 0x004A24B8 */
 {
-    (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0, (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0,
-    (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0, (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0,
-    (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0, (td_pc_pfn_rRetSoundCoordKey)SND_pc_fn_bNop0,
-    (td_pfn_lRetSoundSwitch)SND_fn_bCanSetOptions,
-    1
+	fn_rRetChannelSoundSndReal0Default,
+	fn_rRetChannelSoundSndReal0Default,
+	fn_rRetChannelSoundSndReal0Default,
+	fn_rRetChannelSoundSndReal0Default,
+	fn_rRetChannelSoundSndReal0Default,
+	fn_rRetChannelSoundSndReal0Default,
+	fn_bRetChannelSoundActiveDefault,
+	1
 };
 
 static long HandleCallback=1;   /* 0x004A24D8 */
@@ -770,9 +782,9 @@ void __cdecl set_SwitchParam(long indice,long type,SoundParam* pstSoundParam)
 }
 
 /* 0x00451FB0 */
-long __cdecl SND_pc_fn_lCallTypeSubTableSlot6(long objectid, long lTypeSwitch, long objecttype)
+SndBool fn_bIsChannelActive(long key,long indice,long type)
 {
-    return g_d_pstTypeObjectSoundInfos[objecttype].pc_stRetObjectSoundKey.Switch(objectid, lTypeSwitch);
+        return g_d_pstTypeObjectSoundInfos[type].pc_stRetObjectSoundKey.Active(key,indice);
 }
 
 /* 0x00451FE0 */
@@ -1034,58 +1046,77 @@ SndReal __cdecl fn_rGetDeTune(SND_tduRefEvt evt)
                 return C_SNDREAL_1;
 }
 
-void __cdecl SND_pc_fn_vSetThreeRealsToOne(long lUnused0, long lUnused1,
-                                           long *pA, long *pB, long *pC)
+SndReal fn_rRetObjectSoundSndRealDefault(long indice)
 {
-    if (pA != NULL)
-    {
-        *pA = C_SNDREAL_1;
-    }
-    if (pB != NULL)
-    {
-        *pB = C_SNDREAL_1;
-    }
-    if (pC != NULL)
-    {
-        *pC = C_SNDREAL_1;
-    }
+        return C_SNDREAL_0;
 }
 
-/* 0x004582C0 */
-void __cdecl SND_pc_fn_vSetUnitVecX(long lUnused, long *pVec)
+void fn_vRetObjectSoundExtraCoefDefault(long indice,SND_tduRefEvt evt,SndReal* pitch,SndReal* pan,SndReal* vol)
 {
-    if (pVec != NULL)
-    {
-        pVec[0] = C_SNDREAL_1;
-        pVec[1] = 0;
-        pVec[2] = 0;
-    }
+        if (pitch!=NULL)
+                *pitch=C_SNDREAL_1;
+        if (pan!=NULL)
+                *pan=C_SNDREAL_1;
+        if (vol!=NULL)
+                *vol=C_SNDREAL_1;
+        return;
 }
 
-void __cdecl SND_pc_fn_vSetUnitVecY(long lUnused, long *pVec)
+long fn_lRetObjectSoundSwitchDefault(long indice,long type_switch)
 {
-    if (pVec != NULL)
-    {
-        pVec[0] = 0;
-        pVec[1] = C_SNDREAL_1;
-        pVec[2] = 0;
-    }
+        return 0;
 }
 
-void __cdecl SND_pc_fn_vSetUnitVecZ(long lUnused, long *pVec)
+SndBool fn_bRetObjectSoundMicroLinkDefault(long indice,long micro)
 {
-    if (pVec != NULL)
-    {
-        pVec[0] = 0;
-        pVec[1] = 0;
-        pVec[2] = C_SNDREAL_1;
-    }
+        return TRUE;
+}
+
+/* 0x00452850 */
+void fn_vRetObjectSoundVectorIDefault(long indice,SndVector* axis)
+{
+        if (axis!=NULL)
+        {
+                axis->x=C_SNDREAL_1;
+                axis->y=C_SNDREAL_0;
+                axis->z=C_SNDREAL_0;
+        }
+}
+
+void fn_vRetObjectSoundVectorJDefault(long indice,SndVector* axis)
+{
+        if (axis!=NULL)
+        {
+                axis->x=C_SNDREAL_0;
+                axis->y=C_SNDREAL_1;
+                axis->z=C_SNDREAL_0;
+        }
+}
+
+void fn_vRetObjectSoundVectorKDefault(long indice,SndVector* axis)
+{
+        if (axis!=NULL)
+        {
+                axis->x=C_SNDREAL_0;
+                axis->y=C_SNDREAL_0;
+                axis->z=C_SNDREAL_1;
+        }
 }
 
 long fn_rRetMicroSoundSndReal1Default(long indice)
 {
     (void)indice;
     return C_SNDREAL_1;
+}
+
+SndReal fn_rRetChannelSoundSndReal0Default(long indice,long key)
+{
+        return C_SNDREAL_0;
+}
+
+SndBool fn_bRetChannelSoundActiveDefault(long indice,long key)
+{
+        return TRUE;
 }
 
 void init_micro_fct(void)
@@ -1267,7 +1298,7 @@ void __cdecl SND_fn_vSynchroSound(void)
             {
 
                 if (pAsso->evt.pstPtr->bDynamic && pAsso->pc_lKeyActive)
-                    pAsso->pc_lKeyActive=SND_pc_fn_lCallTypeSubTableSlot6(pAsso->pc_lKey,pAsso->indice,pAsso->type);
+                    pAsso->pc_lKeyActive=fn_bIsChannelActive(pAsso->pc_lKey,pAsso->indice,pAsso->type);
                 if (pAsso->pc_lKeyActive)
                 {
 					if (!pstPreFilledParam)
@@ -1605,7 +1636,7 @@ void __cdecl fn_vUpdateTypeObjectSoundInfos(tdstAllRetObjectSound *ptrfct,
     if (new_ptrfct->MicroLink != NULL) ptrfct->MicroLink = new_ptrfct->MicroLink;
 }
 
-void __cdecl SND_pc_fn_vCopyTypeSubTableDefault(long lTypeId)
+void __cdecl fn_vSetDefaultRetChannelSound(long lTypeId)
 {
     memcpy(&g_d_pstTypeObjectSoundInfos[lTypeId].pc_stRetObjectSoundKey,
            &SND_pc_g_stRetObjectSoundKeyDefault, sizeof(SND_pc_tdstAllRetObjectSoundKey));
@@ -1648,7 +1679,7 @@ long SND_fn_lAddObjectTypeSound2(tdstAllRetObjectSound *ptrfct,long lLine)
 
 		fn_vUpdateTypeObjectSoundInfos(&g_d_pstTypeObjectSoundInfos[id_type].pfnRetObjectSound,(tdstAllRetObjectSound *)ptrfct);
 
-    SND_pc_fn_vCopyTypeSubTableDefault(id_type);
+    fn_vSetDefaultRetChannelSound(id_type);
 
     SND_RT_fn_vQuitCriticalSectionThreadSnd();
         return id_type;

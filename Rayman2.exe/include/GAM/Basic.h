@@ -68,6 +68,9 @@ extern CPA_EXPORT void GAM_fn_vSetEngineInLevelMode(void);
 
 extern CPA_EXPORT void GAM_fn_vTreatExeParameters(void);
 extern CPA_EXPORT void GAM_fn_vReadUbiIniFileForGame(void);
+/* 0x00405930 */
+extern void GAM_fn_vReadStringInUbiIniFile( char *_szKey, char *_szID, unsigned long _ulSize, char *_szBuffer );
+extern void GAM_fn_vWriteStringInUbiIniFile( char *_szKey, char *_szID, char *_szBuffer );
 
 extern CPA_EXPORT void fn_vSetEngineInPaused(void);
 extern CPA_EXPORT void fn_vResetEngineFromPaused(void);

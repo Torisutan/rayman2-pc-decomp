@@ -7987,7 +7987,7 @@ tdstNodeInterpret *__cdecl AI_fn_p_stSetPcEngineFlags(
         return p_stNext;
     case AI_PC_C_SetRandomPickEnabled:
         p_stNext = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        GLI_PC_g_ucRandomPickEnabled = stParam.uParam.ucValue;   /* 0x005166c0 */
+        VIG_g_bExtendedVignettesEnabled = stParam.uParam.ucValue;   /* 0x005166c0 */
         return p_stNext;
     default:
         break;

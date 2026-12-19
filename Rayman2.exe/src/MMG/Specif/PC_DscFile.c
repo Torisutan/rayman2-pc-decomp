@@ -40,8 +40,8 @@
 #include "GLI/misc_trivial.h"
 
 /* 0x4B7464 */
-unsigned char SNA_PC_g_ucMemDescSnapshot = 0;
-unsigned long SNA_PC_g_eFileCurrentlyOpened = 0;
+unsigned char g_ucMemDescSnapshot = 0;
+unsigned long SNA_g_eFileCurrentlyOpened = 0;
 
 #include "GEO/GeoMem.h"
 #include "IPT/IPT_Main.h"
@@ -93,32 +93,32 @@ void __cdecl SNA_fn_vReadSectionFromDscFile(unsigned short nCount);
 /* 0x0044f4d0 */
 void __cdecl SNA_fn_vSetLoadType(unsigned char ucValue)
 {
-    SNA_PC_g_ucMemorySnapshot = ucValue;
+    g_ucMemorySnapshot = ucValue;
 }
 
 /* 0x005116ec */
 unsigned char SNA_fn_ucGetLoadType(void)
 {
-    return SNA_PC_g_ucMemorySnapshot;
+    return g_ucMemorySnapshot;
 }
 
 /* 0x0044f4f0 */
 unsigned char __cdecl SNA_fn_ucGetLoadDscType(void)
 {
-    return SNA_PC_g_ucMemDescSnapshot;
+    return g_ucMemDescSnapshot;
 }
 
 /* 0x0044f500 */
 void __cdecl SNA_fn_vSetLoadDscType(unsigned char ucValue)
 {
-    SNA_PC_g_ucMemDescSnapshot = ucValue;
+    g_ucMemDescSnapshot = ucValue;
 }
 
 /* 0x0044f510 */
 void __cdecl SNA_fn_vCloseDscFile(void)
 {
-    if (GAM_PC_g_stExternalCtrlFile.hFile != SNA_PC_C_hInvalidFile)
-        SNA_fn_bFClose(&GAM_PC_g_stExternalCtrlFile);
+    if (g_stDscFile.hFile != SNA_PC_C_hInvalidFile)
+        SNA_fn_bFClose(&g_stDscFile);
 }
 void __cdecl SNA_fn_vOpenDscFile(int lMode, const char *szOpenMode)
 {
@@ -127,7 +127,7 @@ void __cdecl SNA_fn_vOpenDscFile(int lMode, const char *szOpenMode)
     char szOrig[256];
     char cMode;
 
-    if (GAM_PC_g_stExternalCtrlFile.hFile != SNA_PC_C_hInvalidFile)
+    if (g_stDscFile.hFile != SNA_PC_C_hInvalidFile)
     {
         SNA_fn_vCloseDscFile();
     }
@@ -156,11 +156,11 @@ void __cdecl SNA_fn_vOpenDscFile(int lMode, const char *szOpenMode)
     }
 
     cMode = (szOpenMode[0] == 'w') ? 1 : 2;
-    if (SNA_fn_bFOpen(szPath, cMode, 2, &GAM_PC_g_stExternalCtrlFile) == 0)
+    if (SNA_fn_bFOpen(szPath, cMode, 2, &g_stDscFile) == 0)
     {
         strcpy(szOrig, szPath);
         sprintf(szPath, "%c\\\\%s", g_cCDROM, szOrig);   /* 0x004A06D8 */
-        while (SNA_fn_bFOpen(szPath, cMode, 2, &GAM_PC_g_stExternalCtrlFile) == 0)
+        while (SNA_fn_bFOpen(szPath, cMode, 2, &g_stDscFile) == 0)
         {
             if (Erm_fn_iMessageBox("Please insert the CD",
                                    "Please insert the CD", MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL) == 2)
@@ -177,23 +177,23 @@ void SNA_fn_vOpenDscFileForReading(unsigned long ulArg)
 {
     /* 0x0044f530 */
     SNA_fn_vOpenDscFile((int)ulArg, "rb");
-    GAM_PC_g_stExternalCtrlFile.ulValid =
-        (unsigned long)SNA_PC_M_bReadFile(GAM_PC_g_stExternalCtrlFile.hFile,
-                                          &GAM_PC_g_stExternalCtrlFile.uKey.ulState,
+    g_stDscFile.ulValid =
+        (unsigned long)SNA_PC_M_bReadFile(g_stDscFile.hFile,
+                                          &g_stDscFile.uKey.ulState,
                                           4, &ulArg);
 }
 
 /* 0x0044f8b0 */
 void __cdecl SNA_fn_vReadLongFromFile(unsigned int *_p_uDst)
 {
-    SNA_fn_ulFRead(_p_uDst, 4, 1, &GAM_PC_g_stExternalCtrlFile);
+    SNA_fn_ulFRead(_p_uDst, 4, 1, &g_stDscFile);
 }
 
 /* 0x0044f8d0 */
 unsigned int __cdecl SNA_fn_lReadLongFromFile(void)
 {
     unsigned int uC;
-    SNA_fn_ulFRead(&uC, 4, 1, &GAM_PC_g_stExternalCtrlFile);
+    SNA_fn_ulFRead(&uC, 4, 1, &g_stDscFile);
     return uC;
 }
 
@@ -202,25 +202,25 @@ void __cdecl SNA_fn_vReadStringFromFile(void *_p_vBuffer)
 {
     unsigned int uwLength;
 
-    SNA_fn_ulFRead(&uwLength, 2, 1, &GAM_PC_g_stExternalCtrlFile);
-    SNA_fn_ulFRead(_p_vBuffer, 1, uwLength & 0xffffu, &GAM_PC_g_stExternalCtrlFile);
+    SNA_fn_ulFRead(&uwLength, 2, 1, &g_stDscFile);
+    SNA_fn_ulFRead(_p_vBuffer, 1, uwLength & 0xffffu, &g_stDscFile);
 }
 
 /* 0x0044f930 */
 void __cdecl SNA_fn_vReadBlockFromFile(void *_p_vBuffer, size_t _ulBytes)
 {
-    SNA_fn_ulFRead(_p_vBuffer, 1, _ulBytes, &GAM_PC_g_stExternalCtrlFile);
+    SNA_fn_ulFRead(_p_vBuffer, 1, _ulBytes, &g_stDscFile);
 }
 
 /* 0x0044f950 */
 unsigned long __cdecl SNA_fn_ulTellWitchSectionInDscFile(void)
 {
     unsigned int ulWord;
-    if (GAM_PC_g_stExternalCtrlFile.hFile == SNA_PC_C_hInvalidFile)
+    if (g_stDscFile.hFile == SNA_PC_C_hInvalidFile)
         return 0xffffffff;
-    if (GAM_PC_g_stExternalCtrlFile.ulValid == 0)
+    if (g_stDscFile.ulValid == 0)
         return 0xffff;
-    if (SNA_fn_ulFRead(&ulWord, 4, 1, &GAM_PC_g_stExternalCtrlFile) < 1)
+    if (SNA_fn_ulFRead(&ulWord, 4, 1, &g_stDscFile) < 1)
         return 0xffff;
     return ulWord;
 }

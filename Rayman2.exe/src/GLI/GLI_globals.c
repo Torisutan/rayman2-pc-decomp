@@ -12,7 +12,7 @@ struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
 unsigned long           GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
 
 /* 0x00506b00 */
-struct POS_stCompletePosition              *GLI_g_p_stCurrentMatrix;
+struct POS_stCompletePosition              *g_p_stCurrentMatrix;
 
 /* 0x005036ac */
 struct GLI_tdstInternalGlobalValuesFor3dEngine_ *GLI_BIG_GLOBALS;
@@ -94,14 +94,14 @@ char GLI_PC_g_aszEnumModesDriver[0x20];
 char GLI_PC_g_aszEnumModesDevice[0x20];
 
 /* 0x005166C0 */
-unsigned char GLI_PC_g_aucRandomPickEnabled;
+unsigned char VIG_g_bExtendedVignettesEnabled;
 
 unsigned long GLI_PC_g_ulRequestedWidth;
 unsigned long GLI_PC_g_ulRequestedHeight;
 unsigned long GLI_PC_g_ulRequestedBpp;
 
 #include "GLI/sprite.h"
-tdstLensFlareTab GLI_PC_g_stLensFlareTab;   /* 0x005036C0 */
+tdstLensFlareTab g_stLensFlare;   /* 0x005036C0 */
 
 #include "GLI/devinfo.h"
 tdstGliCaps GLI_g_stCaps;   /* 0x00503680 */

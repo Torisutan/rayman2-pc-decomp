@@ -10,7 +10,7 @@
 #endif
 
 #define GLI_PC_C_lMaxDefinedPixelFormat 16
-static GLD_tdstPixelFormat GLI_PC_a_stDefinedPixelFormat[GLI_PC_C_lMaxDefinedPixelFormat] = {
+static GLD_tdstPixelFormat GLD_g_aDEFstDefinedPixelFormats[GLI_PC_C_lMaxDefinedPixelFormat] = {
 
     { 0x0, 0, 0x00, 0x00000000, 0, 0, 0x0, 0x00, 0, 0, 0x000, 0, 0x00, 0x0000, 0, 0x0, 0x00000000 },
     { 0x1, 0, 0x10, 0x0000ffff, 2, 5, 0x0, 0x1f, 5, 5, 0x3e0, 5, 0xa, 0x7c00, 0, 0x0, 0x00000000 },
@@ -27,7 +27,7 @@ static GLD_tdstPixelFormat GLI_PC_a_stDefinedPixelFormat[GLI_PC_C_lMaxDefinedPix
     { 0xc, 0, 0x10, 0x0000ffff, 2, 6, 0xa, 0xfc00, 5, 5, 0x3e0, 5, 0x0, 0x1f, 0, 0x0, 0x00000000 },
     { 0xd, 0, 0x10, 0x0000ffff, 2, 5, 0xb, 0xf800, 5, 6, 0x7c0, 6, 0x0, 0x2f, 0, 0x0, 0x00000000 },
 };
-static short GLI_PC_wNbDefinedPixelFormat = 14;
+static short GLD_g_xNumberOfDefinedPixelFormats = 14;
 
 #include "GLI/GLI_types.h"
 
@@ -189,7 +189,7 @@ void __cdecl GLD_vCompressLineAddToDestAA(float *p_xTable, float *p_xOut,
 
 void GLD_vSetDefinedPixelFormat ( GLD_tdpstPixelFormat p_stPixelFormat, ACP_tdxIndex xPixelFormatNumber )
 {
-    *p_stPixelFormat = GLI_PC_a_stDefinedPixelFormat[xPixelFormatNumber];
+    *p_stPixelFormat = GLD_g_aDEFstDefinedPixelFormats[xPixelFormatNumber];
 }
 
 void GLD_vCopyPixelFormat ( GLD_tdpstPixelFormat p_stDstPixelFormat, GLD_tdpstPixelFormat p_stSrcPixelFormat )
@@ -199,21 +199,21 @@ void GLD_vCopyPixelFormat ( GLD_tdpstPixelFormat p_stDstPixelFormat, GLD_tdpstPi
 
 GLD_tdstPixelFormat *GLD_fn_p_stGetDefinedPixelFormat( long _lFormatIndex )
 {
-    if ((unsigned long)_lFormatIndex >= (unsigned long)(long)GLI_PC_wNbDefinedPixelFormat)
+    if ((unsigned long)_lFormatIndex >= (unsigned long)(long)GLD_g_xNumberOfDefinedPixelFormats)
         return NULL;
-    return &GLI_PC_a_stDefinedPixelFormat[_lFormatIndex];
+    return &GLD_g_aDEFstDefinedPixelFormats[_lFormatIndex];
 }
 
 long GLD_fn_lAddDefinedPixelFormat( GLD_tdstPixelFormat *_p_stNewPF )
 {
-    short wCount = GLI_PC_wNbDefinedPixelFormat;
+    short wCount = GLD_g_xNumberOfDefinedPixelFormats;
 
     if (wCount == GLI_PC_C_lMaxDefinedPixelFormat) {
         return -1;
     }
     _p_stNewPF->xFormatNumber = wCount;
-    GLD_vCopyPixelFormat(&GLI_PC_a_stDefinedPixelFormat[GLI_PC_wNbDefinedPixelFormat], _p_stNewPF);
-    GLI_PC_wNbDefinedPixelFormat++;   /* 0x004A0C08 */
+    GLD_vCopyPixelFormat(&GLD_g_aDEFstDefinedPixelFormats[GLD_g_xNumberOfDefinedPixelFormats], _p_stNewPF);
+    GLD_g_xNumberOfDefinedPixelFormats++;   /* 0x004A0C08 */
     return _p_stNewPF->xFormatNumber;
 }
 

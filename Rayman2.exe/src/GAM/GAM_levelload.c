@@ -40,5 +40,5 @@
 #include "GAM/Micros.h"
 #include "GLI/ui_state.h"
 #include "AGO/AGO_pub.h"
-#include "GLI/Init_Gli_helpers.h"
+#include "GAM/Basic.h"
 #include "GAM/Initeng.h"

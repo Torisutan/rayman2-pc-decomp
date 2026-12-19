@@ -91,7 +91,7 @@ void GLI_lSendVisualSetToViewportWithRLI2(struct GLD_tdstViewportAttributes_ *_h
         (GLI_BIG_GLOBALS->xFogIsOn != 0 &&
          GLI_BIG_GLOBALS->p_stActiveFog->xInfinite < 50000.0f))
     {
-        POS_fn_vMulMatrixVertex((MTH3D_tdstVector *)aVector, GLI_g_p_stCurrentMatrix,
+        POS_fn_vMulMatrixVertex((MTH3D_tdstVector *)aVector, g_p_stCurrentMatrix,
                                 _p_stCenter);
         pCamera = ((GLI_tdstSpecificAttributesFor3D *)
                    _hVpt->p_vSpecificToXD)->p_stCam;
@@ -144,7 +144,7 @@ void GLI_lSendVisualSetToViewportBV2(struct GLD_tdstViewportAttributes_ *_hVpt, 
         (GLI_BIG_GLOBALS->xFogIsOn != 0 &&
          GLI_BIG_GLOBALS->p_stActiveFog->xInfinite < 50000.0f))
     {
-        POS_fn_vMulMatrixVertex((MTH3D_tdstVector *)aVector, GLI_g_p_stCurrentMatrix,
+        POS_fn_vMulMatrixVertex((MTH3D_tdstVector *)aVector, g_p_stCurrentMatrix,
                                 _p_stCenter);
         pCamera = ((GLI_tdstSpecificAttributesFor3D *)
                    _hVpt->p_vSpecificToXD)->p_stCam;
@@ -202,7 +202,7 @@ void GLI_lSendVisualSetToViewport2(struct GLD_tdstViewportAttributes_ *_hVpt, GE
 {
     MTH3D_tdstVector stVector;
 
-    POS_fn_vMulMatrixVertex(&stVector, GLI_g_p_stCurrentMatrix, _p_stCenter);
+    POS_fn_vMulMatrixVertex(&stVector, g_p_stCurrentMatrix, _p_stCenter);
     POS_fn_vMulMatrixVertex(&stVector,
                             &((GLI_tdstSpecificAttributesFor3D *)
                               _hVpt->p_vSpecificToXD)->p_stCam->stMatrix,

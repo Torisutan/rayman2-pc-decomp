@@ -34,7 +34,7 @@ void HIE_fn_vCreateMatrixStack(void)
 
 #define HIE_M_vUpdateStack()\
 {\
-	GLI_g_p_stCurrentMatrix=HIE_g_hCurrentMatrix=HIE_g_a_hMatrixStack[HIE_g_lNbMatrixInStack-1];\
+	g_p_stCurrentMatrix=HIE_g_hCurrentMatrix=HIE_g_a_hMatrixStack[HIE_g_lNbMatrixInStack-1];\
 }
 
 void HIE_fn_vInitMatrixStack(void)

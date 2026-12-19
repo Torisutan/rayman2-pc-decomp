@@ -30,11 +30,11 @@ ACP_tdxBool fn_bMicroGetActivationFlag(MS_tdxHandleToMicro h_MS_Micro)
 }
 
 /* 0x00501540 */
-char GLI_PC_g_aszTexturePath[0x104];
+char szTexturePath[0x104];
 
 char *__cdecl GLI_fn_szGetPathOfTexture(void)
 {
-    return GLI_PC_g_aszTexturePath;
+    return szTexturePath;
 }
 
 /* 0x0042d1c0 */

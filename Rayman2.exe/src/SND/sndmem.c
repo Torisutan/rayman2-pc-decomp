@@ -75,10 +75,11 @@ typedef void (__stdcall *t_SND_fn_vFreeSndEx)(unsigned char, void *);
 
 /* 0x004B749C */
 typedef SndReal (*td_pc_pfn_rRetSoundCoordKey)(long key,long obj);
+typedef SndBool (*td_pc_pfn_bRetSoundActiveKey)(long key,long obj);
 typedef struct SND_pc_tdstAllRetObjectSoundKey_ SND_pc_tdstAllRetObjectSoundKey;
 struct SND_pc_tdstAllRetObjectSoundKey_ {
 	td_pc_pfn_rRetSoundCoordKey	X,Y,Z,VX,VY,VZ;
-	td_pfn_lRetSoundSwitch		Switch;
+	td_pc_pfn_bRetSoundActiveKey	Active;
 	long				bAbsolute;
 };
 

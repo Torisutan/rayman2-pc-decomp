@@ -35,12 +35,12 @@ BOOL PIC_bIntersectSegmentWithGeometricObject(MTH3D_tdstVector *p_stCameraPos,
 		MTH3D_tdstVector stTemp;
 		ACP_tdxIndex i;
 
-		POS_fn_vMulMatrixVertex(&stTemp, GLI_g_p_stCurrentMatrix, p_stCameraPos);
+		POS_fn_vMulMatrixVertex(&stTemp, g_p_stCurrentMatrix, p_stCameraPos);
 
 		for(i=0; i<xNbElements; i++)
 		{
 			POS_fn_vMulMatrixVertex(&(p_stPickedObject->aDEF_stDataOfElement[i].stHit),
-				GLI_g_p_stCurrentMatrix,
+				g_p_stCurrentMatrix,
 				&(p_stPickedObject->aDEF_stDataOfElement[i].stHit));
 
 			p_stPickedObject->aDEF_stDataOfElement[i].xDistance =

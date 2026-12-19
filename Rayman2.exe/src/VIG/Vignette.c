@@ -23,17 +23,16 @@
 #include <time.h>
 
 #include "GAM/GAM_globals.h"
-#define GLI_PC_p_hCdFallbackFile (&GLI_PC_g_hCdFallbackFile)
 #include "GLI/Init_Gli.h"
 
 /* 0x004A4024 */
 unsigned char g_ucVIGModuleId = C_ucModuleNotInitialized;
 
-unsigned short GLI_PC_g_uwOverlayDevice = 0;
-unsigned short GLI_PC_g_uwOverlayViewport = 0;
+unsigned short VIG_g_hGLDDevice = 0;
+unsigned short VIG_g_hGLDViewport = 0;
 void          *GLI_PC_g_hOverlaySemaphore = NULL;
-unsigned char *GLI_PC_g_p_ucLoadingScreenBitmap = NULL;
-struct FIL_tdstConcatFile_ *GLI_PC_g_hCdFallbackFile = NULL;
+unsigned char *VIG_g_p_ucTmpBuffer = NULL;
+struct FIL_tdstConcatFile_ *VIG_g_hConcatVignetteFile = NULL;
 
 #include "GLI/CdFileLoader.h"
 
@@ -41,7 +40,7 @@ void __cdecl VIG_fn_vLoadVignetteInStructure(struct GLI_PC_stProgressUi *p_stUiO
 
 void __cdecl VIG_fn_vFirstInit(void)
 {
-    GLI_PC_g_ucRandomPickEnabled = 0;
+    VIG_g_bExtendedVignettesEnabled = 0;
 
     if (g_ucVIGModuleId == C_ucModuleNotInitialized) {
         g_ucVIGModuleId = Erm_fn_ucInitErrMsg();
@@ -58,8 +57,8 @@ void __cdecl VIG_fn_vInitVignette(void)
 
     FIL_fn_vInitGlobalHandleToFileInConcatFile();
 
-    GLD_bGetViewportAttributes(GLI_PC_g_uwOverlayDevice,
-                               GLI_PC_g_uwOverlayViewport,
+    GLD_bGetViewportAttributes(VIG_g_hGLDDevice,
+                               VIG_g_hGLDViewport,
                                &stViewAttrib);
 
     ulSize = stViewAttrib.dwWidth * stViewAttrib.dwHeight * 2;
@@ -77,7 +76,7 @@ void __cdecl VIG_fn_vOpenBigFileVignette(char *path)
     void *pHandle;
 
     pHandle = FIL_fn_vOpenConcatFile(path);
-    *GLI_PC_p_hCdFallbackFile = pHandle;
+    VIG_g_hConcatVignetteFile = pHandle;
 
     if (pHandle == NULL) {
         strcpy(szSaved, path);
@@ -86,7 +85,7 @@ void __cdecl VIG_fn_vOpenBigFileVignette(char *path)
                 (int)g_cCDROM,
                 szSaved);
         pHandle = FIL_fn_vOpenConcatFile(path);
-        *GLI_PC_p_hCdFallbackFile = pHandle;
+        VIG_g_hConcatVignetteFile = pHandle;
 
         while (pHandle == NULL) {
             int iRc = Erm_fn_iMessageBox(
@@ -97,7 +96,7 @@ void __cdecl VIG_fn_vOpenBigFileVignette(char *path)
                 GLI_FatalExitOrSleep();
             }
             pHandle = FIL_fn_vOpenConcatFile(path);
-            *GLI_PC_p_hCdFallbackFile = pHandle;
+            VIG_g_hConcatVignetteFile = pHandle;
         }
 
         strcpy(path, szSaved);
@@ -105,14 +104,14 @@ void __cdecl VIG_fn_vOpenBigFileVignette(char *path)
 }
 void __cdecl VIG_fn_vCloseBigFileVignette(void)
 {
-    FIL_fn_vCloseConcatFile(&GLI_PC_g_hCdFallbackFile);
+    FIL_fn_vCloseConcatFile(&VIG_g_hConcatVignetteFile);
     FIL_fn_vFreeGlobalHandleToFileInConcatFile();
 }
 
 void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short p_uArg1, unsigned short p_uArg2, void *h_pGdiHandle)
 {
-    GLI_PC_g_uwOverlayDevice   = p_uArg1;
-    GLI_PC_g_uwOverlayViewport = p_uArg2;
+    VIG_g_hGLDDevice   = p_uArg1;
+    VIG_g_hGLDViewport = p_uArg2;
     GLI_PC_g_hOverlaySemaphore = h_pGdiHandle;
 }
 
@@ -133,13 +132,13 @@ void __cdecl VIG_fn_vDisplayVignette(struct GLI_PC_stProgressUi *p_stUiObject)
         VIG_fn_vLoadVignetteInStructure(p_stUiObject, p_stUiObject->szName, p_stUiObject->lFormatKind);
     }
     GAM_PC_M_ulWaitDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
-    GLD_bGetViewportAttributes(GLI_PC_g_uwOverlayDevice, GLI_PC_g_uwOverlayViewport, &stViewAttrib);
+    GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttrib);
     GLI_vWrite16bBitmapToBackBuffer(p_stUiObject->p_vBuffer,
                                           p_stUiObject->lBufferDimC,
                                           p_stUiObject->lBufferDim8,
                                           stViewAttrib.dwLeftInPixForClip, stViewAttrib.dwTopInPixForClip,
                                           stViewAttrib.dwRightInPixForClip, stViewAttrib.dwBottomInPixForClip);
-    GLD_bFlipDeviceWithSynchro(GLI_PC_g_uwOverlayDevice, C_NoSynchro);
+    GLD_bFlipDeviceWithSynchro(VIG_g_hGLDDevice, C_NoSynchro);
     GAM_PC_M_bReleaseDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
 }
 
@@ -162,11 +161,11 @@ void __cdecl VIG_fn_vDisplayBarToVignette(GLI_PC_tdstProgressUi *p_stUi)
         return;
     }
     GAM_PC_M_ulWaitDrawSemaphore(GLI_PC_g_hOverlaySemaphore);
-    GLD_bGetViewportAttributes(GLI_PC_g_uwOverlayDevice, GLI_PC_g_uwOverlayViewport, &stViewAttr);
+    GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttr);
     GLI_vWrite16bBitmapToBackBuffer(p_stUi->p_vBuffer, p_stUi->lBufferDimC, p_stUi->lBufferDim8,
                                           stViewAttr.dwLeftInPixForClip, stViewAttr.dwTopInPixForClip,
                                           stViewAttr.dwRightInPixForClip, stViewAttr.dwBottomInPixForClip);
-    GLD_bFlipDeviceWithSynchro(GLI_PC_g_uwOverlayDevice, C_NoSynchro);
+    GLD_bFlipDeviceWithSynchro(VIG_g_hGLDDevice, C_NoSynchro);
     GAM_PC_M_bReleaseDrawSemaphore(GLI_PC_g_hOverlaySemaphore);
 }
 
@@ -178,7 +177,7 @@ void __cdecl GLI_RefreshUiSurfaceUnsynchronized(GLI_PC_tdstProgressUi *p_stUi)
     if (_stricmp(p_stUi->szName, VIG_g_stActualVignette.szName) != 0) {
         VIG_fn_vLoadVignetteInStructure(p_stUi, p_stUi->szName, p_stUi->lFormatKind);
     }
-    GLD_bGetViewportAttributes(GLI_PC_g_uwOverlayDevice, GLI_PC_g_uwOverlayViewport, &stViewAttr);
+    GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttr);
     GLI_vWrite16bBitmapToBackBuffer(p_stUi->p_vBuffer, p_stUi->lBufferDimC, p_stUi->lBufferDim8,
                                           stViewAttr.dwLeftInPixForClip, stViewAttr.dwTopInPixForClip,
                                           stViewAttr.dwRightInPixForClip, stViewAttr.dwBottomInPixForClip);
@@ -392,7 +391,7 @@ void __cdecl VIG_fn_vLoadBMPVignette(struct GLI_PC_stProgressUi *p_stUiObject, c
     {
         sscanf(p_szName, "Random<%[^,],%hi,%hi,%[^,],%hi,%hi>",
                szFile, &sLo, &sHi, szFile2, &sLo2, &sHi2);
-        if (GLI_PC_g_ucRandomPickEnabled != 0)
+        if (VIG_g_bExtendedVignettesEnabled != 0)
         {
             sHi = sHi2;
             sLo = sLo2;
@@ -412,30 +411,30 @@ void __cdecl VIG_fn_vLoadBMPVignette(struct GLI_PC_stProgressUi *p_stUiObject, c
         p_szDot = strrchr(szFile, '.');
         strcpy(p_szDot, ".gf");
     }
-    FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(GLI_PC_g_hCdFallbackFile, fn_szGetVignettesDataPath(), p_szOut, &stGF);
+    FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(VIG_g_hConcatVignetteFile, fn_szGetVignettesDataPath(), p_szOut, &stGF);
     if (stGF.p_ucBitMap != NULL)
-        GLI_PC_g_p_ucLoadingScreenBitmap = stGF.p_ucBitMap;
+        VIG_g_p_ucTmpBuffer = stGF.p_ucBitMap;
     p_stUiObject->p_vBuffer = VIG_g_stActualVignette.p_vBuffer;
     strcpy(VIG_g_stActualVignette.szName, p_szOut);
-    GLD_vYInvertBitmap24b(GLI_PC_g_p_ucLoadingScreenBitmap, VIG_PC_C_lVignetteWidth, VIG_PC_C_lVignetteHeight);
-    GLD_bGetPixelFormatOfDevice(&stDevFmt, (short)GLI_PC_g_uwOverlayDevice, (short)GLI_PC_g_uwOverlayViewport);
+    GLD_vYInvertBitmap24b(VIG_g_p_ucTmpBuffer, VIG_PC_C_lVignetteWidth, VIG_PC_C_lVignetteHeight);
+    GLD_bGetPixelFormatOfDevice(&stDevFmt, (short)VIG_g_hGLDDevice, (short)VIG_g_hGLDViewport);
     if (stDevFmt.lPixelNbBits == 0x20)
     {
         VIG_g_stActualVignette.lFormatKind = 0;
         GLD_vSetDefinedPixelFormat(&VIG_g_stActualVignette.stPixelFormat, 5);
-        memcpy(VIG_g_stActualVignette.p_vBuffer, GLI_PC_g_p_ucLoadingScreenBitmap,
+        memcpy(VIG_g_stActualVignette.p_vBuffer, VIG_g_p_ucTmpBuffer,
                (size_t)VIG_g_stActualVignette.lBufferSize);
     }
     else if (stDevFmt.lPixelNbBits == 0x10)
     {
         if (VIG_g_stActualVignette.lBufferDimC == VIG_PC_C_lVignetteWidth && VIG_g_stActualVignette.lBufferDim8 == VIG_PC_C_lVignetteHeight)
             GLD_vBitmapConvert24bTo16bPixelFormat((unsigned short *)VIG_g_stActualVignette.p_vBuffer,
-                                                  GLI_PC_g_p_ucLoadingScreenBitmap, VIG_PC_C_lVignetteWidth, VIG_PC_C_lVignetteHeight);
+                                                  VIG_g_p_ucTmpBuffer, VIG_PC_C_lVignetteWidth, VIG_PC_C_lVignetteHeight);
         else
             GLD_vBitmapConvert24bTo16bPixelFormatAndFiltre((unsigned short *)VIG_g_stActualVignette.p_vBuffer,
                                                            VIG_g_stActualVignette.lBufferDimC,
                                                            VIG_g_stActualVignette.lBufferDim8,
-                                                           GLI_PC_g_p_ucLoadingScreenBitmap, VIG_PC_C_lVignetteWidth, VIG_PC_C_lVignetteHeight);
+                                                           VIG_g_p_ucTmpBuffer, VIG_PC_C_lVignetteWidth, VIG_PC_C_lVignetteHeight);
         VIG_g_stActualVignette.lFormatKind = 2;
         GLD_vSetDefinedPixelFormat(&VIG_g_stActualVignette.stPixelFormat, 7);
         GLD_vBitmapConvert16bPixelFormat(&stDevFmt, &VIG_g_stActualVignette.stPixelFormat,
@@ -444,7 +443,7 @@ void __cdecl VIG_fn_vLoadBMPVignette(struct GLI_PC_stProgressUi *p_stUiObject, c
     }
     GLD_vCopyPixelFormat(&VIG_g_stActualVignette.stPixelFormat, &stDevFmt);
     *p_stUiObject = VIG_g_stActualVignette;
-    FIL_fn_vFreeBMP((void **)&GLI_PC_g_p_ucLoadingScreenBitmap);
+    FIL_fn_vFreeBMP((void **)&VIG_g_p_ucTmpBuffer);
 }
 
 /* 0x0045fb90 */

@@ -31,7 +31,7 @@ extern CPA_EXPORT void SND_fn_vResumeSound(void);
 
 void desinit_object_type(void);                       /* 0x00452950 */
 void desinit_volume_lines(void);                           /* 0x00452960 */
-void __cdecl SND_pc_fn_vCopyTypeSubTableDefault(long lTypeId);   /* 0x004534A0 */
+void __cdecl fn_vSetDefaultRetChannelSound(long lTypeId);   /* 0x004534A0 */
 unsigned long __cdecl SNA_fn_ulGetMaxVignetteValueForLevel(void);  /* 0x00451440 */
 
 extern CPA_EXPORT long SND_fn_lCreateMicroSound(void);

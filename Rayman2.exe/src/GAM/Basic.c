@@ -473,10 +473,10 @@ void __cdecl GAM_fn_vAskToChangeLevel(char *szNewLevelName, ACP_tdxBool _bAskFor
     POS_tdstCompletePosition *p_pvNew;
     float aVector[6];
 
-    if (AI_PC_g_ulReinitAIAtLevelChange != 0)
+    if (g_bReInitAllDynamicActors != 0)
     {
         fn_vReInitAllDynamicActors();
-        AI_PC_g_ulReinitAIAtLevelChange = 0;
+        g_bReInitAllDynamicActors = 0;
     }
 
     strcpy(szLevelPart, szNewLevelName);
@@ -644,8 +644,7 @@ L_ok:
 #include "FIL/Specif/PC_Ini.h"
 #  define GLI_PC_UBIINI_NAME  "\\Ubi.ini"
 
-void __cdecl GLI_PC_fn_vReadIniString(const char *szSection, const char *szKey,
-                                      unsigned long ulSize, char *szReturnBuf)
+void GAM_fn_vReadStringInUbiIniFile( char *_szKey, char *_szID, unsigned long _ulSize, char *_szBuffer )
 {
     char acPath[260];
 #if defined(RAYMAN2_USER_FOLDER)
@@ -656,11 +655,10 @@ void __cdecl GLI_PC_fn_vReadIniString(const char *szSection, const char *szKey,
     strcpy(acPath, ".");
 #endif
     strcat(acPath, GLI_PC_UBIINI_NAME);
-    FIL_PC_M_ulGetProfileString(szSection, szKey, szReturnBuf, szReturnBuf, ulSize, acPath);
+    FIL_PC_M_ulGetProfileString(_szKey, _szID, _szBuffer, _szBuffer, _ulSize, acPath);
 }
 
-void __cdecl GAM_fn_vWriteStringInUbiIniFile(const char *szSection, const char *szKey,
-                                       const char *szValue)
+void GAM_fn_vWriteStringInUbiIniFile( char *_szKey, char *_szID, char *_szBuffer )
 {
     char acPath[260];
 #if defined(RAYMAN2_USER_FOLDER)
@@ -671,7 +669,7 @@ void __cdecl GAM_fn_vWriteStringInUbiIniFile(const char *szSection, const char *
     strcpy(acPath, ".");
 #endif
     strcat(acPath, GLI_PC_UBIINI_NAME);
-    FIL_PC_M_bWriteProfileString(szSection, szKey, szValue, acPath);
+    FIL_PC_M_bWriteProfileString(_szKey, _szID, _szBuffer, acPath);
 }
 #include "FIL/Specif/PC_Ini.h"
 #  define UBIINI_FILE        "\\Ubi.ini"        /* 0x0049f40c */
