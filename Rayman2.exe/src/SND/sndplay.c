@@ -88,11 +88,6 @@ static SndBool g_iInitSxd;
 static SndBool g_iInitMidi;
 static SndBool g_iInitCD;
 
-#define SND_RT_fn_vDisplayError(uwErr, szMsg) \
-    SND_fn_vDisplayError((uwErr), (char *)(szMsg))
-
-#define SND_C_szEmpty                     ("")
-
 #define SND_C_NB_ZONE_MAX		10
 
 void __cdecl SND_fn_vCopySoundParam(struct _SoundParam *pDest,
@@ -249,8 +244,7 @@ SND_tdstIndexedRequest *__cdecl SND_pc_fn_p_stAllocIndexedRequest(
 
     if (i == SND_C_NB_INDEXED_REQUESTS)
     {
-        SND_fn_vDisplayErrorEx(E_uwSndTooManySplits,
-                               (char *)SND_C_szEmpty, SNDERR_DISPLAY_IF_WANTED);
+        SND_M_DisplayErrorEx(E_uwSndTooManySplits, "", SNDERR_DISPLAY_IF_WANTED);
         return (SND_tdstIndexedRequest *)-1;
     }
 
@@ -1000,7 +994,7 @@ void __cdecl SND_fn_vStopTransitionSnd(long voice)
 #endif
                 break;
             default:
-                SND_RT_fn_vDisplayError(E_uwSndInvalidTypeOfResource, SND_C_szEmpty);
+                SND_M_DisplayError(E_uwSndInvalidTypeOfResource, "");
                 break;
         }
     }
@@ -1022,7 +1016,7 @@ void __cdecl SND_fn_vResumeTransitionSnd(long voice)
 #endif
             break;
         default:
-            SND_RT_fn_vDisplayError(E_uwSndInvalidTypeOfResource, SND_C_szEmpty);
+            SND_M_DisplayError(E_uwSndInvalidTypeOfResource, "");
             break;
     }
 }
@@ -1042,7 +1036,7 @@ void __cdecl SND_fn_vPauseTransitionSnd(long voice)
 #endif
             break;
         default:
-            SND_RT_fn_vDisplayError(E_uwSndInvalidTypeOfResource, SND_C_szEmpty);
+            SND_M_DisplayError(E_uwSndInvalidTypeOfResource, "");
             break;
     }
 }

@@ -23,10 +23,6 @@
 #define SND_fn_bCanFreeDataMidi()   FALSE
 #endif
 
-#define SND_RT_fn_vDisplayError(uwErr, szMsg) \
-    SND_fn_vDisplayError((uwErr), (char *)(szMsg))
-#define SND_C_szEmpty                     ("")
-
 int __cdecl fn_bInitBinEvent(SND_tdstBlockEvent *pEvent2);
 
 typedef struct SND_tdstSndBankDescriptorList_
@@ -418,7 +414,7 @@ int __cdecl fn_bInitBinEvent(SND_tdstBlockEvent *pEvent2)
                 pEvent2->uParams.stExtraAll.uResource.pstPtr = NULL;
             break;
         default:
-            SND_RT_fn_vDisplayError(E_uwSndInvalidTypeOfEvent, SND_C_szEmpty);
+            SND_M_DisplayError(E_uwSndInvalidTypeOfEvent, "");
             return 0;
     }
     return 1;

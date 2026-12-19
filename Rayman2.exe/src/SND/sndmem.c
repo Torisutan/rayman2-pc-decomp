@@ -4,7 +4,6 @@
 #include "SND/SND.h"
 #include "SND/SND_globals.h"
 
-#define SND_C_szEmpty                     ("")
 #include "SND/snderr.h"
 
 #include "SND/sndmem.h"
@@ -36,7 +35,7 @@ void SND_CALL SND_fn_vInitMallocSnd(void)
     if (Erm_fn_uwCheckError(g_ucSndModuleId,
                             (unsigned long)SND_pc_M_ulGetCurrentThreadId()) != 0) {
         Erm_fn_ClearLastError((unsigned long)SND_pc_M_ulGetCurrentThreadId());
-        Erm_M_UpdateLastError(Snd, (unsigned long)SND_pc_M_ulGetCurrentThreadId(), E_uwSndMemoryBlockError, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, SND_C_szEmpty);
+        Erm_M_UpdateLastError(Snd, (unsigned long)SND_pc_M_ulGetCurrentThreadId(), E_uwSndMemoryBlockError, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, "");
     }
     SND_fn_vQuitCriticalSectionForErrorDisplay();
 }

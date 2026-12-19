@@ -48,108 +48,6 @@ static __inline void POS_fn_vForcedRotation(POS_tdxHandleToPosition _hPosition, 
 
 }
 
-typedef ACP_tdxBool   (__cdecl *t_MEC_fn_bNoMove)(DNM_tdstDynamics *);
-typedef void          (__cdecl *t_MEC_fn_vSetInitialFrameTrans)(DNM_tdstDynamics *, MTH3D_tdstVector *);
-typedef void          (__cdecl *t_MEC_fn_vImposeRotation)(DNM_tdstDynamics *);
-typedef void          (__cdecl *t_MEC_fn_vBaseManagerExt)(DNM_tdstDynamics *, HIE_tdstSuperObject *, MTH_tdxReal);
-typedef void          (__cdecl *t_MEC_fn_vComputeSpeed)(DNM_tdstDynamics *, MTH_tdxReal);
-typedef void          (__cdecl *t_MEC_fn_vCorrectMatrix)(DNM_tdstDynamics *, POS_tdxHandleToPosition);
-typedef ACP_tdxBool   (__cdecl *t_MEC_fn_bIsEqualMatrix)(POS_tdxHandleToPosition, POS_tdxHandleToPosition);
-typedef void          (__cdecl *t_MEC_fn_vUpdatePlatform)(DNM_tdstDynamics *, HIE_tdstSuperObject *, POS_tdxHandleToPosition, POS_tdxHandleToPosition);
-typedef void          (__cdecl *t_MEC_fn_vInitMatrix)(DNM_tdstDynamics *);
-typedef void          (__cdecl *t_MEC_fn_vFillCollisionReport)(DNM_tdstDynamics *);
-typedef void          (__cdecl *t_MEC_fn_vAdjustScaleData)(DNM_tdstDynamics *, POS_tdxHandleToPosition, POS_tdxHandleToPosition);
-typedef void          (__cdecl *t_MEC_fn_vTranslateMatrixOn)(DNM_tdstDynamics *, MTH3D_tdstVector *);
-typedef void          (__cdecl *t_MEC_fn_vTranslateMatrixOff)(DNM_tdstDynamics *, MTH3D_tdstVector *);
-typedef void          (__cdecl *t_MEC_fn_vProposeSpeed)(DNM_tdstDynamics *, MTH_tdxReal, POS_tdxHandleToPosition, POS_tdxHandleToPosition);
-typedef void          (__cdecl *t_MEC_fn_vAddStream)(DNM_tdstDynamics *, MTH_tdxReal, ACP_tdxBool);
-typedef void          (__cdecl *t_MEC_fn_vInertia)(DNM_tdstDynamics *, MTH_tdxReal, POS_tdxHandleToPosition, POS_tdxHandleToPosition);
-typedef void          (__cdecl *t_MEC_fn_vGravitySpeed)(DNM_tdstDynamics *, MTH_tdxReal);
-typedef void          (__cdecl *t_MEC_fn_vAddSpeed)(DNM_tdstDynamics *, MTH_tdxReal, POS_tdxHandleToPosition, POS_tdxHandleToPosition);
-typedef void          (__cdecl *t_MEC_fn_vAdditionnalTranslation)(DNM_tdstDynamics *);
-typedef void          (__cdecl *t_MEC_fn_vSpeedLimit)(DNM_tdstDynamics *, MTH_tdxReal, POS_tdxHandleToPosition, POS_tdxHandleToPosition);
-typedef void          (__cdecl *t_MEC_fn_vComputeInertiaTrans)(DNM_tdstDynamics *, MTH_tdxReal);
-typedef void          (__cdecl *t_MEC_fn_vAdjustSpeed)(DNM_tdstDynamics *, MTH_tdxReal);
-typedef ACP_tdxBool   (__cdecl *t_MEC_fn_bDynamicsNeedCollide)(DNM_tdstDynamics *);
-typedef void          (__cdecl *t_MEC_fn_vObstacleMgmt)(DNM_tdstDynamics *, HIE_tdstSuperObject *, MTH_tdxReal);
-typedef void          (__cdecl *t_MEC_fn_vGroundGuess)(DNM_tdstDynamics *, MTH_tdxReal);
-typedef void          (__cdecl *t_MEC_fn_vPositionLimit)(DNM_tdstDynamics *, MTH3D_tdstVector *);
-typedef ACP_tdxBool   (__cdecl *t_MEC_fn_vBasePlatformMgmt)(DNM_tdstDynamics *, HIE_tdstSuperObject *);
-typedef MTH_tdxReal   (__cdecl *t_MEC_fn_xGetSlide)(DNM_tdstDynamics *, DNM_tdstMecObstacle *);
-typedef void          (__cdecl *t_MEC_fn_vAddTiltSpeed)(DNM_tdstDynamics *, MTH_tdxReal);
-
-typedef void          (__cdecl *t_MEC_fn_vSlowMode)(DNM_tdstDynamics *, long);
-typedef void          (__cdecl *t_MEC_fn_vRepeatMove)(DNM_tdstDynamics *);
-typedef void          (__cdecl *t_MEC_fn_vNormalMode)(DNM_tdstDynamics *, long);
-typedef void          (__cdecl *t_MEC_fn_vObstacleMgmtBase)(DNM_tdstDynamics *, HIE_tdstSuperObject *, MTH_tdxReal);
-typedef void          (__cdecl *t_MEC_fn_vObstacleMgmtGround)(DNM_tdstDynamics *, HIE_tdstSuperObject *, MTH_tdxReal);
-
-#define MEC_RT_fn_bNoMove                       ((t_MEC_fn_bNoMove)MEC_fn_bNoMove)
-
-#define MEC_RT_fn_vSetInitialFrameTranslation   ((t_MEC_fn_vSetInitialFrameTrans)MEC_fn_vSetInitialFrameTranslation)
-
-#define MEC_RT_fn_vImposeRotation               ((t_MEC_fn_vImposeRotation)MEC_fn_vImposeRotation)
-
-#define MEC_RT_fn_vComputeSpeed                 ((t_MEC_fn_vComputeSpeed)MEC_fn_vComputeSpeed)
-
-#define MEC_RT_fn_vCorrectMatrix                ((t_MEC_fn_vCorrectMatrix)MEC_fn_vCorrectMatrix)
-
-#define MEC_RT_fn_bIsEqualMatrix                ((t_MEC_fn_bIsEqualMatrix)MEC_fn_bIsEqualMatrix)
-
-#define MEC_RT_fn_vUpdatePlatform               ((t_MEC_fn_vUpdatePlatform)MEC_fn_vUpdatePlatform)
-
-#define MEC_RT_fn_vInitMatrix                   ((t_MEC_fn_vInitMatrix)MEC_fn_vInitMatrix)
-
-#define MEC_RT_fn_vFillCollisionReport          ((t_MEC_fn_vFillCollisionReport)MEC_fn_vFillCollisionReport)
-
-#define MEC_RT_fn_vAdjustScaleData              ((t_MEC_fn_vAdjustScaleData)MEC_fn_vAdjustScaleData)
-
-#define MEC_RT_fn_vTranslateMatrixOn            ((t_MEC_fn_vTranslateMatrixOn)MEC_fn_vTranslateMatrixOn)
-
-#define MEC_RT_fn_vProposeSpeed                 ((t_MEC_fn_vProposeSpeed)MEC_fn_vProposeSpeed)
-
-#define MEC_RT_fn_vAddStream                    ((t_MEC_fn_vAddStream)MEC_fn_vAddStream)
-
-#define MEC_RT_fn_vInertia                      ((t_MEC_fn_vInertia)MEC_fn_vInertia)
-
-#define MEC_RT_fn_vGravitySpeed                 ((t_MEC_fn_vGravitySpeed)MEC_fn_vGravitySpeed)
-
-#define MEC_RT_fn_vAddSpeed                     ((t_MEC_fn_vAddSpeed)MEC_fn_vAddSpeed)
-
-#define MEC_RT_fn_vAdditionnalTranslation       ((t_MEC_fn_vAdditionnalTranslation)MEC_fn_vAdditionnalTranslation)
-
-#define MEC_RT_fn_vSpeedLimit                   ((t_MEC_fn_vSpeedLimit)MEC_fn_vSpeedLimit)
-
-#define MEC_RT_fn_vComputeInertiaTranslation    ((t_MEC_fn_vComputeInertiaTrans)MEC_fn_vComputeInertiaTranslation)
-
-#define MEC_RT_fn_vAddTiltSpeed                 ((t_MEC_fn_vAddTiltSpeed)MEC_fn_vAddTiltSpeed)
-
-#define MEC_RT_fn_bDynamicsNeedCollide          ((t_MEC_fn_bDynamicsNeedCollide)MEC_fn_bDynamicsNeedCollide)
-
-#define MEC_RT_fn_vGiObstacleManagement         ((t_MEC_fn_vObstacleMgmt)MEC_fn_vGiObstacleManagement)
-
-#define MEC_RT_fn_vClimbObstacleManagement      ((t_MEC_fn_vObstacleMgmt)MEC_fn_vClimbObstacleManagement)
-
-#define MEC_RT_fn_vSpiderObstacleManagement     ((t_MEC_fn_vObstacleMgmt)MEC_fn_vSpiderObstacleManagement)
-
-#define MEC_RT_fn_vGroundGuess                  ((t_MEC_fn_vGroundGuess)MEC_fn_vGroundGuess)
-
-#define MEC_RT_fn_vPositionLimit                ((t_MEC_fn_vPositionLimit)MEC_fn_vPositionLimit)
-
-#define MEC_RT_fn_vBasePlatformManagement       ((t_MEC_fn_vBasePlatformMgmt)MEC_fn_vBasePlatformManagement)
-
-#define MEC_RT_fn_xGetSlide                     ((t_MEC_fn_xGetSlide)MEC_fn_xGetSlide)
-
-#define MEC_RT_fn_vSlowMode                     ((t_MEC_fn_vSlowMode)MEC_fn_vSlowMode)
-
-#define MEC_RT_fn_vRepeatMove                   ((t_MEC_fn_vRepeatMove)MEC_fn_vRepeatMove)
-
-#define MEC_RT_fn_vNormalMode                   ((t_MEC_fn_vNormalMode)MEC_fn_vNormalMode)
-
-#define MEC_RT_fn_vBaseObstacleManagement       ((t_MEC_fn_vObstacleMgmtBase)MEC_fn_vBaseObstacleManagement)
-
-#define MEC_RT_fn_vGroundObstacleManagement     ((t_MEC_fn_vObstacleMgmtGround)MEC_fn_vGroundObstacleManagement)
-
 static __inline void MEC_fn_vRegisterCollisionTranslation(DNM_tdstDynamics *_p_stDynamic,
                                                           POS_tdxHandleToPosition _hMatrix)
 {
@@ -206,19 +104,19 @@ void MEC_fn_vBaseManager(DNM_tdstDynamics *p_stDynamic,
     if (DNM_M_bDynamicsIsDontUseNewMechanic(p_stDynamic) ||
         MTH_M_bEqualZero(MEC_g_xBaseCoeff))
     {
-        MEC_RT_fn_vBaseObstacleManagement(p_stDynamic, hSupObj, xDT);
+        MEC_fn_vBaseObstacleManagement(p_stDynamic, hSupObj, xDT);
     }
     else
     {
         lCall = MEC_fn_lComputeCall(p_stDynamic, hSupObj, xDT, MEC_g_xBaseCoeff);
-        MEC_RT_fn_vSlowMode(p_stDynamic, lCall);
-        MEC_RT_fn_vBaseObstacleManagement(p_stDynamic, hSupObj, xDT);
+        MEC_fn_vSlowMode(p_stDynamic, lCall);
+        MEC_fn_vBaseObstacleManagement(p_stDynamic, hSupObj, xDT);
         for (lCounter = 1; lCounter < lCall; lCounter++)
         {
-            MEC_RT_fn_vRepeatMove(p_stDynamic);
-            MEC_RT_fn_vBaseObstacleManagement(p_stDynamic, hSupObj, xDT);
+            MEC_fn_vRepeatMove(p_stDynamic);
+            MEC_fn_vBaseObstacleManagement(p_stDynamic, hSupObj, xDT);
         }
-        MEC_RT_fn_vNormalMode(p_stDynamic, lCall);
+        MEC_fn_vNormalMode(p_stDynamic, lCall);
     }
 }
 
@@ -231,20 +129,20 @@ void MEC_fn_vWalkManager(DNM_tdstDynamics *p_stDynamic,
     if (DNM_M_bDynamicsIsDontUseNewMechanic(p_stDynamic) ||
         MTH_M_bEqualZero(MEC_g_xWalkCoeff))
     {
-        MEC_RT_fn_vGroundObstacleManagement(p_stDynamic, hSupObj, xDT);
+        MEC_fn_vGroundObstacleManagement(p_stDynamic, hSupObj, xDT);
     }
     else
     {
         lCall = MEC_fn_lComputeCall(p_stDynamic, hSupObj, xDT, MEC_g_xWalkCoeff);
-        MEC_RT_fn_vSlowMode(p_stDynamic, lCall);
-        MEC_RT_fn_vGroundObstacleManagement(p_stDynamic, hSupObj, xDT);
+        MEC_fn_vSlowMode(p_stDynamic, lCall);
+        MEC_fn_vGroundObstacleManagement(p_stDynamic, hSupObj, xDT);
         for (lCounter = 1; lCounter < lCall; lCounter++)
         {
             g_lCallCounter = 0;
-            MEC_RT_fn_vRepeatMove(p_stDynamic);
-            MEC_RT_fn_vGroundObstacleManagement(p_stDynamic, hSupObj, xDT);
+            MEC_fn_vRepeatMove(p_stDynamic);
+            MEC_fn_vGroundObstacleManagement(p_stDynamic, hSupObj, xDT);
         }
-        MEC_RT_fn_vNormalMode(p_stDynamic, lCall);
+        MEC_fn_vNormalMode(p_stDynamic, lCall);
     }
 }
 

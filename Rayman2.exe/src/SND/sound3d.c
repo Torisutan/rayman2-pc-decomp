@@ -6,7 +6,6 @@
 
 static char SND_C_szSound3DSrcFile[] = "..\\..\\..\\src\\sound3d.c";   /* 0x004A24E0 */
 
-#define SND_C_szEmpty                     ("")
 #include "SND/snderr.h"
 #include "SND/sndres.h"
 
@@ -215,8 +214,6 @@ SndBool SND_fn_bInitDataLoadSnd(const char *_szFileTitle)
 {
     return 1;
 }
-#define SND_RT_fn_pvMallocSndEx(id, sz) \
-    SND_fn_pvMallocSndEx((id), (unsigned int)(sz))
 
 /* 0x00403290 */
 void __cdecl SND_PrintUsedStaticMemory(void)
@@ -362,7 +359,7 @@ void fn_vChangeVolumeForObject(long indice,long type,long lNewVolume)
 
                 if (!bFound)
                 {
-                        pVol=SND_RT_fn_pvMallocSndEx(E_ucSndBlockMain,sizeof(tdstVolumeChanged));
+                        pVol=SND_fn_pvMallocSndEx(E_ucSndBlockMain,sizeof(tdstVolumeChanged));
                         SNDLST2_M_DynamicInitElement(pVol);
                         SNDLST2_M_DynamicAddTail(&g_d_pstTypeObjectSoundInfos[type].pListVolumeChanged,pVol);
                         pVol->lIndice=indice;
@@ -432,11 +429,11 @@ ASSOCIATION_DESCRIPTION* __cdecl pre_associe_sound(void)
         i=SNDLST2_M_DynamicGetNumberOfElements(&association.pList);
         if (i>=NB_ASSOCIATION_MAX)
         {
-                SND_fn_vDisplayErrorEx(E_uwSndTooManyEvents,(char *)SND_C_szEmpty,SNDERR_DISPLAY_IF_WANTED);
+                SND_M_DisplayErrorEx(E_uwSndTooManyEvents,"",SNDERR_DISPLAY_IF_WANTED);
                 return NULL;
         }
 
-        pAsso=(pASSOCIATION_DESCRIPTION)SND_RT_fn_pvMallocSndEx(E_ucSndBlockMain,sizeof(ASSOCIATION_DESCRIPTION));
+        pAsso=(pASSOCIATION_DESCRIPTION)SND_fn_pvMallocSndEx(E_ucSndBlockMain,sizeof(ASSOCIATION_DESCRIPTION));
         SNDLST2_M_DynamicInitElement(pAsso);
         return pAsso;
 }
@@ -1285,7 +1282,7 @@ long __cdecl SND_fn_lSendRequestChannelSound(
 		}
 		break;
 	default:
-		SND_fn_vDisplayError(E_uwSndInvalidTypeOfEvent,SND_C_szEmpty);
+		SND_M_DisplayError(E_uwSndInvalidTypeOfEvent,"");
 		evt_ok=FALSE;
 		break;
 	}
@@ -1433,7 +1430,7 @@ long SND_fn_lAddVolumeLineSound(void)
         if (!nb_volume_lines)
                 SNDLST2_M_DynamicInitAnchor(&(g_VolumeLines.pList));
 
-        pLine=SND_RT_fn_pvMallocSndEx(E_ucSndBlockMain,sizeof(tdstVolumeLine));
+        pLine=SND_fn_pvMallocSndEx(E_ucSndBlockMain,sizeof(tdstVolumeLine));
         memset(pLine,0,sizeof(tdstVolumeLine));
         SNDLST2_M_DynamicInitElement(pLine);
         SNDLST2_M_DynamicAddTail(&(g_VolumeLines.pList),pLine);
@@ -1485,7 +1482,7 @@ long SND_fn_lAddObjectTypeSound2(tdstAllRetObjectSound *ptrfct,long lLine)
         if (nb_object_type==0)
         {
                 id_type=0;
-                g_d_pstTypeObjectSoundInfos=SND_RT_fn_pvMallocSndEx(E_ucSndBlockMain,sizeof(tdstTypeObjectInfos));
+                g_d_pstTypeObjectSoundInfos=SND_fn_pvMallocSndEx(E_ucSndBlockMain,sizeof(tdstTypeObjectInfos));
 				nb_object_type=0;
 		}
         else
