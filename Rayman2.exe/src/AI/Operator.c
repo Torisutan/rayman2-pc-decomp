@@ -173,14 +173,14 @@ tdstNodeInterpret *__cdecl fn_p_stVectorOperator(
     MTH_tdxReal           xFactor = MTH_C_ONE;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam1);
-    p_stVector1 = (MTH3D_tdstVector *)stParam1.uParam.a_xVectorValue;
+    p_stVector1 = &M_GetSetParam_stVectorValue(&stParam1);
 
     if (eOperatorId != eOperator_VectorUnaryMinus)
     {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
         if ((eOperatorId == eOperator_VectorPlusVector) || (eOperatorId == eOperator_VectorMinusVector))
         {
-            p_stVector2 = (MTH3D_tdstVector *)stParam2.uParam.a_xVectorValue;
+            p_stVector2 = &M_GetSetParam_stVectorValue(&stParam2);
         }
         else
         {
@@ -188,8 +188,8 @@ tdstNodeInterpret *__cdecl fn_p_stVectorOperator(
         }
     }
 
-    p_stVector = (MTH3D_tdstVector *)p_stValue->uParam.a_xVectorValue;
-    p_stValue->eType = E_vt_Vector;
+    p_stVector = &M_GetSetParam_stVectorValue(p_stValue);
+    M_GetSetParam_Type(p_stValue) = E_vt_Vector;
 
     switch (eOperatorId)
     {

@@ -73,8 +73,6 @@
 #include "AI/AITools.h"
 #include "PRT/PRT_types.h"
 
-#define AI_PROC_xReadReal(v)  ((v)->eType == 8 ? (v)->uParam.xValue : (float)(v)->uParam.lValue)
-
 #include "AI/CFast.h"
 #define AI_M_ucGetProcedureUltra(eProcedureId)   (a_stProcedureTable[eProcedureId].bUltraProcedureFlag)
 
@@ -218,7 +216,7 @@ tdstNodeInterpret *__cdecl fn_p_stStopMorph(
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    MOR_fn_xStopMorph(p_SuperObjPerso, stParam.uParam.uwValue);
+    MOR_fn_xStopMorph(p_SuperObjPerso, (ACP_tdxIndex)M_GetSetParam_lModuleValue(&stParam));
     return p_stTree;
 }
 
@@ -256,10 +254,10 @@ tdstNodeInterpret *__cdecl fn_p_stMorphing(
     p_stNode = fn_p_stEvalTree(p_SuperObjPerso, p_stNode, &stValue[1]);
     p_stNode = fn_p_stEvalTree(p_SuperObjPerso, p_stNode, &stValue[2]);
     p_stNode = fn_p_stEvalTree(p_SuperObjPerso, p_stNode, &stValue[3]);
-    xStartIndexInObjectTable = stValue[0].uParam.lValue;
-    xEndIndexInObjectTable   = stValue[1].uParam.lValue;
-    xRatio                   = stValue[2].uParam.lValue;
-    xChannelIndex            = stValue[3].uParam.lValue;
+    xStartIndexInObjectTable = M_GetSetParam_lValue(&stValue[0]);
+    xEndIndexInObjectTable   = M_GetSetParam_lValue(&stValue[1]);
+    xRatio                   = M_GetSetParam_lValue(&stValue[2]);
+	xChannelIndex            = M_GetSetParam_lModuleValue(&stValue[3]);
 
     if (MOR_fn_xMorphing(p_SuperObjPerso, (ACP_tdxIndex)(xStartIndexInObjectTable - 1),
                          (ACP_tdxIndex)(xEndIndexInObjectTable - 1), xRatio, xChannelIndex) == -1) {

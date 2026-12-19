@@ -20,10 +20,7 @@
 
 #include "AI/EnumCond.h"
 
-#define AI_M_GetEngineObject(p_stSO) \
-    (((p_stSO)->ulTypeOfLinkedObject != HIE_C_ulActor) \
-        ? (struct tdstEngineObject_ *)0 \
-        : (struct tdstEngineObject_ *)(p_stSO)->hLinkedObject.p_Void)
+#include "GAM/Macros.h"
 
 #include "AI/AITools.h"
 
@@ -38,8 +35,6 @@ typedef unsigned short AI_GMT_tdxMask;
 
 #include "GAM/ZdxStuff.h"
 
-#define AI_M_GetSetParam_xMaskValue(p) ((AI_GMT_tdxMask)(p)->uParam.ulValue)
-
 #include "GAM/PlayAnim/PlayAnim.h"
 #include "GAM/PlayAnim/PlayEvts.h"
 
@@ -47,10 +42,6 @@ typedef unsigned short AI_GMT_tdxMask;
 
 #include "GAM/PlayAnim/PlayAnim.h"
 #include "AI/AI_Erm.h"
-
-#define AI_M_GetSetParam_Dsg_List(p)  ((void *)(p)->uParam.lValue)
-
-#define AI_M_bListEmptyTest(p_vList)  (*(unsigned char *)(p_vList) == 0)
 
 #include "GAM/Actions/MSlight.h"
 
@@ -90,7 +81,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stIs(
     hCineInfo = ((struct tdstEngineObject_ *)(HIE_fn_hGetSuperObjectObject(hCamera)))->h_Cineinfo;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-    lCurrentValue = stValue.uParam.lValue;
+    lCurrentValue = M_GetSetParam_lValue(&stValue);
 
     if (lCurrentValue == 1)
     {
@@ -126,7 +117,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stIs(
         return p_stTree;
     case eCond_Cam_IsViewportOwner:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-        lViewport = stValue.uParam.lValue;
+        lViewport = M_GetSetParam_lValue(&stValue);
         *p_lValue = (long)(lViewport == (long)hIntCineInfo->eTypeOfViewport);
         return p_stTree;
 

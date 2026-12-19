@@ -21,19 +21,19 @@
 
 char *__cdecl fn_szGetStringFromTextOrStringParam(AI_tdstGetSetParam *p_stValue)
 {
-    char *pszString = NULL;
+  char *pszString = NULL;
 
-    if (p_stValue->eType == E_vt_String)
-    {
-        pszString = p_stValue->uParam.szString;
-    }
-    else if (p_stValue->eType == E_vt_Text)
-    {
-        pszString = FON_fn_szGetTextPointerForHandle(
-            (FON_tdxHandleOfText)p_stValue->uParam.lValue);
-    }
+  if ( M_GetSetParam_Type(p_stValue) == E_vt_String )
+  {
+  	pszString = M_GetSetParam_szString(p_stValue);
+  }
+  else if ( M_GetSetParam_Type(p_stValue) == E_vt_Text )
+  {
 
-    return pszString;
+  	pszString = FON_fn_szGetTextPointerForHandle(M_GetSetParam_hText(p_stValue));
+
+  }
+  return pszString;
 }
 
 /* 0x00482A00 */
@@ -229,19 +229,23 @@ unsigned char fn_ucIsThereFloatIfYesConvertItToInteger(AI_tdstGetSetParam *p_stP
 unsigned char __cdecl fn_ucAreThereFloatIfYesConvertThem(AI_tdstGetSetParam *p_stParam1,
                                                          AI_tdstGetSetParam *p_stParam2)
 {
-    unsigned char ucIsThereFloat = (unsigned char)(p_stParam1->eType == E_vt_Float);
-    if (ucIsThereFloat)
-    {
-        if (p_stParam2->eType != E_vt_Float)
-            p_stParam2->uParam.xValue = (float)(long)p_stParam2->uParam.lValue;
-    }
-    else
-    {
-        ucIsThereFloat = (unsigned char)(p_stParam2->eType == E_vt_Float);
-        if (ucIsThereFloat)
-            p_stParam1->uParam.xValue = (float)(long)p_stParam1->uParam.lValue;
-    }
-    return ucIsThereFloat;
+	unsigned char ucIsThereFloat = (unsigned char) M_IsFloatType(p_stParam1);
+	if (ucIsThereFloat)
+	{
+		if (!M_IsFloatType(p_stParam2))
+		{
+			M_GetSetParam_xValue(p_stParam2) = MTH_M_xLongToReal(M_GetSetParam_lValue(p_stParam2)) ;
+		}
+	}
+	else
+	{
+		ucIsThereFloat = (unsigned char) M_IsFloatType(p_stParam2);
+		if (ucIsThereFloat)
+		{
+			M_GetSetParam_xValue(p_stParam1) = MTH_M_xLongToReal(M_GetSetParam_lValue(p_stParam1));
+		}
+	}
+	return(ucIsThereFloat);
 }
 
 /* 0x00482F50 */

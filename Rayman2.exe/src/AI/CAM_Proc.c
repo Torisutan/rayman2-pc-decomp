@@ -13,6 +13,7 @@
 #include "GAM/Actions/MSWay.h"
 #include "MEC/MecBase.h"
 #include "GAM/STRUCTUR/Engmode.h"
+#include "GAM/Macros.h"
 
 /* 0x4B9C14 */
 HIE_tdstSuperObject *g_hOldTargetedPerso = NULL;
@@ -489,7 +490,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stChangeTgtPerso(
     lChangingMode = M_GetSetParam_lValue(&stValue);
 
     M_EvalNextParameter(&stValue);
-    hNewSuperObjectTargeted = fn_h_StandardGameGetSuperObject(stValue.uParam.p_stEngObjValue->h_StandardGame);
+    hNewSuperObjectTargeted = (HIE_tdstSuperObject *) M_GetSetParam_p_stSupObjValue(&stValue);
 
     if (lTypeOfChange == 1)
     {
@@ -554,7 +555,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stChangeSecondTgtPerso(
     lChangingMode = M_GetSetParam_lValue(&stValue);
 
     M_EvalNextParameter(&stValue);
-    hNewSuperObjectTargeted = fn_h_StandardGameGetSuperObject(stValue.uParam.p_stEngObjValue->h_StandardGame);
+    hNewSuperObjectTargeted = (HIE_tdstSuperObject *) M_GetSetParam_p_stSupObjValue(&stValue);
 
     M_EvalNextParameter(&stValue);
     xRatio = M_GetSetParam_xValue(&stValue);
@@ -715,7 +716,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stAssociateViewport(
     lDeactived = M_GetSetParam_lValue(&stValue);
 
     M_EvalNextParameter(&stValue);
-    hNewCamera = fn_h_StandardGameGetSuperObject(stValue.uParam.p_stEngObjValue->h_StandardGame);
+    hNewCamera = (HIE_tdstSuperObject *)M_GetSetParam_p_stSupObjValue(&stValue);
 
     hOldCamera = CAM_fn_hGetActiveCamera(lViewport);
 

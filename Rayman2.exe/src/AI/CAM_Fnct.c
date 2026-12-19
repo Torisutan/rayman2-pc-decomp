@@ -21,6 +21,7 @@ struct tdstCineinfo_;
 
 #include "AI/CAM_Tool.h"
 #include "AI/CAM_Vis.h"
+#include "GAM/Macros.h"
 
 #define cCanTestStatic                    AI_CAM_gs_cCanTestStatic
 
@@ -351,10 +352,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stGetTargetedSuperObject(
             hSuperObjectTargeted = hCineInfo->hCurrent->hSuperObjectTargeted;
     }
 
-    p_stValue->uParam.p_stEngObjValue = (hSuperObjectTargeted == NULL) ? NULL :
-        ((hSuperObjectTargeted->ulTypeOfLinkedObject != AI_C_HIE_C_ulActor) ? NULL :
-         hSuperObjectTargeted->hLinkedObject.p_Void);
-    p_stValue->eType = E_vt_Perso;
+    M_Full_GetSetParam_Perso(p_stValue,hSuperObjectTargeted);
     return p_stNext;
 }
 
@@ -484,8 +482,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stComputeTargetWithTgtPerso(
 
     stStruct.hCineinfoWork->uwIAFlags = uwMemoFlags;
 
-    MTH3D_M_vCopyVector((MTH3D_tdstVector *)p_stValue->uParam.a_xVectorValue, &stStruct.stCptPos.stTarget);
-    p_stValue->eType = E_vt_Vector;
+    M_Full_GetSetParam_p_stVertex(p_stValue,&stStruct.stCptPos.stTarget);
     return p_stTree;
 }
 
