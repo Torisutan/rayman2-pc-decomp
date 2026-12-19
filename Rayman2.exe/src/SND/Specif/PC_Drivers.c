@@ -4,147 +4,7 @@
 #include "SND/SND.h"
 #include "SND/SND_globals.h"
 
-typedef void (__stdcall *t_SND_fn_vEnterCriticalSectionThreadSnd)(void);
-typedef void (__stdcall *t_SND_fn_vQuitCriticalSectionThreadSnd)(void);
-typedef int  (__stdcall *t_SND_fn_bEnterCriticalSectionForDriverThreadSnd)(void);
-typedef void (__stdcall *t_SND_fn_vMouchardThreadsnd)(const char *szFile, int iLine);
-
-#define SND_RT_fn_vEnterCriticalSectionThreadSnd \
-    SND_fn_vEnterCriticalSectionThreadSnd_
-#define SND_RT_fn_vQuitCriticalSectionThreadSnd \
-    SND_fn_vQuitCriticalSectionThreadSnd
-#define SND_RT_fn_vMouchardThreadsnd(szFile, iLine) \
-    SND_fn_vMouchardThreadsnd((char *)(szFile), (long)(iLine))
-#define SND_RT_fn_bEnterCriticalSectionForDriverThreadSnd \
-    SND_fn_bEnterCriticalSectionForDriverThreadSnd
-
-typedef void (__stdcall *t_SND_fn_vDisplayError)(unsigned short, const char *);
-
-#define SND_RT_fn_vDisplayError(uwErr, szMsg) \
-    SND_fn_vDisplayError((uwErr), (char *)(szMsg))
-
-#define SND_C_szEmpty                     ("")
 #include "SND/snderr.h"
-
-#include "SND/sndres.h"
-
-#include "SND/sndevent.h"
-#include "SND/sndhard.h"
-
-#include "SND/sndreal.h"
-
-typedef void    (__cdecl   *t_SND_DriverFn)(void);
-typedef void    (__stdcall *t_SND_TransitionFn)(long);
-typedef void    (__stdcall *t_SND_PerTypeFn)(long);
-typedef SndBool (__stdcall *t_SND_PerTypeBoolFn)(long);
-typedef SndBool (__stdcall *t_SND_PerTypeSetParamFn)(long, struct _SoundParam *);
-typedef SndReal (__stdcall *t_SND_PerTypeRealFn)(long);
-
-#include "SND/sndplay.h"
-#include "SND/sndspace.h"
-#include "SND/sndldbin.h"
-
-#include "SND/sndxd.h"
-
-#if defined(_DLL_COMPILATION_MODE)
-
-/* 0x00455090 */
-typedef SndBool (__stdcall *t_SND_GetBoolFn)(void);
-
-typedef int       (__stdcall *t_SND_IntPtrFn)(void *);
-typedef long      (__stdcall *t_SND_LongPtrFn)(MicroParam *);
-typedef void      (__stdcall *t_SND_VoidFn)(void);
-typedef void      (__stdcall *t_SND_VoidPtrFn)(void *);
-typedef void      (__stdcall *t_SND_UnLoadResFn)(tdstBlockResourceMem *);
-typedef SndBool   (__stdcall *t_SND_LoadResFn)(tdstBlockResourceDisk *, tdstBlockResourceMem *, char *);
-typedef SndBool   (__stdcall *t_SND_LongLongBoolFn)(long, long);
-typedef SndBool   (__stdcall *t_SND_LongLongRealBoolFn)(long, long, SndReal);
-typedef long      (__stdcall *t_SND_PlayTransitionFn)(tduRefRes, tduRefRes, SND_td_pfn_vSoundCallback, long, struct _SoundParam *);
-typedef void      (__stdcall *t_SND_RollOffFn)(RollOffParam *);
-
-#include "SND/snddbg.h"
-#endif
-
-/* 0x004584F0 */
-typedef void (__stdcall *t_SND_fn_vFreeSndEx)(unsigned char, void *);
-#include "SND/sndmem.h"
-
-typedef void (__stdcall *t_SND_fn_vSetDopplerFactorSxd)(long);
-
-#include "SND/sound3D.h"
-typedef void (__cdecl *t_SND_fn_vSetDopplerFactorSnd)(long);
-
-/* 0x00455B50 */
-typedef void (__stdcall *t_SND_fn_vKillEventToObject)(long indice, void *asso);
-
-#if defined(_DLL_COMPILATION_MODE)
-#define SND_M_g_pfnKillEventToObject  (g_pfn_SND_KillEventToObject)
-#endif
-
-/* 0x00452780 */
-typedef void (__cdecl *t_SND_fn_get_param_objet)(
-    long lPcExtra, long indice, long type, void *evt,
-    void *pstSoundParam, long rDeTune);
-
-/* 0x00455C20 */
-typedef void (__stdcall *t_SND_fn_vAddHistoric)(
-    SND_tduRefEvt evt, long indice, long type, void *asso, tdstBlockResourceMem *res);
-
-#if defined(_DLL_COMPILATION_MODE)
-#define SND_M_g_pfnAddHistoric   (g_pfn_SND_AddHistoric)
-#endif
-
-#define EVT_FANTOME_PTR NULL
-
-#include "SND/sndrnd.h"
-
-#define SND_C_NO_DETUNING  0
-
-/* 0x00455B10 */
-typedef void (__stdcall *t_SND_fn_vAddEventToObject)(long, long, void *, SND_tduRefEvt);
-
-#if defined(_DLL_COMPILATION_MODE)
-#define SND_M_g_pfnAddEventToObject  (g_pfn_SND_AddEventToObject)
-#endif
-
-/* 0x00455150 */
-typedef void (__stdcall *t_SND_fn_vSetMicroParamSxd)(long sndId, MicroParam *par);
-#if defined(_DLL_COMPILATION_MODE)
-#define SND_M_g_pfnSetMicroParamSxd  (g_pfn_SND_SetMicroParamSxd)
-#endif
-
-/* 0x00455BF0 */
-typedef void (__stdcall *t_SND_fn_vSetPosMicro)(void *pMicro, MicroParam *par);
-#if defined(_DLL_COMPILATION_MODE)
-#define SND_M_g_pfnSetPosMicro  (g_pfn_SND_SetPosMicro)
-#endif
-/* 0x00452510 */
-typedef void (__cdecl   *t_SND_fn_get_param_objet2)(long indice, long type,
-                                                    void *evt, void *par,
-                                                    long rDeTune, void *prefill);
-
-typedef void (__stdcall *t_SND_SynchroFn)(void);
-
-typedef void (__stdcall *t_SND_cbMicroPost)(long indice, void *param);  /* 0x455B80 */
-
-#if defined(_DLL_COMPILATION_MODE)
-#define SND_M_g_pfnSetPosObject  (g_pfn_SND_SetPosObject)
-#endif
-
-/* 0x00455CB0 */
-typedef void (__stdcall *t_SND_fn_vSetVolumeLine)(void *pLine, long lNewVolume);
-
-#if defined(_DLL_COMPILATION_MODE)
-#define SND_M_g_pfnSetVolumeLine  (g_pfn_SND_SetVolumeLine)
-#endif
-
-/* 0x00455C90 */
-typedef void (__stdcall *t_SND_fn_vAddVolumeLine)(void *pLine);
-
-#if defined(_DLL_COMPILATION_MODE)
-#define SND_M_g_pfnAddVolumeLine  (g_pfn_SND_AddVolumeLine)
-#endif
-
 #include "FIL/Specif/PC_Ini.h"
 #include "SND/sndfile.h"
 #include "ERM/CpaError.h"
@@ -152,58 +12,16 @@ typedef void (__stdcall *t_SND_fn_vAddVolumeLine)(void *pLine);
 #include "MMG/MMG_pubaccess.h"
 #include "MMG/CpaMmg.h"
 #include "MMG/MMG_globals.h"
-
-#define SNDERR_MAX_DISPLAYED_ERROR  E_uwSndEndOfWarningLevel2
-
+#include "SND/sndspace.h"
 #if defined(_DLL_COMPILATION_MODE)
-typedef long (__stdcall *t_SND_PlayDriverFn)(tduRefRes, struct _SoundParam *, long, SND_td_pfn_vSoundCallback, long);
-#define SND_M_g_pfnPlaySxd   (SND_g_pfnPlaySxdDriver)
-#define SND_M_g_pfnPlayMidi  (SND_g_pfnPlayMidiDriver)
-#define SND_M_g_pfnPlayCD    (SND_g_pfnPlayCDDriver)
-
+#include "SND/snddbg.h"
 #endif
+
 #include <stdio.h>
-
-#include "SND/sndseq.h"
-#include "SND/sndswtch.h"
-#include "SND/sndrndom.h"
-#include "SND/sndtheme.h"
-#if defined(_DLL_COMPILATION_MODE)
-
-typedef void (__stdcall *t_SND_Void2Fn)(long, void *);
-typedef void (__stdcall *t_SND_Void3Fn)(long, long, void *);
-typedef void *(__stdcall *t_SND_PtrVoidFn)(void);
-#endif
 
 static char SND_pc_szDllDir[0x100] = ".";   /* 0x004A3E18 */
 
-#if defined(_DLL_COMPILATION_MODE)
-
-#define SND_M_DbgSlotLoad(slot, type, name, fallback)                              \
-    if (hModule != NULL)                                                           \
-    {                                                                              \
-        (slot) = (type)SND_pc_fn_pfnGetDriverProc(hModule, (name));                \
-        if ((slot) == NULL) (slot) = (type)(fallback);                             \
-    }                                                                              \
-    else (slot) = (type)(fallback)
-
-#endif
-
 #pragma intrinsic(strcmp)
-
-#if defined(_DLL_COMPILATION_MODE)
-
-typedef SndBool (__stdcall *t_SND_RecTestFormatFn)(void *, int);
-typedef long    (__stdcall *t_SND_RecCreateBufferFn)(void *, void *);
-typedef long    (__stdcall *t_SND_RecPushBufferFn)(long, void *, int);
-typedef unsigned char (__stdcall *t_SND_UcharVoidFn)(void);
-
-typedef long (__stdcall *t_SND_Play7Fn)(long, long, long, long, long, long, long);
-
-typedef long (__stdcall *t_SND_Play4Fn)(long, long, long, long);
-typedef void *(__stdcall *t_SND_PtrPerTypeFn)(long);
-
-#endif
 
 static long SND_pc_lMpegOn = 0;                 /* 0x004B94A0 */
 static long SND_pc_lCdOn = 0;                   /* 0x004B94A4 */

@@ -15362,7 +15362,7 @@
 "name": "SND_fn_bTestSnd_WinMM",
 "src": "src/SND/Specif/PC_CpuTest.c",
 "len": 203,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0045B5C0",
