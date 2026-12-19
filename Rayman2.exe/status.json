@@ -1296,7 +1296,7 @@
 },
 {
 "addr": "0x004083B0",
-"name": "GAM_PC_fn_p_szGetSaveSlotNameScore",
+"name": "fn_szRecupSlotName",
 "src": "src/GAM/GamOpt.c",
 "len": 25,
 "verdict": "EXACT"
@@ -18264,7 +18264,7 @@
 },
 {
 "addr": "0x0047AC90",
-"name": "AI_PC_fn_p_stIsResolutionAvailable",
+"name": "fn_p_stIsDisplayModeAvailable",
 "src": "src/AI/Function.c",
 "len": 52,
 "verdict": "EXACT"

@@ -102,7 +102,7 @@ tdstFunctionEntry a_stFunctionTable[eNbFunc] =   /* 0x004A5460 */
       AI_M_FN(fn_p_stGetCurrentLanguageId, 0), AI_M_FN(fn_p_stGetNbLanguages, 0), AI_M_FN(fn_p_stGetLanguageText, 0),
       AI_M_FN(fn_p_stTextToInt, 0), AI_M_FN(fn_p_stOptionRecupererFunc, 0), AI_M_FN(fn_p_stOptionRecupererFunc, 0),
       AI_M_FN(fn_p_stOptionSlotIsValid, 0), AI_M_FN(fn_p_stGetNbAvailableResolution, 0), AI_M_FN(fn_p_stGetCurrentResolution, 0),
-      AI_M_FN(fn_p_stSaveCurrentResolution, 0), AI_M_FN(AI_PC_fn_p_stIsResolutionAvailable, 0), AI_M_FN(fn_p_stGetBrightness, 0),
+      AI_M_FN(fn_p_stSaveCurrentResolution, 0), AI_M_FN(fn_p_stIsDisplayModeAvailable, 0), AI_M_FN(fn_p_stGetBrightness, 0),
       AI_M_FN(fn_p_stGetNameResolution, 0), AI_M_FN(fn_p_stGetNbSlotsAvailable, 0), AI_M_FN(fn_p_stGetVideoOptions, 0),
       AI_M_FN(fn_p_stGetVideoOptions, 0), AI_M_FN(fn_p_stGetMSSoundValues, 1), AI_M_FN(fn_p_stGetMSSoundValues, 1),
       AI_M_FN(fn_p_stGetStdGameLimit, 1), AI_M_FN(fn_p_stGetStdGameLimit, 1), AI_M_FN(fn_p_stGetStdGameLimit, 1),

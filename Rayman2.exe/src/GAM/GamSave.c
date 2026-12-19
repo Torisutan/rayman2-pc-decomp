@@ -405,7 +405,7 @@ unsigned char __cdecl fn_bLoadGameFromSlot(unsigned long ulSlotId)
     if (GAM_PC_fn_ucIsSaveSlotPathValid(ulSlotId)) {
         lSlotNum = GAM_PC_fn_lGetSaveSlotId((long)ulSlotId);
         sprintf(szSlotPath, "%s\\Slot%i", FIL_PC_fn_szGetDirectoryOfSaveGame(), (int)lSlotNum);
-        strncpy(GAM_g_szSlotNameWork, GAM_PC_fn_p_szGetSaveSlotNameScore((long)ulSlotId), 3);
+        strncpy(GAM_g_szSlotNameWork, fn_szRecupSlotName((long)ulSlotId), 3);
         sprintf(szHiddenPath, "%s\\%s", FIL_PC_fn_szGetDirectoryOfSaveGame(), GAM_PC_g_a_szSlotDirName[0]);
         if (GAM_PC_fn_bDeleteDirectoryTree(szHiddenPath)) {
             FIL_fn_bValidatePath(szHiddenPath, GAM_SS_pszEmptyPrefix);

@@ -340,7 +340,7 @@ int __cdecl GAM_PC_fn_lEnsureDefaultSaveSlot(void)
 }
 
 /* 0x004083B0 */
-char *__cdecl GAM_PC_fn_p_szGetSaveSlotNameScore(long lSlotId)
+char *__cdecl fn_szRecupSlotName(long lSlotId)
 {
     GAM_tdstSaveSlot *p_stSlot = GAM_PC_g_p_stSaveSlotHead;
 

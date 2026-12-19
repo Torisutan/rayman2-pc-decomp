@@ -4,7 +4,7 @@
 long  __cdecl GAM_PC_fn_lGetSaveSlotId(long lSlotId);
 
 /* 0x004083B0 */
-char *__cdecl GAM_PC_fn_p_szGetSaveSlotNameScore(long lSlotId);
+char *__cdecl fn_szRecupSlotName(long lSlotId);
 
 /* 0x004082E0 */
 int   __cdecl GAM_PC_fn_lEnsureDefaultSaveSlot(void);

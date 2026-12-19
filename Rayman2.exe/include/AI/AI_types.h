@@ -421,7 +421,7 @@ tdstNodeInterpret *__cdecl fn_p_stGetBrightness(
 tdstNodeInterpret *__cdecl fn_p_stSaveCurrentResolution(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
 /* 0x0047AC90 */
-tdstNodeInterpret *__cdecl AI_PC_fn_p_stIsResolutionAvailable(
+tdstNodeInterpret *__cdecl fn_p_stIsDisplayModeAvailable(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
 /* 0x00479680 */
 tdstNodeInterpret *__cdecl fn_p_stGetLastCollisionActor(
@@ -1090,7 +1090,7 @@ void __cdecl fn_vComputeCollideResult(HIE_tdstSuperObject *hSender);
 #include "AI/AIMacros.h"
 
 long  __cdecl GAM_PC_fn_lGetSaveSlotId(long lSlotId);
-char *__cdecl GAM_PC_fn_p_szGetSaveSlotNameScore(long lSlotId);
+char *__cdecl fn_szRecupSlotName(long lSlotId);
 char *__cdecl GAM_PC_fn_szFormatSaveSlotDate(long lSlotId);
 int   __cdecl GAM_PC_fn_lEnsureDefaultSaveSlot(void);
 
