@@ -21,11 +21,8 @@ int MOR_g_MaxMorphTask = -1;                                /* 0x004a11d4 */
 
 static __inline void MOR_PC_vSetSuperObjectObjectAndType(HIE_tdstSuperObject *_hSprObj, void *_hObj, unsigned long _ulType)
 {
-    unsigned long ulType;
-
-    ulType = (_hObj != NULL) ? _ulType : 1;
-    _hSprObj->hLinkedObject.p_Void = _hObj;
-    _hSprObj->ulTypeOfLinkedObject = ulType;
+  HIE_M_vSetSuperObjectMember(_hSprObj, ulTypeOfLinkedObject, _hObj ? _ulType : HIE_C_ulSuperObject);
+	HIE_M_vSetSuperObjectMember(_hSprObj, hLinkedObject.p_Void, _hObj);
 }
 
 #include "GAM/PlayAnim.h"

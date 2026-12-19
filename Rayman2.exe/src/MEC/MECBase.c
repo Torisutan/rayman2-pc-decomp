@@ -43,14 +43,6 @@ static __inline void POS_fn_vForcedRotation(POS_tdxHandleToPosition _hPosition, 
 
 }
 
-static __inline void MEC_fn_vRegisterCollisionTranslation(DNM_tdstDynamics *_p_stDynamic,
-                                                          POS_tdxHandleToPosition _hMatrix)
-{
-    MTH3D_tdstVector *p_stTrans = POS_fn_p_stGetTranslationVector(_hMatrix);
-    MTH3D_tdstVector *p_stColTrans = DNM_M_pDynamicsGetCollisionTranslation(_p_stDynamic);
-    MTH3D_M_vCopyVector(p_stColTrans, p_stTrans);
-}
-
 long MEC_fn_lComputeCall(DNM_tdstDynamics *p_stDynamic,
                                 HIE_tdstSuperObject *hSupObj,
                                 MTH_tdxReal xDT, MTH_tdxReal xCoef)

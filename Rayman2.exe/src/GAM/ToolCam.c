@@ -109,7 +109,7 @@ void __cdecl CAM_fn_vInitCameras(void)
 
 ACP_tdxBool __cdecl CAM_fn_bSuperObjectIsACamera(HIE_tdstSuperObject *hSuperObj)
 {
-    if (hSuperObj->ulTypeOfLinkedObject != HIE_C_ulActor)
+    if(HIE_fn_ulGetSuperObjectType(hSuperObj) != HIE_C_ulActor)
         return FALSE;
 
     if ((struct tdstCineinfo_ *)M_GetMSHandle(hSuperObj,Cineinfo) != NULL)

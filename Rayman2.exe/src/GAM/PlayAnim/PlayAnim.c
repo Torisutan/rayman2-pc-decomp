@@ -96,14 +96,7 @@ unsigned short *p_uwLastA3dGENERAL;
 	HIE_M_vSetSuperObjectMember(_hSprObj, hLinkedObject.p_Void, _hObj);\
 }
 
-static __inline int fn_b3dDataGetSkipCurrentFrame(MS_tdxHandleTo3dData h_3dData)
-    { return h_3dData->bSkipCurrentFrame; }
-static __inline void fn_v3dDataSetUserEventFlags(MS_tdxHandleTo3dData h_3dData, unsigned char ucValue)
-    { h_3dData->ucUserEventFlags = ucValue; }
-static __inline long fn_l3dDataGetLastComputeEngineFrame(MS_tdxHandleTo3dData h_3dData)
-    { return h_3dData->lLastComputeFrame; }
-static __inline void fn_v3dDataSetLastComputeEngineFrame(MS_tdxHandleTo3dData h_3dData, long lValue)
-    { h_3dData->lLastComputeFrame = lValue; }
+#include "GAM/Actions/3dData.h"
 
 #include "GAM/Family.h"
 #define PLA_M_pFamilyStateFirstOf3dData(_h3d) \

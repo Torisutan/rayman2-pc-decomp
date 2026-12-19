@@ -21,49 +21,6 @@ extern HIE_tdxHandleToSuperObject	gd_hFixSPO[HIE_C_MaxNumberOfSPOInTheFix] ;
 extern HIE_tdxHandleToSuperObject	gd_hFixSPOSave[HIE_C_MaxNumberOfSPOInTheFix] ;
 extern unsigned char gd_ucContextOfSPOSave[HIE_C_MaxNumberOfSPOInTheFix];
 
-static __inline void HIE_fn_vValidateGlobalMatrix(HIE_tdstSuperObject *_hSprObj)
-{
-    _hSprObj->lLastComputeFrame = HIE_gs_lCurrentFrame;
-}
-
-static __inline MTH_tdxReal HIE_fn_fGetSuperObjectTransparenceLevel(HIE_tdstSuperObject *_hSprObj)
-{
-    return _hSprObj->fTransparenceLevel;
-}
-static __inline void HIE_fn_vSetSuperObjectTransparenceLevel(HIE_tdstSuperObject *_hSprObj, MTH_tdxReal _fLevel)
-{
-    _hSprObj->fTransparenceLevel = _fLevel;
-}
-static __inline long HIE_fn_lGetSuperObjectDrawMask(HIE_tdstSuperObject *_hSprObj)
-{
-    return _hSprObj->lDrawModeMask;
-}
-static __inline void HIE_fn_vSetSuperObjectDrawMask(HIE_tdstSuperObject *_hSprObj, long _lDrawMask)
-{
-    _hSprObj->lDrawModeMask = _lDrawMask;
-}
-static __inline unsigned long HIE_fn_SO_ulGetFlags(HIE_tdstSuperObject *_hSprObj)
-{
-    return _hSprObj->ulFlags;
-}
-static __inline void HIE_fn_vSetSuperObjectBoundingVolume(HIE_tdstSuperObject *_hSprObj, void *_hBoundingVolume)
-{
-    _hSprObj->hBoundingVolume = _hBoundingVolume;
-}
-static __inline void HIE_fn_SO_vSetFlags(HIE_tdstSuperObject *_hSprObj, unsigned long _ulFlags)
-{
-    _hSprObj->ulFlags = _ulFlags;
-}
-
-static __inline HIE_tdstSuperObject *HIE_fn_hGetElementFromSuperObjectTab(HIE_tdstSuperObject *_p_stTab, long _lIndex)
-{
-    return &_p_stTab[_lIndex];
-}
-static __inline long HIE_fn_hGetIndexFromSuperObjectTabAndElement(HIE_tdstSuperObject *_p_stTab, HIE_tdstSuperObject *_hSprObj)
-{
-    return (long)(_hSprObj - _p_stTab);
-}
-
 void HIE_fn_vSetSuperObjectExcluLight(HIE_tdstSuperObject *_hSprObj, unsigned char _bExcluLight);
 
 void HIE_fn_vIsolate(HIE_tdstSuperObject *_hSprObj);

@@ -53,26 +53,7 @@ unsigned char __cdecl fn_ucGetFieldPrevComportReflex(HIE_tdxHandleToSuperObject 
     return(C_VALID_GET);
 }
 
-/* 0x0048CE80 */
-static __inline MTH_tdxReal fn_x3dDataGetShadowScaleXFromSO(HIE_tdstSuperObject *_hSO)
-{
-	return M_GetMSHandle(_hSO,3dData)->xShadowScaleX;
-}
-
-static __inline void fn_v3dDataSetShadowScaleXInSO(HIE_tdstSuperObject *_hSO, MTH_tdxReal _xScaleX)
-{
-	M_GetMSHandle(_hSO,3dData)->xShadowScaleX=_xScaleX;
-}
-
-static __inline MTH_tdxReal fn_x3dDataGetShadowScaleYFromSO(HIE_tdstSuperObject *_hSO)
-{
-	return M_GetMSHandle(_hSO,3dData)->xShadowScaleY;
-}
-
-static __inline void fn_v3dDataSetShadowScaleYInSO(HIE_tdstSuperObject *_hSO, MTH_tdxReal _xScaleY)
-{
-	M_GetMSHandle(_hSO,3dData)->xShadowScaleY=_xScaleY;
-}
+#include "GAM/Actions/3dData.h"
 
 /* 0x0048CE80 */
 unsigned char fn_ucGetFieldShadowScaleX(HIE_tdstSuperObject *hSuperObjPerso, AI_tdstGetSetParam *p_stGetSetParam)

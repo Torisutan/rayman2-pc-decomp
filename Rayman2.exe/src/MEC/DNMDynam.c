@@ -119,7 +119,7 @@ void __cdecl DNM_fn_vInitDynamic(DNM_tdstDynamics *p_stDynamic, DNM_tdxHandleToM
         DNM_M_vDynamicsSetInertiaFactorZ(p_stDynamic,DNM_M_xBaseIdCardGetInertiaFactorZ(p_IdCard));
         DNM_M_vDynamicsSetMaxSpeed(p_stDynamic,DNM_M_pBaseIdCardGetMaxSpeed(p_IdCard));
 
-        DNM_M_vDynamicsSetCollisionTranslation(p_stDynamic, POS_fn_p_stGetTranslationVector(DNM_M_p_stDynamicsGetCurrentMatrix(p_stDynamic)));
+        MEC_fn_vRegisterCollisionTranslation (p_stDynamic,DNM_M_p_stDynamicsGetCurrentMatrix(p_stDynamic));
     }
 
     else if (DNM_M_bDynamicsIsComplexSize(p_stDynamic))

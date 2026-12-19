@@ -47,8 +47,6 @@ unsigned char __cdecl fn_ucStdGameCheckValidity(struct HIE_tdstSuperObject_ *_h_
 
 unsigned char __cdecl HIE_fn_bIsSuperObjectValid(HIE_tdstSuperObject *_hSprObj);
 
-static __inline ACP_tdxBool HIE_fn_bIsGlobalMatrixValid(HIE_tdstSuperObject *_hSprObj);
-
 void HIE_fn_vSetSuperObjectObjectAndType(HIE_tdstSuperObject *_hSprObj,
                                          void *_hObj,
                                          unsigned long _ulType)
@@ -196,14 +194,6 @@ void HIE_fn_vPseudoIsolate(HIE_tdstSuperObject *_hSprObj)
     HIE_M_vIsolate(_hSprObj);
 
     LST2_M_DynamicSetNextElement(_hSprObj, hNext);
-}
-
-static __inline ACP_tdxBool HIE_fn_bIsGlobalMatrixValid(HIE_tdstSuperObject *_hSprObj)
-{
-    long lFrame;
-
-    lFrame = _hSprObj->lLastComputeFrame;
-    return (ACP_tdxBool)(lFrame == HIE_gs_lCurrentFrame || lFrame == HIE_C_lCounterNotValid);
 }
 
 unsigned char __cdecl HIE_fn_bIsSuperObjectValid(HIE_tdstSuperObject *_hSprObj)

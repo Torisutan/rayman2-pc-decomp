@@ -487,10 +487,10 @@ void fn_vGetAllCharactersInContactWithThisModuleZde(
     void *hPhyCollSet;
 
     hModule = ZDX_M_hGetSuperObjectInChannel(fn_h3dDataGetChannelSOList(M_GetMSHandle(_hSuperObj,3dData)), _ucChannelNumber);
-    if( ! hModule || (unsigned long)hModule->ulTypeOfLinkedObject != HIE_C_ulPO )
+    if( ! hModule || HIE_fn_ulGetSuperObjectType ( hModule ) != HIE_C_ulPO )
     {
         hModule = ZDX_M_hGetZoomSuperObjectInChannel(fn_h3dDataGetChannelSOList(M_GetMSHandle(_hSuperObj,3dData)), (unsigned short)(_ucChannelNumber));
-        if ( !hModule || (unsigned long)hModule->ulTypeOfLinkedObject != HIE_C_ulPO )
+        if ( !hModule || HIE_fn_ulGetSuperObjectType(hModule) != HIE_C_ulPO )
             return;
     }
     hPhysical = HIE_fn_hGetSuperObjectObject(hModule);
@@ -610,7 +610,7 @@ ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(ACP_tdxHandleOfObject _h
         else
             hModule = hChannel->hSupObject;
 
-        lType = (long)hModule->ulTypeOfLinkedObject;
+        lType = HIE_fn_ulGetSuperObjectType(hModule);
         if (lType & (HIE_C_ulPO | HIE_C_ulPO_Mirror))
         {
             hPhysical = HIE_fn_hGetSuperObjectObject(hModule);
@@ -656,7 +656,7 @@ ACP_tdxHandleOfObject ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(
             fn_h3dDataGetChannelSOList(M_GetMSHandle(_hCharacter, 3dData)), _ucChannelNumber);
         if (!hModule)
             return NULL;
-        lType = (long)hModule->ulTypeOfLinkedObject;
+        lType = HIE_fn_ulGetSuperObjectType(hModule);
         if ((lType & (HIE_C_ulPO | HIE_C_ulPO_Mirror)) == 0)
         {
             hModuleIfZoom = ZDX_M_hGetSuperObjectInChannel(
@@ -1005,7 +1005,7 @@ void fn_vGetAllObjectsInModuleZdd(
 
 	hModuleIfZoom = hModule = ZDX_M_hGetSuperObjectInChannel( fn_h3dDataGetChannelSOList(M_GetMSHandle(hSuperObj,3dData)),_ucChannelNumber);
 	if( !hModule ) return;
-	if( hModule->ulTypeOfLinkedObject != HIE_C_ulPO )
+	if( HIE_fn_ulGetSuperObjectType(hModule) != HIE_C_ulPO )
 	{
 		hModuleIfZoom = ZDX_M_hGetSuperObjectInChannel( fn_h3dDataGetChannelSOList(M_GetMSHandle(hSuperObj,3dData)),(unsigned short)(_ucChannelNumber+C_wMaskForZoom));
 		if( !hModuleIfZoom ) return;

@@ -55,8 +55,7 @@ void __cdecl fn_vSectInfoCopyClone(struct tdstEngineObject_ *_p_stObjectDest, st
 #include "GAM/ErrGame.h"
 #include "GAM/Macros.h"
 
-static __inline POS_tdstCompletePosition *fn_p_st3dDataGetMatrix(MS_tdxHandleTo3dData h_3dData)
-    { return &(h_3dData->stGLIObjectMatrix); }
+#include "GAM/Actions/3dData.h"
 #include "GAM/ZeMem.h"
 #include "GAM/Objinit.h"
 #include "MMG/SNA_reloc.h"

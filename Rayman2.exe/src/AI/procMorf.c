@@ -84,8 +84,6 @@
 #include "AI/AI_Erm.h"
 #include "AI/AIMacros.h"
 
-#define AI_PRT_hMSPrtSrc(perso)  M_GetMSHandle((perso), MSPrtSrc)
-
 #include "GLI/watrplan.h"
 
 #define AI_C_ACTION_CHANGE_COMPORT            8
@@ -113,10 +111,6 @@
 #include "AGO/AGO_pub.h"
 
 #include "GAM/GamOpt.h"
-
-#define AI_3D_M_pGlobalMatrix(so)  HIE_fn_hGetSuperObjectGlobalMatrix((so))
-#define AI_3D_M_pEngineObj(so)     HIE_fn_hGetSuperObjectObject((so))
-#define AI_3D_M_hDynam(so)         (((struct tdstEngineObject_ *)AI_3D_M_pEngineObj(so))->h_Dynam)
 
 #include "AI/GSParam.h"
 

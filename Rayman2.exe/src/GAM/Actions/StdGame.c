@@ -15,10 +15,7 @@
 #include "GAM/Actions/SectInfo.h"
 #include <string.h>
 
-static __inline void fn_v3dDataSetAbsoluteMatrix(MS_tdxHandleTo3dData _h_3dData,POS_tdstCompletePosition *_p_stMatrix)
-{
-	_h_3dData->p_stGLIObjectAbsoluteMatrix = _p_stMatrix;
-}
+#include "GAM/Actions/3dData.h"
 
 #define C_TRANSPARENCY_ZONE_MIN     70
 #define C_TRANSPARENCY_ZONE_MAX     80
@@ -79,7 +76,6 @@ void __cdecl fn_vStdGameFree(struct tdstEngineObject_ *p_stObject)
 }
 
 void __cdecl fn_vStdGamePlayerSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame);
-static __inline POS_tdstCompletePosition *fn_p_st3dDataGetAbsoluteMatrix(MS_tdxHandleTo3dData _h_3dData);
 
 /* 0x004132A0 */
 void __cdecl fn_vStdGameInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
@@ -331,9 +327,4 @@ unsigned char __cdecl fn_ucStdGameCheckValidity(struct HIE_tdstSuperObject_ *_h_
     if (M_GetMSHandle(_h_SprObj, StandardGame))
         return (TRUE);
     return (FALSE);
-}
-
-static __inline POS_tdstCompletePosition *fn_p_st3dDataGetAbsoluteMatrix(MS_tdxHandleTo3dData _h_3dData)
-{
-    return((_h_3dData->p_stGLIObjectAbsoluteMatrix));
 }

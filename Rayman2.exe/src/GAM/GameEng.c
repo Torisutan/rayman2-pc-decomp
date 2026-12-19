@@ -59,9 +59,7 @@ char gc_EraseBackground=1;
 
 #include "GAM/ErrGame.h"
 
-#define GAM_M_GetEngineObjectOfActor(p_stSuperObject) \
-    ((((p_stSuperObject)->ulTypeOfLinkedObject) != HIE_C_ulActor) ? NULL : \
-     ((struct tdstEngineObject_ *)(HIE_fn_hGetSuperObjectObject(p_stSuperObject))))
+#include "GAM/Macros.h"
 
 #include "GAM/DspFix.h"
 
@@ -178,7 +176,7 @@ void fn_vTreatDynamicHierarchy(HIE_tdstSuperObject *hSuperObj,
     unsigned long             ulCustomBits;
     MTH3D_tdstVector          stDist;
 
-    if (hSuperObj->ulTypeOfLinkedObject == HIE_C_ulActor)
+    if(HIE_fn_ulGetSuperObjectType(hSuperObj) == HIE_C_ulActor)
     {
         MS_tdxHandleToStandardGame hStdGame = M_GetMSHandle(hSuperObj, StandardGame);
         p_stObj = (struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(hSuperObj);
@@ -231,7 +229,7 @@ void fn_vTreatDynamicHierarchy(HIE_tdstSuperObject *hSuperObj,
                 hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild);
                 while (hChild != NULL)
                 {
-                    if ((hChild->ulTypeOfLinkedObject == HIE_C_ulActor)
+                    if ((HIE_fn_ulGetSuperObjectType(hChild) == HIE_C_ulActor)
                         && !CAM_fn_bSuperObjectIsACamera(hChild))
                         fn_vTreatDynamicHierarchy(hChild, hMainChar, p_stMainCharTranslation);
                     hChild     = hNextChild;
@@ -246,7 +244,7 @@ void fn_vTreatDynamicHierarchy(HIE_tdstSuperObject *hSuperObj,
             hNextChild = HIE_fn_hForceGetSuperObjectPrevBrother(hChild);
             while (hChild != NULL)
             {
-                if ((hChild->ulTypeOfLinkedObject == HIE_C_ulActor)
+                if ((HIE_fn_ulGetSuperObjectType(hChild) == HIE_C_ulActor)
                     && !CAM_fn_bSuperObjectIsACamera(hSuperObj))
                     fn_vTreatDynamicHierarchy(hChild, hMainChar, p_stMainCharTranslation);
                 hChild     = hNextChild;
@@ -261,7 +259,7 @@ void fn_vTreatDynamicHierarchy(HIE_tdstSuperObject *hSuperObj,
         hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild);
         while (hChild != NULL)
         {
-            if ((hChild->ulTypeOfLinkedObject == HIE_C_ulActor)
+            if ((HIE_fn_ulGetSuperObjectType(hChild) == HIE_C_ulActor)
                 && !CAM_fn_bSuperObjectIsACamera(hChild))
                 fn_vTreatDynamicHierarchy(hChild, hMainChar, p_stMainCharTranslation);
             hChild     = hNextChild;
@@ -289,7 +287,7 @@ void fn_vTreatDynamicHierarchyOfPlatForms(HIE_tdstSuperObject *hSuperObj)
     hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild);
     while (hChild != NULL)
     {
-        if (hChild->ulTypeOfLinkedObject == HIE_C_ulActor)
+        if (HIE_fn_ulGetSuperObjectType(hChild) == HIE_C_ulActor)
         {
             hStdGame = M_GetMSHandle(hChild, StandardGame);
             p_stObj  = (struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(hChild);
@@ -553,7 +551,7 @@ void fn_vRecurseDestructChildLink(HIE_tdstSuperObject *_hSuperObjRoot)
          hChild = hNextChild,
          hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild))
     {
-        if (hChild->ulTypeOfLinkedObject == 2  )
+        if ( HIE_fn_ulGetSuperObjectType(hChild)==HIE_C_ulActor )
         {
             if (fn_ucStandardGameGetPlatFormType(M_GetMSHandle(hChild, StandardGame)) == 0)
                 break;
@@ -564,7 +562,7 @@ void fn_vRecurseDestructChildLink(HIE_tdstSuperObject *_hSuperObjRoot)
                  hPlatformChild = hPlatformNextChild,
                  hPlatformNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hPlatformChild))
             {
-                if (hPlatformChild->ulTypeOfLinkedObject == 2  )
+                if ( HIE_fn_ulGetSuperObjectType(hPlatformChild)==HIE_C_ulActor )
                     HIE_fn_vChangeFather(hPlatformChild, _hSuperObjRoot, 0  );
             }
         }
@@ -584,7 +582,7 @@ void fn_vDestructAllFatherSonLinks(void)
          hChild = hNextChild,
          hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild))
     {
-        if (hChild->ulTypeOfLinkedObject == 2  )
+        if ( HIE_fn_ulGetSuperObjectType(hChild)==HIE_C_ulActor )
             HIE_fn_vChangeFather(hChild, gp_stDynamicWorld,
                                  fn_ucStandardGameGetPlatFormType(M_GetMSHandle(hChild, StandardGame)));
     }
@@ -651,7 +649,7 @@ unsigned char __cdecl GAM_fn_bIsCharacterActive(HIE_tdstSuperObject *hSuperObj)
     return (unsigned char)
            ( ((HIE_fn_hGetSuperObjectFather(hSuperObj)==gp_stDynamicWorld) ||
               (HIE_fn_hGetSuperObjectFather(HIE_fn_hGetSuperObjectFather(hSuperObj))==gp_stDynamicWorld))
-             && (fn_bf1StandardGameGetIsActive(GAM_M_GetEngineObjectOfActor(hSuperObj)->h_StandardGame)==1)
+             && (fn_bf1StandardGameGetIsActive(M_GetEngineObject(hSuperObj)->h_StandardGame)==1)
            );
 }
 
@@ -670,7 +668,7 @@ void fn_vClearDynamicHierarchy(HIE_tdstSuperObject *_hSOCurrentSector)
          hCharacter = hNextCharacter,
          hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter))
     {
-        if ((hCharacter->ulTypeOfLinkedObject == HIE_C_ulActor) &&
+        if (( HIE_fn_ulGetSuperObjectType(hCharacter)==HIE_C_ulActor ) &&
             !CAM_fn_bSuperObjectIsACamera(hCharacter))
         {
             HIE_fn_vIsolate(hCharacter);
@@ -714,7 +712,7 @@ void fn_vDesinitInactivePerso()
 			{
 				for (hChild = hCharacter->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
 				{
-					if (hChild->ulTypeOfLinkedObject == HIE_C_ulActor)
+					if (HIE_fn_ulGetSuperObjectType(hChild) == HIE_C_ulActor)
 					{
 						PLA_fn_vDesInitAllChildOfCharacter(hChild,(struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hChild));
 						M_UnactivateObject((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hChild));

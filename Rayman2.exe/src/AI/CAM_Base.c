@@ -69,8 +69,6 @@ void CAM_fn_vComputeTargetedPersoPos(
 
 	MTH3D_tdstVector			stTempVector;
 	unsigned char				ucChannel;
-	CHN_tdxHandleToChannelArray	hChannelList;
-	MS_tdxHandleTo3dData		h3dData;
 
 	if(_hPerso == NULL)
 	{
@@ -82,10 +80,7 @@ void CAM_fn_vComputeTargetedPersoPos(
 	ucChannel = CAM_fn_cCineInfoGetChannel(_p_stStruct->hCineinfoWork);
 	if(ucChannel != C_ucUnknownChannel)
 	{
-
-		h3dData = M_GetMSHandle(_hPerso, 3dData);
-		hChannelList = h3dData->hArrayOfChannels;
-		_hPerso = hChannelList ? hChannelList[(unsigned int)(short)ucChannel].hSupObject : NULL;
+		_hPerso = fn_hGetSuperObjectInChannel(fn_h3dDataGetChannelSOList(M_GetMSHandle(_hPerso, 3dData)),(short) ucChannel);
 	}
 
 	POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(_hPerso), _p_stTargetedPersoRealPos);
@@ -146,8 +141,6 @@ void CAM_fn_vComputeTarget(CAM_tdstUpdateCamera *_p_stStruct)
 	MTH3D_tdstVector			stTempLook;
     HIE_tdstSuperObject		   *h_Perso;
 	unsigned char				ucChannel;
-	CHN_tdxHandleToChannelArray hChannelList;
-	MS_tdxHandleTo3dData		h3dData;
 
 	if(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_TargetIsAlreadyComputed)
 	{
@@ -170,10 +163,7 @@ void CAM_fn_vComputeTarget(CAM_tdstUpdateCamera *_p_stStruct)
 		h_Perso = _p_stStruct->hCineinfoWork->hSuperObjectTargeted;
 		if ((ucChannel = CAM_fn_cCineInfoGetChannel(_p_stStruct->hCineinfoWork)) != C_ucUnknownChannel)
 		{
-
-			h3dData = M_GetMSHandle(h_Perso, 3dData);
-			hChannelList = h3dData->hArrayOfChannels;
-			h_Perso = hChannelList ? hChannelList[(unsigned int)(short)ucChannel].hSupObject : NULL;
+			h_Perso = fn_hGetSuperObjectInChannel(fn_h3dDataGetChannelSOList(M_GetMSHandle(h_Perso, 3dData)), (short) ucChannel);
 		}
 
 		MTH3D_M_vCopyVector(&stTempLook, &_p_stStruct->hCineinfoWork->stShiftTarget);

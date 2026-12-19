@@ -31,7 +31,6 @@ void fn_vInitAllObjectsWhenNewGameStart(void)
 #include "DNM/DNM_types.h"
 
 #include "SPO/HieMtStk.h"
-#define GAM_M_h3dDataGetFamily(h3d)               ((tdxHandleToFamilyList)(h3d)->h_Family)
 #include "HIE/HieSpObj.h"
 
 #include "DNM/DNM_types.h"
@@ -76,9 +75,6 @@ void __cdecl fn_vDestroyAllHierarchy(HIE_tdstSuperObject *p_stSuperObject)
 }
 
 #include "GAM/Actions/3dData.h"
-
-#define GAM_M_p_st3dDataGetMatrixInit(h_3dData) \
-    ((POS_tdstCompletePosition *)SAI_fn_p_vGetTableValuePointerOf((void *)&(h_3dData)->stGLIObjectMatrix, M_3dData_SAIFlags))
 
 /* 0x005115D0 */
 HIE_tdstSuperObject *__cdecl fn_p_stFreeEngineSuperObject(HIE_tdstSuperObject *p_stSuperObject)
@@ -380,10 +376,10 @@ void __cdecl fn_vSnifThePlayerIsDeadWithResurrectionAt(HIE_tdxHandleToSuperObjec
 
         POS_fn_vCopyMatrix(
             &g_stEngineStructure.stMainCharacterPosition,
-            GAM_M_p_st3dDataGetMatrixInit(M_GetMSHandle(hMaincharacter,3dData)));
+            fn_p_st3dDataGetMatrixInit(M_GetMSHandle(hMaincharacter,3dData)));
 
         POS_fn_vCopyMatrix(
-            GAM_M_p_st3dDataGetMatrixInit(M_GetMSHandle(hMaincharacter,3dData)),
+            fn_p_st3dDataGetMatrixInit(M_GetMSHandle(hMaincharacter,3dData)),
             HIE_fn_hGetSuperObjectGlobalMatrix(_hCharacterPositionOne));
         g_stEngineStructure.bResurection = TRUE;
     }
@@ -392,7 +388,7 @@ void __cdecl fn_vSnifThePlayerIsDeadWithResurrectionAt(HIE_tdxHandleToSuperObjec
 
         POS_fn_vCopyMatrix(
             &g_stEngineStructure.stMainCharacterPosition,
-            GAM_M_p_st3dDataGetMatrixInit(M_GetMSHandle(hMaincharacter,3dData)));
+            fn_p_st3dDataGetMatrixInit(M_GetMSHandle(hMaincharacter,3dData)));
         g_stEngineStructure.bResurection = TRUE;
     }
 
@@ -401,10 +397,10 @@ void __cdecl fn_vSnifThePlayerIsDeadWithResurrectionAt(HIE_tdxHandleToSuperObjec
 
         POS_fn_vCopyMatrix(
             &g_stEngineStructure.stMainCameraPosition,
-            GAM_M_p_st3dDataGetMatrixInit(M_GetMSHandle(g_stEngineStructure.h_StdCamCaracter,3dData)));
+            fn_p_st3dDataGetMatrixInit(M_GetMSHandle(g_stEngineStructure.h_StdCamCaracter,3dData)));
 
         POS_fn_vCopyMatrix(
-            GAM_M_p_st3dDataGetMatrixInit(M_GetMSHandle(g_stEngineStructure.h_StdCamCaracter,3dData)),
+            fn_p_st3dDataGetMatrixInit(M_GetMSHandle(g_stEngineStructure.h_StdCamCaracter,3dData)),
             HIE_fn_hGetSuperObjectGlobalMatrix(_hCharacterPositionTwo));
         g_stEngineStructure.bResurection = TRUE;
     }
@@ -413,7 +409,7 @@ void __cdecl fn_vSnifThePlayerIsDeadWithResurrectionAt(HIE_tdxHandleToSuperObjec
 
         POS_fn_vCopyMatrix(
             &g_stEngineStructure.stMainCameraPosition,
-            GAM_M_p_st3dDataGetMatrixInit(M_GetMSHandle(g_stEngineStructure.h_StdCamCaracter,3dData)));
+            fn_p_st3dDataGetMatrixInit(M_GetMSHandle(g_stEngineStructure.h_StdCamCaracter,3dData)));
         g_stEngineStructure.bResurection = TRUE;
     }
 
@@ -489,9 +485,9 @@ void __cdecl fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, HIE_tdst
                 fn_vDesinitOneObject(p_stObject,eObjIniType);
             }
 
-            h3dData=((struct tdst3dData_ *)((struct tdstEngineObject_ *)(HIE_fn_hGetSuperObjectObject(p_stSupObject)))->h_3dData);
-            hFamily=GAM_M_h3dDataGetFamily(h3dData);
-            HIE_fn_vSetSuperObjectBoundingVolume(p_stSupObject, hFamily->hBoundingSphere);
+			h3dData=M_GetMSHandle(p_stSupObject,3dData);
+			hFamily=fn_h3dDataGetFamily(h3dData);
+			HIE_fn_vSetSuperObjectBoundingVolume(p_stSupObject,(void *)(hFamily->hBoundingSphere));
 
             break;
         case OTI_AlwaysCreated:

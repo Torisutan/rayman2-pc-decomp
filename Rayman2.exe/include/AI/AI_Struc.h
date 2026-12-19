@@ -76,7 +76,7 @@ typedef struct AI_tdstMind_
 
 } AI_tdstMind;
 
-#define AI_M_szGetSuperObjectName(p_stSupObj) (fn_szFindPersonalTypeNameOfPersonalType(M_ObjectGetPersonalType(AI_M_pc_GetEngineObject(p_stSupObj))))
+#define AI_M_szGetSuperObjectName(p_stSupObj) (fn_szFindPersonalTypeNameOfPersonalType(M_ObjectGetPersonalType(M_GetEngineObject(p_stSupObj))))
 
 #define AI_M_bGetDoingIntel(p_stMind)                   ((p_stMind)->bDoingIntel)
 #define AI_M_SetDoingIntel(p_stMind, DoingIntel)        ((p_stMind)->bDoingIntel = (DoingIntel))

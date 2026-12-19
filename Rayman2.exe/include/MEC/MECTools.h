@@ -35,6 +35,13 @@ static __inline ACP_tdxBool MEC_fn_bIsScale (DNM_tdstDynamics *p_stDynamic)
 		|| !MTH_M_bEqualWithEpsilon (DNM_M_p_stDynamicsGetScaleZ(p_stDynamic), MTH_C_ONE, C_xDNM_MTH_EPSILON));
 }
 
+#include "MEC/dnmdynam.h"
+static __inline
+void MEC_fn_vRegisterCollisionTranslation (struct DNM_stDynamics *p_stDynamic, POS_tdxHandleToPosition hMatrix)
+{
+	DNM_M_vDynamicsSetCollisionTranslation ( p_stDynamic, POS_fn_p_stGetTranslationVector ( hMatrix ) );
+}
+
 static __inline ACP_tdxBool MEC_fn_bTypeOfGameMaterial(GMT_tdxHandleToGameMaterial hGameMat, GMT_tdxMask xTestMask)
 {
     register GMT_tdxHandleToCollideMaterial hCollMat;

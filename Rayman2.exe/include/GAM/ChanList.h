@@ -28,6 +28,12 @@ static __inline CHN_tdxHandleToChannel fn_hGetCSOForChannel(
     return &hChannelArray[uwChannel];
 }
 
+static __inline
+HIE_tdstSuperObject *fn_hGetSuperObjectInChannel(CHN_tdxHandleToChannelArray hChannelArray, unsigned short uwChannelNumber)
+{
+	return (hChannelArray) ? hChannelArray[uwChannelNumber].hSupObject : NULL;
+}
+
 /* 0x004194D0 */
 void __cdecl fn_vInitCSOList(CHN_tdxHandleToChannelArray *p_hChannelArray, unsigned long ulNumberOfChannels);
 

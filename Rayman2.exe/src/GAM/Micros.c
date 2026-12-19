@@ -70,10 +70,7 @@ long RetObjetSonoreSwitchMusic(long indice,long toto)
 
 #define SIF_C_MATERIAL_INFO   1
 #define SIF_C_NB_INFO_TYPES   2
-
-#define GAM_C_WOT_ulGround    0x00000001UL
-#define GAM_C_WOT_ulWall      0x00000004UL
-#define GAM_C_WOT_ulCeiling   0x00000010UL
+#include "MEC/DNMSurSt.h"
 
 #include "GMT/GmtFunct.h"
 
@@ -237,7 +234,7 @@ long __cdecl RetObjetSonoreSwitchAnim(long indice, long toto)
                 p_stReport = DNM_M_p_stDynamicsGetReport(p_stDynamics);
                 ulSurfState = DNM_M_ulReportGetSurfaceState(p_stReport);
 
-                if (DNM_M_bDynamicsIsGi(p_stDynamics) && (ulSurfState & GAM_C_WOT_ulCeiling))
+                if (DNM_M_bDynamicsIsGi(p_stDynamics) && (ulSurfState & C_WOT_ulCeiling))
                 {
                     p_stObstacle = DNM_M_p_stReportGetCeil(p_stReport);
                     hGMT = DNM_M_hObstacleGetCollidedMaterial(p_stObstacle);
@@ -247,7 +244,7 @@ long __cdecl RetObjetSonoreSwitchAnim(long indice, long toto)
                         return 0;
                 }
 
-                else if (DNM_M_bDynamicsIsClimb(p_stDynamics) && (ulSurfState & GAM_C_WOT_ulWall))
+                else if (DNM_M_bDynamicsIsClimb(p_stDynamics) && (ulSurfState & C_WOT_ulWall))
                 {
                     p_stObstacle = DNM_M_p_stReportGetWall(p_stReport);
                     hGMT = DNM_M_hObstacleGetCollidedMaterial(p_stObstacle);
@@ -257,7 +254,7 @@ long __cdecl RetObjetSonoreSwitchAnim(long indice, long toto)
                         return 0;
                 }
 
-                else if (ulSurfState & GAM_C_WOT_ulGround)
+                else if (ulSurfState & C_WOT_ulGround)
                 {
                     p_stObstacle = DNM_M_p_stReportGetGround(p_stReport);
                     hGMT = DNM_M_hObstacleGetCollidedMaterial(p_stObstacle);
@@ -323,7 +320,7 @@ void __cdecl RetObjetInfoAnim(HIE_tdstSuperObject *hObj, char *pszBuffer, int iS
     }
     p_stEngine = (struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(hObj);
     strncpy(pszBuffer, "Perso:", iSize);
-    if (hObj->ulTypeOfLinkedObject == HIE_C_ulActor)
+    if (HIE_fn_ulGetSuperObjectType(hObj) == HIE_C_ulActor)
     {
         if (!fn_ucIsAnAlwaysObject(p_stEngine))
         {

@@ -1670,7 +1670,7 @@
 "name": "fn_vTreatDynamicHierarchyOfPlatForms",
 "src": "src/GAM/GameEng.c",
 "len": 379,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040AB90",
@@ -1684,7 +1684,7 @@
 "name": "fn_vSendBackGroundColor",
 "src": "src/GAM/GameEng.c",
 "len": 151,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040ADA0",
@@ -2034,7 +2034,7 @@
 "name": "fn_bIsThisZdeInClashWithCharacterZdeOfTypes",
 "src": "src/GAM/ZdxStuff.c",
 "len": 743,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040D290",
@@ -2188,7 +2188,7 @@
 "name": "PLA_fn_vDoFrame",
 "src": "src/GAM/PlayAnim/PlayAnim.c",
 "len": 1832,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040E800",
@@ -2202,7 +2202,7 @@
 "name": "PLA_fn_bDoAnimPlayerForCharacter",
 "src": "src/GAM/PlayAnim/PlayAnim.c",
 "len": 1037,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040EDF0",
@@ -2272,7 +2272,7 @@
 "name": "PLA_fn_vUpdateTransparencyForModules",
 "src": "src/GAM/PlayAnim/PlayAnim.c",
 "len": 88,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040F2C0",
@@ -8775,7 +8775,7 @@
 "name": "ISI_hComputeBlendRLI",
 "src": "src/ISI/ISI_Func.c",
 "len": 647,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00431880",
@@ -9181,7 +9181,7 @@
 "name": "MEC_fn_vAdjustSpeed",
 "src": "src/MEC/MECTools.c",
 "len": 352,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00437040",
@@ -9489,7 +9489,7 @@
 "name": "MEC_fn_vProposeSpeed",
 "src": "src/MEC/MECOpt.c",
 "len": 395,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0043E810",
@@ -10035,7 +10035,7 @@
 "name": "MOR_fn_xPrepareMorph",
 "src": "src/MOR/u_morph.c",
 "len": 688,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00443890",
@@ -16208,7 +16208,7 @@
 "addr": "0x004626B0",
 "name": "CreateType35AGO",
 "src": "src/AGO/AGO.c",
-"len": 464,
+"len": 458,
 "verdict": "MISMATCH"
 },
 {
@@ -16874,7 +16874,7 @@
 "name": "fn_p_stCustomBitsProc",
 "src": "src/AI/Procedur.c",
 "len": 192,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00469960",
@@ -17266,7 +17266,7 @@
 "name": "fn_p_stCode4ChangeCaractere",
 "src": "src/AI/Procedur.c",
 "len": 260,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00470770",
@@ -17721,14 +17721,14 @@
 "name": "CAM_fn_vComputeProjection",
 "src": "src/AI/CAM_Tool.c",
 "len": 154,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00473790",
 "name": "CAM_fn_xComputeRotation",
 "src": "src/AI/CAM_Tool.c",
 "len": 563,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004739D0",
@@ -17889,7 +17889,7 @@
 "name": "fn_hGetClosestPersoInSector",
 "src": "src/AI/Function.c",
 "len": 803,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00476630",
@@ -17994,7 +17994,7 @@
 "name": "fn_p_stVectorOperations",
 "src": "src/AI/Function.c",
 "len": 383,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00478180",
@@ -18092,7 +18092,7 @@
 "name": "fn_p_stNamesFunc",
 "src": "src/AI/Function.c",
 "len": 1040,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00479220",
@@ -18343,14 +18343,14 @@
 "addr": "0x0047B170",
 "name": "fn_p_stComputeXor",
 "src": "src/AI/Function.c",
-"len": 516,
+"len": 520,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0047B340",
 "name": "fn_p_stComputeNot",
 "src": "src/AI/Function.c",
-"len": 347,
+"len": 349,
 "verdict": "MISMATCH"
 },
 {
@@ -18568,7 +18568,7 @@
 "name": "fn_p_st_SPO_GetDrawFlag",
 "src": "src/AI/Function.c",
 "len": 106,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0047D710",
@@ -20115,7 +20115,7 @@
 "name": "CAM_fn_vComputeSpeed",
 "src": "src/AI/CAM_Base.c",
 "len": 1580,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00485180",
@@ -20885,7 +20885,7 @@
 "name": "fn_p_stBooleanCondition",
 "src": "src/AI/Cond.c",
 "len": 320,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00489C80",
@@ -22271,7 +22271,7 @@
 "name": "COL_fn_vNewStaticCollisionForCharacter",
 "src": "src/GAM/Collisio.c",
 "len": 649,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004948A0",

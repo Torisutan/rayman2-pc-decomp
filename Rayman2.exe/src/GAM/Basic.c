@@ -514,7 +514,7 @@ void __cdecl GAM_fn_vAskToChangeLevel(char *szNewLevelName, ACP_tdxBool _bAskFor
                     *p_stMatrix = *p_stPosition;
 
                     p_stWorld = gp_stDynamicWorld;
-                    if (p_stSO->hFatherDyn != p_stWorld)
+                    if (HIE_fn_hGetSuperObjectFather(p_stSO) != p_stWorld)
                     {
 
                         if (M_GetMSHandle(p_stSO, StandardGame)->ucPlatFormType != 0)

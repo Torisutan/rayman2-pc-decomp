@@ -26,30 +26,6 @@ typedef char GAM_PC_ct_3dData_sizeof[(sizeof(tdst3dData) == 0x118) ? 1 : -1];
 
 #define C3D_M_h3dData(p) ((MS_tdxHandleTo3dData)(p)->h_3dData)
 
-static __inline POS_tdstCompletePosition *fn_p_st3dDataGetMatrix(MS_tdxHandleTo3dData h_3dData)
-    { return &(h_3dData->stGLIObjectMatrix); }
-static __inline POS_tdstCompletePosition *fn_p_st3dDataGetMatrixInit(MS_tdxHandleTo3dData h_3dData)
-    { return (POS_tdstCompletePosition *)SAI_fn_p_vGetTableValuePointerOf((void *)&h_3dData->stGLIObjectMatrix, M_3dData_SAIFlags); }
-static __inline POS_tdstCompletePosition *fn_p_st3dDataGetAbsoluteMatrix(MS_tdxHandleTo3dData _h_3dData)
-    { return _h_3dData->p_stGLIObjectAbsoluteMatrix; }
-static __inline void fn_v3dDataSetCurrentObjectsTable(MS_tdxHandleTo3dData h_3dData, tdxHandleToObjectsTablesList h_CurrentObjectsTable)
-    { h_3dData->h_CurrentObjectsTable = h_CurrentObjectsTable; }
-static __inline tdxHandleToObjectsTablesList fn_h3dDataGetInitialObjectsTable(MS_tdxHandleTo3dData h_3dData)
-    { return h_3dData->h_InitialObjectsTable; }
-static __inline void fn_v3dDataSetInitialObjectsTable(MS_tdxHandleTo3dData h_3dData, tdxHandleToObjectsTablesList h_InitialObjectsTable)
-    { h_3dData->h_InitialObjectsTable = h_InitialObjectsTable; }
-static __inline tdxHandleToState fn_h3dDataGetInitialState(MS_tdxHandleTo3dData h_3dData)
-    { return h_3dData->h_InitialState; }
-static __inline void fn_v3dDataSetShadowScaleX(MS_tdxHandleTo3dData _h3dData, MTH_tdxReal _xScaleX)
-    { _h3dData->xShadowScaleX = _xScaleX; }
-static __inline void fn_v3dDataSetShadowScaleY(MS_tdxHandleTo3dData _h3dData, MTH_tdxReal _xScaleY)
-    { _h3dData->xShadowScaleY = _xScaleY; }
-
-static __inline unsigned short fn_w3dDataGetSizeOfArrayOfElts3d(MS_tdxHandleTo3dData h_3dData)
-{
-    return(h_3dData->wSizeOfArrayOfElts3d);
-}
-
 /* 0x004194B0 */
 tdxHandleToObjectsTableElement fn_d_hGetInitObjectsTable(tdxHandleToObjectsTablesList h_ObjectsTablesListElement)
 {

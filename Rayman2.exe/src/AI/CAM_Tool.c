@@ -395,8 +395,6 @@ void CAM_fn_vGetPersoSightAxis(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVect
 	MTH3D_tdstVector			stTmpVector1, stTmpVector2;
 	unsigned char						ucChannel;
 	HIE_tdstSuperObject			*hPerso;
-	MS_tdxHandleTo3dData		h3dData;
-	CHN_tdxHandleToChannelArray	hChannelList;
 
 	hPerso = _p_stStruct->hCineinfoWork->hSuperObjectTargeted;
 
@@ -410,10 +408,7 @@ void CAM_fn_vGetPersoSightAxis(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVect
 
 	if ((ucChannel = _p_stStruct->hCineinfoWork->cChannel) != C_ucUnknownChannel)
 	{
-
-		h3dData = M_GetMSHandle(hPerso, 3dData);
-		hChannelList = h3dData->hArrayOfChannels;
-		hPerso = hChannelList ? hChannelList[(unsigned int)(short)ucChannel].hSupObject : NULL;
+		hPerso = fn_hGetSuperObjectInChannel(fn_h3dDataGetChannelSOList(M_GetMSHandle(hPerso, 3dData)),(short) ucChannel);
 	}
 	p_stPersoGlobalMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(hPerso);
 

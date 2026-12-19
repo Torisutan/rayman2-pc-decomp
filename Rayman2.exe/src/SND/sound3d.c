@@ -230,8 +230,6 @@ SND_tdstBlockEvent* __cdecl SND_fn_pstGetLastEventForObjectTypeSound(long type);
 
 #include "SND/sound3D.h"
 
-#define EVT_FANTOME_PTR NULL
-
 SndReal fn_rRetMicroSoundSndReal0Default(long indice);
 long fn_lRetMicroSoundFILTREDefault(long indice);
 

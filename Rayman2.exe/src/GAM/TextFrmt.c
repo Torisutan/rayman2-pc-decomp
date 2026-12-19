@@ -55,11 +55,6 @@ static __inline unsigned char fn_ucToTableElement ( int _n )
 
 #include "GAM/Actions/3dData.h"
 
-static __inline HIE_tdstSuperObject *fn_hGetSuperObjectInChannel(CHN_tdxHandleToChannelArray hChannelArray, unsigned short uwChannelNumber)
-{
-	return (hChannelArray) ? hChannelArray[uwChannelNumber].hSupObject : NULL;
-}
-
 MTH_tdxReal TFMT_ga_fLetterScale[TFMT_MAX_WIDTHTABLEELMENT] ;
 unsigned long TFMT_ga_ulNbScale = 0 ;
 

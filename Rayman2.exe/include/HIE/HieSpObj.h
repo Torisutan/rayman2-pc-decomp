@@ -62,6 +62,16 @@ typedef struct HIE_tdstSuperObject_
 
 __HIE_EXTERN long HIE_gs_lCurrentFrame ;
 
+static __inline struct HIE_tdstSuperObject_ *HIE_fn_hGetElementFromSuperObjectTab(struct HIE_tdstSuperObject_ *_hTab, long _lIndex)
+{
+	return _hTab+_lIndex;
+}
+
+static __inline long HIE_fn_hGetIndexFromSuperObjectTabAndElement(struct HIE_tdstSuperObject_ *_hTab, struct HIE_tdstSuperObject_ *_hElement)
+{
+	return _hElement-_hTab;
+}
+
 static __inline struct HIE_tdstSuperObject_ *HIE_fn_hGetSuperObjectFather(struct HIE_tdstSuperObject_ *_hSprObj)
 {
 	return HIE_M_hGetSuperObjectFather(_hSprObj);
@@ -107,6 +117,26 @@ static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectMatrix(struct HIE_td
 	return HIE_M_xGetSuperObjectMember(_hSprObj,hLocalMatrix);
 }
 
+static __inline long HIE_fn_lGetSuperObjectDrawMask(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+	return HIE_M_xGetSuperObjectMember(_hSprObj, lDrawModeMask);
+}
+
+static __inline void HIE_fn_vSetSuperObjectDrawMask(struct HIE_tdstSuperObject_ *_hSprObj, long _lDrawMask)
+{
+	HIE_M_vSetSuperObjectMember(_hSprObj,lDrawModeMask, _lDrawMask);
+}
+
+static __inline void HIE_fn_SO_vSetFlags( struct HIE_tdstSuperObject_ *_hSO, unsigned long _ulFlags )
+{
+	_hSO->ulFlags = _ulFlags;
+}
+
+static __inline unsigned long HIE_fn_SO_ulGetFlags( struct HIE_tdstSuperObject_ *_hSO )
+{
+	return _hSO->ulFlags;
+}
+
 static __inline ACP_tdxBool HIE_fn_SO_bIsSuperimposed(struct HIE_tdstSuperObject_ *_hSO)
 {
     return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulSuperimposed);
@@ -142,9 +172,37 @@ static __inline void * HIE_fn_hGetSuperObjectBoundingVolume(struct HIE_tdstSuper
 		return (HIE_M_xGetSuperObjectMember(_hSprObj, hBoundingVolume));
 }
 
+static __inline void HIE_fn_vSetSuperObjectBoundingVolume(struct HIE_tdstSuperObject_ *_hSprObj, void * _hVolume)
+{
+	HIE_M_vSetSuperObjectMember(_hSprObj, hBoundingVolume, _hVolume);
+}
+
 static __inline unsigned char HIE_fn_bGetSuperObjectExcluLight(struct HIE_tdstSuperObject_ *_hSprObj)
 {
 	return (unsigned char)((_hSprObj->ulFlags & HIE_C_Flag_ExcluLight) >> 16);
+}
+
+static __inline ACP_tdxBool HIE_fn_bIsGlobalMatrixValid(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+	long lFrame;
+
+	lFrame = HIE_M_xGetSuperObjectMember(_hSprObj,lLastComputeFrame);
+	return (ACP_tdxBool) (lFrame == HIE_gs_lCurrentFrame || lFrame == HIE_C_lCounterNotValid);
+}
+
+static __inline void HIE_fn_vValidateGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+	HIE_M_vSetSuperObjectMember(_hSprObj, lLastComputeFrame, HIE_gs_lCurrentFrame);
+}
+
+static __inline MTH_tdxReal HIE_fn_fGetSuperObjectTransparenceLevel(struct HIE_tdstSuperObject_ *_hSuperObj)
+{
+	return( HIE_M_xGetSuperObjectMember( _hSuperObj,fTransparenceLevel ) );
+}
+
+static __inline void HIE_fn_vSetSuperObjectTransparenceLevel(struct HIE_tdstSuperObject_ *_hSuperObj, MTH_tdxReal _fTransparenceLevel)
+{
+	HIE_M_vSetSuperObjectMember( _hSuperObj,fTransparenceLevel,_fTransparenceLevel );
 }
 
 #include "SPO/HieMacro.h"

@@ -12,9 +12,7 @@
 #include "AI/WP_Handl.h"
 #include "FON/FonPub.h"
 
-#define AI_M_pc_GetEngineObject(p_stSuperObject) \
-    ((HIE_M_xGetSuperObjectMember(p_stSuperObject, ulTypeOfLinkedObject) != HIE_C_ulActor) ? NULL \
-     : ((struct tdstEngineObject_ *)HIE_M_xGetSuperObjectMember(p_stSuperObject, hLinkedObject.p_Void)))
+#include "GAM/Macros.h"
 
 /* 0x00488FF0 */
 tdstNodeInterpret *__cdecl fn_p_stNoActionKeyWord(
@@ -28,7 +26,7 @@ tdstNodeInterpret *__cdecl fn_p_stNoActionKeyWord(
 tdstNodeInterpret *__cdecl fn_p_stMeKeyWord(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-  M_GetSetParam_p_stEngineObjValue(p_stValue) = AI_M_pc_GetEngineObject(p_SuperObjPerso);
+  M_GetSetParam_p_stEngineObjValue(p_stValue) = M_GetEngineObject(p_SuperObjPerso);
   M_GetSetParam_Type(p_stValue) = E_vt_Perso;
   return(p_stTree);
 }
@@ -37,7 +35,7 @@ tdstNodeInterpret *__cdecl fn_p_stMeKeyWord(
 tdstNodeInterpret *__cdecl fn_p_stMainActorKeyWord(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
 {
-  M_GetSetParam_p_stEngineObjValue(p_stValue) = AI_M_pc_GetEngineObject(g_stEngineStructure.g_hMainActor);
+  M_GetSetParam_p_stEngineObjValue(p_stValue) = M_GetEngineObject(g_stEngineStructure.g_hMainActor);
   M_GetSetParam_Type(p_stValue) = E_vt_Perso;
   return(p_stTree);
 }

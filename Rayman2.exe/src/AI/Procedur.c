@@ -160,7 +160,7 @@ L_pc_body2:
     for (;;) {
         p_stNode = p_stHead;
         while (p_stNode != 0) {
-            p_stObj = (struct tdstEngineObject_ *)p_stNode->hLinkedObject.p_Void;
+            p_stObj = (struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(p_stNode);
             hStdGame = p_stObj->h_StandardGame;
             if (hStdGame != 0 && (hStdGame->ulCustomBits & GAM_C_CustBitNoAI) == 0) {
                 hBrain = p_stObj->h_Brain;
@@ -353,8 +353,6 @@ static HIE_tdstSuperObject *AI_p_stResolveUltraPerso(
     return p_stResult;
 }
 
-#define AI_PRT_hMSPrtSrc(perso)  M_GetMSHandle((perso), MSPrtSrc)
-
 #include "GLI/watrplan.h"
 
 #define AI_C_ACTION_CHANGE_COMPORT            8
@@ -377,16 +375,7 @@ tdstNodeInterpret *AI_g_a_p_stLoopTree[50];
 
 #define AI_C_EM_ModeStoppingProgram  2
 
-/* 0x00472450 */
-static __inline HIE_tdstSuperObject *fn_hGetSuperObjectInChannel(CHN_tdxHandleToChannelArray hChannelArray, unsigned short uwChannelNumber)
-{
-	return (hChannelArray) ? hChannelArray[uwChannelNumber].hSupObject : NULL;
-}
-
-static __inline void fn_v3dDataSetDrawMask(MS_tdxHandleTo3dData _h3dData,long _lDrawMask)
-{
-	_h3dData->lDrawMask = _lDrawMask;
-}
+#include "GAM/Actions/3dData.h"
 
 extern void fn_vAskToDisplayVignette(char *szName);
 
@@ -399,15 +388,6 @@ extern void fn_vAskToDisplayVignette(char *szName);
 #include "AGO/AGO_pub.h"
 
 #include "GAM/GamOpt.h"
-
-#define AI_3D_M_pGlobalMatrix(so)  HIE_fn_hGetSuperObjectGlobalMatrix((so))
-#define AI_3D_M_pEngineObj(so)     HIE_fn_hGetSuperObjectObject((so))
-#define AI_3D_M_hDynam(so)         (((struct tdstEngineObject_ *)AI_3D_M_pEngineObj(so))->h_Dynam)
-
-static __inline void fn_v3dDataSetAnimMatrixHasChanged(MS_tdxHandleTo3dData h_3dData)
-{
-	h_3dData->bAnimMatrixChanged = TRUE;
-}
 
 #include "AI/GSParam.h"
 
@@ -2604,7 +2584,7 @@ tdstNodeInterpret *__cdecl fn_p_stChangePersoHorizSighting(
 
     hGlobalMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso);
     hLocalMatrix  = HIE_fn_hGetSuperObjectMatrix(hNewSuperObjPerso);
-    hDynam        = AI_3D_M_hDynam(hNewSuperObjPerso);
+    hDynam        = M_GetMSHandle(hNewSuperObjPerso,Dynam);
 
     stSightVector.xZ = 0.0f;
 
@@ -5109,7 +5089,7 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
 
         if ( MTH_M_bGreaterEqual(xAnalogForce, xCenterValue) )
         {
-            pPersoGlobal = AI_3D_M_pGlobalMatrix(p_SuperObjPerso);
+            pPersoGlobal = HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso);
 
             if (iMovementPlane == 2)
             {
@@ -5125,7 +5105,7 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
                 }
 
                 POS_fn_vGetRotationVector(pPersoGlobal, &p_stTmpV0, &p_stTmpV1, &p_stTmpV2);
-                POS_fn_vGetRotationVector(AI_3D_M_pGlobalMatrix(hCamera), &p_stCamV0, &p_stCamV1, &p_stCamV2);
+                POS_fn_vGetRotationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hCamera), &p_stCamV0, &p_stCamV1, &p_stCamV2);
                 xDotX = MTH3D_M_xDotProductVector(p_stTmpV0, p_stCamV0);
                 xDotX = MTH_M_xMul(
                     MTH_M_xSign(xDotX),
@@ -5171,7 +5151,7 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
 
                 stK.xX = MTH_C_ZERO; stK.xY = MTH_C_ZERO; stK.xZ = MTH_C_ONE;
 
-                POS_fn_vGetTranslationVector(AI_3D_M_pGlobalMatrix(hCamera), &stI);
+                POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hCamera), &stI);
                 POS_fn_vGetTranslationVector(pPersoGlobal, &stJ);
 
                 MTH3D_M_vSubVector(&stJ, &stI, &stJ);
@@ -5188,7 +5168,7 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
                 if (bVectorToTargetIsNull || (iYValue < 0) || MTH_M_bGreater(MTH_M_xAbs(stJ.xZ), MTH_M_xFloatToReal(0.8f)))
                 {
 
-                    POS_fn_vGetRotationVector(AI_3D_M_pGlobalMatrix(hCamera), &p_stTmpV0, &p_stTmpV1, &p_stTmpV2);
+                    POS_fn_vGetRotationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hCamera), &p_stTmpV0, &p_stTmpV1, &p_stTmpV2);
                     stJ = *p_stTmpV1;
                     stJ.xZ = MTH_C_ZERO;
                     if (MTH3D_M_bIsNullVector(&stJ))
@@ -5208,7 +5188,7 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
 
                     if (MTH3D_M_bIsNullVector(&stJ))
                     {
-                        POS_fn_vGetRotationVector(AI_3D_M_pGlobalMatrix(hCamera), &p_stTmpV0, &p_stTmpV1, &p_stTmpV2);
+                        POS_fn_vGetRotationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hCamera), &p_stTmpV0, &p_stTmpV1, &p_stTmpV2);
                         stJ = *p_stTmpV2;
                         stJ.xZ = MTH_C_ZERO;
                         if (MTH3D_M_bIsNullVector(&stJ))
@@ -5266,8 +5246,8 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
                         if MTH_M_bDifferentZero(xTrueAnalogForce)
                         if ( iRotationAsked == 1 )
                         {
-                            pPersoGlobal = AI_3D_M_pGlobalMatrix(p_SuperObjPerso);
-                            hDynam = AI_3D_M_hDynam(p_SuperObjPerso);
+                            pPersoGlobal = HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso);
+                            hDynam = M_GetMSHandle(p_SuperObjPerso,Dynam);
                             if (pPersoGlobal != NULL)
                             {
 
@@ -7578,15 +7558,18 @@ tdstNodeInterpret *__cdecl fn_p_st_FootPath_AddFootPrint(
 tdstNodeInterpret *__cdecl fn_p_st_FootPath_Clear(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    void *hMSPrtSrc = AI_PRT_hMSPrtSrc(p_SuperObjPerso);
 
-    if (hMSPrtSrc != NULL)
-    {
-        void *hFootPath = fn_hMSPrtSrcGetFootPath(hMSPrtSrc);
-        if (hFootPath != NULL)
-            fn_v_FootPath_ReInit((tdstFootPath *)hFootPath);   /* 0x40c4b0 */
-    }
-    return p_stTree;
+	MS_tdxHandleToMSPrtSrc			hMSPrtSrc;
+	GAM_tdxHandleToFootPathEffect	hFootPath;
+
+	hMSPrtSrc = M_GetMSHandle(p_SuperObjPerso,MSPrtSrc);
+	if (hMSPrtSrc != NULL)
+	{
+		hFootPath = fn_hMSPrtSrcGetFootPath( hMSPrtSrc );
+		if (hFootPath != NULL)
+			fn_v_FootPath_ReInit( hFootPath );
+	}
+	return(p_stTree);
 }
 
 /* 0x00472A00 */

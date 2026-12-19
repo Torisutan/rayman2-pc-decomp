@@ -993,7 +993,7 @@ void __cdecl GAM_PC_fn_vProtectFlaggedObjects(int _bSkipTamper)
     p_stChild = gp_stDynamicWorld->hFirstElementDyn;
     while (p_stChild != NULL)
     {
-        p_stObj = (struct tdstEngineObject_ *)p_stChild->hLinkedObject.p_Void;
+        p_stObj = (struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(p_stChild);
         hStdGame = p_stObj->h_StandardGame;
         if (hStdGame != NULL && (hStdGame->ulCustomBits & GAM_C_CustBitProtection) != 0)
         {

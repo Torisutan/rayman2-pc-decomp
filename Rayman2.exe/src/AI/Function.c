@@ -124,11 +124,9 @@ AI_fn_v_RayTestPersoAndStoreActorHit(HIE_tdstSuperObject *hCurrentPerso)
             &g_stCollideResultVector,
             &hSuperObjectHit))
     {
-
-        while (hSuperObjectHit != NULL
-               && hSuperObjectHit->ulTypeOfLinkedObject != AI_C_HIE_C_ulActor)
+        while (HIE_fn_bIsSuperObjectValid (hSuperObjectHit) && HIE_fn_ulGetSuperObjectType(hSuperObjectHit)!=HIE_C_ulActor)
         {
-            hSuperObjectHit = hSuperObjectHit->hFatherDyn;
+            hSuperObjectHit = HIE_fn_hGetSuperObjectFather(hSuperObjectHit);
         }
         if (hSuperObjectHit != NULL)
             g_hSuperObjectHit = hSuperObjectHit;
@@ -172,15 +170,7 @@ AI_fn_b_PersoIsRayTarget(HIE_tdstSuperObject *hCurrentPerso,
 #include "AI/GSParam.h"
 #include "AI/StrIntel.h"
 
-/* 0x0047A590 */
-static __inline unsigned char AI_F1_uc3dDataGetBrainComputationFrequency(MS_tdxHandleTo3dData h_3dData)
-{
-    return (unsigned char)(h_3dData ? h_3dData->ucBrainComputationFrequency : 1);
-}
-static __inline unsigned char AI_F1_uc3dDataGetLightComputationFrequency(MS_tdxHandleTo3dData h_3dData)
-{
-    return (unsigned char)(h_3dData ? h_3dData->ucLightComputationFrequency : 1);
-}
+#include "GAM/Actions/3dData.h"
 
 #include "GAM/STRUCTUR/Engmode.h"
 
@@ -222,12 +212,6 @@ extern unsigned short __cdecl fn_xMaskOfObstacle(void *_p_stObstacle);
 
 #include "AI/DsgMem.h"
 #define AI_GBA_C_VALID_GET  1
-
-/* 0x00480950 */
-static __inline HIE_tdstSuperObject *fn_hGetSuperObjectInChannel(CHN_tdxHandleToChannelArray hChannelArray, unsigned short uwChannelNumber)
-{
-	return (hChannelArray) ? hChannelArray[uwChannelNumber].hSupObject : NULL;
-}
 
 #include "IPT/IPT.h"
 
@@ -482,10 +466,10 @@ void __cdecl fn_vComputeCollideResult(HIE_tdstSuperObject *hSender)
                 {
                     bDynamCollide = 1;
 
-                    while (hSuperObjectHit != NULL && hSuperObjectHit->ulTypeOfLinkedObject != AI_C_HIE_C_ulActor)
+                    while (HIE_fn_bIsSuperObjectValid (hSuperObjectHit) && HIE_fn_ulGetSuperObjectType(hSuperObjectHit)!=HIE_C_ulActor)
                     {
 
-                        hSuperObjectHit = hSuperObjectHit->hFatherDyn;
+                        hSuperObjectHit = HIE_fn_hGetSuperObjectFather(hSuperObjectHit);
                     }
 
                     if (hSuperObjectHit != NULL)
@@ -519,10 +503,10 @@ void __cdecl fn_vComputeCollideResult(HIE_tdstSuperObject *hSender)
                         if (HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hCurrentPerso, &g_stCollideResultPoint, &g_stCollideResultVector, &hSuperObjectHit))
                         {
 
-                            while (hSuperObjectHit != NULL && hSuperObjectHit->ulTypeOfLinkedObject != AI_C_HIE_C_ulActor)
+                            while (HIE_fn_bIsSuperObjectValid (hSuperObjectHit) && HIE_fn_ulGetSuperObjectType(hSuperObjectHit)!=HIE_C_ulActor)
                             {
 
-                                hSuperObjectHit = hSuperObjectHit->hFatherDyn;
+                                hSuperObjectHit = HIE_fn_hGetSuperObjectFather(hSuperObjectHit);
                             }
 
                             if (hSuperObjectHit != NULL)
@@ -4080,7 +4064,7 @@ tdstNodeInterpret *__cdecl fn_p_stComputeRebondVector(
 
     MTH3D_M_vMulScalarVector(&stReactionVector, xCoefAbsorption, &stReactionVector);
 
-    p_stValue->eType = E_vt_Vector;
+    M_GetSetParam_Type(p_stValue) = E_vt_Vector;
     M_GetSetParam_stVectorValue(p_stValue) = stReactionVector;
     return p_stTree;
 }
@@ -4512,7 +4496,7 @@ tdstNodeInterpret *__cdecl fn_p_GetComputationFrequency(
     switch( eFuncId )
     {
     case eFunc_GetBrainFrequency:
-        ucFrequency = AI_F1_uc3dDataGetBrainComputationFrequency( M_GetMSHandle(hPerso,3dData) );
+        ucFrequency = fn_uc3dDataGetBrainComputationFrequency( M_GetMSHandle(hPerso,3dData) );
         M_GetSetParam_ucValue(p_stValue) = ucFrequency;
         M_GetSetParam_Type	 (p_stValue) = E_vt_0To255;
         break;
@@ -4524,7 +4508,7 @@ tdstNodeInterpret *__cdecl fn_p_GetComputationFrequency(
         break;
 
     case eFunc_GetLightFrequency:
-        ucFrequency = AI_F1_uc3dDataGetLightComputationFrequency( M_GetMSHandle(hPerso,3dData) );
+        ucFrequency = fn_uc3dDataGetLightComputationFrequency( M_GetMSHandle(hPerso,3dData) );
         M_GetSetParam_ucValue(p_stValue) = ucFrequency;
         M_GetSetParam_Type	 (p_stValue) = E_vt_0To255;
         break;

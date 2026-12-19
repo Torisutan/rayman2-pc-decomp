@@ -50,6 +50,7 @@ extern CPA_EXPORT SndBool SND_fn_bIsMusicPlayingSound(void);
 /* 0x00451790 */
 extern CPA_EXPORT SND_tdstBlockEvent* SND_fn_pstGetLastEventForObjectTypeSound(long type);
 
+#define EVT_FANTOME_PTR NULL
 #define SND_C_OBJET_FANTOME -1
 
 #define SND_C_LINE_FANTOME ((long)NULL)
