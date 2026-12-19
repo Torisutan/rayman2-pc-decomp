@@ -34,9 +34,6 @@ typedef long (__cdecl *pfn_SetCommonData_t)(char const *, void *);
 
 pfn_SetCommonData_t GLI_g_pfn_SetCommonData;
 
-typedef long (__cdecl *pfn_GetDllInfo_t)(char const *, void *);
-typedef long (__cdecl *pfn_SetCommonFct_t)(char const *, void *);
-
 long g_lGliInit = 0;
 
 static long GLI_PC_s_bFirstInitPending = 1;   /* 0x0049FD0C */

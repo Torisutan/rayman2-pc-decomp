@@ -35,12 +35,7 @@ POS_tdstCompletePosition *POS_g_p_stIdentityMatrix;   /* 0x00510BA0 */
 /* 0x004A10D4 */
 MTH_tdxReal MEC_g_xClimbSpeedLimit = 0.7f;
 
-typedef unsigned long     (__cdecl *t_fn_ulStandardGameGetCustomBits)(HIE_tdstSuperObject *);
-
 #include "GAM/Actions/CollSet.h"
-
-#define fn_RT_ulStandardGameGetCustomBitsSO \
-    ((t_fn_ulStandardGameGetCustomBits)fn_ulStandardGameGetCustomBitsSO)
 
 static __inline void POS_fn_vForcedRotation(POS_tdxHandleToPosition _hPosition, MTH3D_tdstMatrix *pRotation)
 {
@@ -72,7 +67,7 @@ long MEC_fn_lComputeCall(DNM_tdstDynamics *p_stDynamic,
 
     MTH3D_M_vSubVector(&stVector, p_stCurrentPosition, p_stPreviousPosition);
 
-    if ((fn_RT_ulStandardGameGetCustomBitsSO(hSupObj) & C_ulDNM_RAYMAN_CUSTOM_BIT)
+    if ((fn_ulStandardGameGetCustomBitsSO(hSupObj) & C_ulDNM_RAYMAN_CUSTOM_BIT)
             == C_ulDNM_RAYMAN_CUSTOM_BIT)
     {
         lCall = MTH_M_xRealToLong(MTH_M_xAdd(

@@ -14,12 +14,6 @@
 /* 0x004A6974 */
 long COL_g_lMaxNumberOfCollisions = COL_C_xMaxNumberOfCollisions;
 
-/* 0x494811 */
-typedef int           (__cdecl *tMakeOneObjFromManyZdx)(unsigned int ucType, void *hChar);
-typedef void          (__cdecl *tStaticCollTree)(void *hChar, void *hSector, int hZdm,
-                                                  void *pStart, void *pEnd);
-typedef char          (__cdecl *tIsSectorVirtual)(void *hSector);
-
 /* 0x00494420 */
 void fn_vNewTestStaticCollideFor2Characters(HIE_tdstSuperObject *hCharacter,
                                                    ACP_tdxHandleOfObject _hDynamicZdm,

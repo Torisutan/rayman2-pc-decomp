@@ -36,11 +36,6 @@ static const unsigned long TFMT_C_xEpsilon_bits  = 0x38D1B717u;
 /* 0x004FF940 */
 MTH_tdxReal TFMT_ga_fLetterSpacing[TFMT_MAX_WIDTHTABLEELMENT] ;
 
-#define TFMT_RT_uwGetObjTableCount(h) ((short)fn_uwGetObjectTableNumberOfelements((void *)(h)))
-
-#define TFMT_RT_vCopyObjectBetweenTables(hTgt, hSrc, uwTgt, uwSrc) \
-    fn_vCopyObjectFromObjectTabletoAnother((tdxHandleToObjectsTablesList)(hTgt), \
-        (tdxHandleToObjectsTablesList)(hSrc), (unsigned short)(uwTgt), (unsigned short)(uwSrc))
 /* 0x00446590 */
 static __inline unsigned char fn_ucToTableElement ( int _n )
 {
@@ -286,7 +281,7 @@ short __cdecl TFMT_wPositionModulesAccordingToText(
     MTH_tdxReal xJustificationShift;
     short wNbCharsInCurrentLine, wCurrentChar = 0, wCurrentLine = 0;
     tdxHandleToObjectsTablesList hTargetObjectTable = fn_h3dDataGetCurrentObjectsTable(M_GetMSHandle(_hSuperObjPerso,3dData));
-    short wNbObjectsInTargetTable = TFMT_RT_uwGetObjTableCount(hTargetObjectTable);
+    short wNbObjectsInTargetTable = fn_uwGetObjectTableNumberOfelements(hTargetObjectTable);
 
     char *pszInitText = _pszText, *pszEndText = _pszText + (_lEnd >= 0 ? _lEnd : strlen(_pszText));
 
@@ -336,7 +331,7 @@ short __cdecl TFMT_wPositionModulesAccordingToText(
                     wSourceObject = (short) ( ucTemp + OffsetObjectTable ) ;
                 }
 
-                wNbObjectsInSourceTable = TFMT_RT_uwGetObjTableCount(_p_stStatus->hSourceObjectTable);
+                wNbObjectsInSourceTable = fn_uwGetObjectTableNumberOfelements(_p_stStatus->hSourceObjectTable);
                 if ( wSourceObject < 0 || wSourceObject >= wNbObjectsInSourceTable )
                 {
                     wSourceObject = 0;
@@ -346,7 +341,7 @@ short __cdecl TFMT_wPositionModulesAccordingToText(
                     POS_tdstCompletePosition *hChannelLocalMatrix;
                     HIE_tdstSuperObject *hChannelSuperObject;
 
-                    TFMT_RT_vCopyObjectBetweenTables(hTargetObjectTable, _p_stStatus->hSourceObjectTable, wCurrentChar, wSourceObject);
+                    fn_vCopyObjectFromObjectTabletoAnother(hTargetObjectTable, _p_stStatus->hSourceObjectTable, wCurrentChar, wSourceObject);
 
                     hChannelSuperObject = fn_hGetSuperObjectInChannel(fn_h3dDataGetChannelSOList(M_GetMSHandle(_hSuperObjPerso,3dData)), wCurrentChar);
                     if ( hChannelSuperObject )
@@ -409,7 +404,7 @@ short __cdecl TFMT_wPositionModulesAccordingToText(
 
     while ( wCurrentChar < wNbObjectsInTargetTable )
     {
-        TFMT_RT_vCopyObjectBetweenTables(hTargetObjectTable, _p_stStatus->hSourceObjectTable, wCurrentChar, 0);
+        fn_vCopyObjectFromObjectTabletoAnother(hTargetObjectTable, _p_stStatus->hSourceObjectTable, wCurrentChar, 0);
         wCurrentChar ++;
     }
 

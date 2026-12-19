@@ -12,9 +12,6 @@ MTH_tdxReal gs_fCoefOfMultiplicationForAnimatedTexture = MTH_C_ZERO;
 unsigned long  gs_lActualRefreshNumberForScolledTextures = 0;
 #define GLI_g_ulDefaultHandle70     (*(unsigned long *)&gs_fCoefOfMultiplicationForAnimatedTexture)
 
-/* 0x443360 */
-typedef void (__cdecl *pfn_FinalizeMaterial_t)(int);
-
 #include "GLI/light.h"
 
 /* 0x00424bd0 */

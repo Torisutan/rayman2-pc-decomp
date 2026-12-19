@@ -25,14 +25,6 @@
 
 #include "SND/SND.h"
 
-/* 0x504840 */
-typedef void (__cdecl *pfn_GLI_DRV_xInitDriver_t)(HWND, DWORD, DWORD, DWORD, DWORD);
-
-typedef long (__cdecl *pfn_SetCommonData_t)(char const *, void *);
-
-typedef long (__cdecl *pfn_GetDllInfo_t)(char const *, void *);
-typedef long (__cdecl *pfn_SetCommonFct_t)(char const *, void *);
-
 #define GLI_K_xRefreshRateMin  (40.0f)
 #define GLI_K_xRefreshRateMax  (210.0f)
 

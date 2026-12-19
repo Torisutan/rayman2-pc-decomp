@@ -1061,9 +1061,6 @@ L_epi:;
 /* 0x510BF0 */
 void GAM_PC_fn_vFreeMmgTableAndHelperDll(void)
 {
-    /* 0x0049C080 */
-    typedef void (__stdcall *pfn_iat_t)(void *);
-
     unsigned int *p_ulMMGTable = MMG_PC_g_p_ulMMGTable;   /* 0x00510BA4 */
     if (p_ulMMGTable != NULL)
     {
