@@ -4,26 +4,6 @@
 #include "SND/SND.h"
 #include "SND/SND_globals.h"
 
-typedef void (__stdcall *t_SND_fn_vEnterCriticalSectionThreadSnd)(void);
-typedef void (__stdcall *t_SND_fn_vQuitCriticalSectionThreadSnd)(void);
-typedef int  (__stdcall *t_SND_fn_bEnterCriticalSectionForDriverThreadSnd)(void);
-typedef void (__stdcall *t_SND_fn_vMouchardThreadsnd)(const char *szFile, int iLine);
-
-#define SND_RT_fn_vEnterCriticalSectionThreadSnd \
-    SND_fn_vEnterCriticalSectionThreadSnd_
-#define SND_RT_fn_vQuitCriticalSectionThreadSnd \
-    SND_fn_vQuitCriticalSectionThreadSnd
-#define SND_RT_fn_vMouchardThreadsnd(szFile, iLine) \
-    SND_fn_vMouchardThreadsnd((char *)(szFile), (long)(iLine))
-#define SND_RT_fn_bEnterCriticalSectionForDriverThreadSnd \
-    SND_fn_bEnterCriticalSectionForDriverThreadSnd
-
-typedef void (__stdcall *t_SND_fn_vDisplayError)(unsigned short, const char *);
-
-#define SND_RT_fn_vDisplayError(uwErr, szMsg) \
-    SND_fn_vDisplayError((uwErr), (char *)(szMsg))
-
-#define SND_C_szEmpty                     ("")
 #include "SND/snderr.h"
 
 #include "SND/sndres.h"
@@ -212,13 +192,10 @@ void __stdcall SND_pc_fn_vSetSupervisaterActiveDefault(void)                    
 #endif
 
 /* 0x004584F0 */
-typedef void (__stdcall *t_SND_fn_vFreeSndEx)(unsigned char, void *);
-
 typedef void (__stdcall *t_SND_fn_vSetDopplerFactorSxd)(SndReal);
 #if defined(_DLL_COMPILATION_MODE)
 static t_SND_fn_vSetDopplerFactorSxd g_pfn_SND_SetDopplerFactorSxd;
 #endif
-typedef void (__cdecl *t_SND_fn_vSetDopplerFactorSnd)(long);
 
 /* 0x00455B50 */
 typedef void (__stdcall *t_SND_fn_vKillEventToObject)(long indice, void *asso);
@@ -228,11 +205,6 @@ t_SND_fn_vKillEventToObject g_pfn_SND_KillEventToObject;
 #define SND_M_g_pfnKillEventToObject  (g_pfn_SND_KillEventToObject)
 #endif
 
-/* 0x00452780 */
-typedef void (__cdecl *t_SND_fn_get_param_objet)(
-    long lPcExtra, long indice, long type, void *evt,
-    void *pstSoundParam, long rDeTune);
-
 /* 0x00455C20 */
 typedef void (__stdcall *t_SND_fn_vAddHistoric)(
     SND_tduRefEvt evt, long indice, long type, void *asso, tdstBlockResourceMem *res);
@@ -241,10 +213,6 @@ typedef void (__stdcall *t_SND_fn_vAddHistoric)(
 t_SND_fn_vAddHistoric g_pfn_SND_AddHistoric;
 #define SND_M_g_pfnAddHistoric   (g_pfn_SND_AddHistoric)
 #endif
-
-#define EVT_FANTOME_PTR NULL
-
-#define SND_C_NO_DETUNING  0
 
 /* 0x00455B10 */
 typedef void (__stdcall *t_SND_fn_vAddEventToObject)(long, long, void *, SND_tduRefEvt);
@@ -267,10 +235,6 @@ typedef void (__stdcall *t_SND_fn_vSetPosMicro)(void *pMicro, MicroParam *par);
 t_SND_fn_vSetPosMicro g_pfn_SND_SetPosMicro;
 #define SND_M_g_pfnSetPosMicro  (g_pfn_SND_SetPosMicro)
 #endif
-/* 0x00452510 */
-typedef void (__cdecl   *t_SND_fn_get_param_objet2)(long indice, long type,
-                                                    void *evt, void *par,
-                                                    long rDeTune, void *prefill);
 
 typedef void (__stdcall *t_SND_SynchroFn)(void);
 #if defined(_DLL_COMPILATION_MODE)
@@ -304,8 +268,6 @@ typedef void (__stdcall *t_SND_fn_vAddVolumeLine)(void *pLine);
 t_SND_fn_vAddVolumeLine g_pfn_SND_AddVolumeLine;
 #define SND_M_g_pfnAddVolumeLine  (g_pfn_SND_AddVolumeLine)
 #endif
-
-#define SNDERR_MAX_DISPLAYED_ERROR  0x10
 
 #if defined(_DLL_COMPILATION_MODE)
 
