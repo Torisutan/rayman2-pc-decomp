@@ -60,6 +60,7 @@ unsigned char __cdecl SNA_fn_bGetHandleToRelocationTableInBigFile(SNA_PC_tdstStr
 #define SNA_p_iAskInsertCd(t, c, s) Erm_fn_iMessageBox((char *)(t), (char *)(c), (unsigned int)(s))
 
 #define SNA_C_lRelocTableSize   2560
+SNA_tdstFixInfo SNA_g_stFixInfo = { 0 };   /* 0x004B72F0 */
 /* 0x4B7354 */
 int SNA_g_bLoadListsSorted = 0;
 SNA_PC_tdstGptTable *SNA_g_PTCRelocationTable = NULL;   /* 0x004B7358 */

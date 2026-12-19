@@ -26,11 +26,6 @@
 
 #include "GAM/Actions/SectInfo.h"
 
-unsigned int *GAM_PC_g_p_ulFixInfo;          /* 0x4B72F0 */
-int           GAM_PC_g_lFixInfoAnchor1;      /* 0x4B72F4 */
-int           GAM_PC_g_lFixInfoAnchor2;      /* 0x4B72F8 */
-int           GAM_PC_g_lFixInfoAnchor3;      /* 0x4B72FC */
-
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"
 #include "GLD/GLD_Pub.h"
 #include "GLI/Vpt3D.h"

@@ -36,9 +36,6 @@ void fn_vInitAllObjectsWhenNewGameStart(void)
 
 #include "DNM/DNM_types.h"
 
-unsigned long GAM_PC_g_ulNbFixObject;        /* 0x004B7300 */
-unsigned long GAM_PC_g_a_ulFixObject[21];    /* 0x004B7304 */
-
 #include "SCT/Sector.h"
 
 #pragma intrinsic(memcpy)

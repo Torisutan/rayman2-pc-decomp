@@ -59,6 +59,7 @@ static __inline POS_tdstCompletePosition *fn_p_st3dDataGetMatrix(MS_tdxHandleTo3
     { return &(h_3dData->stGLIObjectMatrix); }
 #include "GAM/ZeMem.h"
 #include "GAM/Objinit.h"
+#include "MMG/SNA_reloc.h"
 
 void __cdecl fn_vInsertLightInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstSuperObject *hCharacter);
 
@@ -104,8 +105,8 @@ ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject)
 {
     unsigned char ucIndex;
 
-    for (ucIndex = 0; (unsigned long)ucIndex < GAM_PC_g_ulNbFixObject; ucIndex++)
-        if (GAM_PC_g_a_ulFixObject[ucIndex] == (unsigned long)p_stObject)
+    for (ucIndex = 0; (unsigned long)ucIndex < SNA_g_stFixInfo.ulNbFixObject; ucIndex++)
+        if (SNA_g_stFixInfo.a_ulFixObject[ucIndex] == (unsigned long)p_stObject)
             return 1;
     return 0;
 }

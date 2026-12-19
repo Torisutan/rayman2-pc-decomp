@@ -12,6 +12,10 @@ struct GEO_tdstGeometricObject_ *GLI_g_hMenuBackgroundObject = NULL;   /* 0x004A
 void                            *GLI_gp_stMenuBackgroundElement = NULL;   /* 0x004A7250 */
 static float GLI_PC_g_afColourGridAngle[5] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f};   /* 0x004A7254 */
 
+void GLI_fn_vInitMenuBackground(void)
+{
+}
+
 void __cdecl GLI_fn_vComputeColorsForMenuBackground(void)
 {
     signed char   a_cColumnSample[6];

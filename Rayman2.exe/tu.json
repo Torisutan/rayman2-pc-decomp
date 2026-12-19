@@ -1252,6 +1252,11 @@
    "toolchain": "vc5sp3"
   },
   {
+   "src": "src/SAI/MmgSai.c",
+   "flags": [],
+   "toolchain": "vc5sp3"
+  },
+  {
    "src": "src/SAI/SAI_globals.c",
    "flags": [],
    "toolchain": "vc5sp3"

@@ -82,6 +82,10 @@ void __cdecl fn_vWaterStreakEffect(void *_p_stViewportAttr, void *_hCharacter, l
         fn_vTreatWaterStreak(hWaterStreak, lElapsedTime);
     }
 }
+
+void fn_vInitWaterStreakEffect(void)
+{
+}
 static ACP_tdxIndex     gs_a2a6_xUV[2][6] = { {0,1,3,1,2,3}, {1,0,2,0,3,2} }; /* 0x0049F868 */
 static ACP_tdxIndex     gs_a4a2_xChangeSign[4][2] = { { 0, 0}, { 1, 0}, { 0, 1}, { 1,0} }; /* 0x0049F880 */
 

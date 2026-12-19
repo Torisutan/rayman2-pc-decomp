@@ -13,6 +13,7 @@
 #include "GAM/GAM_types.h"
 
 #include "GAM/Actions/StdGame.h"
+#include "GAM/effect.h"
 #include "GAM/TextFrmt.h"
 #include "GMT/GMT_types.h"
 #include "GEO/GeoBdVol.h"
@@ -198,7 +199,7 @@ void __cdecl fn_vLoadFix(void)
     p_stKeyFrames = (tdstKeyFrame *)SNA_fn_vReadPointerFromGlobalPointersFile();         /* 0x50028C */
     p_stEvents = (tdstEvent *)SNA_fn_vReadPointerFromGlobalPointersFile();               /* 0x500298 */
     p_stMorphData = (tdstMorphData *)SNA_fn_vReadPointerFromGlobalPointersFile();        /* 0x500288 */
-    GAM_PC_g_p_ulFixInfo = (unsigned int *)SNA_fn_vReadPointerFromGlobalPointersFile(); /* 0x4B72F0 */
+    SNA_g_stFixInfo.p_ulFixInfo = (unsigned int *)SNA_fn_vReadPointerFromGlobalPointersFile(); /* 0x4B72F0 */
 
     SNA_fn_vCloseGlobalPointersFile();
     if (SNA_PC_fn_bProtectionGate() != 0)
@@ -469,7 +470,7 @@ void fn_vFirstInitEngine(void)
     POS_fn_vSetIdentityMatrix(&g_stEngineStructure.stMainCharacterPosition);  /* 0x004447e0 */
     POS_fn_vSetIdentityMatrix(&g_stEngineStructure.stMainCameraPosition);  /* 0x004447e0 */
     g_stEngineStructure.bResurection = 0;
-    SND_PrintUsedStaticMemory();
+    fn_vInitWaterStreakEffect();   /* 0x403290 */
     SHW_fn_vInitShadow(g_stEngineStructure.hGLDDevice);
     HIE_fn_vCreateMatrixStack();   /* 0x0045b740 */
     GEO_fn_vInitBoundingVolumeMaterial();
@@ -616,13 +617,13 @@ void fn_vInitLevelLoop(void)
         sprintf(szPath480, "%s\\%s\\%s.gpt",fn_szGetLevelsDataPath(), fn_p_szGetLevelName(), fn_p_szGetLevelName());
         SNA_fn_xReadOpenGlobalPointersFile(szPath480);
 
-        GAM_PC_g_ulNbFixObject = SNA_fn_vReadPointerFromGlobalPointersFile();
+        SNA_g_stFixInfo.ulNbFixObject = SNA_fn_vReadPointerFromGlobalPointersFile();
         {
             /* 0x403a97 */
-            for (uIdx = 0; uIdx < GAM_PC_g_ulNbFixObject; uIdx++)
+            for (uIdx = 0; uIdx < SNA_g_stFixInfo.ulNbFixObject; uIdx++)
             {
                 struct tdstEngineObject_ *p_stObject = (struct tdstEngineObject_ *)SNA_fn_vReadPointerFromGlobalPointersFile();
-                GAM_PC_g_a_ulFixObject[uIdx] = (unsigned long)p_stObject;
+                SNA_g_stFixInfo.a_ulFixObject[uIdx] = (unsigned long)p_stObject;
                 if (fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame) != 0)
                 {
                     int iSaveBlock488;
@@ -630,7 +631,7 @@ void fn_vInitLevelLoop(void)
                     struct tdstEngineObject_ *p_stActor = M_GetEngineObject(p_stSuperObj);
 
                     fn_vStandardGameSetSuperObject(p_stActor->h_StandardGame, p_stSuperObj);
-                    GAM_PC_g_a_ulFixObject[uIdx] = (unsigned long)p_stActor;
+                    SNA_g_stFixInfo.a_ulFixObject[uIdx] = (unsigned long)p_stActor;
                     SNA_fn_vReadStructureFromGlobalPointersFile((int *)&p_stActor->h_3dData->stGLIObjectMatrix, sizeof(POS_tdstCompletePosition));
                     p_stSuperObj->ulFlags = SNA_fn_vReadPointerFromGlobalPointersFile();
                     SNA_fn_vReadStructureFromGlobalPointersFile(&iSaveBlock488, 4);
@@ -662,11 +663,11 @@ void fn_vInitLevelLoop(void)
 
         {
             unsigned int v = SNA_fn_vReadPointerFromGlobalPointersFile();
-            if (GAM_PC_g_p_ulFixInfo != (unsigned int *)0)
+            if (SNA_g_stFixInfo.p_ulFixInfo != (unsigned int *)0)
             {
-                *GAM_PC_g_p_ulFixInfo = v;
+                *SNA_g_stFixInfo.p_ulFixInfo = v;
                 if (v != 0)
-                    *(unsigned int **)(v + 4) = GAM_PC_g_p_ulFixInfo;
+                    *(unsigned int **)(v + 4) = SNA_g_stFixInfo.p_ulFixInfo;
             }
         }
         {
@@ -682,18 +683,18 @@ void fn_vInitLevelLoop(void)
         }
         {
             unsigned int v = SNA_fn_vReadPointerFromGlobalPointersFile();
-            if (GAM_PC_g_lFixInfoAnchor1 != 0 && v != 0)
-                *(int *)(v + 4) = GAM_PC_g_lFixInfoAnchor1;
+            if (SNA_g_stFixInfo.lFixInfoAnchor1 != 0 && v != 0)
+                *(int *)(v + 4) = SNA_g_stFixInfo.lFixInfoAnchor1;
         }
         {
             unsigned int v = SNA_fn_vReadPointerFromGlobalPointersFile();
-            if (GAM_PC_g_lFixInfoAnchor2 != 0 && v != 0)
-                *(int *)(v + 4) = GAM_PC_g_lFixInfoAnchor2;
+            if (SNA_g_stFixInfo.lFixInfoAnchor2 != 0 && v != 0)
+                *(int *)(v + 4) = SNA_g_stFixInfo.lFixInfoAnchor2;
         }
         {
             unsigned int v = SNA_fn_vReadPointerFromGlobalPointersFile();
-            if (GAM_PC_g_lFixInfoAnchor3 != 0 && v != 0)
-                *(int *)(v + 4) = GAM_PC_g_lFixInfoAnchor3;
+            if (SNA_g_stFixInfo.lFixInfoAnchor3 != 0 && v != 0)
+                *(int *)(v + 4) = SNA_g_stFixInfo.lFixInfoAnchor3;
         }
 
         SNA_fn_vReadStructureFromGlobalPointersFile((void *)&g_stObjectTypes, sizeof(tdstObjectType));

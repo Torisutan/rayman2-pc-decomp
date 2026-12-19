@@ -28,13 +28,11 @@
 
 
 
-
 #include <string.h>
 
 #include "SAI/SAI.h"
 #include "ERM/CpaError.h"
 #include "SAI/ErmSai.h"
-#include "MMG/MMG_alloc.h"
 #include "MMG/MMG_pubaccess.h"
 #include "MMG/MMG_globals.h"
 #include "MMG/CpaMmg.h"
@@ -43,15 +41,6 @@
 
 
 
-
-
-
-
-
-
-
-
-#include "AI/AI_Proto.h"
 
 
 /* 0x0044a000 */
@@ -63,24 +52,15 @@ SAI_tdxHandleToListEntry __cdecl SAI_fn_hCreateAListEntry(void)
     SAI_tdxHandleToListEntry hListEntry;
 
 
-    Mmg_fn_v_SetModeAlloc(g_ucSAIModuleId, SAI_g_ucMemoryBlockUsed, 0);
-    hListEntry = (SAI_tdxHandleToListEntry)
-        fn_p_vGenAlloc(sizeof(SAI_tdstListEntry), 0);
-
-
-
-#line 73 "SAI_Priv.c"
-    AI_fn_vMemoryLogFile(hListEntry, 0, __FILE__, 15);
-
-    if (hListEntry == NULL)
-    {
+#line 15 "SAI_Priv.c"
+    M_SAIAlloc(hListEntry,SAI_tdxHandleToListEntry,sizeof(struct SAI_tdstListEntry_));
+    if (hListEntry==NULL)
         M_SAIFatalError(E_uwSAI_CreateAListEntry);
-    }
+    memset(hListEntry,0,sizeof(struct SAI_tdstListEntry_));
 
-    memset(hListEntry, 0, sizeof(SAI_tdstListEntry));
     hListEntry->ucMemoryLevel = SAI_g_ucMemoryBlockUsed;
 
-    return hListEntry;
+    return(hListEntry);
 }
 
 
@@ -433,17 +413,4 @@ unsigned char __cdecl SAI_fn_ucComputeBitPosition(unsigned char _ucMask)
     }
 
     return 10;
-}
-
-
-
-/* 0x00403290 */
-
-
-void __cdecl SAI_fn_vMemoryLogFile(void *p_vPointer, unsigned char ucAction, char *szFile, unsigned long ulLine)
-{
-    (void)p_vPointer;
-    (void)ucAction;
-    (void)szFile;
-    (void)ulLine;
 }

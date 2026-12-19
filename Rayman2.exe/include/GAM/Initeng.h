@@ -40,11 +40,6 @@ void fn_vVerifySomeProgramVariables(void);
 
 unsigned char GetCurrentLanguage();
 
-extern unsigned int *GAM_PC_g_p_ulFixInfo;
-extern int           GAM_PC_g_lFixInfoAnchor1;
-extern int           GAM_PC_g_lFixInfoAnchor2;
-extern int           GAM_PC_g_lFixInfoAnchor3;
-
 #if defined(__cplusplus)
 }
 #endif

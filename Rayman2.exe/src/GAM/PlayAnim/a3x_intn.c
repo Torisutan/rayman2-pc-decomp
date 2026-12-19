@@ -22,9 +22,9 @@ void __cdecl fn_v_InterpolBetweenKeys(tdstKeyFrame *_p_stKey1, tdstKeyFrame *_p_
     tdxMatrix33         a3a3_xMtxOri, a3a3_xMtxTra;
     tdxVector3          a3_xPosition;
 
-    static tdxQuater4   a4_xQuatI, a4_xQuatS1, a4_xQuatS2;
-    static tdxMatrix33  a3a3_xMtxOriSca, a3a3_xMtxSca;
-    static tdxVector3   a3_xVecSca;
+    static tdxQuater4   a4_xQuatI, a4_xQuatS1, a4_xQuatS2;   /* 0x004A7180 */
+    static tdxMatrix33  a3a3_xMtxOriSca, a3a3_xMtxSca;       /* 0x004A7110 */
+    static tdxVector3   a3_xVecSca;                          /* 0x004A7138 */
     SEB_xReal           xSinOmega;
     SEB_xReal           xCoef1, xCoef2;
     tdxVector3         *p_Vect1, *p_Vect2;

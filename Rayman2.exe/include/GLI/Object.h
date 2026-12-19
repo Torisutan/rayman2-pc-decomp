@@ -29,6 +29,8 @@ unsigned short __cdecl GLI_vAdjustCameraToMirror(
 
 /* 0x00429F70 */
 unsigned char __cdecl fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt);
+/* 0x00403290 */
+void GLI_fn_vInitMenuBackground(void);
 /* 0x00424440 */
 void __cdecl GLI_fn_vDisplayMenuBackground(void *pvParam);
 /* 0x004A724C */

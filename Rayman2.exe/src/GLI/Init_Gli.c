@@ -25,8 +25,6 @@
 
 #include <string.h>
 
-#include "SND/SND.h"
-
 #include "GLI/Specif/PC_DllInterface.h"
 /* 0x00504840 */
 void (*GLI_DRV_g_xInitDriver)(void *hWnd, unsigned long ulFullScreen, unsigned long ulWidth,
@@ -127,7 +125,7 @@ void __cdecl GLI_xInitGli(void)
         GLI_vSpecularOff();                                        /* 0x403290 */
         GLI_vInitLensFlare();
         GLI_xInitMatrixStack();
-        SND_PrintUsedStaticMemory();
+        GLI_fn_vInitMenuBackground();                              /* 0x403290 */
     }
 
     GLI_BIG_GLOBALS->p_TheZListe = 0;

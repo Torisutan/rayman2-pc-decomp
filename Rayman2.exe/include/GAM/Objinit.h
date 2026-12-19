@@ -53,10 +53,6 @@ void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType,HIE_tdxHandleToSu
 extern CPA_EXPORT void fn_vAddChildToSuperObject(HIE_tdxHandleToSuperObject hChild,char *szFamily,char *szModel,char *szPersonal);
 extern CPA_EXPORT void fn_vInitOneObject(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjIniType);
 
-/* 0x004B7300 */
-extern unsigned long GAM_PC_g_ulNbFixObject;
-extern unsigned long GAM_PC_g_a_ulFixObject[21];
-
 #if defined(__cplusplus)
 }
 #endif

@@ -14,6 +14,17 @@ typedef union SNA_PC_tduLoadKey_
 extern SNA_PC_tduLoadKey SNA_PC_g_uLoadKey;
 #define SNA_g_ucNextRelocationTableToLoad   (SNA_PC_g_uLoadKey.a_ucByte[0])
 #define SNA_PC_g_ucNextRelocationTableKind  (SNA_PC_g_uLoadKey.a_ucByte[1])
+
+typedef struct SNA_tdstFixInfo_
+{
+    unsigned int  *p_ulFixInfo;
+    int            lFixInfoAnchor1;
+    int            lFixInfoAnchor2;
+    int            lFixInfoAnchor3;
+    unsigned long  ulNbFixObject;
+    unsigned long  a_ulFixObject[20];   /* 0x4B7354 */
+} SNA_tdstFixInfo;
+extern SNA_tdstFixInfo SNA_g_stFixInfo;
 /* 0x0044DC40 */
 typedef struct SNA_PC_tdstRelocSlot_
 {
