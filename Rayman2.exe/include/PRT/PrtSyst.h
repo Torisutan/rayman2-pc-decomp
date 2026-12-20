@@ -11,6 +11,12 @@ extern "C" {
 #include "ACP/ACP_types.h"
 #include "MTH/MTH3D.h"
 
+#ifdef PRT_GLOBALS
+ #define PRT_EXTERN extern
+#else
+ #define PRT_EXTERN
+#endif
+
 #define PRT_C_xNullParticles      0
 #define PRT_C_xBubbleParticles    1
 #define PRT_C_xPointParticles     2
@@ -35,6 +41,14 @@ typedef struct PRT_tdstParticlesSystem_
 
 #define PRT_M_vCopyParticlesSystem( _p_stDstParticlesSystem, _p_stSrcParticlesSystem )\
   memcpy ( _p_stDstParticlesSystem, _p_stSrcParticlesSystem, sizeof ( PRT_tdstParticlesSystem ) )
+
+extern CPA_EXPORT void PRT_fn_vCreateParticlesSystem ( PRT_tdstParticlesSystem **_p_pstParticlesSystem,
+                                     ACP_tdxIndex _xNbParticles );
+
+extern CPA_EXPORT void PRT_fn_vInitParticlesSystem ( PRT_tdstParticlesSystem *_p_stParticlesSystem );
+
+extern CPA_EXPORT void PRT_fn_vSetObjectParticlesSystem ( PRT_tdstParticlesSystem *_p_stParticlesSystem,
+                                        ACP_tdxHandleOfObject _hParticlesSystemObject );
 
 #ifdef __cplusplus
 };

@@ -5,7 +5,7 @@
 #include "ACP/ACP_types.h"
 #include "MTH/MTH3D.h"
 #include "PRT/PrtSrc.h"
-#include "PRT/PRT_types.h"
+#include "PRT/PrtSyst.h"
 #include "PRT/PrtEnv.h"
 #include "GAM/GAMHandl.h"
 #include "GAM/InitEnum.h"

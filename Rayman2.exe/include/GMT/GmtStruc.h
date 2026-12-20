@@ -51,7 +51,33 @@ extern "C" {
 #define	GMT_M_vSetCollideMaterialIdentifier(_hCollideMat,_wIdentifier) \
 { (_hCollideMat)->xIdentifier=(_wIdentifier); }
 
-extern GMT_tdxHandleToGameMaterial (* GMT_p_fn_hVirtualCreate)(void);
+#undef __GMTFUNCTIONPOINTERS_EXTERN
+#ifndef __DeclareGlobalFunctionPointersVariableGmt_h__
+#define __GMTFUNCTIONPOINTERS_EXTERN extern
+#else
+#define __GMTFUNCTIONPOINTERS_EXTERN
+#endif
+
+__GMTFUNCTIONPOINTERS_EXTERN GMT_tdxHandleToGameMaterial (* GMT_p_fn_hVirtualCreate)(void)
+#ifdef __DeclareGlobalFunctionPointersVariableGmt_h__
+=NULL
+#endif
+;
+
+#if !defined(U64) && !defined(NITRO)
+__GMTFUNCTIONPOINTERS_EXTERN void (* GMT_p_fn_vVirtualDestroy)(GMT_tdxHandleToGameMaterial _hOld)
+#ifdef __DeclareGlobalFunctionPointersVariableGmt_h__
+=NULL
+#endif
+;
+#endif
+
+__GMTFUNCTIONPOINTERS_EXTERN void (* GMT_p_fn_vVirtualCopy)(GMT_tdxHandleToGameMaterial _hDst,
+															GMT_tdxHandleToGameMaterial _hSrc)
+#ifdef __DeclareGlobalFunctionPointersVariableGmt_h__
+=NULL
+#endif
+;
 
 #ifdef  __cplusplus
 }

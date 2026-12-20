@@ -137,7 +137,7 @@
 "name": "GLI_DRV_vSendSpriteToClipWithUV",
 "src": "clip/GLI_DRV_vSendSpriteToClipWithUV.c",
 "len": 586,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x10002C30",
@@ -193,7 +193,7 @@
 "name": "GLI_PL_CopyUVOffset",
 "src": "clip/clip_pipeline_labels.c",
 "len": 135,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x10003670",
@@ -242,7 +242,7 @@
 "name": "GLI_PL_CulledVertexCheck",
 "src": "clip/clip_pipeline_labels.c",
 "len": 75,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x100038B0",
@@ -424,7 +424,7 @@
 "name": "GLI_vComputeFogTable",
 "src": "render/GLI_Fog.c",
 "len": 292,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10007CD0",
@@ -522,7 +522,7 @@
 "name": "GLI_lGetTextureMemory",
 "src": "driver/GLI_lGetTextureMemory.c",
 "len": 50,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x100085A0",

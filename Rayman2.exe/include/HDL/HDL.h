@@ -11,6 +11,9 @@ typedef struct GEO_tdstSprite_				*ACP_tdxHandleOfSprite;
 
 typedef void 								*ACP_tdxHandleToRadiosity;
 
+typedef struct VET_tdstVisualEnvironment_	*ACP_tdxHandleToVisualEnvironment;
+typedef struct GLI_tdstTexture_				*ACP_tdxHandleOfTexture;
+
 #include "MEC/hMecMatC.h"
 
 typedef struct GLD_tdstViewportAttributes_* GLD_tdxHandleToViewportAttributes;

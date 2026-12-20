@@ -5,6 +5,7 @@
 #include "HIE/HieSpObj.h"
 #include "HIE/HIE_types.h"
 #include "POS/POS_types.h"
+#include "GAM/ToolMatr.h"
 #include "MTH/MTH3D.h"
 #include "MTH/MTH_flt.h"
 #include "GEO/GeoObj.h"
