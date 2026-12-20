@@ -123,7 +123,7 @@
 "name": "GLI_DRV_vSendSpriteToClipWithUV",
 "src": "clip/GLI_DRV_vSendSpriteToClipWithUV.c",
 "len": 768,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10001EE0",
@@ -228,7 +228,7 @@
 "name": "GLI_PL_CulledVertexCheck",
 "src": "clip/clip_pipeline_labels.c",
 "len": 75,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x10002B10",
@@ -851,7 +851,7 @@
 "name": "GLI_DRV_vClearDevice",
 "src": "device/GLI_DRV_vClearDevice.c",
 "len": 86,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x1000AC60",

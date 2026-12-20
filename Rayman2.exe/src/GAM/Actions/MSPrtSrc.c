@@ -1,3 +1,5 @@
+#define D_MSPrtSrc_StructureDefine
+#define D_MSPrtSrc_VariableDefine
 #include "SAI/SAI.h"
 #include "GAM/GAM_types.h"
 #include "ERM/CpaError.h"
@@ -58,8 +60,6 @@ unsigned long __cdecl fn_ulMSPrtSrcSizeOf(void)
     return sizeof(struct tdstMSPrtSrc_);
 }
 
-void __cdecl fn_vMSPrtSrcInitValueSAI(MS_tdxHandleToMSPrtSrc h_MSPrtSrc);
-
 /* 0x00414690 */
 void __cdecl fn_vMSPrtSrcAlloc(struct tdstEngineObject_ *p_stObject)
 {
@@ -81,8 +81,6 @@ MS_tdxHandleToMSPrtSrc __cdecl fn_h_MSPrtSrcRealAlloc(void)
     return(h_MSPrtSrc);
 }
 
-void __cdecl fn_vMSPrtSrcFreeInitValueSAI(MS_tdxHandleToMSPrtSrc h_MSPrtSrc);
-
 /* 0x00414720 */
 void __cdecl fn_vMSPrtSrcFree(struct tdstEngineObject_ *p_stObject)
 {
@@ -95,8 +93,6 @@ void __cdecl fn_vMSPrtSrcFree(struct tdstEngineObject_ *p_stObject)
     fn_vMSPrtSrcFreeInitValueSAI(p_stObject->h_MSPrtSrc);
     M_GameFreeInHLM(p_stObject->h_MSPrtSrc);
 }
-
-void __cdecl fn_vMSPrtSrcSavedValueSAI(void *h_MSPrtSrc);
 
 /* 0x004147B0 */
 void __cdecl fn_vMSPrtSrcInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
@@ -504,7 +500,7 @@ void __cdecl GAM_PC_fn_vMSPrtSrcSetParticuleRate(float xRate)
     PRT_fn_vSetNbParticlesFactor(xRate);
 }
 
-void __cdecl fn_vMSPrtSrcSavedValueSAI(void *h_MSPrtSrc)
+void __cdecl fn_vMSPrtSrcSavedValueSAI(MS_tdxHandleToMSPrtSrc h_MSPrtSrc)
 {
     (void)h_MSPrtSrc;
 }

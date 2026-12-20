@@ -12,6 +12,7 @@
 #include "GAM/Actions/MSlight.h"
 #include "GAM/Actions/SectInfo.h"
 #include "GAM/Actions/MS_Micro.h"
+#include "PRT/PRT_types.h"
 #include "GAM/Actions/MSPrtSrc.h"
 #include "GAM/Actions/MSSound.h"
 #include "GAM/Actions/MSMag.h"
