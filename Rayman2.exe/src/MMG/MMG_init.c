@@ -215,7 +215,7 @@ void *MMG_PC_g_pvCheckToolhelpExit;      /* 0x00510C18 */
 #include "GLI/Init_Gli.h"
 
 /* 0x00448E30 */
-static __inline unsigned int lcg_next(unsigned int seed)
+static __inline unsigned int MMG_PC_fn_uLcgNext(unsigned int seed)
 {
     unsigned int s = seed ^ 0x75bd924u;
     unsigned int next = s * 0x41a7u + (unsigned int)((int)s / 0x1f31d * -0x7fffffff);
@@ -882,7 +882,7 @@ void __cdecl MMG_PC_fn_vResolveAllImports(long bInit)
 {
     unsigned long ulIndex;
 
-    for (ulIndex = 1; ulIndex < g_ul113f0; ulIndex++)
+    for (ulIndex = 1; ulIndex < MMG_PC_g_ulNbImport; ulIndex++)
         MMG_PC_fn_vResolveImport(ulIndex, bInit);
 }
 
@@ -1029,7 +1029,7 @@ L_body:
     pTable = MMG_PC_g_uLcgPool.a_ulWord;
 
     for (i = sizeof(MMG_PC_g_uLcgPool.a_ulWord) / sizeof(unsigned int); i != 0; i--) {
-        uSeed = lcg_next(uSeed);
+        uSeed = MMG_PC_fn_uLcgNext(uSeed);
         *pTable++ = uSeed;
     }
 
@@ -1037,13 +1037,13 @@ L_body:
 
     if (bInitMMG) {
         g_ucMMGTableSize = 7;
-        g_ul113f0 = MMG_PC_C_NbImport;
+        MMG_PC_g_ulNbImport = MMG_PC_C_NbImport;
         MMG_PC_g_p_ulMMGTable = (unsigned int *)malloc(7 * sizeof(unsigned int));
 
         pTable = MMG_PC_g_p_ulMMGTable;
-        for (i = g_ucMMGTableSize & 0x3fffffffu; i != 0; i--) {
-            g_ulLCGState = lcg_next(g_ulLCGState);
-            *pTable++ = g_ulLCGState;
+        for (i = 0; i < g_ucMMGTableSize; i++) {
+            g_ulLCGState = MMG_PC_fn_uLcgNext(g_ulLCGState);
+            pTable[i] = g_ulLCGState;
         }
     }
 

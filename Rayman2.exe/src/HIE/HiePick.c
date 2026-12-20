@@ -26,6 +26,7 @@ unsigned long g_ulSpoMask = 0;
 
 #include "GEO/GeoObj.h"
 #include "GEO/GeoBdVol.h"
+#include "SCT/SectExt.h"
 
 #include "SCT/Sector.h"
 #include "GAM/GAM_types.h"
@@ -77,7 +78,7 @@ ACP_tdxBool HIE_fn_bIsSegmentIntersectedInCameraSector(POS_tdstCompletePosition 
     p_stNode = LST2_M_StaticGetFirstElement(&hSectStruct->stListOfSectorsInGraphicInteraction);
     while (p_stNode != NULL) {
         MTH3D_M_vCopyVector(&stT2, &stAB);
-        if (HIE_bIntersectSegmentWithFirstSuperObject(&stT1, &stT2, p_stNode->hPointerOfSectorSO,
+        if (HIE_bIntersectSegmentWithFirstSuperObject(&stT1, &stT2, SECT_GetSectorInGraphicList(p_stNode),
                                                       &stHit, &stNormal, &hHitSO))
             return 1;
         p_stNode = LST2_M_StaticGetNextElement(p_stNode);
@@ -99,7 +100,7 @@ ACP_tdxBool fn_bDetectIntersectSegmentWithBoundingSphere(
 	MTH3D_M_vMulMatrixVector(&stGlobalSphereCenter, &_p_stCurrentMatrix->stRotationMatrixPriv, GEO_fn_pGetCenterPointOfBoundingSphere(_hBoundingSphere));
 	MTH3D_M_vAddVector(&stGlobalSphereCenter, POS_fn_vGetTranslationVectorReadOnly(_p_stCurrentMatrix), &stGlobalSphereCenter);
 
-	xScaledRadius = MTH_M_xMul(_hBoundingSphere->xRadius, POS_fn_xGetMaxScale(_p_stCurrentMatrix));
+	xScaledRadius = MTH_M_xMul(GEO_fn_xGetRadiusOfBoundingSphere(_hBoundingSphere), POS_fn_xGetMaxScale(_p_stCurrentMatrix));
 
 	return INT_fn_bDetectIntersectSegmentWithSphere (_p_stVertexA, _p_stVectAB, &stGlobalSphereCenter, xScaledRadius);
 }

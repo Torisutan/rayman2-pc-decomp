@@ -35,9 +35,9 @@ unsigned char __cdecl fn_ucSetFieldDefaultFunction(HIE_tdxHandleToSuperObject hS
 unsigned char __cdecl fn_ucGetFieldPrevComportIntell(HIE_tdxHandleToSuperObject hSuperObjPerso,
                                                      tdstGetSetParam *p_stGetSetParam)
 {
-    AI_tdstComport *p_stComport;
+    tdstComport *p_stComport;
 
-    p_stComport = AI_M_GetPrevComport(AI_M_p_stGetIntelligence(M_pstGetMindOfBrain(M_GetMSHandle(hSuperObjPerso, Brain))));
+    p_stComport = M_GetPrevComport(AI_M_p_stGetIntelligence(M_pstGetMindOfBrain(M_GetMSHandle(hSuperObjPerso, Brain))));
     M_Full_GetSetParam_pComport(p_stGetSetParam, p_stComport);
     return(C_VALID_GET);
 }
@@ -46,9 +46,9 @@ unsigned char __cdecl fn_ucGetFieldPrevComportIntell(HIE_tdxHandleToSuperObject 
 unsigned char __cdecl fn_ucGetFieldPrevComportReflex(HIE_tdxHandleToSuperObject hSuperObjPerso,
                                                      tdstGetSetParam *p_stGetSetParam)
 {
-    AI_tdstComport *p_stComport;
+    tdstComport *p_stComport;
 
-    p_stComport = AI_M_GetPrevComport(AI_M_p_stGetReflex(M_pstGetMindOfBrain(M_GetMSHandle(hSuperObjPerso, Brain))));
+    p_stComport = M_GetPrevComport(AI_M_p_stGetReflex(M_pstGetMindOfBrain(M_GetMSHandle(hSuperObjPerso, Brain))));
     M_Full_GetSetParam_pComport(p_stGetSetParam, p_stComport);
     return(C_VALID_GET);
 }

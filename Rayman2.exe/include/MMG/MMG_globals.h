@@ -14,7 +14,7 @@ extern unsigned int *MMG_PC_g_p_ulMMGTable;   /* 0x00510BA4 */
 #endif
 
 EXTERN unsigned int g_ucMMGTableSize;
-EXTERN unsigned int g_ul113f0;
+EXTERN unsigned int MMG_PC_g_ulNbImport;
 EXTERN unsigned long SNA_g_ulGptHeaderScratch;
 
 #include "MMG/ErrMmg.h"

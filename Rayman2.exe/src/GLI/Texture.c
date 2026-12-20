@@ -597,6 +597,7 @@ void __cdecl GLI_vDivideBitmapSurfaceBy2Palette(unsigned char *pIndexBuffer,
 
         p_ucEnd = pIndexBuffer + lHeight * lStride;
         p_ucDst = pIndexBuffer;
+
         uBestIdx = ((unsigned int)(uintptr_t)p_ucEnd) & 0xff;
         while (pIndexBuffer < p_ucEnd) {
             p_ucNextRow = pIndexBuffer + lStride;
@@ -705,7 +706,7 @@ void __cdecl TEX_vMirrorY(uint32_t *pBuffer, int lHeight, int lWidth)
     }
 }
 
-void __cdecl GLI_xLoadTextureBMP(void *p_stTexture, char *p_szFileName, uint32_t *pBuffer)
+void __cdecl GLI_xLoadTextureTGA(void *p_stTexture, char *p_szFileName, uint32_t *pBuffer)
 {
     GLI_tdstTexture *pTex = (GLI_tdstTexture *)p_stTexture;
     FIL_tdstGF     stGF;
@@ -832,7 +833,7 @@ void __cdecl GLI_xLoadTextureBMP(void *p_stTexture, char *p_szFileName, uint32_t
     FIL_fn_vFreeBMP((void **)&stGF.p_ucBitMap);
 }
 
-void __cdecl GLI_xLoadTextureTGA(void *p_stTexture, char *p_szFileName, uint32_t *pBuffer)
+void __cdecl GLI_xLoadTextureBMP(void *p_stTexture, char *p_szFileName, uint32_t *pBuffer)
 {
     GLI_tdstTexture *pTex = (GLI_tdstTexture *)p_stTexture;
     FIL_tdstGF     stGF;
@@ -905,6 +906,7 @@ void __cdecl GLI_xLoadTextureTGA(void *p_stTexture, char *p_szFileName, uint32_t
             p_vPalette = TMP_fnp_vMalloc(0x400);
             pTex->p_vColorTable = p_vPalette;
             memcpy(p_vPalette, stGF.p_ucBitMap, 0x400);
+
             memcpy(pBuffer, stGF.p_ucBitMap + 0x400,
                    (uint32_t)(pTex->uwWidth) *
                    (uint32_t)(pTex->uwHeight) * 8);
@@ -944,9 +946,9 @@ void __cdecl GLI_xLoadTextureInTexelField(void *p_stTexture,
     ulCaps        = pTex->ulTextureCaps;
 
     if ((ulCaps & GLI_C_lTGATexture) != 0) {
-        GLI_xLoadTextureBMP(p_stTexture, pTex->szFileName, pBuffer);
-    } else if ((ulCaps & GLI_C_lBMPTexture) != 0) {
         GLI_xLoadTextureTGA(p_stTexture, pTex->szFileName, pBuffer);
+    } else if ((ulCaps & GLI_C_lBMPTexture) != 0) {
+        GLI_xLoadTextureBMP(p_stTexture, pTex->szFileName, pBuffer);
     } else {
         return;
     }

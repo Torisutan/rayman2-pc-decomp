@@ -54,6 +54,25 @@ typedef struct tdstNodeInterpret_
 
 } tdstNodeInterpret;
 
+#if defined(OPTIMIZE_NB_NODES)
+	#define M_GetNbNodeInterpret(p_Tree)        fn_uwGetNbNodeInterpret((p_Tree))
+    #define M_SetNbNodeInterpret(p_Tree, NNode)
+	#define M_GetNodeInterpret(p_Tree)          ((p_Tree)->p_stNodeInterpret)
+#else
+	#define M_GetNbNodeInterpret(p_Tree)        ((p_Tree)->uwNbNode)
+    #define M_SetNbNodeInterpret(p_Tree, NNode) (M_GetNbNodeInterpret(p_Tree)=(NNode))
+	#define M_GetNodeInterpret(p_Tree)          ((p_Tree)->p_stNodeInterpret)
+#endif
+#define M_GetNodeInterpretN(p_Tree, NNode)  (&(M_GetNodeInterpret(p_Tree)[NNode]))
+
+#define M_GetMacroInitTree(p_stMacro)		((p_stMacro)->p_stInitTree)
+#define M_GetMacroCurrentTree(p_stMacro)	((p_stMacro)->p_stCurrentTree)
+
+#define M_GetNameMacro(p_stMacro)         ((p_stMacro)->szName)
+#define M_GetMacro(p_stListMacro)			((p_stListMacro)->p_stMacro)
+#define M_GetMacroN(p_stListMacro, N)		(M_GetMacro(p_stListMacro)+N)
+#define M_GetNbMacro(p_stListMacro)			(p_stListMacro->ucNbMacro)
+
 #define M_GetNameComport(p_stComp)         ((p_stComp)->szName)
 #define M_GetComportSchedule(p_stComp)     ((p_stComp)->p_stSchedule)
 #define M_GetTreeComportSchedule(p_stComp) (M_GetNodeInterpret(M_GetComportSchedule(p_stComp)))
@@ -134,11 +153,65 @@ typedef struct tdstNodeInterpret_
 #define M_p_stGraphInterpret(p_Tree)			(M_GetSetParam_GraphValue(p_Tree))
 #define M_p_stMacroInterpret(p_Tree)			(M_GetSetParam_p_stMacroValue(p_Tree))
 
-typedef struct AI_tdstListOfMacro_
+typedef struct tdstTreeInterpret_
 {
-	struct AI_tdstMacro_  *p_stMacro;
+	struct tdstNodeInterpret_ *p_stNodeInterpret;
+#if !defined(OPTIMIZE_NB_NODES)
+	unsigned short uwNbNode;
+#endif
+} tdstTreeInterpret;
+
+typedef struct tdstMacro_
+{
+#if defined(__DEBUG_AI__)
+	char					  szName[256];
+#endif
+	struct tdstTreeInterpret_ *p_stInitTree;
+	struct tdstTreeInterpret_ *p_stCurrentTree;
+} tdstMacro;
+
+typedef struct tdstListOfMacro_
+{
+	struct tdstMacro_  *p_stMacro;
 	unsigned char      ucNbMacro;
-} AI_tdstListOfMacro;
+} tdstListOfMacro;
+
+typedef struct tdstComport_
+{
+#if defined(__DEBUG_AI__)
+	char					  szName[256];
+#endif
+    struct tdstTreeInterpret_ *p_stRules;
+
+	struct tdstTreeInterpret_ *p_stSchedule;
+
+#ifndef D_THROW_CFAST_AI
+
+	long					CFast_lMyIndex;
+
+#endif
+
+    unsigned char ucNbRules;
+} tdstComport;
+
+typedef struct tdstScriptAI_
+{
+  struct tdstComport_         *p_stComport;
+  unsigned long               ulNbComport;
+  unsigned long               ulNoComportInitDefault;
+  unsigned char               ucActionTableNbEntry;
+} tdstScriptAI;
+
+typedef struct tdstIntelligence_
+{
+    struct tdstScriptAI_	  **p_p_stScriptAI;
+	struct tdstNodeInterpret_ *p_stCurrentSchedule;
+	struct tdstComport_       *p_stCurrentComport;
+
+	struct tdstComport_       *p_stPrevComport;
+	struct tdstActionTable_   *p_stActionTable;
+    unsigned long             ulNoComportInit;
+} tdstIntelligence;
 
 /* 0x00481060 */
 void __cdecl fn_vReinitComport(tdstIntelligence *p_stIntelligence);

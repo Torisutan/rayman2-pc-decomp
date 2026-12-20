@@ -59,9 +59,9 @@ unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy(
     void *p_stPhysicalObjectToPut);
 
 /* 0x004440d0 */
-void *__cdecl MOR_fn_xCopyGeometricObjectForMorph(struct GEO_tdstGeometricObject_ *_pGeometricObjectToCopy);
+ACP_tdxHandleOfObject __cdecl MOR_fn_xCopyGeometricObjectForMorph(struct GEO_tdstGeometricObject_ *_pGeometricObjectToCopy);
 /* 0x004444a0 */
-void __cdecl MOR_fn_vDeleteGeometricObject(void *_ppGeometricObject);
+void __cdecl MOR_fn_vDeleteGeometricObject(ACP_tdxHandleOfObject *_ppGeometricObject);
 /* 0x00444570 */
 struct PO_tdstPhysicalObject_;
 void __cdecl MOR_fn_vDeletePhysicalObject(struct PO_tdstPhysicalObject_ *_pPhysicalObject);

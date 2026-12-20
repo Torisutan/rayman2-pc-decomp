@@ -104,20 +104,20 @@ void __cdecl SHW_fn_vSentToViewPort(struct GLD_tdstViewportAttributes_ *p_stVpt,
 	register MTH_tdxReal					fGlobalAlphaTemp;
     MTH_tdxReal xTransparence;
 
-    g_hShadowPolygonGameMaterial = M_GetMSHandle(p_stSuperObject, 3dData)->p_stShadowMaterial;
+    g_hShadowPolygonGameMaterial = fn_x3dDataGetShadowMaterialFromSO(p_stSuperObject);
     GEO_vSetGameMaterialOfIndexedTriangles(hObject, g_p_hHandleOfElementForShadow[g_xIndexOfShadow], g_hShadowPolygonGameMaterial);
     HIE_fn_bLoadIdentity();
 
     if (fn_ulStandardGameGetCustomBitsSO(p_stSuperObject) & GAM_C_CustBitUsesTransparencyZone) {
         fGlobalAlphaTemp = GLI_vGetGlobalAlpha();
-        xTransparence = p_stSuperObject->fTransparenceLevel;
+        xTransparence = HIE_fn_fGetSuperObjectTransparenceLevel(p_stSuperObject);
         GLI_vSetGlobalAlpha(GEO_xGetZFarTransparencyLevel() * xTransparence);
         ulDrawModeMask &= ~(GLI_C_lNotForceZSorting | GLI_C_lIsNotGrided);
         bTransparenceSetting = TRUE;
-    } else if ((p_stSuperObject->lDrawModeMask & 8) == 0) {
+    } else if ((HIE_fn_lGetSuperObjectDrawMask(p_stSuperObject) & GLI_C_lIsNotGrided) == 0) {
         ulDrawModeMask &= ~(GLI_C_lNotForceZSorting | GLI_C_lIsNotGrided);
         fGlobalAlphaTemp = GLI_vGetGlobalAlpha();
-        xTransparence = p_stSuperObject->fTransparenceLevel;
+        xTransparence = HIE_fn_fGetSuperObjectTransparenceLevel(p_stSuperObject);
         GLI_vSetGlobalAlpha(xTransparence);
         bTransparenceSetting = TRUE;
     } else {
@@ -161,7 +161,6 @@ void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
     ACP_tdxHandleOfObject p_ucElem;
     HIE_tdstSuperObject *p_ucFather;
     HIE_tdstSuperObject *p_ucCand;
-    struct tdstEngineObject_ *p_ucEngine;
     HIE_tdstSuperObject *hHitSO;
     POS_tdstCompletePosition *p_stMatrix;
     unsigned long       ulCustomBits;
@@ -196,15 +195,14 @@ void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
     p_ucSO       = hHandleOfCharacter;
     p_ucSectorSO = _hSprObjSector;
 
-    if (M_GetMSHandle(p_ucSO, 3dData)->p_stShadowMaterial != 0
-        && (p_ucSO->ulFlags & HIE_C_Flag_ulSuperimposed) == 0
-        && (M_GetMSHandle(p_ucSO, StandardGame)->ucMiscFlags & 4) != 0
+    if (fn_x3dDataGetShadowMaterialFromSO(p_ucSO) != 0
+        && HIE_fn_SO_bIsSuperimposed(p_ucSO) == 0
+        && fn_bf1StandardGameGetIsActive(M_GetMSHandle(p_ucSO, StandardGame)) != 0
         && ((((ulCustomBits = fn_ulStandardGameGetCustomBitsSO(hHandleOfCharacter)) & GAM_C_CustBitUsesTransparencyZone) == 0)
             || GEO_xGetZFarTransparencyLevel() != 0.0f)
-        && M_GetMSHandle(p_ucSO, 3dData)->xShadowQuality != 0
+        && fn_x3dDataGetShadowQualityFromSO(p_ucSO) != 0
         && g_xIndexOfShadow < SHW_C_xNbMaxOfShadows)
     {
-        p_ucEngine   = (struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(p_ucSO);
         p_stMatrix   = HIE_fn_hGetSuperObjectGlobalMatrix(p_ucSO);
         bHit         = 0;
         hHitSO       = 0;
@@ -213,14 +211,14 @@ void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
 
         g_ulSpoMask = 0;
         stOrigin.xZ = stOrigin.xZ + 1.8f;
-        p_ucFather = p_ucSO->hFatherDyn;
-        xSizeA = MTH_M_xAbs(((MS_tdxHandleTo3dData)p_ucEngine->h_3dData)->xShadowScaleX);
-        xSizeB = MTH_M_xAbs(((MS_tdxHandleTo3dData)p_ucEngine->h_3dData)->xShadowScaleY);
+        p_ucFather = HIE_fn_hGetSuperObjectFather(p_ucSO);
+        xSizeA = MTH_M_xAbs(fn_x3dDataGetShadowScaleXFromSO(p_ucSO));
+        xSizeB = MTH_M_xAbs(fn_x3dDataGetShadowScaleYFromSO(p_ucSO));
         stEnd.xX = 0.0f;
         stEnd.xY = 0.0f;
         stEnd.xZ = -14.5f;
 
-        if ((p_ucFather->ulTypeOfLinkedObject & HIE_C_ulActor) == 0) {
+        if ((HIE_fn_ulGetSuperObjectType(p_ucFather) & HIE_C_ulActor) == 0) {
 
             SECT_M_ForEachCharListInSector(p_ucSectorSO, hCharacterList, i)
             {
@@ -286,12 +284,12 @@ void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
         else {
 
             if ((fn_ulStandardGameGetCustomBitsSO(p_ucFather) & GAM_C_CustBitShadowOnMe) != 0
-                && (M_GetMSHandle(p_ucFather, StandardGame)->ucMiscFlags & 4) != 0
+                && fn_bf1StandardGameGetIsActive(M_GetMSHandle(p_ucFather, StandardGame)) != 0
                 && HIE_bIntersectSegmentWithFirstSuperObject(&stOrigin, &stEnd,
                        p_ucFather, &stHit, &stNormal,
                        &hHitSO) != 0)
             {
-                if (stNormal.xZ <= 0.5f) {
+                if (stNormal.xZ <= SHW_C_xMinZValueForShadowedFace) {
                     bHit = 0;
                 }
                 else {
@@ -321,9 +319,9 @@ void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
             xDepthY = stBoxMin.xY * xSizeB2;
 
             if (((((g_cSinusEffectState == 1)
-                   && (hHitSO->lDrawModeMask & GLI_C_lHasNotSinusEffect) == 0)
+                   && (HIE_fn_lGetSuperObjectDrawMask(hHitSO) & GLI_C_lHasNotSinusEffect) == 0)
                   || (g_cSinusEffectState == 2
-                      && (hHitSO->lDrawModeMask & GLI_C_lHasNotSinusEffect) != 0))
+                      && (HIE_fn_lGetSuperObjectDrawMask(hHitSO) & GLI_C_lHasNotSinusEffect) != 0))
                  || g_cSinusEffectState == 3)
                 && (stHit.xZ = stHit.xZ + SCT_PC_g_xMirrorHeightOffset,
                     stOrigin.xZ - stHit.xZ < 0.3))

@@ -18,14 +18,12 @@
 #include "GAM/ia_dnm.h"
 
 #include "GAM/PlayAnim/Interpol/a3x_cach.h"
-#define A3X_xInterpParamScale (*(const float *)&A3X_xInterpParamScale_bits)
-#define A3X_xInterpParamOne   (-1.0f)
 
 #include "GAM/PlayAnim/PlayAnim.h"
 #include "GAM/Actions/StdGame.h"
 
 /* 0x0040DF10 */
-unsigned long GAM_g_ulSkipStackAlloc = 0;
+int g_bRealTimeAnimationLoad = 0;
 
 #include "RND/RND_Main.h"
 

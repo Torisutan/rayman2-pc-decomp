@@ -63,7 +63,7 @@ MTH_tdxReal	GLI_fn_xFogGetFar(struct GLI_tdstLight_ *p_stLight)
 
 long __cdecl GLI_lGetLightType(struct GLI_tdstLight_ *p_stLight)
 {
-    return p_stLight->lTypeOfLight;
+  return( p_stLight->lTypeOfLight );
 }
 
 #include "GLI/GLI_BigGlobals.h"
@@ -123,17 +123,17 @@ unsigned char __cdecl GLI_bDoesLightAffectBV(struct GLI_tdstLight_ *p_stLight, M
 void __cdecl GLI_vAddLightToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt,
                                      struct GLI_tdstLight_ *p_stLight)
 {
-    long lNb = gs_CurrentNumberOfLightInViewport;
-    if (lNb == C_lMaxLightInViewport)
-    {
-        return;
-    }
-    gs_aDEF_p_CurrentListOfLight[lNb] = p_stLight;
-    gs_CurrentNumberOfLightInViewport = lNb + 1;
+	if( gs_CurrentNumberOfLightInViewport == C_lMaxLightInViewport )
+	{
+
+		return;
+	}
+	gs_aDEF_p_CurrentListOfLight[gs_CurrentNumberOfLightInViewport++] = p_stLight;
 }
 
 void GLI_vPopLightsInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt , unsigned long lNbLightsToPop)
 {
+
     gs_CurrentNumberOfLightInViewport -= lNbLightsToPop;
     if (gs_CurrentNumberOfLightInViewport < 0)
     {
@@ -144,6 +144,7 @@ void GLI_vPopLightsInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt , unsi
 void __cdecl GLI_vClearListOfLightInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     gs_CurrentNumberOfLightInViewport = 0;
+
 }
 
 void __cdecl GLI_xSetViewportLightsOnOff(unsigned char bOnOff)
@@ -155,25 +156,25 @@ void __cdecl GLI_xSetViewportLightsOnOff(unsigned char bOnOff)
     }
 }
 
-void __cdecl GLI_xCreateLight(struct GLI_tdstLight_ **p_hLight, long lTypeOfLight)
+void __cdecl GLI_xCreateLight(struct GLI_tdstLight_ **h_stLight, long lTypeOfLight)
 {
-	GEO_M_CPAMalloc(*p_hLight,struct GLI_tdstLight_ *,sizeof ( struct GLI_tdstLight_) ,E_uwGEONotEnoughtMemory );
+	GEO_M_CPAMalloc(*h_stLight,struct GLI_tdstLight_ *,sizeof ( struct GLI_tdstLight_) ,E_uwGEONotEnoughtMemory );
 
-    if (*p_hLight != NULL) {
-        (*p_hLight)->lTypeOfLight = lTypeOfLight;
-        (*p_hLight)->b_lOnOff = 1;
-        (*p_hLight)->stColor.xR = MTH_M_xConstFloatToReal(0.8f);
-        (*p_hLight)->stColor.xG = MTH_M_xConstFloatToReal(0.8f);
-        (*p_hLight)->stColor.xB = MTH_M_xConstFloatToReal(0.8f);
-        (*p_hLight)->stColor.xA = MTH_M_xConstFloatToReal(0.8f);
-        (*p_hLight)->stZBuffer.p_xZBufferMap = NULL;
-        (*p_hLight)->bValid = 1;
-        (*p_hLight)->bIsPainting = 0;
-        GLI_vSetObjectLighted(*p_hLight, 3);
-        (*p_hLight)->stBackgroundColor.xR = MTH_C_ZERO;
-        (*p_hLight)->stBackgroundColor.xG = MTH_C_ZERO;
-        (*p_hLight)->stBackgroundColor.xB = MTH_C_ZERO;
-        (*p_hLight)->stBackgroundColor.xA = MTH_C_ZERO;
+    if (*h_stLight != NULL) {
+        (*h_stLight)->lTypeOfLight = lTypeOfLight;
+        (*h_stLight)->b_lOnOff = 1;
+        (*h_stLight)->stColor.xR = MTH_M_xConstFloatToReal(0.8f);
+        (*h_stLight)->stColor.xG = MTH_M_xConstFloatToReal(0.8f);
+        (*h_stLight)->stColor.xB = MTH_M_xConstFloatToReal(0.8f);
+        (*h_stLight)->stColor.xA = MTH_M_xConstFloatToReal(0.8f);
+        (*h_stLight)->stZBuffer.p_xZBufferMap = NULL;
+        (*h_stLight)->bValid = 1;
+        (*h_stLight)->bIsPainting = 0;
+        GLI_vSetObjectLighted(*h_stLight, 3);
+        (*h_stLight)->stBackgroundColor.xR = MTH_C_ZERO;
+        (*h_stLight)->stBackgroundColor.xG = MTH_C_ZERO;
+        (*h_stLight)->stBackgroundColor.xB = MTH_C_ZERO;
+        (*h_stLight)->stBackgroundColor.xA = MTH_C_ZERO;
     }
 }
 
@@ -281,7 +282,8 @@ void __cdecl GLI_vSetLightType(struct GLI_tdstLight_ *p_stLight, long lNewType) 
 
 void __cdecl GLI_xGetLightBackgroundColor(struct GLI_tdstLight_ *p_stLight, struct GEO_tdstColor_ *p_stColor)
 {
-    *p_stColor = p_stLight->stBackgroundColor;
+	*p_stColor = p_stLight->stBackgroundColor;
+	return;
 }
 
 unsigned char __cdecl GLI_ucGetObjectLighted(struct GLI_tdstLight_ *p_stLight)
@@ -361,6 +363,7 @@ void __cdecl GLI_vSendObjectToSphericalLightNoScale(struct GLI_tdstLight_ *p_stL
         xInvSpan = 1.0f;
     }
     p_xVtx    = p_stVtxBlk->d_stListOfPoints;
+    /* 0x00427200 */
     p_xVtxEnd = p_xVtx + p_stVtxBlk->xNbPoints;
     p_xNrm    = p_stVtxBlk->d_stListOfPointsNormals;
 
@@ -429,7 +432,8 @@ void __cdecl GLI_vSendObjectToSphericalLight(struct GLI_tdstLight_ *p_stLight, G
 
         p_xNrm    = p_stVtxBlk->d_stListOfPointsNormals;
         p_xEng    = p_stEngine->GLI_TurnedScaledDisplecedPoint;
-        p_xEngEnd = p_xEng + p_stVtxBlk->xNbPoints;
+        /* 0x00427400 */
+    p_xEngEnd = p_xEng + p_stVtxBlk->xNbPoints;
         p_xVtx    = p_stVtxBlk->d_stListOfPoints;
 
         while (p_xEng < p_xEngEnd) {
@@ -497,6 +501,7 @@ void __cdecl GLI_vSendObjectToSphericalPaintingLight(struct GLI_tdstLight_ *p_st
     POS_fn_vGetTranslationVector(&stCombined, &stOrigin);
 
     p_stVtx    = p_stEngine->GLI_TurnedScaledDisplecedPoint;
+    /* 0x00427720 */
     p_stVtxEnd = p_stVtx + p_stObj->xNbPoints;
     for (; p_stVtx < p_stVtxEnd; p_stVtx++, p_xAccum += 4) {
         /* 0x4277DA */
@@ -604,7 +609,8 @@ unsigned long __fastcall GLI_bIsObjectIntersectWithHotSpotLight(struct GLI_tdstL
     return 0UL;
 }
 
-void __cdecl GLI_vSendObjectToHotSpotLight(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stVtxBlk,
+void __cdecl GLI_vSendObjectToHotSpotLight(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stVtxBlk, /* 0x427C0D */
+
                                                      float *p_xOut, GLI_tdstInternalGlobalValuesFor3dEngine *p_stEngine)
 {
     float axDepth[2500];
@@ -666,6 +672,7 @@ void __cdecl GLI_vSendObjectToHotSpotLight(struct GLI_tdstLight_ *p_stLight, GEO
     POS_fn_vGetRotationMatrix(&stMat, (MTH3D_tdstVector *)axR, (MTH3D_tdstVector *)axQ,
                               (MTH3D_tdstVector *)axS);
 
+    /* 0x00427BF0 */
     GLI_xSerialDotProductAligned((long)p_stVtxBlk->xNbPoints,
                                         p_stEngine->GLI_TurnedScaledDisplecedPoint, axDepth, axR);
 
@@ -678,6 +685,7 @@ void __cdecl GLI_vSendObjectToHotSpotLight(struct GLI_tdstLight_ *p_stLight, GEO
 
     /* 0x427D2D */
     if (p_stLight->stZBuffer.p_xZBufferMap != NULL) {
+        /* 0x00427BF0 */
         for (iVtx = 0; iVtx < p_stVtxBlk->xNbPoints; iVtx++) {
             p_xV = &p_xVtx[iVtx].xX;
             p_xN = &p_xNrmBase[iVtx].xX;
@@ -757,6 +765,7 @@ void __cdecl GLI_vSendObjectToHotSpotLight(struct GLI_tdstLight_ *p_stLight, GEO
             }
         }
     } else {
+        /* 0x00427BF0 */
         for (iVtx = 0; iVtx < p_stVtxBlk->xNbPoints; iVtx++) {
             p_xV = &p_xVtx[iVtx].xX;
             p_xN = &p_xNrmBase[iVtx].xX;
@@ -873,6 +882,7 @@ void __cdecl GLI_vSendObjectToParallelLight(struct GLI_tdstLight_ *p_stLight, GE
     xSum = stLine.xY * *p_xMat++ + xSum;
     stDir.xZ = stLine.xZ * *p_xMat++ + xSum;
 
+    /* 0x004284C0 */
     wCount = p_stVtxBlock->xNbPoints;
     p_stIn = p_stVtxBlock->d_stListOfPointsNormals;
     for (p_xProj = axProj; p_xProj < axProj + wCount; p_xProj++) {
@@ -989,6 +999,7 @@ float __cdecl GLI_xGetParallelBoxAlpha(struct GLI_tdstLight_ *p_stLight, MTH3D_t
 }
 
 void __cdecl GLI_vSendObjectToParallelLightOtherType(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stVtxBlk,
+
                                                              float *p_xOut, GLI_tdstInternalGlobalValuesFor3dEngine *p_stEngine)
 {
     POS_tdstCompletePosition stLightEng;
@@ -1028,6 +1039,7 @@ void __cdecl GLI_vSendObjectToParallelLightOtherType(struct GLI_tdstLight_ *p_st
     }
 
     lVtx = 0;
+    /* 0x00428970 */
     if (p_stVtxBlk->xNbPoints > 0) {
         p_xEng = p_stEngine->GLI_TurnedScaledDisplecedPoint;
         do {
@@ -1065,6 +1077,7 @@ void __cdecl GLI_vSendObjectToParallelLightOtherType(struct GLI_tdstLight_ *p_st
             lVtx++;
             p_xEng++;
             p_xOut += 4;
+
         } while (lVtx < p_stVtxBlk->xNbPoints);
     }
 }
@@ -1098,6 +1111,7 @@ void __cdecl GLI_vSendObjectToLights(struct GLI_tdstLight_ **p_stLight, GEO_tdst
             }
         }
     }
+
     GLI_vFogWaterPlaneEffect(p_stGlobaleMT, 0L, (long)p_stObject->xNbPoints);
 }
 

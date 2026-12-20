@@ -28,13 +28,7 @@ struct AI_tdstDsgMem_;
 struct AI_tdstDsgVar_;
 typedef struct AI_tdstDsgVar_    AI_tdstDsgVar;
 
-typedef struct AI_tdstScriptAI_
-{
-    void          *p_stComport;
-    unsigned long  ulNbComport;
-    unsigned long  ulNoComportInitDefault;
-    unsigned char  ucActionTableNbEntry;
-} AI_tdstScriptAI;
+#include "AI/StrIntel.h"
 
 typedef struct AI_tdstDsgMem_
 {
@@ -42,16 +36,6 @@ typedef struct AI_tdstDsgMem_
     char           *p_cDsgMemBufferInit;
     char           *p_cDsgMemBuffer;
 } AI_tdstDsgMem;
-
-typedef struct tdstIntelligence_
-{
-    AI_tdstScriptAI **p_p_stScriptAI;
-    void             *p_stCurrentSchedule;
-    void             *p_stCurrentComport;
-    void             *p_stPrevComport;
-    struct tdstActionTable_ *p_stActionTable;
-    unsigned long     ulNoComportInit;
-} tdstIntelligence;
 
 #include "AI/AI_Erm.h"
 
@@ -62,12 +46,10 @@ char  *__cdecl fn_p_cSimulateAllocDsgMemBuffer(char **p_ptr,
 AI_tdstDsgMem *__cdecl fn_p_stSimulateAllocDsgMem(
     char **p_ptr, AI_tdstDsgVar **p_p_stDsgVar, unsigned long ulSize);
 tdstIntelligence *__cdecl fn_p_stSimulateAllocIntelligence(
-    char **p_ptr, AI_tdstScriptAI **p_p_stScriptAI,
+    char **p_ptr, tdstScriptAI **p_p_stScriptAI,
     unsigned char ucActionTableNbEntry);
 
 #include "AI/GSParam.h"
-
-#include "AI/StrIntel.h"
 
 /* 0x004829D0 */
 char *__cdecl fn_szGetStringFromTextOrStringParam(tdstGetSetParam *p_stValue);
@@ -180,7 +162,6 @@ tdstNodeInterpret *__cdecl fn_p_stEvalVector(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue);
 
 #define AI_M_eMetaActionIdInterpret(p_Tree)  ((p_Tree)->uId.eMetaActionId)
-#define AI_M_NodeToSkip(p_Tree)              ((p_Tree)->uwNodeToSkip)
 
 tdstNodeInterpret *__cdecl fn_p_stEvalMetaAction(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue);
@@ -960,39 +941,6 @@ tdstNodeInterpret *__cdecl fn_p_stMathFunctionInt(
 tdstNodeInterpret *__cdecl fn_p_stMathFunctionReal(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue);
 
-typedef struct AI_tdstTreeInterpret_
-{
-    tdstNodeInterpret *p_stNodeInterpret;
-
-} AI_tdstTreeInterpret;
-
-typedef struct AI_tdstMacro_
-{
-    AI_tdstTreeInterpret *p_stInitTree;
-    AI_tdstTreeInterpret *p_stCurrentTree;
-} AI_tdstMacro;
-
-typedef struct AI_tdstComport_
-{
-    AI_tdstTreeInterpret *p_stRules;
-    AI_tdstTreeInterpret *p_stSchedule;
-    unsigned char         ucNbRules;        /* 0x480E00 */
-} AI_tdstComport;
-
-#define AI_M_GetComportSchedule(p_stComp)     ((p_stComp)->p_stSchedule)
-#define AI_M_GetTreeComportSchedule(p_stComp) (AI_M_GetComportSchedule(p_stComp)->p_stNodeInterpret)
-#define AI_M_GetCurrentComport(p_stInt)       ((p_stInt)->p_stCurrentComport)
-#define AI_M_GetPrevComport(p_stInt)          ((p_stInt)->p_stPrevComport)
-#define AI_M_GetCurrentSchedule(p_stInt)      ((p_stInt)->p_stCurrentSchedule)
-
-#define AI_M_GetComportRules(p_stComp)        (((AI_tdstComport *)(p_stComp))->p_stRules)
-#define AI_M_GetComportNbRules(p_stComp)      (((AI_tdstComport *)(p_stComp))->ucNbRules)
-#define AI_M_GetRules(p_stInt)                (AI_M_GetComportRules(AI_M_GetCurrentComport(p_stInt)))
-#define AI_M_GetRuleN(p_stInt, NRule)         (&(AI_M_GetRules(p_stInt)[(NRule)]))
-#define AI_M_GetNbRules(p_stInt)              (AI_M_GetComportNbRules(AI_M_GetCurrentComport(p_stInt)))
-#define AI_M_GetNodeInterpret(p_Tree)         ((p_Tree)->p_stNodeInterpret)
-#define AI_M_GetNodeInterpretN(p_Tree, NNode) (&(AI_M_GetNodeInterpret(p_Tree)[NNode]))
-
 unsigned char __cdecl fn_ucIntelligenceRulesEngine(HIE_tdstSuperObject *p_SuperObjPerso, tdstIntelligence *p_stIntelligence);
 unsigned char __cdecl fn_ucIntelligenceScheduleEngine(HIE_tdstSuperObject *p_SuperObjPerso, tdstIntelligence *p_stIntelligence);
 void          __cdecl fn_vComputeScheduleInterrupt(tdstIntelligence *p_stIntelligence);
@@ -1011,7 +959,7 @@ void __cdecl fn_vGetUltraOperatorPerso(
 
 unsigned char __cdecl fn_ucChangeComportIntell(
     tdstIntelligence *p_stIntelligence,
-    AI_tdstComport      *p_stComport);
+    tdstComport      *p_stComport);
 
 #include "GAM/Actions/Brain.h"
 

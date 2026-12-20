@@ -414,10 +414,10 @@ short __cdecl INO_PC_wAssignDeviceSlot(INO_tdstDevice *pDevice)
 
     for (sSlot = 0; sSlot < INO_C_wNbMaxDevice; sSlot++) {
         if (INO_PC_SLOT_RECORD(sSlot) == (INO_tdstDevice *)0 &&
-            (1 << INO_PC_SLOT_SUBTYPE(sSlot)) == (pDevice->m_uwType & 0xff)) {
+            (1 << INO_PC_SLOT_SUBTYPE(sSlot)) == INO_M_uwType(pDevice)) {
             INO_PC_SLOT_RECORD(sSlot) = pDevice;
 
-            switch (pDevice->m_uwType & 0xff) {
+            switch (INO_M_uwType(pDevice)) {
             case INO_C_uwMouse:
                 pDevice->m_pfnRead = INO_PC_ReadMouse;
                 sSetup = (short)INO_PC_wSetupMouseDI(pDevice);

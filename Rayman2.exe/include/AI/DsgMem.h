@@ -3,7 +3,7 @@
 
 #include "GAM/InitEnum.h"
 
-#define C_TypeOfComport			struct AI_tdstComport_ *
+#define C_TypeOfComport			struct tdstComport_ *
 #define C_SizeOfComport			(sizeof(C_TypeOfComport))
 
 #define C_TypeOfAction			struct tdstState_ *

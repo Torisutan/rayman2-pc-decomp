@@ -161,10 +161,10 @@ L_PC_body2:
         while (p_stNode != 0) {
             p_stObj = (struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(p_stNode);
             hStdGame = p_stObj->h_StandardGame;
-            if (hStdGame != 0 && (hStdGame->ulCustomBits & GAM_C_CustBitNoAI) == 0) {
+            if (hStdGame != 0 && (fn_ulStandardGameGetCustomBits(hStdGame) & GAM_C_CustBitNoAI) == 0) {
                 hBrain = p_stObj->h_Brain;
                 if (hBrain != 0) {
-                    p_stMind = hBrain->p_stMind;
+                    p_stMind = fn_p_stBrainGetMind(hBrain);
                     if (p_stMind != 0) {
                         if (iLeft == 0) {
                             p_stMind->p_stIntelligence = (struct tdstIntelligence_ *)
@@ -530,19 +530,20 @@ tdstNodeInterpret *__cdecl fn_p_stMiscNoProcedure(
 
     case eProc_BreakAI:
     {
-        AI_tdstMind *p_stMind  = AI_M_stGetMindOfSuperObj(p_SuperObjPerso);
-        void        *p_stIntel = (p_stMind->bDoingIntel != 0)
-                                     ? (void *)AI_M_p_stGetIntelligence(p_stMind)
-                                     : (void *)AI_M_p_stGetReflex(p_stMind);
-        void        *p_stComport = AI_M_GetCurrentComport((tdstIntelligence *)p_stIntel);
-        void        *p_stSchedule;
 
-        fn_vInitActionTable((tdstIntelligence *)p_stIntel);
-        p_stSchedule = AI_M_GetComportSchedule((AI_tdstComport *)p_stComport);
-        if (p_stSchedule == NULL)
-            AI_M_GetCurrentSchedule((tdstIntelligence *)p_stIntel) = NULL;
+        tdstIntelligence *p_stIntelligence = M_GetIntellOrReflex(AI_M_stGetMindOfSuperObj(p_SuperObjPerso));
+        tdstComport *p_stComport = M_GetCurrentComport(p_stIntelligence);
+
+        fn_vInitActionTable(p_stIntelligence);
+        if (M_GetComportSchedule(p_stComport) == NULL)
+        {
+            M_GetCurrentSchedule(p_stIntelligence) = NULL;
+        }
         else
-            AI_M_GetCurrentSchedule((tdstIntelligence *)p_stIntel) = AI_M_GetTreeComportSchedule((AI_tdstComport *)p_stComport);
+        {
+            M_GetCurrentSchedule(p_stIntelligence) = M_GetTreeComportSchedule(p_stComport);
+        }
+
         iNumLoop = 0;
 
         fn_vSetProcedureActionReturn(C_ACTION_ENGINE_STOP | C_ACTION_ENGINE_STOP_RULE | C_ACTION_CHANGE_COMPORT);
@@ -871,6 +872,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetHitPoints(
 	unsigned char ucValue;
 
 	M_EvalNextParameter(&stParam);
+	SAF_M_AssertWithMsg(M_ReturnParam_lValue(&stParam) >= 0, "Un perso ne peut avoir un nombre négatif de points de vie!");
 	ucValue = (unsigned char) M_ReturnParam_lValue(&stParam);
 	fn_vSetHitPoints(p_stObject,ucValue);
 	return p_stTree;
@@ -884,6 +886,7 @@ tdstNodeInterpret *__cdecl fn_p_stAddHitPoints(
 	unsigned char ucValue;
 
 	M_EvalNextParameter(&stParam);
+	SAF_M_AssertWithMsg(M_ReturnParam_lValue(&stParam) >= 0, "Il est interdit d'ajouter une nombre de points de vie négatif!");
 	ucValue = (unsigned char) M_ReturnParam_lValue(&stParam);
 	fn_vAddHitPoints(p_stObject,ucValue);
 
@@ -898,6 +901,7 @@ tdstNodeInterpret *__cdecl fn_p_stSubHitPoints(
 	unsigned char ucValue;
 
 	M_EvalNextParameter(&stParam);
+	SAF_M_AssertWithMsg(M_ReturnParam_lValue(&stParam) >= 0, "Il est interdit de retirer une nombre de points de vie négatif!");
 	ucValue = (unsigned char) M_ReturnParam_lValue(&stParam);
 	(void) fn_ucSubHitPoints(p_stObject,ucValue);
 
@@ -908,37 +912,45 @@ tdstNodeInterpret *__cdecl fn_p_stSubHitPoints(
 tdstNodeInterpret *__cdecl fn_p_stHitPointsMaxProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 	tdstGetSetParam stParam;
-	enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
+    enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 
 	M_EvalNextParameter(&stParam);
+#if defined(__DEBUG_AI__)
+	M_VerifyTypeOfParamAction(&stParam, E_vt_Perso);
+#endif
 
 	switch(eProcedureId)
 	{
-	case 6:
+	case eProc_SetHitPointsMax :
 		return(fn_p_stSetHitPointsMax(p_SuperObjPerso, p_stTree, M_GetSetParam_p_stEngineObjValue(&stParam)));
 		break;
 
-	case 7:
+#if !defined(_AI_EXCLUDE_NEVER_USED_)
+	case eProc_SetHitPointsMaxToInitValue :
 		fn_vSetHitPointsMaxToInitValue(M_GetSetParam_p_stEngineObjValue(&stParam));
 		return p_stTree;
 		break;
 
-	case 8:
+	case eProc_SetHitPointsMaxToMaxValue :
 		fn_vSetHitPointsMaxToMaxValue(M_GetSetParam_p_stEngineObjValue(&stParam));
 		return p_stTree;
 		break;
+#endif
 
-	case 9:
+	case eProc_AddHitPointsMax :
 		return(fn_p_stAddHitPointsMax(p_SuperObjPerso, p_stTree, M_GetSetParam_p_stEngineObjValue(&stParam)));
 		break;
 
-	case 10:
+#if !defined(_AI_EXCLUDE_NEVER_USED_)
+	case eProc_SubHitPointsMax :
 		return(fn_p_stSubHitPointsMax(p_SuperObjPerso, p_stTree, M_GetSetParam_p_stEngineObjValue(&stParam)));
 		break;
+#endif
 
 	default:
 		break;
 	}
+
 	return(p_stTree);
 }
 
@@ -950,6 +962,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetHitPointsMax(
 	unsigned char ucValue;
 
 	M_EvalNextParameter(&stParam);
+	SAF_M_AssertWithMsg(M_ReturnParam_lValue(&stParam) >= 0, "Un perso ne peut avoir un nombre négatif de points de vie max!");
 	ucValue = (unsigned char) M_ReturnParam_lValue(&stParam);
 	fn_vSetHitPointsMax(p_stObject,ucValue);
 	return p_stTree;
@@ -963,6 +976,7 @@ tdstNodeInterpret *__cdecl fn_p_stAddHitPointsMax(
 	unsigned char ucValue;
 
 	M_EvalNextParameter(&stParam);
+	SAF_M_AssertWithMsg(M_ReturnParam_lValue(&stParam) >= 0, "Il est interdit d'ajouter une nombre de points de vie max négatif!");
 	ucValue = (unsigned char) M_ReturnParam_lValue(&stParam);
 
 	fn_vAddHitPointsMax(p_stObject,ucValue);
@@ -978,6 +992,7 @@ tdstNodeInterpret *__cdecl fn_p_stSubHitPointsMax(
 	unsigned char ucValue;
 
 	M_EvalNextParameter(&stParam);
+	SAF_M_AssertWithMsg(M_ReturnParam_lValue(&stParam) >= 0, "Il est interdit de retirer une nombre de points de vie max négatif!");
 	ucValue = (unsigned char) M_ReturnParam_lValue(&stParam);
 
 	(void) fn_ucSubHitPointsMax(p_stObject,ucValue);
@@ -1936,7 +1951,7 @@ break;
   return p_stTree;
 }
 
-static void fn_vInternalChangeComportProcedure(tdstIntelligence *p_stAimedPersoIntelligenceOrReflex, AI_tdstComport *p_stComport, ACP_tdxBool _bContinueExecution);
+static void fn_vInternalChangeComportProcedure(tdstIntelligence *p_stAimedPersoIntelligenceOrReflex, tdstComport *p_stComport, ACP_tdxBool _bContinueExecution);
 
 /* 0x00469580 */
 tdstNodeInterpret *__cdecl fn_p_stChangeComportIntelligenceProcedure(
@@ -1963,7 +1978,7 @@ tdstNodeInterpret *__cdecl fn_p_stChangeComportIntelligenceProcedure(
 /* 0x00469600 */
 static void fn_vInternalChangeComportProcedure(
 	tdstIntelligence *p_stAimedPersoIntelligenceOrReflex,
-	AI_tdstComport *p_stComport,
+	tdstComport *p_stComport,
 	ACP_tdxBool _bContinueExecution
 )
 {
@@ -2041,7 +2056,7 @@ tdstNodeInterpret *__cdecl fn_p_stChangeMyComportIntelligenceAndReflexProcedure(
 {
 	tdstGetSetParam stParam;
 	AI_tdstMind *p_stMind=AI_M_stGetMindOfSuperObj(p_SuperObjPerso);
-	AI_tdstComport **pp_stComport = &M_GetSetParam_pComport(&stParam), *p_stIntell, *p_stReflex;
+	tdstComport **pp_stComport = &M_GetSetParam_pComport(&stParam), *p_stIntell, *p_stReflex;
 
 	M_EvalNextParameter(&stParam);
 	p_stIntell = *pp_stComport;
@@ -4714,15 +4729,17 @@ tdstNodeInterpret *__cdecl fn_p_stShadow(
 			fn_vStandardGameSetCustomBits(hStdGame,lCustomBits);
 			break;
 		}
+#if !defined(_AI_EXCLUDE_NEVER_USED_)
 
 	case eProc_ChangeShadowHeight:
 		M_EvalNextParameter(&stValue);
-		*(MTH_tdxReal *)((char *)M_GetMSHandle(hNewSuperObjPerso,3dData) + 0x114) = M_GetSetParam_xValue(&stValue);
+		*fn_p_x3dDataGetSHWHeightFromSO(hNewSuperObjPerso) = M_GetSetParam_xValue(&stValue);
 		break;
 	case eProc_ChangeShadowVector:
 		M_EvalNextParameter(&stValue);
-		MTH3D_M_vCopyVector((MTH3D_tdstVector *)((char *)M_GetMSHandle(hNewSuperObjPerso,3dData) + 0x108), &M_GetSetParam_stVectorValue(&stValue));
+		MTH3D_M_vCopyVector(fn_p_st3dDataGetSHWDeformationVectorFromSO(hNewSuperObjPerso), &M_GetSetParam_stVectorValue(&stValue));
 		break;
+#endif
 
 	default :
 		{
@@ -7208,11 +7225,9 @@ tdstNodeInterpret *__cdecl fn_p_stPlayDemo(
         p_cDollar = strchr(szMapName, '$');
         if (p_cDollar != NULL)
         {
-            /* 0x00471E80 */
-            char cNext = p_cDollar[1];
             *p_cDollar = '\0';
             p_cDollar++;
-            if (cNext != '*')
+            if (*p_cDollar != '*')
                 atol(p_cDollar);
         }
     }
@@ -7971,8 +7986,8 @@ tdstNodeInterpret *__cdecl fn_p_stSkipLoop(tdstNodeInterpret *p_stTreeInit)
     int                   iLevel = 0;
     tdstNodeInterpret *p_stTree = p_stTreeInit;
 
-    if (AI_M_NodeToSkip(p_stTreeInit))
-        return p_stTreeInit + AI_M_NodeToSkip(p_stTreeInit);
+    if (M_NodeToSkip(p_stTreeInit))
+        return p_stTreeInit + M_NodeToSkip(p_stTreeInit);
 
     while (M_GetTypeInterpret(p_stTree) != 8)
     {
@@ -7994,7 +8009,7 @@ tdstNodeInterpret *__cdecl fn_p_stSkipLoop(tdstNodeInterpret *p_stTreeInit)
         }
         p_stTree++;
     }
-    AI_M_NodeToSkip(p_stTreeInit) = (unsigned short)(p_stTree - p_stTreeInit);
+    M_NodeToSkip(p_stTreeInit) = (unsigned short)(p_stTree - p_stTreeInit);
     return p_stTree;
 }
 

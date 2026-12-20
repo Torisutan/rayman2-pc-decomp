@@ -690,7 +690,7 @@ tdstActionTable *__cdecl fn_p_stSimulateAllocActionTable(
 
 
 tdstIntelligence *__cdecl fn_p_stSimulateAllocIntelligence(
-    char **p_ptr, AI_tdstScriptAI **p_p_stScriptAI,
+    char **p_ptr, tdstScriptAI **p_p_stScriptAI,
     unsigned char ucActionTableNbEntry)
 {
     tdstIntelligence *p_stIntelligence = NULL;
@@ -720,7 +720,7 @@ void __cdecl fn_vSimulateMindAllocationFromAnotherMind(AI_tdstMind *p_stMindSrc,
     {
         AI_tdstAIModel      *p_stLoadedAIModel;
         AI_tdstMind         *p_stLoadedMind = p_stMindDst;
-        AI_tdstScriptAI    **p_p_stScriptAI = NULL;
+        tdstScriptAI    **p_p_stScriptAI = NULL;
         tdstIntelligence *p_stIntelligenceOrReflex = NULL;
 
         char *ptr = (char *)(p_stMindDst + 1);

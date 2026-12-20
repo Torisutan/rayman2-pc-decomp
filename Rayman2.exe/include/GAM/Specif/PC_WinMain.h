@@ -94,9 +94,9 @@ void GAM_PC_fn_vEngineThreadExit(void);
 int GAM_PC_fn_bExitEventOrEndOfGame(void);
 int GAM_PC_fn_bExitEventOrEndOfOneStep(void);
 
-/* 0x00401340 */
-unsigned short __cdecl fn_hGetGLDDevice(int);
-unsigned short __cdecl fn_hGetGLDViewport(int);
+#include "GLD/GLD_Pub.h"
+GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue);
+GLD_tdhViewport fn_hGetGLDViewport(unsigned long _ulValue);
 void           __cdecl GAM_PC_fn_vWaitForEitherEngineEvent(void);
 
 #include "GAM/engine.h"

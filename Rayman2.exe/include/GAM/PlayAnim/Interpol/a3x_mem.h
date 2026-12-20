@@ -78,9 +78,6 @@ extern void fn_vSetStackSize(unsigned short uwNumStack,unsigned long ulSize);
 extern void fn_vAnimStackLog(FILE * fLogFile);
 #endif
 
-/* 0x004A7104 */
-extern unsigned long GAM_g_ulSkipStackAlloc;
-
 #endif
 
 #endif

@@ -1134,7 +1134,7 @@ static inline void MTH3D_M_vMulMatrixVectorWithoutBufferU64ASM( struct MTH3D_tds
 #pragma warning(disable:4725)
 INLINE void MTH3D_M_vInverMatrixASM(struct MTH3D_tdstMatrix_ *MatDest, struct MTH3D_tdstMatrix_ *MatA)
 {
-	static MTH_tdxReal ONE=MTH_C_ONE;
+	static MTH_tdxReal ONE=MTH_C_ONE;	/* 0x004A1210 */
 		__asm
 	{
 		mov eax,MatA

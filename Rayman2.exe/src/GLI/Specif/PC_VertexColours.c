@@ -2,10 +2,6 @@
 #include "GLI/GLI_BigGlobals.h"
 #include "GLI/light.h"
 
-#define GLI_PC_M_ulBits(f)        (*(unsigned long *)&(f))
-#define GLI_PC_ulFloatBit22       0x400000ul
-#define GLI_PC_ulByteMask         0xfful
-
 void __cdecl GLI_vSerialComputeVertexColorIndexedNoAlpha(GLI_tdstInternalGlobalValuesFor3dEngine *p_stThis, short sCount, short *psIdx)
 {
     short        *psEnd;
@@ -23,19 +19,19 @@ void __cdecl GLI_vSerialComputeVertexColorIndexedNoAlpha(GLI_tdstInternalGlobalV
     unsigned long ulB;
 
     psEnd  = psIdx + sCount;
-    fBaseR = p_stThis->GLI_stColorsAdd.xR - -24576.0f;
-    fBaseG = p_stThis->GLI_stColorsAdd.xG - -24576.0f;
-    fBaseB = p_stThis->GLI_stColorsAdd.xB - -24576.0f;
-    fBaseA = p_stThis->GLI_stColorsAdd.xA - -24576.0f;
-    if ((GLI_PC_M_ulBits(fBaseA) & GLI_PC_ulFloatBit22) == 0ul) {
-        ulAlpha = 0ul;
+    fBaseR = p_stThis->GLI_stColorsAdd.xR + 24576.0f;
+    fBaseG = p_stThis->GLI_stColorsAdd.xG + 24576.0f;
+    fBaseB = p_stThis->GLI_stColorsAdd.xB + 24576.0f;
+    fBaseA = p_stThis->GLI_stColorsAdd.xA + 24576.0f;
+    if ((*(unsigned long *)&fBaseA & 0x400000) == 0) {
+        ulAlpha = 0;
     }
     else {
-        if (((GLI_PC_M_ulBits(fBaseA) >> 8) & GLI_PC_ulByteMask) == 0ul) {
-            ulAlpha = GLI_PC_M_ulBits(fBaseA) & GLI_PC_ulByteMask;
+        if (((*(unsigned long *)&fBaseA >> 8) & 0xff) == 0) {
+            ulAlpha = *(unsigned long *)&fBaseA & 0xff;
         }
         else {
-            ulAlpha = GLI_PC_ulByteMask;
+            ulAlpha = 0xff;
         }
     }
 
@@ -45,37 +41,37 @@ void __cdecl GLI_vSerialComputeVertexColorIndexedNoAlpha(GLI_tdstInternalGlobalV
         fG = p_stThis->GLI_aDEF_stColorsRLID[iOff].xG * p_stThis->GLI_stColorsMul.xG + fBaseG;
         fB = p_stThis->GLI_aDEF_stColorsRLID[iOff].xB * p_stThis->GLI_stColorsMul.xB + fBaseB;
 
-        if ((GLI_PC_M_ulBits(fB) & GLI_PC_ulFloatBit22) == 0ul) {
-            ulB = 0ul;
+        if ((*(unsigned long *)&fB & 0x400000) == 0) {
+            ulB = 0;
         }
         else {
-            if (((GLI_PC_M_ulBits(fB) >> 8) & GLI_PC_ulByteMask) == 0ul) {
-                ulB = GLI_PC_M_ulBits(fB) & GLI_PC_ulByteMask;
+            if (((*(unsigned long *)&fB >> 8) & 0xff) == 0) {
+                ulB = *(unsigned long *)&fB & 0xff;
             }
             else {
-                ulB = GLI_PC_ulByteMask;
+                ulB = 0xff;
             }
         }
-        if ((GLI_PC_M_ulBits(fR) & GLI_PC_ulFloatBit22) == 0ul) {
-            ulR = 0ul;
+        if ((*(unsigned long *)&fR & 0x400000) == 0) {
+            ulR = 0;
         }
         else {
-            if (((GLI_PC_M_ulBits(fR) >> 8) & GLI_PC_ulByteMask) == 0ul) {
-                ulR = (GLI_PC_M_ulBits(fR) & GLI_PC_ulByteMask) << 16;
+            if (((*(unsigned long *)&fR >> 8) & 0xff) == 0) {
+                ulR = (*(unsigned long *)&fR & 0xff) << 16;
             }
             else {
-                ulR = (GLI_PC_ulByteMask << 16);
+                ulR = 0xff0000;
             }
         }
-        if ((GLI_PC_M_ulBits(fG) & GLI_PC_ulFloatBit22) == 0ul) {
-            ulG = 0ul;
+        if ((*(unsigned long *)&fG & 0x400000) == 0) {
+            ulG = 0;
         }
         else {
-            if (((GLI_PC_M_ulBits(fG) >> 8) & GLI_PC_ulByteMask) == 0ul) {
-                ulG = (GLI_PC_M_ulBits(fG) & GLI_PC_ulByteMask) << 8;
+            if (((*(unsigned long *)&fG >> 8) & 0xff) == 0) {
+                ulG = (*(unsigned long *)&fG & 0xff) << 8;
             }
             else {
-                ulG = (GLI_PC_ulByteMask << 8);
+                ulG = 0xff00;
             }
         }
         p_stThis->GLI_ScreenPoint[iOff].ulPackedColor = (ulAlpha << 24) | ulB | ulG | ulR;
@@ -99,19 +95,19 @@ void __cdecl GLI_vSerialComputeVertexColor2NoAlpha(GLI_tdstInternalGlobalValuesF
     GLI_tdstAligned2DVector *p_stOut;
     short         sLeft;
 
-    fBaseR = p_stThis->GLI_stColorsAdd.xR - -24576.0f;
-    fBaseG = p_stThis->GLI_stColorsAdd.xG - -24576.0f;
-    fBaseB = p_stThis->GLI_stColorsAdd.xB - -24576.0f;
-    fBaseA = p_stThis->GLI_stColorsAdd.xA - -24576.0f;
-    if ((GLI_PC_M_ulBits(fBaseA) & GLI_PC_ulFloatBit22) == 0ul) {
-        ulAlpha = 0ul;
+    fBaseR = p_stThis->GLI_stColorsAdd.xR + 24576.0f;
+    fBaseG = p_stThis->GLI_stColorsAdd.xG + 24576.0f;
+    fBaseB = p_stThis->GLI_stColorsAdd.xB + 24576.0f;
+    fBaseA = p_stThis->GLI_stColorsAdd.xA + 24576.0f;
+    if ((*(unsigned long *)&fBaseA & 0x400000) == 0) {
+        ulAlpha = 0;
     }
     else {
-        if (((GLI_PC_M_ulBits(fBaseA) >> 8) & GLI_PC_ulByteMask) == 0ul) {
-            ulAlpha = GLI_PC_M_ulBits(fBaseA) & GLI_PC_ulByteMask;
+        if (((*(unsigned long *)&fBaseA >> 8) & 0xff) == 0) {
+            ulAlpha = *(unsigned long *)&fBaseA & 0xff;
         }
         else {
-            ulAlpha = GLI_PC_ulByteMask;
+            ulAlpha = 0xff;
         }
     }
 
@@ -123,37 +119,37 @@ void __cdecl GLI_vSerialComputeVertexColor2NoAlpha(GLI_tdstInternalGlobalValuesF
         fG = p_stCol->xG * p_stThis->GLI_stColorsMul.xG + fBaseG;
         fB = p_stCol->xB * p_stThis->GLI_stColorsMul.xB + fBaseB;
 
-        if ((GLI_PC_M_ulBits(fB) & GLI_PC_ulFloatBit22) == 0ul) {
-            ulB = 0ul;
+        if ((*(unsigned long *)&fB & 0x400000) == 0) {
+            ulB = 0;
         }
         else {
-            if (((GLI_PC_M_ulBits(fB) >> 8) & GLI_PC_ulByteMask) == 0ul) {
-                ulB = GLI_PC_M_ulBits(fB) & GLI_PC_ulByteMask;
+            if (((*(unsigned long *)&fB >> 8) & 0xff) == 0) {
+                ulB = *(unsigned long *)&fB & 0xff;
             }
             else {
-                ulB = GLI_PC_ulByteMask;
+                ulB = 0xff;
             }
         }
-        if ((GLI_PC_M_ulBits(fR) & GLI_PC_ulFloatBit22) == 0ul) {
-            ulR = 0ul;
+        if ((*(unsigned long *)&fR & 0x400000) == 0) {
+            ulR = 0;
         }
         else {
-            if (((GLI_PC_M_ulBits(fR) >> 8) & GLI_PC_ulByteMask) == 0ul) {
-                ulR = (GLI_PC_M_ulBits(fR) & GLI_PC_ulByteMask) << 16;
+            if (((*(unsigned long *)&fR >> 8) & 0xff) == 0) {
+                ulR = (*(unsigned long *)&fR & 0xff) << 16;
             }
             else {
-                ulR = (GLI_PC_ulByteMask << 16);
+                ulR = 0xff0000;
             }
         }
-        if ((GLI_PC_M_ulBits(fG) & GLI_PC_ulFloatBit22) == 0ul) {
-            ulG = 0ul;
+        if ((*(unsigned long *)&fG & 0x400000) == 0) {
+            ulG = 0;
         }
         else {
-            if (((GLI_PC_M_ulBits(fG) >> 8) & GLI_PC_ulByteMask) == 0ul) {
-                ulG = (GLI_PC_M_ulBits(fG) & GLI_PC_ulByteMask) << 8;
+            if (((*(unsigned long *)&fG >> 8) & 0xff) == 0) {
+                ulG = (*(unsigned long *)&fG & 0xff) << 8;
             }
             else {
-                ulG = (GLI_PC_ulByteMask << 8);
+                ulG = 0xff00;
             }
         }
         p_stOut->ulPackedColor = (ulAlpha << 24) | ulB | ulG | ulR;
@@ -178,10 +174,10 @@ void __cdecl GLI_vSerialComputeVertexColorIndexedAlpha(GLI_tdstInternalGlobalVal
     float         fB;
     float         fA;
 
-    fBaseR = p_stThis->GLI_stColorsAdd.xR - -24576.0f;
-    fBaseG = p_stThis->GLI_stColorsAdd.xG - -24576.0f;
-    fBaseB = p_stThis->GLI_stColorsAdd.xB - -24576.0f;
-    fBaseA = p_stThis->GLI_stColorsAdd.xA - -24576.0f;
+    fBaseR = p_stThis->GLI_stColorsAdd.xR + 24576.0f;
+    fBaseG = p_stThis->GLI_stColorsAdd.xG + 24576.0f;
+    fBaseB = p_stThis->GLI_stColorsAdd.xB + 24576.0f;
+    fBaseA = p_stThis->GLI_stColorsAdd.xA + 24576.0f;
 
     sLeft = sCount;
     while (sLeft != 0) {
@@ -191,37 +187,37 @@ void __cdecl GLI_vSerialComputeVertexColorIndexedAlpha(GLI_tdstInternalGlobalVal
         fB = p_stThis->GLI_aDEF_stColorsRLID[iOff].xB * p_stThis->GLI_stColorsMul.xB + fBaseB;
         fA = p_stThis->GLI_aDEF_stColorsRLID[iOff].xA * p_stThis->GLI_stColorsMul.xA + fBaseA;
 
-        ulOut = 0ul;
-        if ((GLI_PC_M_ulBits(fB) & GLI_PC_ulFloatBit22) != 0ul) {
-            if (((GLI_PC_M_ulBits(fB) >> 8) & GLI_PC_ulByteMask) == 0ul) {
-                ulOut = GLI_PC_M_ulBits(fB) & GLI_PC_ulByteMask;
+        ulOut = 0;
+        if ((*(unsigned long *)&fB & 0x400000) != 0) {
+            if (((*(unsigned long *)&fB >> 8) & 0xff) == 0) {
+                ulOut = *(unsigned long *)&fB & 0xff;
             }
             else {
-                ulOut = GLI_PC_ulByteMask;
+                ulOut = 0xff;
             }
         }
-        if ((GLI_PC_M_ulBits(fR) & GLI_PC_ulFloatBit22) != 0ul) {
-            if (((GLI_PC_M_ulBits(fR) >> 8) & GLI_PC_ulByteMask) == 0ul) {
-                ulOut = ulOut | ((GLI_PC_M_ulBits(fR) & GLI_PC_ulByteMask) << 16);
+        if ((*(unsigned long *)&fR & 0x400000) != 0) {
+            if (((*(unsigned long *)&fR >> 8) & 0xff) == 0) {
+                ulOut |= (*(unsigned long *)&fR & 0xff) << 16;
             }
             else {
-                ulOut = ulOut | (GLI_PC_ulByteMask << 16);
+                ulOut |= 0xff0000;
             }
         }
-        if ((GLI_PC_M_ulBits(fG) & GLI_PC_ulFloatBit22) != 0ul) {
-            if (((GLI_PC_M_ulBits(fG) >> 8) & GLI_PC_ulByteMask) == 0ul) {
-                ulOut = ulOut | ((GLI_PC_M_ulBits(fG) & GLI_PC_ulByteMask) << 8);
+        if ((*(unsigned long *)&fG & 0x400000) != 0) {
+            if (((*(unsigned long *)&fG >> 8) & 0xff) == 0) {
+                ulOut |= (*(unsigned long *)&fG & 0xff) << 8;
             }
             else {
-                ulOut = ulOut | (GLI_PC_ulByteMask << 8);
+                ulOut |= 0xff00;
             }
         }
-        if ((GLI_PC_M_ulBits(fA) & GLI_PC_ulFloatBit22) != 0ul) {
-            if (((GLI_PC_M_ulBits(fA) >> 8) & GLI_PC_ulByteMask) == 0ul) {
-                ulOut = ulOut | (GLI_PC_M_ulBits(fA) << 24);
+        if ((*(unsigned long *)&fA & 0x400000) != 0) {
+            if (((*(unsigned long *)&fA >> 8) & 0xff) == 0) {
+                ulOut |= *(unsigned long *)&fA << 24;
             }
             else {
-                ulOut = ulOut | (GLI_PC_ulByteMask << 24);
+                ulOut |= 0xff000000;
             }
         }
         p_stThis->GLI_ScreenPoint[iOff].ulPackedColor = ulOut;
@@ -244,10 +240,10 @@ void __cdecl GLI_vSerialComputeVertexColor2Alpha(GLI_tdstInternalGlobalValuesFor
     float         fB;
     float         fA;
 
-    fBaseR = p_stThis->GLI_stColorsAdd.xR - -24576.0f;
-    fBaseG = p_stThis->GLI_stColorsAdd.xG - -24576.0f;
-    fBaseB = p_stThis->GLI_stColorsAdd.xB - -24576.0f;
-    fBaseA = p_stThis->GLI_stColorsAdd.xA - -24576.0f;
+    fBaseR = p_stThis->GLI_stColorsAdd.xR + 24576.0f;
+    fBaseG = p_stThis->GLI_stColorsAdd.xG + 24576.0f;
+    fBaseB = p_stThis->GLI_stColorsAdd.xB + 24576.0f;
+    fBaseA = p_stThis->GLI_stColorsAdd.xA + 24576.0f;
 
     p_stOut = p_stThis->GLI_ScreenPoint;
     p_stCol = p_stThis->GLI_aDEF_stColorsRLID;
@@ -259,36 +255,36 @@ void __cdecl GLI_vSerialComputeVertexColor2Alpha(GLI_tdstInternalGlobalValuesFor
         fB = p_stCol->xB * p_stThis->GLI_stColorsMul.xB + fBaseB;
         fA = p_stCol->xA * p_stThis->GLI_stColorsMul.xA + fBaseA;
 
-        if ((GLI_PC_M_ulBits(fB) & GLI_PC_ulFloatBit22) != 0ul) {
-            if (((GLI_PC_M_ulBits(fB) >> 8) & GLI_PC_ulByteMask) == 0ul) {
-                p_stOut->ulPackedColor = p_stOut->ulPackedColor | (GLI_PC_M_ulBits(fB) & GLI_PC_ulByteMask);
+        if ((*(unsigned long *)&fB & 0x400000) != 0) {
+            if (((*(unsigned long *)&fB >> 8) & 0xff) == 0) {
+                p_stOut->ulPackedColor |= *(unsigned long *)&fB & 0xff;
             }
             else {
-                p_stOut->ulPackedColor = p_stOut->ulPackedColor | GLI_PC_ulByteMask;
+                p_stOut->ulPackedColor |= 0xff;
             }
         }
-        if ((GLI_PC_M_ulBits(fR) & GLI_PC_ulFloatBit22) != 0ul) {
-            if (((GLI_PC_M_ulBits(fR) >> 8) & GLI_PC_ulByteMask) == 0ul) {
-                p_stOut->ulPackedColor = p_stOut->ulPackedColor | ((GLI_PC_M_ulBits(fR) & GLI_PC_ulByteMask) << 16);
+        if ((*(unsigned long *)&fR & 0x400000) != 0) {
+            if (((*(unsigned long *)&fR >> 8) & 0xff) == 0) {
+                p_stOut->ulPackedColor |= (*(unsigned long *)&fR & 0xff) << 16;
             }
             else {
-                p_stOut->ulPackedColor = p_stOut->ulPackedColor | (GLI_PC_ulByteMask << 16);
+                p_stOut->ulPackedColor |= 0xff0000;
             }
         }
-        if ((GLI_PC_M_ulBits(fG) & GLI_PC_ulFloatBit22) != 0ul) {
-            if (((GLI_PC_M_ulBits(fG) >> 8) & GLI_PC_ulByteMask) == 0ul) {
-                p_stOut->ulPackedColor = p_stOut->ulPackedColor | ((GLI_PC_M_ulBits(fG) & GLI_PC_ulByteMask) << 8);
+        if ((*(unsigned long *)&fG & 0x400000) != 0) {
+            if (((*(unsigned long *)&fG >> 8) & 0xff) == 0) {
+                p_stOut->ulPackedColor |= (*(unsigned long *)&fG & 0xff) << 8;
             }
             else {
-                p_stOut->ulPackedColor = p_stOut->ulPackedColor | (GLI_PC_ulByteMask << 8);
+                p_stOut->ulPackedColor |= 0xff00;
             }
         }
-        if ((GLI_PC_M_ulBits(fA) & GLI_PC_ulFloatBit22) != 0ul) {
-            if (((GLI_PC_M_ulBits(fA) >> 8) & GLI_PC_ulByteMask) == 0ul) {
-                p_stOut->ulPackedColor = p_stOut->ulPackedColor | (GLI_PC_M_ulBits(fA) << 24);
+        if ((*(unsigned long *)&fA & 0x400000) != 0) {
+            if (((*(unsigned long *)&fA >> 8) & 0xff) == 0) {
+                p_stOut->ulPackedColor |= *(unsigned long *)&fA << 24;
             }
             else {
-                p_stOut->ulPackedColor = p_stOut->ulPackedColor | (GLI_PC_ulByteMask << 24);
+                p_stOut->ulPackedColor |= 0xff000000;
             }
         }
         p_stCol++;

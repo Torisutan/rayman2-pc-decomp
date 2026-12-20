@@ -1,5 +1,6 @@
 #include "GAM/GAM_types.h"
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"
+#include "GAM/PlayAnim/Interpol/a3x_cach.h"
 #include "MMG/MMG_alloc.h"
 #include "GEO/GEO_globals.h"
 #include "ERM/CpaError.h"
@@ -72,7 +73,7 @@ void fn_v_InitInterpol(void)
 
     char szMsg[52];
 
-    if (GAM_g_ulSkipStackAlloc != 0 || SNA_fn_ucGetLoadType() == 1)
+    if (g_bRealTimeAnimationLoad != 0 || SNA_fn_ucGetLoadType() == 1)
         goto build_sine_table;
 
     ucSavedMode = g_ucGEOMMemMallocMode;

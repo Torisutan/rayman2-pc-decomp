@@ -26,7 +26,7 @@ void SCT_fn_vInitMaterialForGoThrough(void)
 
 /* 0x0044ADC0 */
 void SECT_fn_vSendDynamicLightsOfASector(
-	void	*_p_stVpt,
+	struct GLD_tdstViewportAttributes_	*_p_stVpt,
 	SECT_tdxHandleOfSectorObject _hSectorObject,
 	long _lCullingResult)
 {
@@ -69,7 +69,7 @@ void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(
 
 /* 0x0044AE30 */
 short __cdecl SECT_fn_xSendStaticLightsToViewportForChar(
-	void	*_p_stVpt, HIE_tdstSuperObject *_hSprObjSector,
+	struct GLD_tdstViewportAttributes_	*_p_stVpt, HIE_tdstSuperObject *_hSprObjSector,
 	long _lCullingResult)
 {
 	ACP_tdxIndex							xI, xNotAdd = 0;
@@ -94,7 +94,7 @@ short __cdecl SECT_fn_xSendStaticLightsToViewportForChar(
 
 /* 0x0044AE80 */
 void __cdecl SECT_fn_vSendFogToViewport(
-		void *_p_stVpt,
+		struct GLD_tdstViewportAttributes_ *_p_stVpt,
 		HIE_tdstSuperObject *_hSprObjSector)
 {
 	if (GLI_cGlobalFogIsOn)
@@ -136,7 +136,7 @@ void __cdecl SECT_fn_vSendFogToViewport(
 #define SCT_PC_C_xBorderEpsilon 0.01f
 
 /* 0x0044AF30 */
-long SCT_fn_lSendSectorToViewportStatic(void *_p_stAbsolutePositionOfCamera, void *_p_stVpt,
+long SCT_fn_lSendSectorToViewportStatic(MTH3D_tdstVector *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt,
                                         HIE_tdstSuperObject *_hSprObjSector, long _lDrawMask)
 {
 	SECT_tdxHandleOfSectorObject			hSectorObject;
@@ -226,7 +226,7 @@ long SCT_fn_lSendSectorToViewportStatic(void *_p_stAbsolutePositionOfCamera, voi
 
 #include "GLI/GLI_Defn.h"
 
-void __cdecl SCT_fn_vSendSectorToViewportDynamic(void *_p_stAbsolutePositionOfCamera, void *_p_stVpt,
+void __cdecl SCT_fn_vSendSectorToViewportDynamic(MTH3D_tdstVector *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt,
                                                  HIE_tdstSuperObject *_hSprObjSector, long _lDrawMask,
                                                  long _lCullingResult)
 {

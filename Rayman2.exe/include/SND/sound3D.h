@@ -57,6 +57,8 @@ extern CPA_EXPORT SND_tdstBlockEvent* SND_fn_pstGetLastEventForObjectTypeSound(l
 
 #define SND_C_POS_UNKNOWN -1
 
+#define SND_C_POS_ENDED -2
+
 #define SND_C_EVT_CALLBACK_FAILED -1
 #define SND_C_EVT_FAILED -2
 

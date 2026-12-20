@@ -30,6 +30,14 @@
 
 #define ModifMmgV5_1_0
 
+#if defined(U64) || defined(NITRO)
+	#ifndef FINAL_VERSION
+		#define __DYNAMIC_MALLOC_ALLOWED__
+	#endif
+#else
+	#define __DYNAMIC_MALLOC_ALLOWED__
+#endif
+
 #define C_ulDefaultMaxNbDynamicMalloc (100000)
 
 #define E_ucDynamic (0xFF)

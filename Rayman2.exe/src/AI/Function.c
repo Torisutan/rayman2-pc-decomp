@@ -298,7 +298,7 @@ static const MTH3D_tdstVector *AI_fn_p_xComputePersoGlobalCenter(HIE_tdstSuperOb
     GEO_tdxHandleToBoundingSphere hBoundingSphere;
 
     hGlobalMatrix   = HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObj);
-    hBoundingSphere = (GEO_tdxHandleToBoundingSphere)p_SuperObj->hBoundingVolume;
+    hBoundingSphere = (GEO_tdxHandleToBoundingSphere)HIE_fn_hGetSuperObjectBoundingVolume(p_SuperObj);
 
     if (hBoundingSphere == (GEO_tdxHandleToBoundingSphere)0)
         return &hGlobalMatrix->stTranslationVectorPriv;
@@ -5110,8 +5110,8 @@ tdstNodeInterpret *__cdecl fn_p_stDistanceToPersoCenter(
 	M_EvalNextParameter(p_stValue);
 	p_SuperObjTarget=M_GetSetParam_p_stSupObjValue(p_stValue);
 
-	hBoundingSphere1 = (GEO_tdxHandleToBoundingSphere)p_SuperObjTarget->hBoundingVolume;
-	hBoundingSphere2 = (GEO_tdxHandleToBoundingSphere)hNewSuperObjPerso->hBoundingVolume;
+	hBoundingSphere1 = (GEO_tdxHandleToBoundingSphere)HIE_fn_hGetSuperObjectBoundingVolume(p_SuperObjTarget);
+	hBoundingSphere2 = (GEO_tdxHandleToBoundingSphere)HIE_fn_hGetSuperObjectBoundingVolume(hNewSuperObjPerso);
 
 	if (hBoundingSphere1)
 	{

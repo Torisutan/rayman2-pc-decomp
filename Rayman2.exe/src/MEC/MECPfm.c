@@ -25,7 +25,7 @@ void __cdecl MEC_fn_vUpdatePlatform (DNM_tdstDynamics *p_stDynamic, HIE_tdstSupe
 	{
 		DNM_tdstDynamics* p_stChildDynamic;
 
-		if (hChild->ulTypeOfLinkedObject == HIE_C_ulActor)
+		if (HIE_fn_ulGetSuperObjectType(hChild) == HIE_C_ulActor)
 		{
 
 			p_stChildDynamic = fn_p_stDynamGetDynamicsSO (hChild);

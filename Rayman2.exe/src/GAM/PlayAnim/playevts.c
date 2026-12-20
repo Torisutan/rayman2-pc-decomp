@@ -180,7 +180,7 @@ void fn_vPlayEventsSinceLastOneNoLoop( HIE_tdstSuperObject *p_stSuperObject )
 	if ( h_State == NULL ) return;
 	p_stAnim = fn_p_stGetAnimInState(h_State);
 
-	p_stEvent=	fn_p_GetEventsAddress( p_stAnim, h_3dData->uwCurrentFrame,fn_h3dDataGetCurrentObjectsTable(h_3dData) );
+	p_stEvent=	fn_p_GetEventsAddress( p_stAnim, fn_uw3dDataGetCurrentFrame(h_3dData),fn_h3dDataGetCurrentObjectsTable(h_3dData) );
 
 	if ( p_stEvent != NULL )
 	{

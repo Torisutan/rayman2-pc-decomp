@@ -41,7 +41,7 @@ void __cdecl fn_vGetCenterOfBoundingVolume(HIE_tdstSuperObject *hPerso, MTH3D_td
 {
     GEO_tdxHandleToBoundingSphere hBoundingSphere;
 
-    hBoundingSphere = (GEO_tdxHandleToBoundingSphere)hPerso->hBoundingVolume;
+    hBoundingSphere = (GEO_tdxHandleToBoundingSphere)HIE_fn_hGetSuperObjectBoundingVolume(hPerso);
 
     if (hBoundingSphere != NULL)
     {

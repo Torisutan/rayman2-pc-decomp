@@ -175,7 +175,7 @@ void __cdecl IPT_PC_fn_vInitInputDevices(short sHistoricSize, HINSTANCE hInstanc
         {
             IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent] = pDevice;
             IPT_g_hInputStructure.p_ucValideAndActiveDevice[IPT_E_KeyboardDeviceEvent] = IPT_C_ValideDevice;
-            IPT_g_hInputStructure.ucKeyboardType = (unsigned char)(((INO_tdstKeyboardCaps *)pDevice->m_p_stCaps)->wIsAzerty ? 1 : 2);   /* 0x42DF8D */
+            IPT_g_hInputStructure.ucKeyboardType = (unsigned char)(INO_PC_M_pKeyboardCaps(pDevice)->wIsAzerty ? 1 : 2);   /* 0x42DF8D */
         }
         IPT_g_hInputStructure.ucOnePadActivate = IPT_C_ValideDevice;
 
@@ -189,7 +189,7 @@ void __cdecl IPT_PC_fn_vInitInputDevices(short sHistoricSize, HINSTANCE hInstanc
                 pDevice = INO_fn_hCreateDevice(INO_C_uwJoystick, 2);
                 if (pDevice != NULL)
                 {
-                    if ((pDevice->m_p_stState->m_ucStatus & INO_C_ucConnected) != 0)   /* 0x42DFD0 */
+                    if (INO_M_bIsConnected(pDevice))   /* 0x42DFD0 */
                     {
                         *pPadSlot = pDevice;
                         IPT_g_hInputStructure.p_ucValideAndActiveDevice[IPT_E_Pad00DeviceEvent + iPad] = IPT_C_ValideDevice;
@@ -241,7 +241,7 @@ void __cdecl IPT_PC_fn_vCreateMouseDevice(long _lParam)
     if (IPT_PC_g_bMouseEnabled != 0 && IPT_g_hInputStructure.a_hINODevice[IPT_E_MouseDeviceEvent] == (void *)0)
     {
         hDevice = INO_PC_hCreateMouseDevice(2);
-        if (hDevice != (INO_tdhDevice)0 && (hDevice->m_p_stState->m_ucStatus & INO_C_ucConnected) != 0)
+        if (hDevice != (INO_tdhDevice)0 && INO_M_bIsConnected(hDevice))
         {
             IPT_g_hInputStructure.a_hINODevice[IPT_E_MouseDeviceEvent] = hDevice;
             IPT_g_hInputStructure.p_ucValideAndActiveDevice[IPT_E_MouseDeviceEvent] = IPT_C_ValideDevice;
@@ -316,25 +316,26 @@ void __cdecl IPT_PC_fn_vDesactivateAllEntryElements(void)
 }
 
 /* 0x0042E180 */
-void __cdecl IPT_fn_vActivateEntryElement(IPT_tdstEntryElement *_hEntryElement)
+void __cdecl IPT_fn_vActivateEntryElement(IPT_tdxHandleToEntryElement _hEntryElement)
 {
-    if (_hEntryElement != (IPT_tdstEntryElement *)0)
+    if (_hEntryElement != NULL)
     {
         _hEntryElement->bIsActivate = IPT_C_TRUE;
-        _hEntryElement->lState      = -2;
+        _hEntryElement->lState = -2;
     }
 }
 
 /* 0x0042E1A0 */
-void __cdecl IPT_fn_vDesactivateEntryElement(IPT_tdstEntryElement *_hEntryElement)
+void __cdecl IPT_fn_vDesactivateEntryElement(IPT_tdxHandleToEntryElement _hEntryElement)
 {
-    if (_hEntryElement != (IPT_tdstEntryElement *)0)
+    if (_hEntryElement != NULL)
     {
         _hEntryElement->bIsActivate = IPT_C_FALSE;
-        _hEntryElement->lState      = -2;
+        _hEntryElement->lState = -2;
     }
 }
 
+#if !defined(_AI_EXCLUDE_NEVER_USED_) && !defined(_FIRE_DEADCODE_U64_)
 /* 0x0042E1C0 */
 unsigned char __cdecl IPT_fn_bAJoypadConnected(void)
 {
@@ -350,6 +351,7 @@ unsigned char __cdecl IPT_fn_bAJoypadConnected(void)
 
     return ucConnected;
 }
+#endif
 
 /* 0x0042E1E0 */
 void IPT_fn_vDesactiveJoystickAndPadControl(void)
@@ -381,37 +383,37 @@ void IPT_fn_vActiveJoystickControl(void)
 }
 
 /* 0x0042E260 */
-IPT_tdstEntryElement * __cdecl IPT_fn_hSearchElementInOptionWithKeyWord(signed short _swEntryType, signed short swPadNumber, signed short _swKeyValue)
+IPT_tdxHandleToEntryElement __cdecl IPT_fn_hSearchElementInOptionWithKeyWord(signed short _swEntryType, signed short swPadNumber, signed short _swKeyValue)
 {
     unsigned long i;
-    IPT_tdstEntryElement *hEntryElement;
-    IPT_tdstEntryElement *hAction = (IPT_tdstEntryElement *)0;
-    IPT_tdstKeyWordElement *hNextElement;
+    IPT_tdxHandleToEntryElement hEntryElement;
+    IPT_tdxHandleToEntryElement hAction = NULL;
+    IPT_tdxHandleToKeyWordElement hNextElement;
 
     for (i = 0; i < IPT_g_hInputStructure.ulNumberOfEntryElement; i++)
     {
         hEntryElement = &IPT_g_hInputStructure.d_stEntryElementArray[i];
-        if (hEntryElement->p_szEntryName != (char *)0)
+        if (hEntryElement->p_szEntryName != NULL)
         {
             if (_swEntryType == IPT_E_KeyWord_KeyPressed)
             {
-                hNextElement = &(hEntryElement->d_stKeyWordElementArray)[0];
+                hNextElement = &hEntryElement->d_stKeyWordElementArray[0];
                 if (hNextElement->u_ElementUnion.swKeyWord == IPT_E_KeyWord_KeyPressed)
                 {
-                    hNextElement = &(hEntryElement->d_stKeyWordElementArray)[1];
+                    hNextElement = &hEntryElement->d_stKeyWordElementArray[1];
                     if (hNextElement->u_ElementUnion.swKey == _swKeyValue)
                         hAction = hEntryElement;
                 }
             }
             else if (_swEntryType == IPT_E_KeyWord_JoystickOrPadPressed)
             {
-                hNextElement = &(hEntryElement->d_stKeyWordElementArray)[0];
+                hNextElement = &hEntryElement->d_stKeyWordElementArray[0];
                 if (hNextElement->u_ElementUnion.swKeyWord == IPT_E_KeyWord_JoystickOrPadPressed)
                 {
-                    hNextElement = &(hEntryElement->d_stKeyWordElementArray)[1];
+                    hNextElement = &hEntryElement->d_stKeyWordElementArray[1];
                     if (hNextElement->u_ElementUnion.swPadNumber == swPadNumber)
                     {
-                        hNextElement = &(hEntryElement->d_stKeyWordElementArray)[2];
+                        hNextElement = &hEntryElement->d_stKeyWordElementArray[2];
                         if (hNextElement->u_ElementUnion.swKey == _swKeyValue)
                             hAction = hEntryElement;
                     }
@@ -437,6 +439,7 @@ unsigned char __cdecl IPT_fn_bModifyIPTAction(IPT_tdstEntryElement *_hElementToC
     return IPT_C_FALSE;
 }
 
+#if !defined(_AI_EXCLUDE_NEVER_USED_) && !defined(_FIRE_DEADCODE_U64_)
 /* 0x0042E310 */
 unsigned char __cdecl IPT_fn_bChangeIPTValue(IPT_tdxHandleToEntryElement _hElement, unsigned char ucWhichTest)
 {
@@ -452,7 +455,7 @@ unsigned char __cdecl IPT_fn_bChangeIPTValue(IPT_tdxHandleToEntryElement _hEleme
     IPT_tdxHandleToKeyWordElement hExchangeNextElement;
     IPT_tdxHandleToKeyWordElement hNextElement;
 
-    hNextElement = &(_hElement->d_stKeyWordElementArray)[0];
+    hNextElement = &_hElement->d_stKeyWordElementArray[0];
     hKeyboardDevice = IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent];   /* 0x42E317 */
     if (hNextElement->u_ElementUnion.swKeyWord == IPT_E_KeyWord_KeyPressed)
     {
@@ -474,7 +477,7 @@ unsigned char __cdecl IPT_fn_bChangeIPTValue(IPT_tdxHandleToEntryElement _hEleme
                 bFlag = TRUE;
                 if (hExchangeEntry != NULL && hExchangeEntry != _hElement)
                 {
-                    hExchangeNextElement = &(hExchangeEntry->d_stKeyWordElementArray)[1];
+                    hExchangeNextElement = &hExchangeEntry->d_stKeyWordElementArray[1];
                     hExchangeNextElement->u_ElementUnion.swKey = hNextElement[1].u_ElementUnion.swKey;
                 }
             }
@@ -507,7 +510,7 @@ unsigned char __cdecl IPT_fn_bChangeIPTValue(IPT_tdxHandleToEntryElement _hEleme
                 bFlag = TRUE;
                 if (hExchangeEntry != NULL && hExchangeEntry != _hElement)
                 {
-                    hExchangeNextElement = &(hExchangeEntry->d_stKeyWordElementArray)[2];
+                    hExchangeNextElement = &hExchangeEntry->d_stKeyWordElementArray[2];
                     hExchangeNextElement->u_ElementUnion.swKey = hNextElement->u_ElementUnion.swKey;
                 }
             }
@@ -521,6 +524,7 @@ unsigned char __cdecl IPT_fn_bChangeIPTValue(IPT_tdxHandleToEntryElement _hEleme
 
     return (ucReturn);
 }
+#endif
 
 /* 0x0042E540 */
 char *__cdecl IPT_fn_szGetStringOf(IPT_tdxHandleToEntryElement hEntry)
@@ -584,7 +588,7 @@ unsigned char __cdecl IPT_fn_bAKeyJustPressed(void)
     pDevice  = (INO_tdstDevice *)IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent];   /* 0x42E606 */
     if (hKeyList->swKeyValue == -1)
         return IPT_C_FALSE;
-    pState   = (INO_tdstKeyboardState *)pDevice->m_p_stState;
+    pState   = INO_PC_M_pKeyboardState(pDevice);
     swTab    = pState->wCurrentTab;
     pTabDown = pState->a_ucTabKey[swTab];
     pTabUp   = pState->a_ucTabKey[1 - swTab];

@@ -147,7 +147,7 @@ void __cdecl fn_v3dDataInit(struct tdstEngineObject_ *p_stObject, enum tdeObject
 
         fn_v3dDataSetMatrix(p_stObject->h_3dData, fn_p_st3dDataGetMatrixInit(p_stObject->h_3dData));
 
-        hCharacter = fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame);
+        hCharacter = M_GetSuperObject(p_stObject);
 
         if (hCharacter && (hFather = HIE_fn_hGetSuperObjectFather(hCharacter)) != NULL)
         {
@@ -404,7 +404,7 @@ void fn_v3dDataSetUserEventFlag( MS_tdxHandleTo3dData h_3dData,unsigned char _uc
 /* 0x00418A20 */
 void fn_vAllocArrayOfElts3d(MS_tdxHandleTo3dData h_3dData, unsigned short _wNumberOfElts3d)
 {
-    unsigned short wCurrentSize = h_3dData->wSizeOfArrayOfElts3d;
+    unsigned short wCurrentSize = fn_w3dDataGetSizeOfArrayOfElts3d(h_3dData);
 
     if (_wNumberOfElts3d > wCurrentSize)
     {

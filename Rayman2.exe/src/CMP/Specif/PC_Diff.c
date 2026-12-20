@@ -136,82 +136,82 @@ char SAI_PC_g_a8_cCurrentBlock[8];                       /* 0x004F6F60 */
 /* 0x0048D6B0 */
 void SAI_PC_fn_vEncodeBlockDictionary(FILE *in, FILE *out)
 {
-    int best_idx;
-    int n;
-    int cnt;
-    int c;
-    int best_score;
-    int idx;
-    int score;
+    int iBestIndex;
+    int iNbBytes;
+    int iCount;
+    int iChar;
+    int iBestScore;
+    int iIndex;
+    int iScore;
     int k;
-    char *p;
-    char *q;
-    int blk;
-    int lo;
-    int hi;
-    int bit;
-    int mask;
+    char *p_cEntry;
+    char *p_cByte;
+    int iBlock;
+    int iFirst;
+    int iLast;
+    int iBit;
+    int iMask;
 
-    best_idx = 0;
+    iBestIndex = 0;
     SAI_PC_fn_vResetBlockDictionary();
     SAI_PC_g_cChecksum = 0;
     SAI_PC_fn_vWriteScrambledByteAtStart(0, out);
     SAI_PC_g_lDataLength = 0;
     SAI_PC_fn_vWriteScrambledLong(0, out);
     while (!SAI_PC_g_cEndOfStream) {
-        cnt = 0;
-        n = 8;
-        while (cnt < 8) {
-            c = SAI_PC_fn_lCountedGetc(in);
-            if (c == EOF) {
-                n = cnt;
+        iCount = 0;
+        iNbBytes = 8;
+        while (iCount < 8) {
+            iChar = SAI_PC_fn_lCountedGetc(in);
+            if (iChar == EOF) {
+                iNbBytes = iCount;
                 break;
             }
-            SAI_PC_g_a8_cCurrentBlock[cnt] = (char)c;
-            cnt++;
+            SAI_PC_g_a8_cCurrentBlock[iCount] = (char)iChar;
+            iCount++;
         }
-        if (n == 0) {
+        if (iNbBytes == 0) {
             SAI_PC_g_cEndOfStream = 1;
             continue;
         }
-        best_score = -1;
-        for (idx = 0, p = &SAI_PC_g_a256_a8_cBlockDictionary[0][0]; idx < 256; idx++, p += 8) {
-            score = 0;
-            q = p;
-            for (k = 0; k < n; k++) {
-                if (*q++ == SAI_PC_g_a8_cCurrentBlock[k])
-                    score++;
+        iBestScore = -1;
+        for (iIndex = 0, p_cEntry = &SAI_PC_g_a256_a8_cBlockDictionary[0][0]; iIndex < 256; iIndex++, p_cEntry += 8) {
+            iScore = 0;
+            p_cByte = p_cEntry;
+            for (k = 0; k < iNbBytes; k++) {
+                if (*p_cByte++ == SAI_PC_g_a8_cCurrentBlock[k])
+                    iScore++;
             }
-            if (score > best_score) {
-                best_score = score;
-                best_idx = idx;
-                if (score == n)
+            if (iScore > iBestScore) {
+                iBestScore = iScore;
+                iBestIndex = iIndex;
+                if (iScore == iNbBytes)
                     break;
             }
         }
-        SAI_PC_fn_lScrambledPutc(best_idx, out);
-        for (blk = 0; blk < 1; blk++) {
-            lo = blk * 8;
-            hi = lo + 8;
-            mask = 0;
-            bit = 1;
-            for (k = lo; k < hi && k < n; k++) {
-                if (SAI_PC_g_a256_a8_cBlockDictionary[best_idx][k] != SAI_PC_g_a8_cCurrentBlock[k])
-                    mask += bit;
-                bit *= 2;
+        SAI_PC_fn_lScrambledPutc(iBestIndex, out);
+        for (iBlock = 0; iBlock < 1; iBlock++) {
+            iFirst = iBlock * 8;
+            iLast = iFirst + 8;
+            iMask = 0;
+            iBit = 1;
+            for (k = iFirst; k < iLast && k < iNbBytes; k++) {
+                if (SAI_PC_g_a256_a8_cBlockDictionary[iBestIndex][k] != SAI_PC_g_a8_cCurrentBlock[k])
+                    iMask += iBit;
+                iBit *= 2;
             }
-            SAI_PC_fn_lScrambledPutc(mask, out);
-            for (k = lo; k < hi; k++) {
-                if (mask % 2 == 1)
+            SAI_PC_fn_lScrambledPutc(iMask, out);
+            for (k = iFirst; k < iLast; k++) {
+                if (iMask % 2 == 1)
                     SAI_PC_fn_lScrambledPutc((int)SAI_PC_g_a8_cCurrentBlock[k], out);
-                mask /= 2;
+                iMask /= 2;
             }
-            if (n < 8) {
-                SAI_PC_fn_lScrambledPutc(n, out);
+            if (iNbBytes < 8) {
+                SAI_PC_fn_lScrambledPutc(iNbBytes, out);
                 SAI_PC_g_cEndOfStream = 1;
             } else {
                 for (k = 0; k < 8; k++)
-                    SAI_PC_g_a256_a8_cBlockDictionary[best_idx][k] = SAI_PC_g_a8_cCurrentBlock[k];
+                    SAI_PC_g_a256_a8_cBlockDictionary[iBestIndex][k] = SAI_PC_g_a8_cCurrentBlock[k];
             }
         }
     }

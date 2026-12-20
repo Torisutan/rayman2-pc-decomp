@@ -28,18 +28,9 @@ void __cdecl GLI_PC_fn_vSendTriangleElement(
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals, short sIndex);
 
 #include "GLI/Brightness.h"
-static const float GLI_OBJ_K_xHalf = 0.5f;    /* 0x49c64c */
 
 /* 0x4A72B0 */
 ISI_tdstColor *GLI_PC_g_p_stListOfRLI = NULL;
-
-static const unsigned long GLI_OBJ_K_dOne_bits[2]   = { 0x00000000UL, 0x3FF00000UL }; /* 0x0049C650 */
-static const unsigned long GLI_OBJ_K_x255_bits      = 0x437F0000UL;   /* 0x0049C644 */
-static const unsigned long GLI_OBJ_K_xM49152_bits   = 0xC7400000UL;   /* 0x0049C658 */
-static const unsigned long GLI_OBJ_K_xMinus2_bits   = 0xC0000000UL;   /* 0x0049C660 */
-static const unsigned long GLI_OBJ_K_xMinusEps_bits = 0xB8D1B717UL;   /* 0x0049C664 */
-static const unsigned long GLI_OBJ_K_xM0_9_bits     = 0xBF666666UL;   /* 0x0049C668 */
-extern long __cdecl _ftol(void);
 
 void __cdecl GLI_ComputeClippingMask(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stG); /* 0x0042A720 */
 
@@ -67,25 +58,18 @@ MTH_tdxReal GLI_vGetGlobalAlpha(void)
 
 void __cdecl fn_vComputeChromeEffect(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals)
 {
-    float *p_xSrc;
-    float *p_xSrcEnd;
-    float *p_xDest;
+    MTH3D_tdstVector   *p_stNormal;
+    MTH3D_tdstVector   *p_stLastNormal;
+    GLI_tdst2DUVValues *p_stUV;
+    MTH3D_tdstMatrix   *p_stRot;
 
-    p_xSrc    = (float *)p_stGlobals->p_stObj->d_stListOfPointsNormals;
-    p_xSrcEnd = p_xSrc + p_stGlobals->p_stObj->xNbPoints * 3;
-    p_xDest   = &p_stGlobals->GLI_aDEF_stEnvUV[0].xU;
-    if (p_xSrc < p_xSrcEnd) {
-        do {
-            p_xSrc += 3;
-            p_xDest += 2;
-            p_xDest[-2] = ((p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_2.xX * p_xSrc[-1] +
-                            p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_1.xX * p_xSrc[-2] +
-                            p_xSrc[-3] * p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_0.xX) - (-1.0f)) * 0.5f;
-            p_xDest[-1] = (1.0f -
-                           (p_xSrc[-3] * p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_0.xY +
-                            p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_1.xY * p_xSrc[-2] +
-                            p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_2.xY * p_xSrc[-1])) * 0.5f;
-        } while (p_xSrc < p_xSrcEnd);
+    p_stRot = &p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv;
+    p_stUV = p_stGlobals->GLI_aDEF_stEnvUV;
+    p_stLastNormal = p_stGlobals->p_stObj->d_stListOfPointsNormals + p_stGlobals->p_stObj->xNbPoints;
+    for (p_stNormal = p_stGlobals->p_stObj->d_stListOfPointsNormals; p_stNormal < p_stLastNormal; p_stNormal++, p_stUV++)
+    {
+        p_stUV->xU = (p_stRot->stCol_0.xX * p_stNormal->xX + p_stRot->stCol_1.xX * p_stNormal->xY + p_stRot->stCol_2.xX * p_stNormal->xZ + 1.0f) * 0.5f;
+        p_stUV->xV = (1.0f - (p_stRot->stCol_0.xY * p_stNormal->xX + p_stRot->stCol_1.xY * p_stNormal->xY + p_stRot->stCol_2.xY * p_stNormal->xZ)) * 0.5f;
     }
 }
 void __cdecl GLI_vDoMaterialSelection(
@@ -289,6 +273,7 @@ void __cdecl GLI_xSendObjectElement(
 
     short sIndex = 0;
 
+    /* 0x0042A990 */
     if (p_stSub->xNbElements <= sIndex) {
         return;
     }
@@ -306,6 +291,7 @@ void __cdecl GLI_xSendObjectElement(
 
         p_stSub = p_stGlobals->p_stObj;
         sIndex++;
+
     } while (sIndex < p_stSub->xNbElements);
 }
 
@@ -345,6 +331,7 @@ void __cdecl GLI_PC_fn_vSendTriangleElement(
                                             p_stElem->xNumberOfIndexsUsed,
                                             p_stElem->d_stListOfIndexUsedByThisElement);
         } else {
+            /* 0x0042AA30 */
             GLI_vSerialComputeVertexColor2NoAlpha(p_stGlobals,
                                             p_stSub->xNbPoints);
         }
@@ -354,6 +341,7 @@ void __cdecl GLI_PC_fn_vSendTriangleElement(
                                                p_stElem->xNumberOfIndexsUsed,
                                                p_stElem->d_stListOfIndexUsedByThisElement);
         } else {
+            /* 0x0042AA30 */
             GLI_vSerialComputeVertexColor2Alpha(p_stGlobals,
                                                p_stSub->xNbPoints);
         }
@@ -372,7 +360,7 @@ void __cdecl GLI_xSendObjectToViewportWithLights(
     struct GEO_tdstGeometricObject_ *p_stGeo;
     struct GLI_tdstCamera_          *p_stCam;
     POS_tdstCompletePosition         stSavedMatrix;
-    unsigned long                    ulSavedRadius;
+    MTH_tdxReal                      xSavedRadius;
     ISI_tdstColor                   *p_stListOfRLI;
     long                             lMask;
     long                             lCount;
@@ -419,12 +407,11 @@ void __cdecl GLI_xSendObjectToViewportWithLights(
         || (g_cSinusEffectState == 2 && (lMask & GLI_C_lHasNotSinusEffect) != 0)
         || g_cSinusEffectState == 3)
     {
-        ulSavedRadius = *(unsigned long *)&p_stGeo->xBoudingSphereRadius;
-        p_stGeo->xBoudingSphereRadius = p_stGeo->xBoudingSphereRadius
-            - (((stSinEffectAmp.xX + stSinEffectAmp.xY) + stSinEffectAmp.xZ)
-               * (*(const float *)&GLI_OBJ_K_xMinus2_bits));
+
+        xSavedRadius = p_stGeo->xBoudingSphereRadius;
+        p_stGeo->xBoudingSphereRadius += (stSinEffectAmp.xX + stSinEffectAmp.xY + stSinEffectAmp.xZ) * 2.0f;
         GLI_ComputeClippingMask(GLI_BIG_GLOBALS);
-        *(unsigned long *)&p_stGeo->xBoudingSphereRadius = ulSavedRadius;
+        p_stGeo->xBoudingSphereRadius = xSavedRadius;
         if ((GLI_BIG_GLOBALS->lClippingModeMask & 0x100) != 0)
         {
             GLI_PC_fn_vTransformObjectVerticesSinusClipped(GLI_BIG_GLOBALS);
@@ -484,8 +471,7 @@ void __cdecl GLI_xSendObjectToViewportWithLights(
         lCount = (short)p_stGeo->xNbPoints;
         for (i = 0; i < lCount; i++)
         {
-            GLI_BIG_GLOBALS->GLI_ScreenPoint[i].xOoZ = GLI_BIG_GLOBALS->GLI_ScreenPoint[i].xOoZ
-                                                      - (*(const float *)&GLI_OBJ_K_xMinusEps_bits);
+            GLI_BIG_GLOBALS->GLI_ScreenPoint[i].xOoZ += 0.0001f;
         }
     }
 
@@ -494,8 +480,7 @@ void __cdecl GLI_xSendObjectToViewportWithLights(
         lCount = (short)p_stGeo->xNbPoints;
         for (i = 0; i < lCount; i++)
         {
-            GLI_BIG_GLOBALS->GLI_ScreenPoint[i].xOoZ = GLI_BIG_GLOBALS->GLI_ScreenPoint[i].xOoZ
-                                                      - (*(const float *)&GLI_OBJ_K_xM0_9_bits);
+            GLI_BIG_GLOBALS->GLI_ScreenPoint[i].xOoZ += 0.9f;
         }
     }
 

@@ -129,40 +129,40 @@ void HIE_fn_vSendStaticWorldToViewport(void *_hVpt,
     HIE_fn_vPopOnCameraMatrixStack();
 }
 
-void HIE_fn_vSendCharacterModulesToViewPort(void *hVpt,
-                                             HIE_tdstSuperObject *hSprObj,
-                                             long DrawMask)
+void HIE_fn_vSendCharacterModulesToViewPort(void *_hVpt,
+                                             HIE_tdstSuperObject *_hSprObj,
+                                             long _DrawMask)
 {
     HIE_tdstSuperObject *hChild;
     GLI_tdxHandleToLight hLight;
 
-    if (HIE_fn_SO_bIsSuperimposed(hSprObj))
+    if (HIE_fn_SO_bIsSuperimposed(_hSprObj))
         return;
 
-    HIE_fn_vPushMatrix(hSprObj);
-    HIE_fn_vPushOnCameraMatrixStack(hSprObj);
+    HIE_fn_vPushMatrix(_hSprObj);
+    HIE_fn_vPushOnCameraMatrixStack(_hSprObj);
 
-    if (HIE_fn_bGetSuperObjectExcluLight(hSprObj))
+    if (HIE_fn_bGetSuperObjectExcluLight(_hSprObj))
         GLI_xSetViewportLightsOnOff(0);
-    hLight = HIE_fn_hGetSuperObjectLight(hSprObj);
+    hLight = HIE_fn_hGetSuperObjectLight(_hSprObj);
     if (hLight)
-        GLI_vAddLightToViewport(hVpt, hLight);
+        GLI_vAddLightToViewport(_hVpt, hLight);
 
-    DrawMask &= HIE_fn_lGetSuperObjectDrawMask(hSprObj);
-    if (HIE_M_MustBeDisplayed(DrawMask) && !HIE_fn_SO_bIsHidden(hSprObj))
-        fn_vSendOneModuleToViewPort(hVpt, hSprObj, DrawMask);
+    _DrawMask &= HIE_fn_lGetSuperObjectDrawMask(_hSprObj);
+    if (HIE_M_MustBeDisplayed(_DrawMask) && !HIE_fn_SO_bIsHidden(_hSprObj))
+        fn_vSendOneModuleToViewPort(_hVpt, _hSprObj, _DrawMask);
 
-    for (hChild = hSprObj->hFirstElementDyn;
+    for (hChild = _hSprObj->hFirstElementDyn;
          hChild != NULL;
          hChild = hChild->hNextBrotherDyn)
     {
         if (HIE_fn_ulGetSuperObjectType(hChild) != HIE_C_ulActor)
-            HIE_fn_vSendCharacterModulesToViewPort(hVpt, hChild, DrawMask);
+            HIE_fn_vSendCharacterModulesToViewPort(_hVpt, hChild, _DrawMask);
     }
 
     if (hLight)
-        GLI_vPopLightsInViewport(hVpt, 1);
-    if (HIE_fn_bGetSuperObjectExcluLight(hSprObj))
+        GLI_vPopLightsInViewport(_hVpt, 1);
+    if (HIE_fn_bGetSuperObjectExcluLight(_hSprObj))
         GLI_xSetViewportLightsOnOff(1);
 
     HIE_fn_vPopMatrix();
@@ -473,7 +473,7 @@ void HIE_fn_hFindAllMirrorsInHierarchy(void *hVpt, HIE_tdstSuperObject *hSprObj,
 /* 0x004A7248 */
 void HIE_fn_vSendSPOToFixViewport
 (
-    void                                *_hVpt,
+    GLD_tdxHandleToViewportAttributes   _hVpt,
     HIE_tdstSuperObject                 *_hSprObj,
     long                                _DrawMask,
     long                                _lCullingResult

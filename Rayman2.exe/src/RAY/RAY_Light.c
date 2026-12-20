@@ -31,6 +31,7 @@ void __cdecl RAY_vComputeAllIPOInSector(HIE_tdstSuperObject *p_stNode)
     ISI_tdstColor *d_stVertexColor;
 
     HIE_fn_vPushMatrix(p_stNode);
+    /* 0x00497260 */
     if ((p_stNode->ulTypeOfLinkedObject & (HIE_C_ulIPO | HIE_C_ulIPO_Mirror)) != 0)
     {
         hVisualSet = PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(p_stNode)));
@@ -42,6 +43,7 @@ void __cdecl RAY_vComputeAllIPOInSector(HIE_tdstSuperObject *p_stNode)
             for (sLOD = 0; sLOD < lNbLOD; sLOD++)
             {
                 GLI_vGetVisualSetLOD(hVisualSet, sLOD, &xThreshold, &hObject);
+                /* 0x00497260 */
                 ISI_fn_hCreateISILOD(hRLI, sLOD, hObject->xNbPoints);
             }
             IPO_fn_vSetRadiosity(HIE_fn_hGetSuperObjectObject(p_stNode), hRLI);
@@ -73,7 +75,7 @@ void __cdecl RAY_vComputeAllSectorRec(HIE_tdstSuperObject *p_stSuperObj)
     long           lCount;
 
     HIE_fn_vPushMatrix(p_stSuperObj);
-    if (p_stSuperObj->ulTypeOfLinkedObject == HIE_C_ulSector)
+    if (HIE_fn_ulGetSuperObjectType(p_stSuperObj) == HIE_C_ulSector)
     {
         GLI_vClearListOfLightInViewport(NULL);
         lCount = LST2_M_StaticGetNumberOfElements(&((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(p_stSuperObj))->stListOfStaticLights);

@@ -85,21 +85,9 @@ void __cdecl        SNA_fn_vReadSectionFromDscFile(unsigned short nCount);
 void                fnIncDeltaTime(void);
 void                GAM_PC_fn_vInitModulesWhenInitApplication(void);  /* 0x00401000 */
 
-void               *CS_fn_hGetZdxList(unsigned char ucZoneType, void *hSuperObject);
-void               *CS_fn_hGetActivationList(unsigned char ucZoneType, void *hSuperObject);
-void               *CS_fn_hGetActivationListInCollSet(unsigned char ucZoneType, void *hCollSet);
-void               *fn_hGetCurrentZoneSetOfType(unsigned char ucZoneType, void *hCollSet);
-void                fn_vSetCurrentZoneSetOfType(unsigned char ucZoneType, void *hCollSet, void *hCurrentZoneSet);
-unsigned long       CS_fn_ulGetPrivilegedActivationZoneInCollSet(unsigned char ucZoneType, void *hCollSet);
-void                CS_fn_vSetPrivilegedActivationZoneInCollSet(unsigned char ucZoneType, void *hCollSet, unsigned long ulFB);
-void                CS_fn_vSetPrivilegedActivationZone(unsigned char ucZoneType, void *hCollSet, short wIndex, unsigned char ePrivilege);
-unsigned char       CS_fn_eGetPrivilegedActivationZone(unsigned char ucZoneType, void *hCollSet, short wIndex);
-
 ACP_tdxHandleOfObject fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType, unsigned short uwIndex, void *hSuperObj);
 
 ACP_tdxHandleOfObject fn_hStaticMakeOneObjectFromManyZdx(unsigned char ucZoneType, void *hCharacter);
-void                fn_vCollSetInitValueSAI(void *hCollSet);
-void                fn_vCollSetFreeInitValueSAI(void *hCollSet);
 struct tdstCollSet_ *fn_h_CollSetRealAlloc(void);
 void                fn_vCollSetFree(struct tdstEngineObject_ *p_stObject);
 void                fn_vCollSetDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);

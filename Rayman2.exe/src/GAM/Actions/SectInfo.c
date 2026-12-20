@@ -1,5 +1,6 @@
 #define D_SectInfo_StructureDefine
 #include "GAM/GAM_types.h"
+#include "HIE/HieSpObj.h"
 #include "SCT/Sector.h"
 #include "MTH/MTH3D.h"
 #include "POS/POS_types.h"
@@ -273,7 +274,7 @@ void __cdecl fn_vRemoveObjectInSectorList(HIE_tdstSuperObject *hCharacter)
 /* 0x00412850 */
 HIE_tdstSuperObject *__cdecl GAM_fn_hGetCurrentSector(HIE_tdstSuperObject *_hCharacter)
 {
-    if (_hCharacter->ulTypeOfLinkedObject != HIE_C_ulActor)
+    if (HIE_fn_ulGetSuperObjectType(_hCharacter) != HIE_C_ulActor)
         return NULL;
     if (!((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(_hCharacter))->h_SectInfo)
         return NULL;

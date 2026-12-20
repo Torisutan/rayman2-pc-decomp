@@ -117,6 +117,7 @@ ACP_tdxIndex __cdecl MOR_fn_xPrepareMorph(HIE_tdstSuperObject *_hActorSuperObjec
     return xFreePosition;
 }
 
+/* 0x00443890 */
 ACP_tdxIndex __cdecl MOR_fn_xStopMorph(HIE_tdstSuperObject *_hActorSuperObject,
                                        unsigned short _xChannelIndex)
 {
@@ -370,7 +371,7 @@ void  fn_vLastDeinitMorphTaskList()
 	}
 }
 
-/* 0x0045dc60 */
+/* 0x00443F30 */
 ACP_tdxBool __cdecl MOR_fn_bIsChannelMorphed(HIE_tdstSuperObject *_hActorSuperObject,
                                              unsigned short _xChannelIndex)
 {
@@ -420,8 +421,8 @@ void __cdecl MOR_fn_vRemoveAllMorphedObjects(void)
 }
 
 unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy(
-    HIE_tdstSuperObject *hSuperObject, void *p_stPhysicalObjectToRemove,
-    void *p_stPhysicalObjectToPut)
+    HIE_tdstSuperObject *hSuperObject, PO_tdstPhysicalObject *p_stPhysicalObjectToRemove,
+    PO_tdstPhysicalObject *p_stPhysicalObjectToPut)
 {
     HIE_tdstSuperObject *hChildSuperObject;
 
@@ -453,9 +454,10 @@ void __cdecl MOR_fn_vDoMorph(ACP_tdxIndex _xIndex)
     MOR_fn_vMorphTo(&MorphList[_xIndex]);
 }
 
-void *__cdecl MOR_fn_xCopyGeometricObjectForMorph(GEO_tdstGeometricObject *_pGeometricObjectToCopy)
+ACP_tdxHandleOfObject __cdecl MOR_fn_xCopyGeometricObjectForMorph(GEO_tdstGeometricObject *_pGeometricObjectToCopy)
 {
     GEO_tdstGeometricObject *pNew;
+    /* 0x004440D0 */
     short xNbPoints   = (short)_pGeometricObjectToCopy->xNbPoints;
     short xNbElements = (short)_pGeometricObjectToCopy->xNbElements;
     short i;
@@ -517,13 +519,13 @@ void *__cdecl MOR_fn_xCopyGeometricObjectForMorph(GEO_tdstGeometricObject *_pGeo
     return pNew;
 }
 
-void __cdecl MOR_fn_vDeleteGeometricObject(void *_ppGeometricObject)
+void __cdecl MOR_fn_vDeleteGeometricObject(ACP_tdxHandleOfObject *_ppGeometricObject)
 {
     GEO_tdstGeometricObject **ppGeo = (GEO_tdstGeometricObject **)_ppGeometricObject;
     GEO_tdstGeometricObject  *pGeo  = *ppGeo;
     long i;
 
-    /* 0x444544 */
+    /* 0x004444A0 */
     for (i = 0; i < pGeo->xNbElements; i++)
     {
         switch (pGeo->d_xListOfElementsTypes[i])
@@ -560,10 +562,13 @@ void __cdecl MOR_fn_vDeletePhysicalObject(struct PO_tdstPhysicalObject_ *_pPhysi
 {
     short i;
 
+    /* 0x00444570 */
     for (i = 0; i < _pPhysicalObject->_hVisualSet->xNbLodDefinitions; i++)
         MOR_fn_vDeleteGeometricObject(&_pPhysicalObject->_hVisualSet->d_p_stLodDefinitions[i]);
 
+    /* 0x00444570 */
     TMP_M_Free(_pPhysicalObject->_hVisualSet->d_xThresholdsTable);
+    /* 0x00444570 */
     TMP_M_Free(_pPhysicalObject->_hVisualSet->d_p_stLodDefinitions);
     TMP_M_Free(_pPhysicalObject->_hVisualSet);
     TMP_M_Free(_pPhysicalObject);

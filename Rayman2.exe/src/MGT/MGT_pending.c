@@ -33,6 +33,7 @@ void __cdecl MGT_fn_vDeleteModifiedObject(short sModuleIdx)
     GEO_tdstGeometricObject *p_stGeo = p_stObj->p_stMorphedObject;
 
     TMP_fn_vFree((void **)&p_stObj->d_cFieldBitsAlreadyInfluencedPoints);
+    /* 0x00441FF0 */
     memcpy(p_stGeo->d_stListOfPoints, p_stObj->d_stOriginalPosition, p_stGeo->xNbPoints * 12);
     TMP_fn_vFree((void **)&p_stObj->d_stOriginalPosition);
     p_stGeo->p_stOctree = p_stObj->p_stOctree;
@@ -46,7 +47,7 @@ void __cdecl MGT_fn_vDeleteModifiedObject(short sModuleIdx)
 #include "GAM/GAM_types.h"
 
 /* 0x00442090 */
-void __cdecl MGT_fn_vDestroySubByTag(short sModuleIdx, short sSubTag)
+void __cdecl MGT_fn_hDeleteIfExistsMagnetModification(short sModuleIdx, short sSubTag)
 {
     MGT_tdstMagnetModification **p_pstSlot = MGT_g_aDEF_hModifiedObjects[sModuleIdx]->aDEF_hMagnet;
     short                        sIdx;

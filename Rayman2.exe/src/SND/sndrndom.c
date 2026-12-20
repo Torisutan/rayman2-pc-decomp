@@ -113,7 +113,7 @@ struct random_voice_{
 #include "SND/sndmem.h"
 #include "SND/sndplay.h"
 
-long SND_fn_lPlayRandom(tduRefRes num_res,struct _SoundParam *par,long prio,void *fn_callback,long par_callback)
+long SND_fn_lPlayRandom(tduRefRes num_res,struct _SoundParam *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback)
 {
 	tduRefRes	low_res;
 	random_voice *pstRandomVoice;

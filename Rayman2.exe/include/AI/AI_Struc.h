@@ -5,11 +5,11 @@
 
 typedef struct AI_tdstAIModel_
 {
-    struct AI_tdstScriptAI_    *p_stScriptAIIntell;
-    struct AI_tdstScriptAI_    *p_stScriptAIReflex;
+    struct tdstScriptAI_    *p_stScriptAIIntell;
+    struct tdstScriptAI_    *p_stScriptAIReflex;
     struct AI_tdstDsgVar_      *p_stDsgVar;
 #if !defined(U64) && !defined(NITRO)
-    struct AI_tdstListOfMacro_ *p_stListOfMacro;
+    struct tdstListOfMacro_ *p_stListOfMacro;
 #endif
     unsigned char               ucSecondPassDone;
 

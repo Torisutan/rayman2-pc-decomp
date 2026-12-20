@@ -76,7 +76,7 @@ long GLI_lGetVisualSetNumbertOfLOD(GEO_tdxHandleToVisualSet hVisualSet)
 void GLI_lSendVisualSetToViewportWithRLI2(struct GLD_tdstViewportAttributes_ *_hVpt, GEO_tdstVisualSet *_hVS, MTH3D_tdstVector *_p_stCenter,
                                       long _lDrawMask, ACP_tdxHandleToRadiosity hISI)
 {
-    float aVector[3];
+    MTH3D_tdstVector stVector;
     float fDistance;
     short sIndex;
     short sCount;
@@ -89,14 +89,11 @@ void GLI_lSendVisualSetToViewportWithRLI2(struct GLD_tdstViewportAttributes_ *_h
         (GLI_BIG_GLOBALS->xFogIsOn != 0 &&
          GLI_BIG_GLOBALS->p_stActiveFog->xInfinite < 50000.0f))
     {
-        POS_fn_vMulMatrixVertex((MTH3D_tdstVector *)aVector, g_p_stCurrentMatrix,
-                                _p_stCenter);
+        POS_fn_vMulMatrixVertex(&stVector, g_p_stCurrentMatrix, _p_stCenter);
         pCamera = ((GLI_tdstSpecificAttributesFor3D *)
                    _hVpt->p_vSpecificToXD)->p_stCam;
-        POS_fn_vMulMatrixVertex((MTH3D_tdstVector *)aVector,
-                                &pCamera->stMatrix,
-                                (MTH3D_tdstVector *)aVector);
-        fDistance = MTH_M_xSqrt(aVector[2] * aVector[2] + aVector[0] * aVector[0] + aVector[1] * aVector[1]);
+        POS_fn_vMulMatrixVertex(&stVector, &pCamera->stMatrix, &stVector);
+        fDistance = MTH3D_M_xNormVector(&stVector);
         if (GLI_BIG_GLOBALS->xFogIsOn != 0 &&
             fDistance >= GLI_BIG_GLOBALS->p_stActiveFog->xInfinite)
         {
@@ -130,7 +127,7 @@ void GLI_lSendVisualSetToViewportWithRLI2(struct GLD_tdstViewportAttributes_ *_h
 void GLI_lSendVisualSetToViewportBV2(struct GLD_tdstViewportAttributes_ *_hVpt, GEO_tdstVisualSet *_hVS, MTH3D_tdstVector *_p_stCenter,
                                          float _fRadius, long _lDrawMask)
 {
-    float aVector[3];
+    MTH3D_tdstVector stVector;
     float fDistance;
     int   iLast;
     int   iIdx;
@@ -142,14 +139,11 @@ void GLI_lSendVisualSetToViewportBV2(struct GLD_tdstViewportAttributes_ *_hVpt, 
         (GLI_BIG_GLOBALS->xFogIsOn != 0 &&
          GLI_BIG_GLOBALS->p_stActiveFog->xInfinite < 50000.0f))
     {
-        POS_fn_vMulMatrixVertex((MTH3D_tdstVector *)aVector, g_p_stCurrentMatrix,
-                                _p_stCenter);
+        POS_fn_vMulMatrixVertex(&stVector, g_p_stCurrentMatrix, _p_stCenter);
         pCamera = ((GLI_tdstSpecificAttributesFor3D *)
                    _hVpt->p_vSpecificToXD)->p_stCam;
-        POS_fn_vMulMatrixVertex((MTH3D_tdstVector *)aVector,
-                                &pCamera->stMatrix,
-                                (MTH3D_tdstVector *)aVector);
-        fDistance = MTH_M_xSqrt(aVector[2] * aVector[2] + aVector[0] * aVector[0] + aVector[1] * aVector[1]);
+        POS_fn_vMulMatrixVertex(&stVector, &pCamera->stMatrix, &stVector);
+        fDistance = MTH3D_M_xNormVector(&stVector);
         if (GLI_BIG_GLOBALS->xFogIsOn != 0 &&
             fDistance >= GLI_BIG_GLOBALS->p_stActiveFog->xInfinite)
         {

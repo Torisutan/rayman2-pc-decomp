@@ -376,6 +376,7 @@ ACP_tdxBool GLI_vAdjustCameraToMirror(
     xClipTop    = (MTH_tdxReal)p_stVpt->dwClipTopInPix;
     xClipBottom = (MTH_tdxReal)p_stVpt->dwClipBottomInPix;
 
+    /* 0x00423050 */
     xPointIndex = hHandleOfGometricMirror->xNbPoints;
     for ( i = 0 ; i < 4 ; i++ )
     {

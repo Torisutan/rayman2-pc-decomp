@@ -840,7 +840,7 @@ HIE_tdstSuperObject *__cdecl MEC_fn_hGetFatherActor (HIE_tdstSuperObject *hSupOb
 {
 	HIE_tdstSuperObject *hActor = hSupObj;
 
-	while (hActor->ulTypeOfLinkedObject != HIE_C_ulActor)
+	while (HIE_fn_ulGetSuperObjectType(hActor) != HIE_C_ulActor)
 	{
 		hActor = HIE_fn_hGetSuperObjectFather (hActor);
 		if (hActor == NULL)

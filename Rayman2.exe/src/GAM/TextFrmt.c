@@ -1,4 +1,5 @@
 #include "GAM/GAM_types.h"
+#include "HIE/HieSpObj.h"
 #include "GAM/TextFrmt.h"
 #include <string.h>
 #include <stdlib.h>
@@ -770,7 +771,7 @@ void __cdecl fn_vImplementChannelUpdate(HIE_tdstSuperObject *p_stSO, short wChan
 
     p_stChannel = &hChannelArray[wChannelIndex];
     p_stChannel->bControlledChannel = TRUE;
-    POS_fn_vSetIdentityMatrix(p_stSO_Child->hLocalMatrix);
+    POS_fn_vSetIdentityMatrix(HIE_fn_hGetSuperObjectMatrix(p_stSO_Child));
     p_stChannel->hSupObject = p_stSO_Child;
 
     HIE_M_vSetSuperObjectMember(p_stSO_Child, ulTypeOfLinkedObject, (d_stCurrentObjectsTable + wSourceObject)->h_Target ? HIE_C_ulPO : HIE_C_ulSuperObject);

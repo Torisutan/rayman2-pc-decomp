@@ -692,7 +692,7 @@ void fn_vClearDynamicHierarchy(HIE_tdstSuperObject *_hSOCurrentSector)
              i > 0;
              i--, hActivityList = LST2_M_StaticGetNextElement(hActivityList))
         {
-            hChildSector = hActivityList->hPointerOfSectorSO;
+            hChildSector = SECT_GetSectorInActivityList(hActivityList);
             ((SECT_tdxHandleOfSectorObject)hChildSector->hLinkedObject.p_Void)->cCounter = cCounter;
         }
     }

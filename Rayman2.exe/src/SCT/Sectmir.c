@@ -1,5 +1,6 @@
 #include "GLI/light.h"
 #include "HIE/HIE_types.h"
+#include "HIE/HieSpObj.h"
 
 extern void  __cdecl SECT_fn_vSendFogToViewport(void *_p_stVpt, HIE_tdstSuperObject *_hSprObjSector);
 #include "GLI/misc_trivial.h"
@@ -46,12 +47,12 @@ void __cdecl SCT_fn_vGetSymMatrixOfCameraInMirror(POS_tdstCompletePosition *_p_s
     POS_fn_vInvertMatrix(&stInvSource, _p_stSourceMatrix);
     POS_fn_vSetIdentityMatrix(&stReflection);
 
-    stI.xY = _p_stPlaneNormal->xY * _p_stPlaneNormal->xX * -2.0f;
-    stI.xZ = _p_stPlaneNormal->xZ * _p_stPlaneNormal->xX * -2.0f;
+    stI.xX = _p_stPlaneNormal->xX * _p_stPlaneNormal->xX * -2.0f + MTH_C_ONE;
+    stJ.xY = _p_stPlaneNormal->xY * _p_stPlaneNormal->xY * -2.0f + MTH_C_ONE;
+    stK.xZ = _p_stPlaneNormal->xZ * _p_stPlaneNormal->xZ * -2.0f + MTH_C_ONE;
+    stI.xY = _p_stPlaneNormal->xX * _p_stPlaneNormal->xY * -2.0f;
+    stI.xZ = _p_stPlaneNormal->xX * _p_stPlaneNormal->xZ * -2.0f;
     stJ.xZ = _p_stPlaneNormal->xY * _p_stPlaneNormal->xZ * -2.0f;
-    stI.xX = MTH_C_ONE - (_p_stPlaneNormal->xX * _p_stPlaneNormal->xX + _p_stPlaneNormal->xX * _p_stPlaneNormal->xX);
-    stJ.xY = MTH_C_ONE - (_p_stPlaneNormal->xY * _p_stPlaneNormal->xY + _p_stPlaneNormal->xY * _p_stPlaneNormal->xY);
-    stK.xZ = MTH_C_ONE - (_p_stPlaneNormal->xZ * _p_stPlaneNormal->xZ + _p_stPlaneNormal->xZ * _p_stPlaneNormal->xZ);
     stJ.xX = stI.xY;
     stK.xX = stI.xZ;
     stK.xY = stJ.xZ;
@@ -89,7 +90,7 @@ void __cdecl SCT_fn_vFindAllMirrorsInVisibleSector(void *_hVpt, HIE_tdstSuperObj
 
     *_p_shNbOfSectors = 0;
     hSectorObject = (SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
-    if ((_hSprObjSector->lDrawModeMask & GLI_C_lHasNoMirror) == 0)
+    if ((HIE_fn_lGetSuperObjectDrawMask(_hSprObjSector) & GLI_C_lHasNoMirror) == 0)
         HIE_fn_hFindAllMirrorsInHierarchy(_hVpt, _hSprObjSector, _p_hHandleOfMirror, _p_hHandleOfGeometricMirror, _p_shNbOfSectors, 6);
     LST2_M_DynamicForEachElementOf(&(hSectorObject->stListOfCharacters), hCharacter, xI)
     {
@@ -226,7 +227,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector *p_stAbsolu
 
                     SCT_fn_vSendSectorWhereIAmToViewport(&stReflected, p_stVpt,
                         (((SECT_tdxHandleOfSectorObject)pvElemSO)->xVirtual == 0) ? apvSectorElem[shIdx] : hSprObjSector,
-                        (long)(lDrawMask + 0xFDF00000UL));
+                        lDrawMask - GLI_C_lIsNotDrawingInMirror - GLI_C_lNotHideWhatIsUnderWater);
 
                     if (pstVptAttr->dwClipLeftInPix < ulMinVpt10) {
                         ulMinVpt10 = pstVptAttr->dwClipLeftInPix;

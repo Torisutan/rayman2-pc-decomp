@@ -286,17 +286,16 @@ void __cdecl GAM_PC_fn_vWaitForEitherEngineEvent(void)
     WaitForMultipleObjects(2, h, FALSE, INFINITE);
 }
 
-/* 0x401340 */
-unsigned short __cdecl fn_hGetGLDDevice(int _unused)
+/* 0x00401340 */
+GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue)
 {
-    (void)_unused;
-    return g_hDeviceHandle;
+ return(g_hDeviceHandle);
 }
 
-unsigned short __cdecl fn_hGetGLDViewport(int _unused)
+/* 0x00401350 */
+GLD_tdhViewport fn_hGetGLDViewport(unsigned long _ulValue)
 {
-    (void)_unused;
-    return g_hViewport;
+ return(g_hViewport);
 }
 
 /* 0x00401360 */

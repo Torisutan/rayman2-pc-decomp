@@ -5,14 +5,11 @@
 
 #include "GAM/PlayAnim/Interpol/a3x_int.h"
 
-static const unsigned long A3X_xInterpParamScale_bits = 0x39000000u;
-#define A3X_xInterpParamScale (*(const float *)&A3X_xInterpParamScale_bits)
-
 /* 0x0049FAC8 */
 extern SEB_xReal xEps;
 
 #define A3X_xScaleEqualEps      0.01
-#define A3X_FX_SinIdx(x)        (ax_SinTab[(unsigned long)(x) & 0x1fffUL])
+#define A3X_FX_SinIdx(x)        (ax_SinTab[(unsigned long)(x) & lMaskNbSin])
 
 /* 0x00419BD0 */
 void __cdecl fn_v_InterpolBetweenKeys(tdstKeyFrame *_p_stKey1, tdstKeyFrame *_p_stKey2,
@@ -310,7 +307,6 @@ void fn_vUpdateFrame(void * _p_stSuperObject,tdstFrame3d * _p_stFrame,tdstAnim3d
         p_stCurrentElement3d++;
     }
 }
-#define A3X_xInterpParamOne   (-1.0f)
 
 void fn_vUpdateFrameMatrix(void * _p_stSuperObject,tdstFrame3d * _p_stFrame,tdstAnim3d * _p_stAnim3d,
 						   unsigned short _uwFrame,unsigned char ucForceUpdate,tdstAChannel * d_stChannelArray)
@@ -375,8 +371,10 @@ void fn_vUpdateFrameMatrix(void * _p_stSuperObject,tdstFrame3d * _p_stFrame,tdst
 
             if (p_stOldKeyFrame->swInterpolationParameter != 0 && xDT != MTH_C_ZERO)
             {
-                float fTmp = (float)(int)p_stCurrentKeyFrame->swInterpolationParameter * A3X_xInterpParamScale;
-                xDT = ((fTmp * xDT - A3X_xInterpParamOne) - fTmp) * xDT;
+                register SEB_xReal xTmp;
+
+                xTmp = MTH_M_xMul(p_stCurrentKeyFrame->swInterpolationParameter, 1.0f / 8192.0f);
+                xDT = MTH_M_xMul(xDT, MTH_M_xAdd(MTH_M_xMul(xDT, xTmp), MTH_M_xSub(xOne, xTmp)));
             }
 
             fn_v_InterpolBetweenKeys(p_stOldKeyFrame, p_stCurrentKeyFrame, p_stCurrentChannel,

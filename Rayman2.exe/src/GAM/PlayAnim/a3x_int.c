@@ -222,7 +222,7 @@ void	fn_v_InterpolQuatWithOmega(	tdxQuater4				_a4_xQuatD,
 {	register SEB_xReal		xSinOmega;
 	register SEB_xReal		xCoef1, xCoef2;
 	register signed short	swCosOmega, swTbyOmega;
-	static tdxQuater4		a4_xQuatTmp;
+	static tdxQuater4		a4_xQuatTmp;	/* 0x004A70E0 */
 
 	fn_v_CopyQuat( a4_xQuatTmp, _a4_xQuatS2 );
 

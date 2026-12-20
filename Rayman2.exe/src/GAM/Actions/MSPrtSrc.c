@@ -40,15 +40,15 @@ GAM_tdxHandleToWaterStreakEffect fn_hMSPrtSrcGetWaterStreakGenerator(MS_tdxHandl
 #include "GAM/ZeMem.h"
 #include "GAM/InitEnum.h"
 
-unsigned char __cdecl fn_bIsGeneratorPointInCorrectEnvironment(void *hActiveSector,
-                                                               MTH3D_tdstVector *p_stAbsolutePoint,
-                                                               long lEnvironmentMask,
-                                                               float *p_xDepthCorrection)
+unsigned char __cdecl fn_bIsGeneratorPointInCorrectEnvironment(HIE_tdxHandleToSuperObject _hActiveSector,
+                                                               MTH3D_tdstVector *_p_stAbsolutePoint,
+                                                               long _lEnvironmentMask,
+                                                               float *_p_xDepthCorrection)
 {
-    (void)hActiveSector;
-    (void)p_stAbsolutePoint;
-    (void)lEnvironmentMask;
-    (void)p_xDepthCorrection;
+    (void)_hActiveSector;
+    (void)_p_stAbsolutePoint;
+    (void)_lEnvironmentMask;
+    (void)_p_xDepthCorrection;
     return 0;
 }
 

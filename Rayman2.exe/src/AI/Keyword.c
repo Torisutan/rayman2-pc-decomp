@@ -250,7 +250,7 @@ tdstNodeInterpret *__cdecl fn_p_stEngineGotoKeyWord(
 	else
 		if (lValue < 0)
 		{
-			tdstNodeInterpret *p_stBeginTree = AI_M_GetNodeInterpret(AI_M_GetRuleN(g_p_stIntelligence, g_ucNRule));
+			tdstNodeInterpret *p_stBeginTree = M_GetNodeInterpret(M_GetRuleN(g_p_stIntelligence, g_ucNRule));
 			p_stTempTree = p_stTree+lValue;
 			if (p_stTempTree < p_stBeginTree)
 			{

@@ -37,7 +37,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalMacro(
 {
     unsigned char         ucActionReturn;
     tdstNodeInterpret *p_stTreeMacro, *p_stTreeSave;
-    AI_tdstMacro         *p_stMacro = M_p_stMacroInterpret(p_stTree);
+    tdstMacro         *p_stMacro = M_p_stMacroInterpret(p_stTree);
     unsigned char         ucIndTabAction;
 
     p_stTreeSave    = g_p_stTreeMacro;
@@ -48,19 +48,19 @@ tdstNodeInterpret *__cdecl fn_p_stEvalMacro(
     if (ucIndTabAction >= M_ActionTableNbEntries(g_p_stIntelligence))
     {
 
-        AI_M_GetNodeInterpret(AI_M_GetMacroCurrentTree(p_stMacro)) =
-            AI_M_GetNodeInterpret(AI_M_GetMacroInitTree(p_stMacro));
+        M_GetNodeInterpret(AI_M_GetMacroCurrentTree(p_stMacro)) =
+            M_GetNodeInterpret(AI_M_GetMacroInitTree(p_stMacro));
     }
     else
     {
         tdstNodeInterpret *p_stTreeTmp = fn_p_stGetTableAction(g_p_stIntelligence, ucIndTabAction);
         if (p_stTreeTmp != g_p_stTreeMacro)
 
-            AI_M_GetNodeInterpret(AI_M_GetMacroCurrentTree(p_stMacro)) =
-                AI_M_GetNodeInterpret(AI_M_GetMacroInitTree(p_stMacro));
+            M_GetNodeInterpret(AI_M_GetMacroCurrentTree(p_stMacro)) =
+                M_GetNodeInterpret(AI_M_GetMacroInitTree(p_stMacro));
     }
 
-    p_stTreeMacro = AI_M_GetNodeInterpret(AI_M_GetMacroCurrentTree(p_stMacro));
+    p_stTreeMacro = M_GetNodeInterpret(AI_M_GetMacroCurrentTree(p_stMacro));
     fn_p_stIntelligenceEvalTreeEngine(p_SuperObjPerso, p_stTreeMacro, p_stValue);
 
     ucActionReturn = (unsigned char)M_GetSetParam_ActionReturnValue(p_stValue);
@@ -69,16 +69,16 @@ tdstNodeInterpret *__cdecl fn_p_stEvalMacro(
     if (M_TestActionReturn(ucActionReturn, C_TREE_FINISHED))
     {
 
-        AI_M_GetNodeInterpret(AI_M_GetMacroCurrentTree(p_stMacro)) =
-            AI_M_GetNodeInterpret(AI_M_GetMacroInitTree(p_stMacro));
+        M_GetNodeInterpret(AI_M_GetMacroCurrentTree(p_stMacro)) =
+            M_GetNodeInterpret(AI_M_GetMacroInitTree(p_stMacro));
         M_Full_GetSetParam_ActionReturn(p_stValue, C_ACTION_ENGINE_CONTINUE);
         g_p_stTreeMacro = p_stTreeSave;
         return ++p_stTree;
     }
     else if (M_TestActionReturn(ucActionReturn, C_ACTION_CHANGE_COMPORT))
     {
-        AI_M_GetNodeInterpret(AI_M_GetMacroCurrentTree(p_stMacro)) =
-            AI_M_GetNodeInterpret(AI_M_GetMacroInitTree(p_stMacro));
+        M_GetNodeInterpret(AI_M_GetMacroCurrentTree(p_stMacro)) =
+            M_GetNodeInterpret(AI_M_GetMacroInitTree(p_stMacro));
         g_p_stTreeMacro = p_stTreeSave;
         return ++p_stTree;
     }
@@ -91,7 +91,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalMacro(
             if (M_GetTypeInterpret(p_stTreeTmp) != AI_E_ti_MacroRef)
             {
 
-                AI_M_GetNodeInterpret(AI_M_GetMacroCurrentTree(p_stMacro)) = p_stTreeTmp;
+                M_GetNodeInterpret(AI_M_GetMacroCurrentTree(p_stMacro)) = p_stTreeTmp;
                 fn_vUnuseCurrentActionTableEntry(g_p_stIntelligence);
                 fn_vUseCurrentActionTableEntry(g_p_stIntelligence, g_ucNRule, g_p_stTreeMacro);
             }
@@ -673,7 +673,7 @@ ComputeActionReturn:
         else if (!M_TestActionReturn(ucActionReturn, C_ACTION_ENGINE_STOP_RULE))
         {
             if (ucIsInSchedule)
-                AI_M_GetCurrentSchedule(g_p_stIntelligence) = p_stTree;
+                M_GetCurrentSchedule(g_p_stIntelligence) = p_stTree;
             goto ComputeActionReturn;
         }
     }
@@ -752,7 +752,7 @@ unsigned char __cdecl fn_ucIntelligenceRulesEngine(HIE_tdstSuperObject *p_SuperO
     ucIsInSchedule = FALSE;
 
 BeginComport:
-    cNIntelligenceRule = (char)(AI_M_GetNbRules(p_stIntelligence) - 1);
+    cNIntelligenceRule = (char)(M_GetNbRules(p_stIntelligence) - 1);
     ucTableNbEntries   = M_ActionTableNbEntries(p_stIntelligence);
 
     for (cNRule = 0; cNRule <= cNIntelligenceRule; cNRule++)
@@ -763,7 +763,7 @@ BeginComport:
         if (ucIndTabAction < ucTableNbEntries)
             p_stTree = fn_p_stGetTableAction(p_stIntelligence, ucIndTabAction);
         else
-            p_stTree = AI_M_GetNodeInterpretN(AI_M_GetRuleN(p_stIntelligence, cNRule), 0);
+            p_stTree = M_GetNodeInterpretN(M_GetRuleN(p_stIntelligence, cNRule), 0);
 
         p_stTree = fn_p_stIntelligenceEvalTreeEngine(p_SuperObjPerso, p_stTree, &stValue);
         ucReturn = (unsigned char)M_GetSetParam_ActionReturnValue(&stValue);
@@ -795,7 +795,7 @@ unsigned char __cdecl fn_ucIntelligenceScheduleEngine(HIE_tdstSuperObject *p_Sup
     g_p_stIntelligence = p_stIntelligence;
     ucIsInSchedule = TRUE;
 
-    p_stTree = AI_M_GetCurrentSchedule(p_stIntelligence);
+    p_stTree = M_GetCurrentSchedule(p_stIntelligence);
     if (p_stTree == NULL)
         return C_TREE_FINISHED;
 
@@ -805,14 +805,14 @@ unsigned char __cdecl fn_ucIntelligenceScheduleEngine(HIE_tdstSuperObject *p_Sup
         p_stTree = fn_p_stGetTableAction(p_stIntelligence, ucIndTabAction);
 
     if (M_IsTheEndOfTree(p_stTree))
-        p_stTree = AI_M_GetTreeComportSchedule((AI_tdstComport *)AI_M_GetCurrentComport(p_stIntelligence));
+        p_stTree = M_GetTreeComportSchedule(M_GetCurrentComport(p_stIntelligence));
 
     p_stTree = fn_p_stIntelligenceEvalTreeEngine(p_SuperObjPerso, p_stTree, &stValue);
     ucReturn = (unsigned char)M_GetSetParam_ActionReturnValue(&stValue);
 
     if ((!M_TestActionReturn(ucReturn, C_ACTION_CHANGE_COMPORT))
         && (!M_TestActionReturn(ucReturn, C_ACTION_ENGINE_STOP_RULE)))
-        AI_M_GetCurrentSchedule(p_stIntelligence) = p_stTree;
+        M_GetCurrentSchedule(p_stIntelligence) = p_stTree;
 
     return ucReturn;
 }
@@ -825,7 +825,7 @@ void __cdecl fn_vComputeScheduleInterrupt(tdstIntelligence *p_stIntelligence)
     if (ucIndTabAction < M_ActionTableNbEntries(p_stIntelligence))
     {
 
-        AI_M_GetCurrentSchedule(p_stIntelligence) =
+        M_GetCurrentSchedule(p_stIntelligence) =
             fn_p_stGetTableAction(p_stIntelligence, ucIndTabAction);
 
         fn_vUnuseAllRulesFromSchedule(p_stIntelligence);
