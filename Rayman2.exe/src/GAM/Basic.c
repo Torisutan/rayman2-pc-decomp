@@ -104,7 +104,7 @@ void GAM_fn_vGetDataDirectoryInStartPrgIni(void)
     SNA_fn_vSetLoadType(1);
 }
 
-void fn_vChangeEngineMode(GAM_tdeEngineMode eNewMode)
+void fn_vChangeEngineMode(tdeEngineMode eNewMode)
 {
 
 	if (g_stEngineStructure.eEngineMode == EM_ModeInvalid)
@@ -118,13 +118,13 @@ void fn_vChangeEngineMode(GAM_tdeEngineMode eNewMode)
 	g_stEngineStructure.eEngineMode = eNewMode;
 }
 
-GAM_tdeEngineMode GAM_fn_ucGetEngineMode(void)
+tdeEngineMode fn_eGetEngineMode(void)
 {
     return g_stEngineStructure.eEngineMode;
 }
 
 /* 0x00404C70 */
-long __cdecl fn_lAToI(const char *szString)
+long __cdecl fn_lAToI(char *szString)
 {
 
     if ((szString[0]<'0'&&szString[0]>'9')&&szString[0]!='+'&&szString[0]!='-')

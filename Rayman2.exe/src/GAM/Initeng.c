@@ -7,6 +7,7 @@
 #include "MMG/MMG_globals.h"
 #include "AI/AI_types.h"
 #include "GAM/GAM_globals.h"
+#include "GAM/Micros.h"
 #include "GAM/GamOpt.h"
 #include "GAM/Specif/PC_Session.h"
 #include "MGT/MGT_globals.h"
@@ -247,7 +248,7 @@ void fn_vInitGameLoop(void)
 {
 
     /* 0x00449e80 */
-    GAM_tdeEngineMode eCallingMode = g_stEngineStructure.eEngineMode;
+    tdeEngineMode eCallingMode = g_stEngineStructure.eEngineMode;
     char *p_szName;
 
     GAM_fn_vSetEngineInLevelMode();
@@ -551,7 +552,7 @@ void fn_vInitLevelLoop(void)
     char  szSnaFileName[260];
     char  szSaveFirstName[260];
     char  szSaveNextName[260];
-    GAM_tdstEngineTimerStructure stSaveEngineTimer;
+    tdstEngineTimerStructure stSaveEngineTimer;
     int   iIndex;
     void *hSaveDrawSem;
     GLI_tdstCamera *p_stCam;

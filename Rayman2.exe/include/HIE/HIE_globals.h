@@ -8,7 +8,6 @@
 #define EXTERN
 #endif
 
-extern long HIE_g_lNbMatrixInStack;
 extern unsigned char HIE_g_ucRenderMode;
 extern unsigned char HIE_g_ucShadowIdx;
 extern unsigned char HIE_g_ucMirrorIdx;
@@ -31,7 +30,6 @@ extern ACP_tdxIndex g_xFixIndexSave;
 #define EXTERN
 #endif
 
-extern void * HIE_g_hCurrentMatrix;
 EXTERN struct GEO_tdstGeometricObject_ * GeoHandle;
 /* 0x00514D60 */
 extern MTH_tdxReal VoidReal;

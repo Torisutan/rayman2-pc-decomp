@@ -2,6 +2,7 @@
 #define _TIMER_H
 
 #include "TMR/Struct.h"
+#include "TMR/Specif/counter.h"
 
 typedef void (td_fn_vTimerEventCallback)();
 typedef td_fn_vTimerEventCallback* td_p_fn_vTimerEventCallback;
@@ -72,6 +73,51 @@ typedef struct _tdstTimer
 #define fn_ulTimerFrameCycleNumber     TMR_fn_ulFrameCycleNumber
 #define fn_ulTimerMonitorFrequency     TMR_fn_ulMonitorFrequency
 
+#if defined(__cplusplus)
+extern "C"
+{
+
+CPA_EXPORT short TMR_fn_wInitLibrary( void );
+
+CPA_EXPORT short __stdcall TMR_fn_wExitLibrary( void );
+
+CPA_EXPORT short __stdcall TMR_fn_wCreateTimer( short wTimerType );
+
+CPA_EXPORT short __stdcall TMR_fn_wStartTimer( short wTimerHandle );
+
+CPA_EXPORT short __stdcall TMR_fn_wStopTimer( short wTimerHandle );
+
+CPA_EXPORT short __stdcall TMR_fn_wReadTimer( short wTimerHandle, stTimerCount *p_stTimerState );
+
+CPA_EXPORT short __stdcall TMR_fn_wResetTimer( short wTimerHandle );
+
+CPA_EXPORT short __stdcall TMR_fn_wSetTimerValue( short wTimerHandle, stTimerCount *p_stValue );
+
+CPA_EXPORT short __stdcall TMR_fn_wPauseTimer( short wTimerHandle );
+
+CPA_EXPORT short __stdcall TMR_fn_wDestroyTimer( short wTimerHandle );
+
+CPA_EXPORT short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p_ulFrequency );
+
+CPA_EXPORT short __stdcall TMR_fn_wWait( unsigned long ulTimeToWait );
+
+CPA_EXPORT short __stdcall TMR_fn_ulGetWaitTickPerSecond(unsigned long *p_ulWaitFrequency);
+
+CPA_EXPORT short __stdcall TMR_fn_wCreateEvent(
+                                             unsigned long ulPeriod,
+							                 td_p_fn_vTimerEventCallback p_fn_vEventCallback,
+							                 short wTimerType,
+							                 unsigned long ulTimerEventType
+							                );
+
+CPA_EXPORT unsigned long __stdcall TMR_fn_ulFrameCycleNumber( void );
+
+CPA_EXPORT unsigned long __stdcall TMR_fn_ulMonitorFrequency( void );
+
+}
+
+#else
+
 extern CPA_EXPORT short TMR_fn_wInitLibrary( void );
 extern CPA_EXPORT short __stdcall TMR_fn_wExitLibrary( void );
 extern CPA_EXPORT short __stdcall TMR_fn_wCreateTimer( short wTimerType );
@@ -92,5 +138,7 @@ extern CPA_EXPORT short __stdcall TMR_fn_wCreateEvent( unsigned long ulPeriod,
 							                         );
 extern CPA_EXPORT unsigned long __stdcall TMR_fn_ulFrameCycleNumber( void );
 extern CPA_EXPORT unsigned long __stdcall TMR_fn_ulMonitorFrequency( void );
+
+#endif
 
 #endif

@@ -23,9 +23,6 @@ extern unsigned char gd_ucContextOfSPOSave[HIE_C_MaxNumberOfSPOInTheFix];
 
 void HIE_fn_vIsolate(HIE_tdstSuperObject *_hSprObj);
 void HIE_fn_vPseudoIsolate(HIE_tdstSuperObject *_hSprObj);
-void HIE_fn_vInitMatrixStack(void);
-ACP_tdxBool HIE_fn_bStoreMatrix(void *hMatrix);
-ACP_tdxBool HIE_fn_bPopMatrix(void);
 void HIE_fn_vPushMatrix(HIE_tdstSuperObject *hSprObj);
 void HIE_fn_vRefreshHierarchy(HIE_tdstSuperObject *_hSprObj);
 void HIE_fn_vPushOnCameraMatrixStack(HIE_tdstSuperObject *_hSprObj);
@@ -49,8 +46,6 @@ void HIE_fn_vSendCharacterToViewport(void *hVpt, HIE_tdstSuperObject *hSprObj, l
 
 POS_tdstCompletePosition *HIE_hRetrieveCurrentMatrix(void);
 
-ACP_tdxBool HIE_fn_bLoadIdentity(void);
-
 void HIE_fn_hFindAllMirrorsInHierarchy(void *hVpt, HIE_tdstSuperObject *hSprObj,
     HIE_tdstSuperObject **p_hHandleOfMirror, ACP_tdxHandleOfObject *p_hHandleOfGeometricMirror,
     short *p_shNbOfMirrors, short shNbMaxOfMirrors);
@@ -59,7 +54,5 @@ void *HIE_fn_p_stGetGeometricObjectFromSuperObject(HIE_tdstSuperObject *h_SuperO
 
 HIE_tdstSuperObject *HIE_fn_hCreateSuperObject(void);
 void HIE_fn_vDestroySuperObject(HIE_tdstSuperObject *hOldSuperObject);
-void *GEO_fn_hCreateMatrix(void);
-void HIE_fn_vCreateMatrixStack(void);
 
 #include "SPO/HiePick.h"

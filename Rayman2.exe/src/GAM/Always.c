@@ -26,6 +26,7 @@
 #include "GAM/ChanList.h"
 #include "ERM/CpaError.h"
 #include "GAM/GAM_globals.h"
+#include "GAM/Micros.h"
 #include "DNM/DNM_types.h"
 
 #include "GAM/GAM_types.h"
@@ -90,8 +91,7 @@ void __cdecl fn_vInitAlwaysModel(enum tdeObjectTreeInit_ eObjIniType)
 /* 0x0040BC60 */
 unsigned char __cdecl fn_ucIsAnAlwaysObject(struct tdstEngineObject_ *p_stEngineObject)
 {
-
-	return (unsigned char)(p_stEngineObject->h_StandardGame->ucMiscFlags & GAM_C_Always ? TRUE : FALSE);
+	return fn_bStandardGameIsAlways(p_stEngineObject->h_StandardGame);
 }
 
 unsigned char __cdecl fn_ucIsAnAlwaysModel(struct tdstEngineObject_ *p_stEngineObject)
@@ -284,10 +284,9 @@ void __cdecl fn_vKillAlwaysByPersonalType(tdObjectType otPersonalType)
     g_stAlways.d_hAlwaysGenerator[ ulRank ] = NULL;
 
     fn_vRemoveObjectInSectorList(h_SuperObject);
+    M_ObjectSetFamilyType(p_stEngineObject,C_InvalidObjectType);
 
-    p_stEngineObject->h_StandardGame->otObjectFamilyType = C_InvalidObjectType;
-
-    p_stEngineObject->h_StandardGame->otObjectModelType = C_InvalidObjectType;
+    M_ObjectSetModelType(p_stEngineObject,C_InvalidObjectType);
     M_ObjectSetPersonalType(p_stEngineObject,C_AlwaysObjectType);
 
     PLA_fn_vDesInitAllChildOfCharacter(h_SuperObject,(struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(h_SuperObject));

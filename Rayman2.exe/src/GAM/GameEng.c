@@ -20,6 +20,7 @@
 #include "AGO/AGO.h"
 #include "MOR/MOR.h"
 #include "GAM/GAM_globals.h"
+#include "GAM/Micros.h"
 #include "SCT/SectExt.h"
 #include "GAM/AlwAct.h"
 #include "DNM/DNM_types.h"

@@ -2,6 +2,8 @@
 #error You should define M_DEFINE_FIELD accordingly before including this file !
 #endif
 
+#include "AI/Specif/AIOption.h"
+
     M_DEFINE_FIELD(eField_Position           ,"Position"            ,"Position"         ,"Position"         , eFieldType_Vector , fn_ucGetFieldPosition, fn_ucSetFieldDefaultFunction)
 
     M_DEFINE_FIELD(eField_Orientation        ,"Orientation"         ,"Orientation"      ,"Orientation"       , eFieldType_Vector , fn_ucGetFieldOrientation, fn_ucSetFieldOrientation)

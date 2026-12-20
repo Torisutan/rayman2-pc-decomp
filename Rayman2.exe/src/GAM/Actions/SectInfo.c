@@ -281,7 +281,7 @@ HIE_tdstSuperObject *__cdecl GAM_fn_hGetCurrentSector(HIE_tdstSuperObject *_hCha
 }
 #include "SND/SND.h"
 #include "SND/sound3D.h"
-#include "GAM/GAM_globals.h"
+#include "GAM/Micros.h"
 #include "HIE/HieSpObj.h"
 
 void __cdecl fn_vSectInfoLaunchEventsFromS1ToS2(long lKey, void *p_pObject)

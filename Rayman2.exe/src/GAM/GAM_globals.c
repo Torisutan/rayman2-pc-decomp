@@ -12,6 +12,5 @@ unsigned char g_ucMemorySnapshot;    /* 0x005116EC */
 HANDLE g_hWnd_storage = (HANDLE)-1;
 
 #include "GAM/GAM_types.h"
-GAM_tdstEngineStructure g_stEngineStructure;
 
 SND_tduRefEvt g_stBeginMapSoundEvent;           /* 0x005013CC */

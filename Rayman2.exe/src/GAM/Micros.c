@@ -1,3 +1,6 @@
+#define D_Micros_StructureDefine
+#define D_Micros_VariableDefine
+
 #include <string.h>
 #include "GAM/GAM_types.h"
 #include "SND/SND.h"
@@ -13,8 +16,6 @@
 #include "GAM/Actions/SectInfo.h"
 
 #include "GAM/Micros.h"
-
-void *GAM_ga_pstBlockEventSlotMemory[GAM_C_NBLOCKEVENTSLOTNUMBER];
 /* 0x0040A180 */
 long __cdecl RetObjetSonoreSwitchAnim(long indice, long toto);
 
@@ -424,17 +425,17 @@ void __cdecl fn_lInitSoundForAnim(void)
 
     SND_fn_vSetRollOffFunctionForTypeSound(g_lSoundObjectTypeAnim,fn_bRetRollOffFactor);
 
-    memset (GAM_ga_pstBlockEventSlotMemory , 0 ,GAM_C_NBLOCKEVENTSLOTNUMBER * sizeof(void *));
+	memset (ga_pstBlockEventSlotMemory , 0 ,GAM_C_NBLOCKEVENTSLOTNUMBER * sizeof(SND_tdstBlockEvent*));
 }
 
 /* 0x0040A5A0 */
-void GAM_fn_lSaveBlockEventSlotMemory(struct _SND_tdstBlockEvent *_p_stBlockEvent,unsigned long _ulIndex)
+void GAM_fn_lSaveBlockEventSlotMemory(SND_tdstBlockEvent *_p_stBlockEvent,unsigned long _ulIndex)
 {
-    GAM_ga_pstBlockEventSlotMemory[_ulIndex] = _p_stBlockEvent;
+	ga_pstBlockEventSlotMemory [_ulIndex] = _p_stBlockEvent;
 }
 
 /* 0x0040A5B0 */
-struct _SND_tdstBlockEvent *GAM_p_stGetBlockEventSlotMemory(unsigned long _ulIndex)
+SND_tdstBlockEvent *GAM_p_stGetBlockEventSlotMemory(unsigned long _ulIndex)
 {
-    return GAM_ga_pstBlockEventSlotMemory[_ulIndex];
+	return ga_pstBlockEventSlotMemory [_ulIndex];
 }

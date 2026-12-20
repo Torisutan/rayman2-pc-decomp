@@ -11,19 +11,7 @@ AGO_Gauge g_TheGauges[MAX_GAUGES];   /* 0x004E0F20 */
 AGO_Icone g_TheIcones[MAX_ICONES];   /* 0x004E54A0 */
 
 #include "AGO/AGO_pub.h"
-typedef struct AGO_JFFTXT_
-{
-    unsigned char *pString;
-    MTH3D_tdstVector vPos;
-    unsigned char ucTransparency;
-    unsigned char bFrozenDisplay;
-    unsigned char bWaveEffect;
-    unsigned char bOther;
-    long          xEffectParameter;
-    unsigned char ucForcedColor;
-    char          _pad19[0x03];
-} AGO_JFFTXT;
-AGO_JFFTXT g_JFFTXT[MAX_JFFTXT];     /* 0x004E1080 */
+tdst_JFFTXT g_JFFTXT[MAX_JFFTXT];     /* 0x004E1080 */
 
 #define M_vSetZValueForSprites(Z) (GLI_g_fZValueForSprite = (Z))
 
@@ -92,9 +80,6 @@ void AGO_vActivateLogoDisplay(MTH3D_tdstVector *pPosition, MTH3D_tdstVector *pDi
 extern char g_GLI_bForceAAAColor;
 extern unsigned char g_GLI_ForcedAAAColor[3];
 #include "GLI/Material.h"
-
-void __cdecl JFFTXT_vGetStringExtents(AGO_JFFTXT *p, MTH3D_tdstVector *x1, MTH3D_tdstVector *x2);
-void __cdecl JFFTXT_vDrawString(GLD_tdstViewportAttributes *p_stVpt, AGO_JFFTXT *p);
 
 void __cdecl InitGauges(void);
 void __cdecl InitIcones(void);
@@ -2643,7 +2628,7 @@ void __cdecl JFFTXT_vInit(void)
 
 void __cdecl JFFTXT_vAddText(int StringNumber, MTH3D_tdstVector *p_stPosition, unsigned char *pszString, MTH_tdxReal xParameter)
 {
-    AGO_JFFTXT *p;
+    tdst_JFFTXT *p;
 
     if (StringNumber < MAX_JFFTXT)
     {
@@ -2660,7 +2645,7 @@ void __cdecl JFFTXT_vAddText(int StringNumber, MTH3D_tdstVector *p_stPosition, u
 
 void __cdecl JFFTXT_vExtendText(int StringNumber, int ID, MTH_tdxReal xParameter)
 {
-    AGO_JFFTXT *p;
+    tdst_JFFTXT *p;
 
     if (StringNumber < MAX_JFFTXT)
     {
@@ -2733,7 +2718,7 @@ void __cdecl JFFTXT_vExtendText(int StringNumber, int ID, MTH_tdxReal xParameter
 
 void __cdecl JFFTXT_vModifyCaracter(int StringNumber, int Position, unsigned char newcar)
 {
-    AGO_JFFTXT *p;
+    tdst_JFFTXT *p;
 
     if (StringNumber < MAX_JFFTXT)
     {
@@ -2748,7 +2733,7 @@ void __cdecl JFFTXT_vModifyCaracter(int StringNumber, int Position, unsigned cha
 
 void __cdecl JFFTXT_vAffiche(GLD_tdstViewportAttributes *p_stVpt)
 {
-    AGO_JFFTXT *p;
+    tdst_JFFTXT *p;
     int i;
 
     for (i = 0; i < MAX_JFFTXT; i++)
@@ -2856,7 +2841,7 @@ void __cdecl JFFTXT_GetSizeValues(MTH_tdxReal size, int *dx, int *dy, int *cx, i
     *dy = MTH_M_xRealToLong(MTH_M_xSub(MTH_M_xLongToReal(46), MTH_M_xMul(size, MTH_M_xConstFloatToReal(-2.0f))));
 }
 
-void __cdecl JFFTXT_vGetStringExtents(AGO_JFFTXT *p, MTH3D_tdstVector *x1, MTH3D_tdstVector *x2)
+void __cdecl JFFTXT_vGetStringExtents(tdst_JFFTXT *p, MTH3D_tdstVector *x1, MTH3D_tdstVector *x2)
 {
     int i = 0;
     unsigned char *pt;
@@ -2977,7 +2962,7 @@ void __cdecl JFFTXT_vGetStringExtents(AGO_JFFTXT *p, MTH3D_tdstVector *x1, MTH3D
 #define YELLOW_G 255
 #define YELLOW_B 120
 
-void __cdecl JFFTXT_vDrawString(GLD_tdstViewportAttributes *p_stVpt, AGO_JFFTXT *p)
+void __cdecl JFFTXT_vDrawString(GLD_tdstViewportAttributes *p_stVpt, tdst_JFFTXT *p)
 {
     int i = 0;
     unsigned char *pt;

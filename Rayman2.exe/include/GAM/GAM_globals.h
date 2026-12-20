@@ -17,7 +17,6 @@ EXTERN unsigned char GAM_g_ucRefreshUi;
 extern struct GLI_PC_stProgressUi g_stDisplayVignetteDuringPlaying;
 
 typedef long GAM_globals_h_knob0;
-EXTERN long g_lSoundObjectTypeMenu;
 EXTERN unsigned long PLA_g_ulMaxOccupationOfSupObjHeap;
 EXTERN unsigned long g_Randomhandle;
 EXTERN unsigned long PLA_g_ulMaxOccupationOfChannels;
@@ -25,17 +24,7 @@ EXTERN float TFMT_g_xFallbackScale;
 
 #include "GAM/Header.h"
 
-EXTERN long g_lSoundVolumeLineSound;
-EXTERN long g_lSoundVolumeLineMusic;
-
-#include "GAM/Header.h"
-
 #include "GAM/ia_dnm.h"
-
-#include "GAM/Header.h"
-
-EXTERN long g_lSoundObjectTypeMusic;
-EXTERN long g_lSoundObjectTypeAnim;
 
 #include "GAM/Header.h"
 extern ACP_tdxBool g_bInGameMenu;
@@ -48,8 +37,7 @@ EXTERN char GAM_g_aszCmdLine[260];
 
 #include "GAM/Header.h"
 
-#include "GAM/Header.h"
-EXTERN char g_cIsLevelOk;   /* 0x00500371 */
+/* 0x004B7464 */
 extern unsigned char g_ucMemDescSnapshot;
 
 /* 0x004B7468 */

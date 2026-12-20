@@ -75,6 +75,8 @@ typedef struct _tdstSndBankDescriptor	tdstSndBankDescriptor;
 typedef struct _tdstSndBankHeader tdstSndBankHeader;
 typedef struct _tdstSndBankHead tdstSndBankHead;
 
+typedef long tdhSndFileAsync;
+
 union _SND_tduRefEvt{
 	tdxId				Id;
 	SND_tdstBlockEvent	*pstPtr;

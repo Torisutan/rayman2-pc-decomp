@@ -85,7 +85,7 @@ void (*p_fn_vEngine)()     = fn_vEmptyFunction;
 void (*p_fn_vDisplayAll)() = fn_vEmptyFunction;
 
 /* 0x4046C0 */
-unsigned char GAM_fn_bIsStoppingProgram(void)
+unsigned char fn_bEndOfGame(void)
 {
     unsigned char ucReturn = 0;
 
@@ -96,7 +96,7 @@ unsigned char GAM_fn_bIsStoppingProgram(void)
 }
 
 /* 0x005116ec */
-unsigned char GAM_fn_bIsDesInitMode(void)
+unsigned char fn_bEndOfOneStep(void)
 {
     unsigned char ucReturn = 0;
 
@@ -225,7 +225,7 @@ void fn_vOneTrame(void)
     g_stEngineStructure.hDrawSem     = fn_hGetDrawSemaphore();
 
     p_fn_vNetEngine();
-    if (GAM_fn_bIsStoppingProgram())
+    if (fn_bEndOfGame())
         return;
     p_fn_vEngine();
     if (g_stEngineStructure.eEngineMode == EM_ModeStoppingProgram)

@@ -5,13 +5,16 @@
 #pragma once
 #endif
 
-#include "SPO/HieHand.h"
-#include "acp_base.h"
+#include "GAM/Header.h"
 #include "SND/sndtype.h"
 
 #if defined(__cplusplus)
 extern "C"
 {
+#endif
+
+#ifndef _FIRE_DEADCODE_U64_
+
 #endif
 
 extern SND_tduRefEvt g_stBeginMapSoundEvent;

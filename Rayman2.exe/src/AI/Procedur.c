@@ -57,7 +57,7 @@ void *MMG_PC_g_pvTamperExitC;     /* 0x00510C4C */
 #include "GLI/Camera.h"
 #include "GLI/light.h"
 #include "GLI/GLI_globals.h"
-#include "GAM/GAM_globals.h"
+#include "GAM/Micros.h"
 #include "MEC/MECPfm.h"
 #include "AI/WPgraphe.h"
 #include "GAM/Actions/MSlight.h"

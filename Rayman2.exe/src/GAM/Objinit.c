@@ -2,6 +2,7 @@
 #include "GAM/InitEnum.h"
 #include "GAM/Family.h"
 #include "GAM/GAM_globals.h"
+#include "GAM/Micros.h"
 #include "GAM/PlayAnim.h"
 #include "SND/SND.h"
 #include "ERM/CpaError.h"

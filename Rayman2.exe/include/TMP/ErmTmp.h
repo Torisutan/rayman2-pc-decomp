@@ -5,6 +5,8 @@
 #pragma once
 #endif
 
+#include "TMP/TMP_Ver.h"
+
 #define M_TMPFatalError(ErrorNum) \
 { \
  if (ErrorNum>E_uwTMPFatalErr&&ErrorNum<E_uwTMPStartOfWarning) \
@@ -92,7 +94,48 @@ EXTERN unsigned char g_ucTMPModuleId
 #endif
 ;
 
+#if defined(__ERROR_STRINGS__)
+
+EXTERN CPA_EXPORT char * g_a_szTMPInformationModule []
+#if defined(D_TMP_VariableDefine) && !defined(CPA_WANTS_IMPORT)
+= {C_szTMPVersion, C_szTMPFullName, C_szTMPDate}
+#endif
+;
+
+EXTERN char * g_szTMPModuleName
+#if defined(D_TMP_VariableDefine)
+= {"TMP"}
+#endif
+;
+
+EXTERN tdstErrorMsg g_a_stTMPTabErr[]
+#if defined(D_TMP_VariableDefine)
+=
+{
+ #if defined(__FATAL_ERR_INPUT__)
+
+ E_uwTMPFatalErrorNotAFatalError,"M_TMPFatalError : try to raise a warning or an information",
+ E_uwTMPInformationErrorIsNotAInformationError,"M_TMPInformationError : try to raise a fatal or a warning",
+ E_uwTMPWarningErrorIsNotAWarningError,"M_TMPWarningError : try to raise a fatal or a information",
+ E_uwTMPBadMallocSize,"TMP_fnp_vRealMalloc : Bad malloc size (0)",
+ #endif
+
+ #ifdef __WARNING_ERR_INPUT__
+ E_uwTMPMallocFailed,"TMP_fnp_vRealMalloc : Malloc failed",
+ E_uwTMPDebugDynamicAllocation,"Debug verion : dynamic allocation in bloc TMP (don't forget to increase the bloc)",
+ #endif
+
+ #ifdef __INFORMATION_ERR_INPUT__
+ E_uwTMPFreeNullPointer,"TMP_fn_vFree : Attempt to free a NULL pointer.",
+ #endif
+
+	0xffff,"\0"
+}
+#endif
+;
+#endif
+
 #undef EXTERN
-#undef LOCAL
+#undef extern
 
 #endif

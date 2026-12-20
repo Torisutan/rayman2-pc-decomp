@@ -174,7 +174,7 @@ AI_fn_b_PersoIsRayTarget(HIE_tdstSuperObject *hCurrentPerso,
 #include "GAM/STRUCTUR/Engmode.h"
 
 #include "SND/SND.h"
-#include "GAM/GAM_globals.h"
+#include "GAM/Micros.h"
 #include "GAM/Basic.h"
 
 #include "AI/AITools.h"

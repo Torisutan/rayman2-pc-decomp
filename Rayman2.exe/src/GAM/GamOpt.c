@@ -11,6 +11,7 @@
 
 #include "GAM/Specif/PC_SaveSlot.h"
 #include "GAM/GAM_globals.h"
+#include "GAM/Micros.h"
 #include "GAM/GamOpt.h"
 #include "SAI/SAI_Codec.h"
 #include "GLI/Memory.h"

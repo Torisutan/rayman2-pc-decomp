@@ -25,8 +25,7 @@
 extern CPA_EXPORT void GLI_fn_vOpenBigFileTextures(char *p_szFileName);
 extern CPA_EXPORT void GLI_fn_vCloseBigFileTextures(void);
 
-/* 0x004269A0 */
-void __cdecl GLI_vUnloadTexture(void);
+#include "TEX.H"
 /* 0x00426A00 */
 void __cdecl GLI_vDownLoadTexture(int bReload);
 

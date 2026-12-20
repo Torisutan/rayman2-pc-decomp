@@ -47,127 +47,7 @@ void __cdecl fn_vTreatCharactersInSector(struct HIE_tdstSuperObject_ *hCharacter
 /* 0x0049F084 */
 extern void *GAM_PC_g_hEngineThread;
 
-typedef unsigned char GAM_tdeEngineMode;
-enum GAM_tdeEngineMode_
-{
-    EM_ModeInvalid = 0,
-    EM_ModeStartingProgram,
-    EM_ModeStoppingProgram,
-    EM_ModeEnterGame,
-    EM_ModeQuitGame,
-    EM_ModeEnterLevel,
-    EM_ModeChangeLevel,
-    EM_ModeDeadLoop,
-    EM_ModePlayerDead,
-    EM_ModePlaying,
-    NbTotalEngineMode
-};
-
 #include "GAM/STRUCTUR/Engmode.h"
-
-typedef unsigned char GAM_tdeInputMode;
-typedef unsigned char GAM_tdeDisplayFixMode;
-
-typedef struct GAM_tdstEngineTimerStructure_
-{
-    unsigned long ulTrameNumber;                          /* 0x5003e4 */
-    short         sTimerHandle;                           /* 0x5003e8 */
-
-    unsigned long ulCurrentTimerCount;                    /* 0x5003ec */
-    unsigned long ulDeltaTimerCount;                      /* 0x5003f0 */
-    unsigned long a_ulCounter[C_NumberOfCounter];     /* 0x5003f4 */
-    unsigned long ulUsefulDeltaTime;                      /* 0x500434 */
-    unsigned long ulPauseTime;                            /* 0x500438 */
-    MTH_tdxReal   xFrameLength;                           /* 0x50043c */
-#if !defined(U64) && !defined(NITRO)
-    struct _stTimerCount stRealTimeCount;	    /* 0x500440 */
-    struct _stTimerCount stPauseTime;                                      /* 0x500448 */
-    unsigned long ulTickPerMS;                                             /* 0x500450 */
-#endif
-} GAM_tdstEngineTimerStructure;
-
-typedef struct GAM_tdstEngineStructure_
-{
-    GAM_tdeEngineMode eEngineMode;                        /* 0x00500380 */
-    char              szLevelName[_MAX_NAME_LEVEL];  /* 0x00500381 */
-    char              szNextLevelName[_MAX_NAME_LEVEL];  /* 0x0050039f */
-    char              szFirstLevelName[_MAX_NAME_LEVEL]; /* 0x005003bd */
-    GAM_tdeInputMode      eInputMode;                     /* 0x005003db */
-    GAM_tdeDisplayFixMode eDisplayFixMode;                /* 0x005003dc */
-
-    unsigned long     ulDisplayMode;                      /* 0x005003e0 */
-    GAM_tdstEngineTimerStructure stEngineTimer;           /* 0x005003e4 */
-
-    GLD_tdhDevice     hGLDDevice;                         /* 0x00500454 */
-    GLD_tdhViewport   hGLDViewport;                       /* 0x00500456 */
-    GLD_tdstViewportAttributes stViewportAttr;            /* 0x00500458 */
-    struct GLI_tdstCamera_ *p_stGameViewportCamera;       /* 0x005004c8 */
-    void              *hDrawSem;                          /* 0x005004cc */
-    GLD_tdhViewport   hGLDFixViewport;                    /* 0x005004d0 */
-    GLD_tdstViewportAttributes stFixViewportAttr;         /* 0x005004d4 */
-
-    GLI_tdstSpecificAttributesFor3D stFixAttributes3D;    /* 0x00500544 */
-    struct GLI_tdstCamera_ *p_stFixCamera;                /* 0x0050054c */
-
-    void              *a_hViewportArray;                  /* 0x00500550 */
-    LST2_M_DynamicAnchorDeclaration(tdxHandleToNodeCamera) hCameraList;
-    LST2_M_DynamicAnchorDeclaration(tdxHandleToFamilyList) hFamilyList;
-    LST2_M_DynamicAnchorDeclaration(tdxHandleToAlwaysActiveCharacterNode) hAlwaysActiveCharactersList;
-    HIE_tdstSuperObject *g_hMainActor;                    /* 0x00500578 */
-    HIE_tdstSuperObject *g_hNextMainActor;                /* 0x0050057c */
-    HIE_tdstSuperObject *h_StdCamCaracter;                /* 0x00500580 */
-    void              *p_stLanguageTable;                 /* 0x00500584 */
-    FIL_tdxHandleToFileNameList hLevelNameList;           /* 0x00500588 */
-    POS_tdstCompletePosition stMainCharacterPosition;     /* 0x0050058c */
-    POS_tdstCompletePosition stMainCameraPosition;        /* 0x005005e4 */
-
-    long              lSubMapNumber;                      /* 0x0050063c */
-    unsigned char     bEngineIsInPaused;                  /* 0x00500640 */
-    unsigned char     bEngineHasInPaused;                 /* 0x00500641 */
-    char              a_szLevelName[80][_MAX_NAME_LEVEL]; /* 0x00500642 */
-    unsigned char     ucNumberOfLevels;                   /* 0x00500fa2 */
-    unsigned char     ucCurrentLevel;                     /* 0x00500fa3 */
-    unsigned char     ucPreviousLevel;                    /* 0x00500fa4 */
-    unsigned char     ucExitIdToQuitPrevLevel;            /* 0x00500fa5 */
-    unsigned char     ucLevelGlobalCounter;               /* 0x00500fa6 */
-    ACP_tdxBool       xDemoMode;                          /* 0x00500fa7 */
-    unsigned char     ucCurrentLanguage;                  /* 0x00500fa8 */
-    unsigned char     ucNbLanguages;                      /* 0x00500fa9 */
-    ACP_tdxBool       bEngineFrozen;                      /* 0x00500faa */
-    ACP_tdxBool       bResurection;                       /* 0x00500fab */
-    char              cCameraMode;                        /* 0x00500fac */
-} GAM_tdstEngineStructure;
-
-#ifdef ACP_PC_RETAIL_LAYOUT
-#define GAM_M_AssertEngineOffset(field, off) \
-    typedef char GAM_ct_assert_eng_##field[(offsetof(GAM_tdstEngineStructure, field) == (off)) ? 1 : -1]
-GAM_M_AssertEngineOffset(eEngineMode,        0x000);
-GAM_M_AssertEngineOffset(eInputMode,         0x05b);
-GAM_M_AssertEngineOffset(eDisplayFixMode,    0x05c);
-GAM_M_AssertEngineOffset(ulDisplayMode,      0x060);
-GAM_M_AssertEngineOffset(stEngineTimer,      0x064);
-GAM_M_AssertEngineOffset(hGLDDevice,         0x0d4);
-GAM_M_AssertEngineOffset(hGLDViewport,       0x0d6);
-GAM_M_AssertEngineOffset(stViewportAttr,     0x0d8);
-GAM_M_AssertEngineOffset(hGLDFixViewport,    0x150);
-GAM_M_AssertEngineOffset(stFixViewportAttr,  0x154);
-GAM_M_AssertEngineOffset(stFixAttributes3D,  0x1c4);
-GAM_M_AssertEngineOffset(p_stFixCamera,      0x1cc);
-GAM_M_AssertEngineOffset(lSubMapNumber,      0x2bc);
-GAM_M_AssertEngineOffset(bEngineIsInPaused,  0x2c0);
-GAM_M_AssertEngineOffset(a_szLevelName,      0x2c2);
-GAM_M_AssertEngineOffset(ucNumberOfLevels,   0xc22);
-GAM_M_AssertEngineOffset(ucCurrentLanguage,  0xc28);
-GAM_M_AssertEngineOffset(cCameraMode,        0xc2c);
-typedef char GAM_ct_assert_eng_sizeof[(sizeof(GAM_tdstEngineStructure) == 0xc30) ? 1 : -1];
-
-typedef char GAM_ct_assert_timer_delta[(offsetof(GAM_tdstEngineTimerStructure, ulDeltaTimerCount) == 0x0c) ? 1 : -1];
-typedef char GAM_ct_assert_timer_useful[(offsetof(GAM_tdstEngineTimerStructure, ulUsefulDeltaTime) == 0x50) ? 1 : -1];
-typedef char GAM_ct_assert_timer_tick[(offsetof(GAM_tdstEngineTimerStructure, ulTickPerMS) == 0x6c) ? 1 : -1];
-typedef char GAM_ct_assert_timer_sizeof[(sizeof(GAM_tdstEngineTimerStructure) == 0x70) ? 1 : -1];
-#endif
-
-extern GAM_tdstEngineStructure g_stEngineStructure;
 
 #define GAM_AA_engine_D4   OFFSET g_stEngineStructure + 0xD4
 #define GAM_AA_engine_D6   OFFSET g_stEngineStructure + 0xD6
@@ -184,12 +64,6 @@ tdxHandleToAlwaysActiveCharacterNode fn_hGetFirstAlwaysActiveCharNode(void);
 HIE_tdstSuperObject *fn_hGetCharacterInAlwaysActiveCharacterNode(tdxHandleToAlwaysActiveCharacterNode hCharNode);
 tdxHandleToAlwaysActiveCharacterNode fn_hGetNextAlwaysActiveCharNode(tdxHandleToAlwaysActiveCharacterNode hCharNode);
 
-void                fn_vChangeEngineMode(GAM_tdeEngineMode ucMode);
-GAM_tdeEngineMode   GAM_fn_ucGetEngineMode(void);
-
-unsigned char       GAM_fn_bIsStoppingProgram(void);   /* 0x004046C0 */
-unsigned char       GAM_fn_bIsDesInitMode(void);       /* 0x004046D0 */
-
 #include "GAM/Basic.h"
 unsigned long       fn_ulDetermineUsefulDT(void);
 #include "GAM/Clock.h"
@@ -197,7 +71,6 @@ unsigned long       fn_ulDetermineUsefulDT(void);
 
 #include "GAM/engine.h"
 
-void                fn_lInitSoundForAnim(void);  /* 0x0040a3e0 */
 void                fn_vInitMicrosFunction(void); /* 0x00411c20 */
 void                fn_vFirstTimeInitCollisionGeometricObject(void); /* 0x0040dd40 */
 unsigned char       fn_bPlayerSaveGameAll(void);              /* 0x00410360 */

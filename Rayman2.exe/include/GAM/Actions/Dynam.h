@@ -5,16 +5,11 @@
 #pragma once
 #endif
 
+#include "GAM/Header.h"
+
 #include "acp_base.h"
 #include "GAM/InitEnum.h"
-#if !defined(CPA_EXPORT)
-#define CPA_EXPORT
-#endif
-struct tdstEngineObject_;
-struct DNM_stDynamics;
-struct DNM_stParsingDatas;
-struct HIE_tdstSuperObject_;
-struct MTH3D_tdstVector_;
+#include "SPO/HieHand.h"
 
 #undef EXTERN
 #undef extern
@@ -67,6 +62,10 @@ typedef struct tdstDynam_ * MS_tdxHandleToDynam;
 
 extern CPA_EXPORT void fn_vUpdateDynamicsMS(struct tdstEngineObject_ *p_stObject);
 
+#if !defined(U64) && !defined(NITRO)
+
+#endif
+
 extern CPA_EXPORT unsigned long fn_ulDynamSizeOf();
 extern CPA_EXPORT void fn_vDynamAlloc(struct tdstEngineObject_ *p_stObject);
 extern CPA_EXPORT MS_tdxHandleToDynam fn_h_DynamRealAlloc();                          /* 0x00412C70 */
@@ -114,8 +113,8 @@ extern CPA_EXPORT unsigned long Dynam_fn_ulWriteBinaryBloc(unsigned long _ulStru
 extern CPA_EXPORT void Dynam_fn_vReadBinaryBloc(unsigned long _ulStructAddress);
 #endif
 
-extern CPA_EXPORT struct DNM_stDynamics* fn_p_stDynamGetDynamicsSO (struct HIE_tdstSuperObject_ *hSupObj);   /* 0x00413110 */
-ACP_tdxBool fn_bSetPositionWithoutCollideTest(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct MTH3D_tdstVector_ *p_stVertex);
+extern CPA_EXPORT struct DNM_stDynamics* fn_p_stDynamGetDynamicsSO (HIE_tdxHandleToSuperObject hSupObj);   /* 0x00413110 */
+ACP_tdxBool fn_bSetPositionWithoutCollideTest(HIE_tdxHandleToSuperObject p_SuperObjPerso, struct MTH3D_tdstVector_ *p_stVertex);
 
 #if defined(__cplusplus)
 }

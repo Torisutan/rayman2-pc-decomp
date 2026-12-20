@@ -3,6 +3,7 @@
 #include "GAM/GAM_types.h"
 #include "GAM/Actions/StdGame.h"
 #include "GAM/GAM_globals.h"
+#include "GAM/Micros.h"
 #include "GAM/ObjsTbls.h"
 #include "TMP/Tmp_Ext.h"
 

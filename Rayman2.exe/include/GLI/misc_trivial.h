@@ -36,6 +36,4 @@ void __cdecl GLI_vWrite16bBitmapToBackBuffer(void *p_vBuffer, long lPitch, long 
 /* 0x00424EF0 */
 void __cdecl GLI_PC_fn_vParseTexturesMemIni(char *szValue);
 extern long g_lTextureMode;
-long __cdecl GLI_lGetTextureMode(void);
-/* 0x00424FE0 */
-void __cdecl GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucChannel);
+#include "TEX.H"
