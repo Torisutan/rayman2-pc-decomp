@@ -141,7 +141,7 @@ typedef struct AI_tdstListOfMacro_
 } AI_tdstListOfMacro;
 
 /* 0x00481060 */
-void __cdecl fn_vReinitComport(AI_tdstIntelligence *p_stIntelligence);
+void __cdecl fn_vReinitComport(tdstIntelligence *p_stIntelligence);
 
 /* 0x004810C0 */
 unsigned char fn_ucGetTreeNbParam(struct tdstNodeInterpret_ *p_stTree);

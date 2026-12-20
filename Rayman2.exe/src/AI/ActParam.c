@@ -14,13 +14,13 @@
 #endif
 
 #define M_InternalSetActionParam(p_SuperObjPerso, ucN, Value, AccesMacro) \
-  AI_tdstIntelligence *p_stIntellOrReflex = M_GetIntellOrReflex(AI_M_stGetMindOfSuperObj((p_SuperObjPerso))); \
+  tdstIntelligence *p_stIntellOrReflex = M_GetIntellOrReflex(AI_M_stGetMindOfSuperObj((p_SuperObjPerso))); \
 	AccesMacro(&M_ActionParam(p_stIntellOrReflex).a_uParam[(ucN)]) = (Value);
 
 #define M_SetActionParam(p_SuperObjPerso, ucN, Value, AccesMacro) M_InternalSetActionParam(p_SuperObjPerso, ucN, Value, AccesMacro);
 
 #define M_InternalGetActionParam(p_SuperObjPerso, ucN, AccesMacro) \
-  AI_tdstIntelligence *p_stIntellOrReflex = M_GetIntellOrReflex(AI_M_stGetMindOfSuperObj((p_SuperObjPerso))); \
+  tdstIntelligence *p_stIntellOrReflex = M_GetIntellOrReflex(AI_M_stGetMindOfSuperObj((p_SuperObjPerso))); \
 return(AccesMacro(&M_ActionParam(p_stIntellOrReflex).a_uParam[(ucN)]));
 
 #define M_GetActionParam(p_SuperObjPerso, ucN, DefaultReturnValue, AccesMacro) M_InternalGetActionParam(p_SuperObjPerso, ucN, AccesMacro);
@@ -58,7 +58,7 @@ void __cdecl fn_vSetActionParamp_stVertex(unsigned char ucN,
                                           HIE_tdstSuperObject *p_SuperObjPerso,
                                           MTH3D_tdstVector *p_stVertex)
 {
-    AI_tdstIntelligence *p_stIntellOrReflex = M_GetIntellOrReflex(AI_M_stGetMindOfSuperObj(p_SuperObjPerso));
+    tdstIntelligence *p_stIntellOrReflex = M_GetIntellOrReflex(AI_M_stGetMindOfSuperObj(p_SuperObjPerso));
     MTH3D_M_vCopyVector( &M_tduGetSetParam_stVertexValue(&M_ActionParam(p_stIntellOrReflex).a_uParam[ucN]), p_stVertex );
 }
 
@@ -66,7 +66,7 @@ void __cdecl fn_vSetActionParamp_stVertex(unsigned char ucN,
 MTH3D_tdstVector *__cdecl fn_p_stGetActionParamp_stVertex(unsigned char ucN,
                                                           HIE_tdstSuperObject *p_SuperObjPerso)
 {
-  AI_tdstIntelligence *p_stIntellOrReflex = M_GetIntellOrReflex(AI_M_stGetMindOfSuperObj(p_SuperObjPerso));
+  tdstIntelligence *p_stIntellOrReflex = M_GetIntellOrReflex(AI_M_stGetMindOfSuperObj(p_SuperObjPerso));
     return(&M_tduGetSetParam_stVertexValue(&M_ActionParam(p_stIntellOrReflex).a_uParam[ucN]) );
 }
 

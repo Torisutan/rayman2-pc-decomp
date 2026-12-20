@@ -45,14 +45,14 @@ typedef struct AI_tdstAIModel_
 typedef struct AI_tdstMind_
 {
 	struct AI_tdstAIModel_   *p_stAIModel;
-    struct AI_tdstIntelligence_ *p_stIntelligence;
+    struct tdstIntelligence_ *p_stIntelligence;
 
 #if !defined(PRESS_DEMO)
-    struct AI_tdstIntelligence_ *p_stReflex;
+    struct tdstIntelligence_ *p_stReflex;
 	struct AI_tdstDsgMem_       *p_stDsgMem;
 #else
 	struct AI_tdstDsgMem_       *p_stDsgMem;
-    struct AI_tdstIntelligence_ *p_stReflex;
+    struct tdstIntelligence_ *p_stReflex;
 #endif
 
 #if defined(__DEBUG_AI__)

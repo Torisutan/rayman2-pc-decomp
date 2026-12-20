@@ -19,7 +19,7 @@
 
 #include "GAM/Actions/cineinfo.h"
 
-char *__cdecl fn_szGetStringFromTextOrStringParam(AI_tdstGetSetParam *p_stValue)
+char *__cdecl fn_szGetStringFromTextOrStringParam(tdstGetSetParam *p_stValue)
 {
   char *pszString = NULL;
 
@@ -213,7 +213,7 @@ MTH_tdxReal fn_xRealModuloAround(MTH_tdxReal xFrom,MTH_tdxReal xModulus,MTH_tdxR
 }
 
 /* 0x00482EA0 */
-unsigned char fn_ucIsThereFloatIfYesConvertItToInteger(AI_tdstGetSetParam *p_stParam)
+unsigned char fn_ucIsThereFloatIfYesConvertItToInteger(tdstGetSetParam *p_stParam)
 {
 	unsigned char ucIsThereFloat = (unsigned char) M_IsFloatType(p_stParam);
 
@@ -235,8 +235,8 @@ unsigned char fn_ucIsThereFloatIfYesConvertItToInteger(AI_tdstGetSetParam *p_stP
 }
 
 /* 0x00482F10 */
-unsigned char __cdecl fn_ucAreThereFloatIfYesConvertThem(AI_tdstGetSetParam *p_stParam1,
-                                                         AI_tdstGetSetParam *p_stParam2)
+unsigned char __cdecl fn_ucAreThereFloatIfYesConvertThem(tdstGetSetParam *p_stParam1,
+                                                         tdstGetSetParam *p_stParam2)
 {
 	unsigned char ucIsThereFloat = (unsigned char) M_IsFloatType(p_stParam1);
 	if (ucIsThereFloat)

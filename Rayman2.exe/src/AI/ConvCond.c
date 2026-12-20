@@ -5,13 +5,7 @@
 #if defined(RAYMAN2_DREAMCAST_LEVELS)
 #include "GAM/Specif/DCScript.h"
 #endif
-
-typedef struct tdstConditionEntry_
-{
-
-    tdp_fn_p_stConditionFunctionPtr p_fn_p_stConditionFunction;
-	unsigned char bUltraCondtionFlag;
-} tdstConditionEntry;
+#include "AI/CFast.h"
 
 #if defined(RAYMAN2_DREAMCAST_LEVELS)
 tdstConditionEntry a_stConditionTable[eNbCond + 1]

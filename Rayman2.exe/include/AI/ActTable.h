@@ -3,8 +3,10 @@
 
 #include "cpa_expt.h"
 
-struct AI_tdstIntelligence_;
+struct tdstIntelligence_;
 struct tdstNodeInterpret_;
+
+#define DEFAULT_ACTION_TABLE_NB_ENTRIES 3
 
 #define MIN_ACTION_TABLE_NB_ENTRIES     2
 #define MAX_ACTION_TABLE_NB_ENTRIES     5
@@ -43,11 +45,21 @@ typedef struct tdstActionTable_
 } tdstActionTable;
 #endif
 
-/* 0x004826E0 */
-unsigned char fn_ucIsRuleAndNodeInActionTable(struct AI_tdstIntelligence_ *p_stIntelligence,unsigned char ucNumRule,struct tdstNodeInterpret_ *p_stNode);
-unsigned char fn_ucFindPlaceInActionTable(struct AI_tdstIntelligence_ *p_stIntelligence);
+unsigned char fn_ucIsRuleInActionTable(struct tdstIntelligence_ *p_stIntelligence,unsigned char ucNumRule);
+unsigned char fn_ucIsRuleAndNodeInActionTable(struct tdstIntelligence_ *p_stIntelligence,unsigned char ucNumRule,struct tdstNodeInterpret_ *p_stNode);
+unsigned char fn_ucFindPlaceInActionTable(struct tdstIntelligence_ *p_stIntelligence);
 
-void fn_vUseCurrentActionTableEntry(struct AI_tdstIntelligence_ *p_stIntelligence,unsigned char ucNRule,struct tdstNodeInterpret_ *p_stNode);
+void fn_vUseCurrentActionTableEntry(struct tdstIntelligence_ *p_stIntelligence,unsigned char ucNRule,struct tdstNodeInterpret_ *p_stNode);
+void fn_vUnuseCurrentActionTableEntry(struct tdstIntelligence_ *p_stIntelligence);
+
+void fn_vUnuseAllRulesWhichHaveGreaterNumRule(struct tdstIntelligence_ *p_stIntelligence,unsigned char ucNumRule);
+void fn_vUnuseAllRulesFromSchedule(struct tdstIntelligence_ *p_stIntelligence);
+
+#ifndef _FIRE_DEADCODE_U64_
+struct tdstNodeInterpret_ *fn_p_stGetScheduleFromActionTableAndClearIt(struct tdstIntelligence_ *p_stIntelligence);
+#endif
+
+struct tdstNodeInterpret_ *fn_p_stGetTableAction(struct tdstIntelligence_ *p_stIntelligence, unsigned char ucNEntry);
 
 #define M_ActionTable(p_stInt)                ((p_stInt)->p_stActionTable)
 
@@ -85,7 +97,7 @@ void fn_vUseCurrentActionTableEntry(struct AI_tdstIntelligence_ *p_stIntelligenc
 #undef extern
 #define EXTERN_AI_DLL extern
 
-EXTERN_AI_DLL CPA_EXPORT void fn_vInitActionTable(struct AI_tdstIntelligence_ *p_stIntelligence);
+EXTERN_AI_DLL CPA_EXPORT void fn_vInitActionTable(struct tdstIntelligence_ *p_stIntelligence);
 
 #undef EXTERN_AI_DLL
 

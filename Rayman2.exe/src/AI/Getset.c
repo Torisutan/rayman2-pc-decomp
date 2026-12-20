@@ -8,7 +8,7 @@
 #include "AI/ProtFild.h"
 
 /* 0x00487C60 */
-void __cdecl fn_vSetFieldTypeInteger(AI_tdstGetSetParam *p_stValue)
+void __cdecl fn_vSetFieldTypeInteger(tdstGetSetParam *p_stValue)
 {
     (void)fn_ucIsThereFloatIfYesConvertItToInteger(p_stValue);
 }
@@ -26,7 +26,7 @@ unsigned char fn_ucSetFieldValue(enum tdeFieldId_ eFieldId, HIE_tdstSuperObject 
 }
 
 /* 0x00487CB0 */
-void __cdecl fn_vGetFieldTypeFloat(AI_tdstGetSetParam *p_stGetSetParam)
+void __cdecl fn_vGetFieldTypeFloat(tdstGetSetParam *p_stGetSetParam)
 {
   if (!M_IsFloatType(p_stGetSetParam))
   {
@@ -35,7 +35,7 @@ void __cdecl fn_vGetFieldTypeFloat(AI_tdstGetSetParam *p_stGetSetParam)
 }
 
 /* 0x00487CD0 */
-void __cdecl fn_vGetFieldTypeInteger(AI_tdstGetSetParam *p_stGetSetParam)
+void __cdecl fn_vGetFieldTypeInteger(tdstGetSetParam *p_stGetSetParam)
 {
   if (M_IsFloatType(p_stGetSetParam))
   {

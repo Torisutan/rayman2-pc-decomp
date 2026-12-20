@@ -29,7 +29,7 @@ void __cdecl fn_vErrorOnAIFree(void)
 }
 
 /* 0x00481060 */
-void __cdecl fn_vReinitComport(AI_tdstIntelligence *p_stIntelligence)
+void __cdecl fn_vReinitComport(tdstIntelligence *p_stIntelligence)
 {
     (void)fn_ucChangeComportIntell(p_stIntelligence,
                                       (AI_tdstComport *)p_stIntelligence->ulNoComportInit);
@@ -39,7 +39,7 @@ void __cdecl fn_vReinitComport(AI_tdstIntelligence *p_stIntelligence)
 #include "AI/ActTable.h"
 
 unsigned char __cdecl fn_ucChangeComportIntell(
-    AI_tdstIntelligence *p_stIntelligence,
+    tdstIntelligence *p_stIntelligence,
     AI_tdstComport      *p_stComport)
 {
 

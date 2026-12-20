@@ -109,7 +109,7 @@ tdstNodeInterpret *__cdecl fn_p_stCamCineInit(HIE_tdstSuperObject *p_SuperObjPer
     MS_tdxHandleToCineinfo  hCineinfo;
     MTH3D_tdstVector        stTempVector;
     enum tdeMetaActionId_   eMetaActionId = (enum tdeMetaActionId_) AI_M_eMetaActionIdInterpret(p_stTree - 1);
-    AI_tdstGetSetParam      stParam;
+    tdstGetSetParam      stParam;
 
     hCineinfo = M_GetMSHandle(p_SuperObjPerso, Cineinfo);
 

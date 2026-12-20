@@ -18,7 +18,6 @@ EXTERN char cNoDynChangeTheta;
 /* 0x004E9300 */
 EXTERN unsigned long g_xMask;
 extern unsigned long g_bReInitAllDynamicActors;
-EXTERN unsigned char bSomethingDone;
 
 /* 0x4B9B68 */
 EXTERN long AI_PAD_lCurXValue;
@@ -35,25 +34,7 @@ EXTERN long AI_PAD_lCurYValue;
 
 extern int iNumLoop;
 
-#undef EXTERN
-#if !defined(D_AI_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
-
-struct AI_tdstIntelligence_;
-EXTERN struct AI_tdstIntelligence_ *g_p_stIntelligence;
-
-#undef EXTERN
-#if !defined(D_AI_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
-
-EXTERN unsigned char g_ucNRule;
-
+/* 0x004E939C */
 extern int		TEXT_gai_IntParameters[10];
 extern float	TEXT_gaf_FloatParameters[10];
 

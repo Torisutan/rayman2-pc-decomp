@@ -10,6 +10,7 @@
 #include "HIE/HieSpObj.h"
 #include "GAM/PlayAnim.h"
 #include "GAM/Actions/CollSet.h"
+#include "GAM/Collisio.h"
 
 /* 0x004A6974 */
 long COL_g_lMaxNumberOfCollisions = COL_C_xMaxNumberOfCollisions;
@@ -319,8 +320,6 @@ void fn_vNewTestStaticCollideFor2Characters(HIE_tdstSuperObject *hCharacter,
         hChannel = hChannel -> p_stNextActiveChannel ;
     }
 }
-
-void __cdecl COL_fn_vStaticCollisionWithPartOfTreeForSector(HIE_tdstSuperObject *_p_stEngineObj, HIE_tdstSuperObject *_p_stSuperObj, ACP_tdxHandleOfObject _p_stDynamicGeoColl, POS_tdstCompletePosition *_p_stStartMatrix, POS_tdstCompletePosition *_p_stEndMatrix);
 
 void __cdecl COL_fn_vNewStaticCollisionForCharacter(HIE_tdstSuperObject *_hCharacter,
                                                    HIE_tdstSuperObject *_hSector,

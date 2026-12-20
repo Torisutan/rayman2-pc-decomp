@@ -4,8 +4,6 @@
 extern "C" {
 #endif
 
-#include <stdint.h>
-
 #ifdef WIN32
 #include <windows.h>
 

@@ -50,7 +50,7 @@ tdstNodeInterpret *__cdecl MGT_fn_p_stSetParam(
     MTH_tdxReal             xValue;
     unsigned long           ulDuration;
     enum tdeProcedureId_    eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam      stValue;
+    tdstGetSetParam      stValue;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
 
@@ -88,14 +88,14 @@ tdstNodeInterpret *__cdecl MGT_fn_p_stSetParam(
 
 /* 0x004883B0 */
 tdstNodeInterpret *__cdecl MGT_fn_p_stGetInfo(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue)
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
     HIE_tdstSuperObject    *hNewSuperObjPerso;
     MS_tdxHandleToMSMagnet  hMagnet;
     MTH_tdxReal             xNorm;
     unsigned long           ulDuration;
     enum tdeFuncId_         eFuncId=M_eFuncIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam      stValue;
+    tdstGetSetParam      stValue;
 
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
 

@@ -105,7 +105,7 @@ typedef struct tdstGetSetParam_
 {
     AI_tduGetSetParam uParam;
     enum tdeVariableType_ eType;
-} AI_tdstGetSetParam;
+} tdstGetSetParam;
 
 #define M_tduGetSetParam_Clear(n)              memset((void*)(n),0,sizeof(*(n)));
 

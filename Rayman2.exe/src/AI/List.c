@@ -352,7 +352,7 @@ struct tdstNodeInterpret_ * fn_p_stListSelect(tdstList * p_List, char b_cInverse
     tdstList stWorkList;
     char b_cCondResult;
     struct tdstNodeInterpret_ * p_stTreeSv = p_stTree;
-    AI_tdstGetSetParam stParam;
+    tdstGetSetParam stParam;
 
     M_InitScanList(p_List, p_p_stPerso);
     M_ClearList (&stWorkList);
@@ -382,7 +382,7 @@ struct tdstNodeInterpret_ * fn_p_stListSort (tdstList * p_List, unsigned char uc
     MTH_tdxReal xValue;
     unsigned char ucId = 0;
     struct tdstNodeInterpret_ * p_stTreeSv = p_stTree;
-    AI_tdstGetSetParam stParam;
+    tdstGetSetParam stParam;
 
     M_InitScanList(p_List, p_p_stPerso);
     p_xCriteraResult = a_xCriteraResult;

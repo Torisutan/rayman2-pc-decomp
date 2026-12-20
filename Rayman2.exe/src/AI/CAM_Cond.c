@@ -70,7 +70,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stIs(
     HIE_tdstSuperObject         *hCamera;
     MS_tdxHandleToCineinfo       hCineInfo;
     MS_tdxHandleToInternalCineinfo hIntCineInfo;
-    AI_tdstGetSetParam           stValue;
+    tdstGetSetParam           stValue;
     long                         lCurrentValue;
     long                         lViewport;
     enum tdeCondId_              eCondId = M_eCondIdInterpret(p_stTree - 1);

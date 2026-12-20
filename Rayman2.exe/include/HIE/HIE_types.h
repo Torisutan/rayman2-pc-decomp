@@ -21,11 +21,8 @@ extern HIE_tdxHandleToSuperObject	gd_hFixSPO[HIE_C_MaxNumberOfSPOInTheFix] ;
 extern HIE_tdxHandleToSuperObject	gd_hFixSPOSave[HIE_C_MaxNumberOfSPOInTheFix] ;
 extern unsigned char gd_ucContextOfSPOSave[HIE_C_MaxNumberOfSPOInTheFix];
 
-void HIE_fn_vSetSuperObjectExcluLight(HIE_tdstSuperObject *_hSprObj, unsigned char _bExcluLight);
-
 void HIE_fn_vIsolate(HIE_tdstSuperObject *_hSprObj);
 void HIE_fn_vPseudoIsolate(HIE_tdstSuperObject *_hSprObj);
-void HIE_fn_vSetSuperObjectObjectAndType(HIE_tdstSuperObject *_hSprObj, void *_hObj, unsigned long _ulType);
 void HIE_fn_vInitMatrixStack(void);
 ACP_tdxBool HIE_fn_bStoreMatrix(void *hMatrix);
 ACP_tdxBool HIE_fn_bPopMatrix(void);
@@ -35,7 +32,6 @@ void HIE_fn_vPushOnCameraMatrixStack(HIE_tdstSuperObject *_hSprObj);
 HIE_tdstSuperObject *HIE_fn_hForceGetSuperObjectNextBrother(HIE_tdstSuperObject *_hSprObj);
 HIE_tdstSuperObject *HIE_fn_hForceGetSuperObjectPrevBrother(HIE_tdstSuperObject *_hSprObj);
 HIE_tdstSuperObject *HIE_fn_p_stCreateSuperObjectTab(long _lSize);
-HIE_tdstSuperObject *HIE_fn_hGetElementFormFixViewport(short xIndex);
 
 void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject *_hSprObj);
 void HIE_fn_vComputeNewRelativeScaleMatrix(HIE_tdstSuperObject *_hSprObj);
@@ -45,12 +41,6 @@ void HIE_fn_vInitGlobalMatrixFrameCounter(long lValue);
 void HIE_fn_vInvalidateAllGlobalMatrices(void);
 void HIE_fn_vInvalidateOneGlobalMatrix(HIE_tdstSuperObject *_hSprObj);
 void HIE_fn_vInvalidateHierarchy(HIE_tdstSuperObject *_hSprObj);
-void HIE_fn_SO_vSetSuperimposedFlag(HIE_tdstSuperObject *_hSO);
-void HIE_fn_SO_vClearSuperimposedFlag(HIE_tdstSuperObject *_hSO);
-void HIE_fn_SO_SwitchSuperImposedTab(long lParam);
-
-void HIE_fn_vSetMagnetModification(HIE_tdstSuperObject *_hSprObj, unsigned char _xModified);
-unsigned char HIE_fn_bGetMagnetModification(HIE_tdstSuperObject *_hSprObj);
 
 ACP_tdxBool HIE_fn_bSendSPOToFixViewport(void *_hVpt, long _lDrawMask);
 void HIE_fn_vSendStaticWorldToViewport(void *hVpt, HIE_tdstSuperObject *hSprObj, long DrawMask, long lCullingResult);

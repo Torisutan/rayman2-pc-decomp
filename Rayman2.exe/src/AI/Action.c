@@ -20,7 +20,7 @@ tdstNodeInterpret *__cdecl fn_p_stDefaultActionInit(HIE_tdstSuperObject *p_Super
 
     if (ucNbParam != 0)
     {
-        AI_tdstGetSetParam stParam;
+        tdstGetSetParam stParam;
         char               cType;
         unsigned char      ucParam = 0;
 

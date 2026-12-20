@@ -1,12 +1,7 @@
 #include "AI/AI_types.h"
 #include "AI/EnumOper.h"
 #include "AI/ProtOper.h"
-
-typedef struct tdstOperatorEntry_
-{
-
-    tdp_fn_p_stOperatorFunctionPtr p_fn_p_stOperatorFunction;
-} tdstOperatorEntry;
+#include "AI/CFast.h"
 
 tdstOperatorEntry a_stOperatorTable[eNbOperator]
 =

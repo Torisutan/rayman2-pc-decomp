@@ -48,6 +48,7 @@ unsigned char __cdecl fn_ucStdGameCheckValidity(struct HIE_tdstSuperObject_ *_h_
 #undef HIE_fn_bIsSuperObjectValid
 unsigned char __cdecl HIE_fn_bIsSuperObjectValid(HIE_tdstSuperObject *_hSprObj);
 
+#undef HIE_fn_vSetSuperObjectObjectAndType
 void HIE_fn_vSetSuperObjectObjectAndType(HIE_tdstSuperObject *_hSprObj,
                                          void *_hObj,
                                          unsigned long _ulType)

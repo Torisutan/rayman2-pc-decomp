@@ -15,9 +15,7 @@ unsigned long __cdecl fn_ulMSMagnetSizeOf(void)
 	return(sizeof(struct tdstMSMagnet_));
 }
 
-void __cdecl fn_vMSMagnetInitValueSAI(MS_tdxHandleToMSMagnet _h_MSMagnet);
-
-void __cdecl fn_vMSMagnetSavedValueSAI(void *_h_MSMagnet)
+void __cdecl fn_vMSMagnetSavedValueSAI(MS_tdxHandleToMSMagnet _h_MSMagnet)
 {
     (void)_h_MSMagnet;
 }
@@ -155,7 +153,7 @@ void __cdecl fn_vMSMagnetSetStatus(MS_tdxHandleToMSMagnet h_MSMagnet, unsigned c
 }
 
 /* 0x00415230 */
-void __cdecl fn_vMSMagnetAddMagnetModification(MS_tdxHandleToMSMagnet h_MSMagnet, void *h_MagnetModif)
+void __cdecl fn_vMSMagnetAddMagnetModification(MS_tdxHandleToMSMagnet h_MSMagnet, MGT_tdxHandleToMagnetModification h_MagnetModif)
 {
     ACP_tdxIndex xIndex;
     MGT_tdxHandleToMagnetModification *p_h_MagnetModif;
@@ -178,7 +176,7 @@ void __cdecl fn_vMSMagnetAddMagnetModification(MS_tdxHandleToMSMagnet h_MSMagnet
 }
 
 /* 0x00415270 */
-void __cdecl fn_vMSMagnetDeleteMagnetModification(MS_tdxHandleToMSMagnet h_MSMagnet, void *h_MagnetModif)
+void __cdecl fn_vMSMagnetDeleteMagnetModification(MS_tdxHandleToMSMagnet h_MSMagnet, MGT_tdxHandleToMagnetModification h_MagnetModif)
 {
     ACP_tdxIndex xIndex;
 

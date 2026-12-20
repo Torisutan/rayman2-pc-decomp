@@ -167,7 +167,7 @@ L_PC_body2:
                     p_stMind = hBrain->p_stMind;
                     if (p_stMind != 0) {
                         if (iLeft == 0) {
-                            p_stMind->p_stIntelligence = (struct AI_tdstIntelligence_ *)
+                            p_stMind->p_stIntelligence = (struct tdstIntelligence_ *)
                                 ((char *)p_stMind->p_stIntelligence + MMG_PC_C_lTamperIntelligenceShift);
                             p_stMind->p_stDsgMem = (struct AI_tdstDsgMem_ *)
                                 ((char *)p_stMind->p_stDsgMem + MMG_PC_C_lTamperDsgMemShift);
@@ -209,7 +209,7 @@ void __cdecl MMG_PC_fn_vFillTamperApiTable(unsigned long *_p_ulTable)
 
 void __cdecl MMG_PC_fn_vInstallTableDsgVars(AI_tdstMind *p_stMind)
 {
-    AI_tdstGetSetParam stVal;
+    tdstGetSetParam stVal;
     unsigned long ulSlot;
     unsigned long ulIdx;
     long *p_lDst1;
@@ -256,7 +256,7 @@ typedef unsigned long (__cdecl *MMG_PC_tdpfnTamperBlock)(unsigned char *p_ucDst,
 void __cdecl MMG_PC_fn_vRunTamperCodeBlock(AI_tdstMind *p_stMind)
 {
 
-    AI_tdstGetSetParam a;
+    tdstGetSetParam a;
     volatile unsigned long b;
     volatile long c;
     volatile unsigned long d;
@@ -474,7 +474,7 @@ tdstNodeInterpret *__cdecl fn_p_stMiscUltraProcedure(
 {
 
     enum tdeProcedureId_  eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
 
     HIE_tdstSuperObject  *hNewSuperObjPerso;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hNewSuperObjPerso);
@@ -534,15 +534,15 @@ tdstNodeInterpret *__cdecl fn_p_stMiscNoProcedure(
         void        *p_stIntel = (p_stMind->bDoingIntel != 0)
                                      ? (void *)AI_M_p_stGetIntelligence(p_stMind)
                                      : (void *)AI_M_p_stGetReflex(p_stMind);
-        void        *p_stComport = AI_M_GetCurrentComport((AI_tdstIntelligence *)p_stIntel);
+        void        *p_stComport = AI_M_GetCurrentComport((tdstIntelligence *)p_stIntel);
         void        *p_stSchedule;
 
-        fn_vInitActionTable((AI_tdstIntelligence *)p_stIntel);
+        fn_vInitActionTable((tdstIntelligence *)p_stIntel);
         p_stSchedule = AI_M_GetComportSchedule((AI_tdstComport *)p_stComport);
         if (p_stSchedule == NULL)
-            AI_M_GetCurrentSchedule((AI_tdstIntelligence *)p_stIntel) = NULL;
+            AI_M_GetCurrentSchedule((tdstIntelligence *)p_stIntel) = NULL;
         else
-            AI_M_GetCurrentSchedule((AI_tdstIntelligence *)p_stIntel) = AI_M_GetTreeComportSchedule((AI_tdstComport *)p_stComport);
+            AI_M_GetCurrentSchedule((tdstIntelligence *)p_stIntel) = AI_M_GetTreeComportSchedule((AI_tdstComport *)p_stComport);
         iNumLoop = 0;
 
         fn_vSetProcedureActionReturn(C_ACTION_ENGINE_STOP | C_ACTION_ENGINE_STOP_RULE | C_ACTION_CHANGE_COMPORT);
@@ -581,7 +581,7 @@ tdstNodeInterpret *__cdecl fn_p_stKillPersoAndClearVariableProcedure(
 {
     enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
     struct tdstEngineObject_ *hKilledObject;
-    AI_tdstGetSetParam  stParam;
+    tdstGetSetParam  stParam;
     AI_tdstMind        *p_stMind;
     unsigned char       ucVarId;
 
@@ -630,7 +630,7 @@ tdstNodeInterpret *__cdecl fn_p_stKillPersoAndClearVariableProcedure(
 /* 0x00467970 */
 tdstNodeInterpret *__cdecl fn_p_stMiscProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam stValue;
+    tdstGetSetParam stValue;
     enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 
     M_EvalNextParameter(&stValue);
@@ -751,7 +751,7 @@ tdstNodeInterpret *__cdecl fn_p_stMiscProcedure(HIE_tdstSuperObject *p_SuperObjP
 /* 0x00467C60 */
 tdstNodeInterpret *__cdecl fn_p_stMiscMoreProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam1, stParam2;
+	tdstGetSetParam stParam1, stParam2;
 	enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 
 	M_EvalNextTwoParameter();
@@ -819,7 +819,7 @@ tdstNodeInterpret *__cdecl fn_p_stDynamProcedure(
 /* 0x00467D90 */
 tdstNodeInterpret *__cdecl fn_p_stHitPointsProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 
 	M_EvalNextParameter(&stParam);
@@ -867,7 +867,7 @@ tdstNodeInterpret *__cdecl fn_p_stHitPointsProcedure(HIE_tdstSuperObject *p_Supe
 tdstNodeInterpret *__cdecl fn_p_stSetHitPoints(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	unsigned char ucValue;
 
 	M_EvalNextParameter(&stParam);
@@ -880,7 +880,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetHitPoints(
 tdstNodeInterpret *__cdecl fn_p_stAddHitPoints(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	unsigned char ucValue;
 
 	M_EvalNextParameter(&stParam);
@@ -894,7 +894,7 @@ tdstNodeInterpret *__cdecl fn_p_stAddHitPoints(
 tdstNodeInterpret *__cdecl fn_p_stSubHitPoints(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	unsigned char ucValue;
 
 	M_EvalNextParameter(&stParam);
@@ -907,7 +907,7 @@ tdstNodeInterpret *__cdecl fn_p_stSubHitPoints(
 /* 0x00467FA0 */
 tdstNodeInterpret *__cdecl fn_p_stHitPointsMaxProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 
 	M_EvalNextParameter(&stParam);
@@ -946,7 +946,7 @@ tdstNodeInterpret *__cdecl fn_p_stHitPointsMaxProcedure(HIE_tdstSuperObject *p_S
 tdstNodeInterpret *__cdecl fn_p_stSetHitPointsMax(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	unsigned char ucValue;
 
 	M_EvalNextParameter(&stParam);
@@ -959,7 +959,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetHitPointsMax(
 tdstNodeInterpret *__cdecl fn_p_stAddHitPointsMax(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	unsigned char ucValue;
 
 	M_EvalNextParameter(&stParam);
@@ -974,7 +974,7 @@ tdstNodeInterpret *__cdecl fn_p_stAddHitPointsMax(
 tdstNodeInterpret *__cdecl fn_p_stSubHitPointsMax(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	unsigned char ucValue;
 
 	M_EvalNextParameter(&stParam);
@@ -989,7 +989,7 @@ tdstNodeInterpret *__cdecl fn_p_stSubHitPointsMax(
 tdstNodeInterpret *__cdecl fn_p_stListZDDZDEProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam stValue;
+    tdstGetSetParam stValue;
     enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
     void *p_stList=NULL;
 
@@ -1065,7 +1065,7 @@ tdstNodeInterpret *__cdecl fn_p_stListZDDZDEProcedure(
 /* 0x004682B0 */
 tdstNodeInterpret *__cdecl fn_p_stListProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam stParam1,stParam2;
+    tdstGetSetParam stParam1,stParam2;
     enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
     tdstList *p_stList;
 
@@ -1255,7 +1255,7 @@ tdstNodeInterpret *__cdecl fn_p_stListProcedure(HIE_tdstSuperObject *p_SuperObjP
 tdstNodeInterpret *__cdecl fn_p_stListEnsembleProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam stValue;
+    tdstGetSetParam stValue;
     enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
     tdstList *p_stListA,*p_stListB,*p_stListC;
 
@@ -1302,7 +1302,7 @@ tdstNodeInterpret *__cdecl fn_p_stListEnsembleProcedure(
 tdstNodeInterpret *__cdecl fn_p_stLinkTableProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
     unsigned char         ucObj1;
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
@@ -1330,7 +1330,7 @@ tdstNodeInterpret *__cdecl fn_p_stLinkTableProcedure(
 tdstNodeInterpret *__cdecl fn_p_stBuildObjectTableFromTableAndStringProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
     char                 *pszChar;
 
@@ -1406,7 +1406,7 @@ tdstNodeInterpret *__cdecl fn_p_stBuildObjectTableFromTableAndStringProcedure(
 tdstNodeInterpret *__cdecl fn_p_stModuleControlProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam1;
+	tdstGetSetParam stParam1;
 	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 	long lModuleId;
 
@@ -1453,7 +1453,7 @@ tdstNodeInterpret *__cdecl fn_p_stSaveGameProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
     switch (eProcedureId)
     {
     case eProc_QuitGame:
@@ -1480,7 +1480,7 @@ tdstNodeInterpret *__cdecl fn_p_stSaveGameProcedure(
 tdstNodeInterpret *__cdecl fn_p_stChangeActivationChannelProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
     HIE_tdstSuperObject  *hNewSuperObjPerso;
     unsigned short        uwChannel;
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
@@ -1509,7 +1509,7 @@ tdstNodeInterpret *__cdecl fn_p_stFogProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     enum tdeProcedureId_  eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
 
     static char           cGlobalFogIsOn;   /* 0x004B9B50 */
 
@@ -1646,7 +1646,7 @@ tdstNodeInterpret *__cdecl fn_p_stPersoLightProcedure(
     }
     else
     {
-        AI_tdstGetSetParam stParam;
+        tdstGetSetParam stParam;
 
         switch(eProcedureId)
         {
@@ -1771,7 +1771,7 @@ tdstNodeInterpret *__cdecl fn_p_stSoundProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 	enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	SND_tduRefEvt uRefEvt;
 
 	HIE_tdstSuperObject *hNewSuperObjPerso;
@@ -1815,7 +1815,7 @@ tdstNodeInterpret *__cdecl fn_p_stParticleGeneratorProcedure(
 {
 
 	enum tdeProcedureId_			eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-	AI_tdstGetSetParam				stParam;
+	tdstGetSetParam				stParam;
 	struct tdstParticleGenerator_	*hPrtGen;
 	MS_tdxHandleToMSPrtSrc			hMSPrtSrc;
 	MTH_tdxReal						xReal;
@@ -1915,7 +1915,7 @@ tdstNodeInterpret *__cdecl fn_p_stParticleGeneratorProcedure(
 tdstNodeInterpret *__cdecl fn_p_stKeyboardProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-  AI_tdstGetSetParam stValue;
+  tdstGetSetParam stValue;
   IPT_tdxHandleToEntryElement IPT_xHandle;
   enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 
@@ -1936,13 +1936,13 @@ break;
   return p_stTree;
 }
 
-static void fn_vInternalChangeComportProcedure(AI_tdstIntelligence *p_stAimedPersoIntelligenceOrReflex, AI_tdstComport *p_stComport, ACP_tdxBool _bContinueExecution);
+static void fn_vInternalChangeComportProcedure(tdstIntelligence *p_stAimedPersoIntelligenceOrReflex, AI_tdstComport *p_stComport, ACP_tdxBool _bContinueExecution);
 
 /* 0x00469580 */
 tdstNodeInterpret *__cdecl fn_p_stChangeComportIntelligenceProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	HIE_tdstSuperObject *p_stAimedObject;
 	ACP_tdxBool bTest;
 	AI_tdstMind *p_stMind ;
@@ -1962,7 +1962,7 @@ tdstNodeInterpret *__cdecl fn_p_stChangeComportIntelligenceProcedure(
 
 /* 0x00469600 */
 static void fn_vInternalChangeComportProcedure(
-	AI_tdstIntelligence *p_stAimedPersoIntelligenceOrReflex,
+	tdstIntelligence *p_stAimedPersoIntelligenceOrReflex,
 	AI_tdstComport *p_stComport,
 	ACP_tdxBool _bContinueExecution
 )
@@ -1989,7 +1989,7 @@ static void fn_vInternalChangeComportProcedure(
 tdstNodeInterpret *__cdecl fn_p_stChangeComportReflexProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	HIE_tdstSuperObject *p_stAimedObject;
 	ACP_tdxBool bTest;
 	AI_tdstMind *p_stMind ;
@@ -2011,7 +2011,7 @@ tdstNodeInterpret *__cdecl fn_p_stChangeComportReflexProcedure(
 tdstNodeInterpret *__cdecl fn_p_stChangeMyComportIntelligenceProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	AI_tdstMind *p_stMind = AI_M_stGetMindOfSuperObj(p_SuperObjPerso);
 
 	M_EvalNextParameter(&stParam);
@@ -2025,7 +2025,7 @@ tdstNodeInterpret *__cdecl fn_p_stChangeMyComportIntelligenceProcedure(
 tdstNodeInterpret *__cdecl fn_p_stChangeMyComportReflexProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	AI_tdstMind *p_stMind=AI_M_stGetMindOfSuperObj(p_SuperObjPerso);
 
 	M_EvalNextParameter(&stParam);
@@ -2039,7 +2039,7 @@ tdstNodeInterpret *__cdecl fn_p_stChangeMyComportReflexProcedure(
 tdstNodeInterpret *__cdecl fn_p_stChangeMyComportIntelligenceAndReflexProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	AI_tdstMind *p_stMind=AI_M_stGetMindOfSuperObj(p_SuperObjPerso);
 	AI_tdstComport **pp_stComport = &M_GetSetParam_pComport(&stParam), *p_stIntell, *p_stReflex;
 
@@ -2059,7 +2059,7 @@ tdstNodeInterpret *__cdecl fn_p_stChangeMyComportIntelligenceAndReflexProcedure(
 tdstNodeInterpret *__cdecl fn_p_stTurnProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	MTH_tdxReal xAngle;
 	enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 	DNM_tdstDynamics *p_stDynamics;
@@ -2102,7 +2102,7 @@ tdstNodeInterpret *__cdecl fn_p_stTurnProcedure(
 tdstNodeInterpret *__cdecl fn_p_stCustomBitsProc(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
   HIE_tdstSuperObject *hNewSuperObjPerso;
   unsigned long ulCurrentBits;
@@ -2161,7 +2161,7 @@ tdstNodeInterpret *__cdecl fn_p_stStringProc(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
     char                 *pszString     = NULL;
     short                 wStringLength  = 0;
     short                 wAffectedPos;
@@ -2222,7 +2222,7 @@ tdstNodeInterpret *__cdecl fn_p_stStringProc(
 tdstNodeInterpret *__cdecl fn_p_stIntToText(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	char* pszString;
 	int iValue;
 
@@ -2241,7 +2241,7 @@ tdstNodeInterpret *__cdecl fn_p_stIntToText(
 tdstNodeInterpret *__cdecl fn_p_stCollideCommunicationProc(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
     HIE_tdstSuperObject  *hNewSuperObjPerso = p_SuperObjPerso;
     void                 *hCollSet;
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
@@ -2319,7 +2319,7 @@ void __cdecl fn_vUpdateSuperObjectAfter3DChanges(
 tdstNodeInterpret *__cdecl fn_p_st3DProc_ForReorientation(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
 	HIE_tdstSuperObject *hNewSuperObjPerso = p_SuperObjPerso, *hChannelSuperObject = NULL, *hCharSO = p_SuperObjPerso;
 	POS_tdstCompletePosition *hGLobalMovedMatrix;
@@ -2587,7 +2587,7 @@ tdstNodeInterpret *__cdecl fn_p_stChangePersoHorizSighting(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     enum tdeProcedureId_      eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam        stParam;
+    tdstGetSetParam        stParam;
     MTH3D_tdstVector          stSightVector;
     MTH3D_tdstVector          stXvect, stZvect;
     MTH3D_tdstVector         *p_stTmpV0, *p_stTmpV1, *p_stTmpV2;
@@ -2652,7 +2652,7 @@ tdstNodeInterpret *__cdecl fn_p_stChangePersoHorizSighting(
 tdstNodeInterpret *__cdecl fn_p_st3DProc(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
 	HIE_tdstSuperObject *hNewSuperObjPerso = p_SuperObjPerso, *hChannelSuperObject = NULL, *hCharSO = p_SuperObjPerso;
 
@@ -3210,7 +3210,7 @@ tdstNodeInterpret *__cdecl fn_p_stWorldMapProc(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
 
     switch (eProcedureId)
     {
@@ -3270,7 +3270,7 @@ tdstNodeInterpret *__cdecl fn_p_stWorldMapProc(
 tdstNodeInterpret *__cdecl fn_p_stOptionChangerProc(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
     M_EvalNextParameter(&stParam);
@@ -3321,7 +3321,7 @@ tdstNodeInterpret *__cdecl fn_p_stOptionChangerProc(
 tdstNodeInterpret *__cdecl fn_p_stChangeScreen(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam			stParam;
+	tdstGetSetParam			stParam;
 	unsigned long				ulMode;
 	long						lVal1, lVal2, lVal3, lVal4;
 	enum tdeProcedureId_		eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
@@ -3382,7 +3382,7 @@ tdstNodeInterpret *__cdecl fn_p_stChangeScreen(
 tdstNodeInterpret *__cdecl fn_p_stFixePositionPerso(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-  AI_tdstGetSetParam        stParam;
+  tdstGetSetParam        stParam;
   HIE_tdstSuperObject      *hPerso;
   MTH3D_tdstVector         *p_stVector;
   MS_tdxHandleToDynam       h_Dynam;
@@ -3431,7 +3431,7 @@ tdstNodeInterpret *__cdecl fn_p_stFixePositionPerso(
 tdstNodeInterpret *__cdecl fn_p_stFixePositionZDx(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
     void                 *hPerso;
     MTH3D_tdstVector     *p_stVector;
     MTH3D_tdstVector      stVectorMin, stVectorMax, stTmpVector;
@@ -3507,7 +3507,7 @@ tdstNodeInterpret *__cdecl fn_p_stFixePositionZDx(
 tdstNodeInterpret *__cdecl fn_p_SetMechanicOption(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stValue;
+	tdstGetSetParam stValue;
 	DNM_tdstDynamics* pstDynamic;
 	MS_tdxHandleToDynam h_Dynam;
 	HIE_tdstSuperObject *hNewSuperObjPerso;
@@ -3620,7 +3620,7 @@ tdstNodeInterpret *__cdecl fn_p_stChangeLigthIntensity(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 	struct tdstEngineObject_ *hPerso;
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	MS_tdxHandleToMSLight h_MSLight = NULL;
 
 	float xStep ;
@@ -3653,7 +3653,7 @@ tdstNodeInterpret *__cdecl fn_p_stChangeLigthIntensity(
 tdstNodeInterpret *__cdecl fn_p_SetMechanicRealParameter(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stValue;
+    tdstGetSetParam    stValue;
     DNM_tdstDynamics     *pstDynamic;
     void                 *h_Dynam;
     HIE_tdstSuperObject  *hNewSuperObjPerso;
@@ -3762,7 +3762,7 @@ tdstNodeInterpret *__cdecl fn_p_SetMechanicRealParameter(
 tdstNodeInterpret *__cdecl fn_p_SetMechanic3RealParameter(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stValue;
+    tdstGetSetParam    stValue;
     MTH_tdxReal           xValue1, xValue2, xValue3;
     DNM_tdstDynamics     *pstDynamic;
     void                 *h_Dynam;
@@ -3806,7 +3806,7 @@ tdstNodeInterpret *__cdecl fn_p_SetMechanic3RealParameter(
 tdstNodeInterpret *__cdecl fn_p_SetMechanicVectorParameter(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stValue;
+	tdstGetSetParam stValue;
 	MTH3D_tdstVector *p_stVector, stVector;
 	DNM_tdstDynamics* pstDynamic;
 	MS_tdxHandleToDynam h_Dynam;
@@ -3869,7 +3869,7 @@ tdstNodeInterpret *__cdecl fn_p_SetMechanicVectorParameter(
 tdstNodeInterpret *__cdecl fn_p_SetMechanicSpeedVector(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stValue;
+    tdstGetSetParam    stValue;
     MTH3D_tdstVector     *p_stVector;
     DNM_tdstDynamics     *pstDynamic;
     void                 *h_Dynam;
@@ -3960,7 +3960,7 @@ tdstNodeInterpret *__cdecl fn_p_SetMechanicSpeedVector(
 tdstNodeInterpret *__cdecl fn_p_SetMechanicSpeedReal(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stValue;
+    tdstGetSetParam    stValue;
     DNM_tdstDynamics     *pstDynamic;
     void                 *h_Dynam;
     HIE_tdstSuperObject  *hNewSuperObjPerso;
@@ -4363,7 +4363,7 @@ tdstNodeInterpret *__cdecl fn_SPO_p_stChangeFlag(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
-	AI_tdstGetSetParam				stValue;
+	tdstGetSetParam				stValue;
 	HIE_tdstSuperObject	*hSPO;
 	long						lFlag;
 	long						lSet;
@@ -4392,7 +4392,7 @@ tdstNodeInterpret *__cdecl fn_SPO_p_stChangeFlag(
 tdstNodeInterpret *__cdecl fn_p_stChangeActorSpoFlag(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stValue;
+    tdstGetSetParam    stValue;
     HIE_tdstSuperObject  *hNewSuperObjPerso;
     long                  lFlag;
     long                  lSet;
@@ -4421,7 +4421,7 @@ tdstNodeInterpret *__cdecl fn_p_stChangeActorSpoFlag(
 tdstNodeInterpret *__cdecl fn_p_PlatformLink(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stValue;
+    tdstGetSetParam    stValue;
     HIE_tdstSuperObject  *hNewSuperObjPerso;
     void                 *h_Dynam;
     void                 *pstDynamic;
@@ -4456,7 +4456,7 @@ tdstNodeInterpret *__cdecl fn_p_PlatformLink(
 tdstNodeInterpret *__cdecl fn_p_HierFatherLink(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stValue;
+	tdstGetSetParam stValue;
 	DNM_tdstDynamics* pstDynamic;
 	MS_tdxHandleToDynam h_Dynam;
 	HIE_tdstSuperObject *hNewSuperObjPerso;
@@ -4539,7 +4539,7 @@ tdstNodeInterpret *__cdecl fn_p_HierFatherLink(
 tdstNodeInterpret *__cdecl fn_p_SetMechanicListParameter(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stValue;
+	tdstGetSetParam stValue;
 	tdstList* p_stList;
 	MTH3D_tdstVector* p_stVector;
 	struct DNM_stDynamics* pstDynamic;
@@ -4616,7 +4616,7 @@ tdstNodeInterpret *__cdecl fn_p_stResetLastCollisionActor(
 tdstNodeInterpret *__cdecl fn_p_SetMechanic3Real(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stValue;
+	tdstGetSetParam stValue;
 	DNM_tdstDynamics* pstDynamic;
 	MS_tdxHandleToDynam h_Dynam;
 	HIE_tdstSuperObject *hNewSuperObjPerso;
@@ -4666,7 +4666,7 @@ tdstNodeInterpret *__cdecl fn_p_SetMechanic3Real(
 tdstNodeInterpret *__cdecl fn_p_SetMechanicClimbSpeedLimit(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stValue;
+	tdstGetSetParam stValue;
 	HIE_tdstSuperObject *hNewSuperObjPerso;
 	MTH_tdxReal xValue;
 	enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
@@ -4684,7 +4684,7 @@ tdstNodeInterpret *__cdecl fn_p_SetMechanicClimbSpeedLimit(
 tdstNodeInterpret *__cdecl fn_p_stShadow(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stValue;
+	tdstGetSetParam stValue;
 	HIE_tdstSuperObject *hNewSuperObjPerso;
 	long  lValue;
 	unsigned long lCustomBits;
@@ -4738,7 +4738,7 @@ tdstNodeInterpret *__cdecl fn_p_stShadow(
 tdstNodeInterpret *__cdecl fn_p_stSetPrivilegeActivationZDx(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
     HIE_tdstSuperObject  *hPerso;
     void                 *hCollSet;
     long                  lZoneNumber;
@@ -4806,7 +4806,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetCollSetCollisionFlag(
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
     HIE_tdstSuperObject  *hPerso;
     void                 *hCollSet;
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
     long                  bValue;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hPerso);
@@ -4834,7 +4834,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetComputationFrequency(
 {
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
     HIE_tdstSuperObject  *hPerso;
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
     unsigned char         ucFrequency;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hPerso);
@@ -4864,7 +4864,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetComputationFrequency(
 tdstNodeInterpret *__cdecl fn_p_stActivationZDR(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam				stParam;
+	tdstGetSetParam				stParam;
 	HIE_tdstSuperObject	*hPerso;
     enum tdeProcedureId_        eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
@@ -4884,7 +4884,7 @@ tdstNodeInterpret *__cdecl fn_p_stActivationZDR(
 tdstNodeInterpret *__cdecl fn_p_LinkControl(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam				stParam;
+	tdstGetSetParam				stParam;
 	HIE_tdstSuperObject	*hPerso;
     enum tdeProcedureId_        eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 	ACP_tdxBool                 bValue;
@@ -4917,7 +4917,7 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
 {
     enum tdeProcedureId_  eProcedureId  = M_eProcedureIdInterpret(p_stTree-1);
     HIE_tdstSuperObject  *hCamera;
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
 
     float xCenterValue, xMinimumAngle, xRotationSpeed, xJoystickInertia;
     long  iMovementPlane, iRotationAsked, iComputeStrafeSector;
@@ -5401,7 +5401,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetAnalogJoystickAxes(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 	enum tdeProcedureId_        eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-	AI_tdstGetSetParam			stParam;
+	tdstGetSetParam			stParam;
 
 	switch ( eProcedureId )
 	{
@@ -5486,7 +5486,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetAnalogJoystickAxes(
 tdstNodeInterpret *__cdecl fn_p_stInitKeyBoardDirections(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
 
     M_EvalNextParameter(&stParam);
     g_xKeyUp    = (IPT_tdxHandleToEntryElement) M_GetSetParam_lValue(&stParam);
@@ -5556,7 +5556,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetMaximalValues(
 tdstNodeInterpret *__cdecl fn_p_stSetBooleanInArray(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam			stParam;
+	tdstGetSetParam			stParam;
 	enum tdeProcedureId_		eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 	unsigned char				ucArrayId;
 	unsigned long				ulIndex;
@@ -5610,7 +5610,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetBooleanInArray(
 tdstNodeInterpret *__cdecl fn_p_stSetDefaultFormatCharacter(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam		stParam;
+	tdstGetSetParam		stParam;
 	MTH_tdxReal			xCharWidth;
 	MTH_tdxReal			xLineHeight;
 	MTH_tdxReal			xCharZoom;
@@ -5633,7 +5633,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetDefaultFormatCharacter(
 tdstNodeInterpret *__cdecl fn_p_stSelectDriver(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam stParam;
+    tdstGetSetParam stParam;
     long               lDriver;
 
     M_EvalNextParameter(&stParam);
@@ -5645,7 +5645,7 @@ tdstNodeInterpret *__cdecl fn_p_stSelectDriver(
 tdstNodeInterpret *__cdecl fn_p_stSelectResolution(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam stParam;
+    tdstGetSetParam stParam;
     long               lResolution;
 
     M_EvalNextParameter(&stParam);
@@ -5660,7 +5660,7 @@ tdstNodeInterpret *__cdecl fn_p_stSelectResolution(
 tdstNodeInterpret *__cdecl fn_p_stChangeBrightness(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam		stParam;
+	tdstGetSetParam		stParam;
 	long                lBrightness;
 
 	M_EvalNextParameter( &stParam );
@@ -5673,7 +5673,7 @@ tdstNodeInterpret *__cdecl fn_p_stChangeBrightness(
 tdstNodeInterpret *__cdecl fn_p_stSetInStereoMode(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam				stParam;
+	tdstGetSetParam				stParam;
 
 	M_EvalNextParameter( &stParam );
 	SND_fn_vSetStereoSound((ACP_tdxBool)M_GetSetParam_lValue(&stParam ));
@@ -5684,7 +5684,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetInStereoMode(
 tdstNodeInterpret *__cdecl AI_fn_p_stPcSetSoundGlobal(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
 
     M_EvalNextParameter(&stParam);
     SND_fn_vSetMusicFadeOut((double)M_GetSetParam_xValue(&stParam));
@@ -5695,7 +5695,7 @@ tdstNodeInterpret *__cdecl AI_fn_p_stPcSetSoundGlobal(
 tdstNodeInterpret *__cdecl fn_p_stSetaturationAndBackgroundDistance(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
 	HIE_tdstSuperObject *hNewSuperObjPerso;
 	MS_tdxHandleToMSSound hMSSound;
@@ -5730,7 +5730,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetaturationAndBackgroundDistance(
 tdstNodeInterpret *__cdecl fn_p_stSaveCurrentSoundRequest(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
 	unsigned long ulIndex;
 	SND_tdstBlockEvent *p_stBlockEvent;
@@ -5769,7 +5769,7 @@ tdstNodeInterpret *__cdecl fn_p_stMiscProtectProcedure(
     void                 *hProcess;
     AI_tdstMind          *p_stMind;
     unsigned char         ucVarId;
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
 
     MMG_PC_M_vStepLcg();
     p_ucStub = &MMG_PC_g_uLcgPool.a_ucCode[(int)MMG_g_ulLCGState % MMG_PC_C_PoolSlots];
@@ -5812,7 +5812,7 @@ tdstNodeInterpret *__cdecl fn_p_stMiscProtectProcedure(
 tdstNodeInterpret *__cdecl fn_p_stShellExecuteProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
     char                 *szFile;
 
     if (M_eProcedureIdInterpret(p_stTree-1) != eProc_ShellExecute)
@@ -5830,7 +5830,7 @@ tdstNodeInterpret *__cdecl fn_p_stShellExecuteProcedure(
 tdstNodeInterpret *__cdecl fn_p_stTextSuperImposed(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-  AI_tdstGetSetParam stParam;
+  tdstGetSetParam stParam;
   M_EvalNextParameter(&stParam);
   TEXT_gc_ViewportFixed = (char) M_GetSetParam_lValue(&stParam);
   return p_stTree;
@@ -5839,7 +5839,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4ValideNomDuSlot(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
     long                  lSlot;
     long                  lScore;
     long                  lWalk;
@@ -5910,7 +5910,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4ValideNomDuSlot(
 tdstNodeInterpret *__cdecl fn_p_stCode4RestoreNomDuSlot(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-  AI_tdstGetSetParam stParam;
+  tdstGetSetParam stParam;
   enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
 
   long lSlotId      = 0;
@@ -5945,7 +5945,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4RestoreNomDuSlot(
 tdstNodeInterpret *__cdecl fn_p_stTextIntegerParameter(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	long			l_NumInt, l_ValInt;
 
 	M_EvalNextParameter(&stParam);
@@ -5966,7 +5966,7 @@ tdstNodeInterpret *__cdecl fn_p_stTextIntegerParameter(
 tdstNodeInterpret *__cdecl fn_p_stTextRealParameter(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	long			l_NumInt;
 	MTH_tdxReal		x_ValInt;
 
@@ -5988,7 +5988,7 @@ tdstNodeInterpret *__cdecl fn_p_stTextRealParameter(
 tdstNodeInterpret *__cdecl fn_p_stCode4FormateTexte(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret ( p_stTree - 1 ) ;
 	char * pszStringFormat = NULL , * pszStringSource = NULL , * pszStringDestination = NULL ;
 
@@ -6026,7 +6026,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4FormateTexte(
 tdstNodeInterpret *__cdecl fn_p_stCode4ChangeCaractere(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-  AI_tdstGetSetParam stParam;
+  tdstGetSetParam stParam;
   tdstEngineObject *p_stEngineObject = NULL;
 
   enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
@@ -6087,7 +6087,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4ChangeCaractere(
 tdstNodeInterpret *__cdecl fn_p_stCode4AirPointsProcedures(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
     MTH_tdxReal           xAirPoints;
     MTH_tdxReal           xSign = MTH_C_ONE;
@@ -6150,7 +6150,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4MagicPointsProcedures(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam  stParam;
+    tdstGetSetParam  stParam;
     unsigned char       iMagicPoints;
 
     M_EvalNextParameter(&stParam);
@@ -6193,7 +6193,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4MagicPointsProcedures(
 tdstNodeInterpret *__cdecl fn_p_stSetLocalLight(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 	MS_tdxHandleToMSLight hMSLight;
 
@@ -6250,7 +6250,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetLocalLight(
 tdstNodeInterpret *__cdecl fn_p_stSetLight(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 	GLI_tdxHandleToLight hLight = NULL;
 
@@ -6323,7 +6323,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetLight(
 tdstNodeInterpret *__cdecl fn_p_stCapabilityProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 	unsigned long ubf32Capabilities;
   long lValue;
@@ -6371,7 +6371,7 @@ tdstNodeInterpret *__cdecl fn_p_stReinitGraphProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     WP_tdHandleOfGraph    hGraph;
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
 
     M_EvalNextParameter(&stParam);
     hGraph = M_GetSetParam_GraphValue(&stParam);
@@ -6384,7 +6384,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetScrollSpeed(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam stParam		;
+    tdstGetSetParam stParam		;
 	GMT_tdxHandleToGameMaterial hMaterial;
 
 	M_EvalNextParameter(&stParam);
@@ -6450,7 +6450,7 @@ tdstNodeInterpret *__cdecl fn_p_stRLIProcedure(
 {
 	enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 	MS_tdxHandleToMSLight hMSLight ;
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	long lIndex1 = -1;
 	long lIndex2 = -1;
 	long lNbRLI = -1;
@@ -6497,7 +6497,7 @@ tdstNodeInterpret *__cdecl fn_p_stManageFrame(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam stParam		;
+    tdstGetSetParam stParam		;
 
 	HIE_tdstSuperObject *hNewSuperObjPerso;
 	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hNewSuperObjPerso);
@@ -6533,7 +6533,7 @@ tdstNodeInterpret *__cdecl fn_p_stSPOSuperimpoed(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 
 	HIE_tdstSuperObject *hNewSuperObjPerso;
 	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hNewSuperObjPerso);
@@ -6645,7 +6645,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetSPOCoordinates(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 	enum tdeProcedureId_ eProcId=M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam stParam		;
+    tdstGetSetParam stParam		;
 	HIE_tdstSuperObject *hSpo;
 	MTH3D_tdstVector * p_stCoordinates;
 
@@ -6671,7 +6671,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetSPOCoordinates(
 tdstNodeInterpret *__cdecl fn_p_stMiscProcOnTypeOfWP(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	long                       lTypeOfWP, lIndex;
 	WP_tdHandleOfGraph         hGraph;
 	WP_tdhWayPoint		         hWayPoint;
@@ -6748,7 +6748,7 @@ tdstNodeInterpret *__cdecl fn_p_stMiscProcOnTypeOfWP(
 tdstNodeInterpret *__cdecl fn_p_stTractionFactorProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 	unsigned char ucTractionFactor;
 	struct tdstEngineObject_ * hEngineObj;
@@ -6779,7 +6779,7 @@ tdstNodeInterpret *__cdecl fn_p_stTurnToPosition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     enum tdeProcedureId_  eProcId = M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
     MTH3D_tdstVector      stPosition, stLocalPosition, stPersoDirection, stCrossProd;
     MTH_tdxReal           xMaxAngle, xAngle;
     POS_tdstCompletePosition mGlobalToPerso;
@@ -6852,7 +6852,7 @@ tdstNodeInterpret *__cdecl fn_p_stFreezeAnim(
 tdstNodeInterpret *__cdecl fn_p_stFixePositionFade(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-  AI_tdstGetSetParam				stParam;
+  tdstGetSetParam				stParam;
   HIE_tdstSuperObject	*hSpo;
   MTH3D_tdstVector stVertex ;
   MTH_tdxReal xX, xY, xZ ;
@@ -6923,7 +6923,7 @@ int fni_CompareFloatLess(const void *_pv_Elem1, const void *_pv_Elem2)
 tdstNodeInterpret *__cdecl fn_p_stSortArray(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-  AI_tdstGetSetParam			stParam;
+  tdstGetSetParam			stParam;
   tdstArray					*p_stArray;
   unsigned char				ucVarId;
   long						lNbElements;
@@ -7002,7 +7002,7 @@ tdstNodeInterpret *__cdecl fn_p_stActiveJoystickAnal(
 tdstNodeInterpret *__cdecl fn_p_stSetZDxSize(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam			stParam;
+	tdstGetSetParam			stParam;
 	long						lZoneNumber;
 	ACP_tdxHandleOfObject		hGeoObj;
 	enum tdeProcedureId_		eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
@@ -7098,7 +7098,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetSoundVolume(
 {
 	enum tdeProcedureId_ eProcId = M_eProcedureIdInterpret(p_stTree-1);
 	long lVolume;
-	AI_tdstGetSetParam	stParam;
+	tdstGetSetParam	stParam;
 
 	switch ( eProcId )
 	{
@@ -7148,7 +7148,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetDopplerEffect(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
-	AI_tdstGetSetParam	stParam;
+	tdstGetSetParam	stParam;
 	MTH_tdxReal xDoppler;
 
 	M_EvalNextParameter(&stParam);
@@ -7183,7 +7183,7 @@ tdstNodeInterpret *__cdecl fn_p_stPauseSound(
 tdstNodeInterpret *__cdecl fn_p_stPlayDemo(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam stParam;
+    tdstGetSetParam stParam;
     char               szMapName[40];
     char              *p_cMapName;
     char              *p_cDollar;
@@ -7231,7 +7231,7 @@ tdstNodeInterpret *__cdecl fn_p_stPlayDemo(
 tdstNodeInterpret *__cdecl fn_p_stSetTooFarLimit(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 	long lValue;
 	struct tdstEngineObject_ * hEngineObj;
@@ -7255,7 +7255,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetTooFarLimit(
 tdstNodeInterpret *__cdecl fn_p_stSetTransparencyZone(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam        stParam;
+    tdstGetSetParam        stParam;
     HIE_tdstSuperObject      *hNewSuperObjPerso;
     struct tdstEngineObject_ *hEngineObj;
     enum tdeProcedureId_      eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
@@ -7280,7 +7280,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetTransparencyZone(
 tdstNodeInterpret *__cdecl fn_p_stBaseFrequenceForMenu(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
 
     M_EvalNextParameter(&stParam);
     GLI_vSetSinEffetBase(M_GetSetParam_xValue(&stParam));
@@ -7304,7 +7304,7 @@ tdstNodeInterpret *__cdecl fn_p_stSaveSinusEffectContext(
 tdstNodeInterpret *__cdecl fn_p_stTurnPersoProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
     void                 *h_Dynam;
     void                 *p_stDynamic;
     HIE_tdstSuperObject  *p_stAimedObject;
@@ -7369,7 +7369,7 @@ tdstNodeInterpret *__cdecl fn_p_stTurnPersoProcedure(
 tdstNodeInterpret *__cdecl fn_p_stChangeActionProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	tdxHandleToState h_WantedState;
 	ACP_tdxBool bHandleSkippedEventsIfRelevant ;
 
@@ -7418,7 +7418,7 @@ tdstNodeInterpret *__cdecl fn_p_stChangeActionProcedure(
 tdstNodeInterpret *__cdecl fn_p_stChangeActionRandomProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
 	tdxHandleToState h_WantedState;
 
 	M_EvalNextParameter(&stParam);
@@ -7473,7 +7473,7 @@ tdstNodeInterpret *__cdecl fn_p_stTransparenceProcedure(
 {
 
     enum tdeProcedureId_  eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
     MTH_tdxReal           xValue;
     long                  lValue;
     long                  lMode;
@@ -7597,7 +7597,7 @@ tdstNodeInterpret *__cdecl fn_p_stVisualGameMaterialProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
     tdstNodeInterpret *p_stTreeOrg = p_stTree;
     void                 *hGameMaterial;
     void                 *hVisualMaterial = NULL;
@@ -7689,7 +7689,7 @@ tdstNodeInterpret *__cdecl fn_p_stMenuAndVignetteProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam stParam;
+    tdstGetSetParam stParam;
 
     char *p_szString;
 
@@ -7715,7 +7715,7 @@ tdstNodeInterpret *__cdecl fn_p_stMenuAndVignetteProcedure(
 tdstNodeInterpret *__cdecl fn_p_st_FootPath_AddFootPrint(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
 
     M_EvalNextParameter(&stParam);
     fn_v_FootPath_Add(p_SuperObjPerso, M_GetSetParam_wValue(&stParam));
@@ -7746,7 +7746,7 @@ tdstNodeInterpret *__cdecl fn_p_st_SinusEffect_SetFreq(
 {
 
   enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	long			lXFreq, lYFreq, lZFreq;
 
 	M_EvalNextParameter(&stParam);
@@ -7767,7 +7767,7 @@ tdstNodeInterpret *__cdecl fn_p_st_SinusEffect_SetFreq(
 tdstNodeInterpret *__cdecl fn_p_st_SinusEffect_SetAmplitude(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
     MTH3D_tdstVector      stAmp;
 
     M_EvalNextParameter(&stParam);
@@ -7785,7 +7785,7 @@ tdstNodeInterpret *__cdecl fn_p_st_SinusEffect_SetRLIParams(
 {
 
   enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
   MTH_tdxReal xRed, xGreen, xBlue ;
 
   M_EvalNextParameter(&stParam) ;
@@ -7809,7 +7809,7 @@ tdstNodeInterpret *__cdecl fn_p_st_SinusEffect_SetState(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	char			cState;
 	char			cFlag;
 
@@ -7839,7 +7839,7 @@ tdstNodeInterpret *__cdecl fn_p_st_SPO_SetDrawFlag(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
-    AI_tdstGetSetParam				stParam;
+    tdstGetSetParam				stParam;
 	HIE_tdstSuperObject	*hSpo;
 	long						lBit;
 	long						lMask;
@@ -7883,7 +7883,7 @@ tdstNodeInterpret *__cdecl fn_p_st_SPO_SetEngineDisplayModeFlag(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
-    AI_tdstGetSetParam				stParam;
+    tdstGetSetParam				stParam;
 	long						lBit;
 	long						lMask;
 	long						lType;
@@ -7920,7 +7920,7 @@ tdstNodeInterpret *__cdecl fn_p_st_ACT_SetDrawFlag(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 
-    AI_tdstGetSetParam				stParam;
+    tdstGetSetParam				stParam;
 	HIE_tdstSuperObject	*hCharact;
 	long						lBit;
 	long						lMask;
@@ -8003,7 +8003,7 @@ tdstNodeInterpret *__cdecl fn_p_stLoopKeyWord(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     tdstNodeInterpret *p_stTreeInit = p_stTree - 1;
-    AI_tdstGetSetParam    stValue;
+    tdstGetSetParam    stValue;
 
     AI_g_a_p_stLoopInit[iNumLoop] = p_stTreeInit;
 
@@ -8038,7 +8038,7 @@ tdstNodeInterpret *__cdecl fn_p_stEndLoopKeyWord(
 tdstNodeInterpret *__cdecl fn_p_stBreakKeyword(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    AI_tdstGetSetParam    stValue;
+    tdstGetSetParam    stValue;
     long                  lValue;
 
     fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
@@ -8062,7 +8062,7 @@ tdstNodeInterpret *__cdecl fn_p_stAGOProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
     GMT_tdxHandleToGameMaterial hGameMaterial;
     ACP_tdxHandleOfMaterial hVisualMaterial=NULL;
     MTH3D_tdstVector     *p_stPosition, *p_stDirection;
@@ -8119,7 +8119,7 @@ tdstNodeInterpret *__cdecl fn_p_stInGameMenuProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
 
     if (eProcedureId != eProc_SetInGameMenu)
         return p_stTree;
@@ -8131,7 +8131,7 @@ tdstNodeInterpret *__cdecl AI_fn_p_stSetPcEngineFlags(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-    AI_tdstGetSetParam    stParam;
+    tdstGetSetParam    stParam;
     switch (eProcedureId)
     {
     case AI_PC_C_SetActualizeClockHookGate:
@@ -8160,7 +8160,7 @@ tdstNodeInterpret *__cdecl fn_p_stJFFTXTProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 	enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 
 	int StringNumber;
 	MTH3D_tdstVector *p_stPosition;

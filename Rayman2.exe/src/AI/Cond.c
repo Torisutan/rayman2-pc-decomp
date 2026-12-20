@@ -105,7 +105,7 @@ ACP_tdxBool __cdecl fn_bIsTypeOfGMT(HIE_tdstSuperObject *p_SuperObjPerso, GMT_td
 tdstNodeInterpret *__cdecl fn_p_stComparisonCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-    AI_tdstGetSetParam stParam1, stParam2;
+    tdstGetSetParam stParam1, stParam2;
     enum tdeCondId_    eCondId = M_eCondIdInterpret(p_stTree - 1);
     long               lIsFloat;
     MTH_tdxReal        xParam1, xParam2;
@@ -227,7 +227,7 @@ tdstNodeInterpret *__cdecl fn_p_stComparisonCondition(
 tdstNodeInterpret *__cdecl fn_p_stBooleanCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-    AI_tdstGetSetParam stValue;
+    tdstGetSetParam stValue;
     enum tdeCondId_    eCondId = M_eCondIdInterpret(p_stTree - 1);
 
     M_EvalNextParameter(&stValue);
@@ -304,7 +304,7 @@ tdstNodeInterpret *__cdecl fn_p_stBooleanCondition(
 tdstNodeInterpret *__cdecl fn_p_stButtonCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-    AI_tdstGetSetParam            stValue;
+    tdstGetSetParam            stValue;
     enum tdeCondId_               eCondId = M_eCondIdInterpret(p_stTree - 1);
     struct IPT_tdstEntryElement_ *hHandle;
 
@@ -327,7 +327,7 @@ tdstNodeInterpret *__cdecl fn_p_stButtonCondition(
 tdstNodeInterpret *__cdecl fn_p_stZDDCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-    AI_tdstGetSetParam   stParam;
+    tdstGetSetParam   stParam;
     enum tdeCondId_      eCondId = M_eCondIdInterpret(p_stTree - 1);
     HIE_tdstSuperObject *hCharacter1;
     HIE_tdstSuperObject *hCharacter2;
@@ -392,7 +392,7 @@ tdstNodeInterpret *__cdecl fn_p_stZDDCondition(
 tdstNodeInterpret *__cdecl fn_p_stZDECondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-    AI_tdstGetSetParam   stParam;
+    tdstGetSetParam   stParam;
     HIE_tdstSuperObject *hCharacter1 = NULL;
     HIE_tdstSuperObject *hCharacter2 = NULL;
     enum tdeCondId_      eCondId = M_eCondIdInterpret(p_stTree - 1);
@@ -593,7 +593,7 @@ tdstNodeInterpret *__cdecl fn_p_stReportThisPerso(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
 	DNM_tdstReport *p_stDynamReport;
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	enum tdeCondId_ eCondId=M_eCondIdInterpret(p_stTree-1);
 	DNM_tdstObstacle* p_stCharacterObstacle;
 	HIE_tdstSuperObject *hPersoSupObj;
@@ -631,7 +631,7 @@ tdstNodeInterpret *__cdecl fn_p_stReportThisPerso(
 tdstNodeInterpret *__cdecl fn_p_stReportOnZDMSurfaceCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-    AI_tdstGetSetParam   stParam;
+    tdstGetSetParam   stParam;
     DNM_tdstReport      *p_stDynamReport;
     unsigned long        ulSurfState;
     GMT_tdxMask          xTestMask;
@@ -708,7 +708,7 @@ tdstNodeInterpret *__cdecl fn_p_stReportOnZDMSurfaceCondition(
 tdstNodeInterpret *__cdecl fn_p_stListCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-	AI_tdstGetSetParam stParam1, stParam2;
+	tdstGetSetParam stParam1, stParam2;
 	enum tdeCondId_ eCondId=M_eCondIdInterpret(p_stTree-1);
 
 	switch(eCondId)
@@ -749,7 +749,7 @@ tdstNodeInterpret *__cdecl fn_p_stListCondition(
 tdstNodeInterpret *__cdecl fn_p_stTimeCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	unsigned long ulSavedTime,ulDeltaTime,ulLimitDeltaTime;
 
 	unsigned long ulCurrentTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
@@ -778,7 +778,7 @@ tdstNodeInterpret *__cdecl fn_p_stTimeCondition(
 tdstNodeInterpret *__cdecl fn_p_stValidityCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	enum tdeCondId_ eCondId=M_eCondIdInterpret(p_stTree-1);
 
 	M_EvalNextParameter(&stParam);
@@ -828,7 +828,7 @@ tdstNodeInterpret *__cdecl fn_p_stValidityCondition(
 tdstNodeInterpret *__cdecl fn_p_stMiscCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-    AI_tdstGetSetParam stParam;
+    tdstGetSetParam stParam;
     enum tdeCondId_    eCondId = M_eCondIdInterpret(p_stTree - 1);
 
     switch (eCondId)
@@ -895,7 +895,7 @@ tdstNodeInterpret *__cdecl fn_p_stMiscCondition(
 
             if (p_stIntelligence != (void *)0)
 
-                *p_lValue = (long)((void *)AI_M_GetCurrentComport((AI_tdstIntelligence *)p_stIntelligence)
+                *p_lValue = (long)((void *)AI_M_GetCurrentComport((tdstIntelligence *)p_stIntelligence)
                                    == (void *)M_GetSetParam_lValue(&stParam));
             else
                 *p_lValue = (long)FALSE;
@@ -983,7 +983,7 @@ tdstNodeInterpret *__cdecl fn_p_stSectorCondition(
 {
     enum tdeCondId_      eCondId = M_eCondIdInterpret(p_stTree - 1);
     HIE_tdstSuperObject *hNewSuperObjPerso;
-    AI_tdstGetSetParam   stParam;
+    tdstGetSetParam   stParam;
 
     fn_vGetUltraOperatorPerso(
         fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -1062,7 +1062,7 @@ tdstNodeInterpret *__cdecl fn_p_st_ActivationCondition(
 tdstNodeInterpret *__cdecl fn_p_st_HandledCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-    AI_tdstGetSetParam stParam;
+    tdstGetSetParam stParam;
 
     M_EvalNextParameter( &stParam );
 
@@ -1074,7 +1074,7 @@ tdstNodeInterpret *__cdecl fn_p_st_HandledCondition(
 tdstNodeInterpret *__cdecl fn_p_st_UserEvent_IsSet(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-    AI_tdstGetSetParam  stParam;
+    tdstGetSetParam  stParam;
     unsigned char       ucEventIndex;
     unsigned char       ucVarId = 0;
     enum tdeCondId_     eCondId = M_eCondIdInterpret(p_stTree - 1);
@@ -1121,7 +1121,7 @@ tdstNodeInterpret *__cdecl fn_p_stAlw_IsMine(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
     HIE_tdstSuperObject *hNewSuperObjPerso;
-    AI_tdstGetSetParam   stParam;
+    tdstGetSetParam   stParam;
     struct tdstEngineObject_ *hAlwaysObject;
 
     fn_vGetUltraOperatorPerso(
@@ -1142,7 +1142,7 @@ tdstNodeInterpret *__cdecl fn_p_stAlw_IsMine(
 tdstNodeInterpret *__cdecl fn_p_stZDMCollideWithObstacle(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-    AI_tdstGetSetParam stParam;
+    tdstGetSetParam stParam;
     GMT_tdxMask xTestMask;
     unsigned long ulSurfState;
     DNM_tdstReport *p_stDynamReport;
@@ -1193,7 +1193,7 @@ tdstNodeInterpret *__cdecl fn_p_stZDMCollideWithObstacle(
 tdstNodeInterpret *__cdecl fn_p_stCustomBitsCond(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 	HIE_tdstSuperObject *hNewSuperObjPerso;
 	enum tdeCondId_ eCondId = M_eCondIdInterpret(p_stTree-1);
 
@@ -1232,7 +1232,7 @@ tdstNodeInterpret *__cdecl fn_p_stCustomBitsCond(
 tdstNodeInterpret *__cdecl fn_p_stCollisionWP(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-	AI_tdstGetSetParam			stParam;
+	tdstGetSetParam			stParam;
 	HIE_tdstSuperObject			*hPerso;
 	WP_tdhWayPoint				hWP;
 	MTH3D_tdstVector			stPosWP;
@@ -1271,7 +1271,7 @@ tdstNodeInterpret *__cdecl fn_p_stCollisionWP(
 tdstNodeInterpret *__cdecl fn_p_stNullVector(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-  AI_tdstGetSetParam stParam;
+  tdstGetSetParam stParam;
 			MTH3D_tdstVector *p_stVector;
 
 			M_EvalNextParameter(&stParam);
@@ -1325,7 +1325,7 @@ tdstNodeInterpret *__cdecl fn_p_stMechanicOption(
     case eCond_CanFall:
         if ( (bOption = DNM_M_bDynamicsIsCanFall (pstDynamic)) != 0 )
         {
-            AI_tdstGetSetParam stParam;
+            tdstGetSetParam stParam;
             AI_tdstMind *p_stMind;
             unsigned char ucVectorId;
 
@@ -1369,7 +1369,7 @@ tdstNodeInterpret *__cdecl fn_p_stCheckAnimEnd(
 {
     enum tdeCondId_      eCondId = M_eCondIdInterpret(p_stTree - 1);
     HIE_tdstSuperObject *hNewSuperObjPerso;
-    AI_tdstGetSetParam   stParam;
+    tdstGetSetParam   stParam;
 
     fn_vGetUltraOperatorPerso(
         fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -1401,7 +1401,7 @@ tdstNodeInterpret *__cdecl fn_p_stHierarchySon(
 {
     enum tdeCondId_      eCondId = M_eCondIdInterpret(p_stTree - 1);
     HIE_tdstSuperObject *hNewSuperObjPerso;
-    AI_tdstGetSetParam   stParam;
+    tdstGetSetParam   stParam;
     HIE_tdstSuperObject *hFather;
     HIE_tdstSuperObject *hChild;
     int                  i;
@@ -1444,7 +1444,7 @@ tdstNodeInterpret *__cdecl fn_p_stCheckCapabilities(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
 	enum tdeCondId_ eCondId = M_eCondIdInterpret(p_stTree-1);
-  AI_tdstGetSetParam stParam;
+  tdstGetSetParam stParam;
 
   unsigned long ubf32CapabilityToTest = 0;
   unsigned long  ubf32BitOfCapability = 0;
@@ -1528,7 +1528,7 @@ tdstNodeInterpret *__cdecl fn_p_stCheckCapabilities(
 tdstNodeInterpret *__cdecl fn_p_stIsPersoActive(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-    AI_tdstGetSetParam stParam;
+    tdstGetSetParam stParam;
 
     M_EvalNextParameter(&stParam);
 
@@ -1588,7 +1588,7 @@ tdstNodeInterpret *__cdecl fn_p_stIsOf(
 {
 	enum tdeCondId_ eCondId=M_eCondIdInterpret(p_stTree-1);
 	HIE_tdstSuperObject *hNewSuperObjPerso;
-	AI_tdstGetSetParam stParam;
+	tdstGetSetParam stParam;
 
 	fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId),p_SuperObjPerso,&hNewSuperObjPerso);
 

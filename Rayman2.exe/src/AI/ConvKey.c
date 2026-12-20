@@ -1,12 +1,7 @@
 #include "AI/AI_types.h"
 #include "AI/EnumKey.h"
 #include "AI/ProtKey.h"
-
-typedef struct tdstKeyWordEntry_
-{
-
-    tdp_fn_p_stKeyWordFunctionPtr p_fn_p_stKeyWordFunction;
-} tdstKeyWordEntry;
+#include "AI/CFast.h"
 
 tdstKeyWordEntry a_stKeyWordTable[eNbKeyWord]
 =

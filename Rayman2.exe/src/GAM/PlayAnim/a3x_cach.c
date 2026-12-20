@@ -67,13 +67,7 @@ unsigned long GAM_g_ulSkipStackAlloc = 0;
     (hElement)->hFatherDyn = NULL;                                                              \
 }
 
-#include "SPO/HieDef.h"
-
-#define HIE_fn_vSetSuperObjectObjectAndType(_hSprObj, _hObj, _lType) \
-{\
-  HIE_M_vSetSuperObjectMember(_hSprObj, ulTypeOfLinkedObject, _hObj ? _lType : HIE_C_ulSuperObject);\
-	HIE_M_vSetSuperObjectMember(_hSprObj, hLinkedObject.p_Void, _hObj);\
-}
+#include "SPO/HieMacro.h"
 
 #include "GAM/Family.h"
 #define PLA_M_pFamilyStateFirstOf3dData(_h3d) \

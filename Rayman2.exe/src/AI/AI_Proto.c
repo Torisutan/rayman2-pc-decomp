@@ -524,7 +524,7 @@ void __cdecl fn_vReinitAIComport(AI_tdstMind *p_stMind)
 
     if (p_stMind != NULL)
     {
-        AI_tdstIntelligence *p_stReflexOrIntelligence;
+        tdstIntelligence *p_stReflexOrIntelligence;
 
 
         if ((p_stReflexOrIntelligence = AI_M_p_stGetIntelligence(p_stMind)) != NULL)
@@ -689,17 +689,17 @@ tdstActionTable *__cdecl fn_p_stSimulateAllocActionTable(
 
 
 
-AI_tdstIntelligence *__cdecl fn_p_stSimulateAllocIntelligence(
+tdstIntelligence *__cdecl fn_p_stSimulateAllocIntelligence(
     char **p_ptr, AI_tdstScriptAI **p_p_stScriptAI,
     unsigned char ucActionTableNbEntry)
 {
-    AI_tdstIntelligence *p_stIntelligence = NULL;
+    tdstIntelligence *p_stIntelligence = NULL;
 
     if ((*p_p_stScriptAI)->ulNbComport != 0)
     {
-        p_stIntelligence = (AI_tdstIntelligence *)(*p_ptr);
-        memset(*p_ptr, 0, sizeof(AI_tdstIntelligence));
-        (*p_ptr) += sizeof(AI_tdstIntelligence);
+        p_stIntelligence = (tdstIntelligence *)(*p_ptr);
+        memset(*p_ptr, 0, sizeof(tdstIntelligence));
+        (*p_ptr) += sizeof(tdstIntelligence);
 
         p_stIntelligence->p_p_stScriptAI = p_p_stScriptAI;
 
@@ -721,7 +721,7 @@ void __cdecl fn_vSimulateMindAllocationFromAnotherMind(AI_tdstMind *p_stMindSrc,
         AI_tdstAIModel      *p_stLoadedAIModel;
         AI_tdstMind         *p_stLoadedMind = p_stMindDst;
         AI_tdstScriptAI    **p_p_stScriptAI = NULL;
-        AI_tdstIntelligence *p_stIntelligenceOrReflex = NULL;
+        tdstIntelligence *p_stIntelligenceOrReflex = NULL;
 
         char *ptr = (char *)(p_stMindDst + 1);
 
@@ -733,10 +733,10 @@ void __cdecl fn_vSimulateMindAllocationFromAnotherMind(AI_tdstMind *p_stMindSrc,
         p_p_stScriptAI = &AI_M_p_stGetIntelligenceScriptAIModel(p_stLoadedAIModel);
         if (*p_p_stScriptAI != NULL)
         {
-            p_stLoadedMind->p_stIntelligence = (struct AI_tdstIntelligence_ *)
+            p_stLoadedMind->p_stIntelligence = (struct tdstIntelligence_ *)
                 fn_p_stSimulateAllocIntelligence(&ptr, p_p_stScriptAI,
                                                     (*p_p_stScriptAI)->ucActionTableNbEntry);
-            p_stIntelligenceOrReflex = (AI_tdstIntelligence *)p_stMindSrc->p_stIntelligence;
+            p_stIntelligenceOrReflex = (tdstIntelligence *)p_stMindSrc->p_stIntelligence;
             if (p_stIntelligenceOrReflex != NULL)
             {
                 p_stLoadedMind->p_stIntelligence->ulNoComportInit =
@@ -748,7 +748,7 @@ void __cdecl fn_vSimulateMindAllocationFromAnotherMind(AI_tdstMind *p_stMindSrc,
             p_stLoadedMind->p_stIntelligence = NULL;
         }
 
-        p_stIntelligenceOrReflex = (AI_tdstIntelligence *)p_stMindSrc->p_stIntelligence;
+        p_stIntelligenceOrReflex = (tdstIntelligence *)p_stMindSrc->p_stIntelligence;
         if (p_stIntelligenceOrReflex != NULL)
         {
             p_stLoadedMind->p_stIntelligence->ulNoComportInit =
@@ -759,11 +759,11 @@ void __cdecl fn_vSimulateMindAllocationFromAnotherMind(AI_tdstMind *p_stMindSrc,
         p_p_stScriptAI = &AI_M_p_stGetReflexScriptAIModel(p_stLoadedAIModel);
         if (*p_p_stScriptAI != NULL)
         {
-            p_stLoadedMind->p_stReflex = (struct AI_tdstIntelligence_ *)
+            p_stLoadedMind->p_stReflex = (struct tdstIntelligence_ *)
                 fn_p_stSimulateAllocIntelligence(&ptr, p_p_stScriptAI,
                                                     (*p_p_stScriptAI)->ucActionTableNbEntry);
 
-            p_stIntelligenceOrReflex = (AI_tdstIntelligence *)p_stMindSrc->p_stReflex;
+            p_stIntelligenceOrReflex = (tdstIntelligence *)p_stMindSrc->p_stReflex;
             if (p_stIntelligenceOrReflex != NULL)
             {
                 p_stLoadedMind->p_stReflex->ulNoComportInit =
@@ -801,13 +801,13 @@ void __cdecl fn_vSimulateMindAllocationFromAnotherMind(AI_tdstMind *p_stMindSrc,
         }
 
 
-        p_stIntelligenceOrReflex = (AI_tdstIntelligence *)p_stLoadedMind->p_stIntelligence;
+        p_stIntelligenceOrReflex = (tdstIntelligence *)p_stLoadedMind->p_stIntelligence;
         if (p_stIntelligenceOrReflex)
         {
             p_stIntelligenceOrReflex->p_stCurrentComport = (void *)p_stIntelligenceOrReflex->ulNoComportInit;
             p_stIntelligenceOrReflex->p_stPrevComport = p_stIntelligenceOrReflex->p_stCurrentComport;
         }
-        p_stIntelligenceOrReflex = (AI_tdstIntelligence *)p_stLoadedMind->p_stReflex;
+        p_stIntelligenceOrReflex = (tdstIntelligence *)p_stLoadedMind->p_stReflex;
         if (p_stIntelligenceOrReflex)
         {
             p_stIntelligenceOrReflex->p_stCurrentComport = (void *)p_stIntelligenceOrReflex->ulNoComportInit;
