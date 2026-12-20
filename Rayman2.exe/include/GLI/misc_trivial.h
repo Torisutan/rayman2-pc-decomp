@@ -27,8 +27,7 @@ void          __cdecl GLI_fn_vDrawMirror(int bDetected); /* 0x00422000 */
 #include "GLI/GLI_Defn.h"
 struct GLD_tdstViewportAttributes_;
 struct GLI_tdstLight_;
-extern struct GLI_tdstLight_ *GLI_gs_aDEF_p_CurrentListOfLight[C_lMaxLightInViewport];
-#define gs_CurrentNumberOfLightInViewport g_lActiveLightCount
+extern struct GLI_tdstLight_ *gs_aDEF_p_CurrentListOfLight[C_lMaxLightInViewport];
 
 void __cdecl GLI_vSetLightActivityForChar(int iNum, unsigned char ucState); /* 0x00426A70 */
 

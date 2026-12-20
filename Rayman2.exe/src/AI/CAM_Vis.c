@@ -11,8 +11,6 @@
 #include "MTH/MTH_flt.h"
 #include "AI/AI_globals.h"
 
-#define cCanTestStatic                    AI_CAM_gs_cCanTestStatic
-
 #include "MEC/DNMMth.h"
 
 #include "SCT/SectExt.h"

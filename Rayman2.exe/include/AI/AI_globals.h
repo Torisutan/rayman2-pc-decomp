@@ -11,7 +11,7 @@
 extern char gcGlobAleat;   /* 0x004A7070 */
 
 /* 0x004A544C */
-extern char AI_CAM_gs_cCanTestStatic;
+extern char cCanTestStatic;
 
 EXTERN char cRefAxisIsAlreadyComputed;
 EXTERN char cNoDynChangeTheta;

@@ -1151,8 +1151,6 @@ int __cdecl SND_PC_fn_iSetResourceVolumeByType(tdstBlockResourceMem *pRes, long 
 #define SND_M_PFN_R(f)  ((td_fn_rGetPosFunc *)(f))
 #define SND_M_PFN_T(f)  ((td_fn_bTestIsPlayingFunc *)(f))
 
-#define SND_fn_rGetPosSeq SND_fn_rGetPosTheme
-
 static td_st_Func a_fnFunc[NB_TYPES_RESOURCES] =
 {
       { 0, 0, 0, 0, 0, 0 },

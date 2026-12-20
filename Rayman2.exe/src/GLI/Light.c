@@ -21,7 +21,7 @@ tdstFogParams	GLI_g_stSaveFog;   /* 0x00503D80 */
 #include "SAI/SAI.h"
 #include "GEO/GeoMem.h"
 
-struct GLI_tdstLight_ *GLI_gs_aDEF_p_CurrentListOfLight[C_lMaxLightInViewport];
+struct GLI_tdstLight_ *gs_aDEF_p_CurrentListOfLight[C_lMaxLightInViewport];
 
 unsigned char g_ucTableOfActiveLightsForChar[C_lMaxLightInViewport];
 
@@ -128,7 +128,7 @@ void __cdecl GLI_vAddLightToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt
     {
         return;
     }
-    GLI_gs_aDEF_p_CurrentListOfLight[lNb] = p_stLight;
+    gs_aDEF_p_CurrentListOfLight[lNb] = p_stLight;
     gs_CurrentNumberOfLightInViewport = lNb + 1;
 }
 
@@ -151,7 +151,7 @@ void __cdecl GLI_xSetViewportLightsOnOff(unsigned char bOnOff)
     int i;
     for (i = 0; i < gs_CurrentNumberOfLightInViewport; i++)
     {
-        GLI_gs_aDEF_p_CurrentListOfLight[i]->bValid = bOnOff;
+        gs_aDEF_p_CurrentListOfLight[i]->bValid = bOnOff;
     }
 }
 

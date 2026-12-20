@@ -470,12 +470,12 @@ void __cdecl GLI_xSendObjectToViewportWithLights(
         }
     }
 
-    GLI_vSendObjectToLights(GLI_gs_aDEF_p_CurrentListOfLight,
+    GLI_vSendObjectToLights(gs_aDEF_p_CurrentListOfLight,
                             p_stGeo,
                             GLI_BIG_GLOBALS->GLI_aDEF_stColorsRLID,
                             GLI_BIG_GLOBALS->GLI_aDEF_stColorsRLIS,
                             &GLI_BIG_GLOBALS->GLI_aDEF_stColorsRLIA,
-                            g_lActiveLightCount,
+                            gs_CurrentNumberOfLightInViewport,
                             GLI_BIG_GLOBALS);
     (*GLI_DRV_vComputeFogEffect_PTR)(GLI_BIG_GLOBALS);
 

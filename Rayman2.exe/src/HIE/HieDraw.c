@@ -332,8 +332,8 @@ void HIE_fn_vSendCharacterToViewport
             hMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(_hSprObj);
             xSphereRadius = MTH_M_xMul(POS_fn_xGetMaxScale(hMatrix), xSphereRadius);
             POS_fn_vMulMatrixVertex(&stTransformedCenter, hMatrix, p_stSphereCenter);
-            for (iLight = 0; iLight < g_lActiveLightCount; iLight++) {
-                if (GLI_bDoesLightAffectBV(GLI_gs_aDEF_p_CurrentListOfLight[iLight], &stTransformedCenter, xSphereRadius))
+            for (iLight = 0; iLight < gs_CurrentNumberOfLightInViewport; iLight++) {
+                if (GLI_bDoesLightAffectBV(gs_aDEF_p_CurrentListOfLight[iLight], &stTransformedCenter, xSphereRadius))
                     GLI_vSetLightActivityForChar(iLight, 1);
                 else
                     GLI_vSetLightActivityForChar(iLight, 0);

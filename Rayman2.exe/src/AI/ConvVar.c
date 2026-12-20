@@ -5,17 +5,6 @@
 #include "SAI/SAI_Enum.h"
 #include "GAM/InitEnum.h"
 
-#define fn_ucGetDsgVar_128To127         fn_ucGetDsgVarBoolean
-#define fn_ucGetDsgVarPositiveInteger   fn_ucGetDsgVarInteger
-#define fn_ucSetDsgVar_128To127         fn_ucSetDsgVarBoolean
-#define fn_ucSetDsgVar0To255            fn_ucSetDsgVarBoolean
-#define fn_ucSetDsgVar0To65535          fn_ucSetDsgVar_32768To32767
-#define fn_ucSetDsgVarPositiveInteger   fn_ucSetDsgVarInteger
-#define fn_ucSetDsgVarAction            fn_ucSetDsgVarWayPoint
-#define fn_ucSetDsgVarText              fn_ucSetDsgVarWayPoint
-#define fn_ucSetDsgVarCaps              fn_ucSetDsgVarWayPoint
-#define fn_ucSetDsgVarGraph             fn_ucSetDsgVarWayPoint
-#define fn_ucSetDsgVarGameMaterial      fn_ucSetDsgVarComport
 #define fn_ucSetDsgVarSuperObject       fn_ucSetDsgVarPerso
 
 #include "AI/ProtVar.h"

@@ -11,8 +11,7 @@
 
 MOR_tdstMorphStruct MorphList[MOR_C_NbMorphTasks];   /* 0x0050b200 */
 
-int MOR_g_MaxMorphTask = -1;                                /* 0x004a11d4 */
-#define MaxMorphTask  MOR_g_MaxMorphTask
+int MaxMorphTask = -1;                                /* 0x004a11d4 */
 
 #include "PO/POStruc.h"
 #include "GLI/VisuS_st.h"
@@ -26,8 +25,6 @@ static __inline void MOR_PC_vSetSuperObjectObjectAndType(HIE_tdstSuperObject *_h
 }
 
 #include "GAM/PlayAnim.h"
-
-typedef struct { GEO_tdstElementCones stCones; long lPcTail; } MOR_PC_tdstElementCones12;
 
 #include "GLI/VisuSet.h"
 
@@ -503,7 +500,7 @@ void *__cdecl MOR_fn_xCopyGeometricObjectForMorph(GEO_tdstGeometricObject *_pGeo
             break;
         case GEO_C_xElementCones:
 
-            MOR_M_CopyElement(MOR_PC_tdstElementCones12);
+            MOR_M_CopyElement(GEO_tdstElementCones);
             break;
         case GEO_C_xElementTMeshes:
             MOR_M_CopyElement(GEO_tdstElementTMeshes);

@@ -181,6 +181,8 @@ typedef struct GEO_tdstElementCones_
         ACP_tdxIndex        xNbCones;
 		ACP_tdxIndex		xIndexOfParallelBox;
 
+        long                lPcTail;   /* 0x4440D0 */
+
 } GEO_tdstElementCones;
 
 void GEO_vSetHandleOfIndexedSprite(

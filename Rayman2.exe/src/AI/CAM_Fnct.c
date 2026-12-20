@@ -23,8 +23,6 @@ struct tdstCineinfo_;
 #include "AI/CAM_Vis.h"
 #include "GAM/Macros.h"
 
-#define cCanTestStatic                    AI_CAM_gs_cCanTestStatic
-
 extern char cRefAxisIsAlreadyComputed;   /* 0x004E92FD */
 
 /* 0x00488500 */

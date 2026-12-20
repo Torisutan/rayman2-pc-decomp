@@ -473,3 +473,8 @@ SndBool SND_CALL SND_fn_bTestIsPlayingSeq(long voice)
 
     return (stActiveSequence[voice].bActive);
 }
+
+SndReal SND_CALL SND_fn_rGetPosSeq(long voie)
+{
+	return SND_C_POS_UNKNOWN;
+}

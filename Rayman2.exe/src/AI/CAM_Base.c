@@ -814,7 +814,6 @@ void CAM_fn_vTakeCareOfFather(CAM_tdstUpdateCamera *_p_stStruct)
 }
 
 #include "AI/AI_globals.h"
-#define cCanTestStatic                          AI_CAM_gs_cCanTestStatic
 #include "GAM/GAM_globals.h"
 
 void CAM_fn_vUpdateGeneralCamera(CAM_tdstUpdateCamera *_p_stStruct)

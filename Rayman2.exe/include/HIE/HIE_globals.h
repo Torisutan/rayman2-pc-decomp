@@ -13,7 +13,7 @@ extern unsigned char HIE_g_ucRenderMode;
 extern unsigned char HIE_g_ucShadowIdx;
 extern unsigned char HIE_g_ucMirrorIdx;
 extern float HIE_g_xMirrorBlend;
-EXTERN int g_lActiveLightCount;
+EXTERN long gs_CurrentNumberOfLightInViewport;   /* 0x00503D4C */
 #include "acp_base.h"
 
 EXTERN ACP_tdxBool bViewingInMirror;	/* 0x005115C9 */
