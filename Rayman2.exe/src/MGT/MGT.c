@@ -113,12 +113,10 @@ void __cdecl MGT_fn_vDeleteObjectFromMagnetList(struct HIE_tdstSuperObject_ *p_s
 
     for (sIdx = 0; sIdx < MGT_g_xMaxIndexOfActivatedMagnet; sIdx++) {
         if (MGT_g_aDEF_hActivatedMagnets[sIdx] == p_stObject) {
-            short sNewCount = (short)(MGT_g_xMaxIndexOfActivatedMagnet - 1);
-
             MGT_g_aDEF_hActivatedMagnets[sIdx] = NULL;
 
-            if (sNewCount != 0)
-                MGT_g_xMaxIndexOfActivatedMagnet = sNewCount;
+            if (MGT_g_xMaxIndexOfActivatedMagnet != 1)
+                MGT_g_xMaxIndexOfActivatedMagnet--;
 
             fn_vMSMagnetSetStatus(M_GetMSHandle(p_stObject, MSMagnet), 0);
             return;

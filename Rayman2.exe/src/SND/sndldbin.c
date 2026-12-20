@@ -27,15 +27,15 @@ int __cdecl fn_bInitBinEvent(SND_tdstBlockEvent *pEvent2);
 
 typedef struct SND_tdstSndBankDescriptorList_
 {
-    struct SND_pc_tdstBankDescElt_ *hFirstElement;
-    struct SND_pc_tdstBankDescElt_ *hLastElement;
+    struct SND_PC_tdstBankDescElt_ *hFirstElement;
+    struct SND_PC_tdstBankDescElt_ *hLastElement;
     long                            lNumberOfElements;
 }
 SND_tdstSndBankDescriptorList;
 
 SND_tdstSndBankDescriptorList SND_g_dBankDescriptionList;   /* 0x00514D50 */
 
-typedef struct SND_pc_tdstBankDescElt_
+typedef struct SND_PC_tdstBankDescElt_
 {
     int bLoadedInFirstPass;
 
@@ -50,11 +50,11 @@ typedef struct SND_pc_tdstBankDescElt_
     void *pDataMidi;
     void *pDataSample;
     void *pDataADPCM;
-    struct SND_pc_tdstBankDescElt_ *pNext;
-    struct SND_pc_tdstBankDescElt_ *pPrev;
+    struct SND_PC_tdstBankDescElt_ *pNext;
+    struct SND_PC_tdstBankDescElt_ *pPrev;
     SND_tdstSndBankDescriptorList  *pvAnchor;
 }
-SND_pc_tdstBankDescElt;
+SND_PC_tdstBankDescElt;
 
 /* 0x004B74F0 */
 static int g_lCurrentSoundLevelBanksNb = 0;
@@ -62,7 +62,7 @@ static int g_lTotalSoundLevelBanksNb = 1;
 
 #include "GLI/Texture.h"
 
-static int SND_pc_g_iBankEndFlag = 1;   /* 0x004A2528 */
+static int SND_PC_g_iBankEndFlag = 1;   /* 0x004A2528 */
 
 /* 0x00453850 */
 void __cdecl SND_fn_vSetMusicFadeOut(double dValue)
@@ -82,9 +82,9 @@ void fn_vGetBankFileName(int lBankId, char *szOut, int iMaxChar)
 }
 
 /* 0x004538C0 */
-SND_pc_tdstBankDescElt *__cdecl fn_pstGetBankDescriptor(long lId)
+SND_PC_tdstBankDescElt *__cdecl fn_pstGetBankDescriptor(long lId)
 {
-    SND_pc_tdstBankDescElt *pElt;
+    SND_PC_tdstBankDescElt *pElt;
 
     pElt = SND_g_dBankDescriptionList.hFirstElement;
     while (pElt != NULL)
@@ -100,12 +100,12 @@ SND_pc_tdstBankDescElt *__cdecl fn_pstGetBankDescriptor(long lId)
 }
 
 /* 0x004538E0 */
-SND_pc_tdstBankDescElt *fn_pstAddBankDescriptor(int lBankId, int lLevel)
+SND_PC_tdstBankDescElt *fn_pstAddBankDescriptor(int lBankId, int lLevel)
 {
-    SND_pc_tdstBankDescElt *pElt;
+    SND_PC_tdstBankDescElt *pElt;
 
-    pElt = (SND_pc_tdstBankDescElt *)SND_fn_pvMallocSnd(sizeof(SND_pc_tdstBankDescElt));
-    memset(pElt, 0, sizeof(SND_pc_tdstBankDescElt));
+    pElt = (SND_PC_tdstBankDescElt *)SND_fn_pvMallocSnd(sizeof(SND_PC_tdstBankDescElt));
+    memset(pElt, 0, sizeof(SND_PC_tdstBankDescElt));
     pElt->pPrev = NULL;
     pElt->pvAnchor = NULL;
     pElt->pNext = NULL;
@@ -132,7 +132,7 @@ SND_pc_tdstBankDescElt *fn_pstAddBankDescriptor(int lBankId, int lLevel)
     return pElt;
 }
 
-int __cdecl fn_bLoadDataBankWithoutResolve(SND_pc_tdstBankDescElt *pElt)
+int __cdecl fn_bLoadDataBankWithoutResolve(SND_PC_tdstBankDescElt *pElt)
 {
     tdhSndFile hFile;
     tdstSndBankHead stHead;
@@ -265,7 +265,7 @@ int __cdecl fn_bLoadDataBankWithoutResolve(SND_pc_tdstBankDescElt *pElt)
     return 1;
 }
 
-int __cdecl SND_fn_bEndInitBank(SND_pc_tdstBankDescElt *pElt)
+int __cdecl SND_fn_bEndInitBank(SND_PC_tdstBankDescElt *pElt)
 {
     tdstSndBankHead *pBankHead;
     SND_tdstBlockEvent *pEvent2;
@@ -427,7 +427,7 @@ int SND_CALL SND_fn_iGetNumberOfBanks(void)
 
 int SND_CALL SND_fn_iGetNumberOfEventInBank(int bank)
 {
-    SND_pc_tdstBankDescElt *pBankdesc;
+    SND_PC_tdstBankDescElt *pBankdesc;
 
     pBankdesc = fn_pstGetBankDescriptor(bank);
     if (pBankdesc != NULL)
@@ -446,8 +446,8 @@ void SND_CALL SND_fn_vInitBankSnd(char *czPathName)
 
 void SND_CALL SND_fn_vDesInitBankSnd(void)
 {
-    SND_pc_tdstBankDescElt *pElt;
-    SND_pc_tdstBankDescElt *pNext;
+    SND_PC_tdstBankDescElt *pElt;
+    SND_PC_tdstBankDescElt *pNext;
 
     for (pElt = SND_g_dBankDescriptionList.hFirstElement, pNext = (pElt != NULL) ? pElt->pNext : NULL;
          pElt != NULL;
@@ -462,7 +462,7 @@ SND_tdstBlockEvent *SND_CALL SND_fn_pGetBinEvent(unsigned long _ulBinId)
     unsigned long ulEventPos;
     tdstSndBankHead *pBank;
     SND_tdstBlockEvent *pEvent;
-    SND_pc_tdstBankDescElt *pBankdesc;
+    SND_PC_tdstBankDescElt *pBankdesc;
     int i;
 
     if (_ulBinId == SND_INVALID_BINID)
@@ -488,7 +488,7 @@ tdstBlockResourceMem *SND_CALL SND_fn_pGetBinRes(unsigned long _ulBinId)
     unsigned long ulResPos;
     tdstSndBankHead *pBank;
     tduBlockResource *pRes;
-    SND_pc_tdstBankDescElt *pBankdesc;
+    SND_PC_tdstBankDescElt *pBankdesc;
     int i;
 
     if (_ulBinId == SND_INVALID_BINID)
@@ -517,7 +517,7 @@ SndBool SND_CALL SND_fn_bStartLoadBanks(void)
 
 SndBool SND_CALL SND_fn_bStartLoadBanks2(int level)
 {
-    SND_pc_tdstBankDescElt *pElt;
+    SND_PC_tdstBankDescElt *pElt;
 
     g_lCurrentSoundLevelBanksNb = 10;
     g_lTotalSoundLevelBanksNb = 0;
@@ -542,7 +542,7 @@ SndBool SND_CALL SND_fn_bInitBank(int _iBankNum)
 
 SndBool SND_CALL SND_fn_bInitBank2(int _iBankNum, int level)
 {
-    SND_pc_tdstBankDescElt *pElt;
+    SND_PC_tdstBankDescElt *pElt;
     int iState;
 
     g_lTotalSoundLevelBanksNb = g_lTotalSoundLevelBanksNb + 1;
@@ -575,8 +575,8 @@ SndBool SND_CALL SND_fn_bInitBank2(int _iBankNum, int level)
 
 SndBool SND_CALL SND_fn_bEndLoadBanks(void)
 {
-    SND_pc_tdstBankDescElt *pNext;
-    SND_pc_tdstBankDescElt *pCur;
+    SND_PC_tdstBankDescElt *pNext;
+    SND_PC_tdstBankDescElt *pCur;
     int lStep;
 
     long lProgressSum = 0;
@@ -605,7 +605,7 @@ SndBool SND_CALL SND_fn_bEndLoadBanks(void)
             {
                 pCur->eState = BANK_LOADING;
             }
-            if (SND_pc_g_iBankEndFlag != 0)
+            if (SND_PC_g_iBankEndFlag != 0)
             {
                 pCur->bLoadedInFirstPass = 1;
             }
@@ -619,7 +619,7 @@ SndBool SND_CALL SND_fn_bEndLoadBanks(void)
             break;
         }
     }
-    SND_pc_g_iBankEndFlag = 0;
+    SND_PC_g_iBankEndFlag = 0;
     for (pNext = SND_g_dBankDescriptionList.hFirstElement; pNext != NULL; pNext = pNext->pNext)
     {
         switch (pNext->eState)
@@ -637,7 +637,7 @@ SndBool SND_CALL SND_fn_bEndLoadBanks(void)
 
 SndBool SND_CALL SND_fn_bLoadBinaryBank(int _iBankNum)
 {
-    SND_pc_tdstBankDescElt *pElt;
+    SND_PC_tdstBankDescElt *pElt;
 
     pElt = fn_pstGetBankDescriptor((long)_iBankNum);
     if (pElt == NULL)
@@ -664,7 +664,7 @@ SndBool SND_CALL SND_fn_bLoadBinaryBank(int _iBankNum)
 
 SndBool SND_CALL SND_fn_bUnLoadBinaryBank(int _iBankNum)
 {
-    SND_pc_tdstBankDescElt *pElt;
+    SND_PC_tdstBankDescElt *pElt;
     tduBlockResource *pRes;
     int iPos;
 
@@ -713,9 +713,9 @@ int __stdcall SND_fn_bCanSetOptions(void)
 }
 
 /* 0x00454380 */
-tdstBlockResourceMem *__cdecl SND_pc_fn_pstFindBankItemById(long lKey)
+tdstBlockResourceMem *__cdecl SND_PC_fn_pstFindBankItemById(long lKey)
 {
-    SND_pc_tdstBankDescElt *pElt;
+    SND_PC_tdstBankDescElt *pElt;
     tdstSndBankHead *pHead;
     tduBlockResource *pRes;
     long i;

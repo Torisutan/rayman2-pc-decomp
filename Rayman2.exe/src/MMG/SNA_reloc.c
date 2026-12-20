@@ -25,7 +25,7 @@
 #include "TMP/ErmTmp.h"
 #include "SND/SND_globals.h"
 #include "FON/fonerm.h"
-static SNA_tdstLoadListEntry SNA_gs_aLoadList[10] = {
+static tdstModuleBloc SNA_gs_aLoadList[10] = {
     { &g_ucGameModuleId,          1 },  /* 0x4A2028 */
     { &g_ucGEOModuleId,           2 },
     { &g_ucAIModuleId,            1 },
@@ -404,18 +404,19 @@ void __cdecl SNA_fn_vReadAndUpdateSoundPointers(char *_szPath)
 }
 
 /* 0x0044D3A0 */
-void __cdecl SNA_fn_vSortAnArray(SNA_tdstLoadListEntry *_p_stList, int _iCount)
+void __cdecl SNA_fn_vSortAnArray(tdstModuleBloc *_p_stArray, unsigned long _ulSize)
 {
-    SNA_tdstLoadListEntry *p_stLast = _p_stList + _iCount - 1;
-    SNA_tdstLoadListEntry *p_stI;
-    SNA_tdstLoadListEntry *p_stJ;
+    tdstModuleBloc *p_stLast = _p_stArray + _ulSize - 1;
+    tdstModuleBloc *p_stEnd = p_stLast + 1;
+    tdstModuleBloc *p_stI;
+    tdstModuleBloc *p_stJ;
+    tdstModuleBloc stTmp;
 
-    for (p_stI = _p_stList; p_stI < p_stLast; p_stI++) {
-        for (p_stJ = p_stI + 1; p_stJ < p_stLast + 1; p_stJ++) {
+    for (p_stI = _p_stArray; p_stI < p_stLast; p_stI++) {
+        for (p_stJ = p_stI + 1; p_stJ < p_stEnd; p_stJ++) {
             if (*p_stI->p_ucModuleId > *p_stJ->p_ucModuleId ||
-                (*p_stI->p_ucModuleId == *p_stJ->p_ucModuleId &&
-                 (unsigned char)p_stI->lBlockId > (unsigned char)p_stJ->lBlockId)) {
-                SNA_tdstLoadListEntry stTmp = *p_stI;
+                (*p_stI->p_ucModuleId == *p_stJ->p_ucModuleId && p_stI->ucBlockId > p_stJ->ucBlockId)) {
+                stTmp = *p_stI;
                 *p_stI = *p_stJ;
                 *p_stJ = stTmp;
             }
@@ -436,10 +437,10 @@ void __cdecl SNA_fn_vSetSaveLoadLevel(void)
 
 /* 0x0044D430 */
 unsigned long __cdecl SNA_fn_bLoadThisModuleBloc(unsigned char _ucModuleId,
-                                                char _cBlockId)
+                                                unsigned char _ucBlockId)
 {
-    SNA_tdstLoadListEntry *p_stBegin;
-    SNA_tdstLoadListEntry *p_stEnd;
+    tdstModuleBloc *p_stBegin;
+    tdstModuleBloc *p_stEnd;
 
     if (g_bSaveLoadFix != 0) {
         p_stBegin = SNA_C_pLoadList1;
@@ -452,7 +453,7 @@ unsigned long __cdecl SNA_fn_bLoadThisModuleBloc(unsigned char _ucModuleId,
     while (p_stBegin < p_stEnd && _ucModuleId > *p_stBegin->p_ucModuleId)
         p_stBegin++;
     while (p_stBegin < p_stEnd && _ucModuleId == *p_stBegin->p_ucModuleId) {
-        if (_cBlockId == (char)p_stBegin->lBlockId)
+        if (_ucBlockId == p_stBegin->ucBlockId)
             return 1;
         p_stBegin++;
     }

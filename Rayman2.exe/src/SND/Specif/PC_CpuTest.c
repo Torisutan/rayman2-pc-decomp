@@ -5,7 +5,7 @@
 #include "SND/SND_globals.h"
 
 /* 0x0045B430 */
-void SND_pc_fn_vProbeCpu(long *p_lHasCpuid, long *p_lHasMMX)
+void SND_PC_fn_vProbeCpu(long *p_lHasCpuid, long *p_lHasMMX)
 {
     __asm
     {
@@ -49,7 +49,7 @@ SndBool __stdcall SND_fn_bTestSnd_Pentium(void)
     long lHasCpuid;
     long lHasMMX;
 
-    SND_pc_fn_vProbeCpu(&lHasCpuid, &lHasMMX);
+    SND_PC_fn_vProbeCpu(&lHasCpuid, &lHasMMX);
     return lHasCpuid;
 }
 
@@ -59,32 +59,32 @@ SndBool __stdcall SND_fn_bTestSnd_MMX(void)
     long lHasCpuid;
     long lHasMMX;
 
-    SND_pc_fn_vProbeCpu(&lHasCpuid, &lHasMMX);
+    SND_PC_fn_vProbeCpu(&lHasCpuid, &lHasMMX);
     if (lHasCpuid && lHasMMX)
         return 1;
     return 0;
 }
 
 /* 0x0045B4F0 */
-SndBool __stdcall SND_fn_bTestSnd_WinMM(SND_pc_tdstWaveFormat *p_stFormat)
+SndBool __stdcall SND_fn_bTestSnd_WinMM(SND_PC_tdstWaveFormat *p_stFormat)
 {
     unsigned long a_ulFormatBits[12];
-    SND_pc_tdstDeviceCaps stCaps;
+    SND_PC_tdstDeviceCaps stCaps;
     long          lRateIndex;
 
-    a_ulFormatBits[0]  = SND_pc_C_ulFormat1M08;
-    a_ulFormatBits[1]  = SND_pc_C_ulFormat1S08;
-    a_ulFormatBits[2]  = SND_pc_C_ulFormat1M16;
-    a_ulFormatBits[3]  = SND_pc_C_ulFormat1S16;
-    a_ulFormatBits[4]  = SND_pc_C_ulFormat2M08;
-    a_ulFormatBits[5]  = SND_pc_C_ulFormat2S08;
-    a_ulFormatBits[6]  = SND_pc_C_ulFormat2M16;
-    a_ulFormatBits[7]  = SND_pc_C_ulFormat2S16;
-    a_ulFormatBits[8]  = SND_pc_C_ulFormat4M08;
-    a_ulFormatBits[9]  = SND_pc_C_ulFormat4S08;
-    a_ulFormatBits[10] = SND_pc_C_ulFormat4M16;
-    a_ulFormatBits[11] = SND_pc_C_ulFormat4S16;
-    if (SND_pc_M_ulGetDeviceCaps(&stCaps) == 0)
+    a_ulFormatBits[0]  = SND_PC_C_ulFormat1M08;
+    a_ulFormatBits[1]  = SND_PC_C_ulFormat1S08;
+    a_ulFormatBits[2]  = SND_PC_C_ulFormat1M16;
+    a_ulFormatBits[3]  = SND_PC_C_ulFormat1S16;
+    a_ulFormatBits[4]  = SND_PC_C_ulFormat2M08;
+    a_ulFormatBits[5]  = SND_PC_C_ulFormat2S08;
+    a_ulFormatBits[6]  = SND_PC_C_ulFormat2M16;
+    a_ulFormatBits[7]  = SND_PC_C_ulFormat2S16;
+    a_ulFormatBits[8]  = SND_PC_C_ulFormat4M08;
+    a_ulFormatBits[9]  = SND_PC_C_ulFormat4S08;
+    a_ulFormatBits[10] = SND_PC_C_ulFormat4M16;
+    a_ulFormatBits[11] = SND_PC_C_ulFormat4S16;
+    if (SND_PC_M_ulGetDeviceCaps(&stCaps) == 0)
     {
         if (p_stFormat->nSamplesPerSec <= 11025)
             lRateIndex = 0;
@@ -100,21 +100,21 @@ SndBool __stdcall SND_fn_bTestSnd_WinMM(SND_pc_tdstWaveFormat *p_stFormat)
 /* 0x0045B5C0 */
 SndBool __stdcall SND_fn_bTestSnd_Win32(void)
 {
-    SND_pc_tdstOsVersion stVersion;
+    SND_PC_tdstOsVersion stVersion;
 
     memset(&stVersion, 0, sizeof(stVersion));
     stVersion.dwOSVersionInfoSize = sizeof(stVersion);
-    SND_pc_M_bGetOsVersion(&stVersion);
-    return stVersion.dwPlatformId != SND_pc_C_ulPlatformWin32s;
+    SND_PC_M_bGetOsVersion(&stVersion);
+    return stVersion.dwPlatformId != SND_PC_C_ulPlatformWin32s;
 }
 
 /* 0x0045B600 */
 SndBool __stdcall SND_fn_bTestSnd_WinNT(void)
 {
-    SND_pc_tdstOsVersion stVersion;
+    SND_PC_tdstOsVersion stVersion;
 
     memset(&stVersion, 0, sizeof(stVersion));
     stVersion.dwOSVersionInfoSize = sizeof(stVersion);
-    SND_pc_M_bGetOsVersion(&stVersion);
-    return stVersion.dwPlatformId == SND_pc_C_ulPlatformWin32NT;
+    SND_PC_M_bGetOsVersion(&stVersion);
+    return stVersion.dwPlatformId == SND_PC_C_ulPlatformWin32NT;
 }

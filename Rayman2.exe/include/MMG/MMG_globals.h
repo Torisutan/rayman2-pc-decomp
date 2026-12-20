@@ -96,7 +96,7 @@ extern char MMG_PC_g_a_szModule[MMG_PC_C_NbModule + 1][sizeof(MMG_PC_tdstModule)
 #define MMG_PC_M_p_stModule(i)  ((MMG_PC_tdstModule *)MMG_PC_g_a_szModule[i])
 
 #define MMG_PC_M_ulImportAddress(i)                                       \
-    (MMG_PC_g_a_stImport[i].ulKey                                         \
+    (*(volatile unsigned long *)&MMG_PC_g_a_stImport[i].ulKey             \
      ^ *(volatile unsigned long *)&MMG_PC_g_a_stImport[i].ulPtrXorKey)
 
 /* 0x00510EA0 */

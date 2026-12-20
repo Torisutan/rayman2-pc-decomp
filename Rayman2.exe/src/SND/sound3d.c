@@ -32,12 +32,12 @@ static char SND_C_szSound3DSrcFile[] = "..\\..\\..\\src\\sound3d.c";   /* 0x004A
 #include "SND/sndmem.h"
 
 /* 0x004B749C */
-typedef SndReal (*td_pc_pfn_rRetSoundCoordKey)(long key,long obj);
-typedef SndBool (*td_pc_pfn_bRetSoundActiveKey)(long key,long obj);
-typedef struct SND_pc_tdstAllRetObjectSoundKey_ SND_pc_tdstAllRetObjectSoundKey;
-struct SND_pc_tdstAllRetObjectSoundKey_ {
-	td_pc_pfn_rRetSoundCoordKey	X,Y,Z,VX,VY,VZ;
-	td_pc_pfn_bRetSoundActiveKey	Active;
+typedef SndReal (*SND_PC_td_pfn_rRetSoundCoordKey)(long key,long obj);
+typedef SndBool (*SND_PC_td_pfn_bRetSoundActiveKey)(long key,long obj);
+typedef struct SND_PC_tdstAllRetObjectSoundKey_ SND_PC_tdstAllRetObjectSoundKey;
+struct SND_PC_tdstAllRetObjectSoundKey_ {
+	SND_PC_td_pfn_rRetSoundCoordKey	X,Y,Z,VX,VY,VZ;
+	SND_PC_td_pfn_bRetSoundActiveKey	Active;
 	long				bAbsolute;
 };
 
@@ -75,7 +75,7 @@ static int nb_object_type=0;   /* 0x004B74B0 */
 
 typedef struct {
         tdstAllRetObjectSound       pfnRetObjectSound;
-        SND_pc_tdstAllRetObjectSoundKey pc_stRetObjectSoundKey;
+        SND_PC_tdstAllRetObjectSoundKey pc_stRetObjectSoundKey;
         tdstVolumeLine*             pstVolumeLine;
 		td_pfn_vCopyString          pfnInfoObject;
         td_pfn_bRetRollOffFactor    pfnRollOff;
@@ -121,7 +121,7 @@ static tdstAllRetObjectSound g_astTypeObjectSoundInfosDefault={
 	fn_vRetObjectSoundVectorKDefault
 };
 
-static SND_pc_tdstAllRetObjectSoundKey SND_pc_g_stRetObjectSoundKeyDefault =   /* 0x004A24B8 */
+static SND_PC_tdstAllRetObjectSoundKey SND_PC_g_stRetObjectSoundKeyDefault =   /* 0x004A24B8 */
 {
 	fn_rRetChannelSoundSndReal0Default,
 	fn_rRetChannelSoundSndReal0Default,
@@ -262,19 +262,19 @@ void __cdecl SND_fn_vDesInitTheme(void)
 #if defined(_DLL_COMPILATION_MODE)
 #endif
 
-int __cdecl SND_pc_fn_iSetSplitNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume)
+int __cdecl SND_PC_fn_iSetSplitNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume)
 {
     pRes->ucVolume = ucVolume;
     return TRUE;
 }
 
-int __cdecl SND_pc_fn_iSetSwitchNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume)
+int __cdecl SND_PC_fn_iSetSwitchNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume)
 {
     pRes->ucVolume = ucVolume;
     return TRUE;
 }
 
-int __cdecl SND_pc_fn_iSetThemeNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume)
+int __cdecl SND_PC_fn_iSetThemeNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume)
 {
     pRes->ucVolume = ucVolume;
     return TRUE;
@@ -1002,7 +1002,7 @@ int SND_fn_iInitSound(SND_tdstInitStruct *pInitStruct)
     SND_fn_vInitThreadSnd();
     SND_fn_vInitErrorSnd(pInitStruct);
     SND_fn_vInitMallocSnd();
-    SND_pc_fn_vLoadDriversFromIni((long *)pInitStruct);
+    SND_PC_fn_vLoadDriversFromIni((long *)pInitStruct);
     init_object_type();
     init_micro_fct();
     init_association();
@@ -1040,7 +1040,7 @@ void __cdecl SND_fn_vDesInitSound(void)
         SND_fn_vDesInitMallocSnd();
         SND_fn_vDesInitErrorSnd();   /* 0x403290 */
 #if defined(_DLL_COMPILATION_MODE)
-        SND_pc_fn_vFreeDriverDlls();
+        SND_PC_fn_vFreeDriverDlls();
 #endif
     }
 }
@@ -1462,7 +1462,7 @@ void __cdecl fn_vUpdateTypeObjectSoundInfos(tdstAllRetObjectSound *ptrfct,
 void __cdecl fn_vSetDefaultRetChannelSound(long lTypeId)
 {
     memcpy(&g_d_pstTypeObjectSoundInfos[lTypeId].pc_stRetObjectSoundKey,
-           &SND_pc_g_stRetObjectSoundKeyDefault, sizeof(SND_pc_tdstAllRetObjectSoundKey));
+           &SND_PC_g_stRetObjectSoundKeyDefault, sizeof(SND_PC_tdstAllRetObjectSoundKey));
 }
 
 long SND_fn_lAddObjectTypeSound2(tdstAllRetObjectSound *ptrfct,long lLine)
@@ -1662,7 +1662,7 @@ void __cdecl SND_fn_vChangeVolumeSound(long indice, long type, long lNewVolume)
     SND_fn_vQuitCriticalSectionThreadSnd();
 }
 
-int __cdecl SND_pc_fn_iSetSequenceNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume)
+int __cdecl SND_PC_fn_iSetSequenceNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume)
 {
     pRes->ucVolume = ucVolume;
     return TRUE;

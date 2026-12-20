@@ -29,6 +29,6 @@ int  __stdcall SND_fn_bCanSetOptions(void);
 void __cdecl SND_fn_vSetMusicFadeOut(double dValue);
 
 /* 0x00454380 */
-tdstBlockResourceMem *__cdecl SND_pc_fn_pstFindBankItemById(long lKey);
+tdstBlockResourceMem *__cdecl SND_PC_fn_pstFindBankItemById(long lKey);
 
 #endif

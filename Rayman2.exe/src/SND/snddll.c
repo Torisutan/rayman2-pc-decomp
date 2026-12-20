@@ -184,11 +184,11 @@ static t_SND_GetBoolFn g_pfn_SND_CanFreeDataADPCM_s;  /* 0x004B88D4 */
 #endif
 
 #if defined(_DLL_COMPILATION_MODE)
-void __stdcall SND_pc_fn_vKillSupervisaterDefault(void)                         { }  /* 0x00403290 */
+void __stdcall SND_PC_fn_vKillSupervisaterDefault(void)                         { }  /* 0x00403290 */
 
-void __stdcall SND_pc_fn_vRefreshSupervisaterDefault(void)                      { }  /* 0x00403290 */
+void __stdcall SND_PC_fn_vRefreshSupervisaterDefault(void)                      { }  /* 0x00403290 */
 
-void __stdcall SND_pc_fn_vSetSupervisaterActiveDefault(void)                    { }  /* 0x00403290 */
+void __stdcall SND_PC_fn_vSetSupervisaterActiveDefault(void)                    { }  /* 0x00403290 */
 #endif
 
 /* 0x004584F0 */
@@ -312,7 +312,7 @@ static t_SND_GetBoolFn g_pfn_SND_IsSupervisaterActive_s;/* 0x004B8870 */
 #define SND_M_DbgSlotLoad(slot, type, name, fallback)                              \
     if (hModule != NULL)                                                           \
     {                                                                              \
-        (slot) = (type)SND_pc_fn_pfnGetDriverProc(hModule, (name));                \
+        (slot) = (type)SND_PC_fn_pfnGetDriverProc(hModule, (name));                \
         if ((slot) == NULL) (slot) = (type)(fallback);                             \
     }                                                                              \
     else (slot) = (type)(fallback)
@@ -371,37 +371,37 @@ static long SND_g_lSxdProcsLoaded;              /* 0x004B88F8 */
 
 typedef long (__stdcall *t_SND_Play4Fn)(long, long, long, long);
 typedef void *(__stdcall *t_SND_PtrPerTypeFn)(long);
-void __stdcall SND_pc_fn_vDesInitCDDefault(void)                                { }  /* 0x00403290 */
+void __stdcall SND_PC_fn_vDesInitCDDefault(void)                                { }  /* 0x00403290 */
 
-void __stdcall SND_pc_fn_vDesInitMidiDefault(void)                              { }  /* 0x00403290 */
+void __stdcall SND_PC_fn_vDesInitMidiDefault(void)                              { }  /* 0x00403290 */
 
-void __stdcall SND_pc_fn_vDesInitRecordDefault(void)                           { }
+void __stdcall SND_PC_fn_vDesInitRecordDefault(void)                           { }
 
-void __stdcall SND_pc_fn_vDesInitSxdDefault(void)                               { }  /* 0x00403290 */
+void __stdcall SND_PC_fn_vDesInitSxdDefault(void)                               { }  /* 0x00403290 */
 
-void __stdcall SND_pc_fn_vForceReleaseDriverSxdDefault(void)                    { }  /* 0x00403290 */
+void __stdcall SND_PC_fn_vForceReleaseDriverSxdDefault(void)                    { }  /* 0x00403290 */
 
-void __stdcall SND_pc_fn_vForceRestoreDriverSxdDefault(void)                    { }  /* 0x00403290 */
+void __stdcall SND_PC_fn_vForceRestoreDriverSxdDefault(void)                    { }  /* 0x00403290 */
 
-void __stdcall SND_pc_fn_vReleaseDriverCDDefault(void)                          { }  /* 0x00403290 */
+void __stdcall SND_PC_fn_vReleaseDriverCDDefault(void)                          { }  /* 0x00403290 */
 
-void __stdcall SND_pc_fn_vReleaseDriverMidiDefault(void)                        { }  /* 0x00403290 */
+void __stdcall SND_PC_fn_vReleaseDriverMidiDefault(void)                        { }  /* 0x00403290 */
 
-void __stdcall SND_pc_fn_vReleaseDriverSxdDefault(void)                         { }  /* 0x00403290 */
+void __stdcall SND_PC_fn_vReleaseDriverSxdDefault(void)                         { }  /* 0x00403290 */
 
-void __stdcall SND_pc_fn_vRestoreDriverCDDefault(void)                          { }  /* 0x00403290 */
+void __stdcall SND_PC_fn_vRestoreDriverCDDefault(void)                          { }  /* 0x00403290 */
 
-void __stdcall SND_pc_fn_vRestoreDriverMidiDefault(void)                        { }  /* 0x00403290 */
+void __stdcall SND_PC_fn_vRestoreDriverMidiDefault(void)                        { }  /* 0x00403290 */
 
-void __stdcall SND_pc_fn_vRestoreDriverSxdDefault(void)                         { }  /* 0x00403290 */
+void __stdcall SND_PC_fn_vRestoreDriverSxdDefault(void)                         { }  /* 0x00403290 */
 
-void __stdcall SND_pc_fn_vSetupTargetSxdDefault(void)                           { }  /* 0x00403290 */
+void __stdcall SND_PC_fn_vSetupTargetSxdDefault(void)                           { }  /* 0x00403290 */
 
-void __stdcall SND_pc_fn_vSynchroCDDefault(void)                                { }  /* 0x00403290 */
+void __stdcall SND_PC_fn_vSynchroCDDefault(void)                                { }  /* 0x00403290 */
 
-void __stdcall SND_pc_fn_vSynchroMidiDefault(void)                              { }  /* 0x00403290 */
+void __stdcall SND_PC_fn_vSynchroMidiDefault(void)                              { }  /* 0x00403290 */
 
-void __stdcall SND_pc_fn_vSynchroSxdDefault(void)                               { }  /* 0x00403290 */
+void __stdcall SND_PC_fn_vSynchroSxdDefault(void)                               { }  /* 0x00403290 */
 
 SndBool __stdcall SND_fn_bCanFreeDataMPEG(void)
 {
@@ -410,36 +410,36 @@ SndBool __stdcall SND_fn_bCanFreeDataMPEG(void)
 }
 #endif
 /* 0x00454F30 */
-SndBool __stdcall SND_pc_fn_bNop0(void)                                   { return 0; }
+SndBool __stdcall SND_PC_fn_bNop0(void)                                   { return 0; }
 
 #if defined(_DLL_COMPILATION_MODE)
-SndBool __stdcall SND_pc_fn_bDoesSupervisaterSelectResourceDefault(void)        { return 0; }  /* 0x00454F30 */
+SndBool __stdcall SND_PC_fn_bDoesSupervisaterSelectResourceDefault(void)        { return 0; }  /* 0x00454F30 */
 
-SndBool __stdcall SND_pc_fn_bIsSupervisaterActiveDefault(void)                  { return 0; }  /* 0x00454F30 */
+SndBool __stdcall SND_PC_fn_bIsSupervisaterActiveDefault(void)                  { return 0; }  /* 0x00454F30 */
 
-void * __stdcall SND_pc_fn_pstGetSelectedResourceDefault(void)                  { return 0; }  /* 0x00454F30 */
+void * __stdcall SND_PC_fn_pstGetSelectedResourceDefault(void)                  { return 0; }  /* 0x00454F30 */
 
-long __stdcall SND_pc_fn_lGetNbVoiceOptimumSxdDefault(void)                     { return 0; }  /* 0x00454F30 */
+long __stdcall SND_PC_fn_lGetNbVoiceOptimumSxdDefault(void)                     { return 0; }  /* 0x00454F30 */
 
-long __stdcall SND_pc_fn_eGetMainFormatSxdDefault(void)                         { return 0; }  /* 0x00454F30 */
+long __stdcall SND_PC_fn_eGetMainFormatSxdDefault(void)                         { return 0; }  /* 0x00454F30 */
 
-SndBool __stdcall SND_pc_fn_bTestInitSxdDefault(void)                           { return 0; }  /* 0x00454F30 */
+SndBool __stdcall SND_PC_fn_bTestInitSxdDefault(void)                           { return 0; }  /* 0x00454F30 */
 
-SndBool __stdcall SND_pc_fn_bTestInitMidiDefault(void)                          { return 0; }  /* 0x00454F30 */
+SndBool __stdcall SND_PC_fn_bTestInitMidiDefault(void)                          { return 0; }  /* 0x00454F30 */
 
-SndBool __stdcall SND_pc_fn_bTestInitCDDefault(void)                            { return 0; }  /* 0x00454F30 */
+SndBool __stdcall SND_PC_fn_bTestInitCDDefault(void)                            { return 0; }  /* 0x00454F30 */
 
-SndBool __stdcall SND_pc_fn_bGetStereoSxdDefault(void)                          { return 0; }  /* 0x00454F30 */
+SndBool __stdcall SND_PC_fn_bGetStereoSxdDefault(void)                          { return 0; }  /* 0x00454F30 */
 
-SndBool __stdcall SND_pc_fn_bGetReverseStereoSxdDefault(void)                   { return 0; }  /* 0x00454F30 */
+SndBool __stdcall SND_PC_fn_bGetReverseStereoSxdDefault(void)                   { return 0; }  /* 0x00454F30 */
 
-SndBool __stdcall SND_pc_fn_bCanSetupTargetSxdDefault(void)                     { return 0; }  /* 0x00454F30 */
+SndBool __stdcall SND_PC_fn_bCanSetupTargetSxdDefault(void)                     { return 0; }  /* 0x00454F30 */
 
-SndBool __stdcall SND_pc_fn_bCanFreeDataSampleDefault(void)                     { return 0; }  /* 0x00454F30 */
+SndBool __stdcall SND_PC_fn_bCanFreeDataSampleDefault(void)                     { return 0; }  /* 0x00454F30 */
 
-SndBool __stdcall SND_pc_fn_bCanFreeDataMidiDefault(void)                       { return 0; }  /* 0x00454F30 */
+SndBool __stdcall SND_PC_fn_bCanFreeDataMidiDefault(void)                       { return 0; }  /* 0x00454F30 */
 
-long __stdcall SND_pc_fn_lGetNbVoiceWishedSxdDefault(void)                      { return 0; }  /* 0x00454F30 */
+long __stdcall SND_PC_fn_lGetNbVoiceWishedSxdDefault(void)                      { return 0; }  /* 0x00454F30 */
 
 /* 0x00454F40 */
 long SND_CALL SND_fn_lPlaySxd(tduRefRes res,struct _SoundParam *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback)
@@ -448,15 +448,15 @@ long SND_CALL SND_fn_lPlaySxd(tduRefRes res,struct _SoundParam *par,long prio,SN
     return SND_M_g_pfnPlaySxd(res, par, prio, fn_callback, par_callback);
 }
 
-long __stdcall SND_pc_fn_lPlayTransitionExSxdDefault(long a, long b, long c, long d, long e) { (void)a; (void)b; (void)c; (void)d; (void)e; return -1; }  /* 0x00454F80 */
+long __stdcall SND_PC_fn_lPlayTransitionExSxdDefault(long a, long b, long c, long d, long e) { (void)a; (void)b; (void)c; (void)d; (void)e; return -1; }  /* 0x00454F80 */
 
-long __stdcall SND_pc_fn_lPlaySxdDefault(long a, long b, long c, long d, long e) { (void)a; (void)b; (void)c; (void)d; (void)e; return -1; }  /* 0x00454F80 */
+long __stdcall SND_PC_fn_lPlaySxdDefault(long a, long b, long c, long d, long e) { (void)a; (void)b; (void)c; (void)d; (void)e; return -1; }  /* 0x00454F80 */
 
-long __stdcall SND_pc_fn_lPlayMidiDefault(long a, long b, long c, long d, long e) { (void)a; (void)b; (void)c; (void)d; (void)e; return -1; }  /* 0x00454F80 */
+long __stdcall SND_PC_fn_lPlayMidiDefault(long a, long b, long c, long d, long e) { (void)a; (void)b; (void)c; (void)d; (void)e; return -1; }  /* 0x00454F80 */
 
-long __stdcall SND_pc_fn_lPlayCDDefault(long a, long b, long c, long d, long e) { (void)a; (void)b; (void)c; (void)d; (void)e; return -1; }  /* 0x00454F80 */
+long __stdcall SND_PC_fn_lPlayCDDefault(long a, long b, long c, long d, long e) { (void)a; (void)b; (void)c; (void)d; (void)e; return -1; }  /* 0x00454F80 */
 
-long __stdcall SND_pc_fn_lPlayTransitionMidiDefault(long a, long b, long c, long d, long e) { (void)a; (void)b; (void)c; (void)d; (void)e; return -1; }  /* 0x00454F80 */
+long __stdcall SND_PC_fn_lPlayTransitionMidiDefault(long a, long b, long c, long d, long e) { (void)a; (void)b; (void)c; (void)d; (void)e; return -1; }  /* 0x00454F80 */
 
 SndBool SND_CALL SND_fn_bSetParamSxd(long voice_sxd, struct _SoundParam *par)
 {
@@ -464,41 +464,41 @@ SndBool SND_CALL SND_fn_bSetParamSxd(long voice_sxd, struct _SoundParam *par)
     return g_pfn_SND_SetParamSxd(voice_sxd, par);
 }
 
-long __stdcall SND_pc_fn_lCreateBufferRecordDefault(long a, long b)            { (void)a; (void)b; return 0; }
+long __stdcall SND_PC_fn_lCreateBufferRecordDefault(long a, long b)            { (void)a; (void)b; return 0; }
 
-SndBool __stdcall SND_pc_fn_bTestFormatRecordDefault(long a, long b)           { (void)a; (void)b; return 0; }
+SndBool __stdcall SND_PC_fn_bTestFormatRecordDefault(long a, long b)           { (void)a; (void)b; return 0; }
 
-SndBool __stdcall SND_pc_fn_bSetResourceStaticVolumeSxdDefault(long a, long b)  { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+SndBool __stdcall SND_PC_fn_bSetResourceStaticVolumeSxdDefault(long a, long b)  { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
 
-SndBool __stdcall SND_pc_fn_bSetResourceStaticVolumeMidiDefault(long a, long b) { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+SndBool __stdcall SND_PC_fn_bSetResourceStaticVolumeMidiDefault(long a, long b) { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
 
-SndBool __stdcall SND_pc_fn_bSetResourceStaticVolumeCDDefault(long a, long b)   { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+SndBool __stdcall SND_PC_fn_bSetResourceStaticVolumeCDDefault(long a, long b)   { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
 
-SndBool __stdcall SND_pc_fn_bSetParamTransitionSxdDefault(long a, long b)       { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+SndBool __stdcall SND_PC_fn_bSetParamTransitionSxdDefault(long a, long b)       { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
 
-SndBool __stdcall SND_pc_fn_bSetParamTransitionMidiDefault(long a, long b)      { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+SndBool __stdcall SND_PC_fn_bSetParamTransitionMidiDefault(long a, long b)      { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
 
-SndBool __stdcall SND_pc_fn_bSetParamSxdDefault(long a, long b)                 { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+SndBool __stdcall SND_PC_fn_bSetParamSxdDefault(long a, long b)                 { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
 
-SndBool __stdcall SND_pc_fn_bSetParamMidiDefault(long a, long b)                { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+SndBool __stdcall SND_PC_fn_bSetParamMidiDefault(long a, long b)                { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
 
-SndBool __stdcall SND_pc_fn_bSetParamCDDefault(long a, long b)                  { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+SndBool __stdcall SND_PC_fn_bSetParamCDDefault(long a, long b)                  { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
 
-SndBool __stdcall SND_pc_fn_bSetNextTransitionSxdDefault(long a, long b)        { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+SndBool __stdcall SND_PC_fn_bSetNextTransitionSxdDefault(long a, long b)        { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
 
-SndBool __stdcall SND_pc_fn_bSetNextTransitionMidiDefault(long a, long b)       { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+SndBool __stdcall SND_PC_fn_bSetNextTransitionMidiDefault(long a, long b)       { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
 
-SndBool __stdcall SND_pc_fn_bLoadResScriptSxdDefault(long a, long b)            { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+SndBool __stdcall SND_PC_fn_bLoadResScriptSxdDefault(long a, long b)            { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
 
-SndBool __stdcall SND_pc_fn_bLoadResScriptMidiDefault(long a, long b)           { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+SndBool __stdcall SND_PC_fn_bLoadResScriptMidiDefault(long a, long b)           { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
 
-SndBool __stdcall SND_pc_fn_bLoadResScriptCdDefault(long a, long b)             { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+SndBool __stdcall SND_PC_fn_bLoadResScriptCdDefault(long a, long b)             { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
 
-SndBool __stdcall SND_pc_fn_bDoTransitionWithFadeSxdDefault(long a, long b)     { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+SndBool __stdcall SND_PC_fn_bDoTransitionWithFadeSxdDefault(long a, long b)     { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
 
-SndBool __stdcall SND_pc_fn_bDoTransitionWithFadeMidiDefault(long a, long b)    { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+SndBool __stdcall SND_PC_fn_bDoTransitionWithFadeMidiDefault(long a, long b)    { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
 
-long __stdcall SND_pc_fn_lPushBufferExSxdDefault(long a, long b)                { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
+long __stdcall SND_PC_fn_lPushBufferExSxdDefault(long a, long b)                { (void)a; (void)b; return 0; }  /* 0x00454FC0 */
 
 SndBool SND_CALL SND_fn_bTestIsPlayingSxd(long voice_sxd)
 {
@@ -506,51 +506,51 @@ SndBool SND_CALL SND_fn_bTestIsPlayingSxd(long voice_sxd)
     return g_pfn_SND_TestIsPlayingSxd(voice_sxd);
 }
 
-long __stdcall SND_pc_fn_rGetPosMidiDefault(long a)                             { (void)a; return 0; }  /* 0x00454FF0 */
+long __stdcall SND_PC_fn_rGetPosMidiDefault(long a)                             { (void)a; return 0; }  /* 0x00454FF0 */
 
-long __stdcall SND_pc_fn_rGetPosCDDefault(long a)                               { (void)a; return 0; }  /* 0x00454FF0 */
+long __stdcall SND_PC_fn_rGetPosCDDefault(long a)                               { (void)a; return 0; }  /* 0x00454FF0 */
 
-long __stdcall SND_pc_fn_rGetPosBufferSxdDefault(long a)                        { (void)a; return 0; }  /* 0x00454FF0 */
+long __stdcall SND_PC_fn_rGetPosBufferSxdDefault(long a)                        { (void)a; return 0; }  /* 0x00454FF0 */
 
-long __stdcall SND_pc_fn_rGetLengthSxdDefault(long a)                           { (void)a; return 0; }  /* 0x00454FF0 */
+long __stdcall SND_PC_fn_rGetLengthSxdDefault(long a)                           { (void)a; return 0; }  /* 0x00454FF0 */
 
-long __stdcall SND_pc_fn_rGetLengthMidiDefault(long a)                          { (void)a; return 0; }  /* 0x00454FF0 */
+long __stdcall SND_PC_fn_rGetLengthMidiDefault(long a)                          { (void)a; return 0; }  /* 0x00454FF0 */
 
-long __stdcall SND_pc_fn_rGetLengthCDDefault(long a)                            { (void)a; return 0; }  /* 0x00454FF0 */
+long __stdcall SND_PC_fn_rGetLengthCDDefault(long a)                            { (void)a; return 0; }  /* 0x00454FF0 */
 
-void * __stdcall SND_pc_fn_pvGetPtrBufferSxdDefault(long a)                     { (void)a; return 0; }  /* 0x00454FF0 */
+void * __stdcall SND_PC_fn_pvGetPtrBufferSxdDefault(long a)                     { (void)a; return 0; }  /* 0x00454FF0 */
 
-long __stdcall SND_pc_fn_lGetPosBufferExSxdDefault(long a)                      { (void)a; return 0; }  /* 0x00454FF0 */
+long __stdcall SND_PC_fn_lGetPosBufferExSxdDefault(long a)                      { (void)a; return 0; }  /* 0x00454FF0 */
 
-long __stdcall SND_pc_fn_lCreateMicroSxdDefault(long a)                         { (void)a; return 0; }  /* 0x00454FF0 */
+long __stdcall SND_PC_fn_lCreateMicroSxdDefault(long a)                         { (void)a; return 0; }  /* 0x00454FF0 */
 
-int __stdcall SND_pc_fn_iInitSxdDefault(long a)                                 { (void)a; return 0; }  /* 0x00454FF0 */
+int __stdcall SND_PC_fn_iInitSxdDefault(long a)                                 { (void)a; return 0; }  /* 0x00454FF0 */
 
-int __stdcall SND_pc_fn_iInitRecordDefault(void *a)                            { (void)a; return 0; }
+int __stdcall SND_PC_fn_iInitRecordDefault(void *a)                            { (void)a; return 0; }
 
-int __stdcall SND_pc_fn_iInitMidiDefault(long a)                                { (void)a; return 0; }  /* 0x00454FF0 */
+int __stdcall SND_PC_fn_iInitMidiDefault(long a)                                { (void)a; return 0; }  /* 0x00454FF0 */
 
-int __stdcall SND_pc_fn_iInitCDDefault(long a)                                  { (void)a; return 0; }  /* 0x00454FF0 */
+int __stdcall SND_PC_fn_iInitCDDefault(long a)                                  { (void)a; return 0; }  /* 0x00454FF0 */
 
-SndBool __stdcall SND_pc_fn_bTestIsPlayingSxdDefault(long a)                    { (void)a; return 0; }  /* 0x00454FF0 */
+SndBool __stdcall SND_PC_fn_bTestIsPlayingSxdDefault(long a)                    { (void)a; return 0; }  /* 0x00454FF0 */
 
-SndBool __stdcall SND_pc_fn_bTestIsPlayingMidiDefault(long a)                   { (void)a; return 0; }  /* 0x00454FF0 */
+SndBool __stdcall SND_PC_fn_bTestIsPlayingMidiDefault(long a)                   { (void)a; return 0; }  /* 0x00454FF0 */
 
-SndBool __stdcall SND_pc_fn_bTestIsPlayingCDDefault(long a)                     { (void)a; return 0; }  /* 0x00454FF0 */
+SndBool __stdcall SND_PC_fn_bTestIsPlayingCDDefault(long a)                     { (void)a; return 0; }  /* 0x00454FF0 */
 
-SndBool __stdcall SND_pc_fn_bStartRecordDefault(long a)                        { (void)a; return 0; }
+SndBool __stdcall SND_PC_fn_bStartRecordDefault(long a)                        { (void)a; return 0; }
 
-SndBool __stdcall SND_pc_fn_bManageMsgForRecordDefault(long a)                 { (void)a; return 0; }
+SndBool __stdcall SND_PC_fn_bManageMsgForRecordDefault(long a)                 { (void)a; return 0; }
 
-SndBool __stdcall SND_pc_fn_bIsWorkingRecordDefault(long a)                    { (void)a; return 0; }
+SndBool __stdcall SND_PC_fn_bIsWorkingRecordDefault(long a)                    { (void)a; return 0; }
 
-SndBool __stdcall SND_pc_fn_bIsResLoadedSxdDefault(long a)                      { (void)a; return 0; }  /* 0x00454FF0 */
+SndBool __stdcall SND_PC_fn_bIsResLoadedSxdDefault(long a)                      { (void)a; return 0; }  /* 0x00454FF0 */
 
-SndBool __stdcall SND_pc_fn_bIsResLoadedMidiDefault(long a)                     { (void)a; return 0; }  /* 0x00454FF0 */
+SndBool __stdcall SND_PC_fn_bIsResLoadedMidiDefault(long a)                     { (void)a; return 0; }  /* 0x00454FF0 */
 
-SndBool __stdcall SND_pc_fn_bIsBufferFullDuplexRecordDefault(long a)           { (void)a; return 0; }
+SndBool __stdcall SND_PC_fn_bIsBufferFullDuplexRecordDefault(long a)           { (void)a; return 0; }
 
-long __stdcall SND_pc_fn_rGetPosSxdDefault(long a)                              { (void)a; return 0; }  /* 0x00454FF0 */
+long __stdcall SND_PC_fn_rGetPosSxdDefault(long a)                              { (void)a; return 0; }  /* 0x00454FF0 */
 
 void SND_CALL SND_fn_vStopSxd(long voice_sxd)
 {
@@ -571,9 +571,9 @@ void SND_CALL SND_fn_vResumeSxd(long voice_sxd)
     g_pfn_SND_ResumeSxd(voice_sxd);
 }
 
-unsigned char __stdcall SND_pc_fn_ucGetInstantVuMeterRecordDefault(void)       { return 0; }
+unsigned char __stdcall SND_PC_fn_ucGetInstantVuMeterRecordDefault(void)       { return 0; }
 
-unsigned char __stdcall SND_pc_fn_ucGetSoundVolumeSxdDefault(void)              { return 0; }  /* 0x00455060 */
+unsigned char __stdcall SND_PC_fn_ucGetSoundVolumeSxdDefault(void)              { return 0; }  /* 0x00455060 */
 
 void SND_CALL SND_fn_vSetStereoSxd(SndBool active)
 {
@@ -624,27 +624,27 @@ void SND_CALL SND_fn_vSetMicroParamSxd(long sndId, MicroParam *par)
     SND_M_g_pfnSetMicroParamSxd(sndId, par);
 }
 
-void __stdcall SND_pc_fn_vInitListesSxdVirtualDefault(long a, long b)           { (void)a; (void)b; }  /* 0x00455180 */
+void __stdcall SND_PC_fn_vInitListesSxdVirtualDefault(long a, long b)           { (void)a; (void)b; }  /* 0x00455180 */
 
-void __stdcall SND_pc_fn_vKillEventToObjectDefault(long a, long b)              { (void)a; (void)b; }  /* 0x00455180 */
+void __stdcall SND_PC_fn_vKillEventToObjectDefault(long a, long b)              { (void)a; (void)b; }  /* 0x00455180 */
 
-void __stdcall SND_pc_fn_vSetParVoiceSampleDefault(long a, long b)              { (void)a; (void)b; }  /* 0x00455180 */
+void __stdcall SND_PC_fn_vSetParVoiceSampleDefault(long a, long b)              { (void)a; (void)b; }  /* 0x00455180 */
 
-void __stdcall SND_pc_fn_vSetPosMicroDefault(long a, long b)                    { (void)a; (void)b; }  /* 0x00455180 */
+void __stdcall SND_PC_fn_vSetPosMicroDefault(long a, long b)                    { (void)a; (void)b; }  /* 0x00455180 */
 
-void __stdcall SND_pc_fn_vSetPosObjectDefault(long a, long b)                   { (void)a; (void)b; }  /* 0x00455180 */
+void __stdcall SND_PC_fn_vSetPosObjectDefault(long a, long b)                   { (void)a; (void)b; }  /* 0x00455180 */
 
-void __stdcall SND_pc_fn_vSetVolumeLineDefault(long a, long b)                  { (void)a; (void)b; }  /* 0x00455180 */
+void __stdcall SND_PC_fn_vSetVolumeLineDefault(long a, long b)                  { (void)a; (void)b; }  /* 0x00455180 */
 
-void __stdcall SND_pc_fn_vSetNbVoiceWishedSxdDefault(long a, long b)            { (void)a; (void)b; }  /* 0x00455180 */
+void __stdcall SND_PC_fn_vSetNbVoiceWishedSxdDefault(long a, long b)            { (void)a; (void)b; }  /* 0x00455180 */
 
-void __stdcall SND_pc_fn_vSetMicroParamSxdDefault(long a, long b)               { (void)a; (void)b; }  /* 0x00455180 */
+void __stdcall SND_PC_fn_vSetMicroParamSxdDefault(long a, long b)               { (void)a; (void)b; }  /* 0x00455180 */
 
-void __stdcall SND_pc_fn_vParam3Dto2DDefault(long a, long b)                    { (void)a; (void)b; }  /* 0x00455180 */
+void __stdcall SND_PC_fn_vParam3Dto2DDefault(long a, long b)                    { (void)a; (void)b; }  /* 0x00455180 */
 
-void __stdcall SND_pc_fn_vGetTargetLabelSxdDefault(long a, long b)              { (void)a; (void)b; }  /* 0x00455180 */
+void __stdcall SND_PC_fn_vGetTargetLabelSxdDefault(long a, long b)              { (void)a; (void)b; }  /* 0x00455180 */
 
-void __stdcall SND_pc_fn_vSetParamBufferSxdDefault(long a, long b)              { (void)a; (void)b; }  /* 0x00455180 */
+void __stdcall SND_PC_fn_vSetParamBufferSxdDefault(long a, long b)              { (void)a; (void)b; }  /* 0x00455180 */
 
 void SND_CALL SND_fn_vDestroyMicroSxd(long sxdId)
 {
@@ -658,13 +658,13 @@ void SND_CALL SND_fn_vSynchroSxd(void)
     g_pfn_SND_SynchroSxd();
 }
 
-long __stdcall SND_pc_fn_lCreateNewBufferSxdDefault(long a, long b, long c, long d, long e, long f, long g) { (void)a; (void)b; (void)c; (void)d; (void)e; (void)f; (void)g; return -1; }  /* 0x004551D0 */
+long __stdcall SND_PC_fn_lCreateNewBufferSxdDefault(long a, long b, long c, long d, long e, long f, long g) { (void)a; (void)b; (void)c; (void)d; (void)e; (void)f; (void)g; return -1; }  /* 0x004551D0 */
 
-long __stdcall SND_pc_fn_lCreateNewBufferExSxdDefault(long a, long b, long c, long d) { (void)a; (void)b; (void)c; (void)d; return -1; }  /* 0x004551E0 */
+long __stdcall SND_PC_fn_lCreateNewBufferExSxdDefault(long a, long b, long c, long d) { (void)a; (void)b; (void)c; (void)d; return -1; }  /* 0x004551E0 */
 
-void __stdcall SND_pc_fn_vAddVoiceSampleDefault(long a, long b, long c)         { (void)a; (void)b; (void)c; }  /* 0x004551F0 */
+void __stdcall SND_PC_fn_vAddVoiceSampleDefault(long a, long b, long c)         { (void)a; (void)b; (void)c; }  /* 0x004551F0 */
 
-void __stdcall SND_pc_fn_vConvertResDiskToMemSxdDefault(long a, long b, long c) { (void)a; (void)b; (void)c; }  /* 0x004551F0 */
+void __stdcall SND_PC_fn_vConvertResDiskToMemSxdDefault(long a, long b, long c) { (void)a; (void)b; (void)c; }  /* 0x004551F0 */
 
 SndBool SND_CALL SND_fn_bLoadResBinarySxd(tdstBlockResourceDisk *disk, tdstBlockResourceMem *mem, char *pDataBloc)
 {
@@ -672,17 +672,17 @@ SndBool SND_CALL SND_fn_bLoadResBinarySxd(tdstBlockResourceDisk *disk, tdstBlock
     return g_pfn_SND_LoadResBinarySxd_s(disk, mem, pDataBloc);
 }
 
-SndBool __stdcall SND_pc_fn_bLoadResBinarySxdDefault(long a, long b, long c)    { (void)a; (void)b; (void)c; return 0; }  /* 0x00455230 */
+SndBool __stdcall SND_PC_fn_bLoadResBinarySxdDefault(long a, long b, long c)    { (void)a; (void)b; (void)c; return 0; }  /* 0x00455230 */
 
-SndBool __stdcall SND_pc_fn_bLoadResBinaryMidiDefault(long a, long b, long c)   { (void)a; (void)b; (void)c; return 0; }  /* 0x00455230 */
+SndBool __stdcall SND_PC_fn_bLoadResBinaryMidiDefault(long a, long b, long c)   { (void)a; (void)b; (void)c; return 0; }  /* 0x00455230 */
 
-SndBool __stdcall SND_pc_fn_bLoadResBinaryCdDefault(long a, long b, long c)     { (void)a; (void)b; (void)c; return 0; }  /* 0x00455230 */
+SndBool __stdcall SND_PC_fn_bLoadResBinaryCdDefault(long a, long b, long c)     { (void)a; (void)b; (void)c; return 0; }  /* 0x00455230 */
 
-SndBool __stdcall SND_pc_fn_bDoTransitionWithFadeSxd2Default(long a, long b, long c) { (void)a; (void)b; (void)c; return 0; }  /* 0x00455230 */
+SndBool __stdcall SND_PC_fn_bDoTransitionWithFadeSxd2Default(long a, long b, long c) { (void)a; (void)b; (void)c; return 0; }  /* 0x00455230 */
 
-SndBool __stdcall SND_pc_fn_bDoTransitionWithFadeMidi2Default(long a, long b, long c) { (void)a; (void)b; (void)c; return 0; }  /* 0x00455230 */
+SndBool __stdcall SND_PC_fn_bDoTransitionWithFadeMidi2Default(long a, long b, long c) { (void)a; (void)b; (void)c; return 0; }  /* 0x00455230 */
 
-long __stdcall SND_pc_fn_lPushBufferToRecordDefault(long a, long b, long c)    { (void)a; (void)b; (void)c; return 0; }
+long __stdcall SND_PC_fn_lPushBufferToRecordDefault(long a, long b, long c)    { (void)a; (void)b; (void)c; return 0; }
 
 void SND_CALL SND_fn_vUnLoadResSxd(tdstBlockResourceMem *mem)
 {
@@ -770,11 +770,11 @@ void SND_CALL SND_fn_vSetDefaultRollOffSxd(RollOffParam *rolloff)
     g_pfn_SND_SetDefaultRollOffSxd_s(rolloff);
 }
 
-SndBool __stdcall SND_pc_fn_bCheckVersionResourceMidiDefault(long a)            { (void)a; return 1; }  /* 0x00455460 */
+SndBool __stdcall SND_PC_fn_bCheckVersionResourceMidiDefault(long a)            { (void)a; return 1; }  /* 0x00455460 */
 
-SndBool __stdcall SND_pc_fn_bCheckVersionResourceCDDefault(long a)              { (void)a; return 1; }  /* 0x00455460 */
+SndBool __stdcall SND_PC_fn_bCheckVersionResourceCDDefault(long a)              { (void)a; return 1; }  /* 0x00455460 */
 
-SndBool __stdcall SND_pc_fn_bCheckVersionResourceSxdDefault(long a)             { (void)a; return 1; }  /* 0x00455460 */
+SndBool __stdcall SND_PC_fn_bCheckVersionResourceSxdDefault(long a)             { (void)a; return 1; }  /* 0x00455460 */
 
 SndBool __stdcall SND_fn_bSetResourceStaticVolumeSxd(long a, long b)
 {
@@ -825,7 +825,7 @@ long SND_CALL SND_fn_lPlayMidi(tduRefRes res,struct _SoundParam *par,long prio,S
     return SND_M_g_pfnPlayMidi(res, par, prio, fn_callback, par_callback);
 }
 
-long __stdcall SND_pc_fn_lPlayMidiWithFadeDefault(long a, long b, long c, long d, long e, long f, long g) { (void)a; (void)b; (void)c; (void)d; (void)e; (void)f; (void)g; return 0; }  /* 0x004555C0 */
+long __stdcall SND_PC_fn_lPlayMidiWithFadeDefault(long a, long b, long c, long d, long e, long f, long g) { (void)a; (void)b; (void)c; (void)d; (void)e; (void)f; (void)g; return 0; }  /* 0x004555C0 */
 
 void SND_CALL SND_fn_vDesInitMidi(void)
 {
@@ -967,7 +967,7 @@ int __stdcall SND_fn_iInitCD(void *pInitStruct)
 }
 
 /* 0x00455940 */
-long __stdcall SND_pc_fn_lPlayCD(tduRefRes res,struct _SoundParam *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback)
+long __stdcall SND_PC_fn_lPlayCD(tduRefRes res,struct _SoundParam *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback)
 {
     if (SND_M_g_pfnPlayCD == NULL) DebugBreak();
     return SND_M_g_pfnPlayCD(res, par, prio, fn_callback, par_callback);
@@ -1052,7 +1052,7 @@ void __stdcall SND_fn_vAddEventToObject(long indice, long type, void *asso, SND_
     SND_M_g_pfnAddEventToObject(indice, type, asso, evt);
 }
 
-void __stdcall SND_pc_fn_vAddEventToObjectDefault(long a, long b, long c, long d) { (void)a; (void)b; (void)c; (void)d; }  /* 0x00455B40 */
+void __stdcall SND_PC_fn_vAddEventToObjectDefault(long a, long b, long c, long d) { (void)a; (void)b; (void)c; (void)d; }  /* 0x00455B40 */
 
 /* 0x00455B50 */
 void __stdcall SND_fn_vKillEventToObject(long indice, void *asso)
@@ -1093,7 +1093,7 @@ void __stdcall SND_fn_vAddHistoric(SND_tduRefEvt evt, long indice, long type, vo
     SND_M_g_pfnAddHistoric(evt, indice, type, asso, res);
 }
 
-void __stdcall SND_pc_fn_vAddHistoricDefault(long a, long b, long c, long d, long e) { (void)a; (void)b; (void)c; (void)d; (void)e; }  /* 0x00455C60 */
+void __stdcall SND_PC_fn_vAddHistoricDefault(long a, long b, long c, long d, long e) { (void)a; (void)b; (void)c; (void)d; (void)e; }  /* 0x00455C60 */
 
 /* 0x0045AB10 */
 void __stdcall SND_fn_vKillVolumeLine(long indice)
@@ -1116,96 +1116,96 @@ void __stdcall SND_fn_vSetVolumeLine(void *pLine, long lNewVolume)
 #endif
 
 /* 0x00455CE0 */
-void __stdcall SND_pc_fn_vNopStd4(long a)                                 { (void)a; }
+void __stdcall SND_PC_fn_vNopStd4(long a)                                 { (void)a; }
 
 #if defined(_DLL_COMPILATION_MODE)
-void __stdcall SND_pc_fn_vSetProjectTitleForSuperVisaterDefault(long a)         { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vSetProjectTitleForSuperVisaterDefault(long a)         { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vSetProcessTimeSampleDefault(long a)                   { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vSetProcessTimeSampleDefault(long a)                   { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vResumeVoiceSampleDefault(long a)                      { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vResumeVoiceSampleDefault(long a)                      { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vRajListesSxdVirtual2Default(long a)                   { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vRajListesSxdVirtual2Default(long a)                   { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vPauseVoiceSampleDefault(long a)                       { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vPauseVoiceSampleDefault(long a)                       { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vLoadBankDefault(long a)                               { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vLoadBankDefault(long a)                               { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vLaunchSupervisaterDefault(long a)                     { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vLaunchSupervisaterDefault(long a)                     { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vKillVolumeLineDefault(long a)                         { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vKillVolumeLineDefault(long a)                         { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vKillMicroDefault(long a)                              { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vKillMicroDefault(long a)                              { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vDelVoiceSampleDefault(long a)                         { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vDelVoiceSampleDefault(long a)                         { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vAddVolumeLineDefault(long a)                          { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vAddVolumeLineDefault(long a)                          { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vAddMicroDefault(long a)                               { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vAddMicroDefault(long a)                               { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vUnLoadBankDefault(long a)                             { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vUnLoadBankDefault(long a)                             { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vUnLoadResSxdDefault(long a)                           { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vUnLoadResSxdDefault(long a)                           { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vUnLoadResMidiDefault(long a)                          { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vUnLoadResMidiDefault(long a)                          { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vStopTransitionSxdDefault(long a)                      { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vStopTransitionSxdDefault(long a)                      { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vStopTransitionMidiDefault(long a)                     { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vStopTransitionMidiDefault(long a)                     { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vStopSxdDefault(long a)                                { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vStopSxdDefault(long a)                                { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vStopRecordDefault(long a)                            { (void)a; }
+void __stdcall SND_PC_fn_vStopRecordDefault(long a)                            { (void)a; }
 
-void __stdcall SND_pc_fn_vStopMidiDefault(long a)                               { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vStopMidiDefault(long a)                               { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vStopCDDefault(long a)                                 { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vStopCDDefault(long a)                                 { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vSetStereoSxdDefault(long a)                           { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vSetStereoSxdDefault(long a)                           { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vSetSoundVolumeSxdDefault(long a)                      { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vSetSoundVolumeSxdDefault(long a)                      { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vSetReverseStereoSxdDefault(long a)                    { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vSetReverseStereoSxdDefault(long a)                    { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vSetEffectSxdDefault(long a)                           { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vSetEffectSxdDefault(long a)                           { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vSetDopplerFactorSxdDefault(long a)                    { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vSetDopplerFactorSxdDefault(long a)                    { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vSetDefaultRollOffSxdDefault(long a)                   { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vSetDefaultRollOffSxdDefault(long a)                   { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vResumeTransitionSxdDefault(long a)                    { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vResumeTransitionSxdDefault(long a)                    { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vResumeTransitionMidiDefault(long a)                   { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vResumeTransitionMidiDefault(long a)                   { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vResumeSxdDefault(long a)                              { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vResumeSxdDefault(long a)                              { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vResumeMidiDefault(long a)                             { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vResumeMidiDefault(long a)                             { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vResumeCDDefault(long a)                               { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vResumeCDDefault(long a)                               { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vResumeBufferSxdDefault(long a)                        { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vResumeBufferSxdDefault(long a)                        { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vRemoveCallbackSxdDefault(long a)                      { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vRemoveCallbackSxdDefault(long a)                      { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vRemoveCallbackMidiDefault(long a)                     { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vRemoveCallbackMidiDefault(long a)                     { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vRemoveCallbackCDDefault(long a)                       { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vRemoveCallbackCDDefault(long a)                       { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vPauseTransitionSxdDefault(long a)                     { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vPauseTransitionSxdDefault(long a)                     { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vPauseTransitionMidiDefault(long a)                    { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vPauseTransitionMidiDefault(long a)                    { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vPauseSxdDefault(long a)                               { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vPauseSxdDefault(long a)                               { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vPauseMidiDefault(long a)                              { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vPauseMidiDefault(long a)                              { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vPauseCDDefault(long a)                                { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vPauseCDDefault(long a)                                { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vPauseBufferSxdDefault(long a)                         { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vPauseBufferSxdDefault(long a)                         { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vDestroyMicroSxdDefault(long a)                        { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vDestroyMicroSxdDefault(long a)                        { (void)a; }  /* 0x00455CE0 */
 
-void __stdcall SND_pc_fn_vDeleteBufferSxdDefault(long a)                        { (void)a; }  /* 0x00455CE0 */
+void __stdcall SND_PC_fn_vDeleteBufferSxdDefault(long a)                        { (void)a; }  /* 0x00455CE0 */
 
 SndBool __stdcall SND_fn_bCanFreeDataADPCM(void)
 {
@@ -1214,7 +1214,7 @@ SndBool __stdcall SND_fn_bCanFreeDataADPCM(void)
 }
 
 /* 0x00455D10 */
-FARPROC __cdecl SND_pc_fn_pfnGetDriverProc(HMODULE hModule, char *pszName)
+FARPROC __cdecl SND_PC_fn_pfnGetDriverProc(HMODULE hModule, char *pszName)
 {
     FARPROC pfn;
     char szModuleName[0x100];
@@ -1231,14 +1231,14 @@ FARPROC __cdecl SND_pc_fn_pfnGetDriverProc(HMODULE hModule, char *pszName)
     return pfn;
 }
 
-void __cdecl SND_pc_fn_vLoadCanFreeDataMPEG(HMODULE hModule)
+void __cdecl SND_PC_fn_vLoadCanFreeDataMPEG(HMODULE hModule)
 {
     if (SND_g_lCanFreeMPEGLoaded == 0)
     {
         if (hModule == NULL ||
-            (g_pfn_SND_CanFreeDataMPEG_s = (t_SND_GetBoolFn)SND_pc_fn_pfnGetDriverProc(hModule, "_SND_fn_bCanFreeDataMPEG@0")) == NULL)
+            (g_pfn_SND_CanFreeDataMPEG_s = (t_SND_GetBoolFn)SND_PC_fn_pfnGetDriverProc(hModule, "_SND_fn_bCanFreeDataMPEG@0")) == NULL)
         {
-            g_pfn_SND_CanFreeDataMPEG_s = SND_pc_fn_bNop0;
+            g_pfn_SND_CanFreeDataMPEG_s = SND_PC_fn_bNop0;
         }
         SND_g_lCanFreeMPEGLoaded = 1;
     }
@@ -1276,200 +1276,200 @@ static t_SND_GetBoolFn      g_pfn_SND_GetNbVoiceOptimumSxd_s;       /* 0x004B875
 static t_SND_GetBoolFn      g_pfn_SND_GetNbVoiceWishedSxd_s;        /* 0x004B8754 */
 static t_SND_GetBoolFn      g_pfn_SND_GetMainFormatSxd_s;           /* 0x004B875C */
 
-void __cdecl SND_pc_fn_vLoadSxdProcs(HMODULE hModule)
+void __cdecl SND_PC_fn_vLoadSxdProcs(HMODULE hModule)
 {
     if (SND_g_lSxdProcsLoaded != 0) return;
 
-    SND_M_DbgSlotLoad(SND_M_g_pfnPlaySxd, t_SND_PlayDriverFn, "_SND_fn_lPlaySxd@20", SND_pc_fn_lPlaySxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_RemoveCallbackSxd_s, t_SND_PerTypeFn, "_SND_fn_vRemoveCallbackSxd@4", SND_pc_fn_vRemoveCallbackSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetParamSxd, t_SND_PerTypeSetParamFn, "_SND_fn_bSetParamSxd@8", SND_pc_fn_bSetParamSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_TestIsPlayingSxd, t_SND_PerTypeBoolFn, "_SND_fn_bTestIsPlayingSxd@4", SND_pc_fn_bTestIsPlayingSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_StopSxd, t_SND_PerTypeFn, "_SND_fn_vStopSxd@4", SND_pc_fn_vStopSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_PauseSxd, t_SND_PerTypeFn, "_SND_fn_vPauseSxd@4", SND_pc_fn_vPauseSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_ResumeSxd, t_SND_PerTypeFn, "_SND_fn_vResumeSxd@4", SND_pc_fn_vResumeSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetSoundVolumeSxd_s, t_SND_PerTypeFn, "_SND_fn_vSetSoundVolumeSxd@4", SND_pc_fn_vSetSoundVolumeSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_GetSoundVolumeSxd_s, t_SND_UcharVoidFn, "_SND_fn_ucGetSoundVolumeSxd@0", SND_pc_fn_ucGetSoundVolumeSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetStereoSxd,t_SND_PerTypeFn, "_SND_fn_vSetStereoSxd@4", SND_pc_fn_vSetStereoSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_GetStereoSxd,t_SND_GetBoolFn, "_SND_fn_bGetStereoSxd@0", SND_pc_fn_bGetStereoSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetReverseStereoSxd_s, t_SND_PerTypeFn, "_SND_fn_vSetReverseStereoSxd@4", SND_pc_fn_vSetReverseStereoSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_GetReverseStereoSxd_s, t_SND_GetBoolFn, "_SND_fn_bGetReverseStereoSxd@0", SND_pc_fn_bGetReverseStereoSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_InitSxd_s, t_SND_IntPtrFn, "_SND_fn_iInitSxd@4", SND_pc_fn_iInitSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_TestInitSxd_s, t_SND_GetBoolFn, "_SND_fn_bTestInitSxd@0", SND_pc_fn_bTestInitSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_DesInitSxd_s, t_SND_VoidFn, "_SND_fn_vDesInitSxd@0", SND_pc_fn_vDesInitSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetDopplerFactorSxd, t_SND_fn_vSetDopplerFactorSxd, "_SND_fn_vSetDopplerFactorSxd@4", SND_pc_fn_vSetDopplerFactorSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetEffectSxd, t_SND_PerTypeFn, "_SND_fn_vSetEffectSxd@4", SND_pc_fn_vSetEffectSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_CreateMicroSxd_s, t_SND_LongPtrFn, "_SND_fn_lCreateMicroSxd@4", SND_pc_fn_lCreateMicroSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetMicroParamSxd, t_SND_fn_vSetMicroParamSxd, "_SND_fn_vSetMicroParamSxd@8", SND_pc_fn_vSetMicroParamSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_DestroyMicroSxd_s, t_SND_PerTypeFn, "_SND_fn_vDestroyMicroSxd@4", SND_pc_fn_vDestroyMicroSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_CreateNewBufferSxd_s, t_SND_Play7Fn, "_SND_fn_lCreateNewBufferSxd@28", SND_pc_fn_lCreateNewBufferSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetParamBufferSxd_s, t_SND_Void2Fn, "_SND_fn_vSetParamBufferSxd@8", SND_pc_fn_vSetParamBufferSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_DeleteBufferSxd_s, t_SND_PerTypeFn, "_SND_fn_vDeleteBufferSxd@4", SND_pc_fn_vDeleteBufferSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_PauseBufferSxd_s, t_SND_PerTypeFn, "_SND_fn_vPauseBufferSxd@4", SND_pc_fn_vPauseBufferSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_ResumeBufferSxd_s, t_SND_PerTypeFn, "_SND_fn_vResumeBufferSxd@4", SND_pc_fn_vResumeBufferSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_GetPtrBufferSxd_s, t_SND_PtrPerTypeFn, "_SND_fn_pvGetPtrBufferSxd@4", SND_pc_fn_pvGetPtrBufferSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_CreateNewBufferExSxd_s, t_SND_Play4Fn, "_SND_fn_lCreateNewBufferExSxd@16", SND_pc_fn_lCreateNewBufferExSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_GetPosBufferExSxd_s, t_SND_PerTypeRealFn, "_SND_fn_lGetPosBufferExSxd@4", SND_pc_fn_lGetPosBufferExSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_PushBufferExSxd_s, t_SND_LongLongBoolFn, "_SND_fn_lPushBufferExSxd@8", SND_pc_fn_lPushBufferExSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_ConvertResDiskToMemSxd_s, t_SND_Void3Fn, "_SND_fn_vConvertResDiskToMemSxd@12", SND_pc_fn_vConvertResDiskToMemSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_LoadResScriptSxd_s, t_SND_LongLongBoolFn, "_SND_fn_bLoadResScriptSxd@8", SND_pc_fn_bLoadResScriptSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_LoadResBinarySxd_s, t_SND_LoadResFn, "_SND_fn_bLoadResBinarySxd@12", SND_pc_fn_bLoadResBinarySxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_UnLoadResSxd_s, t_SND_UnLoadResFn, "_SND_fn_vUnLoadResSxd@4", SND_pc_fn_vUnLoadResSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_IsResLoadedSxd_s, t_SND_PerTypeBoolFn, "_SND_fn_bIsResLoadedSxd@4", SND_pc_fn_bIsResLoadedSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_PlayTransitionExSxd_s, t_SND_PlayTransitionFn, "_SND_fn_lPlayTransitionExSxd@20", SND_pc_fn_lPlayTransitionExSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetParamTransitionSxd_s, t_SND_PerTypeSetParamFn, "_SND_fn_bSetParamTransitionSxd@8", SND_pc_fn_bSetParamTransitionSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetNextTransitionSxd_s, t_SND_NextTransitionFn, "_SND_fn_bSetNextTransitionSxd@8", SND_pc_fn_bSetNextTransitionSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_DoTransitionWithFadeSxd_s, t_SND_NextTransitionFn, "_SND_fn_bDoTransitionWithFadeSxd@8", SND_pc_fn_bDoTransitionWithFadeSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_DoTransitionWithFadeSxd2_s, t_SND_FadeTransition2Fn, "_SND_fn_bDoTransitionWithFadeSxd2@12", SND_pc_fn_bDoTransitionWithFadeSxd2Default);
-    SND_M_DbgSlotLoad(g_pfn_SND_StopTransitionSxd_s, t_SND_PerTypeFn, "_SND_fn_vStopTransitionSxd@4", SND_pc_fn_vStopTransitionSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_PauseTransitionSxd, t_SND_TransitionFn, "_SND_fn_vPauseTransitionSxd@4", SND_pc_fn_vPauseTransitionSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_ResumeTransitionSxd, t_SND_TransitionFn, "_SND_fn_vResumeTransitionSxd@4", SND_pc_fn_vResumeTransitionSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_CanFreeDataSample_s, t_SND_GetBoolFn, "_SND_fn_bCanFreeDataSample@0", SND_pc_fn_bCanFreeDataSampleDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_ReleaseDriverSxd, t_SND_DriverFn, "_SND_fn_vReleaseDriverSxd@0", SND_pc_fn_vReleaseDriverSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_RestoreDriverSxd, t_SND_DriverFn, "_SND_fn_vRestoreDriverSxd@0", SND_pc_fn_vRestoreDriverSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_ForceReleaseDriverSxd_s, t_SND_DriverFn, "_SND_fn_vForceReleaseDriverSxd@0", SND_pc_fn_vForceReleaseDriverSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_ForceRestoreDriverSxd_s, t_SND_DriverFn, "_SND_fn_vForceRestoreDriverSxd@0", SND_pc_fn_vForceRestoreDriverSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_GetPosSxd, t_SND_PerTypeRealFn, "_SND_fn_rGetPosSxd@4", SND_pc_fn_rGetPosSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_GetLengthSxd_s, t_SND_PerTypeRealFn, "_SND_fn_rGetLengthSxd@4", SND_pc_fn_rGetLengthSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_GetPosBufferSxd_s, t_SND_PerTypeRealFn, "_SND_fn_rGetPosBufferSxd@4", SND_pc_fn_rGetPosBufferSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_GetTargetLabelSxd_s, t_SND_Void2Fn, "_SND_fn_vGetTargetLabelSxd@8", SND_pc_fn_vGetTargetLabelSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetupTargetSxd_s, t_SND_VoidFn, "_SND_fn_vSetupTargetSxd@0", SND_pc_fn_vSetupTargetSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_CanSetupTargetSxd_s, t_SND_GetBoolFn, "_SND_fn_bCanSetupTargetSxd@0", SND_pc_fn_bCanSetupTargetSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SynchroSxd, t_SND_SynchroFn, "_SND_fn_vSynchroSxd@0", SND_pc_fn_vSynchroSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_Param3Dto2D_s, t_SND_Void2Fn, "_SND_fn_vParam3Dto2D@8", SND_pc_fn_vParam3Dto2DDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetDefaultRollOffSxd_s, t_SND_RollOffFn, "_SND_fn_vSetDefaultRollOffSxd@4", SND_pc_fn_vSetDefaultRollOffSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_CheckVersionResourceSxd_s, t_SND_PerTypeBoolFn, "_SND_fn_bCheckVersionResourceSxd@4", SND_pc_fn_bCheckVersionResourceSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetNbVoiceWishedSxd_s, t_SND_Void2Fn, "_SND_fn_vSetNbVoiceWishedSxd@8", SND_pc_fn_vSetNbVoiceWishedSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_GetNbVoiceOptimumSxd_s, t_SND_GetBoolFn, "_SND_fn_lGetNbVoiceOptimumSxd@0", SND_pc_fn_lGetNbVoiceOptimumSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_GetNbVoiceWishedSxd_s, t_SND_GetBoolFn, "_SND_fn_lGetNbVoiceWishedSxd@0", SND_pc_fn_lGetNbVoiceWishedSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_GetMainFormatSxd_s, t_SND_GetBoolFn, "_SND_fn_eGetMainFormatSxd@0", SND_pc_fn_eGetMainFormatSxdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetResourceStaticVolumeSxd_s, t_SND_LongLongBoolFn, "_SND_fn_bSetResourceStaticVolumeSxd@8", SND_pc_fn_bSetResourceStaticVolumeSxdDefault);
+    SND_M_DbgSlotLoad(SND_M_g_pfnPlaySxd, t_SND_PlayDriverFn, "_SND_fn_lPlaySxd@20", SND_PC_fn_lPlaySxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_RemoveCallbackSxd_s, t_SND_PerTypeFn, "_SND_fn_vRemoveCallbackSxd@4", SND_PC_fn_vRemoveCallbackSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetParamSxd, t_SND_PerTypeSetParamFn, "_SND_fn_bSetParamSxd@8", SND_PC_fn_bSetParamSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_TestIsPlayingSxd, t_SND_PerTypeBoolFn, "_SND_fn_bTestIsPlayingSxd@4", SND_PC_fn_bTestIsPlayingSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_StopSxd, t_SND_PerTypeFn, "_SND_fn_vStopSxd@4", SND_PC_fn_vStopSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_PauseSxd, t_SND_PerTypeFn, "_SND_fn_vPauseSxd@4", SND_PC_fn_vPauseSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_ResumeSxd, t_SND_PerTypeFn, "_SND_fn_vResumeSxd@4", SND_PC_fn_vResumeSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetSoundVolumeSxd_s, t_SND_PerTypeFn, "_SND_fn_vSetSoundVolumeSxd@4", SND_PC_fn_vSetSoundVolumeSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_GetSoundVolumeSxd_s, t_SND_UcharVoidFn, "_SND_fn_ucGetSoundVolumeSxd@0", SND_PC_fn_ucGetSoundVolumeSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetStereoSxd,t_SND_PerTypeFn, "_SND_fn_vSetStereoSxd@4", SND_PC_fn_vSetStereoSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_GetStereoSxd,t_SND_GetBoolFn, "_SND_fn_bGetStereoSxd@0", SND_PC_fn_bGetStereoSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetReverseStereoSxd_s, t_SND_PerTypeFn, "_SND_fn_vSetReverseStereoSxd@4", SND_PC_fn_vSetReverseStereoSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_GetReverseStereoSxd_s, t_SND_GetBoolFn, "_SND_fn_bGetReverseStereoSxd@0", SND_PC_fn_bGetReverseStereoSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_InitSxd_s, t_SND_IntPtrFn, "_SND_fn_iInitSxd@4", SND_PC_fn_iInitSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_TestInitSxd_s, t_SND_GetBoolFn, "_SND_fn_bTestInitSxd@0", SND_PC_fn_bTestInitSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_DesInitSxd_s, t_SND_VoidFn, "_SND_fn_vDesInitSxd@0", SND_PC_fn_vDesInitSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetDopplerFactorSxd, t_SND_fn_vSetDopplerFactorSxd, "_SND_fn_vSetDopplerFactorSxd@4", SND_PC_fn_vSetDopplerFactorSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetEffectSxd, t_SND_PerTypeFn, "_SND_fn_vSetEffectSxd@4", SND_PC_fn_vSetEffectSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_CreateMicroSxd_s, t_SND_LongPtrFn, "_SND_fn_lCreateMicroSxd@4", SND_PC_fn_lCreateMicroSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetMicroParamSxd, t_SND_fn_vSetMicroParamSxd, "_SND_fn_vSetMicroParamSxd@8", SND_PC_fn_vSetMicroParamSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_DestroyMicroSxd_s, t_SND_PerTypeFn, "_SND_fn_vDestroyMicroSxd@4", SND_PC_fn_vDestroyMicroSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_CreateNewBufferSxd_s, t_SND_Play7Fn, "_SND_fn_lCreateNewBufferSxd@28", SND_PC_fn_lCreateNewBufferSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetParamBufferSxd_s, t_SND_Void2Fn, "_SND_fn_vSetParamBufferSxd@8", SND_PC_fn_vSetParamBufferSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_DeleteBufferSxd_s, t_SND_PerTypeFn, "_SND_fn_vDeleteBufferSxd@4", SND_PC_fn_vDeleteBufferSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_PauseBufferSxd_s, t_SND_PerTypeFn, "_SND_fn_vPauseBufferSxd@4", SND_PC_fn_vPauseBufferSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_ResumeBufferSxd_s, t_SND_PerTypeFn, "_SND_fn_vResumeBufferSxd@4", SND_PC_fn_vResumeBufferSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_GetPtrBufferSxd_s, t_SND_PtrPerTypeFn, "_SND_fn_pvGetPtrBufferSxd@4", SND_PC_fn_pvGetPtrBufferSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_CreateNewBufferExSxd_s, t_SND_Play4Fn, "_SND_fn_lCreateNewBufferExSxd@16", SND_PC_fn_lCreateNewBufferExSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_GetPosBufferExSxd_s, t_SND_PerTypeRealFn, "_SND_fn_lGetPosBufferExSxd@4", SND_PC_fn_lGetPosBufferExSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_PushBufferExSxd_s, t_SND_LongLongBoolFn, "_SND_fn_lPushBufferExSxd@8", SND_PC_fn_lPushBufferExSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_ConvertResDiskToMemSxd_s, t_SND_Void3Fn, "_SND_fn_vConvertResDiskToMemSxd@12", SND_PC_fn_vConvertResDiskToMemSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_LoadResScriptSxd_s, t_SND_LongLongBoolFn, "_SND_fn_bLoadResScriptSxd@8", SND_PC_fn_bLoadResScriptSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_LoadResBinarySxd_s, t_SND_LoadResFn, "_SND_fn_bLoadResBinarySxd@12", SND_PC_fn_bLoadResBinarySxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_UnLoadResSxd_s, t_SND_UnLoadResFn, "_SND_fn_vUnLoadResSxd@4", SND_PC_fn_vUnLoadResSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_IsResLoadedSxd_s, t_SND_PerTypeBoolFn, "_SND_fn_bIsResLoadedSxd@4", SND_PC_fn_bIsResLoadedSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_PlayTransitionExSxd_s, t_SND_PlayTransitionFn, "_SND_fn_lPlayTransitionExSxd@20", SND_PC_fn_lPlayTransitionExSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetParamTransitionSxd_s, t_SND_PerTypeSetParamFn, "_SND_fn_bSetParamTransitionSxd@8", SND_PC_fn_bSetParamTransitionSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetNextTransitionSxd_s, t_SND_NextTransitionFn, "_SND_fn_bSetNextTransitionSxd@8", SND_PC_fn_bSetNextTransitionSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_DoTransitionWithFadeSxd_s, t_SND_NextTransitionFn, "_SND_fn_bDoTransitionWithFadeSxd@8", SND_PC_fn_bDoTransitionWithFadeSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_DoTransitionWithFadeSxd2_s, t_SND_FadeTransition2Fn, "_SND_fn_bDoTransitionWithFadeSxd2@12", SND_PC_fn_bDoTransitionWithFadeSxd2Default);
+    SND_M_DbgSlotLoad(g_pfn_SND_StopTransitionSxd_s, t_SND_PerTypeFn, "_SND_fn_vStopTransitionSxd@4", SND_PC_fn_vStopTransitionSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_PauseTransitionSxd, t_SND_TransitionFn, "_SND_fn_vPauseTransitionSxd@4", SND_PC_fn_vPauseTransitionSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_ResumeTransitionSxd, t_SND_TransitionFn, "_SND_fn_vResumeTransitionSxd@4", SND_PC_fn_vResumeTransitionSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_CanFreeDataSample_s, t_SND_GetBoolFn, "_SND_fn_bCanFreeDataSample@0", SND_PC_fn_bCanFreeDataSampleDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_ReleaseDriverSxd, t_SND_DriverFn, "_SND_fn_vReleaseDriverSxd@0", SND_PC_fn_vReleaseDriverSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_RestoreDriverSxd, t_SND_DriverFn, "_SND_fn_vRestoreDriverSxd@0", SND_PC_fn_vRestoreDriverSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_ForceReleaseDriverSxd_s, t_SND_DriverFn, "_SND_fn_vForceReleaseDriverSxd@0", SND_PC_fn_vForceReleaseDriverSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_ForceRestoreDriverSxd_s, t_SND_DriverFn, "_SND_fn_vForceRestoreDriverSxd@0", SND_PC_fn_vForceRestoreDriverSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_GetPosSxd, t_SND_PerTypeRealFn, "_SND_fn_rGetPosSxd@4", SND_PC_fn_rGetPosSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_GetLengthSxd_s, t_SND_PerTypeRealFn, "_SND_fn_rGetLengthSxd@4", SND_PC_fn_rGetLengthSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_GetPosBufferSxd_s, t_SND_PerTypeRealFn, "_SND_fn_rGetPosBufferSxd@4", SND_PC_fn_rGetPosBufferSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_GetTargetLabelSxd_s, t_SND_Void2Fn, "_SND_fn_vGetTargetLabelSxd@8", SND_PC_fn_vGetTargetLabelSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetupTargetSxd_s, t_SND_VoidFn, "_SND_fn_vSetupTargetSxd@0", SND_PC_fn_vSetupTargetSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_CanSetupTargetSxd_s, t_SND_GetBoolFn, "_SND_fn_bCanSetupTargetSxd@0", SND_PC_fn_bCanSetupTargetSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SynchroSxd, t_SND_SynchroFn, "_SND_fn_vSynchroSxd@0", SND_PC_fn_vSynchroSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_Param3Dto2D_s, t_SND_Void2Fn, "_SND_fn_vParam3Dto2D@8", SND_PC_fn_vParam3Dto2DDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetDefaultRollOffSxd_s, t_SND_RollOffFn, "_SND_fn_vSetDefaultRollOffSxd@4", SND_PC_fn_vSetDefaultRollOffSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_CheckVersionResourceSxd_s, t_SND_PerTypeBoolFn, "_SND_fn_bCheckVersionResourceSxd@4", SND_PC_fn_bCheckVersionResourceSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetNbVoiceWishedSxd_s, t_SND_Void2Fn, "_SND_fn_vSetNbVoiceWishedSxd@8", SND_PC_fn_vSetNbVoiceWishedSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_GetNbVoiceOptimumSxd_s, t_SND_GetBoolFn, "_SND_fn_lGetNbVoiceOptimumSxd@0", SND_PC_fn_lGetNbVoiceOptimumSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_GetNbVoiceWishedSxd_s, t_SND_GetBoolFn, "_SND_fn_lGetNbVoiceWishedSxd@0", SND_PC_fn_lGetNbVoiceWishedSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_GetMainFormatSxd_s, t_SND_GetBoolFn, "_SND_fn_eGetMainFormatSxd@0", SND_PC_fn_eGetMainFormatSxdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetResourceStaticVolumeSxd_s, t_SND_LongLongBoolFn, "_SND_fn_bSetResourceStaticVolumeSxd@8", SND_PC_fn_bSetResourceStaticVolumeSxdDefault);
 
     SND_g_lSxdProcsLoaded = 1;
 }
 
-void __cdecl SND_pc_fn_vLoadRecordProcs(HMODULE hModule)
+void __cdecl SND_PC_fn_vLoadRecordProcs(HMODULE hModule)
 {
     if (SND_g_lRecordProcsLoaded != 0) return;
 
-    SND_M_DbgSlotLoad(g_pfn_SND_TestFormatRecord_s, t_SND_RecTestFormatFn, "_SND_fn_bTestFormatRecord@8", SND_pc_fn_bTestFormatRecordDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_CreateBufferRecord_s, t_SND_RecCreateBufferFn, "_SND_fn_lCreateBufferRecord@8", SND_pc_fn_lCreateBufferRecordDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_IsBufferFullDuplexRecord_s, t_SND_PerTypeBoolFn, "_SND_fn_bIsBufferFullDuplexRecord@4", SND_pc_fn_bIsBufferFullDuplexRecordDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_StartRecord_s, t_SND_PerTypeBoolFn, "_SND_fn_bStartRecord@4", SND_pc_fn_bStartRecordDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_StopRecord_s, t_SND_PerTypeFn, "_SND_fn_vStopRecord@4", SND_pc_fn_vStopRecordDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_IsWorkingRecord_s, t_SND_PerTypeBoolFn, "_SND_fn_bIsWorkingRecord@4", SND_pc_fn_bIsWorkingRecordDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_PushBufferToRecord_s, t_SND_RecPushBufferFn, "_SND_fn_lPushBufferToRecord@12", SND_pc_fn_lPushBufferToRecordDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_ManageMsgForRecord_s, t_SND_PerTypeBoolFn, "_SND_fn_bManageMsgForRecord@4", SND_pc_fn_bManageMsgForRecordDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_InitRecord_s, t_SND_IntPtrFn, "_SND_fn_iInitRecord@4", SND_pc_fn_iInitRecordDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_DesInitRecord_s, t_SND_VoidFn, "_SND_fn_vDesInitRecord@0", SND_pc_fn_vDesInitRecordDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_GetInstantVuMeterRecord_s, t_SND_UcharVoidFn, "_SND_fn_ucGetInstantVuMeterRecord@0", SND_pc_fn_ucGetInstantVuMeterRecordDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_TestFormatRecord_s, t_SND_RecTestFormatFn, "_SND_fn_bTestFormatRecord@8", SND_PC_fn_bTestFormatRecordDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_CreateBufferRecord_s, t_SND_RecCreateBufferFn, "_SND_fn_lCreateBufferRecord@8", SND_PC_fn_lCreateBufferRecordDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_IsBufferFullDuplexRecord_s, t_SND_PerTypeBoolFn, "_SND_fn_bIsBufferFullDuplexRecord@4", SND_PC_fn_bIsBufferFullDuplexRecordDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_StartRecord_s, t_SND_PerTypeBoolFn, "_SND_fn_bStartRecord@4", SND_PC_fn_bStartRecordDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_StopRecord_s, t_SND_PerTypeFn, "_SND_fn_vStopRecord@4", SND_PC_fn_vStopRecordDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_IsWorkingRecord_s, t_SND_PerTypeBoolFn, "_SND_fn_bIsWorkingRecord@4", SND_PC_fn_bIsWorkingRecordDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_PushBufferToRecord_s, t_SND_RecPushBufferFn, "_SND_fn_lPushBufferToRecord@12", SND_PC_fn_lPushBufferToRecordDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_ManageMsgForRecord_s, t_SND_PerTypeBoolFn, "_SND_fn_bManageMsgForRecord@4", SND_PC_fn_bManageMsgForRecordDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_InitRecord_s, t_SND_IntPtrFn, "_SND_fn_iInitRecord@4", SND_PC_fn_iInitRecordDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_DesInitRecord_s, t_SND_VoidFn, "_SND_fn_vDesInitRecord@0", SND_PC_fn_vDesInitRecordDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_GetInstantVuMeterRecord_s, t_SND_UcharVoidFn, "_SND_fn_ucGetInstantVuMeterRecord@0", SND_PC_fn_ucGetInstantVuMeterRecordDefault);
 
     SND_g_lRecordProcsLoaded = 1;
 }
 
-void __cdecl SND_pc_fn_vLoadMidiCdProcs(HMODULE hModule)
+void __cdecl SND_PC_fn_vLoadMidiCdProcs(HMODULE hModule)
 {
     if (SND_g_lMidiCdProcsLoaded != 0) return;
 
-    SND_M_DbgSlotLoad(g_pfn_SND_LoadResScriptMidi_s, t_SND_LongLongBoolFn, "_SND_fn_bLoadResScriptMidi@8", SND_pc_fn_bLoadResScriptMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_LoadResBinaryMidi_s, t_SND_LoadResFn, "_SND_fn_bLoadResBinaryMidi@12", SND_pc_fn_bLoadResBinaryMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_IsResLoadedMidi_s, t_SND_PerTypeBoolFn, "_SND_fn_bIsResLoadedMidi@4", SND_pc_fn_bIsResLoadedMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetParamMidi, t_SND_PerTypeSetParamFn, "_SND_fn_bSetParamMidi@8", SND_pc_fn_bSetParamMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_TestInitMidi_s, t_SND_GetBoolFn, "_SND_fn_bTestInitMidi@0", SND_pc_fn_bTestInitMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_TestIsPlayingMidi, t_SND_PerTypeBoolFn, "_SND_fn_bTestIsPlayingMidi@4", SND_pc_fn_bTestIsPlayingMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_InitMidi_s, t_SND_IntPtrFn, "_SND_fn_iInitMidi@4", SND_pc_fn_iInitMidiDefault);
-    SND_M_DbgSlotLoad(SND_M_g_pfnPlayMidi, t_SND_PlayDriverFn, "_SND_fn_lPlayMidi@20", SND_pc_fn_lPlayMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_PlayMidiWithFade_s, t_SND_Play7Fn, "_SND_fn_lPlayMidiWithFade@28", SND_pc_fn_lPlayMidiWithFadeDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_DesInitMidi_s, t_SND_VoidFn, "_SND_fn_vDesInitMidi@0", SND_pc_fn_vDesInitMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_PauseMidi, t_SND_PerTypeFn, "_SND_fn_vPauseMidi@4", SND_pc_fn_vPauseMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_ResumeMidi, t_SND_PerTypeFn, "_SND_fn_vResumeMidi@4", SND_pc_fn_vResumeMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_RemoveCallbackMidi_s, t_SND_PerTypeFn, "_SND_fn_vRemoveCallbackMidi@4", SND_pc_fn_vRemoveCallbackMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_StopMidi, t_SND_PerTypeFn, "_SND_fn_vStopMidi@4", SND_pc_fn_vStopMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_UnLoadResMidi_s, t_SND_UnLoadResFn, "_SND_fn_vUnLoadResMidi@4", SND_pc_fn_vUnLoadResMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_CanFreeDataMidi_s, t_SND_GetBoolFn, "_SND_fn_bCanFreeDataMidi@0", SND_pc_fn_bCanFreeDataMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_ReleaseDriverMidi, t_SND_DriverFn, "_SND_fn_vReleaseDriverMidi@0", SND_pc_fn_vReleaseDriverMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_RestoreDriverMidi, t_SND_DriverFn, "_SND_fn_vRestoreDriverMidi@0", SND_pc_fn_vRestoreDriverMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_GetPosMidi, t_SND_PerTypeRealFn, "_SND_fn_rGetPosMidi@4", SND_pc_fn_rGetPosMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_GetLengthMidi_s, t_SND_PerTypeRealFn, "_SND_fn_rGetLengthMidi@4", SND_pc_fn_rGetLengthMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SynchroMidi, t_SND_SynchroFn, "_SND_fn_vSynchroMidi@0", SND_pc_fn_vSynchroMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_PlayTransitionMidi_s, t_SND_PlayTransitionFn, "_SND_fn_lPlayTransitionMidi@20", SND_pc_fn_lPlayTransitionMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetParamTransitionMidi_s, t_SND_PerTypeSetParamFn, "_SND_fn_bSetParamTransitionMidi@8", SND_pc_fn_bSetParamTransitionMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetNextTransitionMidi_s, t_SND_NextTransitionFn, "_SND_fn_bSetNextTransitionMidi@8", SND_pc_fn_bSetNextTransitionMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_StopTransitionMidi_s, t_SND_PerTypeFn, "_SND_fn_vStopTransitionMidi@4", SND_pc_fn_vStopTransitionMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_ResumeTransitionMidi, t_SND_TransitionFn, "_SND_fn_vResumeTransitionMidi@4", SND_pc_fn_vResumeTransitionMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_PauseTransitionMidi, t_SND_TransitionFn, "_SND_fn_vPauseTransitionMidi@4", SND_pc_fn_vPauseTransitionMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_DoTransitionWithFadeMidi_s, t_SND_NextTransitionFn, "_SND_fn_bDoTransitionWithFadeMidi@8", SND_pc_fn_bDoTransitionWithFadeMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_DoTransitionWithFadeMidi2_s, t_SND_FadeTransition2Fn, "_SND_fn_bDoTransitionWithFadeMidi2@12", SND_pc_fn_bDoTransitionWithFadeMidi2Default);
-    SND_M_DbgSlotLoad(g_pfn_SND_LoadResScriptCd_s, t_SND_LongLongBoolFn, "_SND_fn_bLoadResScriptCd@8", SND_pc_fn_bLoadResScriptCdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_LoadResBinaryCd_s, t_SND_LoadResFn, "_SND_fn_bLoadResBinaryCd@12", SND_pc_fn_bLoadResBinaryCdDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetParamCD, t_SND_PerTypeSetParamFn, "_SND_fn_bSetParamCD@8", SND_pc_fn_bSetParamCDDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_TestInitCD_s, t_SND_GetBoolFn, "_SND_fn_bTestInitCD@0", SND_pc_fn_bTestInitCDDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_TestIsPlayingCD, t_SND_PerTypeBoolFn, "_SND_fn_bTestIsPlayingCD@4", SND_pc_fn_bTestIsPlayingCDDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_InitCD_s, t_SND_IntPtrFn, "_SND_fn_iInitCD@4", SND_pc_fn_iInitCDDefault);
-    SND_M_DbgSlotLoad(SND_M_g_pfnPlayCD, t_SND_PlayDriverFn, "_SND_fn_lPlayCD@20", SND_pc_fn_lPlayCDDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_DesInitCD_s, t_SND_VoidFn, "_SND_fn_vDesInitCD@0", SND_pc_fn_vDesInitCDDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_PauseCD, t_SND_PerTypeFn, "_SND_fn_vPauseCD@4", SND_pc_fn_vPauseCDDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_RemoveCallbackCD_s, t_SND_PerTypeFn, "_SND_fn_vRemoveCallbackCD@4", SND_pc_fn_vRemoveCallbackCDDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_ResumeCD, t_SND_PerTypeFn, "_SND_fn_vResumeCD@4", SND_pc_fn_vResumeCDDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_StopCD, t_SND_PerTypeFn, "_SND_fn_vStopCD@4", SND_pc_fn_vStopCDDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_ReleaseDriverCD, t_SND_DriverFn, "_SND_fn_vReleaseDriverCD@0", SND_pc_fn_vReleaseDriverCDDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_RestoreDriverCD, t_SND_DriverFn, "_SND_fn_vRestoreDriverCD@0", SND_pc_fn_vRestoreDriverCDDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_GetPosCD, t_SND_PerTypeRealFn, "_SND_fn_rGetPosCD@4", SND_pc_fn_rGetPosCDDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_GetLengthCD_s, t_SND_PerTypeRealFn, "_SND_fn_rGetLengthCD@4", SND_pc_fn_rGetLengthCDDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SynchroCD, t_SND_SynchroFn, "_SND_fn_vSynchroCD@0", SND_pc_fn_vSynchroCDDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SynchroMidi, t_SND_SynchroFn, "_SND_fn_vSynchroMidi@0", SND_pc_fn_vSynchroMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_CheckVersionResourceCD_s, t_SND_PerTypeBoolFn, "_SND_fn_bCheckVersionResourceCD@4", SND_pc_fn_bCheckVersionResourceCDDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_CheckVersionResourceMidi_s, t_SND_PerTypeBoolFn, "_SND_fn_bCheckVersionResourceMidi@4", SND_pc_fn_bCheckVersionResourceMidiDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetResourceStaticVolumeCD_s, t_SND_LongLongBoolFn, "_SND_fn_bSetResourceStaticVolumeCD@8", SND_pc_fn_bSetResourceStaticVolumeCDDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetResourceStaticVolumeMidi_s, t_SND_LongLongBoolFn, "_SND_fn_bSetResourceStaticVolumeMidi@8", SND_pc_fn_bSetResourceStaticVolumeMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_LoadResScriptMidi_s, t_SND_LongLongBoolFn, "_SND_fn_bLoadResScriptMidi@8", SND_PC_fn_bLoadResScriptMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_LoadResBinaryMidi_s, t_SND_LoadResFn, "_SND_fn_bLoadResBinaryMidi@12", SND_PC_fn_bLoadResBinaryMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_IsResLoadedMidi_s, t_SND_PerTypeBoolFn, "_SND_fn_bIsResLoadedMidi@4", SND_PC_fn_bIsResLoadedMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetParamMidi, t_SND_PerTypeSetParamFn, "_SND_fn_bSetParamMidi@8", SND_PC_fn_bSetParamMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_TestInitMidi_s, t_SND_GetBoolFn, "_SND_fn_bTestInitMidi@0", SND_PC_fn_bTestInitMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_TestIsPlayingMidi, t_SND_PerTypeBoolFn, "_SND_fn_bTestIsPlayingMidi@4", SND_PC_fn_bTestIsPlayingMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_InitMidi_s, t_SND_IntPtrFn, "_SND_fn_iInitMidi@4", SND_PC_fn_iInitMidiDefault);
+    SND_M_DbgSlotLoad(SND_M_g_pfnPlayMidi, t_SND_PlayDriverFn, "_SND_fn_lPlayMidi@20", SND_PC_fn_lPlayMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_PlayMidiWithFade_s, t_SND_Play7Fn, "_SND_fn_lPlayMidiWithFade@28", SND_PC_fn_lPlayMidiWithFadeDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_DesInitMidi_s, t_SND_VoidFn, "_SND_fn_vDesInitMidi@0", SND_PC_fn_vDesInitMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_PauseMidi, t_SND_PerTypeFn, "_SND_fn_vPauseMidi@4", SND_PC_fn_vPauseMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_ResumeMidi, t_SND_PerTypeFn, "_SND_fn_vResumeMidi@4", SND_PC_fn_vResumeMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_RemoveCallbackMidi_s, t_SND_PerTypeFn, "_SND_fn_vRemoveCallbackMidi@4", SND_PC_fn_vRemoveCallbackMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_StopMidi, t_SND_PerTypeFn, "_SND_fn_vStopMidi@4", SND_PC_fn_vStopMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_UnLoadResMidi_s, t_SND_UnLoadResFn, "_SND_fn_vUnLoadResMidi@4", SND_PC_fn_vUnLoadResMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_CanFreeDataMidi_s, t_SND_GetBoolFn, "_SND_fn_bCanFreeDataMidi@0", SND_PC_fn_bCanFreeDataMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_ReleaseDriverMidi, t_SND_DriverFn, "_SND_fn_vReleaseDriverMidi@0", SND_PC_fn_vReleaseDriverMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_RestoreDriverMidi, t_SND_DriverFn, "_SND_fn_vRestoreDriverMidi@0", SND_PC_fn_vRestoreDriverMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_GetPosMidi, t_SND_PerTypeRealFn, "_SND_fn_rGetPosMidi@4", SND_PC_fn_rGetPosMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_GetLengthMidi_s, t_SND_PerTypeRealFn, "_SND_fn_rGetLengthMidi@4", SND_PC_fn_rGetLengthMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SynchroMidi, t_SND_SynchroFn, "_SND_fn_vSynchroMidi@0", SND_PC_fn_vSynchroMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_PlayTransitionMidi_s, t_SND_PlayTransitionFn, "_SND_fn_lPlayTransitionMidi@20", SND_PC_fn_lPlayTransitionMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetParamTransitionMidi_s, t_SND_PerTypeSetParamFn, "_SND_fn_bSetParamTransitionMidi@8", SND_PC_fn_bSetParamTransitionMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetNextTransitionMidi_s, t_SND_NextTransitionFn, "_SND_fn_bSetNextTransitionMidi@8", SND_PC_fn_bSetNextTransitionMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_StopTransitionMidi_s, t_SND_PerTypeFn, "_SND_fn_vStopTransitionMidi@4", SND_PC_fn_vStopTransitionMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_ResumeTransitionMidi, t_SND_TransitionFn, "_SND_fn_vResumeTransitionMidi@4", SND_PC_fn_vResumeTransitionMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_PauseTransitionMidi, t_SND_TransitionFn, "_SND_fn_vPauseTransitionMidi@4", SND_PC_fn_vPauseTransitionMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_DoTransitionWithFadeMidi_s, t_SND_NextTransitionFn, "_SND_fn_bDoTransitionWithFadeMidi@8", SND_PC_fn_bDoTransitionWithFadeMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_DoTransitionWithFadeMidi2_s, t_SND_FadeTransition2Fn, "_SND_fn_bDoTransitionWithFadeMidi2@12", SND_PC_fn_bDoTransitionWithFadeMidi2Default);
+    SND_M_DbgSlotLoad(g_pfn_SND_LoadResScriptCd_s, t_SND_LongLongBoolFn, "_SND_fn_bLoadResScriptCd@8", SND_PC_fn_bLoadResScriptCdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_LoadResBinaryCd_s, t_SND_LoadResFn, "_SND_fn_bLoadResBinaryCd@12", SND_PC_fn_bLoadResBinaryCdDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetParamCD, t_SND_PerTypeSetParamFn, "_SND_fn_bSetParamCD@8", SND_PC_fn_bSetParamCDDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_TestInitCD_s, t_SND_GetBoolFn, "_SND_fn_bTestInitCD@0", SND_PC_fn_bTestInitCDDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_TestIsPlayingCD, t_SND_PerTypeBoolFn, "_SND_fn_bTestIsPlayingCD@4", SND_PC_fn_bTestIsPlayingCDDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_InitCD_s, t_SND_IntPtrFn, "_SND_fn_iInitCD@4", SND_PC_fn_iInitCDDefault);
+    SND_M_DbgSlotLoad(SND_M_g_pfnPlayCD, t_SND_PlayDriverFn, "_SND_fn_lPlayCD@20", SND_PC_fn_lPlayCDDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_DesInitCD_s, t_SND_VoidFn, "_SND_fn_vDesInitCD@0", SND_PC_fn_vDesInitCDDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_PauseCD, t_SND_PerTypeFn, "_SND_fn_vPauseCD@4", SND_PC_fn_vPauseCDDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_RemoveCallbackCD_s, t_SND_PerTypeFn, "_SND_fn_vRemoveCallbackCD@4", SND_PC_fn_vRemoveCallbackCDDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_ResumeCD, t_SND_PerTypeFn, "_SND_fn_vResumeCD@4", SND_PC_fn_vResumeCDDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_StopCD, t_SND_PerTypeFn, "_SND_fn_vStopCD@4", SND_PC_fn_vStopCDDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_ReleaseDriverCD, t_SND_DriverFn, "_SND_fn_vReleaseDriverCD@0", SND_PC_fn_vReleaseDriverCDDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_RestoreDriverCD, t_SND_DriverFn, "_SND_fn_vRestoreDriverCD@0", SND_PC_fn_vRestoreDriverCDDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_GetPosCD, t_SND_PerTypeRealFn, "_SND_fn_rGetPosCD@4", SND_PC_fn_rGetPosCDDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_GetLengthCD_s, t_SND_PerTypeRealFn, "_SND_fn_rGetLengthCD@4", SND_PC_fn_rGetLengthCDDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SynchroCD, t_SND_SynchroFn, "_SND_fn_vSynchroCD@0", SND_PC_fn_vSynchroCDDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SynchroMidi, t_SND_SynchroFn, "_SND_fn_vSynchroMidi@0", SND_PC_fn_vSynchroMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_CheckVersionResourceCD_s, t_SND_PerTypeBoolFn, "_SND_fn_bCheckVersionResourceCD@4", SND_PC_fn_bCheckVersionResourceCDDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_CheckVersionResourceMidi_s, t_SND_PerTypeBoolFn, "_SND_fn_bCheckVersionResourceMidi@4", SND_PC_fn_bCheckVersionResourceMidiDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetResourceStaticVolumeCD_s, t_SND_LongLongBoolFn, "_SND_fn_bSetResourceStaticVolumeCD@8", SND_PC_fn_bSetResourceStaticVolumeCDDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetResourceStaticVolumeMidi_s, t_SND_LongLongBoolFn, "_SND_fn_bSetResourceStaticVolumeMidi@8", SND_PC_fn_bSetResourceStaticVolumeMidiDefault);
 
     SND_g_lMidiCdProcsLoaded = 1;
 }
 
 /* 0x00457040 */
-void __cdecl SND_pc_fn_vLoadDbgProcs(HMODULE hModule)
+void __cdecl SND_PC_fn_vLoadDbgProcs(HMODULE hModule)
 {
     if (SND_g_lDbgProcsLoaded != 0) return;
 
-    SND_M_DbgSlotLoad(g_pfn_SND_LaunchSupervisater_s, t_SND_VoidPtrFn, "_SND_fn_vLaunchSupervisater@4", SND_pc_fn_vLaunchSupervisaterDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_KillSupervisater_s, t_SND_VoidFn, "_SND_fn_vKillSupervisater@0", SND_pc_fn_vKillSupervisaterDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetSupervisaterActive_s, t_SND_VoidFn, "_SND_fn_vSetSupervisaterActive@0", SND_pc_fn_vSetSupervisaterActiveDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_IsSupervisaterActive_s, t_SND_GetBoolFn, "_SND_fn_bIsSupervisaterActive@0", SND_pc_fn_bIsSupervisaterActiveDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetProjectTitle_s, t_SND_VoidPtrFn, "_dbgSND_fn_vSetProjectTitleForSuperVisater@4", SND_pc_fn_vSetProjectTitleForSuperVisaterDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_AddEventToObject, t_SND_fn_vAddEventToObject, "_dbgSND_fn_vAddEventToObject@16", SND_pc_fn_vAddEventToObjectDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_KillEventToObject, t_SND_fn_vKillEventToObject, "_dbgSND_fn_vKillEventToObject@8", SND_pc_fn_vKillEventToObjectDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetPosObject, t_SND_cbMicroPost, "_dbgSND_fn_vSetPosObject@8", SND_pc_fn_vSetPosObjectDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_AddMicro_s, t_SND_PerTypeFn, "_dbgSND_fn_vAddMicro@4", SND_pc_fn_vAddMicroDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_KillMicro_s, t_SND_PerTypeFn, "_dbgSND_fn_vKillMicro@4", SND_pc_fn_vKillMicroDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetPosMicro, t_SND_fn_vSetPosMicro, "_dbgSND_fn_vSetPosMicro@8", SND_pc_fn_vSetPosMicroDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_AddHistoric, t_SND_fn_vAddHistoric, "_dbgSND_fn_vAddHistoric@20", SND_pc_fn_vAddHistoricDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_KillVolumeLine_s, t_SND_PerTypeFn, "_dbgSND_fn_vKillVolumeLine@4", SND_pc_fn_vKillVolumeLineDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_AddVolumeLine, t_SND_fn_vAddVolumeLine, "_dbgSND_fn_vAddVolumeLine@4", SND_pc_fn_vAddVolumeLineDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetVolumeLine, t_SND_fn_vSetVolumeLine, "_dbgSND_fn_vSetVolumeLine@8", SND_pc_fn_vSetVolumeLineDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_LoadBank_s, t_SND_PerTypeFn, "_dbgSND_fn_vLoadBank@4", SND_pc_fn_vLoadBankDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_UnLoadBank_s, t_SND_PerTypeFn, "_dbgSND_fn_vUnLoadBank@4", SND_pc_fn_vUnLoadBankDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_AddVoiceSample_s, t_SND_Void3Fn, "_dbgSND_fn_vAddVoiceSample@12", SND_pc_fn_vAddVoiceSampleDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetParVoiceSample_s, t_SND_Void2Fn, "_dbgSND_fn_vSetParVoiceSample@8", SND_pc_fn_vSetParVoiceSampleDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_DelVoiceSample_s, t_SND_PerTypeFn, "_dbgSND_fn_vDelVoiceSample@4", SND_pc_fn_vDelVoiceSampleDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_PauseVoiceSample_s, t_SND_PerTypeFn, "_dbgSND_fn_vPauseVoiceSample@4", SND_pc_fn_vPauseVoiceSampleDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_ResumeVoiceSample_s, t_SND_PerTypeFn, "_dbgSND_fn_vResumeVoiceSample@4", SND_pc_fn_vResumeVoiceSampleDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_SetProcessTimeSample_s, t_SND_PerTypeFn, "_dbgSND_fn_vSetProcessTimeSample@4", SND_pc_fn_vSetProcessTimeSampleDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_GetSelectedResource_s, t_SND_PtrVoidFn, "_dbgSND_fn_pstGetSelectedResource@0", SND_pc_fn_pstGetSelectedResourceDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_DoesSelectResource_s, t_SND_GetBoolFn, "_dbgSND_fn_bDoesSupervisaterSelectResource@0", SND_pc_fn_bDoesSupervisaterSelectResourceDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_RajListesSxdVirtual2_s, t_SND_VoidPtrFn, "_dbgSND_fn_vRajListesSxdVirtual2@4", SND_pc_fn_vRajListesSxdVirtual2Default);
-    SND_M_DbgSlotLoad(g_pfn_SND_InitListesSxdVirtual_s, t_SND_Void2Fn, "_dbgSND_fn_vInitListesSxdVirtual@8", SND_pc_fn_vInitListesSxdVirtualDefault);
-    SND_M_DbgSlotLoad(g_pfn_SND_RefreshSupervisater_s, t_SND_VoidFn, "_dbgSND_fn_vRefreshSupervisater@0", SND_pc_fn_vRefreshSupervisaterDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_LaunchSupervisater_s, t_SND_VoidPtrFn, "_SND_fn_vLaunchSupervisater@4", SND_PC_fn_vLaunchSupervisaterDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_KillSupervisater_s, t_SND_VoidFn, "_SND_fn_vKillSupervisater@0", SND_PC_fn_vKillSupervisaterDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetSupervisaterActive_s, t_SND_VoidFn, "_SND_fn_vSetSupervisaterActive@0", SND_PC_fn_vSetSupervisaterActiveDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_IsSupervisaterActive_s, t_SND_GetBoolFn, "_SND_fn_bIsSupervisaterActive@0", SND_PC_fn_bIsSupervisaterActiveDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetProjectTitle_s, t_SND_VoidPtrFn, "_dbgSND_fn_vSetProjectTitleForSuperVisater@4", SND_PC_fn_vSetProjectTitleForSuperVisaterDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_AddEventToObject, t_SND_fn_vAddEventToObject, "_dbgSND_fn_vAddEventToObject@16", SND_PC_fn_vAddEventToObjectDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_KillEventToObject, t_SND_fn_vKillEventToObject, "_dbgSND_fn_vKillEventToObject@8", SND_PC_fn_vKillEventToObjectDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetPosObject, t_SND_cbMicroPost, "_dbgSND_fn_vSetPosObject@8", SND_PC_fn_vSetPosObjectDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_AddMicro_s, t_SND_PerTypeFn, "_dbgSND_fn_vAddMicro@4", SND_PC_fn_vAddMicroDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_KillMicro_s, t_SND_PerTypeFn, "_dbgSND_fn_vKillMicro@4", SND_PC_fn_vKillMicroDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetPosMicro, t_SND_fn_vSetPosMicro, "_dbgSND_fn_vSetPosMicro@8", SND_PC_fn_vSetPosMicroDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_AddHistoric, t_SND_fn_vAddHistoric, "_dbgSND_fn_vAddHistoric@20", SND_PC_fn_vAddHistoricDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_KillVolumeLine_s, t_SND_PerTypeFn, "_dbgSND_fn_vKillVolumeLine@4", SND_PC_fn_vKillVolumeLineDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_AddVolumeLine, t_SND_fn_vAddVolumeLine, "_dbgSND_fn_vAddVolumeLine@4", SND_PC_fn_vAddVolumeLineDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetVolumeLine, t_SND_fn_vSetVolumeLine, "_dbgSND_fn_vSetVolumeLine@8", SND_PC_fn_vSetVolumeLineDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_LoadBank_s, t_SND_PerTypeFn, "_dbgSND_fn_vLoadBank@4", SND_PC_fn_vLoadBankDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_UnLoadBank_s, t_SND_PerTypeFn, "_dbgSND_fn_vUnLoadBank@4", SND_PC_fn_vUnLoadBankDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_AddVoiceSample_s, t_SND_Void3Fn, "_dbgSND_fn_vAddVoiceSample@12", SND_PC_fn_vAddVoiceSampleDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetParVoiceSample_s, t_SND_Void2Fn, "_dbgSND_fn_vSetParVoiceSample@8", SND_PC_fn_vSetParVoiceSampleDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_DelVoiceSample_s, t_SND_PerTypeFn, "_dbgSND_fn_vDelVoiceSample@4", SND_PC_fn_vDelVoiceSampleDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_PauseVoiceSample_s, t_SND_PerTypeFn, "_dbgSND_fn_vPauseVoiceSample@4", SND_PC_fn_vPauseVoiceSampleDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_ResumeVoiceSample_s, t_SND_PerTypeFn, "_dbgSND_fn_vResumeVoiceSample@4", SND_PC_fn_vResumeVoiceSampleDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_SetProcessTimeSample_s, t_SND_PerTypeFn, "_dbgSND_fn_vSetProcessTimeSample@4", SND_PC_fn_vSetProcessTimeSampleDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_GetSelectedResource_s, t_SND_PtrVoidFn, "_dbgSND_fn_pstGetSelectedResource@0", SND_PC_fn_pstGetSelectedResourceDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_DoesSelectResource_s, t_SND_GetBoolFn, "_dbgSND_fn_bDoesSupervisaterSelectResource@0", SND_PC_fn_bDoesSupervisaterSelectResourceDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_RajListesSxdVirtual2_s, t_SND_VoidPtrFn, "_dbgSND_fn_vRajListesSxdVirtual2@4", SND_PC_fn_vRajListesSxdVirtual2Default);
+    SND_M_DbgSlotLoad(g_pfn_SND_InitListesSxdVirtual_s, t_SND_Void2Fn, "_dbgSND_fn_vInitListesSxdVirtual@8", SND_PC_fn_vInitListesSxdVirtualDefault);
+    SND_M_DbgSlotLoad(g_pfn_SND_RefreshSupervisater_s, t_SND_VoidFn, "_dbgSND_fn_vRefreshSupervisater@0", SND_PC_fn_vRefreshSupervisaterDefault);
 
     SND_g_lDbgProcsLoaded = 1;
 }
 
-void __cdecl SND_pc_fn_vLoadCanFreeDataADPCM(HMODULE hModule)
+void __cdecl SND_PC_fn_vLoadCanFreeDataADPCM(HMODULE hModule)
 {
     if (SND_g_lCanFreeADPCMLoaded == 0)
     {
         if (hModule == NULL ||
-            (g_pfn_SND_CanFreeDataADPCM_s = (t_SND_GetBoolFn)SND_pc_fn_pfnGetDriverProc(hModule, "_SND_fn_bCanFreeDataADPCM@0")) == NULL)
+            (g_pfn_SND_CanFreeDataADPCM_s = (t_SND_GetBoolFn)SND_PC_fn_pfnGetDriverProc(hModule, "_SND_fn_bCanFreeDataADPCM@0")) == NULL)
         {
-            g_pfn_SND_CanFreeDataADPCM_s = SND_pc_fn_bNop0;
+            g_pfn_SND_CanFreeDataADPCM_s = SND_PC_fn_bNop0;
         }
         SND_g_lCanFreeADPCMLoaded = 1;
     }
@@ -1639,12 +1639,12 @@ static t_SND_Void2Fn g_pfn_SND_InitListesSxdVirtual_s = NULL;   /* 0x004B88CC */
 static t_SND_VoidFn g_pfn_SND_RefreshSupervisater_s = NULL;   /* 0x004B88D0 */
 static t_SND_GetBoolFn g_pfn_SND_CanFreeDataADPCM_s = NULL;   /* 0x004B88D4 */
 
-HMODULE SND_pc_hModuleSxd = NULL;   /* 0x004B88D8 */
-HMODULE SND_pc_hModuleCd = NULL;   /* 0x004B88DC */
-HMODULE SND_pc_hModuleMpeg = NULL;   /* 0x004B88E0 */
-HMODULE SND_pc_hModuleDbg = NULL;   /* 0x004B88E4 */
-HMODULE SND_pc_hModuleAdpcm = NULL;   /* 0x004B88E8 */
-HMODULE SND_pc_hModuleRecord = NULL;   /* 0x004B88EC */
+HMODULE SND_PC_hModuleSxd = NULL;   /* 0x004B88D8 */
+HMODULE SND_PC_hModuleCd = NULL;   /* 0x004B88DC */
+HMODULE SND_PC_hModuleMpeg = NULL;   /* 0x004B88E0 */
+HMODULE SND_PC_hModuleDbg = NULL;   /* 0x004B88E4 */
+HMODULE SND_PC_hModuleAdpcm = NULL;   /* 0x004B88E8 */
+HMODULE SND_PC_hModuleRecord = NULL;   /* 0x004B88EC */
 
 static long SND_g_lCanFreeMPEGLoaded = 0;   /* 0x004B88F4 */
 static long SND_g_lSxdProcsLoaded = 0;   /* 0x004B88F8 */

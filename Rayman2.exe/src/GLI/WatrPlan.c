@@ -199,9 +199,6 @@ void __cdecl GLI_DoSinusEffetOnRLI(struct GLI_tdstInternalGlobalValuesFor3dEngin
                                                   long   lFirstVertex,
                                                   long   lNbVertices)
 {
-    MTH_tdxReal *pfRLIAmp  = a3_lSinRLIAmp;
-    MTH_tdxReal *pfRLIBase = a3_lSinRLIBase;
-    MTH_tdxReal *pfBase = a3_xSinEffectBase;
     MTH_tdxReal      *p_xColor;
     MTH_tdxReal      *p_xLastColor;
     MTH3D_tdstVector *p_stPoint;
@@ -214,14 +211,14 @@ void __cdecl GLI_DoSinusEffetOnRLI(struct GLI_tdstInternalGlobalValuesFor3dEngin
     p_stPoint = p_stGlobals->p_stObj->d_stListOfPoints;
     for (; p_xColor < p_xLastColor;) {
 
-        fIdx = (pfBase[0] + (p_stPoint->xY + p_stPoint->xZ + p_stPoint->xX)
+        fIdx = (a3_xSinEffectBase[0] + (p_stPoint->xY + p_stPoint->xZ + p_stPoint->xX)
                 + GLI_PC_g_xFloatToIntMagic) * GLI_PC_xSinusPhaseScale;
         uIdx = (*(unsigned long *)&fIdx) & 0x3f;
 
         pfCos = &a64_fSinTable[uIdx];
-        *p_xColor++ = pfRLIAmp[0] * *pfCos + pfRLIBase[0];
-        *p_xColor++ = pfRLIAmp[1] * *pfCos + pfRLIBase[1];
-        *p_xColor++ = pfRLIAmp[2] * *pfCos + pfRLIBase[2];
+        *p_xColor++ = a3_lSinRLIAmp[0] * *pfCos + a3_lSinRLIBase[0];
+        *p_xColor++ = a3_lSinRLIAmp[1] * *pfCos + a3_lSinRLIBase[1];
+        *p_xColor++ = a3_lSinRLIAmp[2] * *pfCos + a3_lSinRLIBase[2];
         p_xColor++;
         p_stPoint++;
     }

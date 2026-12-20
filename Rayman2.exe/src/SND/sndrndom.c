@@ -271,7 +271,7 @@ tduRefRes SND_fn_tduGetLowestResourceRandom(tduRefRes uHighRes, struct _SoundPar
 }
 
 /* 0x00457C80 */
-int __stdcall SND_pc_fn_iSetNodeByteStd(tdstBlockResourceMem *pRes, unsigned char ucVolume)
+int __stdcall SND_PC_fn_iSetNodeByteStd(tdstBlockResourceMem *pRes, unsigned char ucVolume)
 {
     pRes->ucVolume = ucVolume;
     return TRUE;

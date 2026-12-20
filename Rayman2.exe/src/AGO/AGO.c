@@ -182,7 +182,7 @@ void __cdecl InitIcones(void);
 
 #define LIMIT_AGO_TO_EVERY(timelimit) \
 { \
-	static MTH_tdxReal NextBubble = MTH_C_ZERO;					 \
+	static MTH_tdxReal NextBubble;					 \
 	g_ffFrameTime = AGO_fGetTimeInSeconds();			 \
 	if ((g_AGO_MustReinitStaticVars) || (NextBubble == MTH_C_ZERO)) NextBubble = g_ffFrameTime;	 \
 	if (NextBubble > g_ffFrameTime) return;			 \

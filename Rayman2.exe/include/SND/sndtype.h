@@ -162,7 +162,7 @@ typedef SndBool (*td_pfn_bRetSoundLink)(long obj,long micro);
 typedef void (*td_pfn_vCopyString)(long obj,char* str,long size_str);
 typedef SndBool (*td_pfn_bRetRollOffFactor)(long obj,RollOffParam* rolloff);
 
-typedef void (*td_pc_pfn_vRetSoundAxis)(long obj,SndVector* axis);
+typedef void (*SND_PC_td_pfn_vRetSoundAxis)(long obj,SndVector* axis);
 
 struct _tdstAllRetObjectSound{
 	td_pfn_rRetSoundCoord		X,Y,Z,VX,VY,VZ;
@@ -170,7 +170,7 @@ struct _tdstAllRetObjectSound{
 	td_pfn_vRetSoundExtraCoef	ExtraCoef;
 	td_pfn_lRetSoundSwitch		Switch;
     td_pfn_bRetSoundLink        MicroLink;
-	td_pc_pfn_vRetSoundAxis		pc_AxisX,pc_AxisY,pc_AxisZ;
+	SND_PC_td_pfn_vRetSoundAxis		pc_AxisX,pc_AxisY,pc_AxisZ;
 };
 
 struct _tdstAllRetMicroSound{

@@ -31,7 +31,7 @@ typedef struct SNA_PC_tdstRelocSlot_
     unsigned long ulValue;
     unsigned char ucModule;
     unsigned char ucBlock;
-    unsigned char a2_uc_pc_Pad[2];
+    unsigned char a2_ucPad[2];
 } SNA_PC_tdstRelocSlot;
 typedef struct SNA_PC_tdstGptRecord_
 {
@@ -70,16 +70,16 @@ extern unsigned long SNA_PC_g_a_ulTableState[SNA_C_lMaxLoadedTables];
 extern unsigned long SNA_PC_g_a_ulTableKey[SNA_C_lMaxLoadedTables];
 
 /* 0x004A2028 */
-typedef struct SNA_tdstLoadListEntry_
+typedef struct tdstModuleBloc_
 {
     unsigned char *p_ucModuleId;
-    long           lBlockId;
-} SNA_tdstLoadListEntry;
+    unsigned char  ucBlockId;
+} tdstModuleBloc;
 
-void          __cdecl SNA_fn_vSortAnArray(SNA_tdstLoadListEntry *_p_stList,
-                                           int _iCount);          /* 0x0044D3A0 */
+void          __cdecl SNA_fn_vSortAnArray(tdstModuleBloc *_p_stArray,
+                                           unsigned long _ulSize); /* 0x0044D3A0 */
 unsigned long __cdecl SNA_fn_bLoadThisModuleBloc(unsigned char _ucModuleId,
-                                                char _cBlockId);  /* 0x0044D430 */
+                                                unsigned char _ucBlockId); /* 0x0044D430 */
 void          __cdecl SNA_fn_vInitArrays(void);               /* 0x0044D4A0 */
 void          __cdecl SNA_fn_pFreeRelocationTable(SNA_PC_tdstGptTable *_p_stGpt); /* 0x0044DDE0 */
 SNA_PC_tdstGptTable *__cdecl SNA_fn_pLoadRelocationTable(void);         /* 0x0044DC40 */

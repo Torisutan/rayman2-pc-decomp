@@ -57,7 +57,7 @@ typedef struct SND_tdstIndexedRequest_
 } SND_tdstIndexedRequest;
 
 #define SND_C_NB_INDEXED_REQUESTS  0x20
-static SND_tdstIndexedRequest SND_pc_g_aIndexedRequests[SND_C_NB_INDEXED_REQUESTS];   /* 0x004B8918 */
+static SND_tdstIndexedRequest SND_PC_g_aIndexedRequests[SND_C_NB_INDEXED_REQUESTS];   /* 0x004B8918 */
 
 typedef void SND_CALL td_fn_vPauseFunc(long);
 typedef void SND_CALL td_fn_vResumeFunc(long);
@@ -183,7 +183,7 @@ typedef struct SND_tdstIndexedOwner_
     SNDLST2_M_DynamicAnchorTo(pSND_tdstIndexedInstance) anchor;
 } SND_tdstIndexedOwner;
 
-SND_tdstIndexedInstance *__cdecl SND_pc_fn_p_stAddIndexedInstance(SND_tdstIndexedOwner *pOwner)
+SND_tdstIndexedInstance *__cdecl SND_PC_fn_p_stAddIndexedInstance(SND_tdstIndexedOwner *pOwner)
 {
     SND_tdstIndexedInstance *pNode =
         (SND_tdstIndexedInstance *)SND_fn_pvMallocSndEx(E_ucSndBlockMain, sizeof(SND_tdstIndexedInstance));
@@ -196,7 +196,7 @@ SND_tdstIndexedInstance *__cdecl SND_pc_fn_p_stAddIndexedInstance(SND_tdstIndexe
 }
 
 /* 0x00457670 */
-void __cdecl SND_pc_fn_vEraseIndexedInstance(SND_tdstIndexedInstance *pNode)
+void __cdecl SND_PC_fn_vEraseIndexedInstance(SND_tdstIndexedInstance *pNode)
 {
     SNDLST2_M_DynamicIsolate(pNode);
 
@@ -204,7 +204,7 @@ void __cdecl SND_pc_fn_vEraseIndexedInstance(SND_tdstIndexedInstance *pNode)
 }
 
 /* 0x004576D0 */
-void __cdecl SND_pc_fn_vReleaseIndexedRequest(SND_tdstIndexedRequest *pReq)
+void __cdecl SND_PC_fn_vReleaseIndexedRequest(SND_tdstIndexedRequest *pReq)
 {
     pReq->lState = 1;
     if (pReq->pbValid != NULL)
@@ -214,7 +214,7 @@ void __cdecl SND_pc_fn_vReleaseIndexedRequest(SND_tdstIndexedRequest *pReq)
     }
 }
 
-SND_tdstIndexedRequest *__cdecl SND_pc_fn_p_stAllocIndexedRequest(
+SND_tdstIndexedRequest *__cdecl SND_PC_fn_p_stAllocIndexedRequest(
     tdstBlockResourceMem *pstSplitRes, void *pParam1, SndBool *pbValid)
 {
     int i;
@@ -222,7 +222,7 @@ SND_tdstIndexedRequest *__cdecl SND_pc_fn_p_stAllocIndexedRequest(
     SND_tdstIndexedInstance *pNode, *pNext;
     SND_tdstIndexedRequest  *pReq;
 
-    pReq = SND_pc_g_aIndexedRequests;
+    pReq = SND_PC_g_aIndexedRequests;
     i = SND_C_NB_INDEXED_REQUESTS;
     do {
         if (pReq->lState == 0)
@@ -230,7 +230,7 @@ SND_tdstIndexedRequest *__cdecl SND_pc_fn_p_stAllocIndexedRequest(
             SNDLST2_M_DynamicForEachMovingElementOf(&pReq->anchor, pNode, pNext, j)
             {
                 if (pNode->bParamActive == 0)
-                    SND_pc_fn_vEraseIndexedInstance(pNode);
+                    SND_PC_fn_vEraseIndexedInstance(pNode);
             }
         }
         pReq++;
@@ -238,7 +238,7 @@ SND_tdstIndexedRequest *__cdecl SND_pc_fn_p_stAllocIndexedRequest(
 
     for (i = 0; i < SND_C_NB_INDEXED_REQUESTS; i++)
     {
-        if (SND_pc_g_aIndexedRequests[i].lState != 0)
+        if (SND_PC_g_aIndexedRequests[i].lState != 0)
             break;
     }
 
@@ -248,7 +248,7 @@ SND_tdstIndexedRequest *__cdecl SND_pc_fn_p_stAllocIndexedRequest(
         return (SND_tdstIndexedRequest *)-1;
     }
 
-    pReq = &SND_pc_g_aIndexedRequests[i];
+    pReq = &SND_PC_g_aIndexedRequests[i];
     pReq->lState                   = 0;
     SNDLST2_M_DynamicInitAnchor(&pReq->anchor);
     pReq->pstSplitRes              = pstSplitRes;
@@ -258,7 +258,7 @@ SND_tdstIndexedRequest *__cdecl SND_pc_fn_p_stAllocIndexedRequest(
 }
 
 /* 0x004577A0 */
-void __cdecl SND_pc_fn_vCopyParamWithVolumeLines(tdstRangeSplitMem *pRange,
+void __cdecl SND_PC_fn_vCopyParamWithVolumeLines(tdstRangeSplitMem *pRange,
                                                  SoundParam *pSrc,
                                                  SoundParam *pDst)
 {
@@ -276,7 +276,7 @@ void __cdecl SND_pc_fn_vCopyParamWithVolumeLines(tdstRangeSplitMem *pRange,
         pDst->ucVol = (unsigned char)SND_fn_rMulRealRealSnd(pSrc->Freq - pRange->rPitchD, pRange->rCoefMagCD);
 }
 
-int __cdecl SND_pc_fn_iCountChain(SND_tdstIndexedRequest *pReq)
+int __cdecl SND_PC_fn_iCountChain(SND_tdstIndexedRequest *pReq)
 {
     int iCount;
     SND_tdstIndexedInstance *pNode;
@@ -288,7 +288,7 @@ int __cdecl SND_pc_fn_iCountChain(SND_tdstIndexedRequest *pReq)
 }
 
 /* 0x00457860 */
-int __cdecl SND_pc_fn_lMatchIndexedZones(SND_tdstIndexedRequest *pReq, struct _SoundParam *par)
+int __cdecl SND_PC_fn_lMatchIndexedZones(SND_tdstIndexedRequest *pReq, struct _SoundParam *par)
 {
 	tdstRangeSplitMem	*pZone;
 	tdstRangeSplitMem	*aZone[SND_C_NB_ZONE_MAX];
@@ -335,7 +335,7 @@ int __cdecl SND_pc_fn_lMatchIndexedZones(SND_tdstIndexedRequest *pReq, struct _S
 				pCur->bParamActive=0;
 				SND_fn_vStopSnd(pCur->lVoice);
 			}
-			SND_pc_fn_vEraseIndexedInstance(pCur);
+			SND_PC_fn_vEraseIndexedInstance(pCur);
 		}
 		else
 			aInst[k]=pCur;
@@ -346,17 +346,17 @@ int __cdecl SND_pc_fn_lMatchIndexedZones(SND_tdstIndexedRequest *pReq, struct _S
 		pCur=aInst[k];
 		if (pCur!=NULL)
 		{
-			SND_pc_fn_vCopyParamWithVolumeLines(aZone[k],par,&stSoundParam);
+			SND_PC_fn_vCopyParamWithVolumeLines(aZone[k],par,&stSoundParam);
 			if (pCur->bParamActive)
 				pCur->bParamActive=SND_fn_bSetParamSnd(pCur->lVoice,&stSoundParam);
 			else
-				SND_pc_fn_vEraseIndexedInstance(pCur);
+				SND_PC_fn_vEraseIndexedInstance(pCur);
 		}
 		else
 		{
-			pNew=SND_pc_fn_p_stAddIndexedInstance((SND_tdstIndexedOwner *)pReq);
+			pNew=SND_PC_fn_p_stAddIndexedInstance((SND_tdstIndexedOwner *)pReq);
 			pNew->pZone=aZone[k];
-			SND_pc_fn_vCopyParamWithVolumeLines(aZone[k],par,&stSoundParam);
+			SND_PC_fn_vCopyParamWithVolumeLines(aZone[k],par,&stSoundParam);
 			pNew->lVoice=SND_fn_lPlaySnd(aZone[k]->uRes,&stSoundParam,(long)pReq->pParam1,NULL,0,(SndBool *)&pNew->bParamActive);
 		}
 	}
@@ -475,41 +475,41 @@ void __cdecl SND_fn_vInitRangeSplit(tdstRangeSplitMem *pRange)
 }
 
 /* 0x00457BF0 */
-void *__cdecl SND_pc_fn_lPlaySplit(tduRefRes res,struct _SoundParam *par,long prio,void *fn_callback,long par_callback,SndBool *valid)
+void *__cdecl SND_PC_fn_lPlaySplit(tduRefRes res,struct _SoundParam *par,long prio,void *fn_callback,long par_callback,SndBool *valid)
 {
 	SND_tdstIndexedRequest	*pReq;
 	int		iNbMatch;
 
-	pReq=(SND_tdstIndexedRequest *)SND_pc_fn_p_stAllocIndexedRequest(res.pstPtr,(void *)prio,valid);
-	iNbMatch=SND_pc_fn_lMatchIndexedZones(pReq,par);
+	pReq=(SND_tdstIndexedRequest *)SND_PC_fn_p_stAllocIndexedRequest(res.pstPtr,(void *)prio,valid);
+	iNbMatch=SND_PC_fn_lMatchIndexedZones(pReq,par);
 
 	if ((iNbMatch==0) && !res.pstPtr->uRes.stSplit.bStayActive)
 	{
-		SND_pc_fn_vReleaseIndexedRequest(pReq);
+		SND_PC_fn_vReleaseIndexedRequest(pReq);
 		return (void *)-1;
 	}
 	return (void *)pReq;
 }
 
 /* 0x00457C40 */
-SndBool __stdcall SND_pc_fn_bSetParamSplit(long voie, struct _SoundParam *par)
+SndBool __stdcall SND_PC_fn_bSetParamSplit(long voie, struct _SoundParam *par)
 {
 	SND_tdstIndexedRequest	*pReq=(SND_tdstIndexedRequest *)voie;
 
-	if ((SND_pc_fn_lMatchIndexedZones(pReq,par)==0)
+	if ((SND_PC_fn_lMatchIndexedZones(pReq,par)==0)
 		&& !pReq->pstSplitRes->uRes.stSplit.bStayActive)
 	{
-		SND_pc_fn_vReleaseIndexedRequest(pReq);
+		SND_PC_fn_vReleaseIndexedRequest(pReq);
 		return 0;
 	}
 	return (SndBool)pReq;
 }
 
-int __stdcall SND_pc_fn_iHasChainWork(SND_tdstIndexedRequest *pReq)
+int __stdcall SND_PC_fn_iHasChainWork(SND_tdstIndexedRequest *pReq)
 {
     int iCount;
 
-    iCount = SND_pc_fn_iCountChain(pReq);
+    iCount = SND_PC_fn_iCountChain(pReq);
 
     if ((iCount == 0) && !pReq->pstSplitRes->uRes.stSplit.bStayActive)
     {
@@ -518,7 +518,7 @@ int __stdcall SND_pc_fn_iHasChainWork(SND_tdstIndexedRequest *pReq)
     return TRUE;
 }
 
-void __stdcall SND_pc_fn_vReleaseIndexedOwner(SND_tdstIndexedRequest *pOwner)
+void __stdcall SND_PC_fn_vReleaseIndexedOwner(SND_tdstIndexedRequest *pOwner)
 {
     SND_tdstIndexedInstance *pNode;
     SND_tdstIndexedInstance *pNext;
@@ -531,9 +531,9 @@ void __stdcall SND_pc_fn_vReleaseIndexedOwner(SND_tdstIndexedRequest *pOwner)
             pNode->bParamActive = 0;
             SND_fn_vStopSnd(pNode->lVoice);
         }
-        SND_pc_fn_vEraseIndexedInstance(pNode);
+        SND_PC_fn_vEraseIndexedInstance(pNode);
     }
-    SND_pc_fn_vReleaseIndexedRequest(pOwner);
+    SND_PC_fn_vReleaseIndexedRequest(pOwner);
 }
 
 void __cdecl SND_fn_vConvertResDiskToMemSplit(tdstBlockResourceDisk* disk,tdstBlockResourceMem* mem,void* ptrBegin)
@@ -579,7 +579,7 @@ void pre_initSnd(void)
     }
     for (i = 0; i < SND_C_NB_INDEXED_REQUESTS; i++)
     {
-        SND_pc_g_aIndexedRequests[i].lState = 1;
+        SND_PC_g_aIndexedRequests[i].lState = 1;
     }
 }
 
@@ -641,7 +641,7 @@ long SND_fn_lPlaySnd(tduRefRes res,struct _SoundParam* par,long prio,SND_td_pfn_
 		break;
 	case TYPE_CDAUDIO:
 #ifndef DISABLE_CD
-		voice_sxd = SND_pc_fn_lPlayCD(res, par, prio, fn_callback, par_callback);
+		voice_sxd = SND_PC_fn_lPlayCD(res, par, prio, fn_callback, par_callback);
 #else
 		voice_sxd = C_PLAY_FAILED;
 #endif
@@ -650,7 +650,7 @@ long SND_fn_lPlaySnd(tduRefRes res,struct _SoundParam* par,long prio,SND_td_pfn_
 		voice_sxd = SND_fn_lPlaySeq(res, par, prio, fn_callback, par_callback, &((voice_description*)pre_voice_snd)->bValid);
 		break;
 	case TYPE_SPLIT:
-		voice_sxd = (long)SND_pc_fn_lPlaySplit(res, par, prio, (void *)fn_callback, par_callback, &((voice_description*)pre_voice_snd)->bValid);
+		voice_sxd = (long)SND_PC_fn_lPlaySplit(res, par, prio, (void *)fn_callback, par_callback, &((voice_description*)pre_voice_snd)->bValid);
 		break;
 	case TYPE_THEME:
 		voice_sxd = SND_fn_lPlayTheme(C_PLAY_FAILED, res, par, prio, (void *)fn_callback, par_callback, &((voice_description*)pre_voice_snd)->bValid);
@@ -1109,7 +1109,7 @@ tduRefRes SND_fn_tduGetLowestResourceSnd(tduRefRes uHighRes, struct _SoundParam 
 	}
 }
 
-int __cdecl SND_pc_fn_iSetResourceVolumeByType(tdstBlockResourceMem *pRes, long lVolume)
+int __cdecl SND_PC_fn_iSetResourceVolumeByType(tdstBlockResourceMem *pRes, long lVolume)
 {
     unsigned char ucVolume;
 
@@ -1133,15 +1133,15 @@ int __cdecl SND_pc_fn_iSetResourceVolumeByType(tdstBlockResourceMem *pRes, long 
             return FALSE;
 #endif
         case TYPE_SEQUENCE:
-            return SND_pc_fn_iSetSequenceNodeByte(pRes, ucVolume);
+            return SND_PC_fn_iSetSequenceNodeByte(pRes, ucVolume);
         case TYPE_SWITCH:
-            return SND_pc_fn_iSetSwitchNodeByte(pRes, ucVolume);
+            return SND_PC_fn_iSetSwitchNodeByte(pRes, ucVolume);
         case TYPE_SPLIT:
-            return SND_pc_fn_iSetSplitNodeByte(pRes, ucVolume);
+            return SND_PC_fn_iSetSplitNodeByte(pRes, ucVolume);
         case TYPE_RANDOM:
-            return SND_pc_fn_iSetNodeByteStd(pRes, ucVolume);
+            return SND_PC_fn_iSetNodeByteStd(pRes, ucVolume);
         case TYPE_THEME:
-            return SND_pc_fn_iSetThemeNodeByte(pRes, ucVolume);
+            return SND_PC_fn_iSetThemeNodeByte(pRes, ucVolume);
         }
     }
     return FALSE;
@@ -1178,9 +1178,9 @@ static td_st_Func a_fnFunc[NB_TYPES_RESOURCES] =
       SND_fn_rGetPosSeq, SND_fn_bTestIsPlayingSeq },
       { 0, 0, 0, 0, 0, 0 },
 
-    { SND_M_PFN_V(SND_pc_fn_vNopStd4), SND_M_PFN_V(SND_pc_fn_vNopStd4), SND_pc_fn_bSetParamSplit,
-      SND_M_PFN_V(SND_pc_fn_vReleaseIndexedOwner), SND_fn_rGetPosTheme,
-      SND_M_PFN_T(SND_pc_fn_iHasChainWork) },
+    { SND_M_PFN_V(SND_PC_fn_vNopStd4), SND_M_PFN_V(SND_PC_fn_vNopStd4), SND_PC_fn_bSetParamSplit,
+      SND_M_PFN_V(SND_PC_fn_vReleaseIndexedOwner), SND_fn_rGetPosTheme,
+      SND_M_PFN_T(SND_PC_fn_iHasChainWork) },
       { 0, 0, 0, 0, 0, 0 },
 
     { SND_fn_vPauseSwitch, SND_fn_vResumeSwitch, SND_fn_bSetParamSwitch,

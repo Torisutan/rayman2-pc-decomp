@@ -69,13 +69,13 @@ int     __stdcall SND_fn_iInitCD(void *pInitStruct);
 void    __stdcall SND_fn_vDesInitCD(void);
 void    __stdcall SND_fn_vSynchroCD(void);
 SndBool __stdcall SND_fn_bLoadResBinaryCd(tdstBlockResourceDisk *disk,tdstBlockResourceMem *mem,char *pDataBloc);
-long    __stdcall SND_pc_fn_lPlayCD(tduRefRes res,struct _SoundParam *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback);
+long    __stdcall SND_PC_fn_lPlayCD(tduRefRes res,struct _SoundParam *par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback);
 int     __stdcall SND_fn_iInitRecord(void *pInitStruct);
 void    __stdcall SND_fn_vDesInitRecord(void);
 SndBool __stdcall SND_fn_bSetResourceStaticVolumeSxd(long a, long b);
 SndBool __stdcall SND_fn_bSetResourceStaticVolumeMidi(long a, long b);
 SndBool __stdcall SND_fn_bSetResourceStaticVolumeCD(long a, long b);
-void    __stdcall SND_pc_fn_vNopStd4(long a);
+void    __stdcall SND_PC_fn_vNopStd4(long a);
 SndBool __stdcall SND_fn_bCanFreeDataMPEG(void);
 SndBool __stdcall SND_fn_bCanFreeDataADPCM(void);
 
@@ -187,37 +187,37 @@ void __cdecl fn_vUpdateTypeObjectSoundInfos(tdstAllRetObjectSound *ptrfct,
 void __stdcall SND_fn_vInitThreadSnd(void);                        /* 0x00454A00 */
 void __stdcall SND_fn_vDesInitThreadSnd(void);                     /* 0x00454A40 */
 void __stdcall SND_fn_vMouchardThreadsnd(char *szFile, long lLine);/* 0x00454A70 */
-void __stdcall SND_pc_fn_vMouchardErrorDisplay(char *szFile, long lLine); /* 0x00454AA0 */
+void __stdcall SND_PC_fn_vMouchardErrorDisplay(char *szFile, long lLine); /* 0x00454AA0 */
 void __stdcall SND_fn_vEnterCriticalSectionThreadSnd_(void);       /* 0x00454AD0 */
 int  __stdcall SND_fn_bTryToEnterCriticalSectionThreadSnd(void);   /* 0x00454B70 */
 int  __stdcall SND_fn_bEnterCriticalSectionForDriverThreadSnd(void); /* 0x00454D30 */
 void __stdcall SND_fn_vQuitCriticalSectionThreadSnd(void);         /* 0x00454C20 */
 void __stdcall SND_fn_vWaitForValueThreadSnd(unsigned long *p_ulValue,
                                              unsigned long ulExpected); /* 0x00454C40 */
-void __cdecl   SND_pc_fn_vInitErrorDisplayCs(void);                /* 0x00454C80 */
-void __cdecl   SND_pc_fn_vDesInitErrorDisplayCs(void);             /* 0x00454CA0 */
+void __cdecl   SND_PC_fn_vInitErrorDisplayCs(void);                /* 0x00454C80 */
+void __cdecl   SND_PC_fn_vDesInitErrorDisplayCs(void);             /* 0x00454CA0 */
 void __stdcall SND_fn_vEnterCriticalSectionForErrorDisplay(void);  /* 0x00454CE0 */
 void __stdcall SND_fn_vQuitCriticalSectionForErrorDisplay(void);   /* 0x00454D10 */
 
-SndBool __stdcall SND_pc_fn_bNop0(void);                       /* 0x00454F30 */
+SndBool __stdcall SND_PC_fn_bNop0(void);                       /* 0x00454F30 */
 #ifdef WIN32
-void __cdecl SND_pc_fn_vLoadCanFreeDataMPEG(HMODULE hModule);  /* 0x00455D80 */
-void __cdecl SND_pc_fn_vLoadSxdProcs(HMODULE hModule);         /* 0x00455DC0 */
-void __cdecl SND_pc_fn_vLoadRecordProcs(HMODULE hModule);      /* 0x00456700 */
-void __cdecl SND_pc_fn_vLoadMidiCdProcs(HMODULE hModule);      /* 0x004568C0 */
-void __cdecl SND_pc_fn_vLoadDbgProcs(HMODULE hModule);         /* 0x00457040 */
-void __cdecl SND_pc_fn_vLoadCanFreeDataADPCM(HMODULE hModule); /* 0x00457470 */
+void __cdecl SND_PC_fn_vLoadCanFreeDataMPEG(HMODULE hModule);  /* 0x00455D80 */
+void __cdecl SND_PC_fn_vLoadSxdProcs(HMODULE hModule);         /* 0x00455DC0 */
+void __cdecl SND_PC_fn_vLoadRecordProcs(HMODULE hModule);      /* 0x00456700 */
+void __cdecl SND_PC_fn_vLoadMidiCdProcs(HMODULE hModule);      /* 0x004568C0 */
+void __cdecl SND_PC_fn_vLoadDbgProcs(HMODULE hModule);         /* 0x00457040 */
+void __cdecl SND_PC_fn_vLoadCanFreeDataADPCM(HMODULE hModule); /* 0x00457470 */
 
-extern HMODULE SND_pc_hModuleSxd;      /* 0x004B88D8 */
-extern HMODULE SND_pc_hModuleCd;       /* 0x004B88DC */
-extern HMODULE SND_pc_hModuleMpeg;     /* 0x004B88E0 */
-extern HMODULE SND_pc_hModuleDbg;      /* 0x004B88E4 */
-extern HMODULE SND_pc_hModuleAdpcm;    /* 0x004B88E8 */
-extern HMODULE SND_pc_hModuleRecord;   /* 0x004B88EC */
+extern HMODULE SND_PC_hModuleSxd;      /* 0x004B88D8 */
+extern HMODULE SND_PC_hModuleCd;       /* 0x004B88DC */
+extern HMODULE SND_PC_hModuleMpeg;     /* 0x004B88E0 */
+extern HMODULE SND_PC_hModuleDbg;      /* 0x004B88E4 */
+extern HMODULE SND_PC_hModuleAdpcm;    /* 0x004B88E8 */
+extern HMODULE SND_PC_hModuleRecord;   /* 0x004B88EC */
 #endif
-void __cdecl SND_pc_fn_vLoadSxdDistances(RollOffParam *p_stRollOff);   /* 0x00458B60 */
-void __cdecl SND_pc_fn_vLoadDriversFromIni(long *plAppInfo);   /* 0x00458CB0 */
-void __cdecl SND_pc_fn_vFreeDriverDlls(void);                  /* 0x00459360 */
+void __cdecl SND_PC_fn_vLoadSxdDistances(RollOffParam *p_stRollOff);   /* 0x00458B60 */
+void __cdecl SND_PC_fn_vLoadDriversFromIni(long *plAppInfo);   /* 0x00458CB0 */
+void __cdecl SND_PC_fn_vFreeDriverDlls(void);                  /* 0x00459360 */
 SndBool __stdcall SND_fn_bTestSnd_Win32(void);                 /* 0x0045B5C0 */
 
 void __cdecl   SND_fn_vCheckMemory(void);   /* 0x403290 */

@@ -136,11 +136,11 @@ void __cdecl MMG_PC_fn_vTamperRandomEntry(void)
     unsigned int ulNext;
 
     if (SNA_g_lProtectionGate != 0) {
-        __asm { mov dword ptr [MMG_PC_g_pvTamperResumeB], offset L_pc_body2 }
-        __asm { mov dword ptr [MMG_PC_g_pvTamperExitB], offset L_pc_ret2 }
+        __asm { mov dword ptr [MMG_PC_g_pvTamperResumeB], offset L_PC_body2 }
+        __asm { mov dword ptr [MMG_PC_g_pvTamperExitB], offset L_PC_ret2 }
         return;
     }
-L_pc_body2:
+L_PC_body2:
     p_stRoot = gp_stDynamicWorld;
     iCount = p_stRoot->lNumberOfElementsDyn;
     if (iCount != 0) {
@@ -171,7 +171,7 @@ L_pc_body2:
                                 ((char *)p_stMind->p_stIntelligence + MMG_PC_C_lTamperIntelligenceShift);
                             p_stMind->p_stDsgMem = (struct AI_tdstDsgMem_ *)
                                 ((char *)p_stMind->p_stDsgMem + MMG_PC_C_lTamperDsgMemShift);
-L_pc_ret2:
+L_PC_ret2:
                             return;
                         }
                         iLeft = iLeft - 1;
@@ -216,11 +216,11 @@ void __cdecl MMG_PC_fn_vInstallTableDsgVars(AI_tdstMind *p_stMind)
     long *p_lDst2;
 
     if (SNA_g_lProtectionGate != 0) {
-        __asm { mov dword ptr [MMG_PC_g_pvTamperResumeA], offset L_pc_body }
-        __asm { mov dword ptr [MMG_PC_g_pvTamperExitA], offset L_pc_epi }
+        __asm { mov dword ptr [MMG_PC_g_pvTamperResumeA], offset L_PC_body }
+        __asm { mov dword ptr [MMG_PC_g_pvTamperExitA], offset L_PC_epi }
         return;
     }
-L_pc_body:
+L_PC_body:
     if (p_stMind != NULL) {
         if (fn_ucGetDsgVarInteger((long *)M_GetDsgVarAddrDefault(p_stMind, 0), 0, &stVal) == 1
             && M_GetSetParam_lValue(&stVal) == 0) {
@@ -242,7 +242,7 @@ L_pc_body:
             fn_ucSetDsgVarInteger((long *)M_GetDsgVarAddrDefault(p_stMind, 2), 0, &stVal);
         }
     }
-L_pc_epi:;
+L_PC_epi:;
 }
 
 #pragma optimize("", on)
@@ -273,11 +273,11 @@ void __cdecl MMG_PC_fn_vRunTamperCodeBlock(AI_tdstMind *p_stMind)
     volatile unsigned long o;
 
     if (SNA_g_lProtectionGate != 0) {
-        __asm { mov dword ptr [MMG_PC_g_pvTamperResumeC], offset L_pc_body3 }
-        __asm { mov dword ptr [MMG_PC_g_pvTamperExitC], offset L_pc_epi3 }
-        goto L_pc_epi3;
+        __asm { mov dword ptr [MMG_PC_g_pvTamperResumeC], offset L_PC_body3 }
+        __asm { mov dword ptr [MMG_PC_g_pvTamperExitC], offset L_PC_epi3 }
+        goto L_PC_epi3;
     }
-L_pc_body3:
+L_PC_body3:
     if (p_stMind != NULL) {
         unsigned long x, y;
         /* 0x004673A0 */
@@ -334,7 +334,7 @@ L_pc_body3:
             fn_ucSetDsgVarInteger((long *)f, 0, &a);
         }
     }
-L_pc_epi3:;
+L_PC_epi3:;
 }
 
 #pragma optimize("", on)
