@@ -33,11 +33,8 @@ GEO_tdxHandleToVisualSet GLI_p_stCreateTMPVisualSet(long lNbLOD)
     return (p_stLocalVS);
 }
 
-void GLI_vGetVisualSetLOD(void *hVisualSet, long lNumberOfLodToGet,
-                          MTH_tdxReal *p_xThreshold, struct GEO_tdstGeometricObject_ **h_stObject)
+void GLI_vGetVisualSetLOD( GEO_tdstVisualSet *p_stVisualSet, long lNumberOfLodToGet, MTH_tdxReal *p_xThreshold, GEO_tdstGeometricObject **h_stObject )
 {
-    GEO_tdstVisualSet *p_stVisualSet = (GEO_tdstVisualSet *)hVisualSet;
-
     if (lNumberOfLodToGet < (long)p_stVisualSet->xNbLodDefinitions)
     {
         *p_xThreshold = p_stVisualSet->d_xThresholdsTable[lNumberOfLodToGet];

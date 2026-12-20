@@ -505,8 +505,9 @@ SndBool __stdcall SND_PC_fn_bSetParamSplit(long voie, struct _SoundParam *par)
 	return (SndBool)pReq;
 }
 
-int __stdcall SND_PC_fn_iHasChainWork(SND_tdstIndexedRequest *pReq)
+SndBool __stdcall SND_PC_fn_bTestIsPlayingSplit(long voie)
 {
+    SND_tdstIndexedRequest *pReq=(SND_tdstIndexedRequest *)voie;
     int iCount;
 
     iCount = SND_PC_fn_iCountChain(pReq);
@@ -518,8 +519,9 @@ int __stdcall SND_PC_fn_iHasChainWork(SND_tdstIndexedRequest *pReq)
     return TRUE;
 }
 
-void __stdcall SND_PC_fn_vReleaseIndexedOwner(SND_tdstIndexedRequest *pOwner)
+void __stdcall SND_PC_fn_vStopSplit(long voie)
 {
+    SND_tdstIndexedRequest *pOwner=(SND_tdstIndexedRequest *)voie;
     SND_tdstIndexedInstance *pNode;
     SND_tdstIndexedInstance *pNext;
     int i;
@@ -1147,10 +1149,6 @@ int __cdecl SND_PC_fn_iSetResourceVolumeByType(tdstBlockResourceMem *pRes, long 
     return FALSE;
 }
 
-#define SND_M_PFN_V(f)  ((td_fn_vStopFunc *)(f))
-#define SND_M_PFN_R(f)  ((td_fn_rGetPosFunc *)(f))
-#define SND_M_PFN_T(f)  ((td_fn_bTestIsPlayingFunc *)(f))
-
 static td_st_Func a_fnFunc[NB_TYPES_RESOURCES] =
 {
       { 0, 0, 0, 0, 0, 0 },
@@ -1176,9 +1174,8 @@ static td_st_Func a_fnFunc[NB_TYPES_RESOURCES] =
       SND_fn_rGetPosSeq, SND_fn_bTestIsPlayingSeq },
       { 0, 0, 0, 0, 0, 0 },
 
-    { SND_M_PFN_V(SND_PC_fn_vNopStd4), SND_M_PFN_V(SND_PC_fn_vNopStd4), SND_PC_fn_bSetParamSplit,
-      SND_M_PFN_V(SND_PC_fn_vReleaseIndexedOwner), SND_fn_rGetPosTheme,
-      SND_M_PFN_T(SND_PC_fn_iHasChainWork) },
+    { SND_PC_fn_vNopStd4, SND_PC_fn_vNopStd4, SND_PC_fn_bSetParamSplit,
+      SND_PC_fn_vStopSplit, SND_fn_rGetPosTheme, SND_PC_fn_bTestIsPlayingSplit },
       { 0, 0, 0, 0, 0, 0 },
 
     { SND_fn_vPauseSwitch, SND_fn_vResumeSwitch, SND_fn_bSetParamSwitch,
@@ -1189,6 +1186,6 @@ static td_st_Func a_fnFunc[NB_TYPES_RESOURCES] =
       SND_fn_vStopRandom, SND_fn_rGetPosRandom, SND_fn_bTestIsPlayingRandom },
 
     { SND_fn_vPauseTheme, SND_fn_vResumeTheme, SND_fn_bSetParamTheme,
-      SND_M_PFN_V(SND_fn_vStopTheme), SND_fn_rGetPosTheme,
+      SND_fn_vStopTheme, SND_fn_rGetPosTheme,
       SND_fn_bTestIsPlayingTheme }
 };

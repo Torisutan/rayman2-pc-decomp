@@ -50,7 +50,7 @@ void fn_vNewTestStaticCollideFor2Characters(HIE_tdstSuperObject *hCharacter,
 #include "GAM/Always.h"
 
 /* 0x0042DE30 */
-void *PO_fn_hGetCollideSet(struct PO_tdstPhysicalObject_ *_hPhysicalObject)
+PCS_tdxHandleToPhysicalCollSet PO_fn_hGetCollideSet(PO_tdxHandleToPhysicalObject _hPhysicalObject)
 {
     return(_hPhysicalObject->_hCollideSet);
 }
@@ -148,12 +148,11 @@ void fn_vCollideStaticCharacterWithStaticPhysicals(
     POS_tdstCompletePosition *p_stStartMatrix,
     POS_tdstCompletePosition *p_stEndMatrix)
 {
-    void *hStaticCollSet = PO_fn_hGetCollideSet(HIE_fn_hGetSuperObjectObject(_hModule));
+	PCS_tdxHandleToPhysicalCollSet hStaticCollSet = PO_fn_hGetCollideSet ( ( PO_tdxHandleToPhysicalObject ) HIE_fn_hGetSuperObjectObject ( _hModule ) ) ;
 
     if (hStaticCollSet)
     {
-        ACP_tdxHandleOfObject p_stStaticGeoColl =
-            (ACP_tdxHandleOfObject)PCS_fn_hGetGeoObjOfPhysicalCollSet(C_ucTypeZdr, hStaticCollSet);
+		GEO_tdstGeometricObject * p_stStaticGeoColl = PCS_fn_hGetGeoObjOfPhysicalCollSet ( C_ucTypeZdr , hStaticCollSet ) ;
 
         if (p_stStaticGeoColl)
         {

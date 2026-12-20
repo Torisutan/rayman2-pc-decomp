@@ -130,8 +130,9 @@ void fn_vStopEngineClock(void)
 
 void fn_vActualizeEngineClock(void)
 {
-    stTimerCount stCurrentTimerCount;
     unsigned long i;
+    struct _stTimerCount stCurrentTimerCount;
+    unsigned long ulDeltaTime;
 
     g_stEngineStructure.stEngineTimer.ulTrameNumber++;
 
@@ -142,13 +143,20 @@ void fn_vActualizeEngineClock(void)
 
     TMR_fn_wReadTimer(g_stEngineStructure.stEngineTimer.sTimerHandle, &stCurrentTimerCount);
 
-    g_stEngineStructure.stEngineTimer.ulDeltaTimerCount =
-        ((stCurrentTimerCount.m_ulHighPart == g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulHighPart)
-             ? (stCurrentTimerCount.m_ulLowPart - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart)
-             : ((stCurrentTimerCount.m_ulLowPart > g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart)
-                    ? (stCurrentTimerCount.m_ulLowPart - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart)
-                    : (stCurrentTimerCount.m_ulLowPart - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart)))
-        / g_stEngineStructure.stEngineTimer.ulTickPerMS;
+    if ( stCurrentTimerCount.m_ulHighPart == g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulHighPart )
+    {
+        ulDeltaTime = stCurrentTimerCount.m_ulLowPart - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart;
+    }
+    else
+    {
+        if ( stCurrentTimerCount.m_ulLowPart >= g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart )
+            ulDeltaTime = stCurrentTimerCount.m_ulLowPart - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart;
+        else
+        {
+            ulDeltaTime = stCurrentTimerCount.m_ulLowPart + (0xffffffff - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart + 1);
+        }
+    }
+    g_stEngineStructure.stEngineTimer.ulDeltaTimerCount = ulDeltaTime / g_stEngineStructure.stEngineTimer.ulTickPerMS;
 
     g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart  = stCurrentTimerCount.m_ulLowPart;
     g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulHighPart = stCurrentTimerCount.m_ulHighPart;
@@ -173,11 +181,19 @@ void fn_vSaveEngineClock(void)
 
     TMR_fn_wReadTimer(g_stEngineStructure.stEngineTimer.sTimerHandle, &stCurrent);
 
-    ulDelta = (stCurrent.m_ulHighPart == g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulHighPart)
-              ? (stCurrent.m_ulLowPart - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart)
-              : ((stCurrent.m_ulLowPart > g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart)
-                     ? (stCurrent.m_ulLowPart - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart)
-                     : (stCurrent.m_ulLowPart - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart));
+    if ( stCurrent.m_ulHighPart == g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulHighPart )
+    {
+        ulDelta = stCurrent.m_ulLowPart - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart;
+    }
+    else
+    {
+        if ( stCurrent.m_ulLowPart >= g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart )
+            ulDelta = stCurrent.m_ulLowPart - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart;
+        else
+        {
+            ulDelta = stCurrent.m_ulLowPart + (0xffffffff - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart + 1);
+        }
+    }
     g_stEngineStructure.stEngineTimer.stPauseTime.m_ulLowPart  = stCurrent.m_ulLowPart;
     g_stEngineStructure.stEngineTimer.stPauseTime.m_ulHighPart = stCurrent.m_ulHighPart;
     g_stEngineStructure.stEngineTimer.ulPauseTime = ulDelta / g_stEngineStructure.stEngineTimer.ulTickPerMS + g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
@@ -190,6 +206,6 @@ void fn_vLoadEngineClock(void)
     g_stEngineStructure.stEngineTimer.ulCurrentTimerCount       = g_stEngineStructure.stEngineTimer.ulPauseTime;
 
     TMR_fn_wSetTimerValue(g_stEngineStructure.stEngineTimer.sTimerHandle,
-                          (stTimerCount *)&g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart);
+                          &g_stEngineStructure.stEngineTimer.stRealTimeCount);
     TMR_fn_wStartTimer(g_stEngineStructure.stEngineTimer.sTimerHandle);
 }

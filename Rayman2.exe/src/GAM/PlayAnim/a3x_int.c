@@ -44,12 +44,22 @@ void	fn_v_CopyQuat(	tdxQuater4	_a4_xQuatD,
 }
 
 /* 0x00418BD0 */
-void fn_v_MatrixByVector(float *p_fDst, const float *p_fMat, const float *p_fVect)
+void	fn_v_MatrixByVector(	tdxVector3	_a3_xVecD,
+								tdxMatrix33	_a3a3_xMtxS,
+								tdxVector3	_a3_xVecS )
 {
-
-    p_fDst[0] = p_fVect[0] * p_fMat[0] + (p_fMat[3] * p_fVect[1] + p_fMat[6] * p_fVect[2]);
-    p_fDst[1] = p_fVect[0] * p_fMat[1] + (p_fMat[4] * p_fVect[1] + p_fMat[7] * p_fVect[2]);
-    p_fDst[2] = p_fMat[2] * p_fVect[0] + (p_fMat[5] * p_fVect[1] + p_fMat[8] * p_fVect[2]);
+	_a3_xVecD[0]=	MTH_M_xMulAddMulAddMul(
+					_a3a3_xMtxS[0][0], _a3_xVecS[0],
+					_a3a3_xMtxS[1][0], _a3_xVecS[1],
+					_a3a3_xMtxS[2][0], _a3_xVecS[2]);
+	_a3_xVecD[1]=	MTH_M_xMulAddMulAddMul(
+					_a3a3_xMtxS[0][1], _a3_xVecS[0],
+					_a3a3_xMtxS[1][1], _a3_xVecS[1],
+					_a3a3_xMtxS[2][1], _a3_xVecS[2]);
+	_a3_xVecD[2]=	MTH_M_xMulAddMulAddMul(
+					_a3a3_xMtxS[0][2], _a3_xVecS[0],
+					_a3a3_xMtxS[1][2], _a3_xVecS[1],
+					_a3a3_xMtxS[2][2], _a3_xVecS[2]);
 }
 
 /* 0x00418C40 */
@@ -194,11 +204,14 @@ void __cdecl fn_v_QuatToMatrix(tdxMatrix33 _a3a3_xMtx, tdxQuater4 _a4_xQuat)
 }
 
 /* 0x004190A0 */
-void fn_v_InterpolVect(float *p_fDst, const float *p_fA, const float *p_fB, float fT)
+void	fn_v_InterpolVect(	tdxVector3			_a3_xVecD,
+							tdxVector3			_a3_xVecS1,
+							tdxVector3			_a3_xVecS2,
+							register SEB_xReal	_xT )
 {
-    p_fDst[0] = (p_fB[0] - p_fA[0]) * fT + p_fA[0];
-    p_fDst[1] = (p_fB[1] - p_fA[1]) * fT + p_fA[1];
-    p_fDst[2] = (p_fB[2] - p_fA[2]) * fT + p_fA[2];
+	_a3_xVecD[0] = MTH_M_xLinearInterpol(_a3_xVecS1[0], _a3_xVecS2[0], _xT);
+	_a3_xVecD[1] = MTH_M_xLinearInterpol(_a3_xVecS1[1], _a3_xVecS2[1], _xT);
+	_a3_xVecD[2] = MTH_M_xLinearInterpol(_a3_xVecS1[2], _a3_xVecS2[2], _xT);
 }
 
 void	fn_v_InterpolQuatWithOmega(	tdxQuater4				_a4_xQuatD,

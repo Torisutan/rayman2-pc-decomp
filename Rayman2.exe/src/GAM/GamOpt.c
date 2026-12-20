@@ -69,7 +69,7 @@ unsigned char __cdecl fn_bSaveCurrentGameOptions(void)
         {
             do {
                 fwrite(&p_stSlot->szNameScore[0], 1, sizeof(p_stSlot->szNameScore), p_stFile);
-                fwrite(p_stSlot, 1, 4, p_stFile);
+                fwrite(&p_stSlot->lSlotId, 1, 4, p_stFile);
                 p_stSlot = p_stSlot->pNext;
                 lTemp++;
             } while (lTemp < lNb);

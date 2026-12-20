@@ -533,12 +533,9 @@ void fn_vEngine(void)
     }
 }
 
-void __cdecl fn_vReputCharacterSuperObjectAtTheWorld(struct HIE_tdstSuperObject_ *h_SupObject)
+void fn_vReputCharacterSuperObjectAtTheWorld(HIE_tdxHandleToSuperObject h_SupObject)
 {
-    HIE_fn_vChangeFather(
-        h_SupObject,
-        gp_stDynamicWorld,
-        fn_ucStandardGameGetPlatFormType(M_GetMSHandle(h_SupObject, StandardGame)));
+	HIE_fn_vChangeFather(h_SupObject,gp_stDynamicWorld, fn_ucStandardGameGetPlatFormType(M_GetMSHandle(h_SupObject,StandardGame)));
 }
 
 void fn_vRecurseDestructChildLink(HIE_tdstSuperObject *_hSuperObjRoot)

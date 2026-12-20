@@ -26,23 +26,33 @@ void __cdecl fnRandomPad(void)
 /* 0x00413800 */
 void fnIncDeltaTime(void)
 {
-    unsigned long ulDelta;
-    stTimerCount  stNow;
+	stTimerCount stRealTimeCountTmp;
+	unsigned long ulDeltaTime;
 
-    TMR_fn_wReadTimer(g_stEngineStructure.stEngineTimer.sTimerHandle, &stNow);
+		TMR_fn_wReadTimer(g_stEngineStructure.stEngineTimer.sTimerHandle,&stRealTimeCountTmp);
 
-    ulDelta = (stNow.m_ulHighPart == g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulHighPart)
-              ? (stNow.m_ulLowPart - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart)
-              : (stNow.m_ulLowPart - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart);
-    if (g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart >= ulDelta)
-    {
-        g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart = g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart - ulDelta;
-    }
-    else
-    {
-        g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart  = g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart - ulDelta;
-        g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulHighPart = g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulHighPart - 1;
-    }
+		if ( stRealTimeCountTmp.m_ulHighPart == g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulHighPart )
+		{
+			ulDeltaTime = stRealTimeCountTmp.m_ulLowPart - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart;
+		}
+		else
+		{
+			if ( stRealTimeCountTmp.m_ulLowPart >= g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart )
+				ulDeltaTime = stRealTimeCountTmp.m_ulLowPart - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart;
+			else
+			{
+				ulDeltaTime = stRealTimeCountTmp.m_ulLowPart + (0xffffffff - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart + 1);
+			}
+		}
+
+		if ( g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart >= ulDeltaTime )
+				g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart -= ulDeltaTime;
+		else
+		{
+				g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart -= ulDeltaTime;
+
+				g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulHighPart--;
+		}
 }
 #include "IPT/IPT.h"
 #include "GAM/GAM_types.h"

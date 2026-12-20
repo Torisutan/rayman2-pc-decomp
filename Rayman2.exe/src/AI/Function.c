@@ -1726,7 +1726,7 @@ void fn_vInternGetZDxCenter(
 
     if ( !bFoundOne )
     {
-        void *hPhysicalCollideSet;
+		PCS_tdxHandleToPhysicalCollSet hPhysicalCollideSet;
         CHN_tdxHandleToChannel hChannel;
 
         HIE_tdstSuperObject *hModule;
@@ -1743,7 +1743,7 @@ void fn_vInternGetZDxCenter(
                 && ( ! ( HIE_M_xGetSuperObjectMember(hModule, ulFlags) & HIE_C_Flag_ulHidden ) )
             )
             {
-                hPhysicalCollideSet = PO_fn_hGetCollideSet( (void *)HIE_fn_hGetSuperObjectObject(hModule) );
+				hPhysicalCollideSet = PO_fn_hGetCollideSet( (PO_tdxHandleToPhysicalObject)HIE_fn_hGetSuperObjectObject(hModule) );
                 switch ( _ucZoneType )
                 {
                 case C_ucTypeZde:

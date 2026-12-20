@@ -75,23 +75,28 @@ long RetObjetSonoreSwitchMusic(long indice,long toto)
 #include "GMT/GmtFunct.h"
 
 /* 0x00409F50 */
-long __cdecl RetObjetSonoreXAnim(long indice)
+long RetObjetSonoreXAnim(long indice)
 {
-    MTH3D_tdstVector stPos;
-    POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix((HIE_tdxHandleToSuperObject)indice), &stPos);
-    return (long)M_Fixed1616ToRealSnd(MTH_M_xRealToFixed16_16(stPos.xX));
+    MTH3D_tdstVector stVertex;
+
+    POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix((HIE_tdxHandleToSuperObject)indice),&stVertex);
+    return (long)M_Fixed1616ToRealSnd(MTH_M_xRealToFixed16_16(stVertex.xX));
 }
-long __cdecl RetObjetSonoreYAnim(long indice)
+
+long RetObjetSonoreYAnim(long indice)
 {
-    MTH3D_tdstVector stPos;
-    POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix((HIE_tdxHandleToSuperObject)indice), &stPos);
-    return (long)M_Fixed1616ToRealSnd(MTH_M_xRealToFixed16_16(stPos.xY));
+    MTH3D_tdstVector stVertex;
+
+    POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix((HIE_tdxHandleToSuperObject)indice),&stVertex);
+    return (long)M_Fixed1616ToRealSnd(MTH_M_xRealToFixed16_16(stVertex.xY));
 }
-long __cdecl RetObjetSonoreZAnim(long indice)
+
+long RetObjetSonoreZAnim(long indice)
 {
-    MTH3D_tdstVector stPos;
-    POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix((HIE_tdxHandleToSuperObject)indice), &stPos);
-    return (long)M_Fixed1616ToRealSnd(MTH_M_xRealToFixed16_16(stPos.xZ));
+    MTH3D_tdstVector stVertex;
+
+    POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix((HIE_tdxHandleToSuperObject)indice),&stVertex);
+    return (long)M_Fixed1616ToRealSnd(MTH_M_xRealToFixed16_16(stVertex.xZ));
 }
 /* 0x00409FE0 */
 long __cdecl RetObjetSonoreVXAnim(long indice)

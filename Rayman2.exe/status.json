@@ -1663,7 +1663,7 @@
 "name": "fn_vTreatDynamicHierarchy",
 "src": "src/GAM/GameEng.c",
 "len": 585,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0040AA10",
@@ -2083,7 +2083,7 @@
 "name": "fn_bIsCharacterTWODetectedByCharacterOne",
 "src": "src/GAM/ZdxStuff.c",
 "len": 352,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040D940",
@@ -2125,7 +2125,7 @@
 "name": "fn_hMakeOneObjectFromManyOthers",
 "src": "src/GAM/ZdxStuff.c",
 "len": 353,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040DD40",
@@ -2615,21 +2615,21 @@
 "name": "RetMicroSonoreDNX",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00411800",
 "name": "RetMicroSonoreDNY",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00411890",
 "name": "RetMicroSonoreDNZ",
 "src": "src/GAM/Actions/MS_Micro.c",
 "len": 132,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00411920",
@@ -4903,7 +4903,7 @@
 "addr": "0x00418BD0",
 "name": "fn_v_MatrixByVector",
 "src": "src/GAM/PlayAnim/a3x_int.c",
-"len": 107,
+"len": 113,
 "verdict": "MISMATCH"
 },
 {
@@ -9237,7 +9237,7 @@
 "name": "MEC_fn_vDeleteBaseBackFace",
 "src": "src/MEC/MECTools.c",
 "len": 598,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00437780",
@@ -9601,21 +9601,21 @@
 "name": "MTH_fn_vVectorPlaneProjection",
 "src": "src/MEC/DNMMTH.c",
 "len": 231,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004407A0",
 "name": "MTH_p_stRotationComputeRotationWith2Vectors",
 "src": "src/MEC/DNMMTH.c",
 "len": 495,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00440990",
 "name": "MTH_p_stRotationMulVector",
 "src": "src/MEC/DNMMTH.c",
 "len": 331,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00440AE0",
@@ -10042,7 +10042,7 @@
 "name": "MOR_fn_xPrepareMorph",
 "src": "src/MOR/u_morph.c",
 "len": 688,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00443890",
@@ -10056,7 +10056,7 @@
 "name": "MOR_fn_xMorphing",
 "src": "src/MOR/u_morph.c",
 "len": 619,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00443C00",
@@ -14393,14 +14393,14 @@
 },
 {
 "addr": "0x00457C80",
-"name": "SND_PC_fn_iHasChainWork",
+"name": "SND_PC_fn_bTestIsPlayingSplit",
 "src": "src/SND/sndplay.c",
 "len": 42,
 "verdict": "EXACT"
 },
 {
 "addr": "0x00457CB0",
-"name": "SND_PC_fn_vReleaseIndexedOwner",
+"name": "SND_PC_fn_vStopSplit",
 "src": "src/SND/sndplay.c",
 "len": 86,
 "verdict": "EXACT"
@@ -15684,7 +15684,7 @@
 "name": "HIE_fn_vSendSPOToFixViewport",
 "src": "src/HIE/HieDraw.c",
 "len": 580,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045CC80",
@@ -15740,7 +15740,7 @@
 "name": "fn_xIntersectSegmentWithRepositioningSuperObject",
 "src": "src/HIE/HiePick.c",
 "len": 931,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0045D740",
@@ -17728,7 +17728,7 @@
 "name": "CAM_fn_vComputeProjection",
 "src": "src/AI/CAM_Tool.c",
 "len": 154,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00473790",
@@ -18001,7 +18001,7 @@
 "name": "fn_p_stVectorOperations",
 "src": "src/AI/Function.c",
 "len": 383,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00478180",
@@ -18099,7 +18099,7 @@
 "name": "fn_p_stNamesFunc",
 "src": "src/AI/Function.c",
 "len": 1040,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00479220",
@@ -18449,7 +18449,7 @@
 "name": "fn_p_stVectorFunction",
 "src": "src/AI/Function.c",
 "len": 1208,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0047C810",
@@ -18575,7 +18575,7 @@
 "name": "fn_p_st_SPO_GetDrawFlag",
 "src": "src/AI/Function.c",
 "len": 106,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0047D710",
