@@ -7,6 +7,7 @@
 
 #include "ACP/ACP_types.h"
 #include "GAM/GAM_types.h"
+#include "GAM/ZdxStuff.h"
 #include "DNM/DNM_types.h"
 #include "GAM/PlayAnim.h"
 #include "GAM/Actions/CollSet.h"
@@ -272,7 +273,7 @@ extern char		TEXT_gc_ViewportFixed;
 
 void fn_vInternGetZDxCenter( HIE_tdstSuperObject *_hCharacter, GMT_tdxMask _xMask, unsigned char _ucZoneType, ACP_tdxBool _bInGlobalCoordinates, MTH3D_tdstVector *_p_stReturnVector );
 
-ACP_tdxBool __cdecl fn_vGetZoneCenter(ACP_tdxHandleOfObject hGeoObj, MTH3D_tdstVector *p_stZoneCenter);
+ACP_tdxBool __cdecl fn_vGetZoneCenter(ACP_tdxHandleOfObject _hGeoObj, MTH3D_tdstVector *_hZoneCenter);
 
 static void *AI_fr2_p_stGetMindOfSuperObj(HIE_tdstSuperObject *p_stPerso)
 {
@@ -1788,10 +1789,10 @@ void fn_vInternGetZDxCenter(
 }
 
 /* 0x00476880 */
-ACP_tdxBool __cdecl fn_vGetZoneCenter(ACP_tdxHandleOfObject hGeoObj, MTH3D_tdstVector *p_stZoneCenter)
+ACP_tdxBool __cdecl fn_vGetZoneCenter(ACP_tdxHandleOfObject _hGeoObj, MTH3D_tdstVector *_hZoneCenter)
 {
     ACP_tdxBool bZoneIsValid;
-    ACP_tdxIndex *p_xListOfTypes = hGeoObj->d_xListOfElementsTypes;
+    ACP_tdxIndex *p_xListOfTypes = _hGeoObj->d_xListOfElementsTypes;
 
     switch (*p_xListOfTypes)
     {
@@ -1800,8 +1801,8 @@ ACP_tdxBool __cdecl fn_vGetZoneCenter(ACP_tdxHandleOfObject hGeoObj, MTH3D_tdstV
         {
             ACP_tdxIndex xCenter;
 
-            xCenter = GEO_xGetCenterPointOfIndexedSphere(hGeoObj, 0, 0);
-            GEO_vGetPointOfObject(hGeoObj, p_stZoneCenter, xCenter);
+            xCenter = GEO_xGetCenterPointOfIndexedSphere(_hGeoObj, 0, 0);
+            GEO_vGetPointOfObject(_hGeoObj, _hZoneCenter, xCenter);
             bZoneIsValid = 1;
         }
         break;
@@ -1811,12 +1812,12 @@ ACP_tdxBool __cdecl fn_vGetZoneCenter(ACP_tdxHandleOfObject hGeoObj, MTH3D_tdstV
             ACP_tdxIndex xMin, xMax;
             MTH3D_tdstVector stMin, stMax;
 
-            GEO_vGetMinMaxPointOfIndexedAlignedBox(hGeoObj, 0, 0, &xMin, &xMax);
-            GEO_vGetPointOfObject(hGeoObj, &stMin, xMin);
-            GEO_vGetPointOfObject(hGeoObj, &stMax, xMax);
+            GEO_vGetMinMaxPointOfIndexedAlignedBox(_hGeoObj, 0, 0, &xMin, &xMax);
+            GEO_vGetPointOfObject(_hGeoObj, &stMin, xMin);
+            GEO_vGetPointOfObject(_hGeoObj, &stMax, xMax);
 
-            MTH3D_M_vAddVector(p_stZoneCenter, &stMin, &stMax);
-            MTH3D_M_vMulScalarVector(p_stZoneCenter, MTH_C_Inv2, p_stZoneCenter);
+            MTH3D_M_vAddVector(_hZoneCenter, &stMin, &stMax);
+            MTH3D_M_vMulScalarVector(_hZoneCenter, MTH_C_Inv2, _hZoneCenter);
             bZoneIsValid = 1;
         }
         break;

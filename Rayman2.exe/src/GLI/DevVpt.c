@@ -791,7 +791,7 @@ long __cdecl GLD_PC_bRecreateDevice(GLD_tdhDevice hDev, GLD_tdpstDevice p_stDev)
     return 1;
 }
 
-BOOL GLD_bSwapDeviceMode(short hDev, int bRebuildMode)
+BOOL GLD_bSwapDeviceMode(short hDev, BOOL bRebuildMode)
 {
     if (g_bGLDBlockSwaping != 0) {
         for (;;) {   }
@@ -827,7 +827,7 @@ BOOL GLD_bSwapDeviceMode(short hDev, int bRebuildMode)
     }
 }
 
-BOOL GLD_bSwapToWindowedMode(short hDev, int bRebuildMode)
+BOOL GLD_bSwapToWindowedMode(short hDev, BOOL bRebuildMode)
 {
 
     if (g_bGLDBlockSwaping != 0) {

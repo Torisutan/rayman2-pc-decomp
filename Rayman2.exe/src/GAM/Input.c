@@ -5,12 +5,14 @@
 
 static const float AI_PC_C_xPadScale = (float)(1.0 / RAND_MAX);   /* 0x0049C32C */
 
+/* 0x004137A0 */
 void __cdecl fnInvertPad(void)
 {
     AI_PAD_lCurXValue = -AI_PAD_lCurXValue;
     AI_PAD_lCurYValue = -AI_PAD_lCurYValue;
 }
 
+/* 0x004137C0 */
 void __cdecl fnRandomPad(void)
 {
     double Test;

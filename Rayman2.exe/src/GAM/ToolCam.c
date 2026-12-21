@@ -20,7 +20,7 @@
 void CAM_fn_vLoadCameraConstants(void);
 
 /* 0x5004CC */
-void *__cdecl CAM_fn_p_stGetViewPortManagement(long _lViewportNumber)
+tdxHandleToViewportManagement CAM_fn_p_stGetViewPortManagement(long _lViewportNumber)
 {
 	if
 	(

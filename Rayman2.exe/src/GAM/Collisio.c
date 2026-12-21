@@ -5,6 +5,7 @@
 #include "COL/COL.h"
 #include "COL/CollGO.h"
 #include "GAM/GAM_types.h"
+#include "GAM/ZdxStuff.h"
 #include "GEO/GeoObj.h"
 #include "ERM/CpaError.h"
 #include "HIE/HieSpObj.h"

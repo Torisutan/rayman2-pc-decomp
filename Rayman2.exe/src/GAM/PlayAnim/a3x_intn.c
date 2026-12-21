@@ -13,7 +13,7 @@ extern SEB_xReal xEps;
 
 /* 0x00419BD0 */
 void __cdecl fn_v_InterpolBetweenKeys(tdstKeyFrame *_p_stKey1, tdstKeyFrame *_p_stKey2,
-                                      tdstChannel *_p_stChannel, void *_p_stCompletePosition,
+                                      tdstChannel *_p_stChannel, POS_tdxHandleToPosition _p_stCompletePosition,
                                       register unsigned short _uwInterpolated, register SEB_xReal _xT)
 {
     tdxMatrix33         a3a3_xMtxOri, a3a3_xMtxTra;

@@ -42,7 +42,7 @@ ACP_tdxBool MOR_fn_bIsChannelMorphed (HIE_tdxHandleToSuperObject _hActorSuperObj
 void MOR_fn_vDoMorph(ACP_tdxIndex _xIndex);
 
 /* 0x00444090 */
-void *__cdecl MOR_fn_hGetMorphedObject(short _xIndex);
+PO_tdxHandleToPhysicalObject __cdecl MOR_fn_hGetMorphedObject(short _xIndex);
 
 /* 0x00443EF0 */
 void  fn_vLastDeinitMorphTaskList();

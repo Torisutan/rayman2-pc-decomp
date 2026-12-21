@@ -411,13 +411,13 @@ void __cdecl fn_vTreatCameraHierarchy(HIE_tdstSuperObject *hSuperObj,
 
     HIE_fn_bPopMatrix();
 }
-void __cdecl fn_vSendBackGroundColor(HIE_tdstSuperObject *hSprObjSector)
+void __cdecl fn_vSendBackGroundColor(HIE_tdstSuperObject *_hSprObjSector)
 {
 	ACP_tdxIndex							xI;
 	SECT_tdxHandleOfSectorObject			hSectorObject;
 	SECT_tdxHandleOfElementLstStaticLights	hStaticLightsElement;
 
-	hSectorObject=(SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(hSprObjSector);
+	hSectorObject=(SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
 
 	LST2_M_StaticForEachElementOf
 		(

@@ -351,6 +351,7 @@ void __cdecl GLI_PC_fn_vSendTriangleElement(
         ((void **)p_stGlobals->p_stObj->d_stListOfElements)[sIndex],
         p_stGlobals);
 }
+
 /* 0x0042AAE0 */
 void __cdecl GLI_xSendObjectToViewportWithLights(
     GLD_tdstViewportAttributes        *p_stVpt,

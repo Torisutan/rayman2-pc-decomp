@@ -968,6 +968,7 @@ void AGO_vVectorMulAddInternal(MTH_tdxReal *pfdest, MTH_tdxReal *pfsrc, MTH_tdxR
         pfdest[i] = MTH_M_xAdd(pfdest[i], MTH_M_xMul(pfsrc[i], mul));
     }
 }
+/* 0x00461120 */
 void AGO_vProcessPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *p_stVpt)
 {
     AGO_Part *p;
@@ -2904,6 +2905,7 @@ void __cdecl JFFTXT_vAffiche(GLD_tdstViewportAttributes *p_stVpt)
     g_GLI_bForceAAAColor = 0;
 }
 
+/* 0x00465D40 */
 unsigned int __cdecl JFFTXT_toupper(unsigned int c)
 {
     if ((c >= 'a') && (c <= 'z'))

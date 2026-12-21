@@ -79,7 +79,7 @@ GEO_tdxHandleToParallelBox GEO_hGetParallelBox(
 
 ACP_tdxIndex GEO_xGetParallelBoxIndexOfElement(
     ACP_tdxHandleOfObject hObject,
-    ACP_tdxIndex          xIndexOfElement);
+    ACP_tdxIndex          xIndexElement);
 
 void GEO_vComputeObjectParallelBox(
     ACP_tdxHandleOfObject hObject,

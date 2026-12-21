@@ -6,23 +6,23 @@ MD5 `ef4954015d8b67e3534c9dc40ca3ad6e`). The goal is C source that rebuilds a **
 
 ## Status
 
-**`Rayman2.exe`**: the census of the retail code section (0x00401000..0x0049C000, 2026-12-20) finds **3167 functions**. 65 are library code (C runtime, import thunks) that the linker supplies; the other **3102 are game code, and all of them have C source**. **2795 are byte-exact** (90.1%; 68% of the 601,482 bytes of game code) and 307 are not yet.
+**`Rayman2.exe`**: the census of the retail code section (0x00401000..0x0049C000, 2026-12-21) finds **3167 functions**. 65 are library code (C runtime, import thunks) that the linker supplies; the other **3102 are game code, and all of them have C source**. **2796 are byte-exact** (90.1%; 68% of the 601,434 bytes of game code) and 306 are not yet.
 
-The source holds 3279 C functions (`Rayman2.exe/status.json`): where the linker folded identical functions into one retail function, each C function is listed with that address. So `status.json` counts 2972 byte-exact entries: the 2795 byte-exact retail functions above, plus 177 more C functions that share an address with one of them.
+The source holds 3279 C functions (`Rayman2.exe/status.json`): where the linker folded identical functions into one retail function, each C function is listed with that address. So `status.json` counts 2973 byte-exact entries: the 2796 byte-exact retail functions above, plus 177 more C functions that share an address with one of them.
 
-**3057 of the 3057 linked game functions are in retail order** (100.0%): the longest run of them, taken in the order of our link, whose retail addresses rise; functions the linker folded into one are left out. A byte-identical exe needs all of them there.
+**3056 of the 3056 linked game functions are in retail order** (100.0%): the longest run of them, taken in the order of our link, whose retail addresses rise; functions the linker folded into one are left out. A byte-identical exe needs all of them there.
 
 | Module | Functions | Byte-exact | In retail order |
 |---|---:|---:|---:|
-| GAM | 751 | 718 | 741 |
+| GAM | 751 | 720 | 741 |
 | AI | 718 | 692 | 705 |
 | SND | 416 | 406 | 405 |
 | GLI | 301 | 228 | 298 |
-| MEC | 118 | 89 | 116 |
+| MEC | 118 | 88 | 116 |
 | MMG | 113 | 79 | 113 |
 | GEO | 83 | 75 | 82 |
 | IPT | 71 | 63 | 70 |
-| HIE | 53 | 50 | 53 |
+| HIE | 53 | 49 | 53 |
 | AGO | 52 | 23 | 52 |
 | FIL | 46 | 42 | 46 |
 | INO | 45 | 38 | 45 |
@@ -32,12 +32,12 @@ The source holds 3279 C functions (`Rayman2.exe/status.json`): where the linker 
 | CMP | 28 | 27 | 28 |
 | COL | 27 | 23 | 27 |
 | POS | 27 | 25 | 27 |
-| SCT | 27 | 23 | 26 |
+| SCT | 27 | 23 | 25 |
 | TMR | 20 | 19 | 20 |
 | VIG | 18 | 16 | 18 |
 | GMT | 16 | 15 | 13 |
 | MOR | 15 | 12 | 15 |
-| PRT | 10 | 7 | 10 |
+| PRT | 10 | 8 | 10 |
 | ISI | 9 | 7 | 9 |
 | ERM | 8 | 8 | 8 |
 | RND | 7 | 7 | 7 |

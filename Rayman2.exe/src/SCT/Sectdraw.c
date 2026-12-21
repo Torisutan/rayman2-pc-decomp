@@ -10,6 +10,7 @@
 #include "SCT/SectExt.h"
 #include "GAM/STRUCTUR/Engmode.h"
 #include "HIE/HieSpObj.h"
+#include "SPO/HieDraw.h"
 #include "GLI/Object.h"
 #include "SPO/HieMtStk.h"
 

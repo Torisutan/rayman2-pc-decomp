@@ -105,7 +105,7 @@ char *__cdecl TFMT_pszReadNextChar(tdstTfmtStatus *_p_stStatus,
                                           HIE_tdstSuperObject *_hSuperObjPerso,
                                           char *_pszCurrentChar,
                                           unsigned char *_p_ucReturnedChar,
-                                          char *_p_bLineBreak)
+                                          ACP_tdxBool *_p_bLineBreak)
 {
     unsigned char ucChar ;
 
@@ -236,7 +236,7 @@ unsigned short __cdecl TFMT_uwGetNbCharsFillingALine(tdstTfmtStatus *_p_stStatus
     tdstTfmtStatus stTfmtStatusSave = *_p_stStatus;
     unsigned char ucCurrentChar;
     short wCharIndex = 0;
-    char bLineBreak;
+    ACP_tdxBool bLineBreak;
     MTH_tdxReal xCurrentWidth = MTH_C_ZERO, xScreenWidth = _p_stStatus->xScreenWidth;
 
     if ( MTH_M_bLessZero(xScreenWidth) )
@@ -308,7 +308,7 @@ short __cdecl TFMT_wPositionModulesAccordingToText(
         while ( (wNbCharsInCurrentLine --) && (_pszText < pszEndText) )
         {
             unsigned char ucChar;
-            char bLineBreak;
+            ACP_tdxBool bLineBreak;
             short wSourceObject, wNbObjectsInSourceTable;
 
             _pszText = TFMT_pszReadNextChar ( _p_stStatus , _hSuperObjPerso , _pszText , & ucChar , & bLineBreak ) ;
@@ -377,7 +377,7 @@ short __cdecl TFMT_wPositionModulesAccordingToText(
         {
             if ( *_pszText == '/' )
             {
-                char bLineBreak;
+                ACP_tdxBool bLineBreak;
                 do
                 {
                     unsigned char ucChar;

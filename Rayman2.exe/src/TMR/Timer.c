@@ -498,9 +498,9 @@ void __cdecl TMR_PC_fn_vSetupTimerPeriod(void)
     }
 }
 
-unsigned long __cdecl fn_ulTimerTickPerSecond(short sChannel)
+unsigned long __cdecl fn_ulTimerTickPerSecond(short wTimerType)
 {
-    int iCh = (int)sChannel;
+    int iCh = (int)wTimerType;
     LARGE_INTEGER liFreq;
     BOOL bOk;
 
@@ -541,10 +541,10 @@ unsigned long __cdecl fn_ulTimerEventTickPerSecond(short channel)
     return ulFreq;
 }
 
-void __cdecl fn_vTimerGetCounter(short channel, void *p_vTarget)
+void __cdecl fn_vTimerGetCounter(short i_TypeOfCount, void *p_vTarget)
 {
 
-    switch (channel) {
+    switch (i_TypeOfCount) {
     case 0:
         {
             stTimerCount *pCount = (stTimerCount *)p_vTarget;

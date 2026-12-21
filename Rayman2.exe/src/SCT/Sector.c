@@ -208,10 +208,10 @@ void SCT_fn_vTestChangeSectorWithHistory (MTH3D_tdstVector			 *_p_stBeforeAbsolu
 
 }
 
-void __cdecl SECT_fn_vIsolateCharListNode(void *_hNode)
+void SECT_fn_vIsolateCharListNode(
+                                  SECT_tdxHandleOfElementLstCharacter hNode)
 {
-
-    LST2_M_DynamicIsolate((SECT_tdxHandleOfElementLstCharacter)_hNode);
+  LST2_M_DynamicIsolate( hNode);
 }
 
 /* 0x0044c0d0 */
@@ -226,6 +226,12 @@ void __cdecl SECT_fn_vAddHeadCharListNode(HIE_tdstSuperObject *hSector,
                                           SECT_tdxHandleOfElementLstCharacter hNode)
 {
     LST2_M_DynamicAddHead(&((SECT_tdstSector *)HIE_fn_hGetSuperObjectObject(hSector))->stListOfCharacters, hNode);
+}
+
+void SECT_fn_vIsolateDNMLightsListNode(
+                                       SECT_tdxHandleOfElementLstDNMLights hNode)
+{
+  LST2_M_DynamicIsolate( hNode);
 }
 
 /* 0x0044c210 */

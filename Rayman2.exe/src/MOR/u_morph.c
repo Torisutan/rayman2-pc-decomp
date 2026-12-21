@@ -444,7 +444,7 @@ unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy(
     return FALSE;
 }
 
-void *__cdecl MOR_fn_hGetMorphedObject(short _xIndex)
+PO_tdxHandleToPhysicalObject __cdecl MOR_fn_hGetMorphedObject(short _xIndex)
 {
     return MorphList[_xIndex].p_stMorphPO;
 }

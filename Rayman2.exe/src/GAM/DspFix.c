@@ -12,12 +12,14 @@ GLI_PC_tdstProgressUi g_stDisplayVignetteDuringPlaying;
 #include "GAM/ErrGame.h"
 #include "GEO/Culling.h"
 #include "HIE/HIE_types.h"
+#include "SPO/HieDraw.h"
 #include "AGO/AGO.h"
 #include "GLI/GLD.h"
 #include "ERM/CpaError.h"
 #include "MOR/MOR.h"
 #include "GAM/AlwAct.h"
 
+/* 0x00419A30 */
 void fn_vDisplayFix(void)
 {
 

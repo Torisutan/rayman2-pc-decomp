@@ -118,11 +118,6 @@ static
 __inline SECT_tdxHandleOfElementLstCollisionInteraction SECT_fn_hGetNextCollisionNodeInCollisionList(SECT_tdxHandleOfElementLstCollisionInteraction _hCollNode)
     { return(LST2_M_StaticGetNextElement( _hCollNode)); }
 
-void __cdecl SECT_fn_vAddHeadCharListNode(HIE_tdstSuperObject *, SECT_tdxHandleOfElementLstCharacter);        /* 0x44c170 */
-void __cdecl SECT_fn_vAddTailCharListNode(HIE_tdstSuperObject *, SECT_tdxHandleOfElementLstCharacter);        /* 0x44c0d0 */
-void __cdecl SECT_fn_vIsolateCharListNode(void *_hNode);                                                     /* 0x44c070 */
-void __cdecl SECT_fn_vAddTailDNMLightsListNode(HIE_tdstSuperObject *, SECT_tdxHandleOfElementLstDNMLights);   /* 0x44c210 */
-
 /* 0x0044B410 */
 struct POS_stCompletePosition;
 struct MTH3D_tdstVector_;

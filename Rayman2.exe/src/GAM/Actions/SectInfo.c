@@ -34,7 +34,7 @@ void __cdecl SECT_fn_vSetHandleOfLightsInDNMLightsList(
   hDNMLightsElement->hDNMLights= hDNMLights;
 }
 
-void __cdecl fn_vSectInfoSavedValueSAI(void *hSectInfo)
+void __cdecl fn_vSectInfoSavedValueSAI(MS_tdxHandleToSectInfo hSectInfo)
 {
     (void)hSectInfo;
 }
@@ -258,7 +258,7 @@ void __cdecl fn_vInsertLightInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstS
             hCharacter->ulFlags &= ~HIE_C_Flag_ExcluLight;
         return;
     }
-    SECT_fn_vIsolateCharListNode(fn_hMSLightGetLightNodeInSector(hMSLight));
+    SECT_fn_vIsolateDNMLightsListNode(fn_hMSLightGetLightNodeInSector(hMSLight));
     SECT_fn_vAddTailDNMLightsListNode(hSector, fn_hMSLightGetLightNodeInSector(hMSLight));
 }
 
@@ -267,7 +267,7 @@ void __cdecl fn_vRemoveObjectInSectorList(HIE_tdstSuperObject *hCharacter)
     SECT_fn_vIsolateCharListNode(M_GetMSHandle(hCharacter,SectInfo)->hNodeInSector);
     if( M_GetMSHandle(hCharacter,MSLight) )
     {
-        SECT_fn_vIsolateCharListNode(fn_hMSLightGetLightNodeInSector(M_GetMSHandle(hCharacter,MSLight)));
+        SECT_fn_vIsolateDNMLightsListNode(fn_hMSLightGetLightNodeInSector(M_GetMSHandle(hCharacter,MSLight)));
     }
 }
 

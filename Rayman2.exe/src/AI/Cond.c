@@ -1188,7 +1188,7 @@ tdstNodeInterpret *__cdecl fn_p_st_HandledCondition(
 
 /* 0x0048AEA0 */
 tdstNodeInterpret *__cdecl fn_p_st_UserEvent_IsSet(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *_p_lValue)
 {
     tdstGetSetParam  stParam;
     unsigned char       ucEventIndex;
@@ -1216,18 +1216,18 @@ tdstNodeInterpret *__cdecl fn_p_st_UserEvent_IsSet(
     if (ucEventIndex <= 7)
     {
         MTH3D_tdstVector stPosition;
-        *p_lValue = fn_b3dDataGetUserEventFlag( M_GetMSHandle( p_SuperObjPerso, 3dData), ucEventIndex, &stPosition );
+        *_p_lValue = fn_b3dDataGetUserEventFlag( M_GetMSHandle( p_SuperObjPerso, 3dData), ucEventIndex, &stPosition );
 
-        if (*p_lValue != 0 && eCondId == eCond_UserEvent_IsSet2)
+        if (*_p_lValue != 0 && eCondId == eCond_UserEvent_IsSet2)
         {
 
             M_Full_GetSetParam_p_stVertex(&stParam, &stPosition);
             if (fn_ucSetDsgVar(ucVarId, 0, AI_M_stGetMindOfSuperObj(p_SuperObjPerso), &stParam) == C_INVALID_SET)
-                *p_lValue = (long)FALSE;
+                *_p_lValue = (long)FALSE;
         }
     }
     else
-        *p_lValue = (long)FALSE;
+        *_p_lValue = (long)FALSE;
 
     return p_stTree;
 }

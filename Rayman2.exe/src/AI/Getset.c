@@ -8,9 +8,9 @@
 #include "AI/ProtFild.h"
 
 /* 0x00487C60 */
-void __cdecl fn_vSetFieldTypeInteger(tdstGetSetParam *p_stValue)
+void __cdecl fn_vSetFieldTypeInteger(tdstGetSetParam *p_stGetSetParam)
 {
-    (void)fn_ucIsThereFloatIfYesConvertItToInteger(p_stValue);
+    (void)fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
 }
 
 /* 0x00487C70 */

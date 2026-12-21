@@ -441,7 +441,7 @@ void __cdecl VIG_fn_vLoadBMPVignette(struct GLI_PC_stProgressUi *p_stUiObject, c
     }
     GLD_vCopyPixelFormat(&VIG_g_stActualVignette.stPixelFormat, &stDevFmt);
     *p_stUiObject = VIG_g_stActualVignette;
-    FIL_fn_vFreeBMP((void **)&VIG_g_p_ucTmpBuffer);
+    FIL_fn_vFreeBMP(&VIG_g_p_ucTmpBuffer);
 }
 
 /* 0x0045fb90 */

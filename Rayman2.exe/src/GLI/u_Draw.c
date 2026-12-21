@@ -410,6 +410,7 @@ void GLI_vDraw2DSprite(struct GLD_tdstViewportAttributes_ *p_stVpt,
 MTH_tdxReal GLI_g_fZValueForSprite = MTH_C_ONE;	/* 0x004A07D4 */
 #define GLI_SPRITE_MATERIAL_MASK   (GLI_C_lAllIsEnable - GLI_C_lIsTestingBackface - GLI_C_lIsNotGrided)
 
+/* 0x00429670 */
 void __cdecl GLI_vDraw2DSpriteWithPercent(
     GLD_tdstViewportAttributes *p_stViewport,
     MTH_tdxReal XMin, MTH_tdxReal YMin,
@@ -511,17 +512,17 @@ void GLI_vDisplayFrame(MTH3D_tdstVector *pPosition,
     GLI_vSetGlobalAlpha(xSavedAlpha);
 }
 
-unsigned char __cdecl GLI_vDrawWorldSprite(
+int __cdecl GLI_vDrawWorldSprite(
     MTH3D_tdstVector           *pPosition,
-    void                       *hMaterial,
-    MTH_tdxReal                 xScaleX,
-    MTH_tdxReal                 xScaleY,
-    GLD_tdstViewportAttributes *p_stViewport,
-    unsigned long               ulAnimTime)
+    void                       *pVisualMaterial,
+    MTH_tdxReal                 fscaleX,
+    MTH_tdxReal                 fscaleY,
+    GLD_tdstViewportAttributes *_p_stViewport,
+    unsigned long               AnimTime)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals;
 
-    GLI_tdstCamera *p_stCam = (( GLI_tdstSpecificAttributesFor3D *)p_stViewport->p_vSpecificToXD)->p_stCam;
+    GLI_tdstCamera *p_stCam = (( GLI_tdstSpecificAttributesFor3D *)_p_stViewport->p_vSpecificToXD)->p_stCam;
 
     MTH3D_tdstVector stSrc;
     GLI_tdstAligned3DVector stTransformed;
@@ -536,7 +537,7 @@ unsigned char __cdecl GLI_vDrawWorldSprite(
     g_bOneShotAnim = 1;
     g_bHasTextureAnimationFinished = 0;
 
-    xAnimTime = MTH_M_xLongToReal(ulAnimTime);
+    xAnimTime = MTH_M_xLongToReal(AnimTime);
     g_BaseTimeForParticleAnimation = xAnimTime;
 
     stSrc.xX = pPosition->xX;
@@ -548,12 +549,12 @@ unsigned char __cdecl GLI_vDrawWorldSprite(
 
     GLI_xSerialProjection(p_stCam, 1, &stTransformed, &stProjCenter);
 
-    aSpriteCorners[0].xX   = xScaleX;
+    aSpriteCorners[0].xX   = fscaleX;
     aSpriteCorners[0].xY   = 0.0f;
     aSpriteCorners[0].xZ   = stTransformed.xZ;
     aSpriteCorners[0].ALIGN = 0.0f;
     aSpriteCorners[1].xX   = 0.0f;
-    aSpriteCorners[1].xY   = -xScaleY;
+    aSpriteCorners[1].xY   = -fscaleY;
     aSpriteCorners[1].xZ   = stTransformed.xZ;
     aSpriteCorners[1].ALIGN = 0.0f;
     aSpriteCorners[2].xX   = 0.0f;
@@ -578,7 +579,7 @@ unsigned char __cdecl GLI_vDrawWorldSprite(
     g_BaseTimeForParticleAnimation = xAnimTime;
 
     p_stGlobals = GLI_BIG_GLOBALS;
-    p_stGlobals->hCurrentMaterial = hMaterial;
+    p_stGlobals->hCurrentMaterial = pVisualMaterial;
 
     {
         unsigned long ulSavedDrawMode;
@@ -842,7 +843,7 @@ unsigned char __cdecl fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_st
     return 1;
 }
 
-void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *p_stViewport,
+void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *_p_stViewport,
                                float c[3][3],
                                float uvs[3][2],
                                void *pVisualMaterial)
@@ -854,7 +855,7 @@ void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *p_stViewport,
     GLI_tdstAligned2DVector aProj[3];
     GLI_tdst2DUVValues aUv[3];
 
-    p_stCam = ((GLI_tdstSpecificAttributesFor3D *)p_stViewport->p_vSpecificToXD)->p_stCam;
+    p_stCam = ((GLI_tdstSpecificAttributesFor3D *)_p_stViewport->p_vSpecificToXD)->p_stCam;
 
     aSrc[0].xX = c[0][0];
     aSrc[0].xY = c[0][1];

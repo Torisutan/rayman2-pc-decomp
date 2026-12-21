@@ -758,25 +758,25 @@ GEO_tdxHandleToParallelBox GEO_hGetParallelBox(
 
 ACP_tdxIndex GEO_xGetParallelBoxIndexOfElement(
     ACP_tdxHandleOfObject hObject,
-    ACP_tdxIndex          xIndexOfElement)
+    ACP_tdxIndex          xIndexElement)
 {
-    switch (hObject->d_xListOfElementsTypes[xIndexOfElement]) {
+    switch (hObject->d_xListOfElementsTypes[xIndexElement]) {
     case GEO_C_xElementIndexedTriangles:
-        return ((GEO_tdstElementIndexedTriangles *)(hObject->d_stListOfElements[xIndexOfElement]))->xIndexOfParallelBox;
+        return ((GEO_tdstElementIndexedTriangles *)(hObject->d_stListOfElements[xIndexElement]))->xIndexOfParallelBox;
     case GEO_C_xElementFaceMapDescriptors:
-        return ((GEO_tdstElementFaceMapDescriptors *)(hObject->d_stListOfElements[xIndexOfElement]))->xIndexOfParallelBox;
+        return ((GEO_tdstElementFaceMapDescriptors *)(hObject->d_stListOfElements[xIndexElement]))->xIndexOfParallelBox;
     case GEO_C_xElementTMeshes:
-        return ((GEO_tdstElementTMeshes *)(hObject->d_stListOfElements[xIndexOfElement]))->xIndexOfParallelBox;
+        return ((GEO_tdstElementTMeshes *)(hObject->d_stListOfElements[xIndexElement]))->xIndexOfParallelBox;
     case GEO_C_xElementPoints:
-        return ((GEO_tdstElementPoints *)(hObject->d_stListOfElements[xIndexOfElement]))->xIndexOfParallelBox;
+        return ((GEO_tdstElementPoints *)(hObject->d_stListOfElements[xIndexElement]))->xIndexOfParallelBox;
     case GEO_C_xElementLines:
-        return ((GEO_tdstElementLines *)(hObject->d_stListOfElements[xIndexOfElement]))->xIndexOfParallelBox;
+        return ((GEO_tdstElementLines *)(hObject->d_stListOfElements[xIndexElement]))->xIndexOfParallelBox;
     case GEO_C_xElementSprites:
     case GEO_C_xElementSpheres:
     case GEO_C_xElementAlignedBoxes:
     case GEO_C_xElementCones:
 
-        return ((GEO_tdstElementSpheres *)(hObject->d_stListOfElements[xIndexOfElement]))->xIndexOfParallelBox;
+        return ((GEO_tdstElementSpheres *)(hObject->d_stListOfElements[xIndexElement]))->xIndexOfParallelBox;
     case 10:
         return GEO_C_xNoParallelBox;
     case 11:

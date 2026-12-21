@@ -93,38 +93,38 @@ void SHW_fn_vInitShadowCounter(void)
 }
 
 /* 0x0044C450 */
-void __cdecl SHW_fn_vSentToViewPort(struct GLD_tdstViewportAttributes_ *p_stVpt,
-                                                    HIE_tdxHandleToSuperObject p_stSuperObject,
+void __cdecl SHW_fn_vSentToViewPort(struct GLD_tdstViewportAttributes_ *_p_stVpt,
+                                                    HIE_tdxHandleToSuperObject _hHandleOfCharacter,
                                                     HIE_tdxHandleToSuperObject _hSprObjSector,
-                                                    long ulDrawModeMask,
-                                                    ACP_tdxHandleOfObject hObject)
+                                                    long _lSectorDrawmask,
+                                                    ACP_tdxHandleOfObject _hHandleOfGeometricShadowObject)
 {
 	register long							lAdditionnalDrawMask = 0;
 	register ACP_tdxBool					bTransparenceSetting = FALSE;
 	register MTH_tdxReal					fGlobalAlphaTemp;
     MTH_tdxReal xTransparence;
 
-    g_hShadowPolygonGameMaterial = fn_x3dDataGetShadowMaterialFromSO(p_stSuperObject);
-    GEO_vSetGameMaterialOfIndexedTriangles(hObject, g_p_hHandleOfElementForShadow[g_xIndexOfShadow], g_hShadowPolygonGameMaterial);
+    g_hShadowPolygonGameMaterial = fn_x3dDataGetShadowMaterialFromSO(_hHandleOfCharacter);
+    GEO_vSetGameMaterialOfIndexedTriangles(_hHandleOfGeometricShadowObject, g_p_hHandleOfElementForShadow[g_xIndexOfShadow], g_hShadowPolygonGameMaterial);
     HIE_fn_bLoadIdentity();
 
-    if (fn_ulStandardGameGetCustomBitsSO(p_stSuperObject) & GAM_C_CustBitUsesTransparencyZone) {
+    if (fn_ulStandardGameGetCustomBitsSO(_hHandleOfCharacter) & GAM_C_CustBitUsesTransparencyZone) {
         fGlobalAlphaTemp = GLI_vGetGlobalAlpha();
-        xTransparence = HIE_fn_fGetSuperObjectTransparenceLevel(p_stSuperObject);
+        xTransparence = HIE_fn_fGetSuperObjectTransparenceLevel(_hHandleOfCharacter);
         GLI_vSetGlobalAlpha(GEO_xGetZFarTransparencyLevel() * xTransparence);
-        ulDrawModeMask &= ~(GLI_C_lNotForceZSorting | GLI_C_lIsNotGrided);
+        _lSectorDrawmask &= ~(GLI_C_lNotForceZSorting | GLI_C_lIsNotGrided);
         bTransparenceSetting = TRUE;
-    } else if ((HIE_fn_lGetSuperObjectDrawMask(p_stSuperObject) & GLI_C_lIsNotGrided) == 0) {
-        ulDrawModeMask &= ~(GLI_C_lNotForceZSorting | GLI_C_lIsNotGrided);
+    } else if ((HIE_fn_lGetSuperObjectDrawMask(_hHandleOfCharacter) & GLI_C_lIsNotGrided) == 0) {
+        _lSectorDrawmask &= ~(GLI_C_lNotForceZSorting | GLI_C_lIsNotGrided);
         fGlobalAlphaTemp = GLI_vGetGlobalAlpha();
-        xTransparence = HIE_fn_fGetSuperObjectTransparenceLevel(p_stSuperObject);
+        xTransparence = HIE_fn_fGetSuperObjectTransparenceLevel(_hHandleOfCharacter);
         GLI_vSetGlobalAlpha(xTransparence);
         bTransparenceSetting = TRUE;
     } else {
         lAdditionnalDrawMask = - GLI_C_lNotForceZSorting - GLI_C_lIsWriteZBuffer;
     }
 
-    GLI_xSendObjectToViewportWithLights(p_stVpt, hObject, lAdditionnalDrawMask | ulDrawModeMask);
+    GLI_xSendObjectToViewportWithLights(_p_stVpt, _hHandleOfGeometricShadowObject, lAdditionnalDrawMask | _lSectorDrawmask);
 
 	if (bTransparenceSetting)
 		GLI_vSetGlobalAlpha(fGlobalAlphaTemp);

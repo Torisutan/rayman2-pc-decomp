@@ -195,6 +195,7 @@ void __cdecl GLI_vUpdateEffectData(unsigned long ulDeltaTime)
 
 static float GLI_PC_xSinusPhaseScale = 1.0f; /* 0x004A0700 */
 
+/* 0x00423D00 */
 void __cdecl GLI_DoSinusEffetOnRLI(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals,
                                                   long   lFirstVertex,
                                                   long   lNbVertices)

@@ -25,9 +25,6 @@ void __cdecl CAM_fn_vInitCameras(void);
 void __cdecl CAM_fn_vCameraManagement(void);
 ACP_tdxBool __cdecl CAM_fn_bSuperObjectIsACamera(HIE_tdstSuperObject *hSuperObj); /* 0x40b930 */
 
-/* 0x40B810 */
-void *__cdecl CAM_fn_p_stGetViewPortManagement(long _lViewportNumber);
-
 /* 0x40B830 */
 HIE_tdstSuperObject *__cdecl CAM_fn_hGetActiveCamera(long _lViewportNumber);
 
@@ -85,9 +82,6 @@ void __cdecl        SNA_fn_vReadSectionFromDscFile(unsigned short nCount);
 void                fnIncDeltaTime(void);
 void                GAM_PC_fn_vInitModulesWhenInitApplication(void);  /* 0x00401000 */
 
-ACP_tdxHandleOfObject fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType, unsigned short uwIndex, void *hSuperObj);
-
-ACP_tdxHandleOfObject fn_hStaticMakeOneObjectFromManyZdx(unsigned char ucZoneType, void *hCharacter);
 struct tdstCollSet_ *fn_h_CollSetRealAlloc(void);
 void                fn_vCollSetFree(struct tdstEngineObject_ *p_stObject);
 void                fn_vCollSetDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);

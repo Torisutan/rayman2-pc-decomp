@@ -252,7 +252,7 @@ void __cdecl fn_vInitAllObjectsWhenMapJustLoaded(void)
 }
 
 /* 0x00406310 */
-void fn_vInitAllObjectsWorld(int eObjIniType)
+void fn_vInitAllObjectsWorld(enum tdeObjectTreeInit_ eObjIniType)
 {
     fn_vInitAllObjectTree(eObjIniType, gp_stDynamicWorld);
     fn_vInitAllObjectTree(eObjIniType, gp_stInactiveDynamicWorld);

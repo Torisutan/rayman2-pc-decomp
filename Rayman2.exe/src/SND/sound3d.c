@@ -444,6 +444,7 @@ void __cdecl erase_association(pASSOCIATION_DESCRIPTION asso)
         SND_fn_vFreeSndEx(E_ucSndBlockMain,asso);
 }
 
+/* 0x00451B60 */
 void __cdecl associe_sound(pASSOCIATION_DESCRIPTION asso, long lPcExtra,
                            long indice, long type, long prio, long voice,
                            SND_tduRefEvt evt, tduRefRes res_hi, SndReal rDeTune, long lHandle)
@@ -634,6 +635,7 @@ SndVector __cdecl fn_vComputeRelToAbsCoord(SndVector stBase, SndVector stCoef,
     return stBase;
 }
 
+/* 0x004520A0 */
 void __cdecl fill_pre_filled_param(long key,long indice,long type,SoundParam* pstPreFilledParam)
 {
         int                     i;
@@ -832,6 +834,7 @@ void get_param_objet2(long indice,long type,SND_tduRefEvt evt,SoundParam* param,
         }
 }
 
+/* 0x00452780 */
 void __cdecl get_param_objet(long key,long indice,long type,SND_tduRefEvt evt,SoundParam* param,SndReal deTune)
 {
     SoundParam *pstPreFilledParam;

@@ -337,7 +337,7 @@ void fn_vInitSoundStruct(unsigned long *p_aContext)
 }
 
 /* 0x004013e0 */
-HANDLE fn_hGetDrawSemaphore(void)
+void *fn_hGetDrawSemaphore(void)
 {
     return GAM_PC_g_hSemDraw;
 }
@@ -1082,7 +1082,8 @@ int GAM_fn_bCreateMainWindow(HINSTANCE hInstance, int iShowCmd)
     return 0;
 }
 
-int __cdecl fn_bCreateMainDisplayScreen(void)
+/* 0x00402150 */
+BOOL __cdecl fn_bCreateMainDisplayScreen(void)
 {
 
     GLD_tdstDeviceAttributes stDevAttrib;

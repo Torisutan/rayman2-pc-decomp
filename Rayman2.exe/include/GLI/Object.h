@@ -54,13 +54,13 @@ void __cdecl GLI_xSendObjectElement(
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals);
 
 /* 0x00429890 */
-unsigned char __cdecl GLI_vDrawWorldSprite(
+int __cdecl GLI_vDrawWorldSprite(
     MTH3D_tdstVector                  *pPosition,
-    void                              *hMaterial,
-    MTH_tdxReal                        xScaleX,
-    MTH_tdxReal                        xScaleY,
-    GLD_tdstViewportAttributes        *p_stViewport,
-    unsigned long                      ulAnimTime);
+    void                              *pVisualMaterial,
+    MTH_tdxReal                        fscaleX,
+    MTH_tdxReal                        fscaleY,
+    GLD_tdstViewportAttributes        *_p_stViewport,
+    unsigned long                      AnimTime);
 
 /* 0x0042AAE0 */
 void __cdecl GLI_xSendObjectToViewportWithLights(

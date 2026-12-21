@@ -248,7 +248,7 @@ ACP_tdxIndex __cdecl fn_hMorphListIndex(CHN_tdxHandleToMorphList hMorphList, uns
     return -1;
 }
 
-void *__cdecl fn_hGetMorphedObjectInChannel(CHN_tdxHandleToMorphList hMorphList, unsigned short uwChannel)
+PO_tdxHandleToPhysicalObject __cdecl fn_hGetMorphedObjectInChannel(CHN_tdxHandleToMorphList hMorphList, unsigned short uwChannel)
 {
     ACP_tdxIndex xIndex = fn_hMorphListIndex(hMorphList, uwChannel);
     return xIndex != -1 ? MOR_fn_hGetMorphedObject(xIndex) : NULL;

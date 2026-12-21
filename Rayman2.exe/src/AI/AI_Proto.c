@@ -433,7 +433,7 @@ void __cdecl ReinitDesignerVariables(AI_tdstMind *p_stMind)
 
 
 void __cdecl fn_vInsertDsgvarOneDsgVarInSAI(char *p_MyVarAddr,
-                                            unsigned long eDsgVarType,
+                                            enum tdeDsgVarTypeId_ eDsgVarType,
                                             SAI_tdeFlags eFlags)
 {
     switch (eDsgVarType)
@@ -605,13 +605,13 @@ char *__cdecl fn_p_cSimulateAllocDsgMemBuffer(char **p_ptr,
 
 
 
-AI_tdstDsgMem *__cdecl fn_p_stSimulateAllocDsgMem(
-    char **p_ptr, AI_tdstDsgVar **p_p_stDsgVar, unsigned long ulSize)
+tdstDsgMem *__cdecl fn_p_stSimulateAllocDsgMem(
+    char **p_ptr, tdstDsgVar **p_p_stDsgVar, unsigned long ulSize)
 {
-    AI_tdstDsgMem *p_stDsgMem = NULL;
-    p_stDsgMem = (AI_tdstDsgMem *)(*p_ptr);
-    memset(*p_ptr, 0, sizeof(AI_tdstDsgMem));
-    (*p_ptr) += sizeof(AI_tdstDsgMem);
+    tdstDsgMem *p_stDsgMem = NULL;
+    p_stDsgMem = (tdstDsgMem *)(*p_ptr);
+    memset(*p_ptr, 0, sizeof(tdstDsgMem));
+    (*p_ptr) += sizeof(tdstDsgMem);
 
     p_stDsgMem->p_p_stDsgVar = p_p_stDsgVar;
     p_stDsgMem->p_cDsgMemBufferInit = NULL;

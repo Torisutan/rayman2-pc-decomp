@@ -97,12 +97,6 @@ void __cdecl GLI_vDivideBitmapSurfaceBy2Palette(unsigned char *pIndexBuffer,
                                                int            lStride,
                                                int            lHeight);
 
-/* 0x00493a40 */
-void __cdecl FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(void     *hConcatFile,
-                                         char     *p_szPath,
-                                         char     *p_szFilename,
-                                         FIL_tdstGF *pGF);
-
 /* 0x0045f030 */
 struct GLI_PC_stProgressUi;
 void __cdecl VIG_fn_vSetPointToMemoryBuffer(struct GLI_PC_stProgressUi *p_stUi,

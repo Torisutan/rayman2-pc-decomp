@@ -33,7 +33,7 @@ void GLI_vDisplayFrame(struct MTH3D_tdstVector_ *pPosition,
 extern MTH_tdxReal GLI_g_fZValueForSprite;
 
 /* 0x0042A1E0 */
-void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *p_stViewport,
+void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *_p_stViewport,
                                float c[3][3],
                                float uvs[3][2],
                                void *pVisualMaterial);

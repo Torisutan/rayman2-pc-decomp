@@ -131,12 +131,13 @@ void FIL_fn_vSaveBMPInFile(char *p_szFileName,unsigned char *p_ucSource,unsigned
     }
 }
 
-void __cdecl FIL_fn_vFreeBMP(void **ppUser)
+/* 0x00492D80 */
+void __cdecl FIL_fn_vFreeBMP(unsigned char **pp_ucMemory)
 {
-    if (*ppUser != NULL) {
-        TMP_fn_vFree(ppUser);
+    if (*pp_ucMemory != NULL) {
+        TMP_fn_vFree((void **)pp_ucMemory);
     }
-    *ppUser = NULL;
+    *pp_ucMemory = NULL;
 }
 
 FIL_tdxHandleToConcatFile __cdecl FIL_fn_hCreateConcatFileHandle(unsigned long ulNumberOfPath,
@@ -612,7 +613,7 @@ long __cdecl FIL_fn_lReadFileInConcatFile(void *p_vBuffer, long lSize, long lNum
 }
 
 /* 0x00493a40 */
-void __cdecl FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(void       *hConcatFile,
+void __cdecl FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(FIL_tdxHandleToConcatFile hConcatFile,
                                          char       *p_szPath,
                                          char       *p_szFilename,
                                          FIL_tdstGF *pGF)

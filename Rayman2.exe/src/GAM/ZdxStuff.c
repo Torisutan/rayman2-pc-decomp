@@ -337,7 +337,7 @@ unsigned short fn_uwGetIndexFromZdxIndexList(tdstZdxIndexList * p_stZdxIndexList
 ACP_tdxHandleOfObject fn_hGetGeometricZdxOfTypeAtIndex(
                   unsigned char ucZoneType,
                   unsigned short uwIndex,
-                  void *hSuperObj)
+                  HIE_tdxHandleToSuperObject hSuperObj)
 {
    tdstGeometricZdxList * p_stGeoZdxList;
    tdstZdxList * p_stZdxList;
@@ -1110,7 +1110,7 @@ ACP_tdxHandleOfObject fn_hMakeOneObjectFromManyZdx(unsigned char _ucZoneType,HIE
 }
 
 /* 0x0040DBB0 */
-ACP_tdxHandleOfObject fn_hStaticMakeOneObjectFromManyZdx(unsigned char ucZoneType, void *hCharacter)
+ACP_tdxHandleOfObject fn_hStaticMakeOneObjectFromManyZdx(unsigned char ucZoneType, HIE_tdxHandleToSuperObject hCharacter)
 {
     return fn_hMakeOneObjectFromManyOthers(ucZoneType, hCharacter, g_hStaticCollisionGeoObj);
 }

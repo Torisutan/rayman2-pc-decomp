@@ -18,6 +18,7 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,HIE_tdx
 
 #include "GLD/GLD_Pub.h"
 #include "HIE/HIE_types.h"
+#include "SPO/HieDraw.h"
 #include "GEO/GEO_types.h"
 #include "SCT/Sector.h"
 #include "SCT/SectExt.h"
@@ -115,6 +116,7 @@ void __cdecl SCT_fn_vFindAllMirrorsInVisibleSector(void *_hVpt, HIE_tdstSuperObj
     }
 }
 
+/* 0x0044B740 */
 void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector *p_stAbsolutePositionOfCamera,
                                                     GLD_tdhDevice hDevice,
                                                     GLD_tdhViewport hViewport,

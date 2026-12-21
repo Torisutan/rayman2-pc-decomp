@@ -20,22 +20,15 @@ struct tdstActionTable_ *__cdecl fn_p_stSimulateAllocActionTable(
 
 struct AI_tdstAIModel_;
 struct tdstIntelligence_;
-struct AI_tdstDsgMem_;
+struct tdstDsgMem_;
 
 #include "AI/AI_Handl.h"
 #include "AI/AI_Struc.h"
 
-struct AI_tdstDsgVar_;
-typedef struct AI_tdstDsgVar_    AI_tdstDsgVar;
+struct tdstDsgVar_;
+typedef struct tdstDsgVar_    tdstDsgVar;
 
 #include "AI/StrIntel.h"
-
-typedef struct AI_tdstDsgMem_
-{
-    AI_tdstDsgVar **p_p_stDsgVar;
-    char           *p_cDsgMemBufferInit;
-    char           *p_cDsgMemBuffer;
-} AI_tdstDsgMem;
 
 #include "AI/AI_Erm.h"
 
@@ -43,8 +36,8 @@ typedef struct AI_tdstDsgMem_
 
 char  *__cdecl fn_p_cSimulateAllocDsgMemBuffer(char **p_ptr,
                                                   unsigned long ulSize);
-AI_tdstDsgMem *__cdecl fn_p_stSimulateAllocDsgMem(
-    char **p_ptr, AI_tdstDsgVar **p_p_stDsgVar, unsigned long ulSize);
+struct tdstDsgMem_ *__cdecl fn_p_stSimulateAllocDsgMem(
+    char **p_ptr, tdstDsgVar **p_p_stDsgVar, unsigned long ulSize);
 tdstIntelligence *__cdecl fn_p_stSimulateAllocIntelligence(
     char **p_ptr, tdstScriptAI **p_p_stScriptAI,
     unsigned char ucActionTableNbEntry);

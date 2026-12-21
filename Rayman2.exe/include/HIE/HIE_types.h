@@ -39,18 +39,7 @@ void HIE_fn_vInvalidateAllGlobalMatrices(void);
 void HIE_fn_vInvalidateOneGlobalMatrix(HIE_tdstSuperObject *_hSprObj);
 void HIE_fn_vInvalidateHierarchy(HIE_tdstSuperObject *_hSprObj);
 
-ACP_tdxBool HIE_fn_bSendSPOToFixViewport(void *_hVpt, long _lDrawMask);
-void HIE_fn_vSendStaticWorldToViewport(void *hVpt, HIE_tdstSuperObject *hSprObj, long DrawMask, long lCullingResult);
-void HIE_fn_vSendCharacterModulesToViewPort(void *hVpt, HIE_tdstSuperObject *hSprObj, long DrawMask);
-void HIE_fn_vSendCharacterToViewport(void *hVpt, HIE_tdstSuperObject *hSprObj, long DrawMask, long lCullingResult);
-
 POS_tdstCompletePosition *HIE_hRetrieveCurrentMatrix(void);
-
-void HIE_fn_hFindAllMirrorsInHierarchy(void *hVpt, HIE_tdstSuperObject *hSprObj,
-    HIE_tdstSuperObject **p_hHandleOfMirror, ACP_tdxHandleOfObject *p_hHandleOfGeometricMirror,
-    short *p_shNbOfMirrors, short shNbMaxOfMirrors);
-
-void *HIE_fn_p_stGetGeometricObjectFromSuperObject(HIE_tdstSuperObject *h_SuperObject);
 
 HIE_tdstSuperObject *HIE_fn_hCreateSuperObject(void);
 void HIE_fn_vDestroySuperObject(HIE_tdstSuperObject *hOldSuperObject);

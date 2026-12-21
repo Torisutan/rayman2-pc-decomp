@@ -4,6 +4,7 @@
 #include "HIE/HIE_types.h"
 #include "LST/LstDef2.h"
 #include "GAM/GAMLst.h"
+#include "PO/POHandl.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -67,7 +68,7 @@ void __cdecl fn_vRemoveChannelFromMorphList(CHN_tdxHandleToMorphList hMorphList,
 /* 0x00419690 */
 void __cdecl fn_vFreeMorphList(CHN_tdxHandleToMorphList *p_hMorphList);
 /* 0x00419940 */
-void *fn_hGetMorphedObjectInChannel (CHN_tdxHandleToMorphList hMorphList,unsigned short uwChannel);
+PO_tdxHandleToPhysicalObject fn_hGetMorphedObjectInChannel (CHN_tdxHandleToMorphList hMorphList,unsigned short uwChannel);
 
 #ifdef __cplusplus
 }

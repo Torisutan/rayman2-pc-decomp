@@ -7,7 +7,7 @@ typedef struct AI_tdstAIModel_
 {
     struct tdstScriptAI_    *p_stScriptAIIntell;
     struct tdstScriptAI_    *p_stScriptAIReflex;
-    struct AI_tdstDsgVar_      *p_stDsgVar;
+    struct tdstDsgVar_      *p_stDsgVar;
 #if !defined(U64) && !defined(NITRO)
     struct tdstListOfMacro_ *p_stListOfMacro;
 #endif
@@ -49,9 +49,9 @@ typedef struct AI_tdstMind_
 
 #if !defined(PRESS_DEMO)
     struct tdstIntelligence_ *p_stReflex;
-	struct AI_tdstDsgMem_       *p_stDsgMem;
+	struct tdstDsgMem_       *p_stDsgMem;
 #else
-	struct AI_tdstDsgMem_       *p_stDsgMem;
+	struct tdstDsgMem_       *p_stDsgMem;
     struct tdstIntelligence_ *p_stReflex;
 #endif
 

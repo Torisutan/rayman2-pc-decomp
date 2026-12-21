@@ -54,7 +54,7 @@ void fn_vInitAllEvents(HIE_tdstSuperObject *p_stSuperObject, unsigned short uwFi
     }
 }
 
-void fn_vDesInitAllEvents(HIE_tdstSuperObject *p_stSuperObject,tdxHandleToState hNextState,int bStopEvents)
+void fn_vDesInitAllEvents(HIE_tdstSuperObject *p_stSuperObject,tdxHandleToState hNextState,BOOL bStopEvents)
 {
 	MS_tdxHandleTo3dData h_3dData;
 	tdxHandleToState h_State;

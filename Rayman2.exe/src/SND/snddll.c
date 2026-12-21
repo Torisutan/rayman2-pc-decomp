@@ -1039,6 +1039,7 @@ void __stdcall SND_fn_vKillSupervisater(void)
     g_pfn_SND_KillSupervisater_s();
 }
 
+/* 0x00455AF0 */
 void __stdcall SND_fn_vSetSupervisaterActive(void)
 {
     if (g_pfn_SND_SetSupervisaterActive_s == NULL) DebugBreak();

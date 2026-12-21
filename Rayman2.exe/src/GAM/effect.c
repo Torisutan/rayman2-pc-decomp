@@ -63,7 +63,7 @@ void __cdecl fn_vGenerateFoamInStreak(tdstWaterStreakEffect *_hWaterStreak, long
 }
 
 /* 0x0040C450 */
-void __cdecl fn_vWaterStreakEffect(void *_p_stViewportAttr, void *_hCharacter, long _lDrawMask)
+void __cdecl fn_vWaterStreakEffect(GLD_tdstViewportAttributes *_p_stViewportAttr, HIE_tdxHandleToSuperObject _hCharacter, long _lDrawMask)
 {
     void *hMSPrtSrc;
     tdstWaterStreakEffect *hWaterStreak;
@@ -113,7 +113,7 @@ void __cdecl fn_v_FootPath_ReInit(tdstFootPath *_hFootPath)
 }
 
 /* 0x0040C4F0 */
-void __cdecl fn_v_FootPath_Add(void *_hCharacter, ACP_tdxIndex _xFootPrintType)
+void __cdecl fn_v_FootPath_Add(HIE_tdxHandleToSuperObject _hCharacter, ACP_tdxIndex _xFootPrintType)
 {
     void *hMSPrtSrc = M_GetMSHandle((HIE_tdstSuperObject *)_hCharacter, MSPrtSrc);
 

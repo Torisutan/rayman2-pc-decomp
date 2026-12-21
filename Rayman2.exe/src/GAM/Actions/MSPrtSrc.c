@@ -241,7 +241,7 @@ void __cdecl fn_vMSPrtSrcInitMinMaxPoints(MS_tdxHandleToMSPrtSrc h_MSPrtSrc)
     }
 }
 
-unsigned char __cdecl fn_bIsGeneratorActiveInThisEnvironment(HIE_tdstSuperObject *hCharacterSource, tdstParticleGenerator *p_stGenerator);
+unsigned char __cdecl fn_bIsGeneratorActiveInThisEnvironment(HIE_tdstSuperObject *_hCharacterSource, tdstParticleGenerator *_p_stGenerator);
 
 /* 0x00414A70 */
 void __cdecl fn_vMSPrtSrcUpdateLinkedEnvironment(HIE_tdstSuperObject *hCharacter, MS_tdxHandleToMSPrtSrc h_MSPrtSrc)
@@ -311,25 +311,25 @@ void __cdecl fn_vMSPrtSrcUpdateLinkedEnvironment(HIE_tdstSuperObject *hCharacter
 }
 
 /* 0x00414C20 */
-unsigned char __cdecl fn_bIsGeneratorActiveInThisEnvironment(HIE_tdstSuperObject *hCharacterSource, tdstParticleGenerator *p_stGenerator)
+unsigned char __cdecl fn_bIsGeneratorActiveInThisEnvironment(HIE_tdstSuperObject *_hCharacterSource, tdstParticleGenerator *_p_stGenerator)
 {
     POS_tdstCompletePosition *hSourceMatrix;
     void *hActiveSector;
     MTH3D_tdstVector stTmpPoint;
     float xDepth;
 
-    if( !p_stGenerator->ucLinkedToEnvironment )
+    if( !_p_stGenerator->ucLinkedToEnvironment )
         return 1;
-    hSourceMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(hCharacterSource);
-    hActiveSector = fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hCharacterSource,SectInfo));
-    POS_fn_vMulMatrixVertex(&stTmpPoint, hSourceMatrix, &p_stGenerator->p_stPrtSrc->stVertex1);
-    if (!fn_bIsGeneratorPointInCorrectEnvironment(hActiveSector, &stTmpPoint, p_stGenerator->lEnvironmentMask, &xDepth))
+    hSourceMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(_hCharacterSource);
+    hActiveSector = fn_h_SectInfoGetCurrentSector(M_GetMSHandle(_hCharacterSource,SectInfo));
+    POS_fn_vMulMatrixVertex(&stTmpPoint, hSourceMatrix, &_p_stGenerator->p_stPrtSrc->stVertex1);
+    if (!fn_bIsGeneratorPointInCorrectEnvironment(hActiveSector, &stTmpPoint, _p_stGenerator->lEnvironmentMask, &xDepth))
         return 0;
-    POS_fn_vMulMatrixVertex(&stTmpPoint, hSourceMatrix, &p_stGenerator->p_stPrtSrc->stVertex2);
-    if (!fn_bIsGeneratorPointInCorrectEnvironment(hActiveSector, &stTmpPoint, p_stGenerator->lEnvironmentMask, &xDepth))
+    POS_fn_vMulMatrixVertex(&stTmpPoint, hSourceMatrix, &_p_stGenerator->p_stPrtSrc->stVertex2);
+    if (!fn_bIsGeneratorPointInCorrectEnvironment(hActiveSector, &stTmpPoint, _p_stGenerator->lEnvironmentMask, &xDepth))
         return 0;
-    POS_fn_vMulMatrixVertex(&stTmpPoint, hSourceMatrix, &p_stGenerator->p_stPrtSrc->stVertex3);
-    if (!fn_bIsGeneratorPointInCorrectEnvironment(hActiveSector, &stTmpPoint, p_stGenerator->lEnvironmentMask, &xDepth))
+    POS_fn_vMulMatrixVertex(&stTmpPoint, hSourceMatrix, &_p_stGenerator->p_stPrtSrc->stVertex3);
+    if (!fn_bIsGeneratorPointInCorrectEnvironment(hActiveSector, &stTmpPoint, _p_stGenerator->lEnvironmentMask, &xDepth))
         return 0;
     return 1;
 }

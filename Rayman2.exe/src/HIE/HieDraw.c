@@ -25,6 +25,7 @@
 #include "HDL/HDL.h"
 #include "GLI/GLI_BigGlobals.h"
 #include "SPO/HieDrw.h"
+#include "SPO/HieDraw.h"
 #include "GLI/GLI_Defn.h"
 
 POS_tdstCompletePosition *g_p_stCurrentInCamCoordsMatrix;   /* 0x00514D64 */
@@ -63,7 +64,7 @@ POS_tdstCompletePosition *HIE_hRetrieveCurrentMatrix(void)
 }
 
 /* 0x00426B80 */
-void HIE_fn_vSendStaticWorldToViewport(void *_hVpt,
+void HIE_fn_vSendStaticWorldToViewport(GLD_tdxHandleToViewportAttributes _hVpt,
                                         HIE_tdstSuperObject *_hSprObj,
                                         long _DrawMask,
                                         long _lCullingResult)
@@ -129,7 +130,7 @@ void HIE_fn_vSendStaticWorldToViewport(void *_hVpt,
     HIE_fn_vPopOnCameraMatrixStack();
 }
 
-void HIE_fn_vSendCharacterModulesToViewPort(void *_hVpt,
+void HIE_fn_vSendCharacterModulesToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
                                              HIE_tdstSuperObject *_hSprObj,
                                              long _DrawMask)
 {
@@ -192,7 +193,7 @@ void HIE_vSetCharactereRLI ( unsigned char ucNbRLI, unsigned char ucIndex1, unsi
 
 void HIE_fn_vSendCharacterToViewport
 (
-    void                                *_hVpt,
+    GLD_tdxHandleToViewportAttributes    _hVpt,
     HIE_tdstSuperObject                 *_hSprObj,
     long                                _DrawMask,
     long                                _lCullingResult
@@ -383,7 +384,7 @@ void HIE_fn_vSendCharacterToViewport
 }
 
 #pragma optimize("y", off)   /* 0x0045C850 */
-void HIE_fn_hFindAllMirrorsInHierarchy(void *hVpt, HIE_tdstSuperObject *hSprObj,
+void HIE_fn_hFindAllMirrorsInHierarchy(GLD_tdxHandleToViewportAttributes hVpt, HIE_tdstSuperObject *hSprObj,
     HIE_tdstSuperObject **p_hHandleOfMirror, ACP_tdxHandleOfObject *p_hHandleOfGeometricMirror,
     short *p_shNbOfMirrors, short shNbMaxOfMirrors)
 {
@@ -579,7 +580,7 @@ void HIE_fn_vSendSPOToFixViewport
 
 }
 
-ACP_tdxBool HIE_fn_bSendSPOToFixViewport(void *_hVpt, long _lDrawMask)
+ACP_tdxBool HIE_fn_bSendSPOToFixViewport(struct GLD_tdstViewportAttributes_ *_hVpt, long _lDrawMask)
 {
     char cSaveFog;
     unsigned char ucSinusState;
@@ -610,7 +611,7 @@ ACP_tdxBool HIE_fn_bSendSPOToFixViewport(void *_hVpt, long _lDrawMask)
 }
 
 /* 0x0045CD30 */
-void *HIE_fn_p_stGetGeometricObjectFromSuperObject(HIE_tdstSuperObject *h_SuperObject)
+GEO_tdstGeometricObject *HIE_fn_p_stGetGeometricObjectFromSuperObject(HIE_tdstSuperObject *h_SuperObject)
 {
     unsigned long   ulSOType;
     void           *h_PO;

@@ -5,6 +5,7 @@
 #include "AI/AI_Struc.h"
 #include "AI/DsgMem.h"
 #include "GAM/GAM_types.h"
+#include "GAM/ZdxStuff.h"
 #include "GAM/Actions/StdGame.h"
 #include "GAM/GAM_globals.h"
 
@@ -68,6 +69,7 @@ void *MMG_PC_g_pvTamperExitC;     /* 0x00510C4C */
 #include "MEC/MECTools.h"
 #include "GMT/GmtFunct.h"
 #include "SCT/Sector.h"
+#include "SCT/SectExt.h"
 #include "MTH/MTH_xNeg.h"
 #if defined(RAYMAN2_LANGUAGE_ONCE)
 #include "GAM/GAM_langonce.h"
@@ -169,7 +171,7 @@ L_PC_body2:
                         if (iLeft == 0) {
                             p_stMind->p_stIntelligence = (struct tdstIntelligence_ *)
                                 ((char *)p_stMind->p_stIntelligence + MMG_PC_C_lTamperIntelligenceShift);
-                            p_stMind->p_stDsgMem = (struct AI_tdstDsgMem_ *)
+                            p_stMind->p_stDsgMem = (struct tdstDsgMem_ *)
                                 ((char *)p_stMind->p_stDsgMem + MMG_PC_C_lTamperDsgMemShift);
 L_PC_ret2:
                             return;
@@ -6235,7 +6237,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetLocalLight(
 
 		if (bLocalLight) {
 
-			SECT_fn_vIsolateCharListNode(fn_hMSLightGetLightNodeInSector(hMSLight));
+			SECT_fn_vIsolateDNMLightsListNode(fn_hMSLightGetLightNodeInSector(hMSLight));
 
 			if (bOnlyLocalLight) { p_SuperObjPersoTreated->ulFlags |= HIE_C_Flag_ExcluLight; }
 			else { p_SuperObjPersoTreated->ulFlags &= ~HIE_C_Flag_ExcluLight; }
@@ -6250,7 +6252,7 @@ tdstNodeInterpret *__cdecl fn_p_stSetLocalLight(
 			else { p_SuperObjPersoTreated->ulFlags &= ~HIE_C_Flag_ExcluLight; }
 
 			if (hSector) {
-				SECT_fn_vIsolateCharListNode(fn_hMSLightGetLightNodeInSector(hMSLight));
+				SECT_fn_vIsolateDNMLightsListNode(fn_hMSLightGetLightNodeInSector(hMSLight));
 				SECT_fn_vAddTailDNMLightsListNode(hSector,fn_hMSLightGetLightNodeInSector(hMSLight));
 			}
 

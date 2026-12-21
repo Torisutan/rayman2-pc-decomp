@@ -67,21 +67,28 @@
 
 #include "AI/EnumVar.h"
 
-typedef struct AI_tdstDsgVarInfo_
+typedef struct tdstDsgVarInfo_
 {
     unsigned long ulOffsetInDsgMem;
     tdeDsgVarTypeId eDsgVarTypeId;
     unsigned long eSaveType;
     tdeObjectTreeInit eInitType;
-} AI_tdstDsgVarInfo;
+} tdstDsgVarInfo;
 
-struct AI_tdstDsgVar_
+struct tdstDsgVar_
 {
     char              *p_cDsgMemDefaultInit;
-    AI_tdstDsgVarInfo *p_stDsgVarInfo;
+    tdstDsgVarInfo *p_stDsgVarInfo;
     unsigned long      ulSize;
     unsigned char      ucNbDsgVar;
 };
+
+typedef struct tdstDsgMem_
+{
+  tdstDsgVar **p_p_stDsgVar;
+  char *p_cDsgMemBufferInit;
+  char *p_cDsgMemBuffer;
+} tdstDsgMem;
 
 #define AI_M_GetDsgVarModel(p_stMind)           ((p_stMind)->p_stAIModel->p_stDsgVar)
 

@@ -1873,7 +1873,7 @@
 "name": "fn_p_stAllocateAlways",
 "src": "src/GAM/Always.c",
 "len": 1022,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040C0C0",
@@ -2083,7 +2083,7 @@
 "name": "fn_bIsCharacterTWODetectedByCharacterOne",
 "src": "src/GAM/ZdxStuff.c",
 "len": 352,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040D940",
@@ -7010,7 +7010,7 @@
 "addr": "0x00425240",
 "name": "GLI_vComputeNZFiltering",
 "src": "src/GLI/Texture.c",
-"len": 626,
+"len": 612,
 "verdict": "MISMATCH"
 },
 {
@@ -7066,7 +7066,7 @@
 "addr": "0x00425D10",
 "name": "GLI_vDivideBitmapSurfaceBy2Palette",
 "src": "src/GLI/Texture.c",
-"len": 544,
+"len": 527,
 "verdict": "MISMATCH"
 },
 {
@@ -9111,7 +9111,7 @@
 "name": "MEC_fn_pSelectGround",
 "src": "src/MEC/MECTools.c",
 "len": 517,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00436820",
@@ -9229,8 +9229,8 @@
 "addr": "0x004373F0",
 "name": "MEC_fn_vDeleteClimbBackFace",
 "src": "src/MEC/MECTools.c",
-"len": 291,
-"verdict": "EXACT"
+"len": 277,
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x00437520",
@@ -9363,7 +9363,7 @@
 "name": "MEC_fn_vGiObstacleManagement",
 "src": "src/MEC/MECBhv.c",
 "len": 2857,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0043A260",
@@ -9475,14 +9475,14 @@
 "name": "MEC_fn_vCancelTilt",
 "src": "src/MEC/MECOpt.c",
 "len": 250,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0043E350",
 "name": "MEC_fn_vImposeSpeed",
 "src": "src/MEC/MECOpt.c",
 "len": 395,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0043E4E0",
@@ -10398,8 +10398,8 @@
 "addr": "0x004468E0",
 "name": "PRT_fn_vGeneratePointParticle",
 "src": "src/PRT/PointPrt.c",
-"len": 681,
-"verdict": "MISMATCH"
+"len": 670,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00446B80",
@@ -15740,7 +15740,7 @@
 "name": "fn_xIntersectSegmentWithRepositioningSuperObject",
 "src": "src/HIE/HiePick.c",
 "len": 931,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0045D740",
@@ -17735,7 +17735,7 @@
 "name": "CAM_fn_xComputeRotation",
 "src": "src/AI/CAM_Tool.c",
 "len": 563,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x004739D0",
@@ -18575,7 +18575,7 @@
 "name": "fn_p_st_SPO_GetDrawFlag",
 "src": "src/AI/Function.c",
 "len": 106,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0047D710",
@@ -20891,7 +20891,7 @@
 "addr": "0x00489B40",
 "name": "fn_p_stBooleanCondition",
 "src": "src/AI/Cond.c",
-"len": 312,
+"len": 320,
 "verdict": "MISMATCH"
 },
 {

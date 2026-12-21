@@ -830,14 +830,14 @@ void __cdecl GLI_xLoadTextureTGA(void *p_stTexture, char *p_szFileName, uint32_t
         Erm_M_UpdateLastError(GEO, C_ucErmDefaultChannel, E_uwGEOCanNotloadBitmap, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, p_szFileName);
     }
 
-    FIL_fn_vFreeBMP((void **)&stGF.p_ucBitMap);
+    FIL_fn_vFreeBMP(&stGF.p_ucBitMap);
 }
 
 void __cdecl GLI_xLoadTextureBMP(void *p_stTexture, char *p_szFileName, uint32_t *pBuffer)
 {
     GLI_tdstTexture *pTex = (GLI_tdstTexture *)p_stTexture;
     FIL_tdstGF     stGF;
-    void          *p_vTakeOwnership;
+    unsigned char *p_vTakeOwnership;
     char           szFile[260];
     unsigned char  ucBpp_shifted;
     uint32_t       ulPixCount;
@@ -916,7 +916,7 @@ void __cdecl GLI_xLoadTextureBMP(void *p_stTexture, char *p_szFileName, uint32_t
         }
     }
 
-    FIL_fn_vFreeBMP((void **)&p_vTakeOwnership);
+    FIL_fn_vFreeBMP(&p_vTakeOwnership);
 }
 
 /* 0x00426550 */

@@ -19,7 +19,7 @@ static unsigned char __cdecl fn_ucSaveGameTableValue(SAI_tdxHandleToListEntry hL
 
 /* 0x0044a650 */
 unsigned char __cdecl SAI_fn_ucSaveAllGameTableValues(
-    SAI_tdstInternalStructure *p_stInternalStructure, char *_p_cFileName, SAI_tdeFlags _eFlags)
+    SAI_tdstInternalStructure *p_stInternalStructure, char *_p_cBuffer, SAI_tdeFlags _eFlags)
 {
     SAI_tdxHandleToListEntry hListEntry = p_stInternalStructure->p_stFirstEntry;
     unsigned char            bReturn    = SAI_TRUE;
@@ -28,7 +28,7 @@ unsigned char __cdecl SAI_fn_ucSaveAllGameTableValues(
 
     sprintf(szTmpPath, "%s/TT.tmp", FIL_PC_fn_szGetTempPath());
     FIL_PC_M_bDeleteFile(szTmpPath);
-    FIL_fn_bValidatePath(".", _p_cFileName);
+    FIL_fn_bValidatePath(".", _p_cBuffer);
 
     p_File = fopen(szTmpPath, "wb");
     if (p_File != NULL)
@@ -43,7 +43,7 @@ unsigned char __cdecl SAI_fn_ucSaveAllGameTableValues(
         }
         fn_vFlushBitstream(p_File);
         fclose(p_File);
-        SAI_PC_fn_vEncodeFile(szTmpPath, _p_cFileName, 2);
+        SAI_PC_fn_vEncodeFile(szTmpPath, _p_cBuffer, 2);
     }
     else
         bReturn = SAI_FALSE;
@@ -189,7 +189,7 @@ unsigned char __cdecl fn_ucLoadGameTableValue(SAI_tdxHandleToListEntry hListEntr
 
 /* 0x0044ac10 */
 unsigned char __cdecl SAI_fn_ucLoadAllGameTableValues(
-    SAI_tdstInternalStructure *p_stInternalStructure, char *_p_cFileName, SAI_tdeFlags _eFlags)
+    SAI_tdstInternalStructure *p_stInternalStructure, char *_p_cBuffer, SAI_tdeFlags _eFlags)
 {
     SAI_tdxHandleToListEntry hListEntry = p_stInternalStructure->p_stFirstEntry;
     unsigned char            bReturn    = SAI_FALSE;
@@ -199,7 +199,7 @@ unsigned char __cdecl SAI_fn_ucLoadAllGameTableValues(
     sprintf(szTmpPath, "%s/TT.tmp", FIL_PC_fn_szGetTempPath());
     FIL_PC_M_bDeleteFile(szTmpPath);
 
-    if (SAI_PC_fn_bDecodeFile(_p_cFileName, szTmpPath, 2) &&
+    if (SAI_PC_fn_bDecodeFile(_p_cBuffer, szTmpPath, 2) &&
         (p_File = fopen(szTmpPath, "rb")) != NULL)
     {
         fn_vResetBitstream();

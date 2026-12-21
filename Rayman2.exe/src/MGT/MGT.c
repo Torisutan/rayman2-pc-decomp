@@ -5,6 +5,7 @@
 #include "GEO/GeoObj.h"
 #include "MGT/MGT_globals.h"
 #include "MTH/MTH3D.h"
+#include "SPO/HieDraw.h"
 #define D_MSMagnet_StructureDefine
 #include "GAM/Actions/MSMag.h"
 #include "IPO/IPOProto.h"

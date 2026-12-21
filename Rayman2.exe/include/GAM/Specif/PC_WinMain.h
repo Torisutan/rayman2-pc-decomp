@@ -76,7 +76,7 @@ int GAM_PC_fn_vHandleWmPowerBroadcast(WPARAM wParam, LPARAM lParam,
                                       LRESULT *p_lResult);
 
 /* 0x004013e0 */
-HANDLE fn_hGetDrawSemaphore(void);
+void *fn_hGetDrawSemaphore(void);
 
 /* 0x00401420 */
 void GAM_PC_fn_vCreateSyncObjects(void);

@@ -287,7 +287,7 @@ long __cdecl RetObjetSonoreSwitchAnim(long indice, long toto)
     }
 }
 /* 0x0040A1F0 */
-long __cdecl RetObjetSonoreLinkAnim(long objet, long micro)
+int __cdecl RetObjetSonoreLinkAnim(long objet, long micro)
 {
     HIE_tdstSuperObject *hObjectSector;
     HIE_tdstSuperObject *hSuperObj;
