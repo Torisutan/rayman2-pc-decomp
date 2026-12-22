@@ -20,7 +20,8 @@
 
 #include <string.h>
 
-#include "AI/AI_types.h"
+#include "AI.h"
+#include "AI/Action.h"
 #include "AI/AI_Struc.h"
 #include "AI/AI_Mmg.h"
 #include "AI/AIMacros.h"
@@ -29,10 +30,9 @@
 #include "AI/ActConst.h"
 #include "AI/ActTable.h"
 #include "AI/StrIntel.h"
-#include "AI/DsgVarTable.h"
+#include "AI/ConvVar.h"
 #include "SAI/SAI.h"
-#include "MMG/MMG_alloc.h"
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 #include "ERM/CpaError.h"
 #include "MMG/CpaMmg.h"
 

@@ -1,6 +1,6 @@
 #include "GliDX6vf/GliDX6vf_State.h"
 #include "GliDX6vf/clip_staging.h"
-#include "GEO/GEO_types.h"
+#include "GEO.h"
 #include "GLI/Camera.h"
 
 #define GLI_CLIP_ONE        1.0f

@@ -1,12 +1,12 @@
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 #include "GAM/PlayAnim.h"
-#include "ACP/ACP_types.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
 #include "GAM/STRUCTUR/State.h"
 #include "GAM/Actions/3dData.h"
 #include "GAM/Family.h"
 #include "SAI/SAI.h"
 #include "ERM/CpaError.h"
-#include "GAM/GAM_globals.h"
 #include "RND/RND.h"
 
 #ifdef ACP_PC_RETAIL_LAYOUT
@@ -91,13 +91,11 @@ MS_tdxHandleTo3dData __cdecl fn_h_3dDataRealAlloc(void)
     fn_v3dDataSetShadowScaleX(h_3dData, MTH_C_ONE);
     fn_v3dDataSetShadowScaleY(h_3dData, MTH_C_ONE);
 
-    h_3dData->p_stShadowMaterial = NULL;
-    h_3dData->p_stShadowTexture = NULL;
-    h_3dData->xShadowQuality = 2;
-    h_3dData->stSHWDeformationVector.xX = 0;
-    h_3dData->stSHWDeformationVector.xY = 0;
-    h_3dData->stSHWDeformationVector.xZ = 0;
-    h_3dData->xSHWHeight = 0.2f;
+    fn_v3dDataSetShadowQuality(h_3dData, 2);
+    fn_v3dDataSetShadowTexture(h_3dData, NULL);
+    fn_v3dDataSetShadowMaterial(h_3dData, NULL);
+    MTH3D_M_vNullVector(fn_p_st3dDataGetSHWDeformationVector(h_3dData));
+    *fn_p_x3dDataGetSHWHeight(h_3dData) = 0.2f;
 
     fn_v3dDataSetBrainComputationFrequency(h_3dData, 1);
     h_3dData->cBrainCounter = -1;

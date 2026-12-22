@@ -2,9 +2,8 @@
 #include "AI/WPgraphe.h"
 #define D_MSWay_StructureDefine
 #include "GAM/Actions/MSWay.h"
-#include "GAM/GAM_globals.h"
 #include "ERM/CpaError.h"
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 
 /* 0x00412BD0 */
 unsigned long __cdecl fn_ulMSWaySizeOf(void)

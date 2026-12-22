@@ -2,7 +2,7 @@
 #include "GliDX6vf/GliDX6vf_State.h"
 
 #include <string.h>
-#include "GLI/GLI_types.h"
+#include "GLI.h"
 
 long __cdecl GLI_DRV_lGetSizeOfTexture(struct GLI_tdstTexture_ *p_stTexture)
 {

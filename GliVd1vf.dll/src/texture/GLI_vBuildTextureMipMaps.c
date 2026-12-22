@@ -1,5 +1,5 @@
 #include "GliVd1vf/GliVd1vf_State.h"
-#include "GLI/GLI_types.h"
+#include "GLI.h"
 #include <string.h>
 
 void GLI_vBuildTextureMipMaps(GLI_tdstTexture *p_stTexture, GrTexInfo *p_stTexInfo)

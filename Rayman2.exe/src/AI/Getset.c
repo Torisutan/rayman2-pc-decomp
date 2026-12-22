@@ -1,7 +1,7 @@
 #include <string.h>
 #include "acp_base.h"
 #include "MTH/MTH_flt.h"
-#include "AI/AI_types.h"
+#include "AI.h"
 #include "AI/ConvFild.h"
 #include "AI/Getset.h"
 #include "AI/AITools.h"

@@ -1,5 +1,5 @@
 #include "GliVd1vf/GliVd1vf_State.h"
-#include "GLI/GLI_types.h"
+#include "GLI.h"
 
 #define GLI_C_ulTMUBank 0x200000
 

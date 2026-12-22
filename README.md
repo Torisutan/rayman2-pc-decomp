@@ -6,44 +6,44 @@ MD5 `ef4954015d8b67e3534c9dc40ca3ad6e`). The goal is C source that rebuilds a **
 
 ## Status
 
-**`Rayman2.exe`**: the census of the retail code section (0x00401000..0x0049C000, 2026-12-21) finds **3167 functions**. 65 are library code (C runtime, import thunks) that the linker supplies; the other **3102 are game code, and all of them have C source**. **2796 are byte-exact** (90.1%; 68% of the 601,434 bytes of game code) and 306 are not yet.
+**`Rayman2.exe`**: the census of the retail code section (0x00401000..0x0049C000, 2026-12-22) finds **3167 functions**. 65 are library code (C runtime, import thunks) that the linker supplies; the other **3102 are game code, and all of them have C source**. **2977 are byte-exact** (96.0%; 83% of the 602,001 bytes of game code) and 125 are not yet.
 
-The source holds 3279 C functions (`Rayman2.exe/status.json`): where the linker folded identical functions into one retail function, each C function is listed with that address. So `status.json` counts 2973 byte-exact entries: the 2796 byte-exact retail functions above, plus 177 more C functions that share an address with one of them.
+The source holds 3279 C functions (`Rayman2.exe/status.json`): where the linker folded identical functions into one retail function, each C function is listed with that address. So `status.json` counts 3154 byte-exact entries: the 2977 byte-exact retail functions above, plus 177 more C functions that share an address with one of them.
 
 **3056 of the 3056 linked game functions are in retail order** (100.0%): the longest run of them, taken in the order of our link, whose retail addresses rise; functions the linker folded into one are left out. A byte-identical exe needs all of them there.
 
 | Module | Functions | Byte-exact | In retail order |
 |---|---:|---:|---:|
-| GAM | 751 | 720 | 741 |
-| AI | 718 | 692 | 705 |
-| SND | 416 | 406 | 405 |
-| GLI | 301 | 228 | 298 |
-| MEC | 118 | 88 | 116 |
-| MMG | 113 | 79 | 113 |
-| GEO | 83 | 75 | 82 |
-| IPT | 71 | 63 | 70 |
-| HIE | 53 | 49 | 53 |
-| AGO | 52 | 23 | 52 |
-| FIL | 46 | 42 | 46 |
-| INO | 45 | 38 | 45 |
-| SAI | 40 | 39 | 40 |
-| MGT | 35 | 26 | 35 |
-| INT | 29 | 21 | 29 |
-| CMP | 28 | 27 | 28 |
-| COL | 27 | 23 | 27 |
-| POS | 27 | 25 | 27 |
-| SCT | 27 | 23 | 25 |
-| TMR | 20 | 19 | 20 |
+| GAM | 751 | 733 | 741 |
+| AI | 718 | 703 | 705 |
+| SND | 416 | 412 | 405 |
+| GLI | 301 | 255 | 298 |
+| MEC | 118 | 109 | 116 |
+| MMG | 113 | 103 | 113 |
+| GEO | 83 | 83 | 82 |
+| IPT | 71 | 69 | 70 |
+| HIE | 53 | 52 | 53 |
+| AGO | 52 | 51 | 52 |
+| FIL | 46 | 45 | 46 |
+| INO | 45 | 44 | 45 |
+| SAI | 37 | 36 | 37 |
+| MGT | 35 | 29 | 35 |
+| CMP | 31 | 30 | 31 |
+| INT | 29 | 26 | 29 |
+| COL | 27 | 27 | 27 |
+| POS | 27 | 26 | 27 |
+| SCT | 27 | 27 | 25 |
+| TMR | 20 | 20 | 20 |
 | VIG | 18 | 16 | 18 |
-| GMT | 16 | 15 | 13 |
-| MOR | 15 | 12 | 15 |
-| PRT | 10 | 8 | 10 |
-| ISI | 9 | 7 | 9 |
+| GMT | 16 | 16 | 13 |
+| MOR | 15 | 14 | 15 |
+| PRT | 10 | 10 | 10 |
+| ISI | 9 | 8 | 9 |
 | ERM | 8 | 8 | 8 |
 | RND | 7 | 7 | 7 |
 | SHW | 5 | 4 | 5 |
 | TMP | 5 | 5 | 5 |
-| MTH | 4 | 3 | 4 |
+| MTH | 4 | 4 | 4 |
 | RAY | 3 | 3 | 3 |
 | PCS | 1 | 1 | 1 |
 | PIC | 1 | 1 | 1 |
@@ -54,7 +54,7 @@ The source holds 3279 C functions (`Rayman2.exe/status.json`): where the linker 
 
 **`APMmxBVR.dll`** (the ADPCM sound driver: decodes the `.APM` music and voices for the WAV driver): every one of its 161 C functions has source and the hand-written MMX block is reassembled from MASM; **156 are byte-exact** (90% of 16,634 C code bytes) and 5 are not yet (per-function list: `APMmxBVR.dll/status.json`). The DLL builds with the retail toolchain and plays the game's music. **137 of its 137 linked functions are in retail order** (functions the linker folded into one are left out).
 
-**`GliVd1vf.dll`** (the 3dfx Voodoo renderer, over Glide 2.x): every one of its 107 functions has C source; **77 are byte-exact** (37% of its 35,045 code bytes), 2 are recorded floors and 28 are not yet (per-function list: `GliVd1vf.dll/status.json`). The DLL builds with the retail toolchain and the Glide 2.x SDK. **107 of its 107 linked functions are in retail order** (functions the linker folded into one are left out).
+**`GliVd1vf.dll`** (the 3dfx Voodoo renderer, over Glide 2.x): every one of its 107 functions has C source; **78 are byte-exact** (38% of its 35,045 code bytes), 2 are recorded floors and 27 are not yet (per-function list: `GliVd1vf.dll/status.json`). The DLL builds with the retail toolchain and the Glide 2.x SDK. **107 of its 107 linked functions are in retail order** (functions the linker folded into one are left out).
 
 The full program builds, links and runs. It is not yet byte-identical to retail.
 

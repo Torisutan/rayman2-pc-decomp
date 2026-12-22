@@ -1,8 +1,9 @@
-#include "GAM/GAM_types.h"
-#include "HIE/HIE_types.h"
-#include "POS/POS_types.h"
+#include "GAM.h"
+#include "SPO.h"
+#include "POS.h"
 #include "MTH/MTH3D.h"
 #include "GAM/effect.h"
+#include "GAM/Specif/PC_Effect.h"
 
 #include "GAM/Actions/MSPrtSrc.h"
 #include "GAM/Actions/SectInfo.h"
@@ -154,7 +155,7 @@ void __cdecl fn_v_FootPath_Compute(HIE_tdstSuperObject *_hCharacter, ACP_tdxInde
     MTH3D_M_vAddVector(&stT2, &stT1, &gs_stPicking);
 }
 
-#include "GEO/GEO_types.h"
+#include "GEO.h"
 
 /* 0x00455060 */
 ACP_tdxBool __cdecl fn_bIsCharacterCrossingASurfaceOfWater(HIE_tdstSuperObject *_hCharacter, MTH3D_tdstVector *_p_stVector)

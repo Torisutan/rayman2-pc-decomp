@@ -4,13 +4,16 @@
 
 #include "SND/snddef.h"
 #include "SND/SND.h"
-#include "SND/SND_globals.h"
+#include "SND/Specif/PC_Snddll.h"
+#include "SNX/errSnd.h"
+#include "SND/Specif/PC_Sound3d.h"
 #include "SND/snderr.h"
 #include "SND/sndres.h"
 #include "SND/sndevent.h"
 #include "SND/sndhard.h"
 #include "SND/sndplay.h"
 #include "SND/sndldbin.h"
+#include "SND/Specif/PC_Sndldbin.h"
 #include "SND/sndmem.h"
 #include "SND/sndfile.h"
 #include "SND/sndmidi.h"
@@ -60,7 +63,7 @@ SND_PC_tdstBankDescElt;
 static int g_lCurrentSoundLevelBanksNb = 0;
 static int g_lTotalSoundLevelBanksNb = 1;
 
-#include "GLI/Texture.h"
+#include "GLI/Specif/PC_Texture.h"
 
 static int SND_PC_g_iBankEndFlag = 1;   /* 0x004A2528 */
 
@@ -274,12 +277,11 @@ int __cdecl SND_fn_bEndInitBank(SND_PC_tdstBankDescElt *pElt)
 	tduBlockResource        *pRes;
 	tdstBlockResourceDisk   stBRDisk;
 	int iPos2;
-    char *pDataBloc;
+    char *pDataBloc = NULL;
     int iRet;
     int bValid;
 
     pBankHead = pElt->p_stData;
-    pDataBloc = NULL;
     iRet = 1;
 
 	SNDLST2_M_StaticForEachElementOf( &pBankHead->stEventList, pEvent2, iPos2)

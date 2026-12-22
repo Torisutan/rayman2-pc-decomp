@@ -1,9 +1,17 @@
-#include "GAM/GAM_types.h"
+#include "GAM.h"
+#include "MMG/Specif/PC_DscFile.h"
+#include "SCT/Specif/PC_Sector.h"
 #include "SHW/ShwFunct.h"
 #include "GLI/Material.h"
 #include "GEO/color.h"
 #include "GEO/Culling.h"
-#include "GMT/GMT_types.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
+#include "HDL/GmtHandl.h"
+#include "MEC/hMecMatC.h"
+#include "GMT/GmtProto.h"
+#include "GMT/GmtStruc.h"
+#include "GMT/GmtFunct.h"
 #include "GEO/GeoObj.h"
 #include "GEO/Element.h"
 
@@ -72,7 +80,7 @@ void SHW_fn_vInitShadow(GLD_tdhDevice _hGLDDevice)
 #include "SCT/Sector.h"
 #include "SCT/SectExt.h"
 #include "GLI/watrplan.h"
-#include "POS/POS_types.h"
+#include "POS.h"
 #include "MTH/MTH3D.h"
 #include "HIE/HieSpObj.h"
 #include "GAM/Actions/StdGame.h"
@@ -84,7 +92,7 @@ void SHW_fn_vInitShadow(GLD_tdhDevice _hGLDDevice)
 
 #define SHW_C_xMinZValueForShadowedFace  MTH_M_xConstFloatToReal(0.5f)
 
-#include "AI/AI_types.h"
+#include "AI.h"
 
 /* 0x0044C440 */
 void SHW_fn_vInitShadowCounter(void)
@@ -148,6 +156,8 @@ MTH_tdxReal SHW_fn_vComputeZofShadowPoint (MTH3D_tdstVector	*_p_stPickedPoint,
 						)
 		   );
 }
+
+extern unsigned long g_ulSpoMask;
 
 /* 0x0044C570 */
 void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,

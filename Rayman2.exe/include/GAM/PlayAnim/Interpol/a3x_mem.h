@@ -4,7 +4,7 @@
 #include "GAM/PlayAnim/Interpol/a3x_glob.h"
 #include <stdio.h>
 #include "MTH/MTH3D.h"
-#include "POS/POS_types.h"
+#include "POS.h"
 #include "GAM/STRUCTUR/Anim_s.h"
 #include "GAM/STRUCTUR/Specif/Elem_3d.h"
 

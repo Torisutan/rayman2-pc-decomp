@@ -1,11 +1,19 @@
+#include "SPO/HieExt.h"
 #include <malloc.h>
 #include "GLI/light.h"
+#include "GLI/Specif/PC_Light.h"
 #include "GEO/Culling.h"
 #include "GEO/GeoBdVol.h"
 #include "MTH/MTH3D.h"
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 #include "GAM/Actions/StdGame.h"
-#include "GMT/GMT_types.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
+#include "HDL/GmtHandl.h"
+#include "MEC/hMecMatC.h"
+#include "GMT/GmtProto.h"
+#include "GMT/GmtStruc.h"
+#include "GMT/GmtFunct.h"
 #include "SCT/Sector.h"
 #include "SCT/SectExt.h"
 #include "GAM/STRUCTUR/Engmode.h"
@@ -147,9 +155,8 @@ long SCT_fn_lSendSectorToViewportStatic(MTH3D_tdstVector *_p_stAbsolutePositionO
 	MTH3D_tdstVector						*p_stBorderMaxPoint;
 	long									lCullingResult = GEO_C_lCullingOut;
 	MTH3D_tdstVector						stDeltaMin, stDeltaMax;
-	MTH_tdxReal								xNorm1;
 
-	hSectorObject = (SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
+	hSectorObject =(SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
 
 	SECT_fn_vSendFogToViewport(_p_stVpt, _hSprObjSector);
 
@@ -175,7 +182,7 @@ long SCT_fn_lSendSectorToViewportStatic(MTH3D_tdstVector *_p_stAbsolutePositionO
 			MTH3D_M_vSubVector(&stDeltaMin, p_stBorderMinPoint, p_stBdvMinPoint);
 			MTH3D_M_vSubVector(&stDeltaMax, p_stBorderMaxPoint, p_stBdvMaxPoint);
 
-			if (!(MTH_M_bIsNullWithEpsilon((xNorm1 = (MTH_M_xAbs(stDeltaMin.xX) + MTH_M_xAbs(stDeltaMin.xY)) + MTH_M_xAbs(stDeltaMin.xZ)), SCT_PC_C_xBorderEpsilon) &&
+			if (!(MTH_M_bIsNullWithEpsilon(MTH3D_M_xNorm1Vector(&stDeltaMin), SCT_PC_C_xBorderEpsilon) &&
 				  MTH_M_bIsNullWithEpsilon(MTH3D_M_xNorm1Vector(&stDeltaMax), SCT_PC_C_xBorderEpsilon)))
 			{
 				long lMinInOut, lMaxInOut;
@@ -220,12 +227,13 @@ long SCT_fn_lSendSectorToViewportStatic(MTH3D_tdstVector *_p_stAbsolutePositionO
 	return lCullingResult;
 }
 
-#include "GAM/GAM_globals.h"
 #include "GLI/light.h"
 #include "GEO/Culling.h"
 #include "SHW/ShwFunct.h"
 
 #include "GLI/GLI_Defn.h"
+
+extern ACP_tdxBool g_bInGameMenu;
 
 void __cdecl SCT_fn_vSendSectorToViewportDynamic(MTH3D_tdstVector *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt,
                                                  HIE_tdstSuperObject *_hSprObjSector, long _lDrawMask,

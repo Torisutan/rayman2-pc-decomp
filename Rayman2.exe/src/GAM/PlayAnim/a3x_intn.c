@@ -1,5 +1,5 @@
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"
-#include "POS/POS_types.h"
+#include "POS.h"
 #include "MTH/MTH3D.h"
 #include "MTH/MTH_flt.h"
 

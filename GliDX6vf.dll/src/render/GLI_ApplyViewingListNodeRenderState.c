@@ -3,7 +3,8 @@
 #include "GliDX6vf/clip_staging.h"
 #include "GliDX6vf/GLI_DiagLog.h"
 #include "GliDX6vf/GLI_DX6Constants.h"
-#include "GLI/GLI_types.h"
+#include "GLI.h"
+#include "GLI/Texture.h"
 
 #define CTX_DRAW_MASK_ZTEST_BIT     0x40000000u
 
@@ -47,7 +48,7 @@ void GLI_ApplyViewingListNodeRenderState(GLI_tdstInternalGlobalValuesFor3dEngine
     }
 
     if (M_Texture != NULL && M_Texture->bIsAvailable != 0) {
-        if (M_Texture->ulTextureCaps & GLI_C_Tex_lAddTransparencyTexture) {
+        if (M_Texture->ulTextureCaps & GLI_C_lAddTransparencyTexture) {
 
             if (GLI_g_TextureStageColorOp != 1) {
                 GLI_DRV_M_SetRenderState(GLI_D3DRS_DESTBLEND, GLI_D3DBLEND_ONE);
@@ -75,7 +76,7 @@ void GLI_ApplyViewingListNodeRenderState(GLI_tdstInternalGlobalValuesFor3dEngine
             }
         }
 
-        if (M_Texture->ulTextureCaps & GLI_C_Tex_lNZTexture) {
+        if (M_Texture->ulTextureCaps & GLI_C_lNZTexture) {
             GLI_DRV_M_SetRenderState(GLI_D3DRS_COLORKEYENABLE, 1);
         } else {
             GLI_DRV_M_SetRenderState(GLI_D3DRS_COLORKEYENABLE, 0);

@@ -2,8 +2,8 @@
 #include "GliDX6vf/GliDX6vf_State.h"
 #include "GliDX6vf/clip_staging.h"
 #include "GliDX6vf/GLI_DiagLog.h"
-#include "GEO/GEO_types.h"
-#include "GLI/GLI_types.h"
+#include "GEO.h"
+#include "GLI.h"
 
 __declspec(dllexport) void __cdecl
 GLI_DRV_xSendElementTIToClip_TRIANGLES(void *element, GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobaleMT)

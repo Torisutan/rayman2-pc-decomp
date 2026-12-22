@@ -1,6 +1,7 @@
 #pragma once
 
-#include "ACP/ACP_types.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
 #include "GAM/PlayAnim.h"
 #include "SPO/HieHand.h"
 
@@ -8,12 +9,12 @@
 extern "C" {
 #endif
 
-#define MOR_C_SUSPENDED     2
-#define MOR_C_LOCKED        3
+#define MORPH_STOPATEND                 1
+#define MORPH_WAITATEND					2
+#define MORPH_ROLLBACKATEND				3
+#define MORPH_WAITATEND_ANIM			4
 
-#define MOR_C_MORPH_WAITATEND_ANIM 2
-
-#define MOR_C_NbMorphTasks 0x32
+#define MAX_MORPH_TASKS                50
 
 #include "MOR/Specif/morph.h"
 
@@ -43,15 +44,6 @@ void MOR_fn_vDoMorph(ACP_tdxIndex _xIndex);
 
 /* 0x00444090 */
 PO_tdxHandleToPhysicalObject __cdecl MOR_fn_hGetMorphedObject(short _xIndex);
-
-/* 0x00443EF0 */
-void  fn_vLastDeinitMorphTaskList();
-
-/* 0x00443D80 */
-void __cdecl GEO_fn_vMorphAddInMainLoop(void);
-
-/* 0x00443c00 */
-void __cdecl MOR_fn_vMorphTo(MOR_tdstMorphStruct *mp);
 
 /* 0x00444030 */
 unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy(

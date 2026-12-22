@@ -75,6 +75,8 @@ typedef struct _tdstSndBankDescriptor	tdstSndBankDescriptor;
 typedef struct _tdstSndBankHeader tdstSndBankHeader;
 typedef struct _tdstSndBankHead tdstSndBankHead;
 
+#define tdhSndFile				HANDLE
+
 typedef long tdhSndFileAsync;
 
 union _SND_tduRefEvt{

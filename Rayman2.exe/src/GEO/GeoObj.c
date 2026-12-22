@@ -1,4 +1,5 @@
-#include "GEO/GEO_types.h"
+#include "MEC.h"
+#include "GEO.h"
 #include "GEO/GeoObj.h"
 #include "GEO/Element.h"
 #include "GEO/GeoMem.h"
@@ -806,7 +807,9 @@ void GEO_vTurnLookAt ( GEO_tdstGeometricObject *p_stObj,
         &((GLI_tdstSpecificAttributesFor3D *) p_stVptAttrib->p_vSpecificToXD)->p_stCam->stMatrix);
 
     /* 0x41DAF3 */
-    MTH3D_M_vSubVectorORG(&stDir, &stCamInv.stTranslationVectorPriv, &p_stCurrentMatrix->stTranslationVectorPriv);
+    stDir.xX = stCamInv.stTranslationVectorPriv.xX - p_stCurrentMatrix->stTranslationVectorPriv.xX;
+    stDir.xY = stCamInv.stTranslationVectorPriv.xY - p_stCurrentMatrix->stTranslationVectorPriv.xY;
+    stDir.xZ = stCamInv.stTranslationVectorPriv.xZ - p_stCurrentMatrix->stTranslationVectorPriv.xZ;
     MTH3D_M_vNormalizeVector(&stDir, &stDir);
 
     if (p_stObj->ulType & GEO_C_SemiLookAt) {

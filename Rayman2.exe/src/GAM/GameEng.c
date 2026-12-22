@@ -1,8 +1,9 @@
-#include "GAM/GAM_types.h"
+#include "GAM.h"
+#include "SPO/HieExt.h"
 #include "GAM/Actions/StdGame.h"
-#include "HIE/HIE_types.h"
+#include "SPO.h"
 #include "HIE/HieSpObj.h"
-#include "POS/POS_types.h"
+#include "POS.h"
 #include "MTH/MTH3D.h"
 #include "MTH/MTH_flt.h"
 #include "ERM/CpaError.h"
@@ -12,19 +13,21 @@
 #include "GAM/ChanList.h"
 #include "GLI/Material.h"
 #include "GLI/Texture.h"
-#include "GLI/misc_trivial.h"
+#include "GLI.h"
+#include "GLI/send.h"
+#include "GLI/Specif/PC_DevVpt.h"
 #include "GLI/watrplan.h"
 #include "GLI/GLD.h"
 #include "GEO/Culling.h"
 #include "GLI/light.h"
 #include "AGO/AGO.h"
 #include "MOR/MOR.h"
-#include "GAM/GAM_globals.h"
 #include "GAM/Micros.h"
 #include "SCT/SectExt.h"
 #include "GAM/AlwAct.h"
-#include "DNM/DNM_types.h"
+#include "MEC.h"
 #include "GAM/ToolCam.h"
+#include "GAM/ZdxStuff.h"
 
 /* 0x0040b060 */
 void fn_vRecurseDestructChildLink(HIE_tdstSuperObject *_hSuperObjRoot);
@@ -44,7 +47,6 @@ void fn_vDesinitInactivePerso();
 
 #include "GAM/Actions/SectInfo.h"
 
-#include "DNM/DNM_types.h"
 #include "GAM/Actions/cineinfo.h"
 
 /* 0x0049F81C */
@@ -63,6 +65,7 @@ char gc_EraseBackground=1;
 #include "GAM/Macros.h"
 
 #include "GAM/DspFix.h"
+#include "GLI/Specif/PC_UDraw.h"
 
 void __cdecl fn_vTreatCharactersInSector(HIE_tdstSuperObject *hCharacter)
 {
@@ -269,7 +272,6 @@ void fn_vTreatDynamicHierarchy(HIE_tdstSuperObject *hSuperObj,
     }
     HIE_fn_bPopMatrix();
 }
-
 void fn_vTreatDynamicHierarchyOfPlatForms(HIE_tdstSuperObject *hSuperObj)
 {
     HIE_tdstSuperObject        *hChild, *hNextChild;
@@ -368,13 +370,13 @@ void __cdecl fn_vTreatCameraHierarchy(HIE_tdstSuperObject *hSuperObj,
 
         if (M_ObjectIsActivable(p_stObj) && (!M_ObjectIsAlreadyTreated(p_stObj)))
         {
-            MTH3D_tdstVector            stDist;
-            MTH3D_tdstVector           *p_stMainCharTranslation;
-            MS_tdxHandleToStandardGame  hStdGame;
+            HIE_tdxHandleToSuperObject  hMainChar;
             unsigned long               ulCustomBits;
+            MTH3D_tdstVector            stDist , *p_stMainCharTranslation;
+            MS_tdxHandleToStandardGame  hStdGame;
 
-            p_stMainCharTranslation = POS_fn_p_stGetTranslationVector(
-                HIE_fn_hGetSuperObjectGlobalMatrix(g_stEngineStructure.g_hMainActor));
+            hMainChar               = g_stEngineStructure.g_hMainActor;
+            p_stMainCharTranslation = POS_fn_p_stGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hMainChar));
 
             hStdGame = M_GetMSHandle(hSuperObj, StandardGame);
             if (hStdGame)
@@ -411,6 +413,8 @@ void __cdecl fn_vTreatCameraHierarchy(HIE_tdstSuperObject *hSuperObj,
 
     HIE_fn_bPopMatrix();
 }
+
+GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue);
 void __cdecl fn_vSendBackGroundColor(HIE_tdstSuperObject *_hSprObjSector)
 {
 	ACP_tdxIndex							xI;
@@ -440,6 +444,13 @@ void __cdecl fn_vSendBackGroundColor(HIE_tdstSuperObject *_hSprObjSector)
 		}
 	}
 }
+
+void fn_vUpdateDynamicHierarchy(void);
+
+/* 0x00443D80 */
+void __cdecl GEO_fn_vMorphAddInMainLoop(void);
+
+extern ACP_tdxBool g_bInGameMenu;
 void fn_vEngine(void)
 {
 

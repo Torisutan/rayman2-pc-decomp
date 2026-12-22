@@ -1,8 +1,10 @@
 #include <stddef.h>
 #include "GLI/VisuSet.h"
+#include "ISI/Specif/PC_Func.h"
+#include "SPO/HieDraw.h"
 #include "TMP/Tmp_Ext.h"
 
-#include "ACP/ACP_types.h"
+#include "acp_base.h"
 #include "GLI/VisuS_st.h"
 
 /* 0x0042AE70 */
@@ -62,10 +64,10 @@ long GLI_lGetVisualSetNumbertOfLOD(GEO_tdxHandleToVisualSet hVisualSet)
 }
 #include "GLI/Vpt3D.h"
 #include "GLI/matstack.h"
-#include "HIE/HIE_types.h"
+#include "SPO.h"
 #include "GLI/Object.h"
-#include "POS/POS_types.h"
-#include "GAM/GAM_types.h"
+#include "POS.h"
+#include "GAM.h"
 #include "ISI/ISI_Func.h"
 #include "HIE/HieSpObj.h"
 #include "HDL/HDL.h"
@@ -79,10 +81,7 @@ void GLI_lSendVisualSetToViewportWithRLI2(struct GLD_tdstViewportAttributes_ *_h
     MTH3D_tdstVector stVector;
     float fDistance;
     short sIndex;
-    short sCount;
-    int   iLast;
     GLI_tdstCamera *pCamera;
-    void *hObject;
 
     GLI_xSetRLIForNextObjectToDraw(NULL, NULL);
     if (_hVS->xNbLodDefinitions != 1 ||
@@ -99,8 +98,7 @@ void GLI_lSendVisualSetToViewportWithRLI2(struct GLD_tdstViewportAttributes_ *_h
         {
             return;
         }
-        iLast = _hVS->xNbLodDefinitions - 1;
-        for (sIndex = 0; sIndex < iLast; sIndex++) {
+        for (sIndex = 0; sIndex < _hVS->xNbLodDefinitions - 1; sIndex++) {
             if (_hVS->d_xThresholdsTable[sIndex + 1] > fDistance) {
                 break;
             }
@@ -109,17 +107,12 @@ void GLI_lSendVisualSetToViewportWithRLI2(struct GLD_tdstViewportAttributes_ *_h
     else {
         sIndex = 0;
     }
-    if (hISI != NULL) {
-        sCount = ISI_fn_xGetNbLOD(hISI);
-        if (sIndex <= sCount) {
-            /* 0x0042af70 */
-            GLI_xSetRLIForNextObjectToDraw(ISI_fn_dGetVertexRLILOD(hISI, sIndex), _hVS->d_p_stLodDefinitions[sIndex]);
-        }
+    if ((hISI != NULL) && (sIndex <= ISI_fn_xGetNbLOD(hISI))) {
+        /* 0x0042af70 */
+        GLI_xSetRLIForNextObjectToDraw(ISI_fn_dGetVertexRLILOD(hISI, sIndex), _hVS->d_p_stLodDefinitions[sIndex]);
     }
-    hObject = _hVS->d_p_stLodDefinitions[sIndex];
-    if (hObject != NULL) {
-        GLI_xSendObjectToViewportWithLights(_hVpt, hObject,
-                                            _lDrawMask);
+    if (_hVS->d_p_stLodDefinitions[sIndex] != NULL) {
+        GLI_xSendObjectToViewportWithLights(_hVpt, _hVS->d_p_stLodDefinitions[sIndex], _lDrawMask);
     }
 }
 
@@ -129,10 +122,8 @@ void GLI_lSendVisualSetToViewportBV2(struct GLD_tdstViewportAttributes_ *_hVpt, 
 {
     MTH3D_tdstVector stVector;
     float fDistance;
-    int   iLast;
     int   iIdx;
     GLI_tdstCamera *pCamera;
-    void *hObject;
 
     GLI_xSetRLIForNextObjectToDraw(NULL, NULL);
     if (_hVS->xNbLodDefinitions != 1 ||
@@ -149,8 +140,7 @@ void GLI_lSendVisualSetToViewportBV2(struct GLD_tdstViewportAttributes_ *_hVpt, 
         {
             return;
         }
-        iLast = _hVS->xNbLodDefinitions - 1;
-        for (iIdx = 0; iIdx < iLast; iIdx++) {
+        for (iIdx = 0; iIdx < _hVS->xNbLodDefinitions - 1; iIdx++) {
             if (_hVS->d_xThresholdsTable[iIdx + 1] > fDistance) {
                 break;
             }
@@ -159,10 +149,8 @@ void GLI_lSendVisualSetToViewportBV2(struct GLD_tdstViewportAttributes_ *_hVpt, 
     else {
         iIdx = 0;
     }
-    hObject = _hVS->d_p_stLodDefinitions[iIdx];
-    if (hObject != NULL) {
-        GLI_xSendObjectToViewportWithLights(_hVpt, hObject,
-                                            _lDrawMask);
+    if (_hVS->d_p_stLodDefinitions[iIdx] != NULL) {
+        GLI_xSendObjectToViewportWithLights(_hVpt, _hVS->d_p_stLodDefinitions[iIdx], _lDrawMask);
     }
 }
 
@@ -170,21 +158,16 @@ void GLI_lSendVisualSetToViewportBV2(struct GLD_tdstViewportAttributes_ *_hVpt, 
 void GLI_lSendVisualSetToViewport(struct GLD_tdstViewportAttributes_ *_hVpt, GEO_tdstVisualSet *_hVS, float _xDistance,
                                                 long _lDrawMask)
 {
-    int    iLastIndex;
     int    iIndex;
-    void  *hObject;
 
     GLI_xSetRLIForNextObjectToDraw(NULL, NULL);
-    iLastIndex = _hVS->xNbLodDefinitions - 1;
-    for (iIndex = 0; iIndex < iLastIndex; iIndex++) {
+    for (iIndex = 0; iIndex < _hVS->xNbLodDefinitions - 1; iIndex++) {
         if (_hVS->d_xThresholdsTable[iIndex + 1] > _xDistance) {
             break;
         }
     }
-    hObject = _hVS->d_p_stLodDefinitions[iIndex];
-    if (hObject != NULL) {
-        GLI_xSendObjectToViewportWithLights(_hVpt, hObject,
-                                            _lDrawMask);
+    if (_hVS->d_p_stLodDefinitions[iIndex] != NULL) {
+        GLI_xSendObjectToViewportWithLights(_hVpt, _hVS->d_p_stLodDefinitions[iIndex], _lDrawMask);
     }
 }
 
@@ -213,6 +196,7 @@ ACP_tdxHandleToRadiosity GLI_hGetRLI ( GEO_tdxHandleToVisualSet hVisualSet, unsi
 }
 
 #include "ISI/ISI_Ext.h"
+#include "GLI/Specif/PC_Globals.h"
 
 /* 0x0042B2D0 */
 ACP_tdxHandleToRadiosity GLI_hComputeBlendRLI (GEO_tdxHandleToVisualSet hVisualSet,

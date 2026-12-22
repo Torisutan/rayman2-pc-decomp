@@ -165,7 +165,7 @@
 "name": "GLI_PL_BackfaceCullA",
 "src": "clip/clip_pipeline_labels.c",
 "len": 75,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x100027D0",
@@ -249,7 +249,7 @@
 "name": "GLI_PL_XSignCheck",
 "src": "clip/clip_pipeline_labels.c",
 "len": 41,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x10002BB0",

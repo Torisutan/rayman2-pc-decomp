@@ -1,5 +1,5 @@
 #include "GLI/Material.h"
-#include "GLI/GLI_types.h"
+#include "GLI.h"
 #include "GLI/mater_st.h"
 #include "GLI/GLI_Defn.h"
 #include "GLI/Texture.h"
@@ -25,7 +25,7 @@ void __cdecl GLI_xGetMaterialType( ACP_tdxHandleOfMaterial hMaterial, unsigned l
     *xMType = hMaterial->ulMaterialType;
 }
 
-#include "GLI/devinfo.h"
+#include "GLI/Specif/PC_DevInfo.h"
 
 unsigned char g_bHasTextureAnimationFinished = 0;		/* 0x004A7270 */
 unsigned char g_bTakeCareOfAnimationCoordination = 0;	/* 0x004A7274 */
@@ -36,7 +36,7 @@ struct tdstEngineObject_ *g_AlphabetCharacterPointer = NULL;
 #define GLI_M_xUVScrollThreshold  (0.0f)
 
 #include "GAM/PlayAnim.h"
-#include "GEO/GEO_types.h"
+#include "GEO.h"
 #include "PO/POStruc.h"
 #include "GLI/VisuS_st.h"
 
@@ -240,22 +240,16 @@ long __cdecl GLI_lGetCurrentAnimatedTextureNumber( ACP_tdxHandleOfMaterial hMate
 /* 0x00424b80 */
 void __cdecl GLI_vSetCurrentAnimatedTextureNumber( ACP_tdxHandleOfMaterial hMaterial, long lTextureNumber )
 {
-    long  lNumber;
     GLI_tdstAnimatedTextureNode *p_Node;
-    GLI_tdstAnimatedTextureNode *p_stFirst;
+    long lNumber=1;
 
     p_Node = hMaterial->p_stFistAnimatedTExtureNode;
-    p_stFirst = p_Node;
-    lNumber = 1;
-
-    while (p_Node != NULL && lNumber != lTextureNumber)
+    while ((p_Node != NULL) && (lNumber != lTextureNumber))
     {
-        p_Node = p_Node->p_stNextDisplayNode;
         lNumber++;
+        p_Node = p_Node->p_stNextDisplayNode;
     }
-    if (p_Node == NULL)
-        p_Node = p_stFirst;
-    hMaterial->p_stActualAnimatedTExtureNode = p_Node;
+    hMaterial->p_stActualAnimatedTExtureNode = (p_Node == NULL) ? hMaterial->p_stFistAnimatedTExtureNode : p_Node;
 }
 
 /* 0x00424bb0 */

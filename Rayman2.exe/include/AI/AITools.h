@@ -46,4 +46,7 @@ unsigned char fn_ucInternalTurn(struct HIE_tdstSuperObject_ *p_SuperObjPerso,flo
 void fn_vConvertParamToColor(struct tdstGetSetParam_ *p_stParam,struct GEO_tdstColor_ *p_stColor);
 void fn_vConvertColorToParam(struct GEO_tdstColor_ *p_stColor,struct tdstGetSetParam_ *p_stParam);
 
+/* 0x004829D0 */
+char *__cdecl fn_szGetStringFromTextOrStringParam(struct tdstGetSetParam_ *p_stValue);
+
 #endif

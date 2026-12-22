@@ -1,11 +1,13 @@
 #include <stdio.h>
 
 #include "SAI/SAI.h"
+#include "SAI/Sai_Save.h"
 #include "ERM/CpaError.h"
-#include "MMG/MMG_pubaccess.h"
-#include "FIL/File.h"
-#include "SAI/SAI_globals.h"
-#include "SAI/SAI_Codec.h"
+#include "MMG/CpaMmg.h"
+#include "FIL/FIL_Pub.h"
+#include "FIL/Specif/PC_File.h"
+#include "FIL/Specif/PC_Ini.h"
+#include "CMP/Specif/PC_Codec.h"
 
 /* 0x004B72E4 */
 static unsigned char SAI_g_ucBitstreamByte = 0;
@@ -43,7 +45,7 @@ unsigned char __cdecl SAI_fn_ucSaveAllGameTableValues(
         }
         fn_vFlushBitstream(p_File);
         fclose(p_File);
-        SAI_PC_fn_vEncodeFile(szTmpPath, _p_cBuffer, 2);
+        CMP_PC_fn_vEncodeFile(szTmpPath, _p_cBuffer, 2);
     }
     else
         bReturn = SAI_FALSE;
@@ -199,7 +201,7 @@ unsigned char __cdecl SAI_fn_ucLoadAllGameTableValues(
     sprintf(szTmpPath, "%s/TT.tmp", FIL_PC_fn_szGetTempPath());
     FIL_PC_M_bDeleteFile(szTmpPath);
 
-    if (SAI_PC_fn_bDecodeFile(_p_cBuffer, szTmpPath, 2) &&
+    if (CMP_PC_fn_bDecodeFile(_p_cBuffer, szTmpPath, 2) &&
         (p_File = fopen(szTmpPath, "rb")) != NULL)
     {
         fn_vResetBitstream();

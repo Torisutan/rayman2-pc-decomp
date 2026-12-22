@@ -2,7 +2,7 @@
 
 #include "GliDX6vf/GliDX6vf.h"
 #include "GliDX6vf/GliDX6vf_State.h"
-#include "GLI/GLI_types.h"
+#include "GLI.h"
 
 #if defined(WIN32)
 typedef ULONG (STDMETHODCALLTYPE *GLI_RawReleaseFunction)(void *self);

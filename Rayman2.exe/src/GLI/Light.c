@@ -1,6 +1,7 @@
 #include <string.h>
-#include "POS/POS_types.h"
+#include "POS.h"
 #include "GLI/light.h"
+#include "GLI/Specif/PC_Light.h"
 
 GEO_tdstColor GLI_stFogColor;   /* 0x00504000 */
 MTH_tdxReal GLI_xFogNear;   /* 0x00503D74 */
@@ -15,21 +16,19 @@ tdstFogParams	GLI_g_stSaveFog;   /* 0x00503D80 */
 
 #include <math.h>
 #include <string.h>
-#include "POS/POS_types.h"
-#include "GLI/misc_trivial.h"
-#include "HIE/HIE_globals.h"
+#include "GLI.h"
 #include "SAI/SAI.h"
 #include "GEO/GeoMem.h"
 
 struct GLI_tdstLight_ *gs_aDEF_p_CurrentListOfLight[C_lMaxLightInViewport];
+long gs_CurrentNumberOfLightInViewport;   /* 0x00503D4C */
 
 unsigned char g_ucTableOfActiveLightsForChar[C_lMaxLightInViewport];
 
 #include "GLI/Object.h"
-#include "GLI/GLI_globals.h"
+#include "GLI/Specif/PC_Globals.h"
 #include "GLI/GLI_BigGlobals.h"
 
-#include "POS/POS_types.h"
 #include "GLI/light_st.h"
 #include "GLI/GLI_BigGlobals.h"
 #include "GLI/light.h"
@@ -49,11 +48,13 @@ void __cdecl GLI_PC_fn_vBlendLightColorRGB(void);
 void __cdecl GLI_PC_fn_vBlendLightAlpha(void);
 
 #include "GLI/Proj.h"
+#include "GLI/Specif/PC_Proj.h"
 
 #include "GLI/watrplan.h"
 #include "GLI/Object.h"
 #include "GLI/Texture.h"
 #include "ISI/ISI_Ext.h"
+#include "ISI/Specif/PC_Func.h"
 
 /* 0x00487850 */
 MTH_tdxReal	GLI_fn_xFogGetFar(struct GLI_tdstLight_ *p_stLight)
@@ -83,41 +84,40 @@ void __cdecl GLI_vSetLightActivityForChar(int iNum, unsigned char ucState)
 
 unsigned char __cdecl GLI_bDoesLightAffectBV(struct GLI_tdstLight_ *p_stLight, MTH3D_tdstVector *p_stCenter, MTH_tdxReal xRadius)
 {
-    MTH_tdxReal xDist;
-
     switch (p_stLight->lTypeOfLight)
     {
+    case GLI_C_lParallelLight:
+    case GLI_C_lAmbientLight:
+        return TRUE;
+
     case GLI_C_lSphericalLight:
     case GLI_C_lHotSpotLight:
         {
             MTH3D_tdstVector stDist;
+            MTH3D_tdstVector *p_stPos;
             MTH_tdxReal xReach;
 
+            p_stPos = POS_fn_p_stGetTranslationVector(&p_stLight->stMatrix);
             xReach = MTH_M_xAdd(p_stLight->xFar, xRadius);
-            MTH3D_M_vSubVector(&stDist, p_stCenter, &p_stLight->stMatrix.stTranslationVectorPriv);
-            xDist = MTH3D_M_xSqrVector(&stDist);
-            xRadius = MTH_M_xSqr(xReach);
+            MTH3D_M_vSubVector(&stDist, p_stCenter, p_stPos);
+            return MTH_M_bLess(MTH3D_M_xSqrVector(&stDist), MTH_M_xSqr(xReach));
         }
-        break;
+
     case GLI_C_lParallelLight_With_Limit:
         {
             MTH3D_tdstVector stDist;
+            MTH3D_tdstVector *p_stPos;
             MTH_tdxReal xReach;
 
+            p_stPos = POS_fn_p_stGetTranslationVector(&p_stLight->stMatrix);
             xReach = MTH_M_xAdd(p_stLight->xRadius, xRadius);
-            MTH3D_M_vSubVector(&stDist, p_stCenter, &p_stLight->stMatrix.stTranslationVectorPriv);
-            xDist = MTH3D_M_xSqrVector(&stDist);
-            xRadius = MTH_M_xSqr(xReach);
+            MTH3D_M_vSubVector(&stDist, p_stCenter, p_stPos);
+            return MTH_M_bLess(MTH3D_M_xSqrVector(&stDist), MTH_M_xSqr(xReach));
         }
-        break;
-    case GLI_C_lParallelLight:
-    case GLI_C_lAmbientLight:
-        return 1;
-    default:
-        return 1;
-    }
 
-    return MTH_M_bGreater(xRadius, xDist);
+    default:
+        return TRUE;
+    }
 }
 
 void __cdecl GLI_vAddLightToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt,
@@ -321,22 +321,23 @@ unsigned long __fastcall GLI_bIsObjectIntersectWithSphericalLight(struct GLI_tds
 {
     unsigned long ulResult = 0xFUL;
     MTH3D_tdstVector stDiff;
-    float            xDist;
+    MTH_tdxReal xDist, xReach;
 
-    if (p_stGlobals->stRadiusOfCurrentBoundingSphere == 0.0f) {
+    if (p_stGlobals->stRadiusOfCurrentBoundingSphere == 0.0f)
         return 0xFUL;
-    }
-    /* 0x42715B */
+
     MTH3D_M_vSubVector(&stDiff, &p_stLight->stMatrix.stTranslationVectorPriv,
                        &p_stGlobals->stCenterOfCurrentBoundingSphere);
-    xDist = MTH_fn_fSquareRootOpt(MTH3D_M_xSqrVector(&stDiff));
+    xDist = MTH3D_M_xQuickNormVector(&stDiff);
 
-    if (p_stLight->xFar < xDist - p_stGlobals->stRadiusOfCurrentBoundingSphere) {
+    xReach = xDist - p_stGlobals->stRadiusOfCurrentBoundingSphere;
+    if (p_stLight->xFar < xReach)
         return 0;
-    }
-    if (xDist + p_stGlobals->stRadiusOfCurrentBoundingSphere < p_stLight->xNear) {
+
+    xReach = p_stGlobals->stRadiusOfCurrentBoundingSphere + xDist;
+    if (p_stLight->xNear > xReach)
         ulResult = 3UL;
-    }
+
     return ulResult;
 }
 
@@ -597,16 +598,15 @@ unsigned long __fastcall GLI_bIsObjectIntersectWithHotSpotLight(struct GLI_tdstL
 {
     MTH3D_tdstVector stTrs;
 
-    if (p_stGlobals->stRadiusOfCurrentBoundingSphere == 0.0f) {
-        return 1UL;
-    }
+    if (p_stGlobals->stRadiusOfCurrentBoundingSphere == 0.0f)
+        return TRUE;
+
     POS_fn_vGetTranslationVector(&p_stLight->stMatrix, &stTrs);
-    /* 0x427B5B */
     MTH3D_M_vSubVector(&stTrs, &stTrs, &p_stGlobals->stCenterOfCurrentBoundingSphere);
-    if (p_stLight->xFar + p_stGlobals->stRadiusOfCurrentBoundingSphere > MTH_fn_fSquareRootOpt(MTH3D_M_xSqrVector(&stTrs))) {
-        return 1UL;
-    }
-    return 0UL;
+    if (MTH_M_bLess(MTH3D_M_xQuickNormVector(&stTrs),
+                    MTH_M_xAdd(p_stLight->xFar, p_stGlobals->stRadiusOfCurrentBoundingSphere)))
+        return TRUE;
+    return FALSE;
 }
 
 void __cdecl GLI_vSendObjectToHotSpotLight(struct GLI_tdstLight_ *p_stLight, GEO_tdstGeometricObject *p_stVtxBlk, /* 0x427C0D */

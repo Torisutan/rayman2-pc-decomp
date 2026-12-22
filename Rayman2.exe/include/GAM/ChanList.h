@@ -1,7 +1,8 @@
 #pragma once
 
-#include "ACP/ACP_types.h"
-#include "HIE/HIE_types.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
+#include "SPO.h"
 #include "LST/LstDef2.h"
 #include "GAM/GAMLst.h"
 #include "PO/POHandl.h"
@@ -30,9 +31,22 @@ static __inline CHN_tdxHandleToChannel fn_hGetCSOForChannel(
 }
 
 static __inline
+void fn_vPutSuperObjectInChannel(CHN_tdxHandleToChannelArray hChannelArray,unsigned short uwChannelNumber,HIE_tdstSuperObject *hSO)
+{
+
+	hChannelArray[uwChannelNumber].hSupObject = hSO;
+}
+
+static __inline
 HIE_tdstSuperObject *fn_hGetSuperObjectInChannel(CHN_tdxHandleToChannelArray hChannelArray, unsigned short uwChannelNumber)
 {
 	return (hChannelArray) ? hChannelArray[uwChannelNumber].hSupObject : NULL;
+}
+
+static __inline
+HIE_tdstSuperObject *fn_hGetZoomSuperObjectInChannel(CHN_tdxHandleToChannelArray hChannelArray, unsigned short uwChannelNumber)
+{
+	return (hChannelArray) ? hChannelArray[uwChannelNumber].hZoomSupObject : NULL;
 }
 
 /* 0x004194D0 */

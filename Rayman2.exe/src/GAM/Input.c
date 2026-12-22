@@ -1,9 +1,7 @@
-#include "AI/AI_types.h"
-#include "AI/AI_globals.h"
+#include "AI.h"
+#include "AI/Specif/PC_Procedur.h"
 
 #include <stdlib.h>
-
-static const float AI_PC_C_xPadScale = (float)(1.0 / RAND_MAX);   /* 0x0049C32C */
 
 /* 0x004137A0 */
 void __cdecl fnInvertPad(void)
@@ -15,14 +13,15 @@ void __cdecl fnInvertPad(void)
 /* 0x004137C0 */
 void __cdecl fnRandomPad(void)
 {
-    double Test;
+    float Test;
 
-    Test = (double)(rand() * 2) * AI_PC_C_xPadScale;
+    Test = (float) (rand() *2);
+    Test /= (float) RAND_MAX;
     AI_PAD_lCurXValue *= Test;
     AI_PAD_lCurYValue *= Test;
 }
 #include "TMR/TMR.h"
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 #include "GAM/PlayAnim.h"
 
 /* 0x00413800 */
@@ -57,8 +56,8 @@ void fnIncDeltaTime(void)
 		}
 }
 #include "IPT/IPT.h"
-#include "GAM/GAM_types.h"
 #include "GAM/PlayAnim/PlayEvts.h"
+#include "GAM/PlayAnim/Specif/PC_Playevts.h"
 #include "GAM/STRUCTUR/Input_s.h"
 
 /* 0x00413860 */
@@ -74,7 +73,6 @@ void __cdecl fn_vAnalyse3DOSSpecialInputActions(void)
         fn_vLoadEngineClock();
     }
 }
-#include "GAM/GAM_types.h"
 #include "GAM/STRUCTUR/Engmode.h"
 #include "GAM/Input.h"
 

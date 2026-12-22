@@ -14,7 +14,8 @@
 
 
 #include "GAM/PlayAnim.h"
-#include "POS/POS_types.h"
+#include "SPO/HieExt.h"
+#include "POS.h"
 #include "MTH/MTH3D.h"
 #include "MTH/MTH_flt.h"
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"
@@ -22,10 +23,10 @@
 #include "GAM/Actions/3dData.h"
 #include "TMP/Tmp_Ext.h"
 #include "GEO/GeoMem.h"
-#include "GEO/GEO_types.h"
-#include "HIE/HIE_types.h"
+#include "GEO.h"
+#include "SPO.h"
 #include "HIE/HieSpObj.h"
-#include "GAM/GAM_globals.h"
+#include "GAM/GameEng.h"
 #include "MOR/MOR.h"
 
 
@@ -70,6 +71,11 @@ BOOL g_bAnimConstantSpeed=FALSE;
 
 #include "GAM/PlayAnim/PlayAnim.h"
 #include "GAM/Actions/StdGame.h"
+
+unsigned long g_Randomhandle;
+unsigned long PLA_g_ulMaxOccupationOfSupObjHeap;
+unsigned long PLA_g_ulMaxOccupationOfChannels;
+
 
 
 
@@ -263,6 +269,12 @@ void __cdecl PLA_fn_vStopCurrentMorphAnim(HIE_tdstSuperObject *p_stSuperObject)
         }
     }
 }
+
+/* 0x0040F140 */
+
+HIE_tdxHandleToSuperObject __cdecl PLA_fn_hFindNextFreeSupObj(void);
+
+void __cdecl PLA_fn_vReleaseSuperObjectInHeap(HIE_tdxHandleToSuperObject _hSupObj);
 void __cdecl PLA_fn_vDoFrame(tdstAnim3d *p_stCurrentAnim, unsigned short uwCurrentFrame,
                              HIE_tdstSuperObject *p_stSuperObject)
 {

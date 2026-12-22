@@ -1,16 +1,16 @@
 #include <string.h>
 #include "acp_base.h"
 #include "MTH/MTH_flt.h"
-#include "AI/AI_types.h"
+#include "AI.h"
 #include "AI/AI_Struc.h"
 #include "GAM/PlayAnim.h"
 #include "AI/ConvFild.h"
 #include "AI/Getset.h"
-#include "POS/POS_types.h"
+#include "POS.h"
 
 #include "AI/AITools.h"
 
-#include "DNM/DNM.h"
+#include "MEC.h"
 
 #include "MTH/MTH3D.h"
 #include "AI/Procedur.h"

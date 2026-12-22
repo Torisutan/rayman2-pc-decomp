@@ -2,7 +2,8 @@
 #include <stdlib.h>
 
 #include "ERM/CpaError.h"
-#include "SAI/SAI_Codec.h"
+#include "CMP/Specif/PC_Codec.h"
+#include "CMP/Specif/PC_Diff.h"
 
 /* 0x004A6794 */
 static char *CompressionName = "Differential method";
@@ -144,11 +145,7 @@ void SAI_PC_fn_vEncodeBlockDictionary(FILE *in, FILE *out)
     int iIndex;
     int iScore;
     int k;
-    char *p_cEntry;
-    char *p_cByte;
     int iBlock;
-    int iFirst;
-    int iLast;
     int iBit;
     int iMask;
 
@@ -175,11 +172,10 @@ void SAI_PC_fn_vEncodeBlockDictionary(FILE *in, FILE *out)
             continue;
         }
         iBestScore = -1;
-        for (iIndex = 0, p_cEntry = &SAI_PC_g_a256_a8_cBlockDictionary[0][0]; iIndex < 256; iIndex++, p_cEntry += 8) {
+        for (iIndex = 0; iIndex < 256; iIndex++) {
             iScore = 0;
-            p_cByte = p_cEntry;
             for (k = 0; k < iNbBytes; k++) {
-                if (*p_cByte++ == SAI_PC_g_a8_cCurrentBlock[k])
+                if (SAI_PC_g_a256_a8_cBlockDictionary[iIndex][k] == SAI_PC_g_a8_cCurrentBlock[k])
                     iScore++;
             }
             if (iScore > iBestScore) {
@@ -191,17 +187,15 @@ void SAI_PC_fn_vEncodeBlockDictionary(FILE *in, FILE *out)
         }
         SAI_PC_fn_lScrambledPutc(iBestIndex, out);
         for (iBlock = 0; iBlock < 1; iBlock++) {
-            iFirst = iBlock * 8;
-            iLast = iFirst + 8;
             iMask = 0;
             iBit = 1;
-            for (k = iFirst; k < iLast && k < iNbBytes; k++) {
+            for (k = iBlock * 8; k < iBlock * 8 + 8 && k < iNbBytes; k++) {
                 if (SAI_PC_g_a256_a8_cBlockDictionary[iBestIndex][k] != SAI_PC_g_a8_cCurrentBlock[k])
                     iMask += iBit;
                 iBit *= 2;
             }
             SAI_PC_fn_lScrambledPutc(iMask, out);
-            for (k = iFirst; k < iLast; k++) {
+            for (k = iBlock * 8; k < iBlock * 8 + 8; k++) {
                 if (iMask % 2 == 1)
                     SAI_PC_fn_lScrambledPutc((int)SAI_PC_g_a8_cCurrentBlock[k], out);
                 iMask /= 2;

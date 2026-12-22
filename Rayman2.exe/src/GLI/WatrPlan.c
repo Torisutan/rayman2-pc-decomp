@@ -1,5 +1,8 @@
+#include "GAM/Actions/StdGame.h"
+#include "PO/POProto.h"
 #include "GLI/watrplan.h"
-#include "GLI/GLI_globals.h"
+#include "GLI/Specif/PC_WatrPlan.h"
+#include "GLI/Specif/PC_Globals.h"
 #include "GLI/GLI_BigGlobals.h"
 
 #include <math.h>
@@ -8,8 +11,19 @@ long				a3_lSinEffectFreqSaved[3];      /* 0x00504090 */
 MTH3D_tdstVector	stSinEffectAmpSaved;            /* 0x00504030 */
 char				g_cSinusEffectStateSaved;       /* 0x00504020 */
 char				g_cSinusEffectFlagSaved;        /* 0x00504060 */
+long  a3_lSinEffectFreq[3];
+MTH3D_tdstVector stSinEffectAmp;
+
+/* 0x0050409C */
+char g_cSinusEffectState;
+
+/* 0x00504088 */
+char g_cSinusEffectFlag;
+MTH_tdxReal a3_lSinRLIBase[3];
+MTH_tdxReal a3_lSinRLIAmp[3];
 
 MTH_tdxReal			a3_xSinEffectBaseSaved[3];      /* 0x00504050 */
+MTH_tdxReal			a3_xSinEffectBase[3];           /* 0x005042F0 */
 MTH3D_tdstVector	stSinEffectVector;              /* 0x00504010 */
 MTH3D_tdstVector	stSinEffectVectorSaved;         /* 0x005040C0 */
 long				xSinusEffectDepthStart;         /* 0x0050401C */
@@ -18,7 +32,8 @@ long				xSinusEffectDepthStartSaved;    /* 0x0050404C */
 /* 0x0050403C */
 MTH_tdxReal gs_xFactor;
 
-float                GLI_PC_g_xFloatToIntMagic;          /* 0x004A7244 */
+MTH_tdxReal          GLI_fSinEffectBase = 0.0f;          /* 0x004A7240 */
+float                GLI_PC_g_xFloatToIntMagic = 0.0f;   /* 0x004A7244 */
 static MTH_tdxReal   GLI_PC_s_xWaterUnusedCoef1 = 0.6f;  /* 0x004A06EC */
 static MTH_tdxReal   GLI_PC_s_xWaterUnusedCoef2 = 2.0f;  /* 0x004A06F0 */
 static MTH_tdxReal   GLI_PC_s_xWaterUnusedCoef3 = -1.0f; /* 0x004A06F4 */
@@ -27,7 +42,17 @@ static unsigned char GLI_PC_s_bCosTableNotInit = 1;      /* 0x004A06FC */
 
 static long gs_lXBase;     /* 0x0050405C */
 static long gs_lYBase;     /* 0x00504084 */
-#include "GLI/misc_trivial.h"
+#include "GLI.h"
+
+GLI_tdstColor GLI_gsfWaterPlaneFogColor;      /* 0x504070 */
+
+long          bWaterPlaneState;               /* 0x504080 */
+
+MTH3D_tdstVector stWaterPlaneNormale;         /* 0x5040B0 */
+
+MTH_tdxReal      fWaterPlaneDistance;         /* 0x5040AC */
+
+float a64_fSinTable[64];           /* 0x5040E0 */
 
 /* 0x00423990 */
 void __cdecl GLI_vSetWaterplane(struct GLD_tdstViewportAttributes_ *p_stVpt, MTH3D_tdstVector *p_stNormale,

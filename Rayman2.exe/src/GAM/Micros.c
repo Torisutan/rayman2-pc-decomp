@@ -2,13 +2,12 @@
 #define D_Micros_VariableDefine
 
 #include <string.h>
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 #include "SND/SND.h"
 
-#include "GAM/GAM_globals.h"
-#include "POS/POS_types.h"
+#include "POS.h"
 
-#include "DNM/DNM.h"
+#include "MEC.h"
 
 #include "GAM/Always.h"
 #include "GAM/Actions/MSSound.h"
@@ -25,6 +24,7 @@ long __cdecl RetObjetSonoreSwitchAnim(long indice, long toto);
 #include "SND/sndreal.h"
 
 #include "SND/sndldbin.h"
+#include "SND/Specif/PC_Sndldbin.h"
 
 #define GAM_C_NB_RET_OBJECT_SOUND_SLOTS 13
 

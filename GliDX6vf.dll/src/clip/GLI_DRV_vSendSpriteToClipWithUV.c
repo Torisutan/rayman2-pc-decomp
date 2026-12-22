@@ -2,7 +2,7 @@
 #include "GliDX6vf/GliDX6vf_State.h"
 #include "GliDX6vf/clip_staging.h"
 #include "GliDX6vf/GLI_DiagLog.h"
-#include "GLI/GLI_types.h"
+#include "GLI.h"
 
 __declspec(dllexport) void __cdecl
 GLI_DRV_vSendSpriteToClipWithUV(float *param_1, float *param_2,

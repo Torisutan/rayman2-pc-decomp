@@ -1,5 +1,5 @@
 #include "GliVd1vf/GliVd1vf_State.h"
-#include "GLI/devinfo.h"
+#include "GLI/Specif/PC_DevInfo.h"
 #include <string.h>
 
 GLI_tdstGlideResolution GLI_g_a_stGlideResolution[GLI_C_lNbGlideResolutions] =

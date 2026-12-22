@@ -1,5 +1,5 @@
 #include "GliVd1vf/GliVd1vf_State.h"
-#include "GLI/devinfo.h"
+#include "GLI/Specif/PC_DevInfo.h"
 
 GLI_tdfn_lAddDisplayInfo GLI_g_pAddDisplayInfo;     /* 0x1000b74c */
 

@@ -1,20 +1,20 @@
 #include "GLI/GLD.h"
 #include "GLI/Camera.h"
 #include "GLI/Memory.h"
-#include "GLI/GLI_globals.h"
-#include "GAM/GAM_types.h"
-#include "MMG/MMG_pubaccess.h"
-#include "MMG/MMG_alloc.h"
+#include "GLI/Specif/PC_Globals.h"
+#include "GLI/Specif/PC_DevVpt.h"
+#include "GAM.h"
+#include "MMG/CpaMmg.h"
 #include "ERM/CpaError.h"
 #include "GLD/ErrGLD.h"
 #include "TMR/TMR.h"
-#include "GLI/cpu_timer.h"
+#include "TMR/TimerPrv.h"
 
 #include "GLD/GLD_Pub.h"
 #include "GLD/Specif/DevVpt.h"
 #include "GLD/Specif/MacroGLD.h"
 #include "GAM/Specif/PC_DrawLock.h"
-#include "GLI/Init_Gli_helpers.h"
+#include "GLI/Specif/PC_DisplayMode.h"
 
 GLD_tdpstDevice g_pstGLDDevices[ C_NB_MAX_DEVICES ];
 
@@ -32,7 +32,7 @@ static float         GLD_g_fTimerRatio = 0;      /* 0x004A7228 */
 static unsigned long GLD_PC_s_bSmoothWaitArmed = 0;    /* 0x004A722C */
 static unsigned long GLD_PC_s_ulSmoothWaitFrames = 0;  /* 0x004A7230 */
 
-#include "GLI/devinfo.h"
+#include "GLI/Specif/PC_DevInfo.h"
 
 static unsigned char g_ucSynchroLowLimit = 70;     /* 0x0049FC48 */
 
@@ -589,35 +589,28 @@ void __cdecl GLD_PC_fn_vRestartFrameTimer(void)
 long __cdecl GLD_fn_lComputeWaitFrameForSmoothSynchro(long lMode)
 {
     stTimerCount  stCount;
-    unsigned long ulBudget;
-    unsigned long ulVal;
-    unsigned long ulQuotient;
+    unsigned long ulNbFrames;
 
     TMR_fn_wReadTimer(GLD_gs_wTimerForSmoothSyncro, &stCount);
+    if (stCount.m_ulHighPart == 0)
+    {
+        if ((unsigned char)lMode != 0)
+            ulNbFrames = (stCount.m_ulLowPart + GLI_g_ulFrameLength) / GLI_g_ulFrameLength;
+        else
+            ulNbFrames = (stCount.m_ulLowPart + (GLI_g_ulFrameLength >> 1)) / GLI_g_ulFrameLength;
 
-    if (stCount.m_ulHighPart == 0) {
-        ulBudget = GLI_g_ulFrameLength;
-        if ((unsigned char)lMode != 0) {
-            ulVal = stCount.m_ulLowPart + ulBudget;
-        } else {
-            ulVal = (ulBudget >> 1) + stCount.m_ulLowPart;
-        }
-        ulQuotient = ulVal / ulBudget;
-
-        if (ulQuotient > 1 && ulQuotient < 6) {
-            float xParam = GLI_g_stCaps.xRefreshRate;
-
+        if ((ulNbFrames > 1) && (ulNbFrames < 6))
+        {
             GLD_PC_s_bSmoothWaitArmed = 1;
-            GLD_PC_s_ulSmoothWaitFrames = (unsigned long)((long)xParam * 15);
+            GLD_PC_s_ulSmoothWaitFrames = (long)GLI_g_stCaps.xRefreshRate * 15;
         }
 
-        if (GLD_PC_s_bSmoothWaitArmed != 0 && ulQuotient == 1) {
-            if (--GLD_PC_s_ulSmoothWaitFrames == 0) {
+        if ((GLD_PC_s_bSmoothWaitArmed != 0) && (ulNbFrames == 1))
+        {
+            if (--GLD_PC_s_ulSmoothWaitFrames == 0)
                 GLD_PC_s_bSmoothWaitArmed = 0;
-                return 2;   /* 0x420EA1 */
-            }
+            return 2;
         }
-        return 1;
     }
     return 1;
 }
@@ -625,31 +618,19 @@ long __cdecl GLD_fn_lComputeWaitFrameForSmoothSynchro(long lMode)
 void __cdecl GLD_vSimulateFlipSynchroWithoutVSync(long lFrameCount)
 {
     stTimerCount  stCount;
-    unsigned long ulBudget;
     unsigned long ulTarget;
 
-    TMR_fn_wReadTimer((short)GLD_gs_wTimerForSmoothSyncro, &stCount);
-    ulBudget = GLI_g_ulFrameLength;
-
-    ulTarget = (unsigned long)(lFrameCount * (long)ulBudget)
-             - stCount.m_ulLowPart % ulBudget;
-
-    if (stCount.m_ulHighPart != 0) {
-        return;
+    TMR_fn_wReadTimer(GLD_gs_wTimerForSmoothSyncro, &stCount);
+    ulTarget = GLI_g_ulFrameLength * lFrameCount - stCount.m_ulLowPart % GLI_g_ulFrameLength;
+    if ((stCount.m_ulHighPart == 0) && (stCount.m_ulLowPart > 0) && ((float)ulTarget * GLD_g_fTimerRatio < 500.0f))
+    {
+        ulTarget += stCount.m_ulLowPart;
+        do
+        {
+            TMR_fn_wReadTimer(GLD_gs_wTimerForSmoothSyncro, &stCount);
+        }
+        while ((stCount.m_ulLowPart < ulTarget) && (stCount.m_ulHighPart == 0));
     }
-    if (stCount.m_ulLowPart <= 0) {
-        return;
-    }
-
-    if ((float)ulTarget * GLD_g_fTimerRatio >= 500.0f) {
-        return;
-    }
-
-    ulTarget += stCount.m_ulLowPart;
-
-    do {
-        TMR_fn_wReadTimer((short)GLD_gs_wTimerForSmoothSyncro, &stCount);
-    } while (stCount.m_ulLowPart < ulTarget && stCount.m_ulHighPart == 0);
 }
 
 BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev_unused, enum Synchro eSynchro_unused)
@@ -799,6 +780,7 @@ BOOL GLD_bSwapDeviceMode(short hDev, BOOL bRebuildMode)
     g_bGLDSwapInProgress = 1;
 
     {
+        long lResult;
         GLD_tdpstDevice p_stDev = GLD_pGetDevice((short)hDev);
         if (!p_stDev) {
             g_bGLDSwapInProgress = 0;
@@ -808,22 +790,16 @@ BOOL GLD_bSwapDeviceMode(short hDev, BOOL bRebuildMode)
 
         if (bRebuildMode == 0) {
             (*GLI_DRV_vActivateGli)(p_stDev->stDevAttrib.hNormalModeWnd, 0);
-            g_bGLDSwapInProgress = 0;
-            return 1;
-        }
-
-        {
-            long lPrepOk = (*GLI_DRV_bPrepareForGliWindowed)(p_stDev->stDevAttrib.hNormalModeWnd);
-            if (lPrepOk == 0) {
+            lResult = 1;
+        } else {
+            if (!(*GLI_DRV_bPrepareForGliWindowed)(p_stDev->stDevAttrib.hNormalModeWnd)) {
                 g_bGLDSwapInProgress = 0;
                 return 0;
             }
-            {
-                long lResult = GLD_PC_bRecreateDevice(hDev, p_stDev);
-                g_bGLDSwapInProgress = 0;
-                return lResult;
-            }
+            lResult = GLD_PC_bRecreateDevice(hDev, p_stDev);
         }
+        g_bGLDSwapInProgress = 0;
+        return lResult;
     }
 }
 
@@ -836,6 +812,7 @@ BOOL GLD_bSwapToWindowedMode(short hDev, BOOL bRebuildMode)
     g_bGLDSwapInProgress = 1;
 
     {
+        long lResult;
         GLD_tdpstDevice p_stDev = GLD_pGetDevice((short)hDev);
         if (!p_stDev) {
             g_bGLDSwapInProgress = 0;
@@ -845,19 +822,21 @@ BOOL GLD_bSwapToWindowedMode(short hDev, BOOL bRebuildMode)
 
         if (bRebuildMode == 0) {
             (*GLI_DRV_vActivateGli)(p_stDev->stDevAttrib.hNormalModeWnd, 1);
-            g_bGLDSwapInProgress = 0;
-            return 1;
-        }
-
-        {
-            long lResult;
+            lResult = 1;
+        } else {
             (*GLI_DRV_vPrepareForGliFullScreen)(p_stDev->stDevAttrib.hFullScreenModeWnd);
             lResult = GLD_PC_bRecreateDevice(hDev, p_stDev);
-            g_bGLDSwapInProgress = 0;
-            return lResult;
         }
+        g_bGLDSwapInProgress = 0;
+        return lResult;
     }
 }
+
+unsigned long __cdecl GLI_fn_lIsFullScreenMode(void);
+
+unsigned long __cdecl GLI_fn_lDisplayModeWidth(void);
+
+unsigned long __cdecl GLI_fn_lDisplayModeHeight(void);
 
 /* 0x00421420 */
 BOOL __cdecl GLD_fn_bChangeDeviceDisplayMode(GLD_tdhDevice hDev)

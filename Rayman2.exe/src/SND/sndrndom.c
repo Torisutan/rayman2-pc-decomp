@@ -97,7 +97,9 @@ tduRefRes SND_fn_tdGetResourceChoosenRandom(tduRefRes res_random)
 		SNDLST2_M_StaticGetElementNumber(&res_random.pstPtr->uRes.stRandom,
 			pRandomElement, res_random.pstPtr->uRes.stRandom.lLastElementChoosen, i);
 
-		return pRandomElement->uRes;
+		/* 0x0045A1C4 */
+		res_random = pRandomElement->uRes;
+		return res_random;
 	}
 }
 
@@ -165,6 +167,7 @@ SndBool SND_CALL SND_fn_bSetParamRandom(long voice,struct _SoundParam *par)
 #include "SND/sndldbin.h"
 
 #include "SND/sound3D.h"
+#include "SND/sndrndom.h"
 
 /* 0x0045A330 */
 SndBool SND_CALL SND_fn_bTestIsPlayingRandom(long voice)

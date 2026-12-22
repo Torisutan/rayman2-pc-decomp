@@ -14,8 +14,8 @@
 #define TEX_CHROMAKEY     0x2c
 #define TEX_NUMLOD        0x30
 
-#define GLI_C_Tex_lNZTexture        0x02
-#define GLI_C_Tex_lPaletteTexture   0x80
+#define GLI_C_lNZTexture        0x02
+#define GLI_C_lPaletteTexture   0x80
 
 #define DDSD_SIZE         0x00
 #define DDSD_FLAGS        0x04
@@ -128,7 +128,7 @@ GLI_DRV_vDownLoadTextures(LONG bRestore, LONG lTextureMode, LONG bReloading)
             continue;
         }
 
-        if (*(DWORD *)(tex + TEX_CAPS) & GLI_C_Tex_lPaletteTexture) {
+        if (*(DWORD *)(tex + TEX_CAPS) & GLI_C_lPaletteTexture) {
             unsigned char *entry;
             void *palette;
             int i;
@@ -149,7 +149,7 @@ GLI_DRV_vDownLoadTextures(LONG bRestore, LONG lTextureMode, LONG bReloading)
             hr = VFN(palette, 0x08, PFN_Release)(palette);
         }
 
-        if ((*(DWORD *)(tex + TEX_CAPS) & GLI_C_Tex_lNZTexture) != 0 &&
+        if ((*(DWORD *)(tex + TEX_CAPS) & GLI_C_lNZTexture) != 0 &&
             GLI_lApplyTextureColorKey(tex, GLI_g_pTexDestSurface) == 0) {
             GLI_vTextureLoadError(tex, hr, "SetColorKey failed");
             continue;
@@ -169,10 +169,10 @@ GLI_DRV_vDownLoadTextures(LONG bRestore, LONG lTextureMode, LONG bReloading)
 
             hr = 0;
             while (levels--) {
-                if (*(DWORD *)(tex + TEX_CAPS) & GLI_C_Tex_lPaletteTexture) {
+                if (*(DWORD *)(tex + TEX_CAPS) & GLI_C_lPaletteTexture) {
                     GLI_g_DivideBitmapSurfaceBy2Palette(
                         GLI_g_ConvertBufferMipMapping, colorTable, mipHeight, mipWidth);
-                } else if (*(DWORD *)(tex + TEX_CAPS) & GLI_C_Tex_lNZTexture) {
+                } else if (*(DWORD *)(tex + TEX_CAPS) & GLI_C_lNZTexture) {
                     GLI_g_DivideBitmapSurfaceBy2NonZero(
                         GLI_g_ConvertBufferMipMapping, GLI_g_ConvertBufferMipMapping,
                         mipHeight, mipWidth, *(DWORD *)(tex + TEX_CHROMAKEY));

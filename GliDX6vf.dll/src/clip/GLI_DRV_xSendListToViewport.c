@@ -3,7 +3,7 @@
 #include "GliDX6vf/clip_staging.h"
 #include "GliDX6vf/GLI_DiagLog.h"
 #include "GliDX6vf/GLI_DX6Constants.h"
-#include "GLI/GLI_types.h"
+#include "GLI.h"
 
 #define ZNODE_DRAWMASK_DIRECT_BIT   0x2u
 

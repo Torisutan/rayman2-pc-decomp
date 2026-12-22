@@ -2,7 +2,7 @@
 #include "GLI/util.h"
 #include "MTH/MTH_flt.h"
 #include "GEO/GeoMem.h"
-#include "GLI/Init_Gli_helpers.h"
+#include "GLI/Specif/PC_DisplayMode.h"
 #include "GLI/GLD.h"
 
 /* 0x004225d0 */
@@ -58,6 +58,7 @@ void __cdecl GLI_xSetCameraRatio(GLI_tdstCamera *p_stCam, float xRatio)
 #include "GLD/GLD_Pub.h"
 #include "GLI/Vpt3D.h"
 #include "GLI/watrplan.h"
+#include "GLI/Specif/PC_WatrPlan.h"
 void __cdecl GLI_xSetViewportCamera ( GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, GLI_tdstCamera *p_stCam )
 {
     GLD_tdstViewportAttributes      stViewAttrib;
@@ -152,8 +153,8 @@ void __cdecl GLI_vGet3DVertexFromScreenPos(
 	MTH3D_tdstVector					stTemp ;
 	POS_tdstCompletePosition			stMatrix, stInvMatrix ;
 
-	stPos2D.xX = MTH_M_xMul(MTH_M_xLongToReal(p_stVpt->dwWidth), xRatioX);
-	stPos2D.xY = MTH_M_xMul(MTH_M_xLongToReal(p_stVpt->dwHeight), xRatioY);
+	stPos2D.xX = MTH_M_xLongToReal(p_stVpt->dwWidth) * xRatioX;
+	stPos2D.xY = MTH_M_xLongToReal(p_stVpt->dwHeight) * xRatioY;
 
 	p_stSpecAttrib3D = (GLI_tdstSpecificAttributesFor3D *)p_stVpt->p_vSpecificToXD;
 	p_stCam = p_stSpecAttrib3D->p_stCam ;
@@ -348,6 +349,7 @@ void GLI_xAdjustCameraToViewport2 ( GLD_tdstDeviceAttributes *p_stDev,
 #include "GLI/u_Draw.h"
 #include "SCT/Sector.h"
 #include "GLI/Proj.h"
+#include "GLI/Specif/PC_Proj.h"
 #include "GLI/GLI_BigGlobals.h"
 
 ACP_tdxBool GLI_vAdjustCameraToMirror(

@@ -2,7 +2,7 @@
 #define RAYMAN2_SPO_HIEDRAW_H
 
 #include "cpa_expt.h"
-#include "ACP/ACP_types.h"
+#include "acp_base.h"
 #include "HDL/HDL.h"
 #include "SPO/HieHand.h"
 
@@ -36,5 +36,10 @@ extern CPA_EXPORT ACP_tdxBool HIE_fn_bSendSPOToFixViewport ( struct GLD_tdstView
 
 /* 0x0045CD30 */
 extern CPA_EXPORT struct GEO_tdstGeometricObject_ *HIE_fn_p_stGetGeometricObjectFromSuperObject( HIE_tdxHandleToSuperObject  h_SuperObject );
+
+POS_tdstCompletePosition *HIE_hRetrieveCurrentMatrix(void);
+
+/* 0x004315F0 */
+ACP_tdxHandleToRadiosity ISI_hComputeBlendRLI(ACP_tdxHandleToRadiosity hRLI1, ACP_tdxHandleToRadiosity hRLI2, ACP_tdxIndex xNumISILOD, float xPercent);
 
 #endif

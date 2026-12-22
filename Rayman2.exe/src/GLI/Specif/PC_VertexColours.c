@@ -1,6 +1,7 @@
-#include "POS/POS_types.h"
+#include "POS.h"
 #include "GLI/GLI_BigGlobals.h"
 #include "GLI/light.h"
+#include "GLI/Specif/PC_VertexColours.h"
 
 void __cdecl GLI_vSerialComputeVertexColorIndexedNoAlpha(GLI_tdstInternalGlobalValuesFor3dEngine *p_stThis, short sCount, short *psIdx)
 {

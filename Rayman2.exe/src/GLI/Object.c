@@ -1,36 +1,41 @@
 #include "GLI/Camera.h"
 #include "GLI/Vpt3D.h"
 #include "GLI/Object.h"
-#include "GLI/GLI_globals.h"
+#include "GLI/Specif/PC_Globals.h"
 #include "GLI/matstack.h"
 #include "GLI/watrplan.h"
 #include "GLI/Material.h"
 #include "GLI/mater_st.h"
 #include "GLI/Texture.h"
 #include "GLI/Proj.h"
-#include "POS/POS_types.h"
+#include "GLI/Specif/PC_Proj.h"
+#include "POS.h"
 #include "MTH/MTH3D.h"
 #include "MTH/MTH_fopt.h"
 #include "GLD/GLD_Pub.h"
 #include "SCT/Sector.h"
 #include "GLI/GLI_BigGlobals.h"
-#include "GEO/GEO_types.h"
+#include "GEO.h"
 #include "GLI/light_st.h"
 
-#include "GLI/misc_trivial.h"
+#include "GLI.h"
 #include "GEO/GeoObj.h"
 
 #include "GLI/light.h"
+#include "GLI/Specif/PC_VertexColours.h"
 #include "GLI/sprite.h"
 void __cdecl GLI_PC_fn_vDrawSpriteQuadsOfElement(
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals, short sIndex);
 void __cdecl GLI_PC_fn_vSendTriangleElement(
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals, short sIndex);
 
-#include "GLI/Brightness.h"
+#include "GLI/Specif/PC_DisplayMode.h"
+#include "GLI/Init_Gli.h"
 
 /* 0x4A72B0 */
 ISI_tdstColor *GLI_PC_g_p_stListOfRLI = NULL;
+
+struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
 
 void __cdecl GLI_ComputeClippingMask(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stG); /* 0x0042A720 */
 
@@ -39,6 +44,8 @@ void __cdecl GLI_ComputeClippingMask(struct GLI_tdstInternalGlobalValuesFor3dEng
 #define GLI_SPRITE_MATERIAL_MASK   (GLI_C_lAllIsEnable - GLI_C_lIsTestingBackface - GLI_C_lIsNotGrided)
 
 #include "GLI/u_Draw.h"
+#include "GLI/Specif/PC_Object.h"
+#include "GLI/object.h"
 
 void __cdecl GLI_vSetGlobalAlpha(float xAlpha)
 {
@@ -351,6 +358,12 @@ void __cdecl GLI_PC_fn_vSendTriangleElement(
         ((void **)p_stGlobals->p_stObj->d_stListOfElements)[sIndex],
         p_stGlobals);
 }
+
+extern MTH3D_tdstVector stSinEffectAmp;    /* 0x5040D0 */
+
+extern struct GLI_tdstLight_ *gs_aDEF_p_CurrentListOfLight[C_lMaxLightInViewport];
+
+extern long gs_CurrentNumberOfLightInViewport;   /* 0x00503D4C */
 
 /* 0x0042AAE0 */
 void __cdecl GLI_xSendObjectToViewportWithLights(

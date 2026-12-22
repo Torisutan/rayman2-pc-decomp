@@ -21,8 +21,6 @@ extern void GLI_vFogWaterPlaneEffect(struct GLI_tdstInternalGlobalValuesFor3dEng
 /* 0x00423D00 */
 extern void __cdecl GLI_DoSinusEffetOnRLI(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals,
                                           long lFirstVertex, long lNbVertices);
-/* 0x00423DA0 */
-void __cdecl GLI_vSinusEffetOn3DVertex(float *p_xPoint);
 
 #define C_SinusEffect_cAffectSecondViewPort	1
 #define C_SinusEffect_cUseZFactor			2
@@ -45,7 +43,7 @@ extern void GLI_vRestoreSinusContext ( void ) ;                                 
 
 void GLI_vUpdateEffectData( unsigned long _ulDeltaT );   /* 0x00423C90 */
 
-extern float       GLI_PC_g_xFloatToIntMagic;        /* 0x004A7244 */
-extern MTH_tdxReal GLI_gsfWaterPlaneFogStart;   /* 0x004A06F8 */
+/* 0x00423DA0 */
+void __cdecl GLI_vSinusEffetOn3DVertex(float *p_xPoint);
 
 #endif

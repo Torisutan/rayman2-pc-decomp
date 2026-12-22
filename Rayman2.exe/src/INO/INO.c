@@ -1,5 +1,7 @@
 #include <stdint.h>
 #include "INO/INO.h"
+#include "INO/Specif/PC_INO.h"
+#include "INO/Keyboard.h"
 #include "GLI/Memory.h"
 #ifdef USE_SDL
 #include "INO/sdl_ino.h"
@@ -79,6 +81,7 @@ unsigned char INO_PC_ucCapsOn;
 int __cdecl INO_PC_lGetStoredValue(void);
 
 #include "IPT/IPT.h"
+#include "IPT/Specif/PC_Anal.h"
 
 short INO_PC_g_bInited;
 int INO_PC_g_lDInputVersion;
@@ -334,8 +337,10 @@ BOOL __stdcall INO_PC_bEnumDeviceCallback(LPCDIDEVICEINSTANCEA lpddi, LPVOID pvR
     LPDIRECTINPUTDEVICEA  pDev;
     LPDIRECTINPUTDEVICE2A pDev2;
     LPCDIDATAFORMAT       pFmt;
+    HRESULT               hr;
 
-    if (IDirectInput_CreateDevice(INO_PC_g_pDirectInput, &lpddi->guidInstance, &pDev, NULL) != 0)
+    hr = IDirectInput_CreateDevice(INO_PC_g_pDirectInput, &lpddi->guidInstance, &pDev, NULL);
+    if (hr != DI_OK)
         return DIENUM_STOP;
     switch (GET_DIDEVICE_TYPE(lpddi->dwDevType)) {
     case DIDEVTYPE_MOUSE:    pFmt = &c_dfDIMouse;    break;
@@ -344,25 +349,31 @@ BOOL __stdcall INO_PC_bEnumDeviceCallback(LPCDIDEVICEINSTANCEA lpddi, LPVOID pvR
     default: return DIENUM_STOP;
     }
     IDirectInputDevice_Unacquire(pDev);
-    if (IDirectInputDevice_SetDataFormat(pDev, pFmt) != 0) {
+    hr = IDirectInputDevice_SetDataFormat(pDev, pFmt);
+    if (hr != DI_OK) {
         IDirectInputDevice_Release(pDev);
         return DIENUM_STOP;
     }
-    if (IDirectInputDevice_SetCooperativeLevel(pDev, INO_PC_g_hWnd, DISCL_NONEXCLUSIVE | DISCL_FOREGROUND) != 0) {
+    hr = IDirectInputDevice_SetCooperativeLevel(pDev, INO_PC_g_hWnd, DISCL_NONEXCLUSIVE | DISCL_FOREGROUND);
+    if (hr != DI_OK) {
         IDirectInputDevice_Release(pDev);
         return DIENUM_STOP;
     }
     INO_PC_g_aSlotTable[INO_PC_g_wEnumDeviceCount].stInstance = *lpddi;
     INO_PC_SLOT_DIDEV_A(INO_PC_g_wEnumDeviceCount) = pDev;
-    if (GET_DIDEVICE_TYPE(lpddi->dwDevType) == DIDEVTYPE_JOYSTICK
-        && IDirectInputDevice_QueryInterface(pDev, &IID_IDirectInputDevice2A, (LPVOID *)&pDev2) == 0) {
-        INO_PC_SLOT_DIDEV_B(INO_PC_g_wEnumDeviceCount) = pDev2;
-        INO_PC_SLOT_SELECTOR(INO_PC_g_wEnumDeviceCount) = 1;
-        INO_PC_g_wEnumDeviceCount++;
-        return DIENUM_CONTINUE;
+    if (GET_DIDEVICE_TYPE(lpddi->dwDevType) == DIDEVTYPE_JOYSTICK) {
+        hr = IDirectInputDevice_QueryInterface(pDev, &IID_IDirectInputDevice2A, (LPVOID *)&pDev2);
+        if (hr == DI_OK) {
+            INO_PC_SLOT_DIDEV_B(INO_PC_g_wEnumDeviceCount) = pDev2;
+            INO_PC_SLOT_SELECTOR(INO_PC_g_wEnumDeviceCount) = 1;
+        } else {
+            INO_PC_SLOT_DIDEV_B(INO_PC_g_wEnumDeviceCount) = NULL;
+            INO_PC_SLOT_SELECTOR(INO_PC_g_wEnumDeviceCount) = 0;
+        }
+    } else {
+        INO_PC_SLOT_DIDEV_B(INO_PC_g_wEnumDeviceCount) = NULL;
+        INO_PC_SLOT_SELECTOR(INO_PC_g_wEnumDeviceCount) = 0;
     }
-    INO_PC_SLOT_DIDEV_B(INO_PC_g_wEnumDeviceCount) = NULL;
-    INO_PC_SLOT_SELECTOR(INO_PC_g_wEnumDeviceCount) = 0;
     INO_PC_g_wEnumDeviceCount++;
     return DIENUM_CONTINUE;
 }
@@ -653,10 +664,10 @@ short __cdecl INO_PC_wInitMouseState(INO_tdstDevice *pDevice, short hDev)
     if (GLD_bIsDeviceHandleValid(hDev) != 0) {
         if (GLD_bGetDeviceAttributes(hDev, &stDevAttrib) != 0) {
             pDevice->m_p_stState->m_ucStatus |= INO_C_ucGLDLink;
-            pstMouse->fPosX = 0.5f;
-            pstMouse->fPosY = 0.5f;
             pstMouse->hGLDDevice = hDev;
             pstMouse->fScale = 1.0f;
+            pstMouse->fPosX = 0.5f;
+            pstMouse->fPosY = 0.5f;
             pstMouse->fAxis = 1.0f;
             return 1;
         }
@@ -669,7 +680,7 @@ short __cdecl INO_PC_wSetupMouseDI(INO_tdstDevice *pDevice)
 {
     short                    wSlot;
     long                     lType;
-    short                    wAxis;
+    short                    i;
 
     unsigned long            aulObj[6] = { DIMOFS_X, DIMOFS_Y, DIMOFS_Z };
     INO_PC_tdstAxisDeviceCaps *pCaps;
@@ -679,14 +690,15 @@ short __cdecl INO_PC_wSetupMouseDI(INO_tdstDevice *pDevice)
 
     pCaps = (INO_PC_tdstAxisDeviceCaps *)pDevice->m_p_stCaps;
 
-    for (wSlot = 0; wSlot < INO_C_wNbMaxDevice; wSlot++) {
-        if (INO_PC_SLOT_RECORD(wSlot) == pDevice) {
+    for (i = 0; i < INO_C_wNbMaxDevice; i++) {
+        if (INO_PC_SLOT_RECORD(i) == pDevice) {
             break;
         }
     }
-    if (wSlot == INO_C_wNbMaxDevice) {
+    if (i == INO_C_wNbMaxDevice) {
         return 0;
     }
+    wSlot = i;
 
     lType = INO_PC_wAcquireDeviceAndGetCaps(pDevice);
     if (lType == 0) {
@@ -708,11 +720,11 @@ short __cdecl INO_PC_wSetupMouseDI(INO_tdstDevice *pDevice)
         break;
     }
 
-    for (wAxis = 0; wAxis < 3; wAxis++) {
+    for (i = 0; i < 3; i++) {
         stRange.diph.dwSize       = sizeof(DIPROPRANGE);
         stRange.diph.dwHeaderSize = sizeof(DIPROPHEADER);
         stRange.diph.dwHow        = DIPH_BYOFFSET;
-        stRange.diph.dwObj        = aulObj[wAxis];
+        stRange.diph.dwObj        = aulObj[i];
         if (INO_PC_SLOT_SELECTOR(wSlot) != 0) {
             hr = IDirectInputDevice2_GetProperty(INO_PC_SLOT_DIDEV_B(wSlot), DIPROP_RANGE, &stRange.diph);
         } else {
@@ -726,9 +738,9 @@ short __cdecl INO_PC_wSetupMouseDI(INO_tdstDevice *pDevice)
                 return 0;
             }
             lCenter = (stRange.lMin + stRange.lMax) >> 1;
-            pCaps->a_stAxis[wAxis].m_lCenter = lCenter;
-            pCaps->a_stAxis[wAxis].m_lRange  = stRange.lMax - lCenter;
-            pCaps->stDev.m_ulCapsFlags |= 1UL << wAxis;
+            pCaps->a_stAxis[i].m_lCenter = lCenter;
+            pCaps->a_stAxis[i].m_lRange  = stRange.lMax - lCenter;
+            pCaps->stDev.m_ulCapsFlags |= 1UL << i;
         }
     }
     pDevice->m_p_stState->m_ucStatus &= (unsigned char)~INO_C_ucGLDLink;
@@ -762,58 +774,29 @@ short __cdecl INO_PC_ReadMouse(INO_tdstDevice *pDevice)
     return sRead;
 }
 
-#define INO_PC_C_fDemoScale   3.0518509475997192e-5f
+#define INO_PC_M_xRangedRandom(lMin, lMax)                                                  \
+    ((lMin) + ((float)rand() / (float)RAND_MAX) * ((float)((lMax) - (lMin))))
+
+#define INO_PC_M_vDemoInput(lInput, lMin, lMax)                                             \
+    ucDraw = (unsigned char)INO_PC_M_xRangedRandom(0, 130);                                 \
+    if (ucDraw > 125)                                                                       \
+        (lInput) = (long)INO_PC_M_xRangedRandom(lMin, lMax);                                \
+    else if (ucDraw > 122)                                                                  \
+        (lInput) = 0;
+
 short __cdecl INO_PC_wReadMouseDemo(INO_tdstDevice *pDevice)
 {
     INO_PC_tdstMouseState *pstMouse;
-    unsigned char          ucValue;
-    float                  xRand;
-    int (__cdecl *pfnRand)(void);
+    unsigned char          ucDraw;
 
     pstMouse = (INO_PC_tdstMouseState *)pDevice->m_p_stState;
     (void)INO_PC_lGetInputProduced();
-    pfnRand = rand;
     pstMouse->m_ucStatus = (unsigned char)((pstMouse->m_ucStatus & (unsigned char)~INO_C_ucAccessError) | INO_C_ucAcquired);
 
-    xRand = (float)pfnRand() * INO_PC_C_fDemoScale;
-    ucValue = (unsigned char)(long)(xRand * 130.0f);
-    if (ucValue > 0x7D)
-    {
-        xRand = (float)pfnRand() * INO_PC_C_fDemoScale;
-        pstMouse->lRawX = (long)(-63.0f - xRand * -126.0f);
-    }
-    else if (ucValue > 0x7A)
-        pstMouse->lRawX = 0;
-
-    xRand = (float)pfnRand() * INO_PC_C_fDemoScale;
-    ucValue = (unsigned char)(long)(xRand * 130.0f);
-    if (ucValue > 0x7D)
-    {
-        xRand = (float)pfnRand() * INO_PC_C_fDemoScale;
-        pstMouse->lRawY = (long)(-63.0f - xRand * -126.0f);
-    }
-    else if (ucValue > 0x7A)
-        pstMouse->lRawY = 0;
-
-    xRand = (float)pfnRand() * INO_PC_C_fDemoScale;
-    ucValue = (unsigned char)(long)(xRand * 130.0f);
-    if (ucValue > 0x7D)
-    {
-        xRand = (float)pfnRand() * INO_PC_C_fDemoScale;
-        pstMouse->lRawZ = (long)(-63.0f - xRand * -126.0f);
-    }
-    else if (ucValue > 0x7A)
-        pstMouse->lRawZ = 0;
-
-    xRand = (float)pfnRand() * INO_PC_C_fDemoScale;
-    ucValue = (unsigned char)(long)(xRand * 130.0f);
-    if (ucValue > 0x7D)
-    {
-        xRand = (float)pfnRand() * INO_PC_C_fDemoScale;
-        pstMouse->ulButtons = (unsigned long)(long)(xRand * 255.0f);
-    }
-    else if (ucValue > 0x7A)
-        pstMouse->ulButtons = 0;
+    INO_PC_M_vDemoInput(pstMouse->lRawX, -63, 63)
+    INO_PC_M_vDemoInput(pstMouse->lRawY, -63, 63)
+    INO_PC_M_vDemoInput(pstMouse->lRawZ, -63, 63)
+    INO_PC_M_vDemoInput(pstMouse->ulButtons, 0, 255)
 
     return 1;
 }
@@ -1133,7 +1116,7 @@ short __cdecl INO_PC_wFlipBufferIndex(INO_tdstDevice *pDevice)
     INO_tdstKeyboardState *pstKbd;
 
     pstKbd = INO_PC_M_pKeyboardState(pDevice);
-    pstKbd->m_ucStatus |= INO_C_ucAcquired;
+    pDevice->m_p_stState->m_ucStatus |= INO_C_ucAcquired;
     pDevice->m_p_stState->m_ucStatus &= ~INO_C_ucAccessError;
     pDevice->m_ulLastTimeCount++;
     pstKbd->wCurrentTab = 1 - pstKbd->wCurrentTab;
@@ -1296,7 +1279,7 @@ short __cdecl INO_PC_wSetupJoystickDI(INO_tdstDevice *pDevice)
 {
     short                    wSlot;
     long                     lType;
-    short                    wAxis;
+    short                    i;
     unsigned long            aulObj[6];
     INO_PC_tdstAxisDeviceCaps *pCaps;
     LPDIRECTINPUTDEVICEA     pDIDev;
@@ -1311,14 +1294,15 @@ short __cdecl INO_PC_wSetupJoystickDI(INO_tdstDevice *pDevice)
     aulObj[4] = DIJOFS_RY;
     aulObj[5] = DIJOFS_RZ;
 
-    for (wSlot = 0; wSlot < INO_C_wNbMaxDevice; wSlot++) {
-        if (INO_PC_SLOT_RECORD(wSlot) == pDevice) {
+    for (i = 0; i < INO_C_wNbMaxDevice; i++) {
+        if (INO_PC_SLOT_RECORD(i) == pDevice) {
             break;
         }
     }
-    if (wSlot == INO_C_wNbMaxDevice) {
+    if (i == INO_C_wNbMaxDevice) {
         return 0;
     }
+    wSlot = i;
 
     lType = INO_PC_wAcquireDeviceAndGetCaps(pDevice);
     if (lType == 0) {
@@ -1341,10 +1325,10 @@ short __cdecl INO_PC_wSetupJoystickDI(INO_tdstDevice *pDevice)
         break;
     }
 
-    for (wAxis = 0; wAxis < 6; wAxis++) {
+    for (i = 0; i < 6; i++) {
         stRange.diph.dwSize       = sizeof(DIPROPRANGE);
         stRange.diph.dwHeaderSize = sizeof(DIPROPHEADER);
-        stRange.diph.dwObj        = aulObj[wAxis];
+        stRange.diph.dwObj        = aulObj[i];
         stRange.diph.dwHow        = DIPH_BYOFFSET;
 
         if (INO_PC_SLOT_SELECTOR(wSlot) != 0) {
@@ -1357,10 +1341,10 @@ short __cdecl INO_PC_wSetupJoystickDI(INO_tdstDevice *pDevice)
         case DIERR_OBJECTNOTFOUND:
             break;
         case DI_OK:
-            pCaps->a_stAxis[wAxis].m_lCenter    = (stRange.lMax + stRange.lMin) >> 1;
-            pCaps->a_stAxis[wAxis].m_lRange     = (stRange.lMax - stRange.lMin) >> 1;
-            pCaps->a_stAxis[wAxis].m_lThreshold = pCaps->a_stAxis[wAxis].m_lRange >> 1;
-            pCaps->stDev.m_ulCapsFlags |= 1 << wAxis;
+            pCaps->a_stAxis[i].m_lCenter    = (stRange.lMax + stRange.lMin) >> 1;
+            pCaps->a_stAxis[i].m_lRange     = (stRange.lMax - stRange.lMin) >> 1;
+            pCaps->a_stAxis[i].m_lThreshold = pCaps->a_stAxis[i].m_lRange >> 1;
+            pCaps->stDev.m_ulCapsFlags |= 1 << i;
             break;
         case DIERR_INVALIDPARAM:
             return 0;
@@ -1396,45 +1380,20 @@ short __cdecl INO_PC_wReadJoystickDemo(INO_tdstDevice *pDevice)
 {
     INO_PC_tdstJoyState *pstJoy;
     INO_tdstAxisCaps *pstAxis;
-    unsigned char  ucValue;
-    long           lRange;
-    float          xRand;
+    unsigned char  ucDraw;
 
     (void)INO_PC_lGetInputProduced();
     pstJoy = (INO_PC_tdstJoyState *)pDevice->m_p_stState;
-
     pstAxis = ((INO_PC_tdstAxisDeviceCaps *)pDevice->m_p_stCaps)->a_stAxis;
     pstJoy->m_ucStatus = (unsigned char)((pstJoy->m_ucStatus & (unsigned char)~INO_C_ucAccessError) | INO_C_ucAcquired);
 
-#define INO_PC_M_DemoAxis(n)                                                              \
-    xRand = (float)rand() * INO_PC_C_fDemoScale;                                            \
-    ucValue = (unsigned char)(long)(xRand * 130.0f);                                        \
-    if (ucValue > 0x7D)                      \
-    {                                                                                       \
-        lRange = pstAxis->m_lRange;                                                         \
-        pstJoy->a_lAxis[n] = (long)((float)rand() * INO_PC_C_fDemoScale                     \
-                                    * (float)(lRange * 2) - (float)lRange);                 \
-    }                                                                                       \
-    else if (ucValue > 0x7A)             \
-        pstJoy->a_lAxis[n] = 0;
-
-    INO_PC_M_DemoAxis(0)
-    INO_PC_M_DemoAxis(1)
-    INO_PC_M_DemoAxis(2)
-    INO_PC_M_DemoAxis(3)
-    INO_PC_M_DemoAxis(4)
-    INO_PC_M_DemoAxis(5)
-#undef INO_PC_M_DemoAxis
-
-    xRand = (float)rand() * INO_PC_C_fDemoScale;
-    ucValue = (unsigned char)(long)(xRand * 130.0f);
-    if (ucValue > 0x7D)
-    {
-        xRand = (float)rand() * INO_PC_C_fDemoScale;
-        pstJoy->ulButtons = (long)(xRand * 255.0f);
-    }
-    else if (ucValue > 0x7A)
-        pstJoy->ulButtons = 0;
+    INO_PC_M_vDemoInput(pstJoy->a_lAxis[0], -pstAxis->m_lRange, pstAxis->m_lRange)
+    INO_PC_M_vDemoInput(pstJoy->a_lAxis[1], -pstAxis->m_lRange, pstAxis->m_lRange)
+    INO_PC_M_vDemoInput(pstJoy->a_lAxis[2], -pstAxis->m_lRange, pstAxis->m_lRange)
+    INO_PC_M_vDemoInput(pstJoy->a_lAxis[3], -pstAxis->m_lRange, pstAxis->m_lRange)
+    INO_PC_M_vDemoInput(pstJoy->a_lAxis[4], -pstAxis->m_lRange, pstAxis->m_lRange)
+    INO_PC_M_vDemoInput(pstJoy->a_lAxis[5], -pstAxis->m_lRange, pstAxis->m_lRange)
+    INO_PC_M_vDemoInput(pstJoy->ulButtons, 0, 255)
 
     return 1;
 }

@@ -1,6 +1,6 @@
-#include "GLI/cluster3_texture_table.h"
-#include "GLI/GLI_globals.h"
+#include "GLI/Specif/PC_Globals.h"
 #include "GLI/GLD.h"
+#include "GLD/Specif/DevVpt.h"
 #include "GLI/PixFmt.h"
 #include <string.h>
 
@@ -29,9 +29,9 @@ static GLD_tdstPixelFormat GLD_g_aDEFstDefinedPixelFormats[GLI_PC_C_lMaxDefinedP
 };
 static short GLD_g_xNumberOfDefinedPixelFormats = 14;
 
-#include "GLI/GLI_types.h"
+#include "GLI.h"
 
-#include "GLI/devinfo.h"
+#include "GLI/Specif/PC_DevInfo.h"
 
 void __cdecl GLD_vConvert16bColors2FloatColorMultipliedByFactorAndAddToDest(GLD_tdpstPixelFormat p_stFmt, unsigned short *p_usSrc,
                                                 float *p_xDst, long lCount, float xScale)

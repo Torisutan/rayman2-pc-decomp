@@ -1,26 +1,29 @@
 #include "GAM/Specif/PC_WinMain.h"
 #include <pbt.h>
-#include "GAM/GAM_globals.h"
-#include "GAM/GAM_types.h"
+#include "GAM/Specif/PC_Globals.h"
+#include "GAM.h"
+#include "GAM/Specif/PC_GameITF.h"
 #include "GAM/Initeng.h"
-#include "GLI/misc_trivial.h"
+#include "GLI.h"
 #include "GLI/Camera.h"
-#include "POS/POS_types.h"
+#include "POS.h"
 #include "MTH/MTH3D.h"
 #include "ERM/CpaError.h"
 #include "SND/SND.h"
 
+#include "SND/sndmem.h"
+
 #  define GAM_PC_SZ_WNDCLASS  "Rayman2"
 #  define GAM_PC_SZ_WNDTITLE  "Rayman II"
 
-#include "MMG/MMG_globals.h"
+#include "MMG/ErrMmg.h"
+#include "MMG/Specif/PC_Init.h"
 
 #include "GLI/Init_Gli.h"
 
 #include "GLI/GLD.h"
 
-#include "GLI/Init_Gli_helpers.h"
-
+#include "GLI/Specif/PC_DisplayMode.h"
 #include "r2common.h"
 
 #ifndef USE_SDL
@@ -43,6 +46,9 @@ HANDLE GAM_PC_g_hSemDraw, GAM_PC_g_hEventMsgBox, GAM_PC_g_hEventExeFrame,
        GAM_PC_g_hEventExit, GAM_PC_g_hEventIsDead, GAM_PC_g_hEventIsPaused;
 
 #define GAM_PC_SZ_PAUSE_TITLE    "Rayman2 - pause"
+
+/* 0x0049F080 */
+HANDLE g_hWnd_storage = (HANDLE)-1;
 
 /* 0x0049F084 */
 HANDLE GAM_PC_g_hEngineThread = INVALID_HANDLE_VALUE;
@@ -82,7 +88,8 @@ GLI_tdstSpecificAttributesFor3D g_Attributes3D;
 GLD_tdhViewport                 g_hViewport;
 GLD_tdhDevice                   g_hDeviceHandle;
 
-#include "GLI/ui_state.h"
+#include "GLI/Specif/PC_Globals.h"
+#include "VIG/Specif/PC_Vignette.h"
 
 #include "SND/sound3D.h"
 
@@ -92,6 +99,7 @@ GLD_tdhDevice                   g_hDeviceHandle;
 void *GAM_PC_g_a4_pfnEngineCallback[4];
 
 #include "IPT/IPT_Main.h"
+#include "IPT/Specif/PC_Main.h"
 
 #include "GLD/Specif/DevVpt.h"
 
@@ -100,6 +108,8 @@ void *GAM_PC_g_a4_pfnEngineCallback[4];
 #include "MMG/CpaMmg.h"
 /* 0x0049F01C */
 static unsigned char GAM_PC_gs_ucErmChannelIdB = 0xFF;
+
+char GAM_g_aszCmdLine[260];
 
 void GAM_PC_fn_vInitModulesWhenInitApplication(void)
 {
@@ -189,6 +199,13 @@ int GAM_PC_fn_bExitEventOrEndOfOneStep(void)
 }
 
 #include "GAM/engine.h"
+
+/* 0x004013e0 */
+void *fn_hGetDrawSemaphore(void);
+
+GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue);
+
+GLD_tdhViewport fn_hGetGLDViewport(unsigned long _ulValue);
 
 /* 0x00401310 */
 void GAM_PC_fn_vOneTrameWithPauseHandshake(void)
@@ -564,6 +581,14 @@ int GAM_PC_fn_vRestoreEngineOnActivate(void)
     }
     return 0;
 }
+
+unsigned long __cdecl GLI_fn_lIsFullScreenMode(void);
+
+unsigned long __cdecl GLI_fn_lDisplayModeWidth(void);
+
+unsigned long __cdecl GLI_fn_lDisplayModeHeight(void);
+
+long          __cdecl GLI_fn_lChooseDisplayMode(void);
 
 unsigned long __cdecl GAM_PC_fn_vHandleActivateEnterFullScreen(int bRebuildMode)
 {
@@ -1171,18 +1196,15 @@ LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam,
             break;
 
         case WM_ACTIVATEAPP:
-            if (GAM_PC_g_ulNoPauseThisTime != 0)  /* 0x004A6AAC */
+            if (GAM_PC_g_ulNoPauseThisTime == 0)
             {
-                iHandled = 1;
-            }
-            else if (wParam != 0)
-            {
-                iHandled = GAM_PC_fn_vRestoreEngineOnActivate();
+                if (wParam != 0)
+                    iHandled = GAM_PC_fn_vRestoreEngineOnActivate();
+                else
+                    iHandled = GAM_PC_fn_vEnterPauseOnDeactivate(1);
             }
             else
-            {
-                iHandled = GAM_PC_fn_vEnterPauseOnDeactivate(1);
-            }
+                iHandled = 1;
             break;
 
         case WM_GETMINMAXINFO:
@@ -1233,6 +1255,16 @@ LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam,
                         iHandled = 1;
                         lResult = 0;
                     }
+                    break;
+            }
+            break;
+
+        /* 0x402484 */
+        case WM_SYSKEYUP:
+            switch (wParam)
+            {
+                case VK_RETURN:
+                case VK_MENU:
                     break;
             }
             break;
@@ -1296,11 +1328,9 @@ LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam,
             break;
     }
 
-    if (iHandled != 0)
-    {
-        return lResult;
-    }
-    return DefWindowProcA(hWnd, uMsg, wParam, lParam);
+    if (iHandled == 0)
+        return DefWindowProcA(hWnd, uMsg, wParam, lParam);
+    return lResult;
 }
 
 /* 0x0049B1D0 */

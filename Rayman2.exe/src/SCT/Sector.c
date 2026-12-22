@@ -1,9 +1,10 @@
 #include "SCT/Sector.h"
+#include "SCT/Specif/PC_Sector.h"
 #include "GAM/GameEng.h"
 #include "GLI/watrplan.h"
-#include "POS/POS_types.h"
+#include "POS.h"
 #include "MTH/MTH3D.h"
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 #include "HIE/HieSpObj.h"
 #include "GEO/GeoMem.h"
 

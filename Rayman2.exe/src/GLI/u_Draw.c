@@ -1,24 +1,25 @@
-#include "GLI/misc_trivial.h"
+#include "GLI.h"
 #include "GLI/VisuSet.h"
 #include "GLI/watrplan.h"
 #include "GLI/Camera.h"
 #include "GLI/Texture.h"
-#include "GLI/GLI_globals.h"
-#include "FIL/File.h"
+#include "FIL/FIL_Pub.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-#include "HIE/HIE_globals.h"
-#include "MMG/SNA_reloc.h"
-#include "GLI/texture_lifecycle.h"
+#include "MMG/Specif/PC_SNAReloc.h"
+#include "TEX.H"
 #include "GLI/Init_Gli.h"
 #include "MTH/MTH3D.h"
-#include "GAM/GAM_types.h"
-#include "GAM/GAM_globals.h"
-#include "POS/POS_types.h"
+#include "GAM.h"
+#include "GLI/Specif/PC_Globals.h"
+#include "POS.h"
 #include "GLI/Object.h"
 #include "GLI/Proj.h"
+#include "GLI/Specif/PC_Proj.h"
 #include "GLI/sprite.h"
+
+tdstLensFlareTab g_stLensFlare;   /* 0x005036C0 */
 
 static void *gp_vLensFlareRef;   /* 0x004A72A8 */
 
@@ -38,19 +39,16 @@ unsigned char g_GLI_ForcedAAAColor[3];	/* 0x00503748 */
 #include "GAM/GamOpt.h"
 
 #include <string.h>
-#include "GLI/GLI_globals.h"
 #include "GLI/GLI_BigGlobals.h"
 #include "GLI/Vpt3D.h"
 #include "GLI/mater_st.h"
 #include "GLI/Object.h"
 #include "GLI/Proj.h"
 #include "GLI/u_Draw.h"
-#include "POS/POS_types.h"
 #include "MTH/MTH3D.h"
 #include "GLD/GLD_Pub.h"
 
 #include "GLI/Object.h"
-#include "GLI/GLI_globals.h"
 #include "GLI/mater_st.h"
 
 #include "GLI/Material.h"
@@ -489,6 +487,9 @@ extern unsigned char g_bTakeCareOfAnimationCoordination;
 extern unsigned char g_bOneShotAnim;
 extern float g_BaseTimeForParticleAnimation;
 
+/* 0x005036B0 */
+extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
+
 void GLI_vDisplayFrame(MTH3D_tdstVector *pPosition,
                        MTH3D_tdstVector *pDirection,
                        MTH_tdxReal Transparency,
@@ -761,6 +762,7 @@ int GLI_vDrawWorldOrthoPlanarSprite(MTH3D_tdstVector *pPosition,
 #include "GLI/Camera.h"
 #include "GLI/Texture.h"
 #include "HIE/HieSpObj.h"
+#include "GLI/Specif/PC_UDraw.h"
 
 /* 0x00429F70 */
 unsigned char __cdecl fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt)

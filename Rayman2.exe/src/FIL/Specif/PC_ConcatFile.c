@@ -1,4 +1,5 @@
-#include "FIL/File.h"
+#include "FIL/Specif/PC_File.h"
+#include "FIL/Specif/PC_ConcatFile.h"
 #include "ERM/CpaError.h"
 #include "GLI/Memory.h"
 
@@ -84,6 +85,13 @@ typedef struct
     FIL_tdstPcBmpInfoHeader stInfoHeader;
 } FIL_tdstPcBmpHeader;
 #pragma pack(pop)
+
+/* 0x00492CBC */
+typedef struct
+{
+    FIL_tdstPcBmpHeader stHeader;
+    unsigned char      *p_ucPixels;
+} FIL_tdstPcBmp;
 #include "FIL/Specif/PC_Ini.h"
 
 void FIL_fn_vSaveBMPInFile(char *p_szFileName,unsigned char *p_ucSource,unsigned long ulWidth,unsigned long ulHeight,unsigned char ucNumberOfBytesInFile,unsigned char ucNumberOfBytesInSource)
@@ -92,39 +100,40 @@ void FIL_fn_vSaveBMPInFile(char *p_szFileName,unsigned char *p_ucSource,unsigned
     long                     lX;
     long                     lY;
     unsigned long            ulImageSize;
-    FIL_tdstPcBmpHeader      stHeader;
+    FIL_tdstPcBmp            stBmp;
 
     ulImageSize = ulHeight * ulWidth * ucNumberOfBytesInFile;
 
-    stHeader.stFileHeader.usType     = 0x4d42;
-    stHeader.stFileHeader.ulSize     = ulImageSize + sizeof(stHeader);
-    stHeader.stFileHeader.ulReserved = 0;
-    stHeader.stFileHeader.ulOffBits  = sizeof(stHeader);
+    stBmp.stHeader.stFileHeader.usType     = 0x4d42;
+    stBmp.stHeader.stFileHeader.ulSize     = ulImageSize + sizeof(stBmp.stHeader);
+    stBmp.stHeader.stFileHeader.ulReserved = 0;
+    stBmp.stHeader.stFileHeader.ulOffBits  = sizeof(stBmp.stHeader);
 
-    stHeader.stInfoHeader.ulSize          = sizeof(stHeader.stInfoHeader);
-    stHeader.stInfoHeader.lWidth          = ulWidth;
-    stHeader.stInfoHeader.lHeight         = ulHeight;
-    stHeader.stInfoHeader.usPlanes        = 1;
-    stHeader.stInfoHeader.usBitCount      = (unsigned short)(ucNumberOfBytesInFile << 3);
-    stHeader.stInfoHeader.ulCompression   = 0;
-    stHeader.stInfoHeader.ulSizeImage     = ulImageSize;
-    stHeader.stInfoHeader.ulXPelsPerMeter = 0;
-    stHeader.stInfoHeader.ulYPelsPerMeter = 0;
-    stHeader.stInfoHeader.ulClrUsed       = 0;
-    stHeader.stInfoHeader.ulClrImportant  = 0;
+    stBmp.stHeader.stInfoHeader.ulSize          = sizeof(stBmp.stHeader.stInfoHeader);
+    stBmp.stHeader.stInfoHeader.lWidth          = ulWidth;
+    stBmp.stHeader.stInfoHeader.lHeight         = ulHeight;
+    stBmp.stHeader.stInfoHeader.usPlanes        = 1;
+    stBmp.stHeader.stInfoHeader.usBitCount      = (unsigned short)(ucNumberOfBytesInFile << 3);
+    stBmp.stHeader.stInfoHeader.ulCompression   = 0;
+    stBmp.stHeader.stInfoHeader.ulSizeImage     = ulImageSize;
+    stBmp.stHeader.stInfoHeader.ulXPelsPerMeter = 0;
+    stBmp.stHeader.stInfoHeader.ulYPelsPerMeter = 0;
+    stBmp.stHeader.stInfoHeader.ulClrUsed       = 0;
+    stBmp.stHeader.stInfoHeader.ulClrImportant  = 0;
+    stBmp.p_ucPixels = p_ucSource;
 
     FIL_fn_bValidatePath(FIL_g_szSearchPathPrefix, p_szFileName);
 
     pFile = fopen(p_szFileName, "wb");
     if (pFile != NULL) {
-        fwrite(&stHeader.stFileHeader, sizeof(stHeader.stFileHeader), 1, pFile);
-        fwrite(&stHeader.stInfoHeader, sizeof(stHeader.stInfoHeader), 1, pFile);
+        fwrite(&stBmp.stHeader.stFileHeader, sizeof(stBmp.stHeader.stFileHeader), 1, pFile);
+        fwrite(&stBmp.stHeader.stInfoHeader, sizeof(stBmp.stHeader.stInfoHeader), 1, pFile);
         lY = (long)ulHeight;
         while (--lY >= 0)
         {
             for (lX = 0; lX < (long)ulWidth; lX++)
             {
-                fwrite(&p_ucSource[(lY * ulWidth + lX) * ucNumberOfBytesInSource], 1, ucNumberOfBytesInFile, pFile);
+                fwrite(&stBmp.p_ucPixels[(lY * ulWidth + lX) * ucNumberOfBytesInSource], 1, ucNumberOfBytesInFile, pFile);
             }
         }
         fclose(pFile);
@@ -513,7 +522,7 @@ FIL_tdxHandleToFileInConcatFile __cdecl FIL_fn_hOpenFileInConcatFile(
 }
 
 /* 0x00493820 */
-void __cdecl FIL_vFillCacheFromFile(FIL_tdstFileInConcatFile *hHandleToFile)
+unsigned long __cdecl FIL_vFillCacheFromFile(FIL_tdstFileInConcatFile *hHandleToFile)
 {
     unsigned long ulBytesRead;
     unsigned long ulIdx;
@@ -538,6 +547,7 @@ void __cdecl FIL_vFillCacheFromFile(FIL_tdstFileInConcatFile *hHandleToFile)
                 hHandleToFile->ulCacheCheckSum += ((unsigned long *)hHandleToFile->p_ucCache)[ulIdx];
         }
     }
+    return ulBytesRead;
 }
 
 /* 0x004938d0 */

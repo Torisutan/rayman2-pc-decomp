@@ -1,22 +1,23 @@
-#include "HIE/HIE_types.h"
+#include "SPO.h"
+#include "HIE/Specif/PC_HiePick.h"
+#include "HIE/Specif/PC_HieDraw.h"
 #include "HIE/HieSpObj.h"
-#include "POS/POS_types.h"
+#include "POS.h"
 #include "POS/PosProto.h"
 #include "MTH/MTH_flt.h"
-#include "GEO/GEO_types.h"
+#include "GEO.h"
 #include "GEO/GeoBdVol.h"
 #include "GLI/light.h"
-#include "GLI/misc_trivial.h"
+#include "GLI.h"
+#include "GLI/Specif/PC_DllInterface.h"
 #include "GLI/sprite.h"
 #include "GLI/watrplan.h"
 #include "GLI/Object.h"
-#include "HIE/HIE_globals.h"
 #include "PO/POProto.h"
-#include "IPO/IPOProto.h"
+#include "IPO/IPOFunct.h"
 #include "GLI/VisuSet.h"
-#include "GEO/GEO_globals.h"
-#include "MMG/MMG_alloc.h"
-#include "MMG/MMG_pubaccess.h"
+#include "GEO/MMGGEO.h"
+#include "MMG/CpaMmg.h"
 #include "ERM/CpaError.h"
 #include "GEO/ErrGEO.h"
 #include "GLD/GLD_Pub.h"
@@ -39,18 +40,21 @@ unsigned char HIE_g_ucShadowIdx = 0;
 unsigned char HIE_g_ucMirrorIdx = 0;
 float HIE_g_xMirrorBlend;
 
+ACP_tdxBool bViewingInMirror;   /* 0x005115C9 */
+
 #include "GAM/Actions/StdGame.h"
 
 #include "SPO/HieExt.h"
 
 #include "ISI/ISI_Ext.h"
 #include "ISI/ISI_Func.h"
+#include "ISI/Specif/PC_Func.h"
 
 #include "GLI/VisuSet.h"
 
 #include "GLI/VisuS_st.h"
 
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 #include "SPO/HieMtStk.h"
 
 #include "GAM/Actions/MSlight.h"
@@ -190,6 +194,10 @@ void HIE_vSetCharactereRLI ( unsigned char ucNbRLI, unsigned char ucIndex1, unsi
     if (HIE_fn_bGetSuperObjectExcluLight(_hSO))             \
         GLI_xSetViewportLightsOnOff(1);                     \
 }
+
+extern struct GLI_tdstLight_ *gs_aDEF_p_CurrentListOfLight[C_lMaxLightInViewport];
+
+extern long gs_CurrentNumberOfLightInViewport;   /* 0x00503D4C */
 
 void HIE_fn_vSendCharacterToViewport
 (
@@ -579,6 +587,8 @@ void HIE_fn_vSendSPOToFixViewport
     HIE_fn_vPopOnCameraMatrixStack();
 
 }
+
+extern HIE_tdxHandleToSuperObject	gd_hFixSPO[HIE_C_MaxNumberOfSPOInTheFix] ;
 
 ACP_tdxBool HIE_fn_bSendSPOToFixViewport(struct GLD_tdstViewportAttributes_ *_hVpt, long _lDrawMask)
 {

@@ -3,6 +3,7 @@
 
 #include "cpa_std.h"
 #include "INO/Specif/dinput.h"
+#include "cpa_expt.h"
 
 #ifndef CPA_EXPORT
 #if defined(CPA_WANTS_IMPORT)

@@ -1,5 +1,5 @@
 #include "GliVd1vf/GliVd1vf_State.h"
-#include "GLI/GLI_types.h"
+#include "GLI.h"
 
 __declspec(dllexport) void __cdecl GLI_DRV_vUnLoadTextures(void)
 {

@@ -31,7 +31,7 @@ typedef struct tdstNodeInterpret_
   union
   {
     union tduIdInterpret_           uId;
-	union AI_tduGetSetParamForNode_ uParam;
+	union tduGetSetParamForNode_ uParam;
   }
 #if defined(U64) || defined(NITRO)
   uDummy
@@ -216,13 +216,11 @@ typedef struct tdstIntelligence_
 /* 0x00481060 */
 void __cdecl fn_vReinitComport(tdstIntelligence *p_stIntelligence);
 
+unsigned char __cdecl fn_ucChangeComportIntell(
+    tdstIntelligence *p_stIntelligence,
+    tdstComport      *p_stComport);
+
 /* 0x004810C0 */
 unsigned char fn_ucGetTreeNbParam(struct tdstNodeInterpret_ *p_stTree);
-
-/* 0x00480FE0 */
-void __cdecl fn_vErrorOnAIAlloc(void);
-
-/* 0x00481010 */
-void __cdecl fn_vErrorOnAIFree(void);
 
 #endif

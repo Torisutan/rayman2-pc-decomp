@@ -22,11 +22,14 @@ typedef struct {
 #include "SND/sndmem.h"
 #include "SND/sndspace.h"
 #include "SND/sndplay.h"
+#include "SND/Specif/PC_Sndplay.h"
 
 #include "SND/sndldbin.h"
 struct _SoundParam;
 long __cdecl pre_associe_snd(void);
 #include "SND/SND.h"
+#include "SND/Specif/PC_Sound3d.h"
+#include "SND/Specif/PC_Snddll.h"
 #include "SND/sndseq.h"
 #include "SND/sndswtch.h"
 #include "SND/sndrndom.h"

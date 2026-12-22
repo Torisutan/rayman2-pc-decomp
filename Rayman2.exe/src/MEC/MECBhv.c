@@ -1,15 +1,15 @@
+#include "COL/COL.h"
 #include <string.h>
-#include "ACP/ACP_types.h"
-#include "DNM/DNM_types.h"
-#include "POS/POS_types.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
+#include "POS.h"
 #include "MTH/MTH_flt.h"
-#include "MTH/MTH_xNeg.h"
 #include "MTH/MTH3D.h"
 #include "MEC/MECTools.h"
 #include "MEC/MECCol.h"
-#include "MEC/MEC.h"
+#include "MEC/MecBase.h"
 #include "MEC/MECBhv.h"
-#include "DNM/DNM.h"
+#include "MEC.h"
 
 #include "GAM/Actions/CollSet.h"
 

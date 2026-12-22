@@ -424,7 +424,7 @@
 "name": "GLI_vComputeFogTable",
 "src": "render/GLI_Fog.c",
 "len": 292,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10007CD0",

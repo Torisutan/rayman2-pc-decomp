@@ -9,13 +9,12 @@
 #include <stdint.h>
 
 #include "GAM/Specif/PC_SaveSlot.h"
-#include "GAM/GAM_globals.h"
 #include "GAM/GamOpt.h"
-#include "SAI/SAI_Codec.h"
 #include "GLI/Memory.h"
-#include "GLI/Brightness.h"
 #include "IPT/IPT_Save.h"
-#include "FIL/File.h"
+#include "FIL/FIL_Pub.h"
+#include "FIL/Specif/PC_File.h"
+#include "FIL/Specif/PC_Ini.h"
 
 /* 0x4A7068 */
 long              GAM_PC_g_lNbSaveSlots = 0;
@@ -26,6 +25,8 @@ GAM_tdstSaveSlot *GAM_PC_g_p_stSaveSlotHead = NULL;
 char *GAM_PC_g_a_szSlotDirName[4] = { "HiddenSlot", "Slot1", "Slot2", "Slot3" };
 char GAM_g_szSlotNameWork[4] = "\\";
 unsigned char GAM_g_ucSaveGameBeforeChangeLevel = 1;
+
+unsigned char __cdecl GAM_PC_fn_ucSortSaveSlotsByDate(void);
 
 #define GAM_SS_pszEmptyPrefix  ("")
 
@@ -41,7 +42,7 @@ unsigned char fn_bPlayerSaveGameAll(void)
     return fn_bPlayerSaveGameGeneral(szPath);
 }
 
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 
 unsigned char fn_bLevelSaveGameAll(void)
 {

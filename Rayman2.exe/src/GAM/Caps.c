@@ -1,5 +1,5 @@
 #include "GAM/Caps.h"
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 
 #define CAPS_M_hStandardGame(o)   (((struct tdstEngineObject_ *)(o))->h_StandardGame)
 

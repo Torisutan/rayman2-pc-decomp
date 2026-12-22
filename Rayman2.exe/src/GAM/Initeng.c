@@ -2,21 +2,34 @@
 #include <string.h>
 #include <malloc.h>
 #include "GAM/GameEng.h"
-#include "AI/AI_globals.h"
-#include "MMG/SNA_reloc.h"
-#include "MMG/MMG_globals.h"
-#include "AI/AI_types.h"
-#include "GAM/GAM_globals.h"
+#include "MMG/Specif/PC_SNAReloc.h"
+#include "AI/Specif/PC_Procedur.h"
+#include "MMG/Specif/PC_Init.h"
+#include "AI.h"
+#include "SPO/HieExt.h"
+#include "HIE/Specif/PC_HieSpObj.h"
+#include "GAM/Specif/PC_Init.h"
+#include "GLI/Specif/PC_Globals.h"
+#include "VIG/Specif/PC_Vignette.h"
+#include "MMG/Specif/PC_DscFile.h"
 #include "GAM/Micros.h"
 #include "GAM/GamOpt.h"
 #include "GAM/Specif/PC_Session.h"
-#include "MGT/MGT_globals.h"
-#include "GAM/GAM_types.h"
+#include "MGT/Specif/PC_MGT.h"
+#include "GAM.h"
 
+#include "GLI/Specif/PC_DevVpt.h"
+#include "GAM/ToolCam.h"
 #include "GAM/Actions/StdGame.h"
 #include "GAM/effect.h"
 #include "GAM/TextFrmt.h"
-#include "GMT/GMT_types.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
+#include "HDL/GmtHandl.h"
+#include "MEC/hMecMatC.h"
+#include "GMT/GmtProto.h"
+#include "GMT/GmtStruc.h"
+#include "GMT/GmtFunct.h"
 #include "GEO/GeoBdVol.h"
 #include "ERM/CpaError.h"
 
@@ -32,9 +45,9 @@
 #if defined(RAYMAN2_DREAMCAST_LEVELS)
 #include "GAM/Specif/DCLoad.h"
 #endif
-#include "HIE/HIE_types.h"
+#include "SPO.h"
 
-#include "POS/POS_types.h"
+#include "POS.h"
 #include "GAM/PlayAnim.h"
 #include "SAI/SAI.h"
 #include "GLI/Init_Gli.h"
@@ -54,11 +67,11 @@
 #include "GAM/Family.h"
 #include "GAM/ObjType.h"
 #include "GAM/STRUCTUR/Engmode.h"
-#include "COL/COL_types.h"
-#include "FIL/File.h"
-#include "GLI/misc_trivial.h"
-#include "GLI/CdFileLoader.h"
-#include "GLI/ui_state.h"
+#include "MTH/MTH3D.h"
+#include "COL/OctreeGO.h"
+#include "FIL/FIL_Pub.h"
+#include "FIL/Specif/PC_File.h"
+#include "GLI.h"
 #include "GAM/Basic.h"
 #include "SND/SND.h"
 #include "AGO/AGO_pub.h"
@@ -75,8 +88,11 @@ HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot = NULL;
 
 ACP_tdxBool g_bBeginMapSoundEventFlag=FALSE;
 
+SND_tduRefEvt g_stBeginMapSoundEvent;   /* 0x005013CC */
+
 #include "AI/AI_Proto.h"
 #include "GAM/GamSave.h"
+#include "GAM/Specif/PC_GamSave.h"
 
 #include "IPT/IPT_Str.h"
 #include "IPT/IPT.h"
@@ -93,10 +109,13 @@ ACP_tdxBool g_bBeginMapSoundEventFlag=FALSE;
 
 #include "GAM/Micros.h"
 
-#include "IPT/IPT_globals.h"
+#include "IPT/IPT_Str.h"
 
 #include "GAM/Basic.h"
 #include "IPT/IPT_Main.h"
+
+/* 0x00510BA0 */
+extern POS_tdstCompletePosition *POS_g_p_stIdentityMatrix;
 
 /* 0x0045EDA0 */
 void __cdecl fn_vLoadFix(void)
@@ -116,14 +135,14 @@ void __cdecl fn_vLoadFix(void)
 
     hSavedLevelNameList = g_stEngineStructure.hLevelNameList;
     SNA_PC_vVerifyCdLevelsFile();
-    if (SNA_PC_fn_bProtectionGate() != 0)
+    if (SNA_fn_bBigFileUsed() != 0)
         SNA_PC_M_vRekeyRelocationTable();
 
     sprintf(szFixSnaPath, "%s\\Fix.sna", fn_szGetLevelsDataPath());
     SNA_g_ucNextRelocationTableToLoad = 0xff;
     SNA_PC_g_ucNextRelocationTableKind = 0;
     SNA_fn_bReadAllMemoryBlocks(szFixSnaPath);
-    if (SNA_PC_fn_bProtectionGate() != 0)
+    if (SNA_fn_bBigFileUsed() != 0)
         SNA_PC_M_vRekeyRelocationTable();
 
     SNA_g_ucNextRelocationTableToLoad = 0xff;
@@ -200,7 +219,7 @@ void __cdecl fn_vLoadFix(void)
     SNA_g_stFixInfo.p_ulFixInfo = (unsigned int *)SNA_fn_vReadPointerFromGlobalPointersFile(); /* 0x4B72F0 */
 
     SNA_fn_vCloseGlobalPointersFile();
-    if (SNA_PC_fn_bProtectionGate() != 0)
+    if (SNA_fn_bBigFileUsed() != 0)
         SNA_PC_M_vRekeyRelocationTable();
 
     sprintf(szFixSnaPath, "%s\\Fix.ptx", fn_szGetLevelsDataPath());
@@ -215,7 +234,7 @@ void __cdecl fn_vLoadFix(void)
     sprintf(szFixGptPath, "%s\\Fix.snd", fn_szGetLevelsDataPath());
     SNA_fn_xReadOpenSoundTableFile(szFixGptPath);
     SNA_fn_vReadAndUpdateSoundPointers(szFixGptPath);
-    if (SNA_PC_fn_bProtectionGate() != 0)
+    if (SNA_fn_bBigFileUsed() != 0)
         SNA_PC_M_vRekeyRelocationTable();
 #ifdef RAYMAN2_DREAMCAST_LEVELS
     fn_vDCLoadFix();
@@ -343,6 +362,18 @@ void fn_vDesInitDeadLoop(void)
     fn_vKillAllAlways();              /* 0x0040c200 */
     AGO_vInit();                      /* 0x0045ffa0 */
 }
+
+extern int iNumLoop;
+
+/* 0x004013c0 */
+void fn_vInitSoundStruct(unsigned long *p_aContext);
+
+/* 0x004013e0 */
+void *fn_hGetDrawSemaphore(void);
+
+GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue);
+
+GLD_tdhViewport fn_hGetGLDViewport(unsigned long _ulValue);
 void fn_vReinitTheMap(void)
 {
 
@@ -475,7 +506,7 @@ void fn_vFirstInitEngine(void)
     SNA_fn_vSetSaveLoadLevel();
     TFMT_vSetDefaultValuesCharacter(1.0f, 2.0f, 0.0f);   /* 0x00408590 */
 }
-#include "SAI/SAI_Codec.h"
+#include "CMP/Specif/PC_Codec.h"
 
 void fn_vInitEngineWhenInitApplication(void)
 {
@@ -523,6 +554,8 @@ static unsigned char GAM_PC_g_ucFirstLevelLoadDone = 0;	/* 0x004A6AD4 */
 
 static unsigned long GAM_PC_g_ulBeforeFirstInitLevelLoop = 1;	/* 0x0049F2B4 */
 
+/* 0x004A727C */
+extern tdstEngineObject *g_AlphabetCharacterPointer;
 #include "GAM/Objinit.h"
 #include "GAM/Macros.h"
 #include "GAM/Initeng.h"
@@ -538,12 +571,11 @@ extern GLI_tdstTexture             *g_p_stTextureOfTextureShadow;
 extern ACP_tdxHandleOfElement      g_p_hHandleOfElementForShadow[SHW_C_xNbMaxOfShadows];
 extern ACP_tdxHandleOfObject       p_hHandleOfGeometricShadowObject[SHW_C_xNbMaxOfShadows];
 #include "SND/sndldbin.h"
-#include "GLI/Texture.h"
-#include "MMG/SNA_reloc.h"
+#include "GLI/Specif/PC_Texture.h"
 void __cdecl GAM_PC_fn_vReseedLoadTables(void);
 #include "GAM/GamSave.h"
-#include "GLI/ui_reset_redraw.h"
-#include "GLI/GLI_globals.h"
+
+extern ACP_tdxBool g_bInGameMenu;
 
 void fn_vInitLevelLoop(void)
 {
@@ -600,15 +632,15 @@ void fn_vInitLevelLoop(void)
         }
 
         SNA_fn_vSetSaveLoadLevel();
-        SNA_g_ulTableIndex = 0;
+        SNA_g_dwNumberOfRelocationTableLoaded = 0;
 
-        if (SNA_PC_fn_bProtectionGate() != 0)
+        if (SNA_fn_bBigFileUsed() != 0)
             SNA_PC_M_vRekeyRelocationTable();
         SNA_g_ucNextRelocationTableToLoad = (unsigned char)cTableId;
         SNA_PC_g_ucNextRelocationTableKind = 0;
         SNA_fn_bReadAllMemoryBlocks(szSnaFileName);
 
-        if (SNA_PC_fn_bProtectionGate() != 0)
+        if (SNA_fn_bBigFileUsed() != 0)
             SNA_PC_M_vRekeyRelocationTable();
         SNA_g_ucNextRelocationTableToLoad = (unsigned char)cTableId;
         SNA_PC_g_ucNextRelocationTableKind = 1;
@@ -838,7 +870,7 @@ void fn_vInitLevelLoop(void)
         GAM_fn_vActualizeAllGameViewportSize();
         GLI_vEndofGeometricLoad();
         VIG_fn_vAddToProgressBar(1);
-        if (SNA_PC_fn_bProtectionGate() != 0)
+        if (SNA_fn_bBigFileUsed() != 0)
             SNA_PC_M_vRekeyRelocationTable();
 
         SNA_g_ucNextRelocationTableToLoad = (unsigned char)cTableId;
@@ -847,7 +879,7 @@ void fn_vInitLevelLoop(void)
         SNA_fn_xReadOpenSoundTableFile(szFileName);
         SNA_fn_vReadAndUpdateSoundPointers(szFileName);
 
-        if (SNA_PC_fn_bProtectionGate() != 0)
+        if (SNA_fn_bBigFileUsed() != 0)
             SNA_PC_M_vRekeyRelocationTable();
 #ifdef RAYMAN2_DREAMCAST_LEVELS
         fn_vDCLoadLevel();
@@ -860,7 +892,7 @@ void fn_vInitLevelLoop(void)
         CAM_fn_vInitCameras();                        /* 0x40b8d0 */
 
         MMG_PC_M_vStepLcg();
-        SNA_g_ulTableIndex = MMG_g_ulLCGState;
+        SNA_g_dwNumberOfRelocationTableLoaded = MMG_g_ulLCGState;
         fn_vInitDeadLoop();                       /* 0x403150 */
 
         if ( g_stEngineStructure.eEngineMode==EM_ModeEnterLevel )
@@ -926,6 +958,9 @@ void fn_vInitLevelLoop(void)
     }
     GLD_PC_fn_vRestartFrameTimer();
 }
+
+/* 0x00443EF0 */
+void  fn_vLastDeinitMorphTaskList();
 
 void fn_vDesInitLevelLoop(void)
 {
@@ -1020,7 +1055,7 @@ void __cdecl GAM_PC_fn_vReseedLoadTables(void)
 
     GAM_PC_fn_vProtectFlaggedObjects(0);
 
-    ulCount = SNA_g_ulTableIndex;
+    ulCount = SNA_g_dwNumberOfRelocationTableLoaded;
     ulIdx   = 0;
     if (ulCount <= 0)
         return;
@@ -1038,7 +1073,38 @@ void __cdecl GAM_PC_fn_vReseedLoadTables(void)
         uState = uS * 0x41a7u + (unsigned int)((int)uS / 0x1f31d * -0x7fffffff);
         if ((int)uState < 0)
             uState += 0x7fffffffu;
-        SNA_PC_g_a_ulTableState[ulIdx] = uState;
+        SNA_g_a_dwProtectKeyRelocationTableLoaded[ulIdx] = uState;
     } while (++ulIdx < ulCount);
     MMG_g_ulLCGState = uState;
 }
+
+#include "acp_base.h"
+#include <stddef.h>
+#ifdef ACP_PC_RETAIL_LAYOUT
+#define GAM_M_AssertEngineOffset(field, off) \
+    typedef char GAM_ct_assert_eng_##field[(offsetof(tdstEngineStructure, field) == (off)) ? 1 : -1]
+GAM_M_AssertEngineOffset(eEngineMode,        0x000);
+GAM_M_AssertEngineOffset(eInputMode,         0x05b);
+GAM_M_AssertEngineOffset(eDisplayFixMode,    0x05c);
+GAM_M_AssertEngineOffset(ulDisplayMode,      0x060);
+GAM_M_AssertEngineOffset(stEngineTimer,      0x064);
+GAM_M_AssertEngineOffset(hGLDDevice,         0x0d4);
+GAM_M_AssertEngineOffset(hGLDViewport,       0x0d6);
+GAM_M_AssertEngineOffset(stViewportAttr,     0x0d8);
+GAM_M_AssertEngineOffset(hGLDFixViewport,    0x150);
+GAM_M_AssertEngineOffset(stFixViewportAttr,  0x154);
+GAM_M_AssertEngineOffset(stFixAttributes3D,  0x1c4);
+GAM_M_AssertEngineOffset(p_stFixCamera,      0x1cc);
+GAM_M_AssertEngineOffset(lSubMapNumber,      0x2bc);
+GAM_M_AssertEngineOffset(bEngineIsInPaused,  0x2c0);
+GAM_M_AssertEngineOffset(a_szLevelName,      0x2c2);
+GAM_M_AssertEngineOffset(ucNumberOfLevels,   0xc22);
+GAM_M_AssertEngineOffset(ucCurrentLanguage,  0xc28);
+GAM_M_AssertEngineOffset(cCameraMode,        0xc2c);
+typedef char GAM_ct_assert_eng_sizeof[(sizeof(tdstEngineStructure) == 0xc30) ? 1 : -1];
+typedef char GAM_ct_assert_timer_delta[(offsetof(tdstEngineTimerStructure, ulDeltaTimerCount) == 0x0c) ? 1 : -1];
+typedef char GAM_ct_assert_timer_useful[(offsetof(tdstEngineTimerStructure, ulUsefulDeltaTime) == 0x50) ? 1 : -1];
+typedef char GAM_ct_assert_timer_tick[(offsetof(tdstEngineTimerStructure, ulTickPerMS) == 0x6c) ? 1 : -1];
+typedef char GAM_ct_assert_timer_sizeof[(sizeof(tdstEngineTimerStructure) == 0x70) ? 1 : -1];
+#undef GAM_M_AssertEngineOffset
+#endif

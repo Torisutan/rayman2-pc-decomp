@@ -1,5 +1,5 @@
 #define D_MSSound_StructureDefine
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 #include "SND/SND.h"
 #include "SND/sound3D.h"
 #include "GAM/Actions/MSSound.h"

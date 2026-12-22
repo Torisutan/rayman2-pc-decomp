@@ -1,15 +1,17 @@
-#include "HIE/HIE_types.h"
+#include "SND/SND.h"
+#include "SPO.h"
+#include "HIE/Specif/PC_HiePick.h"
 #include "MTH/MTH_flt.h"
-#include "HIE/HIE_globals.h"
-#include "AI/AI_types.h"
+#include "AI.h"
 #include "COL/Inters.h"
 #include "INT/IntersGO.h"
 #include "PO/POProto.h"
-#include "IPO/IPOProto.h"
+#include "IPO/IPOFunct.h"
 #include "PCS/PCS_Prt.h"
 #include "GLI/VisuSet.h"
 
 MTH_tdxReal VoidReal;
+ACP_tdxHandleOfObject GeoHandle;
 
 /* 0x004B9A94 */
 unsigned long g_ulSpoMask = 0;
@@ -19,6 +21,7 @@ unsigned long g_ulSpoMask = 0;
 #include "GAM/ZdxStuff.h"
 
 #include "GAM/Actions/StdGame.h"
+#include "GAM/ToolCam.h"
 
 #include "SPO/HieExt.h"
 
@@ -29,7 +32,7 @@ unsigned long g_ulSpoMask = 0;
 #include "SCT/SectExt.h"
 
 #include "SCT/Sector.h"
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 #include "GAM/Actions/SectInfo.h"
 
 #define M_hGetRepositionZoneFromPo(Po) \
@@ -100,7 +103,8 @@ ACP_tdxBool fn_bDetectIntersectSegmentWithBoundingSphere(
 	MTH3D_M_vMulMatrixVector(&stGlobalSphereCenter, &_p_stCurrentMatrix->stRotationMatrixPriv, GEO_fn_pGetCenterPointOfBoundingSphere(_hBoundingSphere));
 	MTH3D_M_vAddVector(&stGlobalSphereCenter, POS_fn_vGetTranslationVectorReadOnly(_p_stCurrentMatrix), &stGlobalSphereCenter);
 
-	xScaledRadius = MTH_M_xMul(GEO_fn_xGetRadiusOfBoundingSphere(_hBoundingSphere), POS_fn_xGetMaxScale(_p_stCurrentMatrix));
+	/* 0x45D32F */
+	xScaledRadius = GEO_fn_xGetRadiusOfBoundingSphere(_hBoundingSphere) * POS_fn_xGetMaxScale(_p_stCurrentMatrix);
 
 	return INT_fn_bDetectIntersectSegmentWithSphere (_p_stVertexA, _p_stVectAB, &stGlobalSphereCenter, xScaledRadius);
 }

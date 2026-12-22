@@ -1,6 +1,6 @@
 #include "GliVd1vf/GliVd1vf_State.h"
-#include "GEO/GEO_types.h"
-#include "GLI/GLI_types.h"
+#include "GEO.h"
+#include "GLI.h"
 
 #define M_AddLabel(pfnLabel, ulBit) \
     do { \

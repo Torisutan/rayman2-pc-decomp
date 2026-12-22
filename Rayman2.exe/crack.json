@@ -146,7 +146,7 @@
    "allmul"
   ],
   "0x0049C8F0": [
-   "$T26225"
+   "$T26040"
   ],
   "0x0049F3FC": [
    "??_C"
@@ -200,7 +200,7 @@
    "SNA_PC_g_uLoadKey"
   ],
   "0x00511700": [
-   "SNA_PC_g_a_ulTableState"
+   "SNA_g_a_dwProtectKeyRelocationTableLoaded"
   ],
   "0x00511750": [
    "SNA_PC_g_ulSelectorModulus"
@@ -212,8 +212,7 @@
    "SNA_PC_g_a_ulTableKey"
   ],
   "0x005117B0": [
-   "SNA_PC_g_ulUnitNumerator",
-   "i64Ival"
+   "SNA_PC_g_ulUnitNumerator"
   ],
   "0x005117B4": [
    "SNA_PC_g_ulCountModulus"
@@ -225,7 +224,7 @@
    "SNA_PC_g_ulUnitDenominator"
   ],
   "0x005117C4": [
-   "SNA_g_ulTableIndex"
+   "SNA_g_dwNumberOfRelocationTableLoaded"
   ]
  }
 }

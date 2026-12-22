@@ -1,4 +1,5 @@
 #include "GLI/Proj.h"
+#include "GLI/Specif/PC_Proj.h"
 #include "GLI/Camera.h"
 #include "MTH/MTH_fopt.h"
 #include "GLI/GLI_BigGlobals.h"
@@ -173,6 +174,7 @@ void __cdecl GLI_xNewSerialLinearProjOpZClip(struct GLI_tdstInternalGlobalValues
     }
 }
 #include "GLI/watrplan.h"
+#include "GLI/Specif/PC_WatrPlan.h"
 
 void __cdecl GLI_PC_fn_vTransformObjectVerticesSinusClipped(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals)
 {

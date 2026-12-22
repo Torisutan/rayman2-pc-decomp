@@ -1,15 +1,17 @@
 #include <string.h>
 #include <stdlib.h>
+#include "COL/CollGO.h"
+#include "PO/POProto.h"
 #include "MOR/MOR.h"
-#include "HIE/HIE_types.h"
-#include "GEO/GEO_types.h"
+#include "SPO.h"
+#include "GEO.h"
 #include "GEO/GeoObj.h"
 #include "MTH/MTH3D.h"
 #include "TMP/Tmp_Ext.h"
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 #include "GAM/ChanList.h"
 
-MOR_tdstMorphStruct MorphList[MOR_C_NbMorphTasks];   /* 0x0050b200 */
+MOR_tdstMorphStruct MorphList[MAX_MORPH_TASKS];   /* 0x0050b200 */
 
 int MaxMorphTask = -1;                                /* 0x004a11d4 */
 
@@ -17,12 +19,6 @@ int MaxMorphTask = -1;                                /* 0x004a11d4 */
 #include "GLI/VisuS_st.h"
 
 #include "GLI/VisuSet.h"
-
-static __inline void MOR_PC_vSetSuperObjectObjectAndType(HIE_tdstSuperObject *_hSprObj, void *_hObj, unsigned long _ulType)
-{
-  HIE_M_vSetSuperObjectMember(_hSprObj, ulTypeOfLinkedObject, _hObj ? _ulType : HIE_C_ulSuperObject);
-	HIE_M_vSetSuperObjectMember(_hSprObj, hLinkedObject.p_Void, _hObj);
-}
 
 #include "GAM/PlayAnim.h"
 
@@ -51,7 +47,7 @@ ACP_tdxIndex __cdecl MOR_fn_xPrepareMorph(HIE_tdstSuperObject *_hActorSuperObjec
     if (xMorphListIndex != -1 && MorphList[xMorphListIndex].bInUse == TRUE)
         return -1;
 
-    for (j = 0; j < MOR_C_NbMorphTasks; j++)
+    for (j = 0; j < MAX_MORPH_TASKS; j++)
     {
         if (MorphList[j].bInUse == FALSE)
         {
@@ -186,7 +182,7 @@ ACP_tdxIndex __cdecl MOR_fn_xMorphing(HIE_tdstSuperObject *_hActorSuperObject,
 	if ((xMorphListIndex == -1) || (MorphList [xMorphListIndex] . bInUse == FALSE))
     {
         xMorphListIndex = -1;
-	    for(j=0 ; j<MOR_C_NbMorphTasks ; j++)
+	    for(j=0 ; j<MAX_MORPH_TASKS ; j++)
 	    {
 		    if(MorphList[j] . bInUse == FALSE)
 		    {
@@ -212,7 +208,7 @@ ACP_tdxIndex __cdecl MOR_fn_xMorphing(HIE_tdstSuperObject *_hActorSuperObject,
 	mp -> iEnd                     = _iRatio;
 	mp -> iStart                   = mp -> iEnd - 1;
 	mp -> iCurrent                 = mp -> iStart;
-	mp -> ucMorphType              = MOR_C_MORPH_WAITATEND_ANIM;
+	mp -> ucMorphType              = MORPH_WAITATEND;
     mp -> iStep                    = 10;
     mp -> hOriginalPhysicalObject  = pStartPhysicalObject;
     if (bCreateObject)
@@ -305,7 +301,7 @@ void __cdecl GEO_fn_vMorphAddInMainLoop(void)
 
         switch (mp->ucMorphType)
         {
-        case 1:
+        case MORPH_STOPATEND:
             if (mp->iCurrent > mp->iEnd)
             {
 
@@ -321,7 +317,7 @@ void __cdecl GEO_fn_vMorphAddInMainLoop(void)
             MOR_fn_vMorphTo(mp);
             break;
 
-        case 2:
+        case MORPH_WAITATEND:
             if (mp->iCurrent > mp->iEnd)
             {
                 if (mp->iCurrent - iIncrement < mp->iEnd)
@@ -332,7 +328,7 @@ void __cdecl GEO_fn_vMorphAddInMainLoop(void)
             MOR_fn_vMorphTo(mp);
             break;
 
-        case 3:
+        case MORPH_ROLLBACKATEND:
             if (mp->iCurrent > mp->iEnd)
             {
                 if (mp->iCurrent < mp->iEnd + (mp->iEnd - mp->iStart))
@@ -387,7 +383,7 @@ ACP_tdxBool __cdecl MOR_fn_bIsChannelMorphed(HIE_tdstSuperObject *_hActorSuperOb
             && mp->xChannelIndex == _xChannelIndex)
         {
 
-            if ((mp->ucMorphType == 2 || mp->ucMorphType == 1) && mp->iCurrent >= mp->iEnd)
+            if ((mp -> ucMorphType == MORPH_WAITATEND || mp -> ucMorphType == MORPH_STOPATEND) && mp -> iCurrent >= mp -> iEnd)
                 return FALSE;
             else
                 return TRUE;
@@ -424,17 +420,16 @@ unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy(
     HIE_tdstSuperObject *hSuperObject, PO_tdstPhysicalObject *p_stPhysicalObjectToRemove,
     PO_tdstPhysicalObject *p_stPhysicalObjectToPut)
 {
-    HIE_tdstSuperObject *hChildSuperObject;
+    HIE_tdxHandleToSuperObject hChildSuperObject;
+    ACP_tdxIndex i;
 
     if (HIE_fn_hGetSuperObjectObject(hSuperObject) == p_stPhysicalObjectToRemove)
     {
-        MOR_PC_vSetSuperObjectObjectAndType(hSuperObject, p_stPhysicalObjectToPut, HIE_C_ulPO);
+        HIE_fn_vSetSuperObjectObjectAndType(hSuperObject, p_stPhysicalObjectToPut, HIE_C_ulPO);
         return TRUE;
     }
 
-    for (hChildSuperObject = hSuperObject->hFirstElementDyn;
-         hChildSuperObject != NULL;
-         hChildSuperObject = hChildSuperObject->hNextBrotherDyn)
+    HIE_M_ForEachChildOf(hSuperObject, hChildSuperObject, i)
     {
         if (MOR_fn_bRemoveMorphedObjectFromHierarchy(hChildSuperObject,
                 p_stPhysicalObjectToRemove, p_stPhysicalObjectToPut))

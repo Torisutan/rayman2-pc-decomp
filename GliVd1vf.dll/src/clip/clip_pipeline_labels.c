@@ -1,5 +1,5 @@
 #include "GliVd1vf/GliVd1vf_State.h"
-#include "GEO/GEO_types.h"
+#include "GEO.h"
 #include "GLI/Camera.h"
 
 #define GLI_PIPELINE_ADVANCE_AND_CALL() \

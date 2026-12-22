@@ -2,7 +2,9 @@
 #include <string.h>
 
 #include "SND/SND.h"
-#include "SND/SND_globals.h"
+#include "SND/Specif/PC_Win32.h"
+#include "SND/Specif/PC_CpuTest.h"
+#include "SNX/errSnd.h"
 
 /* 0x0045B430 */
 void SND_PC_fn_vProbeCpu(long *p_lHasCpuid, long *p_lHasMMX)

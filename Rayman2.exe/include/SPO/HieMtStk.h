@@ -8,8 +8,8 @@ extern "C" {
 #include "cpa_expt.h"
 #include "acp_base.h"
 #include "HDL/HDL.h"
-#include "GEO/GEO_types.h"
-#include "POS/POS_types.h"
+#include "GEO.h"
+#include "POS.h"
 
 #if defined(U64) || defined(NITRO)
 	#define HIE_C_lMaxMatrixInStack	20

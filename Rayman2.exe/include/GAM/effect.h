@@ -1,7 +1,8 @@
 #ifndef RAYMAN2_GAM_EFFECT_H
 #define RAYMAN2_GAM_EFFECT_H
 
-#include "ACP/ACP_types.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
 #include "MTH/MTH3D.h"
 
 typedef struct tdstFootPath_
@@ -49,12 +50,12 @@ void __cdecl fn_vWaterStreakEffect(GLD_tdstViewportAttributes *_p_stViewportAttr
 
 void fn_vInitWaterStreakEffect(void);
 
-/* 0x0040C3B0 */
-void __cdecl fn_vTreatWaterStreak(tdstWaterStreakEffect *_hWaterStreak, long _lElapsedTime);
-
 /* 0x0040C4B0 */
 void __cdecl fn_v_FootPath_ReInit(tdstFootPath *_hFootPath);
 /* 0x0040C4F0 */
 void __cdecl fn_v_FootPath_Add(HIE_tdxHandleToSuperObject _hCharacter, ACP_tdxIndex _xFootPrintType);
+
+/* 0x0040C3B0 */
+void __cdecl fn_vTreatWaterStreak(tdstWaterStreakEffect *_hWaterStreak, long _lElapsedTime);
 
 #endif

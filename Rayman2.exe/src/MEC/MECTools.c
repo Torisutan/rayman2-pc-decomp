@@ -1,10 +1,12 @@
-#include "ACP/ACP_types.h"
-#include "DNM/DNM_types.h"
-#include "POS/POS_types.h"
+#include "GAM/PlayAnim.h"
+#include "acp_base.h"
+#include "MEC.h"
+#include "POS.h"
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH3D.h"
-#include "MEC/MEC.h"
+#include "MEC/MecBase.h"
 #include "MEC/MECTools.h"
+#include "MEC/Specif/PC_MECTools.h"
 #include "GMT/GmtFunct.h"
 
 #define MEC_M_hGetMechanicsMaterial(_hGameMat) \
@@ -56,7 +58,7 @@ ACP_tdxBool __cdecl MEC_fn_bCeilObstacle (DNM_tdstDynamics *p_stDynamic, DNM_tds
 		return (ACP_tdxBool)0;
 }
 
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 
 #include "GAM/Actions/StdGame.h"
 

@@ -1,8 +1,7 @@
 #include "GAM/PlayAnim.h"
 #include "GAM/STRUCTUR/State.h"
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 #include "GAM/Actions/StdGame.h"
-#include "GAM/GAM_globals.h"
 #include "GAM/Micros.h"
 #include "GAM/ObjsTbls.h"
 #include "TMP/Tmp_Ext.h"
@@ -10,6 +9,7 @@
 #include "GAM/Actions/3dData.h"
 
 #include "GAM/PlayAnim/PlayEvts.h"
+#include "GAM/PlayAnim/Specif/PC_Playevts.h"
 
 #include "GAM/STRUCTUR/Anim_s.h"
 
@@ -298,8 +298,6 @@ void fn_vPlayLastEventsBeforeRestart( HIE_tdstSuperObject *p_stSuperObject )
 	}
 }
 
-static __inline HIE_tdstSuperObject *fn_hGetSuperObjectInChannel(CHN_tdxHandleToChannelArray hChannelArray, unsigned short uwChannelNumber);
-
 void __cdecl fn_vPlayEvent( tdstEvent * p_stEvent, unsigned char ucMode ,HIE_tdstSuperObject *p_stSuperObject)
 {
     SND_tduRefEvt SoundEvt;
@@ -383,8 +381,7 @@ unsigned char GAM_fn_ucGetPeriodOfEvent(tdstEvent *_p_stEvent)
 {
     return _p_stEvent->p_stfEventInTBL->ucPeriod;
 }
-#include "GLI/GLD.h"
-#include "FIL/File.h"
+#include "GLI/PixFmt.h"
 #include "FIL/FIL_Pub.h"
 
 /* 0x004A71A0 */

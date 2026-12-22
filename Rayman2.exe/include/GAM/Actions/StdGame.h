@@ -1,4 +1,4 @@
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 
 #ifndef RAYMAN2_GAM_ACTIONS_STDGAME_H
 #define RAYMAN2_GAM_ACTIONS_STDGAME_H

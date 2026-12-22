@@ -1,13 +1,13 @@
 #include <stddef.h>
 #include <string.h>
-#include "ACP/ACP_types.h"
-#include "DNM/DNM_types.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH3D.h"
-#include "POS/POS_types.h"
-#include "GAM/GAM_types.h"
-#include "AI/AI_types.h"
-#include "DNM/DNM.h"
+#include "POS.h"
+#include "GAM.h"
+#include "AI.h"
+#include "MEC.h"
 #include "MEC/MECTools.h"
 #include "MEC/MECCol.h"
 
@@ -530,7 +530,6 @@ ACP_tdxBool __cdecl MEC_fn_vComputeAdjustVector (MTH3D_tdstVector *p_stAdjustVec
 	return (ACP_tdxBool)(!bConflict);
 }
 
-typedef int MEC_tdxCtxKnob0, MEC_tdxCtxKnob1, MEC_tdxCtxKnob2, MEC_tdxCtxKnob3;
 void __cdecl MEC_fn_vEdgeAnalysis ( DNM_tdstDynamics *p_stDynamic, long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstMecObstacle *p_stGround )
 {
 	long lCounter;
@@ -703,3 +702,9 @@ void __cdecl MEC_fn_vCrashAnalysis (DNM_tdstDynamics *p_stDynamic, long lObstacl
 		((DNM_M_eObstacleGetType(p_stCeilObstacle) & DNM_ObsType_Mobile) && MEC_fn_bCanCrashActor(p_stCeilObstacle)))
 			DNM_M_vDynamicsSetCrash(p_stDynamic,TRUE);
 }
+
+#include "acp_base.h"
+#ifdef ACP_PC_RETAIL_LAYOUT
+typedef char DNM_ct_assert_Obstacle[(sizeof(DNM_tdstObstacle) == 0x28) ? 1 : -1];
+typedef char DNM_ct_assert_MecObstacle[(sizeof(DNM_tdstMecObstacle) == 0x68) ? 1 : -1];
+#endif

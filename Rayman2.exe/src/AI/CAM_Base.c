@@ -1,10 +1,12 @@
+#include "IPT/IPT.h"
+#include "Safe.h"
 #include <stddef.h>
 
 #include "AI/CAM_Base.h"
-#include "POS/POS_types.h"
-#include "GAM/GAM_types.h"
+#include "POS.h"
+#include "GAM.h"
 #include "GAM/ChanList.h"
-#include "MTH/MTH_xNeg.h"
+#include "MTH/MTH_flt.h"
 #include "AI/CAM_Tool.h"
 
 #define CAM_C_xEpsilonRefAxis  ((MTH_tdxReal)1.0e-4f)
@@ -181,7 +183,7 @@ void CAM_fn_vComputeTarget(CAM_tdstUpdateCamera *_p_stStruct)
 #include "MEC/DNMRepor.h"
 #include "MEC/ParsData.h"
 
-#include "DNM/DNM_types.h"
+#include "MEC.h"
 #include "MEC/DNMMth.h"
 
 void CAM_fn_vBoundAngleWithTolerance
@@ -499,7 +501,6 @@ void CAM_fn_vComputeMovePosWithDynTheta(CAM_tdstUpdateCamera *_p_stStruct)
 	}
 }
 
-typedef int CAM_tdxCtxKnob0;
 void CAM_fn_vComputeSpeed(CAM_tdstUpdateCamera *_p_stStruct)
 {
 
@@ -813,8 +814,8 @@ void CAM_fn_vTakeCareOfFather(CAM_tdstUpdateCamera *_p_stStruct)
 	hFather = CAM_fn_hGetFather(_p_stStruct->hCineinfoWork->hSuperObjectTargeted);
 }
 
-#include "AI/AI_globals.h"
-#include "GAM/GAM_globals.h"
+/* 0x004A544C */
+extern char cCanTestStatic;
 
 void CAM_fn_vUpdateGeneralCamera(CAM_tdstUpdateCamera *_p_stStruct)
 {

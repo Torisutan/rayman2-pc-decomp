@@ -1,6 +1,11 @@
-#include "AI/MetaAction.h"
+#include "AI.h"
+#include "AI/ActConst.h"
+#include "AI/CFast.h"
+#include "AI/ConvAct.h"
+#include "AI/Action.h"
+#include "AI/ProtAct.h"
 #include "AI/ActParam.h"
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 #include "GAM/PlayAnim.h"
 
 #include "GAM/PlayAnim/PlayAnim.h"

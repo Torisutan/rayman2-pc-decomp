@@ -2,6 +2,7 @@
 #include "GAM/PlayAnim.h"
 #include "TMP/Tmp_Ext.h"
 #include "MOR/MOR.h"
+#include "GAM/Specif/PC_ChanList.h"
 
 /* 0x004194D0 */
 void __cdecl fn_vInitCSOList(CHN_tdxHandleToChannelArray *p_hChannelArray, unsigned long ulNumberOfChannels)

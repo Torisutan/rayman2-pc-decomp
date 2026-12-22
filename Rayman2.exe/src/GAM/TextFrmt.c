@@ -1,16 +1,15 @@
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 #include "HIE/HieSpObj.h"
 #include "GAM/TextFrmt.h"
 #include <string.h>
 #include <stdlib.h>
-#include "GAM/GAM_globals.h"
-#include "POS/POS_types.h"
+#include "POS.h"
 #include "RND/RND.h"
 #include "GAM/ObjsTbls.h"
 #include "GAM/Family.h"
 #include "GAM/PlayAnim.h"
 #include "SPO/HieDef.h"
-#include "MTH/MTH_xNeg.h"
+#include "MTH/MTH_flt.h"
 
 HIE_tdxHandleToSuperObject   gp_SuperObjPersoGenerated[MAX_TEXTAFFICHE];
 BOOL g_bFreeTextAfficheBlocs[MAX_TEXTAFFICHE];
@@ -723,6 +722,9 @@ void __cdecl fn_vImplementFirstTimeChannelCreation(MS_tdxHandleTo3dData h_Curren
     fn_v3dDataSetFirstActiveChannel(h_Current3dData, hChannelArray);
 }
 
+/* 0x0040F140 */
+HIE_tdxHandleToSuperObject __cdecl PLA_fn_hFindNextFreeSupObj(void);
+
 /* 0x00409500 */
 void __cdecl fn_vImplementChannelUpdate(HIE_tdstSuperObject *p_stSO, short wChannelIndex,
                                              short wSourceObject, MTH_tdxReal xBaseCharX,
@@ -735,7 +737,6 @@ void __cdecl fn_vImplementChannelUpdate(HIE_tdstSuperObject *p_stSO, short wChan
     HIE_tdstSuperObject           *p_stSO_Child;
     POS_tdstCompletePosition      *hChannelLocalMatrix;
     struct tdstObjectsTableElement_ *d_stCurrentObjectsTable;
-    MTH_tdxReal                   xHalfCharWidth;
 
     h_Current3dData         = M_GetMSHandle(p_stSO, 3dData);
     /* 0x409507 */
@@ -789,9 +790,9 @@ void __cdecl fn_vImplementChannelUpdate(HIE_tdstSuperObject *p_stSO, short wChan
 
         hChannelLocalMatrix = HIE_fn_hGetSuperObjectMatrix(p_stSO_Child);
 
-        xHalfCharWidth = xCurCharWidth * 0.5f;
         MTH3D_M_vSetVectorElements(&stV1,
-                                   (xHalfCharWidth + RND_fn_xGetRealRandomValue(gs_hRandomHandleForTFMT, MTH_M_xNeg(xRandomPosRadius), xRandomPosRadius)) + xBaseCharX,
+                                   MTH_M_xAdd(MTH_M_xAdd(xBaseCharX, RND_fn_xGetRealRandomValue(gs_hRandomHandleForTFMT, MTH_M_xNeg(xRandomPosRadius), xRandomPosRadius)),
+                                              MTH_M_xMul(xCurCharWidth, MTH_M_xConstFloatToReal(0.5f))),
                                    MTH_C_ZERO,
                                    MTH_M_xAdd(xBaseCharZ, RND_fn_xGetRealRandomValue(gs_hRandomHandleForTFMT, MTH_M_xNeg(xRandomPosRadius), xRandomPosRadius)));
         POS_fn_vSetTranslationVector(hChannelLocalMatrix, &stV1);

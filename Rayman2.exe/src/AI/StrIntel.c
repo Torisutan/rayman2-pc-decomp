@@ -1,10 +1,11 @@
 #include <stddef.h>
 
-#include "ACP/ACP_types.h"
-#include "AI/AI_types.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
+#include "AI.h"
 #include "AI/StrIntel.h"
 #include "ERM/CpaError.h"
-#include "MMG/MMG_globals.h"
+#include "MMG/ErrMmg.h"
 #include "AI/AI_Erm.h"
 #include "AI/AIMacros.h"
 

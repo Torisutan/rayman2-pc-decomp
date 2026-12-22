@@ -26,6 +26,13 @@ void CAM_fn_vComputeCameraSystemAxis
 	MTH3D_tdstVector			*_p_stAxisZ
 );
 
+DNM_tdstDynamics * __cdecl DNM_p_stDynamicsCameraMechanics(
+    DNM_tdstDynamics *_p_stDynamics,
+    HIE_tdstSuperObject *_hSupObj,
+    DNM_tdstParsingDatas *_p_stParsingDatas,
+    void *_h_MecIdCard,
+    MTH_tdxReal _xDT);
+
 /* 0x00433390 */
 extern MTH_tdxReal	CAM_fn_xComputeHorizontalAngle(MTH3D_tdstVector *, MTH3D_tdstVector *, MTH3D_tdstVector *);
 extern MTH_tdxReal	CAM_fn_xComputeVerticalAngle(MTH3D_tdstVector *, MTH3D_tdstVector *, MTH3D_tdstVector *);

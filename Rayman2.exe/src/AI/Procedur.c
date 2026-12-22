@@ -1,13 +1,17 @@
 #include <string.h>
-#include "MMG/MMG_globals.h"
-#include "MMG/SNA_reloc.h"
-#include "AI/AI_types.h"
+#include "MMG/Specif/PC_Stub.h"
+#include "MMG/Specif/PC_SNAReloc.h"
+#include "AI.h"
+#include "AI/Specif/PC_Procedur.h"
+#include "AI/Action.h"
+#include "AI/ProtProc.h"
 #include "AI/AI_Struc.h"
 #include "AI/DsgMem.h"
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 #include "GAM/ZdxStuff.h"
 #include "GAM/Actions/StdGame.h"
-#include "GAM/GAM_globals.h"
+#include "acp_opfi.h"
+#include "GLI/Specif/PC_Globals.h"
 
 #include "AI/ProtVar.h"
 
@@ -21,11 +25,13 @@ void *MMG_PC_g_pvTamperExitC;     /* 0x00510C4C */
 #define MMG_PC_C_lTamperIntelligenceShift  0x60
 #define MMG_PC_C_lTamperDsgMemShift        0x78
 
-#include "AI/AI_types.h"
 #include "GAM/GameEng.h"
 #include "AI/StrIntel.h"
 #include "AI/EnumType.h"
-#include "GMT/GMT_types.h"
+#include "HDL/GmtHandl.h"
+#include "MEC/hMecMatC.h"
+#include "GMT/GmtProto.h"
+#include "GMT/GmtStruc.h"
 #include "GAM/Actions/CollSet.h"
 #include "ERM/CpaError.h"
 #include <ctype.h>
@@ -33,19 +39,16 @@ void *MMG_PC_g_pvTamperExitC;     /* 0x00510C4C */
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-#include "MMG/MMG_globals.h"
-#include "AI/AI_globals.h"
 #include "AI/DataRay2.h"
 #include "AI/Procedur.h"
 #include "AI/GSParam.h"
-#include "GAM/GAM_types.h"
 #include "GAM/Actions/StdGame.h"
 #include "GAM/PlayAnim.h"
 #include "GAM/Actions/cineinfo.h"
 #include "GAM/ToolCam.h"
 #include "AI/CAM_Tool.h"
 #include "GAM/TYPECAM.H"
-#include "HIE/HIE_types.h"
+#include "SPO.h"
 #include "GAM/Actions/MSMag.h"
 #include "GAM/Actions/MSWay.h"
 #include "GAM/Actions/MSPrtSrc.h"
@@ -57,20 +60,18 @@ void *MMG_PC_g_pvTamperExitC;     /* 0x00510C4C */
 #include "GAM/Caps.h"
 #include "GLI/Camera.h"
 #include "GLI/light.h"
-#include "GLI/GLI_globals.h"
 #include "GAM/Micros.h"
 #include "MEC/MECPfm.h"
 #include "AI/WPgraphe.h"
 #include "GAM/Actions/MSlight.h"
 #include "AI/CAM_Tool.h"
 #include "GEO/GeoObj.h"
-#include "MEC/MEC.h"
 #include "MEC/DNMSurSt.h"
 #include "MEC/MECTools.h"
 #include "GMT/GmtFunct.h"
 #include "SCT/Sector.h"
 #include "SCT/SectExt.h"
-#include "MTH/MTH_xNeg.h"
+#include "MTH/MTH_flt.h"
 #if defined(RAYMAN2_LANGUAGE_ONCE)
 #include "GAM/GAM_langonce.h"
 #endif
@@ -105,11 +106,25 @@ tdstNodeInterpret *__cdecl fn_p_stSubHitPointsMax( HIE_tdstSuperObject *p_SuperO
 #include "GAM/Actions/3dData.h"
 
 #include "AI/AITools.h"
-#include "PRT/PRT_types.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
+#include "MTH/MTH3D.h"
+#include "MTH/MTH2D.h"
+#include "GEO.h"
+#include "POS.h"
+#include "PRT/PrtSrc.h"
+#include "PRT/PrtSyst.h"
+#include "PRT/PointPrt.h"
+#include "PRT/SegmtPrt.h"
+#include "PRT/SprtPrt.h"
 
 #define TEXT_MAX_PARAMETERS 10
 int		TEXT_gai_IntParameters[TEXT_MAX_PARAMETERS];
 float	TEXT_gaf_FloatParameters[TEXT_MAX_PARAMETERS];
+
+long AI_PAD_lCurXValue;
+
+long AI_PAD_lCurYValue;
 
 #include "AI/CFast.h"
 #define AI_M_ucGetProcedureUltra(eProcedureId)   (a_stProcedureTable[eProcedureId].bUltraProcedureFlag)
@@ -212,10 +227,9 @@ void __cdecl MMG_PC_fn_vFillTamperApiTable(unsigned long *_p_ulTable)
 void __cdecl MMG_PC_fn_vInstallTableDsgVars(AI_tdstMind *p_stMind)
 {
     tdstGetSetParam stVal;
-    unsigned long ulSlot;
-    unsigned long ulIdx;
-    long *p_lDst1;
-    long *p_lDst2;
+    unsigned char ucSlot;
+    long *p_lVar;
+    long *p_lState;
 
     if (SNA_g_lProtectionGate != 0) {
         __asm { mov dword ptr [MMG_PC_g_pvTamperResumeA], offset L_PC_body }
@@ -226,22 +240,17 @@ L_PC_body:
     if (p_stMind != NULL) {
         if (fn_ucGetDsgVarInteger((long *)M_GetDsgVarAddrDefault(p_stMind, 0), 0, &stVal) == 1
             && M_GetSetParam_lValue(&stVal) == 0) {
-            *(unsigned char *)&ulSlot = 0;
-            p_lDst1 = (long *)M_GetDsgVarAddrDefault(p_stMind, 1);
-            p_lDst2 = (long *)M_GetDsgVarAddrDefault(p_stMind, 3);
-            if (SNA_g_ulTableIndex > 0) {
-                ulIdx = 0;
-                do {
-                    M_Full_GetSetParam_Integer(&stVal, (long)SNA_PC_g_a_ulTableKey[ulIdx]);
-                    fn_ucSetDsgVarArray(p_lDst1, ulSlot, &stVal);
-                    M_Full_GetSetParam_Integer(&stVal, (long)SNA_PC_g_a_ulTableState[ulIdx]);
-                    fn_ucSetDsgVarArray(p_lDst2, ulSlot, &stVal);
-                    *(unsigned char *)&ulSlot += 1;
-                    ulIdx = ulSlot & 0xffu;
-                } while (ulIdx < SNA_g_ulTableIndex);
+            p_lVar = (long *)M_GetDsgVarAddrDefault(p_stMind, 1);
+            p_lState = (long *)M_GetDsgVarAddrDefault(p_stMind, 3);
+            for (ucSlot = 0; ucSlot < SNA_g_dwNumberOfRelocationTableLoaded; ucSlot++) {
+                M_Full_GetSetParam_Integer(&stVal, (long)SNA_PC_g_a_ulTableKey[ucSlot]);
+                fn_ucSetDsgVarArray(p_lVar, ucSlot, &stVal);
+                M_Full_GetSetParam_Integer(&stVal, (long)SNA_g_a_dwProtectKeyRelocationTableLoaded[ucSlot]);
+                fn_ucSetDsgVarArray(p_lState, ucSlot, &stVal);
             }
-            M_Full_GetSetParam_Integer(&stVal, (long)SNA_g_ulTableIndex);
-            fn_ucSetDsgVarInteger((long *)M_GetDsgVarAddrDefault(p_stMind, 2), 0, &stVal);
+            p_lVar = (long *)M_GetDsgVarAddrDefault(p_stMind, 2);
+            M_Full_GetSetParam_Integer(&stVal, (long)SNA_g_dwNumberOfRelocationTableLoaded);
+            fn_ucSetDsgVarInteger(p_lVar, 0, &stVal);
         }
     }
 L_PC_epi:;
@@ -281,7 +290,6 @@ void __cdecl MMG_PC_fn_vRunTamperCodeBlock(AI_tdstMind *p_stMind)
     }
 L_PC_body3:
     if (p_stMind != NULL) {
-        unsigned long x, y;
         /* 0x004673A0 */
         b = (unsigned long)M_GetDsgVarAddrInit(p_stMind, 0);
         if (b != 0
@@ -341,6 +349,10 @@ L_PC_epi3:;
 
 #pragma optimize("", on)
 
+extern HIE_tdstSuperObject *g_hCurrentSuperObjPerso;
+
+extern unsigned long g_ulOverRideRayTraceSpoMask;
+
 /* 0x004825B0 */
 static HIE_tdstSuperObject *AI_p_stResolveUltraPerso(
     unsigned char ucUltra, HIE_tdstSuperObject *p_SuperObjPerso)
@@ -357,7 +369,7 @@ static HIE_tdstSuperObject *AI_p_stResolveUltraPerso(
 #include "GLI/watrplan.h"
 
 #include "GAM/PlayAnim/PlayAnim.h"
-#include "DNM/DNM_types.h"
+#include "MEC.h"
 
 tdstNodeInterpret *AI_g_a_p_stLoopInit[50];
 long                  AI_g_a_lLoopCpt[50];
@@ -404,14 +416,15 @@ extern void fn_vAskToDisplayVignette(char *szName);
 #include "AI/CAM_Base.h"
 #include "HIE/HieSpObj.h"
 
-#include "RAY/RAY_Light.h"
+#include "RAY/Specif/PC_Light.h"
 #include "SPO/HieExt.h"
 
 #include "GAM/TextFrmt.h"
 
 #include "MOR/MOR.h"
 
-#include "GLI/Init_Gli_helpers.h"
+#include "GLI/Specif/PC_DisplayMode.h"
+#include "GLI/Specif/InitRast.h"
 
 #include "GAM/STRUCTUR/Engmode.h"
 
@@ -420,9 +433,9 @@ extern void fn_vAskToDisplayVignette(char *szName);
 #include "GAM/Micros.h"
 
 #include "SND/sndldbin.h"
+#include "SND/Specif/PC_Sndldbin.h"
 
-#include "GLI/Brightness.h"
-
+/* 0x0046FE00 */
 IPT_tdxHandleToEntryElement g_xJoystickAxeX=0;
 IPT_tdxHandleToEntryElement g_xJoystickAxeY=0;
 
@@ -517,6 +530,8 @@ tdstNodeInterpret *__cdecl fn_p_stMiscUltraProcedure(
     }
     return(p_stTree);
 }
+
+extern int iNumLoop;
 
 /* 0x00467770 */
 tdstNodeInterpret *__cdecl fn_p_stMiscNoProcedure(
@@ -2173,6 +2188,8 @@ tdstNodeInterpret *__cdecl fn_p_stCustomBitsProc(
   return p_stTree;
 }
 
+extern void GAM_fn_vWriteStringInUbiIniFile( char *_szKey, char *_szID, char *_szBuffer );
+
 /* 0x00469960 */
 tdstNodeInterpret *__cdecl fn_p_stStringProc(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
@@ -3665,6 +3682,10 @@ tdstNodeInterpret *__cdecl fn_p_stChangeLigthIntensity(
 
 	return(p_stTree);
 }
+
+extern MTH_tdxReal MEC_g_xBaseCoeff;   /* 0x004B72C4 */
+
+extern MTH_tdxReal MEC_g_xWalkCoeff;   /* 0x004B72C8 */
 
 /* 0x0046C710 */
 tdstNodeInterpret *__cdecl fn_p_SetMechanicRealParameter(
@@ -5783,24 +5804,11 @@ tdstNodeInterpret *__cdecl fn_p_stMiscProtectProcedure(
 {
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
     unsigned long         ulModule;
-    unsigned char        *p_ucStub;
-    unsigned char        *p_ucScrub;
-    void                 *hProcess;
     AI_tdstMind          *p_stMind;
     unsigned char         ucVarId;
     tdstGetSetParam    stParam;
 
-    MMG_PC_M_vStepLcg();
-    p_ucStub = &MMG_PC_g_uLcgPool.a_ucCode[(int)MMG_g_ulLCGState % MMG_PC_C_PoolSlots];
-    MMG_PC_M_vWriteStub(p_ucStub, MMG_PC_C_ImpGetModuleHandleA, 0xFF, 0xE0);
-    MMG_PC_M_vFlushPool(hProcess);
-    ulModule = (unsigned long)((void *(__stdcall *)(unsigned long))(void *)p_ucStub)(0);
-
-    for (p_ucScrub = p_ucStub; p_ucScrub < p_ucStub + MMG_PC_C_StubSize; p_ucScrub++)
-    {
-        MMG_PC_M_vStepLcg();
-        *p_ucScrub = (unsigned char)((int)MMG_g_ulLCGState % 0xff);
-    }
+    ulModule = (unsigned long)MMG_PC_fn_hGetModuleHandleA(NULL);
 
     if (eProcedureId != eProc_UpdateChecksum)
     {
@@ -6902,7 +6910,7 @@ tdstNodeInterpret *__cdecl fn_p_stFixePositionFade(
   POS_fn_vSetTranslationVector(hPersoGlobalMatrix,&stVertex);
 
   hPersoGlobalMatrix->ulType = 4;
-  hPersoGlobalMatrix->stTransformMatrixPriv.stCol_2.xZ = hPersoGlobalMatrix->stTransformMatrixPriv.stCol_0.xX = MTH_M_xMul(g_stEngineStructure.stFixViewportAttr.dwWidth, (1.0f/640.0f));
+  hPersoGlobalMatrix->stTransformMatrixPriv.stCol_2.xZ = hPersoGlobalMatrix->stTransformMatrixPriv.stCol_0.xX = g_stEngineStructure.stFixViewportAttr.dwWidth * (1.0f/640.0f);
 
   return p_stTree;
 }
@@ -8252,5 +8260,5 @@ tdstNodeInterpret *__cdecl fn_p_stJFFTXTProcedure(
 }
 
 #include "IPO/IPOHandl.h"
-#include "IPO/IPOProto.h"
+#include "IPO/IPOFunct.h"
 #include "PO/POProto.h"

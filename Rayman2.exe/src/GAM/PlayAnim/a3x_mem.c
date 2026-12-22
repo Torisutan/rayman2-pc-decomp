@@ -1,8 +1,9 @@
-#include "GAM/GAM_types.h"
+#include "GAM.h"
+#include "MMG/Specif/PC_DscFile.h"
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"
 #include "GAM/PlayAnim/Interpol/a3x_cach.h"
-#include "MMG/MMG_alloc.h"
-#include "GEO/GEO_globals.h"
+#include "MMG/CpaMmg.h"
+#include "GEO/MMGGEO.h"
 #include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
 #include <stdio.h>

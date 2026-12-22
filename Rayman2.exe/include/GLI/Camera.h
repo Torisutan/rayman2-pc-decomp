@@ -1,6 +1,6 @@
 #pragma once
 
-#include "POS/POS_types.h"
+#include "POS.h"
 #include "GLI/vertex.h"
 #include "GLD/GLD_Pub.h"
 

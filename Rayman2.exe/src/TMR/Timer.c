@@ -1,5 +1,3 @@
-#include "GLI/int64_arithmetic.h"
-
 #include "acp_base.h"
 #include "ERM/CpaError.h"
 
@@ -7,15 +5,15 @@
 #include "TMR/errTmr.h"
 #undef __DeclareGlobalVariableErrTmr_h__
 #include "TMR/TMR.h"
-#include "GLI/int64_arithmetic.h"
+#include "TMR/Specif/PC_Timer.h"
 
 #ifdef ACP_PC_RETAIL_LAYOUT
 typedef int _tmr_size_check[(sizeof(tdstTimer) == 0x24) ? 1 : -1];
 #endif
 
-#include "GLI/cpu_timer.h"
+#include "TMR/TimerPrv.h"
 
-#include "TMR/TMR_globals.h"
+#include "TMR/Timer.h"
 
 unsigned long a3_ulTimerFrequency[3];
 unsigned long a3_ulEventFrequency[3];
@@ -28,19 +26,17 @@ short       TMR_g_wErmOK = 0;
 /* 0x004B9AA8 */
 unsigned short TMR_PC_g_bTimerPeriodSet = 0;
 
-#include "GLI/cpu_timer.h"
-#include "TMR/TMR_globals.h"
-#include "GLI/timer_sub2.h"
-#include "GLI/int64_arithmetic.h"
+unsigned long  TMR_PC_g_ulTimerPeriod;
+
+unsigned char TMR_PC_g_aucCpuVendor[16];
+
+long TMR_PC_g_ulCpuSignature;   /* 0x00516160 */
 
 #include <string.h>
 #include "ERM/CpaError.h"
 #include "TMR/errTmr.h"
 
 #include <mmsystem.h>
-
-#include "GLI/timer_sub2.h"
-#include "TMR/TMR_globals.h"
 
 #ifdef WIN32
 #define WIN32_LEAN_AND_MEAN
@@ -636,6 +632,7 @@ unsigned long __cdecl TMR_PC_fn_ulReadCpuVendorString(void)
 int __cdecl TMR_PC_fn_bIsTscUsableForVendor(void)
 {
     int bResult = 0;
+    long lCpuType;
 
     if (TMR_PC_fn_bHasCPUID())
     {
@@ -647,11 +644,14 @@ int __cdecl TMR_PC_fn_bIsTscUsableForVendor(void)
             switch ((TMR_PC_g_ulCpuSignature >> 8) & 0xf)
             {
             case 4:
+                lCpuType = 486;
                 break;
             case 5:
+                lCpuType = 586;
                 bResult = 1;
                 break;
             case 6:
+                lCpuType = 686;
                 bResult = 1;
                 break;
             }
@@ -661,7 +661,10 @@ int __cdecl TMR_PC_fn_bIsTscUsableForVendor(void)
             switch (TMR_PC_g_ulCpuSignature & 0xff0)
             {
             case 0x500:
+                lCpuType = 486;
+                break;
             case 0x510:
+                lCpuType = 586;
                 break;
             case 0x520:
             case 0x530:
@@ -669,6 +672,7 @@ int __cdecl TMR_PC_fn_bIsTscUsableForVendor(void)
             case 0x570:
             case 0x580:
             case 0x590:
+                lCpuType = 586;
                 bResult = 1;
                 break;
             }
@@ -678,10 +682,13 @@ int __cdecl TMR_PC_fn_bIsTscUsableForVendor(void)
             switch ((TMR_PC_g_ulCpuSignature >> 8) & 0xf)
             {
             case 4:
+                lCpuType = 486;
                 break;
             case 5:
+                lCpuType = 586;
                 break;
             case 6:
+                lCpuType = 686;
                 bResult = 1;
                 break;
             }

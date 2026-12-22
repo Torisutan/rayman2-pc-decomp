@@ -2,7 +2,13 @@
 #define GAM_ZDXSTUFF_MIRROR_H
 
 #include "LST/LstDef2.h"
-#include "GMT/GMT_types.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
+#include "HDL/GmtHandl.h"
+#include "MEC/hMecMatC.h"
+#include "GMT/GmtProto.h"
+#include "GMT/GmtStruc.h"
+#include "GMT/GmtFunct.h"
 #include "cpa_expt.h"
 
 #include "GAM/GAMHandl.h"
@@ -113,6 +119,8 @@ ACP_tdxBool fn_bIsCharacterTWODetectedByThisZddOfCharacterOne(
 ACP_tdxBool fn_bIsCharacterTWODetectedByCharacterOne(
             struct HIE_tdstSuperObject_ * _hCharacterONE,
             struct HIE_tdstSuperObject_ * _hCharacterTWO);
+
+void                fn_vFirstTimeInitCollisionGeometricObject(void); /* 0x0040dd40 */
 
 /* 0x0040DBB0 */
 ACP_tdxHandleOfObject fn_hStaticMakeOneObjectFromManyZdx(

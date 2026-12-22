@@ -1,3 +1,4 @@
+#include "acp_base.h"
 #ifdef WIN32
 #include <windows.h>
 #endif
@@ -9,9 +10,10 @@
 #include "MMG/ErrMmg.h"
 #undef __DeclareGlobalVariableErrMmg_h__
 
-#include "MMG/MMG_globals.h"
+#define __DeclareGlobalVariableInCpaMmg_h__
 #include "MMG/CpaMmg.h"
-#include "MMG/MMG_alloc.h"
+#undef __DeclareGlobalVariableInCpaMmg_h__
+
 #include "MMG/PrivMmg.h"
 
 #if !defined(U64) && !defined(NITRO)
@@ -27,8 +29,6 @@
 #include <string.h>
 #include <stdint.h>
 
-#include "MMG/MMG_alloc.h"
-#include "MMG/MMG_globals.h"
 #include "ERM/CpaError.h"
 #include "MMG/CpaMmg.h"
 #include "MMG/PrivMmg.h"
@@ -48,17 +48,12 @@ typedef struct MMG_tdstPoolMeta {
 #include <string.h>
 #include <stdint.h>
 
-#include "MMG/MMG_globals.h"
-#include "MMG/MMG_alloc.h"
 #include "ERM/CpaError.h"
 #include "MMG/CpaMmg.h"
 #include "MMG/PrivMmg.h"
 
 #include <string.h>
 
-#include "MMG/MMG_globals.h"
-#include "MMG/MMG_pubaccess.h"
-#include "MMG/MMG_alloc.h"
 #include "ERM/CpaError.h"
 #include "MMG/CpaMmg.h"
 

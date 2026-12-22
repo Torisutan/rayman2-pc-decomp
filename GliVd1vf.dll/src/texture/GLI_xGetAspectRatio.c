@@ -1,5 +1,5 @@
 #include "GliVd1vf/GliVd1vf_State.h"
-#include "GLI/GLI_types.h"
+#include "GLI.h"
 
 GrAspectRatio_t GLI_xGetAspectRatio(GLI_tdstTexture *p_stTexture)
 {
