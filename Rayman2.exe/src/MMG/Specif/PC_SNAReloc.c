@@ -915,13 +915,11 @@ L_body:
         SNA_PC_fn_bReadFile(hFile, &ulWord, 4, &dwRead, NULL);
         *p_ulOffset = (ulWord - a_ulHdr[0]) ^ a_ulHdr[1];
 
-        ulUnit = SNA_PC_g_ulUnitNumerator / SNA_PC_g_ulUnitDenominator;
-        lRem = *p_ulOffset / (ulUnit << 11);
-        if (lRem != 0)
-            lRem = MMG_PC_fn_lRandom(lRem);
+        ulUnit = (SNA_PC_g_ulUnitNumerator / SNA_PC_g_ulUnitDenominator) << 11;
+        lRem = MMG_PC_fn_lRandom(*p_ulOffset / ulUnit);
         SNA_PC_fn_dwSetFilePointer(hFile, *p_ulOffset, NULL, SNA_PC_C_ulSeekBegin);
         SNA_PC_fn_bReadFile(hFile, a_ucBufA, sizeof(a_ucBufA), &dwRead, NULL);
-        *p_ulOffset -= lRem * (ulUnit << 11);
+        *p_ulOffset -= lRem * ulUnit;
         MMG_PC_fn_bCloseHandle(hFile);
 
         sprintf(a_cPath, SNA_PC_szFmtCdLevels, g_cCDROM, fn_szGetLevelsDataPath(),

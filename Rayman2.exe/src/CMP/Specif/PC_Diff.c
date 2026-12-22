@@ -13,7 +13,7 @@ unsigned char SAI_PC_g_ucScrambleKey = 0x53;          /* 0x004A6798 */
 char SAI_PC_g_cEndOfStream = 0;
 int  SAI_PC_g_lNbScrambledBytes = 0;
 int  SAI_PC_g_lDataLength = 0;
-char SAI_PC_g_a256_a8_cBlockDictionary[256][8];                  /* 0x004F6760 */
+SAI_PC_tdstBlockBuffer SAI_PC_g_stBlockBuffer;       /* 0x004F6760 */
 
 signed char SAI_PC_g_cChecksum;                   /* 0x004F6F68 */
 
@@ -125,14 +125,12 @@ void SAI_PC_fn_vResetBlockDictionary(void)
 
     for (i = 0; i < 256; i++)
         for (j = 0; j < 8; j++)
-            SAI_PC_g_a256_a8_cBlockDictionary[i][j] = (char)i;
+            SAI_PC_g_stBlockBuffer.a_cDictionary[i * 8 + j] = (char)i;
     SAI_PC_g_lDataLength = 0;
     SAI_PC_g_lNbScrambledBytes = 0;
     SAI_PC_g_cEndOfStream = 0;
     SAI_PC_g_ucScrambleKey = 0x57;
 }
-
-char SAI_PC_g_a8_cCurrentBlock[8];                       /* 0x004F6F60 */
 
 /* 0x0048D6B0 */
 void SAI_PC_fn_vEncodeBlockDictionary(FILE *in, FILE *out)
@@ -145,6 +143,7 @@ void SAI_PC_fn_vEncodeBlockDictionary(FILE *in, FILE *out)
     int iIndex;
     int iScore;
     int k;
+    int iPos;
     int iBlock;
     int iBit;
     int iMask;
@@ -164,7 +163,7 @@ void SAI_PC_fn_vEncodeBlockDictionary(FILE *in, FILE *out)
                 iNbBytes = iCount;
                 break;
             }
-            SAI_PC_g_a8_cCurrentBlock[iCount] = (char)iChar;
+            SAI_PC_g_stBlockBuffer.a8_cCurrentBlock[iCount] = (char)iChar;
             iCount++;
         }
         if (iNbBytes == 0) {
@@ -174,8 +173,8 @@ void SAI_PC_fn_vEncodeBlockDictionary(FILE *in, FILE *out)
         iBestScore = -1;
         for (iIndex = 0; iIndex < 256; iIndex++) {
             iScore = 0;
-            for (k = 0; k < iNbBytes; k++) {
-                if (SAI_PC_g_a256_a8_cBlockDictionary[iIndex][k] == SAI_PC_g_a8_cCurrentBlock[k])
+            for (k = 0, iPos = iIndex * 8; k < iNbBytes; k++, iPos++) {
+                if (SAI_PC_g_stBlockBuffer.a_cDictionary[iPos] ==SAI_PC_g_stBlockBuffer.a8_cCurrentBlock[k])
                     iScore++;
             }
             if (iScore > iBestScore) {
@@ -190,14 +189,14 @@ void SAI_PC_fn_vEncodeBlockDictionary(FILE *in, FILE *out)
             iMask = 0;
             iBit = 1;
             for (k = iBlock * 8; k < iBlock * 8 + 8 && k < iNbBytes; k++) {
-                if (SAI_PC_g_a256_a8_cBlockDictionary[iBestIndex][k] != SAI_PC_g_a8_cCurrentBlock[k])
+                if (SAI_PC_g_stBlockBuffer.a_cDictionary[iBestIndex * 8 + k] != SAI_PC_g_stBlockBuffer.a8_cCurrentBlock[k])
                     iMask += iBit;
                 iBit *= 2;
             }
             SAI_PC_fn_lScrambledPutc(iMask, out);
             for (k = iBlock * 8; k < iBlock * 8 + 8; k++) {
                 if (iMask % 2 == 1)
-                    SAI_PC_fn_lScrambledPutc((int)SAI_PC_g_a8_cCurrentBlock[k], out);
+                    SAI_PC_fn_lScrambledPutc((int)SAI_PC_g_stBlockBuffer.a8_cCurrentBlock[k], out);
                 iMask /= 2;
             }
             if (iNbBytes < 8) {
@@ -205,7 +204,7 @@ void SAI_PC_fn_vEncodeBlockDictionary(FILE *in, FILE *out)
                 SAI_PC_g_cEndOfStream = 1;
             } else {
                 for (k = 0; k < 8; k++)
-                    SAI_PC_g_a256_a8_cBlockDictionary[iBestIndex][k] = SAI_PC_g_a8_cCurrentBlock[k];
+                    SAI_PC_g_stBlockBuffer.a_cDictionary[iBestIndex * 8 + k] = SAI_PC_g_stBlockBuffer.a8_cCurrentBlock[k];
             }
         }
     }
@@ -239,17 +238,17 @@ void SAI_PC_fn_vDecodeBlockDictionary(FILE *in, FILE *out)
             idx = SAI_PC_fn_lScrambledGetc(in);
             if (idx == -1) {
                 for (i = 0; i < 8; i++)
-                    SAI_PC_fn_lCountedPutc(SAI_PC_g_a8_cCurrentBlock[i], out);
+                    SAI_PC_fn_lCountedPutc(SAI_PC_g_stBlockBuffer.a8_cCurrentBlock[i], out);
                 SAI_PC_g_cEndOfStream = 1;
             } else {
                 mask = SAI_PC_fn_lScrambledGetc(in);
                 if (mask == -1) {
                     for (i = 0; i < idx; i++)
-                        SAI_PC_fn_lCountedPutc(SAI_PC_g_a8_cCurrentBlock[i], out);
+                        SAI_PC_fn_lCountedPutc(SAI_PC_g_stBlockBuffer.a8_cCurrentBlock[i], out);
                     SAI_PC_g_cEndOfStream = 1;
                 } else {
                     for (i = 0; i < 8; i++)
-                        SAI_PC_fn_lCountedPutc(SAI_PC_g_a8_cCurrentBlock[i], out);
+                        SAI_PC_fn_lCountedPutc(SAI_PC_g_stBlockBuffer.a8_cCurrentBlock[i], out);
                 }
             }
         }
@@ -262,8 +261,8 @@ void SAI_PC_fn_vDecodeBlockDictionary(FILE *in, FILE *out)
             hi = lo + 8;
             for (i = lo; i < hi; i++) {
                 if (mask % 2 == 1)
-                    SAI_PC_g_a256_a8_cBlockDictionary[idx][i] = (char)SAI_PC_fn_lScrambledGetc(in);
-                SAI_PC_g_a8_cCurrentBlock[i] = SAI_PC_g_a256_a8_cBlockDictionary[idx][i];
+                    SAI_PC_g_stBlockBuffer.a_cDictionary[idx * 8 + i] = (char)SAI_PC_fn_lScrambledGetc(in);
+                SAI_PC_g_stBlockBuffer.a8_cCurrentBlock[i] = SAI_PC_g_stBlockBuffer.a_cDictionary[idx * 8 + i];
                 mask /= 2;
             }
         }

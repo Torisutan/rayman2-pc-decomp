@@ -2468,7 +2468,7 @@
 "name": "GAM_PC_fn_ucSortSaveSlotsByDate",
 "src": "src/GAM/GamSave.c",
 "len": 455,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00410C50",
@@ -2481,8 +2481,8 @@
 "addr": "0x00410DB0",
 "name": "GAM_PC_fn_szFormatSaveSlotDate",
 "src": "src/GAM/GamSave.c",
-"len": 244,
-"verdict": "MISMATCH"
+"len": 261,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00410EC0",
@@ -11330,7 +11330,7 @@
 "name": "SNA_fn_hGetOffSetInBigFileWithSinusHeader",
 "src": "src/MMG/Specif/PC_SNAReloc.c",
 "len": 1748,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0044F220",
@@ -21528,8 +21528,8 @@
 "addr": "0x0048D6B0",
 "name": "SAI_PC_fn_vEncodeBlockDictionary",
 "src": "src/CMP/Specif/PC_Diff.c",
-"len": 473,
-"verdict": "MISMATCH"
+"len": 479,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0048D890",

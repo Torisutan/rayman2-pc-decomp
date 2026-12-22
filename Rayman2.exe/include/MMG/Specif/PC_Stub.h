@@ -12,7 +12,9 @@ __inline unsigned int __cdecl MMG_PC_fn_ulStepLcgState(void)
 
 static __inline long MMG_PC_fn_lRandom(long lMax)
 {
-    return lMax != 0 ? (int)MMG_PC_fn_ulStepLcgState() % lMax : 0;
+    if (lMax == 0)
+        return 0;
+    return (int)MMG_PC_fn_ulStepLcgState() % lMax;
 }
 
 static __inline unsigned char *MMG_PC_fn_p_ucRandomSlot(void)

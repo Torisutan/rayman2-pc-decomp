@@ -9,7 +9,13 @@ extern int  SAI_PC_g_lNbScrambledBytes;                    /* 0x004B9C3C */
 
 extern int  SAI_PC_g_lDataLength;                          /* 0x004B9C40 */
 
-extern char SAI_PC_g_a256_a8_cBlockDictionary[256][8];     /* 0x004F6760 */
+typedef struct SAI_PC_tdstBlockBuffer_
+{
+    char a_cDictionary[256 * 8];
+    char a8_cCurrentBlock[8];
+} SAI_PC_tdstBlockBuffer;
+
+extern SAI_PC_tdstBlockBuffer SAI_PC_g_stBlockBuffer;      /* 0x004F6760 */
 
 extern signed char SAI_PC_g_cChecksum;                     /* 0x004F6F68 */
 
@@ -32,8 +38,6 @@ int  SAI_PC_fn_lScrambledGetc(FILE *f);                          /* 0x0048D5A0 *
 int  SAI_PC_fn_lCountedPutc(int c, FILE *f);                     /* 0x0048D610 */
 
 void SAI_PC_fn_vResetBlockDictionary(void);                      /* 0x0048D660 */
-
-extern char SAI_PC_g_a8_cCurrentBlock[8];                        /* 0x004F6F60 */
 
 void SAI_PC_fn_vEncodeBlockDictionary(FILE *in, FILE *out);      /* 0x0048D6B0 */
 

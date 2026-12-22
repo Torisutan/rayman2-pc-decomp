@@ -293,9 +293,9 @@ unsigned char __cdecl GAM_PC_fn_ucSortSaveSlotsByDate(void)
             sprintf(szPathB, "%s\\%s%i", FIL_PC_fn_szGetDirectoryOfSaveGame(), "Slot", (int)p_stNodeB->lSlotId);
             if (GAM_PC_fn_lCompareSaveSlotDates(szPathA, szPathB) != 0)
             {
+                bSwapped = 1;
                 lSlotId = p_stNodeA->lSlotId;
                 strcpy(szTmpName, p_stNodeA->szNameScore);
-                bSwapped = 1;   /* 0x410B72 */
                 strcpy(szTmpScore, p_stNodeA->szScoreTail);
                 p_stNodeA->lSlotId = p_stNodeB->lSlotId;
                 strcpy(p_stNodeA->szNameScore, p_stNodeB->szNameScore);
@@ -368,11 +368,16 @@ char *__cdecl GAM_PC_fn_szFormatSaveSlotDate(long lSlotId)
         hFind = _findfirst(szDir, &stFind);
         if (hFind == -1)
             return NULL;
+        if ((stFind.attrib & _A_RDONLY) == _A_RDONLY)
+            _chmod(szDir, _S_IREAD | _S_IWRITE);
+        p_stTime = localtime(&stFind.time_write);
     }
-    if ((stFind.attrib & _A_RDONLY) == _A_RDONLY)
-        _chmod(szDir, _S_IREAD | _S_IWRITE);
+    else {
+        if ((stFind.attrib & _A_RDONLY) == _A_RDONLY)
+            _chmod(szDir, _S_IREAD | _S_IWRITE);
+        p_stTime = localtime(&stFind.time_write);
+    }
 
-    p_stTime = localtime(&stFind.time_write);
     sprintf(szDir, "%02i;%02i %i=%02i",
             p_stTime->tm_mday, p_stTime->tm_mon + 1,
             p_stTime->tm_hour, p_stTime->tm_min);
