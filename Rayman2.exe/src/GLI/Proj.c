@@ -90,7 +90,7 @@ void __cdecl GLI_xSerialProjection ( struct GLI_tdstCamera_ *p_stCam ,
 }
 
 void __cdecl GLI_xSerialDotProductAligned(long lNbOfValues, GLI_tdstAligned3DVector *p_stSrc,
-                                                 float *p_xDst, float *p_xVec)
+                                                 float *p_xDst, float *p_xVec, long lSizeOfDst)
 {
     float *p_xEnd = p_xDst + lNbOfValues;
     if (p_xDst < p_xEnd) {

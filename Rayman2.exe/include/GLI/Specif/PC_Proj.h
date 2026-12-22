@@ -2,7 +2,7 @@
 #define GLI_SPECIF_PC_PROJ_H
 #include "GLI/Specif/PC_BigGlobals.h"
 
-void __cdecl GLI_xSerialDotProductAligned(long lNbOfValues, struct GLI_tdstAligned3DVector_ *p_stSrc, float *p_xDst, float *p_xVec);
+void __cdecl GLI_xSerialDotProductAligned(long lNbOfValues, struct GLI_tdstAligned3DVector_ *p_stSrc, float *p_xDst, float *p_xVec, long lSizeOfDst);
 
 void GLI_xSerialLinearOp ( long lNbOfVertex , struct MTH3D_tdstVector_ *p_stSource , struct GLI_tdstAligned3DVector_ *p_stDest , struct POS_stCompletePosition *p_stMatrix );
 

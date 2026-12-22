@@ -3,6 +3,7 @@
 
 #include "acp_base.h"
 #include "HDL/HDL.h"
+#include "HDL/GmtHandl.h"
 #include "MTH/MTH3D.h"
 
 typedef struct tdstFootPath_
@@ -16,8 +17,8 @@ typedef struct tdstFootPath_
     MTH3D_tdstVector  a2_stOffset[2];
     float             a2_xScale[2];
     ACP_tdxHandleOfObject a8_hGeomObj[8];
-    void             *hFootPrintMaterial;
-    unsigned long     xConsiderMaterial;
+    GMT_tdxHandleToGameMaterial hFootPrintMaterial;
+    GMT_tdxMask       xConsiderMaterial;
 } tdstFootPath;
 
 typedef struct tdstWaterFoam_

@@ -5,7 +5,7 @@ the original binary that this decompilation keeps so the build stays byte-identi
 belong after the match (a source port fixes them in its own tree). Source of each row: a
 comment `RETAIL BUG: ...` at the given file:line.
 
-45 entries.
+48 entries.
 
 module | function | retail address | file:line | note
 ---|---|---|---|---
@@ -28,8 +28,11 @@ Rayman2.exe | GAM_fn_vReadUbiIniFileForGame | 0x00405A30 | Rayman2/src/GAM/Basic
 Rayman2.exe | GAM_PC_fn_szFormatSaveSlotDate | 0x00410DB0 | Rayman2/src/GAM/GamSave.c:495 | RETAIL BUG: the date is formatted into the stack buffer szDir and szDir is returned (0x410DB0): a dangling pointer. Harmless in practice, the sole caller (fn_p_stNamesFunc GetSlotDate) strncpy's it at once; kept until match.
 Rayman2.exe | fn_vEngine | 0x0040ADA0 | Rayman2/src/GAM/GameEng.c:811 | RETAIL BUG: the magnet gate tests stack garbage, so magnets are treated or skipped at random; every engine frame; kept until match.
 Rayman2.exe | GAM_PC_fn_vCreateEngineThread | 0x00401510 | Rayman2/src/GAM/GameITF.c:1229 | Retail bug kept: a thread handle is passed to the process-priority API (the call fails, priority unchanged).
+Rayman2.exe | fn_vUpdateFrameMatrix | 0x0041A610 | Rayman2/src/GAM/PlayAnim/a3x_intn.c:455 | RETAIL BUG (kept): SEB_xTypeHierarchized is 0x0800 and ACP_tdxBool one byte, the cast always gives 0 and the interpolation with hierarchy is never used.
 Rayman2.exe | fn_v_InitInterpol | 0x00406820 | Rayman2/src/GAM/PlayAnim/a3x_mem.c:124 | The 72-char message overflows it on the zero-count path (broken Game.dsc only): a retail bug, kept.
+Rayman2.exe | fn_v_FootPath_Compute | 0x0040C530 | Rayman2/src/GAM/effect.c:153 | RETAIL BUG (kept): nothing looks for the ground under the foot any more, xHit stays FALSE, the loop ends at the first corner and no foot print is ever added; retail has only the code up to that test.
 Rayman2.exe | GLI_vAdjustCameraToMirror | 0x00423050 | Rayman2/src/GLI/Camera.c:540 | Retail bug kept (PC and iOS): the y maximum starts from the clip LEFT edge. ==========================================================================
+Rayman2.exe | GLI_vSendObjectToParallelLightOtherType | 0x00428970 | Rayman2/src/GLI/Light.c:1413 | RETAIL BUG (kept): the test is the wrong way round, an object whose sphere touches the light's sphere is left out and a far one goes through the vertex loop.
 Rayman2.exe | GLD_vGetFrontBufferIn24BitsAA | 0x0042BD20 | Rayman2/src/GLI/PixFmt.c:534 | RETAIL BUG: returns without GLD_bWriteToViewportFinished2D (iOS too)
 Rayman2.exe | GLI_vDivideBitmapSurfaceBy2Palette | 0x00425D10 | Rayman2/src/GLI/Tex.c:693 | RETAIL BUG (iOS 0x000cb3b0 too): ulBest is never set first. When no palette entry is nearer than 10000 (squared YIQ distance) the pixel takes the previous pixel's index, or for the first one what the register held; sparse palettes whose 2x2 average falls between entries (black/white -> grey) hit it; kept until match.
 Rayman2.exe | GLI_xLoadTextureTGA | 0x00426050 | Rayman2/src/GLI/Tex.c:831 | RETAIL BUG: stGF.stFileHeader.lChromakeyIndex is never set, here and in GLI_xLoadTextureBMP, but the loader compares it with -1; it only decides if the unused key colour is cleared; every load; kept until match.

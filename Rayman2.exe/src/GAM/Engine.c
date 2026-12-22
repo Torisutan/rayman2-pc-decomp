@@ -130,24 +130,24 @@ void fn_vChooseTheGoodInit(void)
         int           lRNGCount = g_stEngineStructure.ucNumberOfLevels;
         int           lSeed;
 
-        /* 0x404739 */
         if (lRNGCount != 0)
         {
             lSeed = MMG_g_ulLCGState;
             MMG_PC_M_vStepLcgSeed(lSeed);
-            SNA_g_ucNextRelocationTableToLoad = (unsigned char)(lSeed % lRNGCount);
+            lRNGCount = lSeed % lRNGCount;
         }
         else
         {
             lSeed = MMG_g_ulLCGState;
-            SNA_g_ucNextRelocationTableToLoad = 0;
+            lRNGCount = 0;
         }
+        SNA_g_ucNextRelocationTableToLoad = (unsigned char)lRNGCount;
         MMG_PC_M_vStepLcgSeed(lSeed);
         SNA_PC_g_ucNextRelocationTableKind = (unsigned char)(lSeed % 3);
-        MMG_PC_M_vStepLcgSeed(lSeed);
         MMG_g_ulLCGState = lSeed;
+        MMG_PC_M_vStepLcg();
         SNA_g_dwNumberOfRelocationTableLoaded = 0;
-        GAM_PC_g_ucAlwaysSpawnCounter = (unsigned char)(lSeed % 0x14);
+        GAM_PC_g_ucAlwaysSpawnCounter = (unsigned char)((int)MMG_g_ulLCGState % 20);
 
         GAM_fn_vActualizeAllGameViewportSize();
         fn_vInitGameLoop();                      /* 0x004030c0 */

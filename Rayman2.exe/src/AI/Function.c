@@ -5031,12 +5031,11 @@ tdstNodeInterpret *__cdecl fn_p_stComputeProtectKey(
 tdstNodeInterpret *__cdecl fn_p_stComputeXor(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
+    tdstGetSetParam       stParam1, stParam2;
     enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree-1);
     unsigned long         ulResult = 0;
     unsigned long         ulModule;
     unsigned long         ulValue1;
-    tdstGetSetParam    stParam1;
-    tdstGetSetParam    stParam2;
 
     ulModule = (unsigned long)MMG_PC_fn_hGetModuleHandleA(NULL);
 
@@ -6534,8 +6533,9 @@ tdstNodeInterpret *__cdecl fn_p_stSaveGameFunction(
 
             case AI_PC_C_bSaveCurrentGameOptions:
                 bReturn = GAM_PC_fn_ulEraseSaveSlotDir(lSlotId);
-                g_stGameOptions.ulCurrentSlot = lSlotId;
-                if (GAM_PC_g_ulSaveSlotCount2 == 0)
+                if (GAM_PC_g_ulSaveSlotCount2 != 0)
+                    g_stGameOptions.ulCurrentSlot = lSlotId;
+                else
                     g_stGameOptions.ulCurrentSlot = 1;
                 fn_bSaveCurrentGameOptions();
                 g_bReInitAllDynamicActors = 1;

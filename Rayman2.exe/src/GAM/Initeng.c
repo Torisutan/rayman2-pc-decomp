@@ -586,6 +586,7 @@ void fn_vInitLevelLoop(void)
     char  szSaveNextName[260];
     tdstEngineTimerStructure stSaveEngineTimer;
     int   iIndex;
+    unsigned long ulResetPos;
     void *hSaveDrawSem;
     GLI_tdstCamera *p_stCam;
     char  cTableId;
@@ -683,8 +684,8 @@ void fn_vInitLevelLoop(void)
         gp_stInactiveDynamicWorld = (HIE_tdstSuperObject *)SNA_fn_vReadPointerFromGlobalPointersFile();
         {
             unsigned long v = SNA_fn_vReadPointerFromGlobalPointersFile();
+            SECT_hFatherSector = (HIE_tdstSuperObject *)v;               /* 0x403B89 */
             g_hLoadedSuperObjectRoot = (HIE_tdxHandleToSuperObject)v;
-            SECT_hFatherSector = (HIE_tdstSuperObject *)v;
         }
         gs_hFirstSubMapPosition = (GAM_PC_tdstMapLinkPos *)SNA_fn_vReadPointerFromGlobalPointersFile();
         SNA_fn_vReadStructureFromGlobalPointersFile((void *)&g_stAlways, sizeof(g_stAlways));   /* 0x004a6b18 */
@@ -770,14 +771,13 @@ void fn_vInitLevelLoop(void)
             unsigned char ucSaveFa5;
             MTH_tdxReal xSaveNear;
 
-            /* 0x403ca3 */
-            strcpy(szSaveFirstName, g_stEngineStructure.szFirstLevelName);
             hSaveLevelNameList = g_stEngineStructure.hLevelNameList;
             ucSaveMode = g_stEngineStructure.eEngineMode;
+            strcpy(szSaveFirstName, g_stEngineStructure.szFirstLevelName);
             strcpy(szSaveNextName,  g_stEngineStructure.szNextLevelName);
+            hSaveDrawSem = g_stEngineStructure.hDrawSem;
             ucSaveFa4  = g_stEngineStructure.ucPreviousLevel;
             ucSaveFa5  = g_stEngineStructure.ucExitIdToQuitPrevLevel;
-            hSaveDrawSem = g_stEngineStructure.hDrawSem;
             xSaveNear = ((GLI_tdstSpecificAttributesFor3D *)g_stEngineStructure.stFixViewportAttr.p_vSpecificToXD)->xNear;
             memcpy(&stSaveEngineTimer, &g_stEngineStructure.stEngineTimer, sizeof(g_stEngineStructure.stEngineTimer));
 
@@ -831,30 +831,42 @@ void fn_vInitLevelLoop(void)
         SNA_fn_vReadPointerFromGlobalPointersFile();
 
         SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(tdstStacks, eStackNbMax, sizeof(tdstStackInfos));
-        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_stA3dGENERAL[tdstStacks[eStackA3dGENERAL].ulResetPos],
-                          (int)(tdstStacks[eStackA3dGENERAL].ulStackPos - tdstStacks[eStackA3dGENERAL].ulResetPos), sizeof(tdstA3dGENERAL));
-        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_a3_xVectors[tdstStacks[eStackVertexes].ulResetPos],
-                          (int)(tdstStacks[eStackVertexes].ulStackPos - tdstStacks[eStackVertexes].ulResetPos), sizeof(tdxVector3));
-        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_a4_xQuaternions[tdstStacks[eStackQuaternions].ulResetPos],
-                          (int)(tdstStacks[eStackQuaternions].ulStackPos - tdstStacks[eStackQuaternions].ulResetPos), sizeof(tdxSShortQuater4));
-        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_stHierarchies[tdstStacks[eStackHierarchies].ulResetPos],
-                          (int)(tdstStacks[eStackHierarchies].ulStackPos - tdstStacks[eStackHierarchies].ulResetPos), sizeof(tdstHierarchy));
-        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_stNTTO[tdstStacks[eStackNTTO].ulResetPos],
-                          (int)(tdstStacks[eStackNTTO].ulStackPos - tdstStacks[eStackNTTO].ulResetPos), sizeof(tdstNTTO));
-        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_stOnlyFrames[tdstStacks[eStackOnlyFrames].ulResetPos],
-                          (int)(tdstStacks[eStackOnlyFrames].ulStackPos - tdstStacks[eStackOnlyFrames].ulResetPos), sizeof(tdstOnlyFrame));
-        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_stChannels[tdstStacks[eStackChannels].ulResetPos],
-                          (int)(tdstStacks[eStackChannels].ulStackPos - tdstStacks[eStackChannels].ulResetPos), sizeof(tdstChannel));
-        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_stFrames[tdstStacks[eStackFrames].ulResetPos],
-                          (int)(tdstStacks[eStackFrames].ulStackPos - tdstStacks[eStackFrames].ulResetPos), sizeof(tdstFrame));
-        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_stFramesKF[tdstStacks[eStackFramesKF].ulResetPos],
-                          (int)(tdstStacks[eStackFramesKF].ulStackPos - tdstStacks[eStackFramesKF].ulResetPos), sizeof(tdstFrameKF));
-        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_stKeyFrames[tdstStacks[eStackKeyFrames].ulResetPos],
-                          (int)(tdstStacks[eStackKeyFrames].ulStackPos - tdstStacks[eStackKeyFrames].ulResetPos), sizeof(tdstKeyFrame));
-        SNA_fn_vReadArrayFromGlobalPointersFile((int *)&p_stEvents[tdstStacks[eStackEvents].ulResetPos],
-                          (int)(tdstStacks[eStackEvents].ulStackPos - tdstStacks[eStackEvents].ulResetPos), sizeof(tdstEvent));
-        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_stMorphData[tdstStacks[eStackMorphData].ulResetPos],
-                          (int)(tdstStacks[eStackMorphData].ulStackPos - tdstStacks[eStackMorphData].ulResetPos), sizeof(tdstMorphData));
+        ulResetPos = tdstStacks[eStackA3dGENERAL].ulResetPos;
+        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_stA3dGENERAL[ulResetPos],
+                          (int)(tdstStacks[eStackA3dGENERAL].ulStackPos - ulResetPos), sizeof(tdstA3dGENERAL));
+        ulResetPos = tdstStacks[eStackVertexes].ulResetPos;
+        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_a3_xVectors[ulResetPos],
+                          (int)(tdstStacks[eStackVertexes].ulStackPos - ulResetPos), sizeof(tdxVector3));
+        ulResetPos = tdstStacks[eStackQuaternions].ulResetPos;
+        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_a4_xQuaternions[ulResetPos],
+                          (int)(tdstStacks[eStackQuaternions].ulStackPos - ulResetPos), sizeof(tdxSShortQuater4));
+        ulResetPos = tdstStacks[eStackHierarchies].ulResetPos;
+        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_stHierarchies[ulResetPos],
+                          (int)(tdstStacks[eStackHierarchies].ulStackPos - ulResetPos), sizeof(tdstHierarchy));
+        ulResetPos = tdstStacks[eStackNTTO].ulResetPos;
+        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_stNTTO[ulResetPos],
+                          (int)(tdstStacks[eStackNTTO].ulStackPos - ulResetPos), sizeof(tdstNTTO));
+        ulResetPos = tdstStacks[eStackOnlyFrames].ulResetPos;
+        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_stOnlyFrames[ulResetPos],
+                          (int)(tdstStacks[eStackOnlyFrames].ulStackPos - ulResetPos), sizeof(tdstOnlyFrame));
+        ulResetPos = tdstStacks[eStackChannels].ulResetPos;
+        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_stChannels[ulResetPos],
+                          (int)(tdstStacks[eStackChannels].ulStackPos - ulResetPos), sizeof(tdstChannel));
+        ulResetPos = tdstStacks[eStackFrames].ulResetPos;
+        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_stFrames[ulResetPos],
+                          (int)(tdstStacks[eStackFrames].ulStackPos - ulResetPos), sizeof(tdstFrame));
+        ulResetPos = tdstStacks[eStackFramesKF].ulResetPos;
+        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_stFramesKF[ulResetPos],
+                          (int)(tdstStacks[eStackFramesKF].ulStackPos - ulResetPos), sizeof(tdstFrameKF));
+        ulResetPos = tdstStacks[eStackKeyFrames].ulResetPos;
+        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_stKeyFrames[ulResetPos],
+                          (int)(tdstStacks[eStackKeyFrames].ulStackPos - ulResetPos), sizeof(tdstKeyFrame));
+        ulResetPos = tdstStacks[eStackEvents].ulResetPos;
+        SNA_fn_vReadArrayFromGlobalPointersFile((int *)&p_stEvents[ulResetPos],
+                          (int)(tdstStacks[eStackEvents].ulStackPos - ulResetPos), sizeof(tdstEvent));
+        ulResetPos = tdstStacks[eStackMorphData].ulResetPos;
+        SNA_fn_vReadArrayWithoutPointerFromGlobalPointersFile(&p_stMorphData[ulResetPos],
+                          (int)(tdstStacks[eStackMorphData].ulStackPos - ulResetPos), sizeof(tdstMorphData));
 
         g_AlphabetCharacterPointer = (void *)SNA_fn_vReadPointerFromGlobalPointersFile();
         GLI_g_hMenuBackgroundObject = (struct GEO_tdstGeometricObject_ *)SNA_fn_vReadPointerFromGlobalPointersFile();

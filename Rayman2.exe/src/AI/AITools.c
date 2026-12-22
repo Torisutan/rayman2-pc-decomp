@@ -85,7 +85,6 @@ MTH_tdxReal __cdecl fn_xDistanceBetweenPersoAndWP(HIE_tdstSuperObject *p_SuperOb
 MTH_tdxReal fn_xInternalDistance(MTH3D_tdstVector *p_stVector, unsigned char ucFlags)
 {
     MTH_tdxReal xX, xY, xZ;
-    MTH3D_tdstVector stVec = *p_stVector;
 
     xX = MTH3D_M_xGetXofVector(p_stVector);
     xY = MTH3D_M_xGetYofVector(p_stVector);
@@ -102,19 +101,16 @@ MTH_tdxReal fn_xInternalDistance(MTH3D_tdstVector *p_stVector, unsigned char ucF
             return (xZ);
 
         case C_DISTANCE_XY:
-            stVec.xZ = MTH_C_ZERO;
-            return MTH3D_M_xNormVector(&stVec);
+            return MTH_M_xSqrt(MTH_M_xAdd(MTH_M_xSqr(xX), MTH_M_xSqr(xY)));
         case C_DISTANCE_XZ:
-            stVec.xY = MTH_C_ZERO;
-            return MTH3D_M_xNormVector(&stVec);
+            return MTH_M_xSqrt(MTH_M_xAdd(MTH_M_xSqr(xX), MTH_M_xSqr(xZ)));
         case C_DISTANCE_YZ:
-            stVec.xX = MTH_C_ZERO;
-            return MTH3D_M_xNormVector(&stVec);
+            return MTH_M_xSqrt(MTH_M_xAdd(MTH_M_xSqr(xY), MTH_M_xSqr(xZ)));
+        case C_DISTANCE_XYZ:
+            return (MTH3D_M_xNormVector(p_stVector));
         default:
             return 0;
             break;
-        case C_DISTANCE_XYZ:
-            return (MTH3D_M_xNormVector(p_stVector));
     }
 }
 

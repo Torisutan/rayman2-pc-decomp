@@ -655,7 +655,7 @@
 "name": "fn_vInitLevelLoop",
 "src": "src/GAM/Initeng.c",
 "len": 3438,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004044A0",
@@ -704,7 +704,7 @@
 "name": "fn_vChooseTheGoodInit",
 "src": "src/GAM/Engine.c",
 "len": 572,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00404940",
@@ -1950,7 +1950,7 @@
 "name": "fn_v_FootPath_Compute",
 "src": "src/GAM/effect.c",
 "len": 459,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040C700",
@@ -5218,8 +5218,8 @@
 "addr": "0x00419BD0",
 "name": "fn_v_InterpolBetweenKeys",
 "src": "src/GAM/PlayAnim/a3x_intn.c",
-"len": 2064,
-"verdict": "MISMATCH"
+"len": 2083,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0041A400",
@@ -5232,8 +5232,8 @@
 "addr": "0x0041A610",
 "name": "fn_vUpdateFrameMatrix",
 "src": "src/GAM/PlayAnim/a3x_intn.c",
-"len": 505,
-"verdict": "MISMATCH"
+"len": 540,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0041A830",
@@ -7395,7 +7395,7 @@
 "addr": "0x00427400",
 "name": "GLI_vSendObjectToSphericalLight",
 "src": "src/GLI/Light.c",
-"len": 782,
+"len": 784,
 "verdict": "MISMATCH"
 },
 {
@@ -7444,8 +7444,8 @@
 "addr": "0x00427BF0",
 "name": "GLI_vSendObjectToHotSpotLight",
 "src": "src/GLI/Light.c",
-"len": 2142,
-"verdict": "MISMATCH"
+"len": 2146,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00428460",
@@ -7458,7 +7458,7 @@
 "addr": "0x004284C0",
 "name": "GLI_vSendObjectToParallelLight",
 "src": "src/GLI/Light.c",
-"len": 492,
+"len": 495,
 "verdict": "MISMATCH"
 },
 {
@@ -7479,8 +7479,8 @@
 "addr": "0x00428970",
 "name": "GLI_vSendObjectToParallelLightOtherType",
 "src": "src/GLI/Light.c",
-"len": 834,
-"verdict": "MISMATCH"
+"len": 831,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00428CB0",
@@ -7634,7 +7634,7 @@
 "name": "GLI_ComputeClippingMask",
 "src": "src/GLI/Object.c",
 "len": 414,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042A8C0",
@@ -7675,8 +7675,8 @@
 "addr": "0x0042AAE0",
 "name": "GLI_xSendObjectToViewportWithLights",
 "src": "src/GLI/Object.c",
-"len": 886,
-"verdict": "MISMATCH"
+"len": 911,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042AE70",
@@ -7942,7 +7942,7 @@
 "name": "GLI_xSerialDotProductAligned",
 "src": "src/GLI/Proj.c",
 "len": 60,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042CA40",
@@ -18350,8 +18350,8 @@
 "addr": "0x0047B170",
 "name": "fn_p_stComputeXor",
 "src": "src/AI/Function.c",
-"len": 468,
-"verdict": "MISMATCH"
+"len": 460,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0047B340",
@@ -18596,7 +18596,7 @@
 "name": "fn_p_stSaveGameFunction",
 "src": "src/AI/Function.c",
 "len": 388,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0047D9C0",
@@ -19813,8 +19813,8 @@
 "addr": "0x00482B50",
 "name": "fn_xInternalDistance",
 "src": "src/AI/AITools.c",
-"len": 264,
-"verdict": "MISMATCH"
+"len": 248,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00482C50",
