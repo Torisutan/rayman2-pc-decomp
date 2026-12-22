@@ -1655,8 +1655,8 @@
 "addr": "0x0040A5C0",
 "name": "fn_vTreatCharactersInSector",
 "src": "src/GAM/GameEng.c",
-"len": 503,
-"verdict": "MISMATCH"
+"len": 506,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0040A7C0",

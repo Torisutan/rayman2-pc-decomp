@@ -28,13 +28,7 @@
 #include "MEC.h"
 #include "GAM/ToolCam.h"
 #include "GAM/ZdxStuff.h"
-
-/* 0x0040b060 */
-void fn_vRecurseDestructChildLink(HIE_tdstSuperObject *_hSuperObjRoot);
-
-void fn_vClearDynamicHierarchy(HIE_tdstSuperObject *_hSOCurrentSector);
-
-void fn_vDesinitInactivePerso();
+#include "PRF.h"
 
 #include "GAM/STRUCTUR/Engmode.h"
 
@@ -104,14 +98,20 @@ void __cdecl fn_vTreatCharactersInSector(HIE_tdstSuperObject *hCharacter)
 
             if (!bNoDisplay || (ulCurrentBits & GAM_C_CustBitSoundWhenInvisible))
             {
+                PRF_fn_vStartChrono( PRF_C_ulFctAnimPlayer, hCharacter );
                 bSkip = PLA_fn_bSkipCurrentFrame(hCharacter);
 
                 bSkip &= !fn_b3dDataHasAnimMatrixChanged(h_Current3dData);
 
                 bSkip |= fn_uc3dDataGetFlagEndState(h_Current3dData);
+                if (bSkip)
+                {
+                    PRF_fn_lIncIndependantVariable(PRF_C_ulIdpNbSkippedAnims,1);
+                }
 
                 if (!bSkip)
                     PLA_fn_bDoAnimPlayerForCharacter(hCharacter, bNoDisplay, (ACP_tdxBool)FALSE);
+                PRF_fn_vStopChrono( PRF_C_ulFctAnimPlayer, hCharacter );
             }
             else
             {
@@ -123,6 +123,8 @@ void __cdecl fn_vTreatCharactersInSector(HIE_tdstSuperObject *hCharacter)
             if (!M_GetMSHandle(hCharacter, StandardGame))
                 return;
         }
+
+        PRF_fn_vStartChrono( PRF_C_ulFctIADNMPLAMisc, NULL );
 
         fn_vWaterStreakEffect(&g_stEngineStructure.stViewportAttr, hCharacter, g_stEngineStructure.ulDisplayMode);
 

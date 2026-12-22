@@ -210,7 +210,6 @@ static __inline unsigned long MMG_PC_fn_ulFindExportRvaInDirectory(unsigned long
     unsigned long *p_ulFunctions;
     unsigned short *p_uwOrdinals;
     long lI;
-    long lNbNames;
     unsigned long ulFunction;
 
     if (hModule == 0 || p_stExport == NULL)
@@ -219,8 +218,7 @@ static __inline unsigned long MMG_PC_fn_ulFindExportRvaInDirectory(unsigned long
     p_ulNames = (unsigned long *)(hModule + (unsigned long)p_stExport->AddressOfNames);
     p_ulFunctions = (unsigned long *)(hModule + (unsigned long)p_stExport->AddressOfFunctions);
     p_uwOrdinals = (unsigned short *)(hModule + (unsigned long)p_stExport->AddressOfNameOrdinals);
-    lNbNames = p_stExport->NumberOfNames;
-    for (lI = 0; lI < lNbNames; p_ulNames++, p_uwOrdinals++, lI++) {
+    for (lI = 0; lI < (long)p_stExport->NumberOfNames; p_ulNames++, p_uwOrdinals++, lI++) {
         ulFunction = p_ulFunctions[*p_uwOrdinals];
         if (MMG_PC_fn_lCompareImportName((unsigned char *)(hModule + *p_ulNames),
                                          (unsigned char *)p_stImport->a_cName,

@@ -28,13 +28,14 @@
 
 
 
-#include <string.h>
 
-#include "SAI/SAI.h"
-#include "ERM/CpaError.h"
-#include "SAI/ErmSai.h"
-#include "MMG/CpaMmg.h"
+#include "SAI/SaiCPA.h"
 #include "SAI/MmgSai.h"
+#include "SAI/ErmSai.h"
+#include "SAI/SAI_Enum.h"
+#include "SAI/SAI_Pub.h"
+#include "SAI/Sai_str.h"
+#include "SAI/Sai_Priv.h"
 
 
 
