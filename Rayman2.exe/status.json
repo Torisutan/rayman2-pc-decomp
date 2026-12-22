@@ -12156,7 +12156,7 @@
 "name": "fn_bLoadDataBankWithoutResolve",
 "src": "src/SND/sndldbin.c",
 "len": 607,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00453BF0",
@@ -14997,8 +14997,8 @@
 "addr": "0x0045A0A0",
 "name": "SND_fn_tdGetEffectiveResourceRandom",
 "src": "src/SND/sndrndom.c",
-"len": 279,
-"verdict": "MISMATCH"
+"len": 269,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045A1B0",
@@ -15998,7 +15998,7 @@
 "addr": "0x0045F030",
 "name": "VIG_fn_vSetPointToMemoryBuffer",
 "src": "src/VIG/Specif/PC_Vignette.c",
-"len": 952,
+"len": 1000,
 "verdict": "MISMATCH"
 },
 {
@@ -16012,7 +16012,7 @@
 "addr": "0x0045F530",
 "name": "VIG_fn_vRefreshBarToVignette",
 "src": "src/VIG/Specif/PC_Vignette.c",
-"len": 690,
+"len": 692,
 "verdict": "MISMATCH"
 },
 {
@@ -21878,8 +21878,8 @@
 "addr": "0x00491D50",
 "name": "INT_fn_bIntersectSegmentWithCylinder",
 "src": "src/INT/Inters.c",
-"len": 1285,
-"verdict": "MISMATCH"
+"len": 1278,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00492250",

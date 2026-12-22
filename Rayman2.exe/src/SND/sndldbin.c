@@ -146,7 +146,9 @@ int __cdecl fn_bLoadDataBankWithoutResolve(SND_PC_tdstBankDescElt *pElt)
     unsigned long ulSzSample;
     unsigned long ulSzAdpcm;
     unsigned long ulAcc;
-    int iIdx;
+    unsigned long ulOffset;
+    SND_tdstBlockEvent *pEvent;
+    tduBlockResource *pRes;
 
     pElt->eState = BANK_LOADING;
     SND_fn_vResolveFileName((char *)pElt->szFileName, szPath);
@@ -243,6 +245,7 @@ int __cdecl fn_bLoadDataBankWithoutResolve(SND_PC_tdstBankDescElt *pElt)
     if (!SND_fn_bCanFreeDataADPCM())
     {
         pElt->pDataADPCM = (unsigned char *)pElt->p_stData + ulAcc;
+        ulAcc += ulSzAdpcm;
     }
     else if (ulSzAdpcm != 0)
     {
@@ -259,10 +262,13 @@ int __cdecl fn_bLoadDataBankWithoutResolve(SND_PC_tdstBankDescElt *pElt)
 
     SND_fn_vCloseFileSnd(hFile);
 
-    pElt->p_stData->stEventList.hFirstElementOpt =
-        (SND_tdstBlockEvent *)((char *)pElt->p_stData->stEventList.hFirstElementOpt + (long)pElt->p_stData);
-    pElt->p_stData->stResList.hFirstElementOpt =
-        (tduBlockResource *)((char *)pElt->p_stData->stResList.hFirstElementOpt + (long)pElt->p_stData);
+    ulOffset = (unsigned long)SNDLST2_M_StaticGetFirstElement(&pElt->p_stData->stEventList);
+    pEvent = (SND_tdstBlockEvent *)((unsigned long)(pElt->p_stData) + ulOffset);
+    SNDLST2_M_StaticSetFirstElement(&pElt->p_stData->stEventList, pEvent);
+
+    ulOffset = (unsigned long)SNDLST2_M_StaticGetFirstElement(&pElt->p_stData->stResList);
+    pRes = (tduBlockResource *)((unsigned long)(pElt->p_stData) + ulOffset);
+    SNDLST2_M_StaticSetFirstElement(&pElt->p_stData->stResList, pRes);
 
     pElt->pDataPrimary = pElt->p_stData->stResList.hFirstElementOpt + pElt->p_stData->stResList.lNumberOfElementsOpt;
     return 1;

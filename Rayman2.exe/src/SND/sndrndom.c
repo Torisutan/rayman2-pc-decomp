@@ -59,14 +59,16 @@ tduRefRes SND_fn_tdGetEffectiveResourceRandom(tduRefRes res_random)
 			if (lPreviousElementChoosen != 0)
 			{
 				lLastElementChoosen = 0;
-				uRes = SNDLST2_M_StaticGetFirstElement(pRandomList)->uRes;
+				SNDLST2_M_StaticGetElementNumber(pRandomList, pRandomElement, 0,i);
+				uRes = pRandomElement->uRes;
+				bFound=TRUE;
 			}
 			else
 			{
 				lLastElementChoosen = C_NOTHING_CHOOSEN;
 				uRes.pstPtr = SND_C_RES_FANTOME_PTR;
+				bFound=TRUE;
 			}
-			bFound=TRUE;
 		}
 	}
 

@@ -1,4 +1,5 @@
 #include "COL/COL.h"
+#include "TMR/errTmr.h"
 #include "TMR/TMR.h"
 #include <stddef.h>
 #include "acp_base.h"
@@ -1133,8 +1134,7 @@ INT_fn_bIntersectSegmentWithCylinder(MTH3D_tdstVector *p_stVertex1,
 
         MTH3D_M_vMulAddVector ( p_stHitSegment, *p_xTSegment, p_stVect12, p_stVertex1 );
 
-        xTLine = MTH_M_xAdd ( MTH_M_xMul ( xK, *p_xTSegment ), xL );
-        xTLine = MTH_M_xMul ( xTLine, xM );
+        xTLine = MTH_M_xMul ( MTH_M_xAdd ( MTH_M_xMul ( xK, *p_xTSegment ), xL ), xM );
 
         if ( MTH_M_bInUnitEqual ( xTLine ) )
         {

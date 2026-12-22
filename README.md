@@ -6,9 +6,9 @@ MD5 `ef4954015d8b67e3534c9dc40ca3ad6e`). The goal is C source that rebuilds a **
 
 ## Status
 
-**`Rayman2.exe`**: the census of the retail code section (0x00401000..0x0049C000, 2026-12-22) finds **3167 functions**. 65 are library code (C runtime, import thunks) that the linker supplies; the other **3102 are game code, and all of them have C source**. **3056 are byte-exact** (98.5%; 94% of the 601,939 bytes of game code) and 46 are not yet.
+**`Rayman2.exe`**: the census of the retail code section (0x00401000..0x0049C000, 2026-12-22) finds **3167 functions**. 65 are library code (C runtime, import thunks) that the linker supplies; the other **3102 are game code, and all of them have C source**. **3059 are byte-exact** (98.6%; 94% of the 601,972 bytes of game code) and 43 are not yet.
 
-The source holds 3279 C functions (`Rayman2.exe/status.json`): where the linker folded identical functions into one retail function, each C function is listed with that address. So `status.json` counts 3233 byte-exact entries: the 3056 byte-exact retail functions above, plus 177 more C functions that share an address with one of them.
+The source holds 3279 C functions (`Rayman2.exe/status.json`): where the linker folded identical functions into one retail function, each C function is listed with that address. So `status.json` counts 3236 byte-exact entries: the 3059 byte-exact retail functions above, plus 177 more C functions that share an address with one of them.
 
 **3056 of the 3056 linked game functions are in retail order** (100.0%): the longest run of them, taken in the order of our link, whose retail addresses rise; functions the linker folded into one are left out. A byte-identical exe needs all of them there.
 
@@ -16,7 +16,7 @@ The source holds 3279 C functions (`Rayman2.exe/status.json`): where the linker 
 |---|---:|---:|---:|
 | GAM | 751 | 745 | 741 |
 | AI | 718 | 717 | 705 |
-| SND | 416 | 413 | 405 |
+| SND | 416 | 415 | 405 |
 | GLI | 301 | 290 | 298 |
 | MEC | 118 | 114 | 116 |
 | MMG | 113 | 103 | 113 |
@@ -29,7 +29,7 @@ The source holds 3279 C functions (`Rayman2.exe/status.json`): where the linker 
 | SAI | 37 | 36 | 37 |
 | MGT | 35 | 35 | 35 |
 | CMP | 31 | 30 | 31 |
-| INT | 29 | 27 | 29 |
+| INT | 29 | 28 | 29 |
 | COL | 27 | 27 | 27 |
 | POS | 27 | 27 | 27 |
 | SCT | 27 | 27 | 25 |

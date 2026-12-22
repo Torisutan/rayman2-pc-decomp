@@ -1,3 +1,4 @@
+#include "cpa_std.h"
 #include "GAM/Specif/PC_DrawLock.h"
 #include "TMP/Tmp_Ext.h"
 #include "ERM/CpaError.h"
@@ -9,6 +10,7 @@
 #include "GLI.h"
 #include "GLI/Specif/PC_DllInterface.h"
 
+#include "GEO/color.h"
 #include "GLI/PixFmt.h"
 #include "GLI/Specif/PC_DisplayMode.h"
 #include "GLI/Memory.h"
@@ -187,55 +189,59 @@ void __cdecl VIG_fn_vSetPointToMemoryBuffer(GLI_PC_tdstProgressUi *p_stUi,
                                          float *p_xBlendDesc)
 {
 
-    unsigned short usPixel;
-    long           lRedLoss, lGreenLoss, lBlueLoss;
-    float          xRed, xGreen, xBlue;
-
     if (x >= 0 && x < p_stUi->lBufferDimC && y >= 0 && y < p_stUi->lBufferDim8)
     {
         if (p_stUi->lFormatKind == GLI_EVF_BGRA8888_UL)
         {
-            xRed   = ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 4];
-            xGreen = ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 4 + 1];
-            xBlue  = ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 4 + 2];
-            /* 0x0049C9B8 */
-            xRed   = p_xBlendDesc[0] * (1.0f - p_xBlendDesc[3]) + (xRed   / 255.0) * p_xBlendDesc[3];
-            xGreen = p_xBlendDesc[1] * (1.0f - p_xBlendDesc[3]) + (xGreen / 255.0) * p_xBlendDesc[3];
-            xBlue  = p_xBlendDesc[2] * (1.0f - p_xBlendDesc[3]) + (xBlue  / 255.0) * p_xBlendDesc[3];
-            ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 4]     = (unsigned char)(xRed   * 255.0f);
-            ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 4 + 1] = (unsigned char)(xGreen * 255.0f);
-            ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 4 + 2] = (unsigned char)(xBlue  * 255.0f);
+            GEO_tdstColor  stColor;
+
+            stColor.xR = (float)(p_xBlendDesc[0] * (1.0f - p_xBlendDesc[3]) + (((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 4]     / 255.0) * p_xBlendDesc[3]);
+            stColor.xG = (float)(p_xBlendDesc[1] * (1.0f - p_xBlendDesc[3]) + (((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 4 + 1] / 255.0) * p_xBlendDesc[3]);
+            stColor.xB = (float)(p_xBlendDesc[2] * (1.0f - p_xBlendDesc[3]) + (((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 4 + 2] / 255.0) * p_xBlendDesc[3]);
+            ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 4]     = (unsigned char)(stColor.xR * 255.0f);
+            ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 4 + 1] = (unsigned char)(stColor.xG * 255.0f);
+            ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 4 + 2] = (unsigned char)(stColor.xB * 255.0f);
         }
         else if (p_stUi->lFormatKind == GLI_EVF_BGR565_UL)
         {
-            lRedLoss   = 8 - p_stUi->stPixelFormat.lRedNbBits;
+            GEO_tdstColor  stColor;
+            unsigned short usPixel;
+            long           lRedLoss, lGreenLoss, lBlueLoss;
+            unsigned short usRed, usGreen, usBlue;
+
+            lRedLoss  = 8 - p_stUi->stPixelFormat.lRedNbBits;
             lGreenLoss = 8 - p_stUi->stPixelFormat.lGreenNbBits;
             lBlueLoss  = 8 - p_stUi->stPixelFormat.lBlueNbBits;
             usPixel = ((unsigned short *)p_stUi->p_vBuffer)[p_stUi->lBufferDimC * y + x];
-            xRed   = (unsigned short)(((usPixel & (unsigned short)p_stUi->stPixelFormat.ulRedMask) >> p_stUi->stPixelFormat.lRedShift) << lRedLoss);
-            xGreen = (unsigned short)(((usPixel & (unsigned short)p_stUi->stPixelFormat.ulGreenMask) >> p_stUi->stPixelFormat.lGreenShift) << lGreenLoss);
-            xBlue  = (unsigned short)(((usPixel & (unsigned short)p_stUi->stPixelFormat.ulBlueMask) >> p_stUi->stPixelFormat.lBlueShift) << lBlueLoss);
-            /* 0x0049C9C8 */
+            stColor.xB = (unsigned short)(((usPixel & (unsigned short)p_stUi->stPixelFormat.ulBlueMask) >> p_stUi->stPixelFormat.lBlueShift) << lBlueLoss);
+            stColor.xG = (unsigned short)(((usPixel & (unsigned short)p_stUi->stPixelFormat.ulGreenMask) >> p_stUi->stPixelFormat.lGreenShift) << lGreenLoss);
+            stColor.xR = (unsigned short)(((usPixel & (unsigned short)p_stUi->stPixelFormat.ulRedMask) >> p_stUi->stPixelFormat.lRedShift) << lRedLoss);
+            usBlue  = (unsigned char)(stColor.xB * p_xBlendDesc[3] + p_xBlendDesc[2] * 255.0 * (1.0 - p_xBlendDesc[3]));
+            usGreen = (unsigned char)(stColor.xG * p_xBlendDesc[3] + p_xBlendDesc[1] * 255.0 * (1.0 - p_xBlendDesc[3]));
+            usRed   = (unsigned char)(stColor.xR * p_xBlendDesc[3] + p_xBlendDesc[0] * 255.0 * (1.0 - p_xBlendDesc[3]));
             ((unsigned short *)p_stUi->p_vBuffer)[p_stUi->lBufferDimC * y + x] =
-                  (((unsigned short)(xRed   * p_xBlendDesc[3] - p_xBlendDesc[0] * (1.0 - p_xBlendDesc[3]) * -255.0) >> lRedLoss)   << p_stUi->stPixelFormat.lRedShift)
-                | (((unsigned short)(xGreen * p_xBlendDesc[3] - p_xBlendDesc[1] * (1.0 - p_xBlendDesc[3]) * -255.0) >> lGreenLoss) << p_stUi->stPixelFormat.lGreenShift)
-                | (((unsigned short)(xBlue  * p_xBlendDesc[3] - p_xBlendDesc[2] * (1.0 - p_xBlendDesc[3]) * -255.0) >> lBlueLoss)  << p_stUi->stPixelFormat.lBlueShift);
+                  ((usRed   >> lRedLoss)   << p_stUi->stPixelFormat.lRedShift)
+                | ((usGreen >> lGreenLoss) << p_stUi->stPixelFormat.lGreenShift)
+                | ((usBlue  >> lBlueLoss)  << p_stUi->stPixelFormat.lBlueShift);
         }
         else if (p_stUi->lFormatKind == GLI_EVF_BGR1555_UL)
         {
-            ((unsigned char *)&usPixel)[0] = ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 2];
-            ((unsigned char *)&usPixel)[1] = ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 2 + 1];
-            xRed   = (usPixel & 0x7c00) >> 7;
-            xGreen = (usPixel & 0x03e0) >> 3;
-            xBlue  = (usPixel & 0x001f) << 3;
-            xRed   = (xRed   / 255.0) * p_xBlendDesc[3] + p_xBlendDesc[2] * (1.0f - p_xBlendDesc[3]);
-            xGreen = (xGreen / 255.0) * p_xBlendDesc[3] + p_xBlendDesc[1] * (1.0f - p_xBlendDesc[3]);
-            xBlue  = (xBlue  / 255.0) * p_xBlendDesc[3] + p_xBlendDesc[0] * (1.0f - p_xBlendDesc[3]);
-            usPixel = ((((unsigned char)(xRed   * 255.0f)) & 0xf8) << 7)
-                    | ((((unsigned char)(xGreen * 255.0f)) & 0xf8) << 2)
-                    | (((unsigned char)(xBlue  * 255.0f)) >> 3);
-            ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 2]     = ((unsigned char *)&usPixel)[0];
-            ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 2 + 1] = ((unsigned char *)&usPixel)[1];
+            GEO_tdstColor  stColor;
+            unsigned char  a_ucPixel[2];
+
+            a_ucPixel[0] = ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 2];
+            a_ucPixel[1] = ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 2 + 1];
+            stColor.xR = (float)(((*(unsigned short *)a_ucPixel & 0x001f) << 3) / 255.0);
+            stColor.xG = (float)(((*(unsigned short *)a_ucPixel & 0x03e0) >> 3) / 255.0);
+            stColor.xB = (float)(((*(unsigned short *)a_ucPixel & 0x7c00) >> 7) / 255.0);
+            stColor.xR = stColor.xR * p_xBlendDesc[3] + p_xBlendDesc[0] * (1.0f - p_xBlendDesc[3]);
+            stColor.xG = stColor.xG * p_xBlendDesc[3] + p_xBlendDesc[1] * (1.0f - p_xBlendDesc[3]);
+            stColor.xB = stColor.xB * p_xBlendDesc[3] + p_xBlendDesc[2] * (1.0f - p_xBlendDesc[3]);
+            *(unsigned short *)a_ucPixel = (((unsigned char)(stColor.xB * 255.0f) & 0xf8) << 7)
+                                         + (((unsigned char)(stColor.xG * 255.0f) & 0xf8) << 2)
+                                         + ((unsigned char)(stColor.xR * 255.0f) >> 3);
+            ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 2]     = a_ucPixel[0];
+            ((unsigned char *)p_stUi->p_vBuffer)[(p_stUi->lBufferDimC * y + x) * 2 + 1] = a_ucPixel[1];
         }
     }
 }
