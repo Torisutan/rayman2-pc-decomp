@@ -38,37 +38,33 @@ void __cdecl MGT_fn_vLastDesInitMagnet(void)
 /* 0x00440B50 */
 void __cdecl MGT_fn_vAddObjectToMagnetList(struct HIE_tdstSuperObject_ *p_stObject)
 {
-    short   sCount = MGT_g_xMaxIndexOfActivatedMagnet;
-    short   sSlot  = sCount;
-    short   sLoop;
-    MS_tdxHandleToMSMagnet    hMagnet;
-    POS_tdstCompletePosition *p_stMatrix;
-    MTH3D_tdstVector         *p_stPosition;
+    ACP_tdxIndex            xFree;
+    ACP_tdxIndex            xIndex;
+    MS_tdxHandleToMSMagnet  hMSMagnet;
 
-    sLoop = 0;
-    for (;;) {
-        if (MGT_g_xMaxIndexOfActivatedMagnet <= sLoop)
-            break;
-        if (MGT_g_aDEF_hActivatedMagnets[sLoop] == p_stObject) {
-            sSlot = sLoop;
+    xFree = MGT_g_xMaxIndexOfActivatedMagnet;
+    for (xIndex = 0; xIndex < MGT_g_xMaxIndexOfActivatedMagnet; xIndex++)
+    {
+        if (MGT_g_aDEF_hActivatedMagnets[xIndex] == p_stObject)
+        {
+            xFree = xIndex;
             break;
         }
-        if (sSlot == MGT_g_xMaxIndexOfActivatedMagnet && MGT_g_aDEF_hActivatedMagnets[sLoop] == NULL)
-            sSlot = sLoop;
-        sLoop++;
+        if (xFree == MGT_g_xMaxIndexOfActivatedMagnet && MGT_g_aDEF_hActivatedMagnets[xIndex] == NULL)
+            xFree = xIndex;
     }
 
-    if (sSlot != 5) {
-        MGT_g_aDEF_hActivatedMagnets[sSlot] = p_stObject;
-        if (sSlot == sCount)
-            MGT_g_xMaxIndexOfActivatedMagnet = (short)(sCount + 1);
-        hMagnet = M_GetMSHandle(p_stObject, MSMagnet);
-        if (hMagnet != NULL) {
-            fn_vMSMagnetSetStatus(hMagnet, 2);
-            p_stMatrix = (POS_tdstCompletePosition *)HIE_fn_hGetSuperObjectGlobalMatrix(p_stObject);
-            p_stPosition = fn_hMSMagnetGetPosition(hMagnet);
-            POS_fn_vGetTranslationVector(p_stMatrix, p_stPosition);
-            MGT_fn_vComputeInfluence(p_stObject, hMagnet, sSlot);
+    if (xFree != MGT_MAX_NUMBEROF_MAGNETS)
+    {
+        MGT_g_aDEF_hActivatedMagnets[xFree] = p_stObject;
+        if (xFree == MGT_g_xMaxIndexOfActivatedMagnet)
+            MGT_g_xMaxIndexOfActivatedMagnet++;
+        hMSMagnet = M_GetMSHandle(p_stObject, MSMagnet);
+        if (hMSMagnet != NULL)
+        {
+            fn_vMSMagnetSetStatus(hMSMagnet, MAGNETGROWING);
+            POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(p_stObject), fn_hMSMagnetGetPosition(hMSMagnet));
+            MGT_fn_vComputeInfluence(p_stObject, hMSMagnet, xFree);
         }
     }
 }

@@ -7535,15 +7535,15 @@
 "addr": "0x00428F10",
 "name": "GLI_vDrawLensFlare",
 "src": "src/GLI/u_Draw.c",
-"len": 787,
-"verdict": "MISMATCH"
+"len": 717,
+"verdict": "EXACT"
 },
 {
 "addr": "0x004291E0",
 "name": "GLI_vDrawIndexedSprite",
 "src": "src/GLI/u_Draw.c",
-"len": 755,
-"verdict": "MISMATCH"
+"len": 772,
+"verdict": "EXACT"
 },
 {
 "addr": "0x004294F0",
@@ -7556,8 +7556,8 @@
 "addr": "0x00429670",
 "name": "GLI_vDraw2DSpriteWithPercent",
 "src": "src/GLI/u_Draw.c",
-"len": 425,
-"verdict": "MISMATCH"
+"len": 419,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00429820",
@@ -7570,36 +7570,36 @@
 "addr": "0x00429890",
 "name": "GLI_vDrawWorldSprite",
 "src": "src/GLI/u_Draw.c",
-"len": 673,
-"verdict": "MISMATCH"
+"len": 650,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00429B20",
 "name": "GLI_vDrawWorldPlanarSprite",
 "src": "src/GLI/u_Draw.c",
-"len": 458,
-"verdict": "MISMATCH"
+"len": 459,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00429CF0",
 "name": "GLI_vDrawWorldOrthoPlanarSprite",
 "src": "src/GLI/u_Draw.c",
-"len": 635,
-"verdict": "MISMATCH"
+"len": 639,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00429F70",
 "name": "fn_bDisplaySky",
 "src": "src/GLI/u_Draw.c",
-"len": 609,
-"verdict": "MISMATCH"
+"len": 618,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042A1E0",
 "name": "GLI_vDisplayWorldTriangle",
 "src": "src/GLI/u_Draw.c",
 "len": 287,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042A300",
@@ -7766,8 +7766,8 @@
 "addr": "0x0042B480",
 "name": "GLD_vCompressLineAddToDestAA",
 "src": "src/GLI/PixFmt.c",
-"len": 546,
-"verdict": "MISMATCH"
+"len": 553,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042B6B0",
@@ -7808,8 +7808,8 @@
 "addr": "0x0042B780",
 "name": "GLD_vBitmapConvert16bPixelFormat",
 "src": "src/GLI/PixFmt.c",
-"len": 265,
-"verdict": "MISMATCH"
+"len": 267,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042B890",
@@ -7822,28 +7822,28 @@
 "addr": "0x0042B930",
 "name": "GLD_vBitmapConvert24bTo16bPixelFormat",
 "src": "src/GLI/PixFmt.c",
-"len": 121,
+"len": 122,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042B9B0",
 "name": "GLD_vBitmapConvert24bTo16bPixelFormatAndFiltre",
 "src": "src/GLI/PixFmt.c",
-"len": 551,
+"len": 616,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x0042BC20",
 "name": "GLD_fn_vBlitStretched16b",
 "src": "src/GLI/PixFmt.c",
-"len": 226,
-"verdict": "MISMATCH"
+"len": 250,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042BD20",
 "name": "GLD_vGetFrontBufferIn24BitsAA",
 "src": "src/GLI/PixFmt.c",
-"len": 1219,
+"len": 1181,
 "verdict": "MISMATCH"
 },
 {
@@ -7864,29 +7864,29 @@
 "addr": "0x0042C280",
 "name": "GLI_vCompressTex565",
 "src": "src/GLI/Specif/PC_TextureFormat.c",
-"len": 209,
-"verdict": "MISMATCH"
+"len": 236,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042C370",
 "name": "GLI_vCompressNZTex565",
 "src": "src/GLI/Specif/PC_TextureFormat.c",
-"len": 319,
-"verdict": "MISMATCH"
+"len": 315,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042C4B0",
 "name": "GLI_vCompressTex4444",
 "src": "src/GLI/Specif/PC_TextureFormat.c",
-"len": 191,
-"verdict": "MISMATCH"
+"len": 179,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042C570",
 "name": "GLI_vCompressTex1555",
 "src": "src/GLI/Specif/PC_TextureFormat.c",
-"len": 223,
-"verdict": "MISMATCH"
+"len": 253,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042C670",
@@ -9628,8 +9628,8 @@
 "addr": "0x00440B50",
 "name": "MGT_fn_vAddObjectToMagnetList",
 "src": "src/MGT/MGTInit.c",
-"len": 158,
-"verdict": "MISMATCH"
+"len": 172,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00440C00",
@@ -9670,8 +9670,8 @@
 "addr": "0x00440D80",
 "name": "MGT_fn_vTreatMagnets",
 "src": "src/MGT/MGTMain.c",
-"len": 652,
-"verdict": "MISMATCH"
+"len": 648,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00441010",
@@ -9698,8 +9698,8 @@
 "addr": "0x004411B0",
 "name": "MGT_fn_bComputeInfluenceOnSuperObject",
 "src": "src/MGT/MGTMain.c",
-"len": 561,
-"verdict": "MISMATCH"
+"len": 569,
+"verdict": "EXACT"
 },
 {
 "addr": "0x004413F0",
@@ -9747,8 +9747,8 @@
 "addr": "0x004417A0",
 "name": "MGT_fn_bMorphMagnetModif",
 "src": "src/MGT/MGTMain.c",
-"len": 872,
-"verdict": "MISMATCH"
+"len": 871,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00441B10",

@@ -1,4 +1,5 @@
 #include "GLI/Specif/PC_TextureFormat.h"
+#include "GLI/Specif/PC_DllInterface.h"
 #include "GLI/Specif/PC_Globals.h"
 #include "GLI/GLD.h"
 #include "GLI/PixFmt.h"
@@ -12,11 +13,11 @@
 #define GLI_PC_C_lMaxDefinedPixelFormat 16
 
 #define GLI_PC_M_ulPackTexel565(x) \
-    ((((x) & 0xf80000) >> 3) | (((x) & 0xfc00) << 11) | (((x) & 0xf8) << 24))
+    ((((x) & 0xf80000) >> 3) + (((x) & 0xfc00) << 11) + (((x) & 0xf8) << 24))
 #define GLI_PC_M_ulPackTexel4444(x) \
-    (((x) & 0xf0000000) | (((x) & 0xf00000) >> 4) | (((x) & 0xf000) << 8) | (((x) & 0xf0) << 20))
+    (((x) & 0xf0000000) + (((x) & 0xf00000) >> 4) + (((x) & 0xf000) << 8) + (((x) & 0xf0) << 20))
 #define GLI_PC_M_ulPackTexel1555(x) \
-    (((x) & 0x80000000) | (((x) & 0xf80000) >> 3) | (((x) & 0xf800) << 10) | (((x) & 0xf8) << 23))
+    (((x) & 0x80000000) + (((x) & 0xf80000) >> 3) + (((x) & 0xf800) << 10) + (((x) & 0xf8) << 23))
 
 #include "GLI.h"
 #include "GLI/Texture.h"
@@ -38,79 +39,106 @@ unsigned long __cdecl GLI_vVerifyTextureIsRealyAlpha(GLI_tdstTexture *p_stTextur
 
 void __cdecl GLI_vCompressTex565(GLI_tdstTexture *p_stTexture, unsigned long *pulOut)
 {
-    unsigned long *pulTexel;
-    unsigned long  ulCount;
+    unsigned long *pulDst = pulOut;
     unsigned long  ulIdx;
+    unsigned long  ulTexel;
+    unsigned long  ulColor;
 
-    if (p_stTexture->ulTextureCaps & GLI_C_lNZTexture) {
+    if (p_stTexture->ulTextureCaps & GLI_C_lNZTexture)
+    {
         GLI_vCompressNZTex565(p_stTexture, pulOut);
         return;
     }
-    pulTexel = (unsigned long *)p_stTexture->p_vBitMap;
-    if (p_stTexture->uwWidth == 1 && p_stTexture->uwHeight == 1) {
-        *pulOut = GLI_PC_M_ulPackTexel565(pulTexel[0]) >> 16;
+    if (p_stTexture->uwWidth == 1 && p_stTexture->uwHeight == 1)
+    {
+        ulTexel = *(unsigned long *)p_stTexture->p_vBitMap;
+        *pulDst = GLI_PC_M_ulPackTexel565(ulTexel) >> 16;
         return;
     }
-    ulCount = (p_stTexture->uwWidth * p_stTexture->uwHeight) >> 1;
-    for (ulIdx = 0; ulIdx < ulCount; ulIdx++) {
-        pulOut[ulIdx] = GLI_PC_M_ulPackTexel565(pulTexel[2 * ulIdx + 1]) + (GLI_PC_M_ulPackTexel565(pulTexel[2 * ulIdx]) >> 16);
+    for (ulIdx = 0; ulIdx < (unsigned long)((p_stTexture->uwHeight * p_stTexture->uwWidth) >> 1); ulIdx++)
+    {
+        ulTexel = ((unsigned long *)p_stTexture->p_vBitMap)[ulIdx * 2];
+        ulColor = GLI_PC_M_ulPackTexel565(ulTexel);
+        ulColor >>= 16;
+        ulTexel = ((unsigned long *)p_stTexture->p_vBitMap)[ulIdx * 2 + 1];
+        ulColor += GLI_PC_M_ulPackTexel565(ulTexel);
+        *pulDst++ = ulColor;
     }
 }
 
 void __cdecl GLI_vCompressNZTex565(GLI_tdstTexture *p_stTexture, unsigned long *pulOut)
 {
-    unsigned long *pulTexel;
-    unsigned long  ulKey;
-    unsigned long  ulKeyPacked;
+    unsigned long *pulDst = pulOut;
+    unsigned long  ulIdx;
+    unsigned long  ulTexel;
     unsigned long  ulFirst;
     unsigned long  ulSecond;
-    unsigned long  ulIdx;
+    unsigned long  ulKey;
+    unsigned long  ulKeyPacked;
 
-    pulTexel = (unsigned long *)p_stTexture->p_vBitMap;
-    if (p_stTexture->uwWidth == 1 && p_stTexture->uwHeight == 1) {
-        *pulOut = GLI_PC_M_ulPackTexel565(pulTexel[0]) >> 16;
+    if (p_stTexture->uwWidth == 1 && p_stTexture->uwHeight == 1)
+    {
+        ulTexel = *(unsigned long *)p_stTexture->p_vBitMap;
+        *pulDst = GLI_PC_M_ulPackTexel565(ulTexel) >> 16;
         return;
     }
 
     ulKey = p_stTexture->ulChromakeyColorRGBA;
     ulKeyPacked = GLI_PC_M_ulPackTexel565(ulKey);
-    for (ulIdx = 0; ulIdx < (unsigned long)((p_stTexture->uwWidth * p_stTexture->uwHeight) >> 1); ulIdx++) {
-        ulFirst = GLI_PC_M_ulPackTexel565(pulTexel[2 * ulIdx]);
-        if (ulFirst == ulKeyPacked && pulTexel[2 * ulIdx] != ulKey) {
+    for (ulIdx = 0; ulIdx < (unsigned long)((p_stTexture->uwHeight * p_stTexture->uwWidth) >> 1); ulIdx++)
+    {
+        ulTexel = ((unsigned long *)p_stTexture->p_vBitMap)[ulIdx * 2];
+        ulFirst = GLI_PC_M_ulPackTexel565(ulTexel);
+        if (ulFirst == ulKeyPacked && ulTexel != ulKey)
             ulFirst ^= 0x200000;
-        }
-        ulSecond = GLI_PC_M_ulPackTexel565(pulTexel[2 * ulIdx + 1]);
-        if (ulSecond == ulKeyPacked && pulTexel[2 * ulIdx + 1] != ulKey) {
+        ulFirst >>= 16;
+        ulTexel = ((unsigned long *)p_stTexture->p_vBitMap)[ulIdx * 2 + 1];
+        ulSecond = GLI_PC_M_ulPackTexel565(ulTexel);
+        if (ulSecond == ulKeyPacked && ulTexel != ulKey)
             ulSecond ^= 0x200000;
-        }
-        pulOut[ulIdx] = ulSecond + (ulFirst >> 16);
+        *pulDst++ = ulFirst + ulSecond;
     }
 }
+
 void __cdecl GLI_vCompressTex4444(GLI_tdstTexture *p_stTexture, unsigned long *pulOut)
 {
-    unsigned long *pulTexel;
+    unsigned long *pulDst = pulOut;
     unsigned long  ulIdx;
+    unsigned long  ulTexel;
+    unsigned long  ulColor;
 
-    pulTexel = (unsigned long *)p_stTexture->p_vBitMap;
-    for (ulIdx = 0; ulIdx < (unsigned long)((p_stTexture->uwHeight * p_stTexture->uwWidth) >> 1); ulIdx++) {
-        pulOut[ulIdx] = GLI_PC_M_ulPackTexel4444(pulTexel[2 * ulIdx + 1]) + (GLI_PC_M_ulPackTexel4444(pulTexel[2 * ulIdx]) >> 16);
+    for (ulIdx = 0; ulIdx < (unsigned long)((p_stTexture->uwHeight * p_stTexture->uwWidth) >> 1); ulIdx++)
+    {
+        ulTexel = ((unsigned long *)p_stTexture->p_vBitMap)[ulIdx * 2];
+        ulColor = GLI_PC_M_ulPackTexel4444(ulTexel);
+        ulColor >>= 16;
+        ulTexel = ((unsigned long *)p_stTexture->p_vBitMap)[ulIdx * 2 + 1];
+        ulColor += GLI_PC_M_ulPackTexel4444(ulTexel);
+        *pulDst++ = ulColor;
     }
 }
 
 void __cdecl GLI_vCompressTex1555(GLI_tdstTexture *p_stTexture, unsigned long *pulOut)
 {
-    unsigned long *pulTexel;
-    unsigned long  ulCount;
+    unsigned long *pulDst = pulOut;
     unsigned long  ulIdx;
+    unsigned long  ulTexel;
+    unsigned long  ulColor;
 
-    pulTexel = (unsigned long *)p_stTexture->p_vBitMap;
-    if (p_stTexture->uwWidth == 1 && p_stTexture->uwHeight == 1) {
-        *pulOut = GLI_PC_M_ulPackTexel1555(pulTexel[0]) >> 16;
+    if (p_stTexture->uwWidth == 1 && p_stTexture->uwHeight == 1)
+    {
+        ulTexel = *(unsigned long *)p_stTexture->p_vBitMap;
+        *pulDst = GLI_PC_M_ulPackTexel1555(ulTexel) >> 16;
         return;
     }
-    ulCount = (p_stTexture->uwWidth * p_stTexture->uwHeight) >> 1;
-    for (ulIdx = 0; ulIdx < ulCount; ulIdx++) {
-        pulOut[ulIdx] = GLI_PC_M_ulPackTexel1555(pulTexel[2 * ulIdx + 1]) + (GLI_PC_M_ulPackTexel1555(pulTexel[2 * ulIdx]) >> 16);
+    for (ulIdx = 0; ulIdx < (unsigned long)((p_stTexture->uwHeight * p_stTexture->uwWidth) >> 1); ulIdx++)
+    {
+        ulTexel = ((unsigned long *)p_stTexture->p_vBitMap)[ulIdx * 2];
+        ulColor = GLI_PC_M_ulPackTexel1555(ulTexel);
+        ulColor >>= 16;
+        ulTexel = ((unsigned long *)p_stTexture->p_vBitMap)[ulIdx * 2 + 1];
+        ulColor += GLI_PC_M_ulPackTexel1555(ulTexel);
+        *pulDst++ = ulColor;
     }
 }
 
