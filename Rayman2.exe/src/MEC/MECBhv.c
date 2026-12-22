@@ -501,8 +501,7 @@ void __cdecl MEC_fn_vWallObstacleManagement
 	MTH3D_M_vAddVector ( p_stCurrentTranslation, p_stCurrentTranslation, pstResultMove);
 }
 
-#pragma optimize("y", off)
-void __cdecl MEC_fn_vOrient ( DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stNormal )
+void __cdecl MEC_fn_vOrient( DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stNormal )
 {
 	POS_tdxHandleToPosition hCurrentMatrix;
 	MTH3D_tdstVector stVerticalVector;
@@ -526,7 +525,6 @@ void __cdecl MEC_fn_vOrient ( DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p
 
 	MEC_fn_vUpdateMatrix ( p_stDynamic, hCurrentMatrix );
 }
-#pragma optimize("", on)
 
 void __cdecl MEC_fn_vBaseObstacleManagement ( DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, MTH_tdxReal xDT )
 {
@@ -1767,8 +1765,7 @@ void __cdecl MEC_fn_vGroundGuess (DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT
 	MEC_fn_vComputeSpeed (p_stDynamic,xDT);
 }
 
-#pragma optimize("y", off)
-void __cdecl MEC_fn_vSpiderObstacleManagement ( DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, MTH_tdxReal xDT )
+void __cdecl MEC_fn_vSpiderObstacleManagement( DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, MTH_tdxReal xDT )
 {
 	long lObstacle;
 	long lCounter;
@@ -1841,7 +1838,6 @@ void __cdecl MEC_fn_vSpiderObstacleManagement ( DNM_tdstDynamics *p_stDynamic, H
 
 	MEC_fn_vComputeSpeed (p_stDynamic,xDT);
 }
-#pragma optimize("", on)
 
 #include "MEC/DNMObsta.h"
 #include "MEC/DNMRepor.h"

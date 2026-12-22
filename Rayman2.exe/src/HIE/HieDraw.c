@@ -391,7 +391,6 @@ void HIE_fn_vSendCharacterToViewport
 
 }
 
-#pragma optimize("y", off)   /* 0x0045C850 */
 void HIE_fn_hFindAllMirrorsInHierarchy(GLD_tdxHandleToViewportAttributes hVpt, HIE_tdstSuperObject *hSprObj,
     HIE_tdstSuperObject **p_hHandleOfMirror, ACP_tdxHandleOfObject *p_hHandleOfGeometricMirror,
     short *p_shNbOfMirrors, short shNbMaxOfMirrors)
@@ -477,7 +476,6 @@ void HIE_fn_hFindAllMirrorsInHierarchy(GLD_tdxHandleToViewportAttributes hVpt, H
         }
     }
 }
-#pragma optimize("", on)
 
 /* 0x004A7248 */
 void HIE_fn_vSendSPOToFixViewport

@@ -678,8 +678,6 @@ INT_fn_bFastRejectIntersectSegmentWithTriangle(MTH3D_tdstVector *p_stVertexA,
     return TRUE;
 }
 
-#pragma optimize("y", off)
-
 ACP_tdxBool INT_fn_bIntersectSegmentWithTriangle ( MTH3D_tdstVector *p_stVertexA,
                                                    MTH3D_tdstVector *p_stVectAB,
                                                    MTH3D_tdstVector *p_stVertex1,
@@ -735,7 +733,7 @@ ACP_tdxBool INT_fn_bIntersectSegmentWithTriangle ( MTH3D_tdstVector *p_stVertexA
 		return FALSE;
 	}
 }
-#pragma optimize("", on)
+
 ACP_tdxBool
 INT_fn_bIntersectSegmentWithTriangle2(MTH3D_tdstVector *p_stVertexA,
                                       MTH3D_tdstVector *p_stVectAB,

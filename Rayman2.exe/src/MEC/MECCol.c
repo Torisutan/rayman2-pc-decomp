@@ -48,7 +48,6 @@ MTH_tdxReal g_xZWater = MTH_C_ZERO;	/* 0x004B72D4 */
 
 #include "MEC/DNMSurSt.h"
 
-#pragma optimize("y", off)
 ACP_tdxBool __cdecl MEC_fn_bCollision ( long* p_lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *p_stSupObj, POS_tdstCompletePosition *p_stStartPosition, POS_tdstCompletePosition *p_stEndPosition, ACP_tdxBool bBackFace )
 {
 	long lCounter;
@@ -210,7 +209,6 @@ ACP_tdxBool __cdecl MEC_fn_bCollision ( long* p_lObstacle, DNM_tdstMecObstacle *
 
 	return bObstacleOk;
 }
-#pragma optimize("", on)
 
 void __cdecl MEC_fn_vReportCollideActor (HIE_tdstSuperObject *hCollideSupObj, DNM_tdstMecObstacle *p_stCollideObstacle)
 {

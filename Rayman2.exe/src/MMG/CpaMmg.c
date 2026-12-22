@@ -24,7 +24,13 @@
 
 #endif
 
-#define C_SizeOfOverflowCheckKey            4
+void * fn_p_vDynAlloc			(unsigned long ulSize, unsigned char ucChannel);
+void fn_vDynFree				(void *p_vMemBlock, unsigned char ucChannel);
+void * fn_p_vDynRealloc			(void *p_vMemBlock, unsigned long ulSize, unsigned char ucChannel);
+void * fn_p_vStaAlloc			(unsigned long ulSize, unsigned char ucChannel);
+void fn_vStaFree				(void *p_vMemBlock, unsigned char ucChannel);
+void * fn_p_vStaRealloc			(void *p_vMemBlock, unsigned long ulSize, unsigned char ucChannel);
+void fn_vSortMallocInfoTable	(tdstMallocInfo * p_stMyMallocInfo, unsigned long ulSizeTable);
 
 #include <string.h>
 #include <stdint.h>
@@ -36,14 +42,6 @@
 #include "TMP/TmpMem.h"
 unsigned char TMP_g_ucMemoryBlock;
 CRITICAL_SECTION g_csMmg;   /* 0x50B0C0 */
-
-/* 0x004a3fd4 */
-typedef struct MMG_tdstPoolMeta {
-    uintptr_t ulConfig;
-    uintptr_t ulEnd;
-    uintptr_t ulFreeHead;
-    uintptr_t ulCurrentEnd;
-} MMG_tdstPoolMeta;
 
 #include <string.h>
 #include <stdint.h>

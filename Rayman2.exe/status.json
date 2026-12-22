@@ -7935,47 +7935,47 @@
 "name": "GLI_xSerialProjection",
 "src": "src/GLI/Proj.c",
 "len": 340,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042CA00",
 "name": "GLI_xSerialDotProductAligned",
-"src": "src/GLI/Proj.c",
+"src": "src/GLI/Specif/PC_LinearOp.c",
 "len": 60,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042CA40",
 "name": "GLI_xSerialLinearOp",
-"src": "src/GLI/Proj.c",
+"src": "src/GLI/Specif/PC_LinearOp.c",
 "len": 226,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042CB30",
 "name": "GLI_xNewSerialLinearProjOpZClip",
-"src": "src/GLI/Proj.c",
+"src": "src/GLI/Specif/PC_LinearOp.c",
 "len": 443,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042CCF0",
 "name": "GLI_PC_fn_vTransformObjectVerticesSinusClipped",
-"src": "src/GLI/Proj.c",
+"src": "src/GLI/Specif/PC_LinearOp.c",
 "len": 459,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042CEC0",
 "name": "GLI_xNewSerialLinearProjOpNoZClip",
-"src": "src/GLI/Proj.c",
+"src": "src/GLI/Specif/PC_LinearOp.c",
 "len": 351,
 "verdict": "EXACT"
 },
 {
 "addr": "0x0042D020",
 "name": "GLI_PC_fn_vTransformObjectVerticesSinus",
-"src": "src/GLI/Proj.c",
+"src": "src/GLI/Specif/PC_LinearOp.c",
 "len": 370,
 "verdict": "EXACT"
 },
@@ -9888,7 +9888,7 @@
 "name": "Mmg_fn_vFreeBlock",
 "src": "src/MMG/CpaMmg.c",
 "len": 128,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00442650",

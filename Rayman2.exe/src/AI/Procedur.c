@@ -221,8 +221,6 @@ void __cdecl MMG_PC_fn_vFillTamperApiTable(unsigned long *_p_ulTable)
     _p_ulTable[1]  = (unsigned long)MMG_PC_fn_vTamperRandomEntry;
 }
 
-#pragma optimize("y", off)
-
 void __cdecl MMG_PC_fn_vInstallTableDsgVars(AI_tdstMind *p_stMind)
 {
     tdstGetSetParam stVal;
@@ -254,8 +252,6 @@ L_PC_body:
     }
 L_PC_epi:;
 }
-
-#pragma optimize("", on)
 
 #undef M_ulApi
 

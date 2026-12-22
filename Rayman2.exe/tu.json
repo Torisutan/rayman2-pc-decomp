@@ -434,6 +434,13 @@
    "toolchain": "vc5sp3"
   },
   {
+   "src": "src/GLI/Specif/PC_LinearOp.c",
+   "flags": [
+    "G6"
+   ],
+   "toolchain": "vc5sp3"
+  },
+  {
    "src": "src/GLI/Specif/PC_TextureCompression.c",
    "flags": [
     "G6"

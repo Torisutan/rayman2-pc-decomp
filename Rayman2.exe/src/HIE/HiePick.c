@@ -50,7 +50,7 @@ static short fn_xIntersectSegmentWithRepositioningSuperObject( MTH3D_tdstVector 
 
 ACP_tdxBool HIE_bIntersectSegmentWithFirstSuperObject( MTH3D_tdstVector *_p_stVertexA, MTH3D_tdstVector *_p_stVectAB, HIE_tdstSuperObject *hSprObj, MTH3D_tdstVector *_p_stHit, MTH3D_tdstVector *_p_stNormal, HIE_tdstSuperObject **_p_hSprObjHit);
 
-#pragma optimize("y", off)
+/* 0x0045d150 */
 ACP_tdxBool HIE_fn_bIsSegmentIntersectedInCameraSector(POS_tdstCompletePosition *p_stMatA,
                                                              POS_tdstCompletePosition *p_stMatB)
 {
@@ -88,7 +88,6 @@ ACP_tdxBool HIE_fn_bIsSegmentIntersectedInCameraSector(POS_tdstCompletePosition 
     }
     return 0;
 }
-#pragma optimize("", on)
 
 ACP_tdxBool fn_bDetectIntersectSegmentWithBoundingSphere(
     POS_tdstCompletePosition    *_p_stCurrentMatrix,
