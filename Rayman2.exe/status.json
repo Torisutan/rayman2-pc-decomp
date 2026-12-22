@@ -11309,7 +11309,7 @@
 "name": "SNA_PC_vVerifyCdLevelsFile",
 "src": "src/MMG/Specif/PC_SNAReloc.c",
 "len": 2287,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0044E750",
@@ -11574,8 +11574,8 @@
 "addr": "0x00451110",
 "name": "SNA_fn_bPTCReadAndDecryptFromFile",
 "src": "src/MMG/Specif/PC_SNA.c",
-"len": 415,
-"verdict": "MISMATCH"
+"len": 418,
+"verdict": "EXACT"
 },
 {
 "addr": "0x004512C0",

@@ -29,7 +29,7 @@ static __inline unsigned char *MMG_PC_fn_p_ucRandomSlot(void)
         unsigned char *p_ucByte;                                                                     \
         unsigned char *p_ucEnd;                                                                      \
         for (p_ucByte = (p), p_ucEnd = p_ucByte + MMG_PC_C_StubSize; p_ucByte < p_ucEnd; p_ucByte++) \
-            *p_ucByte = (unsigned char)((int)MMG_PC_fn_ulStepLcgState() % 0xff);                     \
+            *p_ucByte = (unsigned char)MMG_PC_fn_lRandom(0xff);                                      \
     }
 
 static __inline void *__stdcall MMG_PC_fn_hGetCurrentProcess(void)
