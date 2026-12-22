@@ -4950,30 +4950,31 @@ tdstNodeInterpret *__cdecl fn_p_LinkControl(
 tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    enum tdeProcedureId_  eProcedureId  = M_eProcedureIdInterpret(p_stTree-1);
-    HIE_tdstSuperObject  *hCamera;
-    tdstGetSetParam    stParam;
+    tdstGetSetParam             stParam;
+    enum tdeProcedureId_        eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
-    float xCenterValue, xMinimumAngle, xRotationSpeed, xJoystickInertia;
-    long  iMovementPlane, iRotationAsked, iComputeStrafeSector;
-    long  iDt;
-    int   iDeltaFrame;
-    int   iXValue = 0, iYValue = 0;
-    char  bKeyboardUsed = 0;
-    float xKbdX = 0.0f, xKbdY = 0.0f;
-    float xAnalogForce = 0.0f, xTrueAnalogForce = 0.0f;
-    float xAngleRotation = 0.0f;
-    MTH_tdxReal xOldAnalogForce;
-    MTH_tdxReal xSquare;
-    MTH_tdxReal xDt;
-    float xPow, xCoeff;
-    MTH_tdxReal xTmp;
+    HIE_tdxHandleToSuperObject  hCamera;
+    MTH_tdxReal                 xAnalogForce = MTH_C_ZERO;
+    MTH_tdxReal                 xTrueAnalogForce;
+    MTH_tdxReal                 xOldAnalogForce = MTH_C_ZERO;
+    MTH_tdxReal                 xAngleRotation = MTH_C_ZERO;
+    MTH_tdxReal                 xCenterValue;
+    MTH_tdxReal                 xMinimumAngle;
+    MTH_tdxReal                 xRotationSpeed;
+    MTH_tdxReal                 xTmp;
+    MTH_tdxReal                 xJoystickInertia;
+    MTH_tdxReal                 xDt;
+    MTH3D_tdstVector            stJoyVector;
+    MTH3D_tdstVector            stSightVector;
+    MTH3D_tdstVector            *p_stTmpV0,*p_stTmpV1,*p_stTmpV2;
+    int                         iXValue = 0, iYValue = 0;
+    int                         iDt, iDeltaFrame;
 
-    MTH3D_tdstVector stJoyVector;
-    MTH3D_tdstVector stSightVector;
-    MTH3D_tdstVector *p_stTmpV0,*p_stTmpV1,*p_stTmpV2;
-    POS_tdstCompletePosition *pPersoGlobal;
-    void *hDynam;
+    int                         iRotationAsked, iMovementPlane, iComputeStrafeSector;
+
+    char                        bKeyboardUsed = 0;
+    MTH_tdxReal                 xCoeff;
+    MTH_tdxReal                 xKbdX = MTH_C_ZERO, xKbdY = MTH_C_ZERO;
 
     static MTH_tdxReal xPrevKeyXValue = MTH_C_ZERO;	/* 0x004B9BA0 */
     static MTH_tdxReal xPrevKeyYValue = MTH_C_ZERO;	/* 0x004B9BA4 */
@@ -5008,25 +5009,25 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
             )
         );
 
-        if (g_xKeyUp    && IPT_fn_bIsValidated(g_xKeyUp))    { xKbdY = -100.0f;              bKeyboardUsed = 1; }
-        if (g_xKeyDown  && IPT_fn_bIsValidated(g_xKeyDown))  { xKbdY += 100.0f;              bKeyboardUsed = 1; }
-        if (g_xKeyRight && IPT_fn_bIsValidated(g_xKeyRight)) { xKbdX = 100.0f;               bKeyboardUsed = 1; }
-        if (g_xKeyLeft  && IPT_fn_bIsValidated(g_xKeyLeft))  { xKbdX -= 100.0f;              bKeyboardUsed = 1; }
+        if (g_xKeyUp    && IPT_fn_bIsValidated(g_xKeyUp))    { bKeyboardUsed = 1; xKbdY = -100.0f; }
+        if (g_xKeyDown  && IPT_fn_bIsValidated(g_xKeyDown))  { bKeyboardUsed = 1; xKbdY += 100.0f; }
+        if (g_xKeyRight && IPT_fn_bIsValidated(g_xKeyRight)) { bKeyboardUsed = 1; xKbdX = 100.0f; }
+        if (g_xKeyLeft  && IPT_fn_bIsValidated(g_xKeyLeft))  { bKeyboardUsed = 1; xKbdX -= 100.0f; }
 
         if (bKeyboardUsed)
         {
             if (g_xKeySpeedUp && IPT_fn_bIsValidated(g_xKeySpeedUp))
             {
-                xKbdY *= 0.5f;
-                xKbdX *= 0.5f;
                 xCoeff = 0.95f;
+                xKbdX *= 0.5f;
+                xKbdY *= 0.5f;
             }
             else
                 xCoeff = 0.6f;
-            if (xKbdY != 0.0f && xKbdX != 0.0f)
+            if (xKbdX != 0.0f && xKbdY != 0.0f)
             {
-                xKbdY *= 0.70710677f;
                 xKbdX *= 0.70710677f;
+                xKbdY *= 0.70710677f;
             }
             if (g_bCancelKeyboardInertia)
             {
@@ -5038,22 +5039,22 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
                 switch (iDeltaFrame)
                 {
                 case 1:
-                    xPow = xCoeff;
+                    xTmp = xCoeff;
                     break;
                 case 2:
-                    xPow = MTH_M_xMul(xCoeff, xCoeff);
+                    xTmp = MTH_M_xMul(xCoeff, xCoeff);
                     break;
                 case 3:
-                    xPow = MTH_M_xMul(MTH_M_xMul(xCoeff, xCoeff), xCoeff);
+                    xTmp = MTH_M_xMul(MTH_M_xMul(xCoeff, xCoeff), xCoeff);
                     break;
                 default:
-                    xPow = MTH_M_xMul(xCoeff, xCoeff);
-                    xPow = MTH_M_xMul(xPow, xPow);
+                    xTmp = MTH_M_xMul(xCoeff, xCoeff);
+                    xTmp = MTH_M_xMul(xTmp, xTmp);
                     break;
                 }
                 /* 0x0046E70B */
-                xKbdX = MTH_M_xAdd(MTH_M_xMul(MTH_M_xSub(xPrevKeyXValue, xKbdX), xPow), xKbdX);
-                xKbdY = MTH_M_xAdd(MTH_M_xMul(MTH_M_xSub(xPrevKeyYValue, xKbdY), xPow), xKbdY);
+                xKbdX = MTH_M_xAdd(MTH_M_xMul(MTH_M_xSub(xPrevKeyXValue, xKbdX), xTmp), xKbdX);
+                xKbdY = MTH_M_xAdd(MTH_M_xMul(MTH_M_xSub(xPrevKeyYValue, xKbdY), xTmp), xKbdY);
             }
             iXValue = (int)xKbdX;
             iYValue = (int)xKbdY;
@@ -5081,8 +5082,7 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
 
         if (!bKeyboardUsed)
         {
-            int iCentreX = (int)g_cJoystickXcenter;
-            int iCentreY = (int)g_cJoystickYcenter;
+            MTH_tdxReal xSquare;
 
             if ((short)iYValue > (short)g_cJoystickYmax)      g_cJoystickYmax = (signed char)iYValue;
             else if ((short)iYValue < (short)g_cJoystickYmin) g_cJoystickYmin = (signed char)iYValue;
@@ -5090,12 +5090,12 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
             else if ((short)iXValue < (short)g_cJoystickXmin) g_cJoystickXmin = (signed char)iXValue;
 
             /* 0x0046E826 */
-            iXValue -= iCentreX;
-            iYValue -= iCentreY;
-            if (iXValue > 0)      iXValue = (iXValue * 100)  / ((int)g_cJoystickXmax - iCentreX);
-            else if (iXValue < 0) iXValue = (iXValue * -100) / ((int)g_cJoystickXmin - iCentreX);
-            if (iYValue > 0)      iYValue = (iYValue * 100)  / ((int)g_cJoystickYmax - iCentreY);
-            else if (iYValue < 0) iYValue = (iYValue * -100) / ((int)g_cJoystickYmin - iCentreY);
+            iXValue -= g_cJoystickXcenter;
+            iYValue -= g_cJoystickYcenter;
+            if (iXValue > 0)      iXValue = (iXValue * 100)  / ((int)g_cJoystickXmax - g_cJoystickXcenter);
+            else if (iXValue < 0) iXValue = (iXValue * -100) / ((int)g_cJoystickXmin - g_cJoystickXcenter);
+            if (iYValue > 0)      iYValue = (iYValue * 100)  / ((int)g_cJoystickYmax - g_cJoystickYcenter);
+            else if (iYValue < 0) iYValue = (iYValue * -100) / ((int)g_cJoystickYmin - g_cJoystickYcenter);
 
             AI_PAD_lCurXValue = iXValue;
             AI_PAD_lCurYValue = iYValue;
@@ -5145,20 +5145,20 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
             switch (iDeltaFrame)
             {
             case 1:
-                xPow = xJoystickInertia;
+                xTmp = xJoystickInertia;
                 break;
             case 2:
-                xPow = MTH_M_xMul(xJoystickInertia, xJoystickInertia);
+                xTmp = MTH_M_xMul(xJoystickInertia, xJoystickInertia);
                 break;
             case 3:
-                xPow = MTH_M_xMul(MTH_M_xMul(xJoystickInertia, xJoystickInertia), xJoystickInertia);
+                xTmp = MTH_M_xMul(MTH_M_xMul(xJoystickInertia, xJoystickInertia), xJoystickInertia);
                 break;
             default:
-                xPow = MTH_M_xMul(xJoystickInertia, xJoystickInertia);
-                xPow = MTH_M_xMul(xPow, xPow);
+                xTmp = MTH_M_xMul(xJoystickInertia, xJoystickInertia);
+                xTmp = MTH_M_xMul(xTmp, xTmp);
                 break;
             }
-            xAnalogForce = MTH_M_xAdd(MTH_M_xMul(MTH_M_xSub(xOldAnalogForce, xTrueAnalogForce), xPow), xTrueAnalogForce);
+            xAnalogForce = MTH_M_xAdd(MTH_M_xMul(MTH_M_xSub(xOldAnalogForce, xTrueAnalogForce), xTmp), xTrueAnalogForce);
 
             if ( MTH_M_bGreater(MTH_M_xSub(xAnalogForce, xTrueAnalogForce), xCenterValue) )
             {
@@ -5173,8 +5173,6 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
 
         if ( MTH_M_bGreaterEqual(xAnalogForce, xCenterValue) )
         {
-            pPersoGlobal = HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso);
-
             if (iMovementPlane == 2)
             {
 
@@ -5188,7 +5186,7 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
                     MTH3D_M_vMulScalarVector(&stJoyVector, xAnalogForce, &stJoyVector);
                 }
 
-                POS_fn_vGetRotationVector(pPersoGlobal, &p_stTmpV0, &p_stTmpV1, &p_stTmpV2);
+                POS_fn_vGetRotationVector(HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso),&p_stTmpV0, &p_stTmpV1, &p_stTmpV2);
                 POS_fn_vGetRotationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hCamera), &p_stCamV0, &p_stCamV1, &p_stCamV2);
                 xDotX = MTH3D_M_xDotProductVector(p_stTmpV0, p_stCamV0);
                 xDotX = MTH_M_xMul(
@@ -5228,15 +5226,12 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
             else
             {
 
-                MTH3D_tdstVector stI, stJ, stK;
+                MTH3D_tdstVector stI, stJ, stK = { MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE };
                 MTH3D_tdstMatrix stSystem;
                 ACP_tdxBool bVectorToTargetIsNull;
-                MTH_tdxReal xDynamicRotation;
-
-                stK.xX = MTH_C_ZERO; stK.xY = MTH_C_ZERO; stK.xZ = MTH_C_ONE;
 
                 POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hCamera), &stI);
-                POS_fn_vGetTranslationVector(pPersoGlobal, &stJ);
+                POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso), &stJ);
 
                 MTH3D_M_vSubVector(&stJ, &stI, &stJ);
                 if (MTH3D_M_bIsNullVector(&stJ))
@@ -5292,7 +5287,7 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
                 }
                 MTH3D_M_vNormalizeVector(&stJoyVector, &stJoyVector);
 
-                POS_fn_vGetRotationVector(pPersoGlobal, &p_stTmpV0, &p_stTmpV1, &p_stTmpV2);
+                POS_fn_vGetRotationVector(HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso), &p_stTmpV0, &p_stTmpV1, &p_stTmpV2);
                 MTH3D_M_vNegVector(&stSightVector, p_stTmpV1);
                 stSightVector.xZ = MTH_C_ZERO;
                 if (MTH3D_M_bIsNullVector(&stSightVector))
@@ -5316,39 +5311,52 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
 
                 if ( iRotationAsked && MTH_M_bDifferentZero(xRotationSpeed) )
                 {
+                    MTH_tdxReal xDynamicRotation = xAngleRotation;
 
+                    /* 0x0049CC3C */
                     xDt = MTH_M_xMul(MTH_M_xLongToReal(iDt), MTH_M_xConstFloatToReal(0.0001f));
-                    xDynamicRotation = MTH_M_xMul4(xDt, xRotationSpeed, xAngleRotation, xAnalogForce);
-                    if (MTH_M_xAbs(xDynamicRotation) > MTH_M_xAbs(xAngleRotation))
-                        xDynamicRotation = xAngleRotation;
+                    xTmp = xDynamicRotation;
+
+                    xDynamicRotation = MTH_M_xMul4(xDynamicRotation,xAnalogForce,xRotationSpeed,xDt);
+                    if ( MTH_M_bGreater(MTH_M_xAbs(xDynamicRotation),MTH_M_xAbs(xTmp)) )
+                        xDynamicRotation = xTmp;
+
                     if ( MTH_M_bLessEqual(MTH_M_xAbs(xDynamicRotation), xMinimumAngle) )
                     {
                         xDynamicRotation = MTH_C_ZERO;
                     }
                     else
                     {
+
                         if MTH_M_bDifferentZero(xTrueAnalogForce)
-                        if ( iRotationAsked == 1 )
                         {
-                            pPersoGlobal = HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso);
-                            hDynam = M_GetMSHandle(p_SuperObjPerso,Dynam);
-                            if (pPersoGlobal != NULL)
+                            if ( iRotationAsked == 1 )
                             {
+                                MS_tdxHandleToDynam hDynam = M_GetMSHandle(p_SuperObjPerso,Dynam);
 
-                                MTH3D_tdstMatrix stRotMatrix;
-                                MTH_tdxReal xCos = MTH_M_xCos(xDynamicRotation);
-                                MTH_tdxReal xSin = MTH_M_xSin(xDynamicRotation);
+                                POS_tdxHandleToPosition hGlobalMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso);
 
-                                MTH3D_M_vSetVectorElements(&stRotMatrix.stCol_0, xCos, xSin, MTH_C_ZERO);
-                                MTH3D_M_vSetVectorElements(&stRotMatrix.stCol_1, MTH_M_xNeg(xSin), xCos, MTH_C_ZERO);
-                                MTH3D_M_vSetBaseKVector(&stRotMatrix.stCol_2);
+                                if ( hGlobalMatrix )
+                                {
+                                    MTH3D_tdstMatrix stRotMatrix;
+                                    MTH_tdxReal xCos = MTH_M_xCos(xDynamicRotation);
+                                    MTH_tdxReal xSin = MTH_M_xSin(xDynamicRotation);
 
-                                MTH3D_M_vMulMatrixMatrix(&stRotMatrix, &stRotMatrix, POS_fn_vGetRotationMatrixReadOnly(pPersoGlobal));
+                                    MTH3D_M_vSetVectorElements(&stRotMatrix.stCol_0, xCos, xSin, MTH_C_ZERO);
+                                    MTH3D_M_vSetVectorElements(&stRotMatrix.stCol_1, MTH_M_xNeg(xSin), xCos, MTH_C_ZERO);
+                                    MTH3D_M_vSetBaseKVector(&stRotMatrix.stCol_2);
 
-                                POS_fn_vSetRotationMatrix(pPersoGlobal, &stRotMatrix.stCol_0, &stRotMatrix.stCol_1, &stRotMatrix.stCol_2);
-                                HIE_fn_vComputeNewRelativeMatrix(p_SuperObjPerso);
-                                if (hDynam != NULL)
-                                    MEC_vImposeRotationMatrix(fn_p_stDynamGetDynamics(hDynam), pPersoGlobal);
+                                    MTH3D_M_vMulMatrixMatrix(&stRotMatrix, &stRotMatrix, POS_fn_vGetRotationMatrixReadOnly(hGlobalMatrix));
+
+                                    POS_fn_vSetRotationMatrix(hGlobalMatrix, &stRotMatrix.stCol_0, &stRotMatrix.stCol_1, &stRotMatrix.stCol_2);
+
+                                    HIE_fn_vComputeNewRelativeMatrix(p_SuperObjPerso);
+                                    if ( hDynam )
+                                    {
+
+                                        MEC_vImposeRotationMatrix(fn_p_stDynamGetDynamics(hDynam), hGlobalMatrix);
+                                    }
+                                }
                             }
                         }
                     }
@@ -5419,15 +5427,19 @@ tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
 
 fin:
 
-    g_stPadOutput.wAxisValueX   = (short)iXValue;
-    g_stPadOutput.xRotationAngle    = xAngleRotation;
-    g_stPadOutput.wAxisValueY     = (short)iYValue;
-    g_stPadOutput.stPadVector.xX  = stJoyVector.xX;
-    g_stPadOutput.stPadVector.xY  = stJoyVector.xY;
-    g_stPadOutput.stPadVector.xZ  = stJoyVector.xZ;
-    g_stPadOutput.lDirectionSector           = iComputeStrafeSector;
-    g_stPadOutput.xAnalogForce      = xAnalogForce;
-    g_stPadOutput.xTrueAnalogForce  = xTrueAnalogForce;
+    g_stPadOutput.wAxisValueX = iXValue;
+
+    g_stPadOutput.wAxisValueY = iYValue;
+
+    g_stPadOutput.stPadVector = stJoyVector;
+
+    g_stPadOutput.xAnalogForce = xAnalogForce;
+
+    g_stPadOutput.xTrueAnalogForce = xTrueAnalogForce;
+
+    g_stPadOutput.xRotationAngle = xAngleRotation;
+
+    g_stPadOutput.lDirectionSector = iComputeStrafeSector;
     return p_stTree;
 }
 

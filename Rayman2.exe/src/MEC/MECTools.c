@@ -1,4 +1,3 @@
-#include "GAM/PlayAnim.h"
 #include "acp_base.h"
 #include "MEC.h"
 #include "POS.h"
@@ -57,8 +56,6 @@ ACP_tdxBool __cdecl MEC_fn_bCeilObstacle (DNM_tdstDynamics *p_stDynamic, DNM_tds
 	else
 		return (ACP_tdxBool)0;
 }
-
-#include "GAM.h"
 
 #include "GAM/Actions/StdGame.h"
 
@@ -562,6 +559,9 @@ void __cdecl MEC_fn_vRoundVector (MTH3D_tdstVector *p_stVector, MTH_tdxReal xEps
 	MTH3D_M_vSetYofVector ( p_stVector, MEC_fn_vRoundReal ( MTH3D_M_xGetYofVector(p_stVector), xEpsilon ) );
 	MTH3D_M_vSetZofVector ( p_stVector, MEC_fn_vRoundReal ( MTH3D_M_xGetZofVector(p_stVector), xEpsilon ) );
 }
+
+#include "GAM.h"
+#include "GAM/PlayAnim.h"
 
 /* 0x004370A0 */
 MTH_tdxReal MEC_fn_xConvertScale ( MTH_tdxReal xValue, ACP_tdxBool _bFrameComp )

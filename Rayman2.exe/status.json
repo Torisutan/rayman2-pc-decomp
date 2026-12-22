@@ -9104,7 +9104,7 @@
 "name": "MEC_fn_vDeleteUnderGroundWall",
 "src": "src/MEC/MECTools.c",
 "len": 363,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00436610",
@@ -9118,7 +9118,7 @@
 "name": "MEC_fn_bDetectStep",
 "src": "src/MEC/MECTools.c",
 "len": 519,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00436A30",
@@ -9384,7 +9384,7 @@
 "name": "MEC_fn_vGroundGuess",
 "src": "src/MEC/MECBhv.c",
 "len": 401,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0043D440",
@@ -17118,8 +17118,8 @@
 "addr": "0x0046E450",
 "name": "fn_p_stReadAnalogJoystickMario",
 "src": "src/AI/Procedur.c",
-"len": 5080,
-"verdict": "MISMATCH"
+"len": 5082,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0046F830",
@@ -21697,7 +21697,7 @@
 "name": "INT_fn_bIntersectSegmentWithFaceOfGeometricObject",
 "src": "src/INT/IntersGO.c",
 "len": 1613,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0048EE70",

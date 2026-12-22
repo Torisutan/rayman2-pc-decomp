@@ -4,6 +4,7 @@
 #include "HDL/HDL.h"
 #include "HDL/GmtHandl.h"
 #include "MEC/hMecMatC.h"
+#include "MEC/DNMMth.h"
 #include "GMT/GmtProto.h"
 #include "GMT/GmtStruc.h"
 #include "GMT/GmtFunct.h"

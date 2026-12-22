@@ -1,5 +1,10 @@
 #include "MEC/MBase.h"
 #include "COL/COL.h"
+#include "COL/Inters.h"
+#include "COL/CollGOUt.h"
+#include "COL/CsEltEdg.h"
+#include "COL/CsSphElt.h"
+#include "COL/CollGO.h"
 #include "PCS/PCS_Hdl.h"
 #include "PCS/PCS_Str.h"
 #include "PCS/PCS_Mcr.h"
@@ -22,12 +27,17 @@
 #include "POS.h"
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH3D.h"
+#include "MEC/MECOpt.h"
 #include "MEC/MECTools.h"
 #include "MEC/MECCol.h"
 #include "MEC/MecBase.h"
 #include "MEC/MECBhv.h"
 #include "MEC.h"
 
+#include "GAM/ChanList.h"
+#include "GAM/ObjType.h"
+#include "GAM/ZdxStuff.h"
+#include "GAM/ZeMem.h"
 #include "GAM/Actions/CollSet.h"
 
 #include "COL/CollGOCo.h"
@@ -1207,6 +1217,7 @@ void __cdecl MEC_fn_vGroundObstacleManagement ( DNM_tdstDynamics *p_stDynamic, H
 	ACP_tdxBool bFirstGround;
 	ACP_tdxBool bOk = TRUE;
 	ACP_tdxBool bWallCheck = FALSE;
+	ACP_tdxBool bCorner = FALSE;
 
 	MTH_tdxReal xMinSlope;
 	MTH_tdxReal xMaxSlope;
@@ -1215,7 +1226,7 @@ void __cdecl MEC_fn_vGroundObstacleManagement ( DNM_tdstDynamics *p_stDynamic, H
 	MTH_tdxReal xWallDistance = MTH_C_InfinitPlus;
 	MTH_tdxReal xTmpReal;
 
-	DNM_tdstMecObstacle *p_stGroundObstacle, *p_stWallObstacle, *p_stTmpObstacle, *p_stMobileObstacle;
+	DNM_tdstMecObstacle *p_stGroundObstacle, *p_stWallObstacle, *p_stTmpObstacle, *p_stWallObstacle2, *p_stWallEdgeObstacle, *p_stMobileObstacle, stGroundObstacle;
 	DNM_tdstObstacle *p_stObstacle;
 	HIE_tdstSuperObject *hSupObjCol;
 
@@ -1226,8 +1237,9 @@ void __cdecl MEC_fn_vGroundObstacleManagement ( DNM_tdstDynamics *p_stDynamic, H
 	MTH3D_M_vNullVector (&stPushVector);
 	p_stGroundObstacle = NULL;
 	p_stWallObstacle = NULL;
+	p_stWallEdgeObstacle = NULL;
 	p_stObstacle = NULL;
-	bAdjust = (g_lCallCounter==0);
+	bAdjust =(g_lCallCounter==0);
 
 	hCurrentMatrix = DNM_M_p_stDynamicsGetCurrentMatrix (p_stDynamic);
 	hPreviousMatrix = DNM_M_p_stDynamicsGetPreviousMatrix (p_stDynamic);
