@@ -227,7 +227,6 @@ void AGO_vActivateLogoDisplay(MTH3D_tdstVector *pPosition, MTH3D_tdstVector *pDi
 
 #include "GLD/GLD_Pub.h"
 
-extern char g_GLI_bForceAAAColor;
 extern unsigned char g_GLI_ForcedAAAColor[3];
 #include "GLI/Material.h"
 
@@ -571,8 +570,6 @@ void AGO_vDisplayIcones(GLD_tdstViewportAttributes *p_stVpt)
     }
 }
 
-void AGO_vDisplayLogo(GLD_tdstViewportAttributes *p_stVpt);
-
 void AGO_vDisplayGAUGES(GLD_tdstViewportAttributes *p_stVpt)
 {
 	int i;
@@ -751,8 +748,12 @@ void AGO_vProcessAllParts(GLD_tdstViewportAttributes *_p_stViewport)
                 }
             }
             p->ulType |= AGO_MUSTDIE;
+            i++;
         }
-        i++;
+        else
+        {
+            i++;
+        }
     }
     AGO_vDestroyAllParts();
 

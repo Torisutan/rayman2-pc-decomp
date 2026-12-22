@@ -29,6 +29,7 @@ static GLD_tdstPixelFormat GLD_g_aDEFstDefinedPixelFormats[GLI_PC_C_lMaxDefinedP
 };
 static short GLD_g_xNumberOfDefinedPixelFormats = 14;
 
+#include "POS.h"
 #include "GLI.h"
 
 #include "GLI/Specif/PC_DevInfo.h"

@@ -333,7 +333,7 @@
 "name": "GAM_fn_bCreateMainWindow",
 "src": "src/GAM/GameITF.c",
 "len": 289,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00402150",
@@ -7823,7 +7823,7 @@
 "name": "GLD_vBitmapConvert24bTo16bPixelFormat",
 "src": "src/GLI/PixFmt.c",
 "len": 122,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042B9B0",
@@ -15369,7 +15369,7 @@
 "name": "SND_fn_bTestSnd_WinMM",
 "src": "src/SND/Specif/PC_CpuTest.c",
 "len": 203,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045B5C0",
@@ -16138,8 +16138,8 @@
 "addr": "0x004607E0",
 "name": "AGO_vProcessAllParts",
 "src": "src/AGO/AGO.c",
-"len": 531,
-"verdict": "MISMATCH"
+"len": 547,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00460A10",
@@ -22466,8 +22466,8 @@
 "addr": "0x00494D90",
 "name": "INO_fn_hCreateDevice",
 "src": "src/INO/INO.c",
-"len": 540,
-"verdict": "MISMATCH"
+"len": 512,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00494F90",

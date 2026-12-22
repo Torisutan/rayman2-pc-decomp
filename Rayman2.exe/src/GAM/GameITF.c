@@ -1,3 +1,4 @@
+#include "acp_base.h"
 #include "GAM/Specif/PC_WinMain.h"
 #include <pbt.h>
 #include "GAM/Specif/PC_Globals.h"

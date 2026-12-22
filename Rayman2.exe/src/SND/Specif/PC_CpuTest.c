@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "SND/SND.h"
+#include "SND/sndres.h"
 #include "SND/Specif/PC_Win32.h"
 #include "SND/Specif/PC_CpuTest.h"
 #include "SNX/errSnd.h"

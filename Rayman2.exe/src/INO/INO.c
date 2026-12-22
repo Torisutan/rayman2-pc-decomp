@@ -1,5 +1,7 @@
 #include <stdint.h>
 #include "INO/INO.h"
+#include "GEO.h"
+#include "GLI.h"
 #include "INO/Specif/PC_INO.h"
 #include "INO/Keyboard.h"
 #include "GLI/Memory.h"
@@ -213,8 +215,8 @@ INO_tdhDevice __cdecl INO_fn_hCreateDevice(unsigned short uwType, short wHistori
 
             lSlot = INO_PC_wAssignDeviceSlot(pDevice);
             if (lSlot != -1) {
-                INO_PC_g_wDeviceCount++;
                 INO_PC_g_a_hDevices[lSlot] = pDevice;
+                INO_PC_g_wDeviceCount++;
                 if (uwType & (INO_C_uwMouse | INO_C_uwKeyboard))
                     INO_fn_wActivateDevice(pDevice);
                 return pDevice;
