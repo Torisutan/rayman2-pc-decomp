@@ -506,9 +506,10 @@ void __cdecl GAM_fn_vAskToChangeLevel(char *szNewLevelName, ACP_tdxBool _bAskFor
             {
                 /* 0x405598 */
                 p_stSO = g_stEngineStructure.g_hMainActor;
+                /* 0x4055AA */
                 p_szSepEntry = strchr(p_szSep + 1, '$');
-                lEntry = 0;
-                if (p_szSepEntry != NULL)
+                lEntry = (long)p_szSepEntry;
+                if (lEntry != 0)
                     lEntry = fn_lAToI(p_szSepEntry + 1);
                 p_stPosition = GAM_fn_hGetSubMapPosition(lSubMap, lEntry);
                 if (p_stPosition != NULL)

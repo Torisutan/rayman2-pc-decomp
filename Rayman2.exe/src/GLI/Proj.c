@@ -29,7 +29,7 @@ void __cdecl GLI_xSerialProjectionNoTrans  (	struct GLI_tdstCamera_ *p_stCam ,
         }
         else
         {
-            xInv = MTH_fn_fInverseOpt(p_stSource->xZ);
+            xInv = MTH_M_xInvLow(p_stSource->xZ);
             p_stDest->xOoZ = xInv;
             xInter = p_stCam->xScreen * xInv;
             p_stDest->xOoZ = xInv * 0.25f;
@@ -66,7 +66,7 @@ void __cdecl GLI_xSerialProjection ( struct GLI_tdstCamera_ *p_stCam ,
             }
             else
             {
-                xInv = MTH_fn_fInverseOpt(p_stSource->xZ);
+                xInv = MTH_M_xInvLow(p_stSource->xZ);
                 p_stDest->xOoZ = xInv;
                 xInter = p_stCam->xScreen * xInv;
                 p_stDest->xOoZ = xInv * 0.25f;
@@ -95,7 +95,8 @@ void __cdecl GLI_xSerialDotProductAligned(long lNbOfValues, GLI_tdstAligned3DVec
     float *p_xEnd = p_xDst + lNbOfValues;
     if (p_xDst < p_xEnd) {
         do {
-            *p_xDst++ = p_stSrc->xY * p_xVec[1] + p_stSrc->xX * p_xVec[0] + p_stSrc->xZ * p_xVec[2];
+            *p_xDst++ = MTH_M_xAdd(MTH_M_xAdd(MTH_M_xMul(p_stSrc->xX, p_xVec[0]), MTH_M_xMul(p_stSrc->xY, p_xVec[1])),
+                                   MTH_M_xMul(p_stSrc->xZ, p_xVec[2]));
             p_stSrc++;
         } while (p_xDst < p_xEnd);
     }

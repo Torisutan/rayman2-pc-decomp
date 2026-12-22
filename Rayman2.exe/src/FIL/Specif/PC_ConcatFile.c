@@ -632,17 +632,18 @@ void __cdecl FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(FIL_tdxHandleToCon
     FIL_tdstRealGFFileHeader hdr;
     unsigned long  uPlane, uPixel, k;
     unsigned char  ucByte, ucRepeatVal, ucRepeatCount;
+    FIL_tdstFileHeader *p_stHeader = &pGF->stFileHeader;
 
     /* 0x493a5a */
-    pGF->p_ucBitMap                      = (unsigned char *)0;
-    pGF->p_ucPalette                     = (unsigned char *)0;
-    pGF->stFileHeader.uwNbColorInPalette = 0;
-    pGF->stFileHeader.ulWidth            = 0;
-    pGF->stFileHeader.ulHeight           = 0;
-    pGF->stFileHeader.ucBpp              = 0;
-    pGF->stFileHeader.ucBpcInPalette     = 0;
-    pGF->stFileHeader.ulImageSize        = 0;
-    pGF->stFileHeader.ucFormat           = 0xff;
+    pGF->p_ucBitMap                = (unsigned char *)0;
+    pGF->p_ucPalette               = (unsigned char *)0;
+    p_stHeader->uwNbColorInPalette = 0;
+    p_stHeader->ulWidth            = 0;
+    p_stHeader->ulHeight           = 0;
+    p_stHeader->ucBpp              = 0;
+    p_stHeader->ucBpcInPalette     = 0;
+    p_stHeader->ulImageSize        = 0;
+    p_stHeader->ucFormat           = 0xff;
 
     hStream = (struct FIL_tdstFileInConcatFile_ *)
         FIL_fn_hOpenFileInConcatFile(hConcatFile, p_szPath, p_szFilename);
@@ -651,54 +652,54 @@ void __cdecl FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(FIL_tdxHandleToCon
 
     FIL_fn_lReadFileInConcatFile(&hdr, sizeof(hdr), 1, hStream);
 
-    pGF->stFileHeader.ulWidth     = hdr.ulWidth;
-    pGF->stFileHeader.ulHeight    = hdr.ulHeight;
-    pGF->stFileHeader.ulImageSize = hdr.ulWidth * hdr.ulHeight;
-    pGF->stFileHeader.ucBpp       = hdr.ucBpp;
-    pGF->stFileHeader.ucRLECode   = hdr.ucRLECode;
-    pGF->stFileHeader.ucVersion   = 1;
+    p_stHeader->ulWidth     = hdr.ulWidth;
+    p_stHeader->ulHeight    = hdr.ulHeight;
+    p_stHeader->ulImageSize = hdr.ulWidth * hdr.ulHeight;
+    p_stHeader->ucBpp       = hdr.ucBpp;
+    p_stHeader->ucRLECode   = hdr.ucRLECode;
+    p_stHeader->ucVersion   = 1;
 
-    if (pGF->stFileHeader.ucBpp == 1) {
-        pGF->stFileHeader.uwNbColorInPalette = 0x100;
-        pGF->stFileHeader.ucBpcInPalette     = 4;
+    if (p_stHeader->ucBpp == 1) {
+        p_stHeader->uwNbColorInPalette = 0x100;
+        p_stHeader->ucBpcInPalette     = 4;
     }
 
-    if (pGF->stFileHeader.lChromakeyIndex == -1) {
-        pGF->stFileHeader.ucRed   = 0;
-        pGF->stFileHeader.ucGreen = 0;
-        pGF->stFileHeader.ucBlue  = 0;
+    if (p_stHeader->lChromakeyIndex == -1) {
+        p_stHeader->ucRed   = 0;
+        p_stHeader->ucGreen = 0;
+        p_stHeader->ucBlue  = 0;
     }
 
     pGF->p_ucBitMap = (unsigned char *)TMP_fnp_vMalloc(
-        pGF->stFileHeader.ucBpp * pGF->stFileHeader.ulImageSize);
+        p_stHeader->ucBpp * p_stHeader->ulImageSize);
 
-    if (pGF->stFileHeader.uwNbColorInPalette != 0 &&
-        pGF->stFileHeader.ucBpcInPalette     != 0) {
-        pGF->p_ucPalette = (unsigned char *)TMP_fnp_vMalloc(pGF->stFileHeader.uwNbColorInPalette * pGF->stFileHeader.ucBpcInPalette);
+    if (p_stHeader->uwNbColorInPalette != 0 &&
+        p_stHeader->ucBpcInPalette     != 0) {
+        pGF->p_ucPalette = (unsigned char *)TMP_fnp_vMalloc(p_stHeader->uwNbColorInPalette * p_stHeader->ucBpcInPalette);
         FIL_fn_lReadFileInConcatFile(
             pGF->p_ucPalette,
-            pGF->stFileHeader.ucBpcInPalette,
-            pGF->stFileHeader.uwNbColorInPalette,
+            p_stHeader->ucBpcInPalette,
+            p_stHeader->uwNbColorInPalette,
             hStream);
     }
 
-    for (uPlane = 0; uPlane < pGF->stFileHeader.ucBpp; uPlane++)
+    for (uPlane = 0; uPlane < p_stHeader->ucBpp; uPlane++)
     {
         uPixel = 0;
-        while (uPixel < pGF->stFileHeader.ulImageSize)
+        while (uPixel < p_stHeader->ulImageSize)
         {
             FIL_fn_lReadFileInConcatFile(&ucByte, 1, 1, hStream);
-            if (ucByte == pGF->stFileHeader.ucRLECode)
+            if (ucByte == p_stHeader->ucRLECode)
             {
                 FIL_fn_lReadFileInConcatFile(&ucRepeatVal,   1, 1, hStream);
                 FIL_fn_lReadFileInConcatFile(&ucRepeatCount, 1, 1, hStream);
                 for (k = 0; k < ucRepeatCount; k++)
-                    pGF->p_ucBitMap[(uPixel + k) * pGF->stFileHeader.ucBpp + uPlane] = ucRepeatVal;
+                    pGF->p_ucBitMap[(uPixel + k) * p_stHeader->ucBpp + uPlane] = ucRepeatVal;
                 uPixel += ucRepeatCount;
             }
             else
             {
-                pGF->p_ucBitMap[uPixel * pGF->stFileHeader.ucBpp + uPlane] = ucByte;
+                pGF->p_ucBitMap[uPixel * p_stHeader->ucBpp + uPlane] = ucByte;
                 uPixel++;
             }
         }

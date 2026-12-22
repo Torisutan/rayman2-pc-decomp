@@ -124,7 +124,7 @@ HIE_tdxHandleToSuperObject __cdecl fn_p_stAllocateAlways(
     unsigned long               i, j;
     ALW_tdxHandleToModelList    h_AlwaysModelChild;
     struct tdstEngineObject_   *p_stEngineObject = NULL;
-    MTH3D_tdstVector           *p_stTempVector = NULL;
+    MTH3D_tdstVector           *p_stTempVector;   /* 0x40BDDA */
 
     (void)uwAction;
 

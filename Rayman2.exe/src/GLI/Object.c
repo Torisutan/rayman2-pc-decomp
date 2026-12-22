@@ -68,15 +68,19 @@ void __cdecl fn_vComputeChromeEffect(struct GLI_tdstInternalGlobalValuesFor3dEng
     MTH3D_tdstVector   *p_stNormal;
     MTH3D_tdstVector   *p_stLastNormal;
     GLI_tdst2DUVValues *p_stUV;
-    MTH3D_tdstMatrix   *p_stRot;
 
-    p_stRot = &p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv;
-    p_stUV = p_stGlobals->GLI_aDEF_stEnvUV;
     p_stLastNormal = p_stGlobals->p_stObj->d_stListOfPointsNormals + p_stGlobals->p_stObj->xNbPoints;
+    p_stUV = p_stGlobals->GLI_aDEF_stEnvUV;
     for (p_stNormal = p_stGlobals->p_stObj->d_stListOfPointsNormals; p_stNormal < p_stLastNormal; p_stNormal++, p_stUV++)
     {
-        p_stUV->xU = (p_stRot->stCol_0.xX * p_stNormal->xX + p_stRot->stCol_1.xX * p_stNormal->xY + p_stRot->stCol_2.xX * p_stNormal->xZ + 1.0f) * 0.5f;
-        p_stUV->xV = (1.0f - (p_stRot->stCol_0.xY * p_stNormal->xX + p_stRot->stCol_1.xY * p_stNormal->xY + p_stRot->stCol_2.xY * p_stNormal->xZ)) * 0.5f;
+        p_stUV->xU = (MTH_M_xAdd(MTH_M_xAdd(
+                          MTH_M_xMul(p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_0.xX, p_stNormal->xX),
+                          MTH_M_xMul(p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_1.xX, p_stNormal->xY)),
+                          MTH_M_xMul(p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_2.xX, p_stNormal->xZ)) + 1.0f) * 0.5f;
+        p_stUV->xV = (1.0f - MTH_M_xAdd(MTH_M_xAdd(
+                          MTH_M_xMul(p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_0.xY, p_stNormal->xX),
+                          MTH_M_xMul(p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_1.xY, p_stNormal->xY)),
+                          MTH_M_xMul(p_stGlobals->gs_st_CurrentMatrixMultiplyedWithCameraMatrix.stRotationMatrixPriv.stCol_2.xY, p_stNormal->xZ))) * 0.5f;
     }
 }
 void __cdecl GLI_vDoMaterialSelection(

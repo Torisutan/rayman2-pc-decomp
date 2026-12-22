@@ -310,8 +310,8 @@ int __cdecl SND_PC_fn_lMatchIndexedZones(SND_tdstIndexedRequest *pReq, struct _S
 	if ((pReq==(SND_tdstIndexedRequest *)-1) || (pReq->lState!=0))
 		return 0;
 
-	iNbZones=SNDLST2_M_StaticGetNumberOfElements(&pReq->pstSplitRes->uRes.stSplit.stRangeList);
 	pZone=SNDLST2_M_StaticGetFirstElement(&pReq->pstSplitRes->uRes.stSplit.stRangeList);
+	iNbZones=SNDLST2_M_StaticGetNumberOfElements(&pReq->pstSplitRes->uRes.stSplit.stRangeList);
 
 	for (i=0;i<iNbZones;i++)
 	{

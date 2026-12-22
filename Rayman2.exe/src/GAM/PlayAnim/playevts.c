@@ -115,7 +115,7 @@ void fn_vDesInitAllEvents(HIE_tdstSuperObject *p_stSuperObject,tdxHandleToState 
 										if (GAM_fn_ucGetFirstCallOfEvent(p_stNextEvent) == C_ucNeverPlay)
 										{
 
-											if (GAM_fn_p_xGetEventOfEvent(p_stNextEvent) == GAM_fn_p_xGetEventOfEvent(p_stEvent))
+											if (GAM_fn_p_xGetEventOfEvent(p_stEvent) == GAM_fn_p_xGetEventOfEvent(p_stNextEvent))
 											{
 												bNeverPlayFound = TRUE;
 												break;

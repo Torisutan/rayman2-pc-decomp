@@ -1,3 +1,7 @@
+#include "IPT/IPT.h"
+#include "MEC.h"
+#include "COL/COL.h"
+#include "GAM/STRUCTUR/Anim_s.h"
 #include "acp_base.h"
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH3D.h"
@@ -48,18 +52,16 @@ void	fn_v_MatrixByVector(	tdxVector3	_a3_xVecD,
 								tdxMatrix33	_a3a3_xMtxS,
 								tdxVector3	_a3_xVecS )
 {
-	_a3_xVecD[0]=	MTH_M_xMulAddMulAddMul(
-					_a3a3_xMtxS[0][0], _a3_xVecS[0],
-					_a3a3_xMtxS[1][0], _a3_xVecS[1],
-					_a3a3_xMtxS[2][0], _a3_xVecS[2]);
-	_a3_xVecD[1]=	MTH_M_xMulAddMulAddMul(
-					_a3a3_xMtxS[0][1], _a3_xVecS[0],
-					_a3a3_xMtxS[1][1], _a3_xVecS[1],
-					_a3a3_xMtxS[2][1], _a3_xVecS[2]);
-	_a3_xVecD[2]=	MTH_M_xMulAddMulAddMul(
-					_a3a3_xMtxS[0][2], _a3_xVecS[0],
-					_a3a3_xMtxS[1][2], _a3_xVecS[1],
-					_a3a3_xMtxS[2][2], _a3_xVecS[2]);
+	/* 0x418BD0 */
+	_a3_xVecD[0]=	_a3a3_xMtxS[0][0] * _a3_xVecS[0] +
+					_a3a3_xMtxS[1][0] * _a3_xVecS[1] +
+					_a3a3_xMtxS[2][0] * _a3_xVecS[2];
+	_a3_xVecD[1]=	_a3a3_xMtxS[0][1] * _a3_xVecS[0] +
+					_a3a3_xMtxS[1][1] * _a3_xVecS[1] +
+					_a3a3_xMtxS[2][1] * _a3_xVecS[2];
+	_a3_xVecD[2]=	_a3a3_xMtxS[0][2] * _a3_xVecS[0] +
+					_a3a3_xMtxS[1][2] * _a3_xVecS[1] +
+					_a3a3_xMtxS[2][2] * _a3_xVecS[2];
 }
 
 /* 0x00418C40 */

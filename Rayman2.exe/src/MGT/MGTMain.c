@@ -645,13 +645,11 @@ void __cdecl MGT_fn_vComputeNewPosition(MGT_tdstMagnetModification *p_stUnused, 
 {
     MTH_tdxReal      xDist, xAmount;
     MTH3D_tdstVector stDiff, stDir, stAmount;
-    char            *p_cByte;
-    int              iBit;
 
     xAmount = MTH_M_xMul(MTH_M_xLongToReal(uCount), xScale);
     MTH3D_M_vSubVector(&stDiff, p_stPosB, p_stPosA);
     xDist = MTH3D_M_xNormVector(&stDiff);
-    MTH3D_M_vMulScalarVector(&stDir, MTH_M_xInv(xDist), &stDiff);
+    MTH3D_M_vNormalizeVector(&stDir, &stDiff);
     if (MTH_M_bLess(xDist, xNearDist))
     {
         if (MTH_M_bLess(xDist, xFarDist))
@@ -663,19 +661,15 @@ void __cdecl MGT_fn_vComputeNewPosition(MGT_tdstMagnetModification *p_stUnused, 
         xAmount = MTH_M_xMul(MTH_M_xMul(MTH_M_xSub(MTH_C_ONE, MTH_M_xMul(MTH_M_xSub(xDist, xNearDist), xFalloff)), xFarDist), xAmount);
     MTH3D_M_vMulScalarVector(&stAmount, xAmount, &stDir);
 
-    iBit = sPointIdx & 7;
-    p_cByte = p_cBitmap + (sPointIdx >> 3);
-    if (*p_cByte & (1 << iBit))
+    if (p_cBitmap[sPointIdx >> 3] & (1 << (sPointIdx & 7)))
     {
-        MTH3D_tdstVector stTmp;
-
-        MTH3D_M_vAddVector(&stTmp, p_stPosA, &stAmount);
-        MTH3D_M_vAddVector(p_stOut, p_stOut, &stTmp);
+        MTH3D_M_vAddVector(&stDir, p_stPosA, &stAmount);
+        MTH3D_M_vAddVector(p_stOut, p_stOut, &stDir);
         MTH3D_M_vMulScalarVector(p_stOut, MTH_C_Inv2, p_stOut);
         return;
     }
     MTH3D_M_vAddVector(p_stOut, p_stPosA, &stAmount);
-    *p_cByte |= 1 << iBit;
+    p_cBitmap[sPointIdx >> 3] |= 1 << (sPointIdx & 7);
 }
 
 /* 0x00441CD0 */
@@ -684,25 +678,21 @@ void __cdecl MGT_fn_vComputePreviousPosition(MGT_tdstMagnetModification *p_stUnu
                                                      unsigned long ulDelta, MTH3D_tdstVector *p_stPosA,
                                                      MTH3D_tdstVector *p_stOut)
 {
-    MTH3D_tdstVector stDiff, stDelta;
+    MTH3D_tdstVector stDiff, stDelta, stTmp;
     MTH_tdxReal      xRatio;
-    char            *p_cByte;
-    int              iBit;
 
     MTH3D_M_vSubVector(&stDiff, p_stOut, p_stPosA);
     xRatio = MTH_M_xDiv((MTH_tdxReal)ulCount, (MTH_tdxReal)(ulDelta + ulCount));
     MTH3D_M_vMulScalarVector(&stDelta, xRatio, &stDiff);
-    iBit = sPointIdx & 7;
-    p_cByte = (sPointIdx >> 3) + p_cBitmap;
-    if (*p_cByte & (1 << iBit))
+    if (p_cBitmap[sPointIdx >> 3] & (1 << (sPointIdx & 7)))
     {
-        MTH3D_M_vAddVector(p_stOut, p_stOut, p_stPosA);
-        MTH3D_M_vAddVector(p_stOut, p_stOut, &stDelta);
+        MTH3D_M_vAddVector(&stTmp, p_stPosA, &stDelta);
+        MTH3D_M_vAddVector(p_stOut, p_stOut, &stTmp);
         MTH3D_M_vMulScalarVector(p_stOut, MTH_C_Inv2, p_stOut);
         return;
     }
     MTH3D_M_vAddVector(p_stOut, p_stPosA, &stDelta);
-    *p_cByte |= 1 << iBit;
+    p_cBitmap[sPointIdx >> 3] |= 1 << (sPointIdx & 7);
 }
 
 /* 0x00441E20 */

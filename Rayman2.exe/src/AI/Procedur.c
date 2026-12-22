@@ -1,3 +1,4 @@
+#include "COL/COL.h"
 #include <string.h>
 #include "MMG/Specif/PC_Stub.h"
 #include "MMG/Specif/PC_SNAReloc.h"
@@ -140,7 +141,6 @@ long AI_PAD_lCurYValue;
 void __cdecl MMG_PC_fn_vTamperRandomEntry(void)
 {
     HIE_tdstSuperObject *p_stRoot;
-    HIE_tdstSuperObject *p_stHead;
     HIE_tdstSuperObject *p_stNode;
     struct tdstEngineObject_ *p_stObj;
     MS_tdxHandleToStandardGame hStdGame;
@@ -171,10 +171,9 @@ L_PC_body2:
     } else {
         iRand = 0;
     }
-    p_stHead = p_stRoot->hFirstElementDyn;
     iLeft = iRand;
     for (;;) {
-        p_stNode = p_stHead;
+        p_stNode = p_stRoot->hFirstElementDyn;
         while (p_stNode != 0) {
             p_stObj = (struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(p_stNode);
             hStdGame = p_stObj->h_StandardGame;
@@ -5820,16 +5819,14 @@ tdstNodeInterpret *__cdecl fn_p_stMiscProtectProcedure(
 
     if (fn_ucGetDsgVar(ucVarId, 0, p_stMind, &stParam) == 1)
     {
-        unsigned __int64 ullSum = *(unsigned __int64 *)M_GetSetParam_Param(&stParam);
-        unsigned long    ulKeep = ((unsigned long *)M_GetSetParam_Param(&stParam))[2];
+        MTH3D_tdstVector stVector = M_GetSetParam_stVectorValue(&stParam);
         unsigned long    ulValue;
 
         M_EvalNextParameter(&stParam);
         ulValue = *(unsigned long *)(ulModule + M_GetSetParam_lValue(&stParam));
-        ullSum += (unsigned __int64)ulValue * (unsigned __int64)ulValue;
+        *(unsigned __int64 *)&stVector += (unsigned __int64)ulValue * (unsigned __int64)ulValue;
 
-        *(unsigned __int64 *)M_GetSetParam_Param(&stParam)  = ullSum;
-        ((unsigned long *)M_GetSetParam_Param(&stParam))[2] = ulKeep;
+        M_GetSetParam_stVectorValue(&stParam) = stVector;
         M_GetSetParam_Type(&stParam) = E_vt_Vector;
         fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
     }
@@ -5891,46 +5888,45 @@ tdstNodeInterpret *__cdecl fn_p_stCode4ValideNomDuSlot(
     if (pName == NULL)
     {
         g_stGameOptions.a_szSlotNames[lSlot - 1][C_ucSaveGameSlotNameLength] = 0;
-        return p_stTree;
     }
-
-    if (eProcedureId == eProc_ValideNomDuSlot)
+    else if (eProcedureId == eProc_ValideNomDuSlot)
     {
         if (lSlot == 0)
         {
             GAM_PC_fn_lEnsureDefaultSaveSlot();
-            return p_stTree;
         }
-
-        /* 0x00470362 */
-        while (*pName++ == '/')
-            while (*pName++ != ':')
-                ;
-        pName[2] = '\0';
-
-        pNode = GAM_PC_g_p_stSaveSlotHead;
-        if (lSlot > GAM_PC_g_lNbSaveSlots)
+        else
         {
-            GAM_PC_g_p_stSaveSlotHead = (GAM_tdstSaveSlot *)TMP_fnp_vMalloc(sizeof(GAM_tdstSaveSlot));
-            GAM_PC_g_p_stSaveSlotHead->pNext = pNode;
-            GAM_PC_g_lNbSaveSlots++;
-            GAM_PC_g_p_stSaveSlotHead->lSlotId = GAM_PC_g_lNbSaveSlots;
+            /* 0x00470362 */
+            while (*pName++ == '/')
+                while (*pName++ != ':')
+                    ;
+            pName[2] = '\0';
+
             pNode = GAM_PC_g_p_stSaveSlotHead;
-            GAM_PC_g_ulSaveSlotCount2 = 0;
-        }
-        else
-        {
-            GAM_PC_g_ulSaveSlotCount2 = 1;
-            for (lWalk = 1 ; lWalk < lSlot ; lWalk++)
-                pNode = pNode->pNext;
-        }
+            if (lSlot > GAM_PC_g_lNbSaveSlots)
+            {
+                GAM_PC_g_p_stSaveSlotHead = (GAM_tdstSaveSlot *)TMP_fnp_vMalloc(sizeof(GAM_tdstSaveSlot));
+                GAM_PC_g_p_stSaveSlotHead->pNext = pNode;
+                GAM_PC_g_lNbSaveSlots++;
+                GAM_PC_g_p_stSaveSlotHead->lSlotId = GAM_PC_g_lNbSaveSlots;
+                pNode = GAM_PC_g_p_stSaveSlotHead;
+                GAM_PC_g_ulSaveSlotCount2 = 0;
+            }
+            else
+            {
+                GAM_PC_g_ulSaveSlotCount2 = 1;
+                for (lWalk = 1 ; lWalk < lSlot ; lWalk++)
+                    pNode = pNode->pNext;
+            }
 
-        strcpy(pNode->szScoreTail, pNode->szNameScore);
+            strcpy(pNode->szScoreTail, pNode->szNameScore);
 
-        if (lScore < 100)
-            sprintf(pNode->szNameScore, "%3s 0%2.1f", GAM_g_szSlotNameWork, (float)lScore * 0.1f);
-        else
-            sprintf(pNode->szNameScore, "%3s %2.1f", GAM_g_szSlotNameWork, (float)lScore * 0.1f);
+            if (lScore < 100)
+                sprintf(pNode->szNameScore, "%3s 0%2.1f", GAM_g_szSlotNameWork, (float)lScore * 0.1f);
+            else
+                sprintf(pNode->szNameScore, "%3s %2.1f", GAM_g_szSlotNameWork, (float)lScore * 0.1f);
+        }
     }
     return p_stTree;
 }
@@ -7224,9 +7220,8 @@ tdstNodeInterpret *__cdecl fn_p_stPlayDemo(
         p_cDollar = strchr(p_cMapName, '$');
         if (p_cDollar != NULL)
         {
-            p_cDollar++;
-            if (*p_cDollar != '*')
-                atol(p_cDollar);
+            if (p_cDollar[1] != '*')
+                atol(p_cDollar + 1);
         }
     }
     else
@@ -7236,9 +7231,8 @@ tdstNodeInterpret *__cdecl fn_p_stPlayDemo(
         if (p_cDollar != NULL)
         {
             *p_cDollar = '\0';
-            p_cDollar++;
-            if (*p_cDollar != '*')
-                atol(p_cDollar);
+            if (p_cDollar[1] != '*')
+                atol(p_cDollar + 1);
         }
     }
 

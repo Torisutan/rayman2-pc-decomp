@@ -1,4 +1,5 @@
 #include "GAM/Actions/StdGame.h"
+#include "PO/POStruc.h"
 #include "PO/POProto.h"
 #include "GLI/watrplan.h"
 #include "GLI/Specif/PC_WatrPlan.h"
@@ -229,8 +230,6 @@ void __cdecl GLI_DoSinusEffetOnRLI(struct GLI_tdstInternalGlobalValuesFor3dEngin
     MTH_tdxReal      *p_xLastColor;
     MTH3D_tdstVector *p_stPoint;
     float  fIdx;
-    unsigned long uIdx;
-    float *pfCos;
 
     p_xColor = &p_stGlobals->GLI_aDEF_stColorsRLID[lFirstVertex].xR;
     p_xLastColor = p_xColor + lNbVertices * 4;
@@ -239,12 +238,9 @@ void __cdecl GLI_DoSinusEffetOnRLI(struct GLI_tdstInternalGlobalValuesFor3dEngin
 
         fIdx = (a3_xSinEffectBase[0] + (p_stPoint->xY + p_stPoint->xZ + p_stPoint->xX)
                 + GLI_PC_g_xFloatToIntMagic) * GLI_PC_xSinusPhaseScale;
-        uIdx = (*(unsigned long *)&fIdx) & 0x3f;
-
-        pfCos = &a64_fSinTable[uIdx];
-        *p_xColor++ = a3_lSinRLIAmp[0] * *pfCos + a3_lSinRLIBase[0];
-        *p_xColor++ = a3_lSinRLIAmp[1] * *pfCos + a3_lSinRLIBase[1];
-        *p_xColor++ = a3_lSinRLIAmp[2] * *pfCos + a3_lSinRLIBase[2];
+        *p_xColor++ = a3_lSinRLIBase[0] + a64_fSinTable[(*(unsigned long *)&fIdx) & 0x3f] * a3_lSinRLIAmp[0];
+        *p_xColor++ = a3_lSinRLIBase[1] + a64_fSinTable[(*(unsigned long *)&fIdx) & 0x3f] * a3_lSinRLIAmp[1];
+        *p_xColor++ = a3_lSinRLIBase[2] + a64_fSinTable[(*(unsigned long *)&fIdx) & 0x3f] * a3_lSinRLIAmp[2];
         p_xColor++;
         p_stPoint++;
     }

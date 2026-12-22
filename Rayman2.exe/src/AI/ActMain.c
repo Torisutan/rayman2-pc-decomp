@@ -66,14 +66,11 @@ unsigned char __cdecl fn_ucWaitEndOfAnim(HIE_tdstSuperObject *p_SuperObjPerso)
 tdstNodeInterpret *__cdecl fn_p_stFrozenWaitInit(HIE_tdstSuperObject *p_SuperObjPerso,
                                                     tdstNodeInterpret *p_stTree)
 {
-    long lTimer;
 
     p_stTree = fn_p_stDefaultActionInit(p_SuperObjPerso, p_stTree);
 
-    lTimer = fn_lGetActionParamlValue(0, p_SuperObjPerso);
-
     fn_vSetActionParamlValue(0, p_SuperObjPerso,
-        g_stEngineStructure.stEngineTimer.ulCurrentTimerCount + lTimer);
+        g_stEngineStructure.stEngineTimer.ulCurrentTimerCount + fn_lGetActionParamlValue(0, p_SuperObjPerso));
 
     return p_stTree;
 }

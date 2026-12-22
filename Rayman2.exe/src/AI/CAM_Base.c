@@ -128,12 +128,12 @@ void CAM_fn_vComputeReferencePoint(CAM_tdstUpdateCamera *_p_stStruct)
 			&_p_stStruct->stTargetedPersoPos,
 			&_p_stStruct->stTargetedPersoPos,
 			&_p_stStruct->stSecondTargetedPersoPos,
-			_p_stStruct->hCineinfo->xApexRatio);
+			MTH_M_xFloatToReal(_p_stStruct->hCineinfo->xApexRatio));
 		MTH3D_M_vLinearInterpolVector(
 			&_p_stStruct->stTargetedPersoRealPos,
 			&_p_stStruct->stTargetedPersoRealPos,
 			&_p_stStruct->stSecondTargetedPersoRealPos,
-			_p_stStruct->hCineinfo->xApexRatio);
+			MTH_M_xFloatToReal(_p_stStruct->hCineinfo->xApexRatio));
 	}
 }
 

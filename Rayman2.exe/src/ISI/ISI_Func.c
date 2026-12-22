@@ -48,10 +48,11 @@ ISI_tdstColor *ISI_fn_hCreateISILOD(ACP_tdxHandleToRadiosity hRLI, ACP_tdxIndex 
 {
     ISI_tdstColor *d_stColor;
     ACP_tdxIndex   xVertex;
+    ISI_tdstRLI   *p_stRLI = ISI_M_p_stGetRLI(hRLI);
 
-    ISI_M_p_stGetRLI(hRLI)->d_stLODRLI[xLOD].xNbVertices = xNbVertices;
+    p_stRLI->d_stLODRLI[xLOD].xNbVertices = xNbVertices;
     GEO_M_CPAMalloc(d_stColor, ISI_tdstColor *, xNbVertices * sizeof(ISI_tdstColor), E_uwGEONotEnoughtMemory);
-    ISI_M_p_stGetRLI(hRLI)->d_stLODRLI[xLOD].d_stVertexColor = d_stColor;
+    p_stRLI->d_stLODRLI[xLOD].d_stVertexColor = d_stColor;
     for (xVertex = 0; xVertex < xNbVertices; xVertex++)
     {
         d_stColor[xVertex].xRed = 0;

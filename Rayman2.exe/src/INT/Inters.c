@@ -796,18 +796,12 @@ INT_fn_bDetectIntersectSegmentWithTriangle(MTH3D_tdstVector *p_stVertexA,
             p_stVertexA, p_stVectAB, p_stVertex1, p_stVertex2, p_stVertex3))
         return FALSE;
 
-    /* 0x004914D0 */
-    xDotProdPara = (p_stVectAB->xY * p_stNormal->xY)
-                 + (p_stNormal->xX * p_stVectAB->xX)
-                 + (p_stVectAB->xZ * p_stNormal->xZ);
+    xDotProdPara = MTH3D_M_xDotProductVector(p_stVectAB, p_stNormal);
     if (!MTH_M_bLessZero(xDotProdPara))
         return FALSE;
 
     xT = MTH_M_xNeg(MTH_M_xDiv(
-              (p_stVertexA->xY * p_stNormal->xY)
-            + (p_stNormal->xX * p_stVertexA->xX)
-            + (p_stVertexA->xZ * p_stNormal->xZ)
-            + xDPlan,
+              MTH3D_M_xDotProductVector(p_stVertexA, p_stNormal) + xDPlan,
               xDotProdPara));
 
     if (!(MTH_M_bGreaterEqual(xT, MTH_C_ZERO) && MTH_M_bLessEqual(xT, MTH_C_ONE)))

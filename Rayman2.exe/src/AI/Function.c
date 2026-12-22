@@ -1,3 +1,7 @@
+#include "AI/ConvCst.h"
+#include "AI/ConvAct.h"
+#include "AI/ConvFild.h"
+
 #include <stddef.h>
 #include <string.h>
 #include "GAM/GameEng.h"
@@ -4997,13 +5001,18 @@ L_epi:
 #pragma optimize("", on)
 
 /* 0x0047B0E0 */
+static __inline unsigned long AI_PC_fn_ulProtectKey(unsigned long ulSeed)
+{
+    ulSeed ^= 0x075bd924u;
+    return ulSeed * 0xbc8fu + (ulSeed / 0xadc8u) * 0x80000001u;
+}
+
 tdstNodeInterpret *__cdecl fn_p_stComputeProtectKey(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
     enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree-1);
     HIE_tdstSuperObject  *hNewSuperObjPerso;
     unsigned long         ulKey = 0;
-    unsigned long         ulSeed;
     tdstGetSetParam    stParam;
 
     fn_vGetUltraOperatorPerso(
@@ -5012,10 +5021,7 @@ tdstNodeInterpret *__cdecl fn_p_stComputeProtectKey(
     M_EvalNextParameter(&stParam);
 
     if (eFuncId == eFunc_ComputeProtectKey)
-    {
-        ulSeed = (unsigned long)M_GetSetParam_lValue(&stParam) ^ 0x075bd924u;
-        ulKey  = ulSeed * 0xbc8fu + (ulSeed / 0xadc8u) * 0x80000001u;
-    }
+        ulKey = AI_PC_fn_ulProtectKey((unsigned long)M_GetSetParam_lValue(&stParam));
 
     M_Full_GetSetParam_Integer(p_stValue, ulKey);
     return p_stTree;
@@ -5129,6 +5135,7 @@ tdstNodeInterpret *__cdecl fn_p_stDistanceToPerso(
     enum tdeFuncId_       eFuncId=M_eFuncIdInterpret(p_stTree-1);
     MTH3D_tdstVector      stVect;
     HIE_tdstSuperObject  *p_SuperObjTarget;
+    MTH3D_tdstVector     *p_stTargetPos, *p_stPersoPos;
 
     HIE_tdstSuperObject  *hNewSuperObjPerso;
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId),p_SuperObjPerso,&hNewSuperObjPerso);
@@ -5144,9 +5151,9 @@ tdstNodeInterpret *__cdecl fn_p_stDistanceToPerso(
 
     p_SuperObjTarget=M_GetSetParam_p_stSupObjValue(p_stValue);
 
-    MTH3D_M_vSubVector(&stVect,
-        POS_fn_vGetTranslationVectorReadOnly(p_SuperObjTarget->hGlobalMatrix),
-        POS_fn_vGetTranslationVectorReadOnly(hNewSuperObjPerso->hGlobalMatrix));
+    p_stTargetPos=POS_fn_vGetTranslationVectorReadOnly(p_SuperObjTarget->hGlobalMatrix);
+    p_stPersoPos=POS_fn_vGetTranslationVectorReadOnly(hNewSuperObjPerso->hGlobalMatrix);
+    MTH3D_M_vSubVector(&stVect, p_stTargetPos, p_stPersoPos);
     M_Full_GetSetParam_Float(p_stValue, MTH3D_M_xQuickNormVector(&stVect));
     return(p_stTree);
 }

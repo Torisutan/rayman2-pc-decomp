@@ -1,3 +1,4 @@
+#include "GLI/Material.h"
 #include "GLI/Cache.h"
 #include "MTH/MTH3D.h"
 #include "GLI/Texture.h"
