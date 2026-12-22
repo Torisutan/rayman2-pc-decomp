@@ -473,7 +473,7 @@ ACP_tdxHandleOfObject __cdecl MOR_fn_xCopyGeometricObjectForMorph(GEO_tdstGeomet
         if (pNew->d_stListOfElements[i] == NULL) \
             return NULL; \
         pNew->d_xListOfElementsTypes[i] = _pGeometricObjectToCopy->d_xListOfElementsTypes[i]; \
-        *(_type *)pNew->d_stListOfElements[i] = *(_type *)_pGeometricObjectToCopy->d_stListOfElements[i]
+        memcpy(pNew->d_stListOfElements[i], _pGeometricObjectToCopy->d_stListOfElements[i], sizeof(_type))
     for (i = 0; i < xNbElements; i++)
     {
         /* 0x444470 */
@@ -492,8 +492,10 @@ ACP_tdxHandleOfObject __cdecl MOR_fn_xCopyGeometricObjectForMorph(GEO_tdstGeomet
             MOR_M_CopyElement(GEO_tdstElementSprite);
             break;
         case GEO_C_xElementSpheres:
-        case GEO_C_xElementAlignedBoxes:
             MOR_M_CopyElement(GEO_tdstElementSpheres);
+            break;
+        case GEO_C_xElementAlignedBoxes:
+            MOR_M_CopyElement(GEO_tdstElementAlignedBoxes);
             break;
         case GEO_C_xElementCones:
 

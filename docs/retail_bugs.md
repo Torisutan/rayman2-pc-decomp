@@ -50,7 +50,7 @@ Rayman2.exe | IPT_fn_bAButtonPadJustPressed | 0x0042E690 | Rayman2/src/IPT/IPT_M
 Rayman2.exe | IPT_fn_bAButtonPadJustPressed | 0x0042E690 | Rayman2/src/IPT/IPT_Main.c:763 | Retail bug kept: the flag index is the device slot i (2..17), not the button j (CPA IPT_g_ulPadAndJoyButtonFlag[i - IPT_E_PadFirstButton]): elements -8..7, the first eight read the tail of IPT_g_hScriptPadValue (defined right before it in IPT_Main.c).
 Rayman2.exe | ISI_fn_hCreateISILOD | 0x00430E30 | Rayman2/src/ISI/ISI_Func.c:87 | RETAIL BUG: left unset when the LOD has no vertex (retail returns the dead argument slot)
 Rayman2.exe | ISI_hComputeBlendRLI | 0x004315F0 | Rayman2/src/ISI/ISI_Func.c:221 | RETAIL BUG: left unset when the LOD has no vertex (retail returns the dead argument slot)
-Rayman2.exe | MEC_fn_vCollideBaseMechanic | 0x00437E60 | Rayman2/src/MEC/MECBhv.c:335 | RETAIL BUG: it is never nulled, so a null move leaves it unset.
+Rayman2.exe | MEC_fn_vCollideBaseMechanic | 0x00437E60 | Rayman2/src/MEC/MECBhv.c:358 | RETAIL BUG: it is never nulled, so a null move leaves it unset.
 Rayman2.exe | MGT_fn_vDeleteObjectFromMagnetList | 0x00440C00 | Rayman2/src/MGT/MGTInit.c:128 | RETAIL BUG: the count only drops while it stays non-zero, so the last magnet never empties the list (iOS 0xEBF24: if (count != 1) count--)
 Rayman2.exe | MGT_fn_vRecurUpdateBoundingVolumeInHierarchy | 0x00441450 | Rayman2/src/MGT/MGTMain.c:491 | RETAIL BUG: the sphere centre/radius are computed into locals and never stored back.
 Rayman2.exe | MGT_fn_bMorphMagnetModif | 0x004417A0 | Rayman2/src/MGT/MGTMain.c:643 | RETAIL BUG, kept (R86, fix after the exe matches): bModified and bRemoved are uninitialised on the inactive path (retail reads the argument byte 3 for bModified).

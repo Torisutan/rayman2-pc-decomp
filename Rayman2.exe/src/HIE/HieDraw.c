@@ -35,10 +35,10 @@ POS_tdstCompletePosition *g_p_stCurrentInCamCoordsMatrix;   /* 0x00514D64 */
 ACP_tdxIndex g_xFixIndex	= 0;
 ACP_tdxIndex g_xFixIndexSave	= 0;
 
-unsigned char HIE_g_ucRenderMode = 0;
-unsigned char HIE_g_ucShadowIdx = 0;
-unsigned char HIE_g_ucMirrorIdx = 0;
-float HIE_g_xMirrorBlend;
+unsigned char g_ucNbRLIUse = 0;
+unsigned char g_ucIndex1 = 0;
+unsigned char g_ucIndex2 = 0;
+float g_xPercent;
 
 ACP_tdxBool bViewingInMirror;   /* 0x005115C9 */
 
@@ -652,10 +652,10 @@ GEO_tdstGeometricObject *HIE_fn_p_stGetGeometricObjectFromSuperObject(HIE_tdstSu
 /* 0x0045CDA0 */
 void HIE_vSetCharactereRLI ( unsigned char ucNbRLI, unsigned char ucIndex1, unsigned char ucIndex2, MTH_tdxReal xPercent)
 {
-    HIE_g_ucRenderMode = ucNbRLI;
-    HIE_g_ucShadowIdx  = (unsigned char)(ucIndex1 - 1);
-    HIE_g_ucMirrorIdx  = (unsigned char)(ucIndex2 - 1);
-    HIE_g_xMirrorBlend = xPercent;
+    g_ucNbRLIUse = ucNbRLI;
+    g_ucIndex1  = (unsigned char)(ucIndex1 - 1);
+    g_ucIndex2  = (unsigned char)(ucIndex2 - 1);
+    g_xPercent = xPercent;
 }
 
 /* 0x0045CDD0 */
@@ -666,71 +666,80 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
     unsigned long	ulType;
     MTH_tdxReal		fGlobalAlphaTemp;
     MTH_tdxReal		fCullingTransparency;
-    GEO_tdxHandleToBoundingSphere hBV;
+    GEO_tdxHandleToBoundingSphere hBV = NULL;
+    GEO_tdxHandleToParallelBox hBBox = NULL;
     MTH3D_tdstVector stCenter;
-    float fRadius;
+    MTH_tdxReal xRadius;
     void *hVS;
     ACP_tdxHandleToRadiosity hRLI;
-    ACP_tdxHandleToRadiosity hBlendRLI;
 
     GLI_vSetLensFlareRef(_hSprObj);
     fGlobalAlphaTemp = GLI_vGetGlobalAlpha();
     fCullingTransparency = GEO_xGetZFarTransparencyLevel();
-    GLI_vSetGlobalAlpha(MTH_M_xMul(fCullingTransparency, HIE_fn_fGetSuperObjectTransparenceLevel(_hSprObj)));
+    GLI_vSetGlobalAlpha( fCullingTransparency * HIE_fn_fGetSuperObjectTransparenceLevel(_hSprObj) );
 
     ulType = HIE_fn_ulGetSuperObjectType(_hSprObj);
     if( ulType == HIE_C_ulPO )
     {
         hBV = PO_fn_hGetBoundingVolume(HIE_fn_hGetSuperObjectObject(_hSprObj));
         MTH3D_M_vCopyVector(&stCenter, GEO_fn_pGetCenterPointOfBoundingSphere(hBV));
-        fRadius = GEO_fn_xGetRadiusOfBoundingSphere(hBV);
+        xRadius = GEO_fn_xGetRadiusOfBoundingSphere(hBV);
         hVS = PO_fn_hGetVisualSet(HIE_fn_hGetSuperObjectObject(_hSprObj));
-        if (HIE_g_ucRenderMode == 0 && GLI_lGetVisualSetNumbertOfLOD(hVS) == 1) {
+
+        if ((g_ucNbRLIUse == 0) && (GLI_lGetVisualSetNumbertOfLOD(hVS) == 1))
+        {
             hRLI = GLI_hGetRLI(hVS, 0);
             GLI_lSendVisualSetToViewportWithRLI2(_hVpt, hVS, &stCenter, _lDrawMask, hRLI);
-            GLI_vSetGlobalAlpha(fGlobalAlphaTemp); return;
         }
-        if (HIE_g_ucRenderMode == 1) {
-            hRLI = GLI_hGetRLI(hVS, HIE_g_ucShadowIdx);
+        else if (g_ucNbRLIUse == 1)
+        {
+            hRLI = GLI_hGetRLI(hVS, g_ucIndex1);
             GLI_lSendVisualSetToViewportWithRLI2(_hVpt, hVS, &stCenter, _lDrawMask, hRLI);
-            GLI_vSetGlobalAlpha(fGlobalAlphaTemp); return;
         }
-        if (HIE_g_ucRenderMode == 2) {
-            hBlendRLI = GLI_hComputeBlendRLI(hVS, HIE_g_ucShadowIdx, HIE_g_ucMirrorIdx, 0,
-                                             HIE_g_xMirrorBlend);
-            if (hBlendRLI != NULL) {
-                GLI_lSendVisualSetToViewportWithRLI2(_hVpt, hVS, &stCenter, _lDrawMask, hBlendRLI);
-                ISI_fn_vFreeISI(hBlendRLI);
-                GLI_vSetGlobalAlpha(fGlobalAlphaTemp); return;
+        else if (g_ucNbRLIUse == 2)
+        {
+            hRLI = GLI_hComputeBlendRLI(hVS, g_ucIndex1, g_ucIndex2, 0, g_xPercent);
+            if (hRLI != NULL)
+            {
+                GLI_lSendVisualSetToViewportWithRLI2(_hVpt, hVS, &stCenter, _lDrawMask, hRLI);
+                ISI_fn_vFreeISI(hRLI);
             }
-            if (hBV == NULL) GLI_lSendVisualSetToViewport2(_hVpt, hVS, &stCenter, _lDrawMask);
-            else              GLI_lSendVisualSetToViewportBV2(_hVpt, hVS, &stCenter, fRadius, _lDrawMask);
-            GLI_vSetGlobalAlpha(fGlobalAlphaTemp); return;
+            else
+            {
+                if ((hBV == NULL) && (hBBox == NULL))
+                    GLI_lSendVisualSetToViewport2(_hVpt, hVS, &stCenter, _lDrawMask);
+                else
+                    GLI_lSendVisualSetToViewportBV2(_hVpt, hVS, &stCenter, xRadius, _lDrawMask);
+            }
         }
-
-        if (hBV == NULL) GLI_lSendVisualSetToViewport2(_hVpt, hVS, &stCenter, _lDrawMask);
-        else              GLI_lSendVisualSetToViewportBV2(_hVpt, hVS, &stCenter, fRadius, _lDrawMask);
-        GLI_vSetGlobalAlpha(fGlobalAlphaTemp); return;
+        else
+        {
+            if ((hBV == NULL) && (hBBox == NULL))
+                GLI_lSendVisualSetToViewport2(_hVpt, hVS, &stCenter, _lDrawMask);
+            else
+                GLI_lSendVisualSetToViewportBV2(_hVpt, hVS, &stCenter, xRadius, _lDrawMask);
+        }
     }
 
-    if( ulType == HIE_C_ulIPO )
+    else if( ulType == HIE_C_ulIPO )
     {
         hBV = PO_fn_hGetBoundingVolume(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_hSprObj)));
         MTH3D_M_vCopyVector(&stCenter, GEO_fn_pGetCenterPointOfBoundingSphere(hBV));
-        GLI_lSendVisualSetToViewportWithRLI2(_hVpt, PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_hSprObj))), &stCenter, _lDrawMask, IPO_fn_hGetRadiosity(HIE_fn_hGetSuperObjectObject(_hSprObj)));
-        GLI_vSetGlobalAlpha(fGlobalAlphaTemp); return;
+        xRadius = GEO_fn_xGetRadiusOfBoundingSphere(hBV);
+        hRLI = IPO_fn_hGetRadiosity(HIE_fn_hGetSuperObjectObject(_hSprObj));
+        GLI_lSendVisualSetToViewportWithRLI2(_hVpt, PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_hSprObj))), &stCenter, _lDrawMask, hRLI);
     }
-
-    if( ulType == HIE_C_ulIPO_Mirror )
+    else if( ulType == HIE_C_ulIPO_Mirror )
     {
-        if (bViewingInMirror) {
+        if (bViewingInMirror)
+        {
             hBV = PO_fn_hGetBoundingVolume(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_hSprObj)));
             MTH3D_M_vCopyVector(&stCenter, GEO_fn_pGetCenterPointOfBoundingSphere(hBV));
+            xRadius = GEO_fn_xGetRadiusOfBoundingSphere(hBV);
             hRLI = IPO_fn_hGetRadiosity(HIE_fn_hGetSuperObjectObject(_hSprObj));
             GLI_fn_vDrawMirror(1);
             GLI_lSendVisualSetToViewportWithRLI2(_hVpt, PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_hSprObj))), &stCenter, _lDrawMask, hRLI);
             GLI_fn_vDrawMirror(0);
-            GLI_vSetGlobalAlpha(fGlobalAlphaTemp); return;
         }
     }
 

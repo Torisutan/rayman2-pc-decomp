@@ -9334,8 +9334,8 @@
 "addr": "0x00437E60",
 "name": "MEC_fn_vCollideBaseMechanic",
 "src": "src/MEC/MECBhv.c",
-"len": 4684,
-"verdict": "MISMATCH"
+"len": 4708,
+"verdict": "EXACT"
 },
 {
 "addr": "0x004390D0",
@@ -9370,28 +9370,28 @@
 "name": "MEC_fn_vClimbObstacleManagement",
 "src": "src/MEC/MECBhv.c",
 "len": 4352,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0043B360",
 "name": "MEC_fn_vGroundObstacleManagement",
 "src": "src/MEC/MECBhv.c",
-"len": 8102,
-"verdict": "MISMATCH"
+"len": 7996,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0043D2A0",
 "name": "MEC_fn_vGroundGuess",
 "src": "src/MEC/MECBhv.c",
 "len": 401,
-"verdict": "EXACT"
+"verdict": "MISMATCH"
 },
 {
 "addr": "0x0043D440",
 "name": "MEC_fn_vSpiderObstacleManagement",
 "src": "src/MEC/MECBhv.c",
 "len": 875,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0043D7B0",
@@ -9573,14 +9573,14 @@
 "name": "MEC_fn_vComputeAdjustVector",
 "src": "src/MEC/MECCol.c",
 "len": 1247,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0043FF20",
 "name": "MEC_fn_vEdgeAnalysis",
 "src": "src/MEC/MECCol.c",
 "len": 1707,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x004405D0",
@@ -10245,7 +10245,7 @@
 "name": "POS_fn_vRotatePositionAroundAxisNoTranslation",
 "src": "src/POS/Position.c",
 "len": 866,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00445BE0",
@@ -11147,8 +11147,8 @@
 "addr": "0x0044C570",
 "name": "SHW_fn_vDrawShadow",
 "src": "src/SHW/ShadDraw.c",
-"len": 2048,
-"verdict": "MISMATCH"
+"len": 2029,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0044CD60",
@@ -15711,8 +15711,8 @@
 "addr": "0x0045CDD0",
 "name": "fn_vSendOneModuleToViewPort",
 "src": "src/HIE/HieDraw.c",
-"len": 888,
-"verdict": "MISMATCH"
+"len": 892,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0045D150",

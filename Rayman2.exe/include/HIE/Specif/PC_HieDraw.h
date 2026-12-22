@@ -1,12 +1,12 @@
 #ifndef HIE_SPECIF_PC_HIEDRAW_H
 #define HIE_SPECIF_PC_HIEDRAW_H
 
-extern unsigned char HIE_g_ucRenderMode;
+extern unsigned char g_ucNbRLIUse;
 
-extern unsigned char HIE_g_ucShadowIdx;
+extern unsigned char g_ucIndex1;
 
-extern unsigned char HIE_g_ucMirrorIdx;
+extern unsigned char g_ucIndex2;
 
-extern float HIE_g_xMirrorBlend;
+extern float g_xPercent;
 
 #endif
