@@ -286,18 +286,18 @@ void __cdecl GLD_vBitmapConvert24bTo16bPixelFormatAndFiltre(unsigned short *p_us
     float xPosX, xPosY;
     float xFracX, xFracY;
     unsigned char *p_ucSrc;
-    float xRed, xGreen, xBlue;
-    float xRed1, xGreen1, xBlue1;
-    float xRed2, xGreen2, xBlue2;
-    float xRed3, xGreen3, xBlue3;
-    float xRed4, xGreen4, xBlue4;
-    float xRedTop, xGreenTop, xBlueTop;
-    float xRedBottom, xGreenBottom, xBlueBottom;
+    float xBlue, xGreen, xRed;
+    float xBlue1, xGreen1, xRed1;
+    float xBlue2, xGreen2, xRed2;
+    float xBlue3, xGreen3, xRed3;
+    float xBlue4, xGreen4, xRed4;
+    float xBlueTop, xGreenTop, xRedTop;
+    float xBlueBottom, xGreenBottom, xRedBottom;
 
     lWSrc--;
     lHSrc--;
-    xStepX = (float)lWSrc / (float)lWDst;
-    xStepY = (float)lHSrc / (float)lHDst;
+    xStepX = MTH_M_xDiv((float)lWSrc, (float)lWDst);
+    xStepY = MTH_M_xDiv((float)lHSrc, (float)lHDst);
     for (lY = 0, xPosY = 0.0f; lY < lHDst; lY++, xPosY += xStepY)
     {
         for (lX = 0, xPosX = 0.0f; lX < lWDst; lX++, xPosX += xStepX)
@@ -369,11 +369,14 @@ void __cdecl GLD_vGetFrontBufferIn24BitsAA(
     GLD_tdstPixelFormat stFmt;
     BOOL bCanWrite;
     unsigned short *p_usSrc;
-    unsigned char *p_ucSrc;
     long lPitch;
     unsigned long ulSrcWidth, ulSrcHeight;
+    unsigned long ulY, ulLoop;
     unsigned long ulMaxWidth;
-    unsigned long ulX, ulY, ulLoop;
+    unsigned long ulX;
+    unsigned long ulIndex, ulPrevIndex;
+    float xStep;
+    unsigned char *p_ucSrc;
 
     GLD_bGetPixelFormatOfDevice(&stFmt, hGLDDevice, hGLDViewport);
     if (GLD_bRequestWriteToViewport2D(hGLDDevice, hGLDViewport, &stAttr, &bCanWrite) && bCanWrite)
@@ -424,19 +427,19 @@ void __cdecl GLD_vGetFrontBufferIn24BitsAA(
             else if (lHeight > ulSrcHeight)
             {
 
-                float xStep, xPos;
-                long lIndex, lPrevIndex;
+                float xPos;
+                long lIndex;
 
                 xStep = (float)ulSrcHeight / (float)lHeight;
                 xPos = 0.0f;
-                lPrevIndex = 0;
+                ulPrevIndex = 0;
                 for (ulY = 0; ulY < lHeight; ulY++)
                 {
                     lIndex = (long)xPos;
-                    if (lIndex != lPrevIndex)
+                    if (lIndex != ulPrevIndex)
                     {
                         p_usSrc += lPitch;
-                        lPrevIndex = lIndex;
+                        ulPrevIndex = lIndex;
                     }
                     for (ulLoop = 0; ulLoop < ulMaxWidth * 4; ulLoop++)
                         ((float *)GLD_PC_g_a_ucRgbScanline)[ulLoop] = 0.0f;
@@ -452,8 +455,7 @@ void __cdecl GLD_vGetFrontBufferIn24BitsAA(
             else if (lHeight < ulSrcHeight)
             {
 
-                float xStep, xPos, xPrevPos, xFactor;
-                unsigned long ulIndex, ulPrevIndex;
+                float xPos, xPrevPos, xFactor;
 
                 ulPrevIndex = 0;
                 xStep = (float)lHeight / (float)ulSrcHeight;

@@ -7010,8 +7010,8 @@
 "addr": "0x00425240",
 "name": "GLI_vComputeNZFiltering",
 "src": "src/GLI/Tex.c",
-"len": 608,
-"verdict": "MISMATCH"
+"len": 612,
+"verdict": "EXACT"
 },
 {
 "addr": "0x004254B0",
@@ -7829,8 +7829,8 @@
 "addr": "0x0042B9B0",
 "name": "GLD_vBitmapConvert24bTo16bPixelFormatAndFiltre",
 "src": "src/GLI/PixFmt.c",
-"len": 616,
-"verdict": "MISMATCH"
+"len": 620,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042BC20",

@@ -193,7 +193,7 @@ static __inline uint32_t GLI_AveragePair32(uint32_t ulA, uint32_t ulB)
 
 #define GLI_PC_M_MixNeighbourColor(_ulPixel)                                    \
     if ((_ulPixel) & GLI_PC_C_ulAlphaMask)                                      \
-        ulColor = ((ulColor & GLI_PC_C_ulEvenChannelMask) >> 1) + (((_ulPixel) & GLI_PC_C_ulEvenChannelMask) >> 1);
+        ulColor = (((_ulPixel) & GLI_PC_C_ulEvenChannelMask) >> 1) + ((ulColor & GLI_PC_C_ulEvenChannelMask) >> 1);
 
 #include "GLI/Cache.h"
 #include "GLI/PixFmt.h"
@@ -241,10 +241,14 @@ void __cdecl GLI_vComputeAlphaChannelForNZ(uint32_t *pPixels,
 }
 void __cdecl GLI_vComputeNZFiltering(GLI_tdstTexture *p_stTexture, uint32_t *p_ulBuffer)
 {
-    unsigned long ulKey = p_stTexture->ulChromakeyColorRGBA;
-    unsigned long *p_ulPix = (unsigned long *)p_ulBuffer;
-    unsigned long ulRow, ulCol, ulColor;
-    long lNextX, lPrevX, lNextY, lPrevY, lIndex;
+    long lNextY, lPrevY, lNextX, lPrevX;
+    unsigned long ulCol, ulRow;
+    unsigned long *p_ulPix;
+    unsigned long ulColor;
+    unsigned long ulKey;
+
+    ulKey = p_stTexture->ulChromakeyColorRGBA & GLI_PC_C_ulColorMask;
+    p_ulPix = (unsigned long *)p_ulBuffer;
 
     if ((p_stTexture->uwWidth == 1) && (p_stTexture->uwHeight == 1))
         return;
@@ -253,10 +257,10 @@ void __cdecl GLI_vComputeNZFiltering(GLI_tdstTexture *p_stTexture, uint32_t *p_u
     {
         for (ulCol = 0; ulCol < p_stTexture->uwWidth; ulCol++)
         {
-            if ((p_ulPix[ulCol + ulRow] & GLI_PC_C_ulColorMask) == (ulKey & GLI_PC_C_ulColorMask))
-                p_ulPix[ulCol + ulRow] = p_ulPix[ulCol + ulRow] & GLI_PC_C_ulColorMask;
+            if ((*(p_ulPix + ulCol + ulRow) & GLI_PC_C_ulColorMask) == ulKey)
+                *(p_ulPix + ulCol + ulRow) &= GLI_PC_C_ulColorMask;
             else
-                p_ulPix[ulCol + ulRow] = p_ulPix[ulCol + ulRow] | GLI_PC_C_ulAlphaMask;
+                *(p_ulPix + ulCol + ulRow) |= GLI_PC_C_ulAlphaMask;
         }
     }
 
@@ -278,20 +282,18 @@ void __cdecl GLI_vComputeNZFiltering(GLI_tdstTexture *p_stTexture, uint32_t *p_u
             if (ulCol == (unsigned long)(p_stTexture->uwWidth - 1))
                 lNextX = lPrevX;
 
-            lIndex = ulCol + ulRow;
-            if (!(p_ulPix[lIndex] & GLI_PC_C_ulAlphaMask))
+            ulColor = 0;
+            if (!(*(p_ulPix + ulCol + ulRow) & GLI_PC_C_ulAlphaMask))
             {
-                ulColor = 0;
-                if (p_ulPix[lIndex + lNextX] & GLI_PC_C_ulAlphaMask)
-                    ulColor = (p_ulPix[lIndex + lNextX] & GLI_PC_C_ulEvenChannelMask) >> 1;
-                GLI_PC_M_MixNeighbourColor(p_ulPix[lIndex + lPrevX])
-                GLI_PC_M_MixNeighbourColor(p_ulPix[lIndex + lNextY])
-                GLI_PC_M_MixNeighbourColor(p_ulPix[lIndex + lNextX + lNextY])
-                GLI_PC_M_MixNeighbourColor(p_ulPix[lIndex + lPrevX + lNextY])
-                GLI_PC_M_MixNeighbourColor(p_ulPix[lIndex + lPrevY])
-                GLI_PC_M_MixNeighbourColor(p_ulPix[lIndex + lNextX + lPrevY])
-                GLI_PC_M_MixNeighbourColor(p_ulPix[lIndex + lPrevX + lPrevY])
-                p_ulPix[lIndex] = ulColor & GLI_PC_C_ulColorMask;
+                GLI_PC_M_MixNeighbourColor(*(p_ulPix + lNextX + ulCol + ulRow))
+                GLI_PC_M_MixNeighbourColor(*(p_ulPix + lPrevX + ulCol + ulRow))
+                GLI_PC_M_MixNeighbourColor(*(p_ulPix + lNextY + ulCol + ulRow))
+                GLI_PC_M_MixNeighbourColor(*(p_ulPix + lNextX + lNextY + ulCol + ulRow))
+                GLI_PC_M_MixNeighbourColor(*(p_ulPix + lPrevX + lNextY + ulCol + ulRow))
+                GLI_PC_M_MixNeighbourColor(*(p_ulPix + lPrevY + ulCol + ulRow))
+                GLI_PC_M_MixNeighbourColor(*(p_ulPix + lNextX + lPrevY + ulCol + ulRow))
+                GLI_PC_M_MixNeighbourColor(*(p_ulPix + lPrevX + lPrevY + ulCol + ulRow))
+                *(p_ulPix + ulCol + ulRow) = ulColor & GLI_PC_C_ulColorMask;
             }
         }
     }
@@ -381,13 +383,17 @@ void __cdecl GLI_fn_vFilterNZForAlphaTest(uint32_t *pPixels,
 void __cdecl GLI_vDivideBitmapBy2InX(unsigned long *p_ulSrc, long *p_lDst, int lStride, int lSize)
 {
     int lHalf = lSize >> 1;
+    int lRowLen = lStride;
     unsigned long *p_ulCur;
     long *p_lCur;
+    long *p_lEnd;
 
     if (1 < lHalf)
     {
         p_ulCur = p_ulSrc;
-        for (p_lCur = p_lDst; p_lCur < p_lDst + lHalf * lStride; p_lCur++, p_ulCur += 2)
+        p_lCur = p_lDst;
+        p_lEnd = p_lDst + lHalf * lRowLen;
+        for (; p_lCur < p_lEnd; p_lCur++, p_ulCur += 2)
             *p_lCur = ((p_ulCur[0] & GLI_PC_C_ulEvenChannelMask) >> 1) + ((p_ulCur[1] & GLI_PC_C_ulEvenChannelMask) >> 1);
     }
 }
@@ -395,10 +401,11 @@ void __cdecl GLI_vDivideBitmapBy2InX(unsigned long *p_ulSrc, long *p_lDst, int l
 /* 0x00425ae0 */
 void __cdecl GLI_vDivideBitmapBy2InY(unsigned long *p_ulSrc, long *p_lDst, int lSize, int lRowLen)
 {
-    int lRow, lCol;
-    long *p_lCur;
-    unsigned long *p_ulCur;
+    int lCols = lRowLen;
     int lRows = lSize >> 1;
+    int lCol, lRow;
+    unsigned long *p_ulCur;
+    long *p_lCur;
 
     if (1 < lRows)
     {
@@ -406,7 +413,7 @@ void __cdecl GLI_vDivideBitmapBy2InY(unsigned long *p_ulSrc, long *p_lDst, int l
         p_lCur = p_lDst;
         for (lRow = 0; lRow < lRows; lRow++)
         {
-            for (lCol = 0; lCol < lRowLen; lCol++)
+            for (lCol = 0; lCol < lCols; lCol++)
             {
                 *p_lCur = ((*p_ulCur & GLI_PC_C_ulEvenChannelMask) >> 1) + ((p_ulCur[lRowLen] & GLI_PC_C_ulEvenChannelMask) >> 1);
                 p_lCur++;
@@ -445,11 +452,12 @@ void __cdecl GLI_vDivideBitmapBy2InYNonZero(uint32_t *pSrc,
                               int lHeight,
                               uint32_t ulChroma)
 {
-    int lRow, lCol;
-    uint32_t *pDstCur;
-    uint32_t *pSrcCur;
-    uint32_t ulA, ulB;
+    int lCols = lHeight;
     int lRows = lWidth >> 1;
+    int lCol, lRow;
+    uint32_t *pSrcCur;
+    uint32_t *pDstCur;
+    uint32_t ulA, ulB;
 
     if (1 < lRows)
     {
@@ -457,7 +465,7 @@ void __cdecl GLI_vDivideBitmapBy2InYNonZero(uint32_t *pSrc,
         pDstCur = pDst;
         for (lRow = 0; lRow < lRows; lRow++)
         {
-            for (lCol = 0; lCol < lHeight; lCol++)
+            for (lCol = 0; lCol < lCols; lCol++)
             {
                 ulA = *pSrcCur;
                 ulB = pSrcCur[lHeight];
@@ -568,26 +576,24 @@ void __cdecl GLI_vDivideBitmapSurfaceBy2Palette(unsigned char *pIndexBuffer,
 
 void __cdecl TEX_vMirrorX(uint32_t *pBuffer, int lHeight, int lWidth)
 {
-    uint32_t *pDst;
-    uint32_t *pSrc;
+    uint32_t *pStart = pBuffer;
+    uint32_t *pSrc = pBuffer + (lHeight * lWidth) - 1;
+    uint32_t *pRowStart;
+    uint32_t *pForwardDst;
+    uint32_t *pDst = pBuffer + (lHeight * lWidth * 2) - lHeight - 1;
 
-    pSrc = pBuffer + (lWidth * lHeight) - 1;
-    pDst = (uint32_t *)((uint8_t *)pBuffer + ((lWidth * 8 - 4) * lHeight) - 4);
-
-    while (pSrc > pBuffer) {
-        uint32_t *pRowStart = pSrc - lHeight;
-        uint32_t *pForwardDst = pDst + 1;
-
-        while (pSrc > pRowStart) {
-            *pForwardDst = *pSrc;
-            *pDst = *pSrc;
+    while (pSrc > pStart)
+    {
+        pRowStart = pSrc - lHeight;
+        pForwardDst = pDst + 1;
+        while (pSrc > pRowStart)
+        {
+            *pForwardDst++ = *pSrc;
+            *pDst-- = *pSrc;
             pSrc--;
-            pForwardDst++;
-            pDst--;
         }
-
-        pDst -= lHeight;
         pSrc = pRowStart;
+        pDst -= lHeight;
     }
 }
 

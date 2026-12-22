@@ -285,31 +285,31 @@ void GLI_xAdjustCameraToViewport2 ( GLD_tdstDeviceAttributes *p_stDev,
             xDist = MTH_M_xDiv(MTH_M_xLongToReal(p_stVpt->dwWidth / 2), MTH_M_xTan(MTH_M_xMul(p_stCam->xAlphaX, MTH_C_Inv2)));
             xNorm = MTH_M_xSqrAddSqr(xPos, xDist);
             xNorm = MTH_M_xInvSqrt(xNorm);
-            p_stCam->stNormPlaneLeft.xX = -MTH_M_xMul(xDist, xNorm);
+            p_stCam->stNormPlaneLeft.xX = -xDist * xNorm;
             p_stCam->stNormPlaneLeft.xY = MTH_C_ZERO;
-            p_stCam->stNormPlaneLeft.xZ = -MTH_M_xMul(xPos, xNorm);
+            p_stCam->stNormPlaneLeft.xZ = -xPos * xNorm;
 
             xPos = MTH_M_xLongToReal((long)(p_stVpt->dwWidth / 2 - (p_stVpt->dwClipLeftInPix - p_stVpt->iOffsetPosY)));
             xNorm = MTH_M_xSqrAddSqr(xPos, xDist);
             xNorm = MTH_M_xInvSqrt(xNorm);
             p_stCam->stNormPlaneRight.xX = MTH_M_xMul(xDist, xNorm);
             p_stCam->stNormPlaneRight.xY = MTH_C_ZERO;
-            p_stCam->stNormPlaneRight.xZ = -MTH_M_xMul(xPos, xNorm);
+            p_stCam->stNormPlaneRight.xZ = -xPos * xNorm;
 
             xPos = MTH_M_xLongToReal((long)(p_stVpt->dwClipBottomInPix - p_stVpt->iOffsetPosY - p_stVpt->dwHeight / 2));
             xDist = MTH_M_xDiv(MTH_M_xLongToReal(p_stVpt->dwHeight / 2), MTH_M_xTan(MTH_M_xMul(p_stCam->xAlphaY, MTH_C_Inv2)));
             xNorm = MTH_M_xSqrAddSqr(xPos, xDist);
             xNorm = MTH_M_xInvSqrt(xNorm);
             p_stCam->stNormPlaneDown.xX = MTH_C_ZERO;
-            p_stCam->stNormPlaneDown.xY = -MTH_M_xMul(xDist, xNorm);
-            p_stCam->stNormPlaneDown.xZ = -MTH_M_xMul(xPos, xNorm);
+            p_stCam->stNormPlaneDown.xY = -xDist * xNorm;
+            p_stCam->stNormPlaneDown.xZ = -xPos * xNorm;
 
             xPos = MTH_M_xLongToReal((long)(p_stVpt->dwHeight / 2 - (p_stVpt->dwClipTopInPix - p_stVpt->iOffsetPosY)));
             xNorm = MTH_M_xSqrAddSqr(xPos, xDist);
             xNorm = MTH_M_xInvSqrt(xNorm);
             p_stCam->stNormPlaneUp.xX = MTH_C_ZERO;
             p_stCam->stNormPlaneUp.xY = MTH_M_xMul(xDist, xNorm);
-            p_stCam->stNormPlaneUp.xZ = -MTH_M_xMul(xPos, xNorm);
+            p_stCam->stNormPlaneUp.xZ = -xPos * xNorm;
 
             p_stCam->xDistPlaneUp = MTH_C_ZERO;
             p_stCam->xDistPlaneDown = MTH_C_ZERO;

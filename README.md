@@ -6,9 +6,9 @@ MD5 `ef4954015d8b67e3534c9dc40ca3ad6e`). The goal is C source that rebuilds a **
 
 ## Status
 
-**`Rayman2.exe`**: the census of the retail code section (0x00401000..0x0049C000, 2026-12-22) finds **3167 functions**. 65 are library code (C runtime, import thunks) that the linker supplies; the other **3102 are game code, and all of them have C source**. **3076 are byte-exact** (99.2%; 96% of the 601,988 bytes of game code) and 26 are not yet.
+**`Rayman2.exe`**: the census of the retail code section (0x00401000..0x0049C000, 2026-12-22) finds **3167 functions**. 65 are library code (C runtime, import thunks) that the linker supplies; the other **3102 are game code, and all of them have C source**. **3078 are byte-exact** (99.2%; 96% of the 601,996 bytes of game code) and 24 are not yet.
 
-The source holds 3279 C functions (`Rayman2.exe/status.json`): where the linker folded identical functions into one retail function, each C function is listed with that address. So `status.json` counts 3253 byte-exact entries: the 3076 byte-exact retail functions above, plus 177 more C functions that share an address with one of them.
+The source holds 3279 C functions (`Rayman2.exe/status.json`): where the linker folded identical functions into one retail function, each C function is listed with that address. So `status.json` counts 3255 byte-exact entries: the 3078 byte-exact retail functions above, plus 177 more C functions that share an address with one of them.
 
 **3056 of the 3056 linked game functions are in retail order** (100.0%): the longest run of them, taken in the order of our link, whose retail addresses rise; functions the linker folded into one are left out. A byte-identical exe needs all of them there.
 
@@ -17,7 +17,7 @@ The source holds 3279 C functions (`Rayman2.exe/status.json`): where the linker 
 | GAM | 751 | 749 | 741 |
 | AI | 718 | 718 | 705 |
 | SND | 416 | 416 | 405 |
-| GLI | 301 | 292 | 298 |
+| GLI | 301 | 294 | 298 |
 | MEC | 118 | 117 | 116 |
 | MMG | 113 | 105 | 113 |
 | GEO | 83 | 83 | 82 |
