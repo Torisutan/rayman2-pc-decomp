@@ -6548,15 +6548,15 @@
 "addr": "0x00422AB0",
 "name": "GLI_xAdjustCameraToViewport2",
 "src": "src/GLI/Camera.c",
-"len": 1432,
+"len": 1440,
 "verdict": "MISMATCH"
 },
 {
 "addr": "0x00423050",
 "name": "GLI_vAdjustCameraToMirror",
 "src": "src/GLI/Camera.c",
-"len": 1465,
-"verdict": "MISMATCH"
+"len": 1471,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00423610",
@@ -6926,8 +6926,8 @@
 "addr": "0x00424C00",
 "name": "GLI_xRefreshAnimatedTexture",
 "src": "src/GLI/Material.c",
-"len": 626,
-"verdict": "MISMATCH"
+"len": 646,
+"verdict": "EXACT"
 },
 {
 "addr": "0x00424E90",
@@ -7928,7 +7928,7 @@
 "name": "GLI_xSerialProjectionNoTrans",
 "src": "src/GLI/Proj.c",
 "len": 207,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042C8A0",
@@ -7948,36 +7948,36 @@
 "addr": "0x0042CA40",
 "name": "GLI_xSerialLinearOp",
 "src": "src/GLI/Proj.c",
-"len": 228,
-"verdict": "MISMATCH"
+"len": 226,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042CB30",
 "name": "GLI_xNewSerialLinearProjOpZClip",
 "src": "src/GLI/Proj.c",
-"len": 445,
-"verdict": "MISMATCH"
+"len": 443,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042CCF0",
 "name": "GLI_PC_fn_vTransformObjectVerticesSinusClipped",
 "src": "src/GLI/Proj.c",
-"len": 467,
-"verdict": "MISMATCH"
+"len": 459,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042CEC0",
 "name": "GLI_xNewSerialLinearProjOpNoZClip",
 "src": "src/GLI/Proj.c",
-"len": 353,
-"verdict": "MISMATCH"
+"len": 351,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042D020",
 "name": "GLI_PC_fn_vTransformObjectVerticesSinus",
 "src": "src/GLI/Proj.c",
-"len": 374,
-"verdict": "MISMATCH"
+"len": 370,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042D1A0",
@@ -8018,36 +8018,36 @@
 "addr": "0x0042D270",
 "name": "TEX_lComputeCompression",
 "src": "src/GLI/Specif/PC_TextureCompression.c",
-"len": 689,
-"verdict": "MISMATCH"
+"len": 688,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042D520",
 "name": "GLI_vSerialComputeVertexColorIndexedNoAlpha",
 "src": "src/GLI/Specif/PC_VertexColours.c",
-"len": 371,
-"verdict": "MISMATCH"
+"len": 341,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042D680",
 "name": "GLI_vSerialComputeVertexColor2NoAlpha",
 "src": "src/GLI/Specif/PC_VertexColours.c",
-"len": 350,
-"verdict": "MISMATCH"
+"len": 335,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042D7D0",
 "name": "GLI_vSerialComputeVertexColorIndexedAlpha",
 "src": "src/GLI/Specif/PC_VertexColours.c",
-"len": 380,
-"verdict": "MISMATCH"
+"len": 353,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042D940",
 "name": "GLI_vSerialComputeVertexColor2Alpha",
 "src": "src/GLI/Specif/PC_VertexColours.c",
-"len": 371,
-"verdict": "MISMATCH"
+"len": 344,
+"verdict": "EXACT"
 },
 {
 "addr": "0x0042DAA0",

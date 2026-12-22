@@ -442,7 +442,9 @@
   },
   {
    "src": "src/GLI/Specif/PC_VertexColours.c",
-   "flags": [],
+   "flags": [
+    "G6"
+   ],
    "toolchain": "vc5sp3"
   },
   {
