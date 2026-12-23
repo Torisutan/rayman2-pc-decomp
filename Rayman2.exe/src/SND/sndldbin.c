@@ -521,7 +521,7 @@ tdstBlockResourceMem *SND_CALL SND_fn_pGetBinRes(unsigned long _ulBinId)
 
 SndBool SND_CALL SND_fn_bStartLoadBanks(void)
 {
-    return SND_fn_bStartLoadBanks2(-1);
+	return SND_fn_bStartLoadBanks2(BANK_ALL_LEVEL);
 }
 
 SndBool SND_CALL SND_fn_bStartLoadBanks2(int level)
@@ -532,7 +532,7 @@ SndBool SND_CALL SND_fn_bStartLoadBanks2(int level)
     g_lTotalSoundLevelBanksNb = 0;
     for (pElt = SND_g_dBankDescriptionList.hFirstElement; pElt != NULL; pElt = pElt->pNext)
     {
-        if (level == -1)
+        if (level == BANK_ALL_LEVEL)
             pElt->ulLevel = 0;
         else
             pElt->ulLevel = pElt->ulLevel & ~(1 << level);
@@ -546,7 +546,7 @@ SndBool SND_CALL SND_fn_bStartLoadBanks2(int level)
 
 SndBool SND_CALL SND_fn_bInitBank(int _iBankNum)
 {
-    return SND_fn_bInitBank2(_iBankNum, -1);
+	return SND_fn_bInitBank2(_iBankNum, BANK_ALL_LEVEL);
 }
 
 SndBool SND_CALL SND_fn_bInitBank2(int _iBankNum, int level)
@@ -560,7 +560,7 @@ SndBool SND_CALL SND_fn_bInitBank2(int _iBankNum, int level)
     {
         pElt = fn_pstAddBankDescriptor(_iBankNum, level);
     }
-    else if (level == -1)
+    else if (level == BANK_ALL_LEVEL)
     {
         pElt->ulLevel = 0xFFFFFFFFUL;
     }
