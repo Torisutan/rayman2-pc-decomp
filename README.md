@@ -48,13 +48,13 @@ The source holds 3279 C functions (`Rayman2.exe/status.json`): where the linker 
 | PCS | 1 | 1 | 1 |
 | PIC | 1 | 1 | 1 |
 
-**`GliDX6vf.dll`** (the Direct3D 6 renderer the game loads): every one of its 130 functions has C source; **124 are byte-exact** (77% of its 41,153 code bytes), 1 is a recorded floor (the shipped DLL was patched after linking: the C reproduces the linked original) and 5 are not yet byte-exact (per-function list: `GliDX6vf.dll/status.json`). The DLL builds with the retail toolchain and runs the game. **130 of its 130 linked functions are in retail order** (functions the linker folded into one are left out).
+**`GliDX6vf.dll`** (the Direct3D 6 renderer the game loads): every one of its 130 functions has C source; **124 are byte-exact** (77% of its 41,153 code bytes), 1 is a recorded floor (the shipped DLL was patched after linking: the C reproduces the linked original) and 5 are not yet byte-exact (per-function list: `GliDX6vf.dll/status.json`). The DLL builds with the retail toolchain and runs the game. **129 of its 129 linked functions are in retail order** (functions the linker folded into one are left out).
 
-**`WAVMWBVR.dll`** (the sound driver the game loads on any MMX CPU): every one of its 767 C functions has source and the hand-written MMX mixer is reassembled from MASM; **761 are byte-exact** (92% of 42,930 C code bytes) and 6 are not yet (per-function list: `WAVMWBVR.dll/status.json`). The data layout and headers match the original; the DLL builds with the retail toolchain. **767 of its 767 linked functions are in retail order** (functions the linker folded into one are left out).
+**`WAVMWBVR.dll`** (the sound driver the game loads on any MMX CPU): every one of its 767 C functions has source and the hand-written MMX mixer is reassembled from MASM; **762 are byte-exact** (94% of 42,930 C code bytes) and 5 are not yet (per-function list: `WAVMWBVR.dll/status.json`). The data layout and headers match the original; the DLL builds with the retail toolchain. **767 of its 767 linked functions are in retail order** (functions the linker folded into one are left out).
 
 **`APMmxBVR.dll`** (the ADPCM sound driver: decodes the `.APM` music and voices for the WAV driver): every one of its 161 C functions has source and the hand-written MMX block is reassembled from MASM; **161 are byte-exact** (100% of 16,634 C code bytes) and 0 are not yet (per-function list: `APMmxBVR.dll/status.json`). The DLL builds with the retail toolchain and plays the game's music. **137 of its 137 linked functions are in retail order** (functions the linker folded into one are left out).
 
-**`GliVd1vf.dll`** (the 3dfx Voodoo renderer, over Glide 2.x): every one of its 107 functions has C source; **101 are byte-exact** (90% of its 35,045 code bytes), 2 are recorded floors and 4 are not yet (per-function list: `GliVd1vf.dll/status.json`). The DLL builds with the retail toolchain and the Glide 2.x SDK. **107 of its 107 linked functions are in retail order** (functions the linker folded into one are left out).
+**`GliVd1vf.dll`** (the 3dfx Voodoo renderer, over Glide 2.x): every one of its 107 functions has C source; **103 are byte-exact** (92% of its 35,045 code bytes), 2 are recorded floors and 2 are not yet (per-function list: `GliVd1vf.dll/status.json`). The DLL builds with the retail toolchain and the Glide 2.x SDK. **107 of its 107 linked functions are in retail order** (functions the linker folded into one are left out).
 
 The full program builds, links and runs. It is not yet byte-identical to retail.
 
@@ -101,8 +101,8 @@ before launching it); a DirectDraw wrapper works too.
 | `GliDX6vf.dll/src/texture/` | Texture formats, upload (with mipmaps, palettes, colour keys), pixel conversion, texture memory cost |
 | `GliDX6vf.dll/src/render/` | Scene begin/end, cached render states (Z, fog, blending, alpha), fog, black polygons |
 | `GliDX6vf.dll/src/clip/` | The clipping pipeline (near plane and screen edges), triangle/sprite/line submission, the sorted list of transparent polygons |
-| `GliDX6vf.dll/src/core/` | Global state |
-| `GliDX6vf.dll/include/GliDX6vf/` | Exports and internal prototypes, global state, Direct3D constants |
+| `GliDX6vf.dll/src/core/` | The optional diagnostic log (only with `GLI_DX6_FIXES`) |
+| `GliDX6vf.dll/include/GliDX6vf/` | Exports and internal prototypes, global state |
 
 `tools/build_glidx6.py` builds the original driver with the retail toolchain; copy the result over
 `DLL/GliDX6vf.dll` (keep a backup) to run the game with it ([BUILDING.md](BUILDING.md)). Code under
@@ -166,12 +166,10 @@ headers are searched in `GliVd1vf.dll/include`, then `GliDX6vf.dll/include` and 
 | `GliVd1vf.dll/src/texture/` | Mipmap build (the Glide texel formats), download into the TMU banks, LOD and aspect ratio |
 | `GliVd1vf.dll/src/render/` | Scene begin/end, cached Glide states (depth, alpha, colour combine, chroma key), fog table, black polygons |
 | `GliVd1vf.dll/src/clip/` | The clipping pipeline (near plane, water plane, screen edges), triangle/sprite/line submission, the sorted list |
-| `GliVd1vf.dll/src/core/` | Global state |
 
 `tools/build_glivd1.py` builds it with the retail toolchain and the Glide 2.x SDK headers (the 3dfx
 Glide source release, `--glide2x`); the import library of `glide2x.dll` is made from
-`GliVd1vf.dll/glide2x.def` with Visual C++ 6.0's `lib.exe` ([BUILDING.md](BUILDING.md)). The original
-was linked without identical-function folding (`/OPT:NOICF`).
+`GliVd1vf.dll/glide2x.def` with Visual C++ 6.0's `lib.exe` ([BUILDING.md](BUILDING.md)).
 
 ## Layout
 

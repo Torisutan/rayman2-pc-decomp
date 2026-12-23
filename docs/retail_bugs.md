@@ -5,18 +5,20 @@ the original binary that this decompilation keeps so the build stays byte-identi
 belong after the match (a source port fixes them in its own tree). Source of each row: a
 comment `RETAIL BUG: ...` at the given file:line.
 
-51 entries.
+54 entries.
 
 module | function | retail address | file:line | note
 ---|---|---|---|---
-GliDX6vf.dll | GLI_lDeviceUsesVideoMemory | 0x10008590 | GliDX6vf/src/device/GLI_CreateOrResetDevice.c:167 | RETAIL BUG (kept): only the first of the four caps words is set, the others are stack rest
-GliDX6vf.dll | GLI_EnumTextureFormats | 0x10007E10 | GliDX6vf/src/texture/GLI_EnumTextureFormats.c:98 | RETAIL BUG (kept): the test is the wrong way round, 555 only replaces a format already found and never fills a free place
-GliVd1vf.dll | GLI_DRV_vSendSingleLineToClip | 0x10002C30 | GliVd1vf/src/clip/GLI_DRV_vSendSingleLineToClip.c:15 | RETAIL BUG: the line is kept only inside 640x480, whatever the resolution; a line that reaches beyond it on a larger screen is not drawn; kept until match.
-GliVd1vf.dll | GLI_DRV_vSendSpriteToClip | 0x10002200 | GliVd1vf/src/clip/GLI_DRV_vSendSpriteToClip.c:53 | RETAIL BUG: the screen is taken as 640x480 whatever the resolution; a turned sprite that reaches beyond it on a larger screen is not drawn; kept until match.
-GliVd1vf.dll | GLI_DRV_vSendSpriteToClipWithColors | 0x100025F0 | GliVd1vf/src/clip/GLI_DRV_vSendSpriteToClipWithColors.c:54 | RETAIL BUG: the screen is taken as 640x480 whatever the resolution; a turned sprite that reaches beyond it on a larger screen is not drawn; kept until match.
-GliVd1vf.dll | GLI_DRV_bLockDevice | 0x10009380 | GliVd1vf/src/device/GLI_DRV_bLockDevice.c:3 | RETAIL BUG: info.size is never set (Glide 2.x does not read it)
-GliVd1vf.dll | GLI_DRV_vFlipDevice | 0x10009820 | GliVd1vf/src/device/GLI_DRV_vFlipDevice.c:3 | RETAIL BUG: the engine calls it with no argument: lSwapInterval is the caller's stack word
-GliVd1vf.dll | GLI_lOpenGlideWindow | 0x100095A0 | GliVd1vf/src/driver/GLI_lOpenGlideWindow.c:3 | RETAIL BUG (kept): with no Glide resolution of that size lResult is never set; the retail code reads the stack slot of lHeight for it (non zero: "opened")
+GliDX6vf.dll | GLI_EnumTextureFormats | 0x10007E10 | GliDX6vf/src/device/Drv_Caps.c:485 | RETAIL BUG (kept): the test is the wrong way round, 555 only replaces a format already found and never fills a free place
+GliDX6vf.dll | GLI_lDeviceUsesVideoMemory | 0x10008590 | GliDX6vf/src/device/Drv_Win.c:646 | RETAIL BUG (kept): only the first of the four caps words is set, the others are stack rest
+GliDX6vf.dll | GLI_vTextureLoadError | 0x10009F10 | GliDX6vf/src/texture/texture.c:442 | RETAIL BUG (kept): the destination is released through the vtable of the temporary texture
+GliDX6vf.dll | GLI_DRV_vDownLoadTextures | 0x1000A0E0 | GliDX6vf/src/texture/texture.c:662 | RETAIL BUG (kept): the other three caps words are not set
+GliVd1vf.dll | GLI_DRV_vSendSpriteToClip | 0x10002200 | GliVd1vf/src/clip/Drv_Clip.c:370 | RETAIL BUG: the screen is taken as 640x480 whatever the resolution; a turned sprite that reaches beyond it on a larger screen is not drawn; kept until match.
+GliVd1vf.dll | GLI_DRV_vSendSpriteToClipWithColors | 0x100025F0 | GliVd1vf/src/clip/Drv_Clip.c:460 | RETAIL BUG: the screen is taken as 640x480 whatever the resolution; a turned sprite that reaches beyond it on a larger screen is not drawn; kept until match.
+GliVd1vf.dll | GLI_DRV_vSendSingleLineToClip | 0x10002C30 | GliVd1vf/src/clip/Drv_Clip.c:582 | RETAIL BUG: the line is kept only inside 640x480, whatever the resolution; a line that reaches beyond it on a larger screen is not drawn; kept until match.
+GliVd1vf.dll | GLI_DRV_bLockDevice | 0x10009380 | GliVd1vf/src/device/Drv_Win.c:224 | RETAIL BUG: info.size is never set (Glide 2.x does not read it)
+GliVd1vf.dll | GLI_lOpenGlideWindow | 0x100095A0 | GliVd1vf/src/driver/Drv_Init.c:89 | RETAIL BUG (kept): with no Glide resolution of that size lResult is never set; the retail code reads the stack slot of lHeight for it (non zero: "opened")
+GliVd1vf.dll | GLI_DRV_vFlipDevice | 0x10009820 | GliVd1vf/src/driver/Drv_Init.c:202 | RETAIL BUG: the engine calls it with no argument: lSwapInterval is the caller's stack word
 Rayman2.exe | AGO_ulGetElderOne | 0x00460020 | Rayman2/src/AGO/AGO.c:528 | * RETAIL BUG (verified from the 0x460020 listing): the scan condition compiled as `(ulType != AGO_STILL) \| AGO_REMANANCE3` (CPA operator-precedence error — `!=` binds tighter than `\|`). `\| 0x60000000` is always nonzero, so the search loop always runs to AGO_MAX_NUMBER_OF_AGOS and the function ALWAYS returns -1 — particle recycling at the pool cap never triggers, and the comparison/ `0x100000...
 Rayman2.exe | AGO_vAddParticleContd | 0x004648B0 | Rayman2/src/AGO/AGO.c:3159 | RETAIL BUG: `p->ulType == AGO_STILL \| AGO_REMANANCE3` (operator precedence) is `(ulType == 0) \| 0x60000000`, always true, so the type filter never filters; every map-monde call; kept until match.
 Rayman2.exe | AGO_Define_OrthogonalVectors | 0x004656E0 | Rayman2/src/AGO/AGO.c:3324 | the norms differ from CPA (see RETAIL BUG).
@@ -60,3 +62,4 @@ Rayman2.exe | MGT_fn_bMorphMagnetModif | 0x004417A0 | Rayman2/src/MGT/MGTMain.c:
 Rayman2.exe | MGT_fn_bMorphMagnetModif | 0x004417A0 | Rayman2/src/MGT/MGTMain.c:739 | RETAIL BUG, kept: never read, the loop takes p_stPosition
 Rayman2.exe | (file level) | 0x0044F530 | Rayman2/src/MMG/Specif/PC_DscFile.c:158 | lMode 0 is not reached by any caller: retail skips the path build there and opens an uninitialised buffer, so the C here is not defined for it (RETAIL BUG: lMode 0 opens a path from an unset stack buffer; latent, no caller passes 0; kept until match). Caller: SNA_fn_vOpenDscFileForReading (this file, EXACT wrapper, passes lMode = its ulArg); SNA_fn_vOpenDscFileForReading is called with 1 from f...
 Rayman2.exe | SND_fn_vEnterCriticalSectionThreadSnd_ | 0x00454AD0 | Rayman2/src/SND/SndThrd.c:177 | NULL mutex handle reports E_uwSndThreadMultiThreadDetectedError(0x1C) passing the (still uninitialized) stack buffer — transcribed faithfully (RETAIL BUG: the error report gets an unset string; only when the sound mutex was never created; kept until match); a failed wait calls GetLastError() (result discarded by retail), formats the last recorded lock site and reports E_uwSndThreadDeadLockError...
+WAVMWBVR.dll | SND_pc_fn_ulWaveOutThread | 0x100093C0 | SndWav/src/sndwave.c:1041 | RETAIL BUG (kept): the second index is not wrapped, i can pass the end of the array

@@ -3861,7 +3861,7 @@
 "name": "SND_pc_fn_ulWaveOutThread",
 "src": "sndwave.c",
 "len": 982,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x100097A0",

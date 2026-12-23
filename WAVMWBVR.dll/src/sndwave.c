@@ -189,14 +189,14 @@ void FUN_10007e60(SND_pc_tdstReverbParam *pParam,long lFreq)
 			pCoef[lHalf - i] = pCoef[lHalf + i] = sin(i * fHigh * 3.1415) / ((float)i * 3.1415);
 		pCoef[0] = sin(lHalf * fHigh * 3.1415) / ((float)lHalf * 3.1415);
 		break;
-	case 2:
+	case 3:
 		pCoef[lHalf] = 1.0f - fLow;
 		for (i = 1; i < lHalf; i++)
 			pCoef[lHalf - i] = pCoef[lHalf + i] = -(sin(i * fLow * 3.1415) / ((float)i * 3.1415));
 		pCoef[0] = -(sin(lHalf * fLow * 3.1415) / ((float)lHalf * 3.1415));
 		break;
-	case 3:
-		pCoef[lHalf] = fHigh - fLow;
+	case 2:
+		pCoef[lHalf] = (double)(fHigh - fLow);
 		for (i = 1; i < lHalf; i++)
 			pCoef[lHalf + i] = pCoef[lHalf - i] = (sin(i * fHigh * 3.1415) - sin(i * fLow * 3.1415)) / ((float)i * 3.1415);
 		pCoef[0] = (sin(lHalf * fHigh * 3.1415) - sin(lHalf * fLow * 3.1415)) / ((float)lHalf * 3.1415);
@@ -955,11 +955,9 @@ DWORD WINAPI SND_pc_fn_ulWaveOutThread(LPVOID lpParameter)
 	long lBuffer;
 	long lNbDone;
 	long lNbInQueue;
-	DWORD *pdwFlags;
 	DWORD dwFlags;
 	long i;
 	long lNext;
-	long lNbQueued;
 
 	memset(&msg,0,sizeof(msg));
 #ifndef DISABLE_RECORD
@@ -968,10 +966,8 @@ DWORD WINAPI SND_pc_fn_ulWaveOutThread(LPVOID lpParameter)
 	SND_pc_M_bPeekMessage(&msg);
 	SND_PC_M_bSetEvent((SND_PC_tdhEvent)lpParameter);
 	SND_pc_M_vRaiseThreadPriority();
-	while (1)
+	while (SND_pc_M_bGetMessage(&msg))
 	{
-		if (!SND_pc_M_bGetMessage(&msg))
-			break;
 		hEvent = (SND_PC_tdhEvent)msg.wParam;
 		lParam = msg.lParam;
 #ifndef DISABLE_RECORD
@@ -986,9 +982,9 @@ DWORD WINAPI SND_pc_fn_ulWaveOutThread(LPVOID lpParameter)
 			{
 				lNbDone = 0;
 				lNbInQueue = 0;
-				for (i = 0, pdwFlags = &SND_pc_a_stWaveHdr[0].dwFlags; i < SND_pc_lNbBuffers; i++, pdwFlags += sizeof(WAVEHDR) / sizeof(DWORD))
+				for (i = 0; i < SND_pc_lNbBuffers; i++)
 				{
-					dwFlags = *pdwFlags;
+					dwFlags = SND_pc_a_stWaveHdr[i].dwFlags;
 					if (dwFlags & WHDR_DONE)
 						lNbDone++;
 					if ((dwFlags & WHDR_INQUEUE) && !(dwFlags & WHDR_DONE))
@@ -1004,14 +1000,14 @@ DWORD WINAPI SND_pc_fn_ulWaveOutThread(LPVOID lpParameter)
 				SND_pc_lNbStats++;
 				for (i = lBuffer + 1; i < lBuffer + SND_pc_lNbBuffers; i++)
 				{
+
 					if (!(SND_pc_a_stWaveHdr[i % SND_pc_lNbBuffers].dwFlags & WHDR_INQUEUE) || (SND_pc_a_stWaveHdr[i].dwFlags & WHDR_DONE))
 						break;
 				}
-				lNbQueued = i - lBuffer - 1;
-				SND_pc_dAvgQueued = (SND_pc_dAvgQueued * (SND_pc_lNbStats - 1) + lNbQueued) / SND_pc_lNbStats;
+				SND_pc_dAvgQueued = (SND_pc_dAvgQueued * (SND_pc_lNbStats - 1) + (i - lBuffer - 1)) / SND_pc_lNbStats;
 				SND_pc_dAvgDone = (SND_pc_dAvgDone * (SND_pc_lNbStats - 1) + lNbDone) / SND_pc_lNbStats;
 				SND_pc_dAvgInQueue = (SND_pc_dAvgInQueue * (SND_pc_lNbStats - 1) + lNbInQueue) / SND_pc_lNbStats;
-				if (!lNbQueued)
+				if (!(i - lBuffer - 1))
 					SND_pc_lNbUnderrun++;
 			}
 			if (SND_pc_bDriverTaken)
