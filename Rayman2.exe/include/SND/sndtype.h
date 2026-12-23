@@ -3,6 +3,11 @@
 
 #include "SND/snddef.h"
 
+#ifdef M_SET_ALIGNMENT
+#pragma pack(push)
+#pragma pack(M_SET_ALIGNMENT)
+#endif
+
 #include "SND/sndhandl.h"
 
 typedef long SndReal;
@@ -212,5 +217,9 @@ typedef enum{
 	SAMPLE_ADPCM_TO_CONVERT,
     SAMPLE_FOR_ALIGNEMENT=SND_ENUM_ALIGNEMENT
 } tdeTypeZip;
+
+#ifdef M_SET_ALIGNMENT
+#pragma pack(pop)
+#endif
 
 #endif

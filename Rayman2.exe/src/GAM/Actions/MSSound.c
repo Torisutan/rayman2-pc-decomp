@@ -26,8 +26,6 @@ SndReal fn_xMSSoundGetBackGroundDistance(MS_tdxHandleToMSSound h_MSSound)
     return h_MSSound->stRollOff.rDistBackGround;
 }
 
-#include "GAM/Actions/MS_Micro.h"
-
 #include "SAI/SAI_Enum.h"
 #include "SAI/SAI_Pub.h"
 
@@ -39,6 +37,11 @@ SndReal fn_xMSSoundGetBackGroundDistance(MS_tdxHandleToMSSound h_MSSound)
 #include "GAM/ZeMem.h"
 
 void __cdecl fn_vMSSoundInitValueSAI(MS_tdxHandleToMSSound h_MSSound);
+
+unsigned long fn_ulMSSoundSizeOf()
+{
+	return(sizeof(struct tdstMSSound_));
+}
 
 /* 0x004156E0 */
 void __cdecl fn_vMSSoundAlloc(struct tdstEngineObject_ *p_stObject)
@@ -54,13 +57,13 @@ void __cdecl fn_vMSSoundAlloc(struct tdstEngineObject_ *p_stObject)
 }
 
 /* 0x00415760 */
-MS_tdxHandleToMSSound __cdecl fn_h_MSSoundRealAlloc(void)
+MS_tdxHandleToMSSound fn_h_MSSoundRealAlloc()
 {
-    MS_tdxHandleToMSSound h_MSSound;
+	MS_tdxHandleToMSSound h_MSSound;
 
-    h_MSSound = (MS_tdxHandleToMSSound)M_p_GameMallocInHLM((unsigned int)fn_ulMicroSizeOf());
+	h_MSSound = (MS_tdxHandleToMSSound)M_p_GameMallocInHLM(fn_ulMSSoundSizeOf());
 
-    return(h_MSSound);
+	return(h_MSSound);
 }
 
 void __cdecl fn_vMSSoundFreeInitValueSAI(MS_tdxHandleToMSSound h_MSSound);
@@ -124,9 +127,7 @@ void __cdecl fn_vMSSoundDesinit(struct tdstEngineObject_ *p_stObject, enum tdeOb
 /* 0x00415900 */
 void __cdecl fn_vMSSoundCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struct tdstEngineObject_ *_p_stObjectSrc)
 {
-    memcpy(_p_stObjectDest->h_MSSound,
-           _p_stObjectSrc->h_MSSound,
-           fn_ulMicroSizeOf());
+   memcpy(_p_stObjectDest->h_MSSound,_p_stObjectSrc->h_MSSound,fn_ulMSSoundSizeOf());
 }
 
 /* 0x00415930 */

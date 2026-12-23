@@ -86,7 +86,7 @@ void FUN_10007090(SND_pc_tdstVirtualVoice *pVoice,SoundParam *par)
 {
 	long lSize;
 
-	lSize = par ? par->iNbLinks * 8 + 0x38 : 0;
+	lSize = par ? SND_M_lGetSizeOfSoundParam(par) : 0;
 	if (lSize)
 	{
 		if (lSize != pVoice->lParSize)
@@ -329,7 +329,7 @@ long FUN_10007930(SND_tdhVirtualModule hModule,tduRefRes res,SoundParam *par,lon
 	pVoice->par_callback = par_callback;
 	pVoice->bPlaying = 0;
 	pVoice->res = res;
-	pVoice->lParSize = par->iNbLinks * 8 + 0x38;
+	pVoice->lParSize = SND_M_lGetSizeOfSoundParam(par);
 	pVoice->pPar = (SoundParam *)SND_fn_pvMallocSndEx(0,pVoice->lParSize);
 	memcpy(pVoice->pPar,par,pVoice->lParSize);
 	pVoice->bPaused = 0;
