@@ -141,7 +141,7 @@ long GEO_lMainCullingSphere
 		{
 			return GEO_C_lCullingOut;
 		}
-		if (xDotProduct < hCamera->xDistPlaneLeft - xRadius)
+		if (MTH_M_bLess(xDotProduct, MTH_M_xSub(hCamera->xDistPlaneLeft, xRadius)))
 		{
 			_lCullingResult |= GEO_C_lCullingLeft;
 		}
@@ -154,7 +154,7 @@ long GEO_lMainCullingSphere
 		{
 			return GEO_C_lCullingOut;
 		}
-		if (xDotProduct < hCamera->xDistPlaneRight - xRadius)
+		if (MTH_M_bLess(xDotProduct, MTH_M_xSub(hCamera->xDistPlaneRight, xRadius)))
 		{
 			_lCullingResult |= GEO_C_lCullingRight;
 		}
@@ -167,7 +167,7 @@ long GEO_lMainCullingSphere
 		{
 			return GEO_C_lCullingOut;
 		}
-		if (xDotProduct < hCamera->xDistPlaneUp - xRadius)
+		if (MTH_M_bLess(xDotProduct, MTH_M_xSub(hCamera->xDistPlaneUp, xRadius)))
 		{
 			_lCullingResult |= GEO_C_lCullingUp;
 		}
@@ -180,7 +180,7 @@ long GEO_lMainCullingSphere
 		{
 			return GEO_C_lCullingOut;
 		}
-		if (xDotProduct < hCamera->xDistPlaneDown - xRadius)
+		if (MTH_M_bLess(xDotProduct, MTH_M_xSub(hCamera->xDistPlaneDown, xRadius)))
 		{
 			_lCullingResult |= GEO_C_lCullingDown;
 		}
@@ -235,14 +235,12 @@ long GEO_lCullingSphere(
 
 long GEO_lCullingSphereNoMMM(
     GLD_tdstViewportAttributes *p_stVpt,
-    MTH3D_tdstVector        *p_stShereCenter,
+    MTH3D_tdstVector        *p_stSphereCenter,
     MTH_tdxReal              xRadius,
     POS_tdstCompletePosition *p_stMatrix,
-    long                     _lCullingresult)
+    long                     _lCullingResult)
 {
-    return GEO_lMainCullingSphere(
-        p_stVpt, p_stShereCenter, xRadius,
-        HIE_hRetrieveCurrentMatrix(), p_stMatrix, _lCullingresult);
+	return GEO_lMainCullingSphere(p_stVpt,p_stSphereCenter,xRadius,HIE_hRetrieveCurrentMatrix(),p_stMatrix,_lCullingResult);
 }
 
 long GEO_lCullingBox(

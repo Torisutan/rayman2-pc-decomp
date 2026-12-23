@@ -8,23 +8,22 @@ HWND g_hWndHdl4Request = C_hNoWindowTreatment;
 
 int Erm_fn_iMessageBox(char *_szText, char *_szTitle, unsigned int _uiStyle)
 {
-    HWND hWnd = g_hWndHdl4Request;
 
-    if (hWnd != C_hNoWindowTreatment)
-    {
-        tdstMsgBox stMsgBox;
+	if (g_hWndHdl4Request != C_hNoWindowTreatment)
+	{
+		tdstMsgBox stMsgBox;
 
-        stMsgBox.szText  = _szText;
-        stMsgBox.szTitle = _szTitle;
-        stMsgBox.uiStyle = _uiStyle;
+		stMsgBox.szText	 = _szText;
+		stMsgBox.szTitle = _szTitle;
+		stMsgBox.uiStyle = _uiStyle;
 
-        SendMessage(hWnd, WM_MESSAGEBOX, C_uiWinCm_RequestMessageBox, (LPARAM)&stMsgBox);
+		SendMessage(g_hWndHdl4Request,WM_MESSAGEBOX,C_uiWinCm_RequestMessageBox, (LPARAM)&stMsgBox);
 
-        return stMsgBox.iResult;
-    }
+		return stMsgBox.iResult;
+	}
 
-    else
-        return MessageBox(NULL, _szText, _szTitle, _uiStyle);
+	else
+		return MessageBox(NULL,_szText,_szTitle,_uiStyle);
 }
 
 void Erm_fn_vSetWndHdl4Request(HWND hWin)

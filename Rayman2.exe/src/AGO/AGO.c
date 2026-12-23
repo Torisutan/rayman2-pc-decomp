@@ -705,7 +705,7 @@ void AGO_vProcessAllParts(GLD_tdstViewportAttributes *_p_stViewport)
         return;
     }
 
-    AGO_g_OddFrame = (AGO_g_OddFrame == 0) ? 1 : 0;
+    AGO_g_OddFrame = (AGO_g_OddFrame) ? 0 : 1;
 
     AlphaTemp = GLI_vGetGlobalAlpha();
 
@@ -801,9 +801,9 @@ void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p
                 MTH_tdxReal timet = MTH_M_xMul(p->vInitialPosition.xZ, g_ffFrameTime-p->fCreationTime) + p->vDirection.xZ;
 
                 AddX = p->vInitialPosition.xX * SINUS(timet);
-                AddY = p->vInitialPosition.xX * COSINUS(timet);
+                AddY = MTH_M_xMul(p->vInitialPosition.xX, COSINUS(timet));
                 AddX += p->vInitialPosition.xY * COSINUS(timet);
-                AddZ = p->vInitialPosition.xY * SINUS(timet);
+                AddZ = MTH_M_xMul(p->vInitialPosition.xY, SINUS(timet));
                 p->vPosition.xX += AddX;
                 p->vPosition.xY += AddY;
                 p->vPosition.xZ += AddZ;
@@ -894,18 +894,18 @@ void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p
 
             if (Val1 >= MTH_M_xConstFloatToReal(0.05f))
             {
-                Val2 = stV1.xZ * stV1.xZ + Val1;
+                Val2 = MTH_M_xMul(stV1.xZ, stV1.xZ) + Val1;
 
                 p->fScale[0] = MTH_M_xMul(MTH_M_xSqrt(Val2), MTH_C_Inv2);
 
                 Val1 = MTH_M_xInvSqrt(Val1);
                 Val2 = MTH_M_xInvSqrt(Val2);
 
-                stV2.xX = stV2.xX * Val1;
+                stV2.xX = MTH_M_xMul(stV2.xX, Val1);
                 stV2.xY = stV2.xY * Val1;
                 stV1.xX = stV1.xX * Val2;
-                stV1.xY = stV1.xY * Val2;
-                stV1.xZ = stV1.xZ * Val2;
+                stV1.xY = MTH_M_xMul(stV1.xY, Val2);
+                stV1.xZ = MTH_M_xMul(stV1.xZ, Val2);
 
                 if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE3)
                 {
@@ -917,9 +917,9 @@ void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p
                 {
                     GLI_vDrawWorldOrthoPlanarSprite(&TempPos,(void *)p->VisualMaterial,MTH_M_xConstFloatToReal(0.3f),p->fScale[0],_p_stViewport,p->AnimTime,&stV2, &stV1,0);
 
-                    stV3.xX = stV1.xY * stV2.xZ - stV1.xZ * stV2.xY;
-                    stV3.xY = stV1.xZ * stV2.xX - stV1.xX * stV2.xZ;
-                    stV3.xZ = stV1.xX * stV2.xY - stV1.xY * stV2.xX;
+                    stV3.xX = MTH_M_xMulSubMul(stV1.xY, stV2.xZ, stV1.xZ, stV2.xY);
+                    stV3.xY = MTH_M_xMulSubMul(stV1.xZ, stV2.xX, stV1.xX, stV2.xZ);
+                    stV3.xZ = MTH_M_xMulSubMul(stV1.xX, stV2.xY, stV1.xY, stV2.xX);
 
                     GLI_vDrawWorldOrthoPlanarSprite(&TempPos,(void *)p->VisualMaterial,MTH_M_xConstFloatToReal(0.3f),p->fScale[0],_p_stViewport,p->AnimTime,&stV3, &stV1,0);
                 }
@@ -929,9 +929,9 @@ void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p
                 else
                 {
 
-                    stV3.xX = stV1.xY * stV2.xZ - stV1.xZ * stV2.xY;
+                    stV3.xX = MTH_M_xMulSubMul(stV1.xY, stV2.xZ, stV1.xZ, stV2.xY);
                     stV3.xY = stV1.xZ * stV2.xX - stV1.xX * stV2.xZ;
-                    stV3.xZ = stV1.xX * stV2.xY - stV1.xY * stV2.xX;
+                    stV3.xZ = MTH_M_xMulSubMul(stV1.xX, stV2.xY, stV1.xY, stV2.xX);
 
                     GLI_vDrawWorldOrthoPlanarSprite(&TempPos,(void *)p->VisualMaterial,MTH_M_xConstFloatToReal(0.1f), p->fScale[0],_p_stViewport,p->AnimTime,&stV3, &stV1,0);
                 }
@@ -1114,7 +1114,7 @@ void AGO_vProcessPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *p_
                 for (i = 0 ; i < 3 ; i++)
                     (&p->vPosition.xX)[i] = (&p->vPosition.xX)[i] + (&p->vInitialPosition.xX)[i];
                 p->LimitParam.fTimeLimit += MTH_C_ONE;
-                if (p->LimitParam.fTimeLimit >= AGO_GOTO_STEP - MTH_C_ONE)
+                if (p->LimitParam.fTimeLimit >= MTH_M_xSub(AGO_GOTO_STEP, MTH_C_ONE))
                     p->ulType |= AGO_MUSTDIE;
             }
         break;
@@ -1231,7 +1231,7 @@ void AGO_vProcessPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *p_
                 (cosx * cosy) * Z
                 ));
 
-            p->LimitParam.fTimeLimit -= MTH_M_xConstFloatToReal(4.5f) * g_fTimeDifference;
+            p->LimitParam.fTimeLimit -= MTH_M_xMul(MTH_M_xConstFloatToReal(4.5f), g_fTimeDifference);
             if (p->LimitParam.fTimeLimit <= MTH_M_xConstFloatToReal(0.01f))
                 p->ulType |= AGO_MUSTDIE;
         }
@@ -1275,7 +1275,7 @@ void AGO_vProcessPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *p_
             }
             break;
         case AGO_SCALING_YTOX:
-            p->fScale[0] -= EXPLOSION_SPEED * MTH_M_xLongToReal(20) * g_fTimeDifference;
+            p->fScale[0] -= MTH_M_xMul3(EXPLOSION_SPEED, MTH_M_xLongToReal(20), g_fTimeDifference);
 
             if (p->fScale[0] <= MTH_C_ONE)
             {
@@ -1285,7 +1285,7 @@ void AGO_vProcessPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *p_
             }
             break;
         case AGO_SCALING_YTOX2:
-            p->fScale[0] -= EXPLOSION_SPEED * MTH_M_xConstFloatToReal(5.5f) * g_fTimeDifference;
+            p->fScale[0] -= MTH_M_xMul3(EXPLOSION_SPEED, MTH_M_xConstFloatToReal(5.5f), g_fTimeDifference);
             p->fScale[1] += EXPLOSION_SPEED * MTH_M_xConstFloatToReal(20.5f) * g_fTimeDifference;
             if (p->fScale[1] >= MTH_M_xLongToReal(10))
             {
@@ -1322,7 +1322,7 @@ void AGO_vProcessPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *p_
 
     if (TempValue != MTH_C_ZERO)
     {
-        TempValue = TempValue * g_fTimeDifference;
+        TempValue = MTH_M_xMul(TempValue, g_fTimeDifference);
         p->fScale[0] += TempValue;
         p->fScale[1] += TempValue;
     }
@@ -1368,22 +1368,22 @@ void AGO_vProcessPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *p_
             }
             break;
         case AGO_SHADE_SLOW:
-            p->Transparency -= MTH_M_xLongToReal(100) * g_fTimeDifference;
+            p->Transparency -= MTH_M_xMul(MTH_M_xLongToReal(100), g_fTimeDifference);
             break;
         case AGO_SHADE_MID:
-            p->Transparency -= MTH_M_xLongToReal(160) * g_fTimeDifference;
+            p->Transparency -= MTH_M_xMul(MTH_M_xLongToReal(160), g_fTimeDifference);
             break;
         case AGO_SHADE_FAST:
-            p->Transparency -= MTH_M_xLongToReal(260) * g_fTimeDifference;
+            p->Transparency -= MTH_M_xMul(MTH_M_xLongToReal(260), g_fTimeDifference);
             break;
         case AGO_SHADE_FASTEST:
-            p->Transparency -= MTH_M_xLongToReal(350) * g_fTimeDifference;
+            p->Transparency -= MTH_M_xMul(MTH_M_xLongToReal(350), g_fTimeDifference);
             break;
         case AGO_SHADE_MEGAFAST:
-            p->Transparency -= MTH_M_xLongToReal(850) * g_fTimeDifference;
+            p->Transparency -= MTH_M_xMul(MTH_M_xLongToReal(850), g_fTimeDifference);
             break;
         case AGO_SHADE_TWOFRAMES:
-            p->Transparency -= MTH_M_xLongToReal(2500) * g_fTimeDifference;
+            p->Transparency -= MTH_M_xMul(MTH_M_xLongToReal(2500), g_fTimeDifference);
             break;
         case AGO_RANDOM_SHADE:
             p->Transparency = FLOAT_RANGED_RANDOM(MTH_M_xLongToReal(100), MTH_M_xLongToReal(255));
@@ -1474,9 +1474,9 @@ void CreateType8AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirect
 
 	if (fNorm >= 0.01f)
 	{
-		fNorm = MTH_M_xConstFloatToReal(0.4f) / fNorm;
-		vx = vx * fNorm;
-		vy = vy * fNorm;
+		fNorm = MTH_M_xDiv(MTH_M_xConstFloatToReal(0.4f), fNorm);
+		vx = MTH_M_xMul(vx, fNorm);
+		vy = MTH_M_xMul(vy, fNorm);
 
 		fNorm = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.9f), MTH_M_xConstFloatToReal(0.0f));
 
@@ -1484,7 +1484,7 @@ void CreateType8AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirect
  		Pos.xY = Pos.xY + -(vy) + fNorm * Direction.xY;
 
 		fNorm = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.9f), MTH_M_xConstFloatToReal(0.0f));
-		Pos2.xX = Pos2.xX + vx + fNorm * Direction.xX;
+		Pos2.xX = Pos2.xX + vx + MTH_M_xMul(fNorm, Direction.xX);
 		Pos2.xY = Pos2.xY + vy + fNorm * Direction.xY;
 
 		AGO_vCreatePart( AGO_RAYMAN_PLOUF_SKI ,  &Pos,   &Direction, MTH_M_xLongToReal(200), MTH_M_xConstFloatToReal(0.2f), MTH_M_xConstFloatToReal(0.8f), hVisualMaterial );
@@ -1609,6 +1609,7 @@ void CreateType52AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirec
 	AGO_vCreatePart( AGO_ZELDA |  AGO_MOVING |  AGO_TIMELIMITED,  &Pos, &Direction,  MTH_C_ONE, scale, scale, hVisualMaterial );
 }
 
+/* 0x00462460 */
 void CreateType60AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
 {
 	MTH3D_tdstVector Pos;
@@ -1728,7 +1729,7 @@ void CreateType15AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirec
 	{
 		g_AGO_AnimTimeScale = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.2f), MTH_C_3);
 		offset = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.5f), MTH_M_xConstFloatToReal(0.8f));
-		offset2 = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.5f), MTH_M_xConstFloatToReal(2.2f)) * parameter;
+		offset2 = MTH_M_xMul(FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.5f), MTH_M_xConstFloatToReal(2.2f)), parameter);
 		scale = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.8f), MTH_M_xConstFloatToReal(1.5f));
 
 		/* 0x00462860 */
@@ -1769,6 +1770,7 @@ void CreateType158AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDire
 	}
 }
 
+/* 0x00462A90 */
 void CreateType21AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
                        void *hVisualMaterial, float parameter)
 {
@@ -1819,6 +1821,7 @@ void CreateType65AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirec
 	AGO_vCreatePart(AGO_2DSPIRALE, &Pos, &Direction, MTH_M_xMul(MTH_M_xLongToReal(3), parameter), scale, scale, hVisualMaterial);
 }
 
+/* 0x00462C50 */
 void CreateType28AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
                        void *hVisualMaterial, float parameter)
 {
@@ -2019,16 +2022,16 @@ void AGO_vAddParticle(unsigned long PartType,
 
 				for (i = 0 ; i < Number ; i++)
 				{
-					MTH_tdxReal angle = MTH_M_xLongToReal(i) * MTH_M_xConstFloatToReal(6.28f) / MTH_M_xLongToReal(Number);
+					MTH_tdxReal angle = MTH_M_xDiv(MTH_M_xMul(MTH_M_xLongToReal(i), MTH_M_xConstFloatToReal(6.28f)), MTH_M_xLongToReal(Number));
 
 					cos1 = COSINUS(angle);
 					sin1 = SINUS(angle);
 					g_AGO_AnimTimeScale=FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.2f), MTH_C_3);
-					Pos.xX = p_stPosition->xX + fRadius * cos1;
-					Pos.xY = p_stPosition->xY + fRadius * sin1;
+					Pos.xX = p_stPosition->xX + MTH_M_xMul(fRadius, cos1);
+					Pos.xY = p_stPosition->xY + MTH_M_xMul(fRadius, sin1);
 					Pos.xZ = p_stPosition->xZ;
-					Direction.xX = fRadius * cos1;
-					Direction.xY = fRadius * sin1;
+					Direction.xX = MTH_M_xMul(fRadius, cos1);
+					Direction.xY = MTH_M_xMul(fRadius, sin1);
 					Direction.xZ = MTH_M_xConstFloatToReal(1.53f);
 					scale = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.2f), MTH_M_xConstFloatToReal(1.2f));
 					AGO_vCreatePart( AGO_APPARITION_FUMEE ,  &Pos,  &Direction,  parameter, scale, scale, hVisualMaterial );
@@ -2253,12 +2256,13 @@ void AGO_vAddParticle(unsigned long PartType,
 		case 46:
 			{
 				g_AGO_AnimTimeScale = MTH_M_xConstFloatToReal(0.7f);
-				AGO_vCreatePart( AGO_STILL | AGO_SCALING_SLOW,  &Pos,  NULL,  MTH_M_xConstFloatToReal(0.01f) , MTH_C_Inv2 * parameter, MTH_C_Inv2 * parameter, hVisualMaterial );
+				AGO_vCreatePart( AGO_STILL | AGO_SCALING_SLOW,  &Pos,  NULL,  MTH_M_xConstFloatToReal(0.01f) , MTH_M_xMul(MTH_C_Inv2, parameter), MTH_M_xMul(MTH_C_Inv2, parameter), hVisualMaterial );
 				/* 0x0046444A */
 				Pos.xX += FLOAT_RANGED_RANDOM(MTH_C_Minus2 * parameter, MTH_C_2 * parameter);
 				Pos.xY += FLOAT_RANGED_RANDOM(MTH_C_Minus2 * parameter, MTH_C_2 * parameter);
 				g_AGO_AnimTimeScale = MTH_M_xConstFloatToReal(1.25f);
-				AGO_vCreatePart( AGO_STILL | AGO_SCALING_SLOW,  &Pos,  NULL,  MTH_M_xConstFloatToReal(0.01f) , MTH_C_Inv2 * parameter, MTH_C_Inv2 * parameter, hVisualMaterial );
+				AGO_vCreatePart( AGO_STILL | AGO_SCALING_SLOW,  &Pos,  NULL,  MTH_M_xConstFloatToReal(0.01f) , MTH_M_xMul(MTH_C_Inv2, parameter), MTH_M_xMul(MTH_C_Inv2, parameter), hVisualMaterial );
+
 			}
 			break;
 
@@ -2272,11 +2276,11 @@ void AGO_vAddParticle(unsigned long PartType,
 			{
 				if (parameter >= MTH_M_xLongToReal(9))
 				{
-					AGO_vCreatePart( AGO_STILL | AGO_XYPLAN | AGO_SCALING_FASTEST |  AGO_SHADE_MID,  &Pos,  NULL,  MTH_M_xConstFloatToReal(0.1f) , parameter * MTH_M_xConstFloatToReal(0.7f), parameter * MTH_M_xConstFloatToReal(0.7f), hVisualMaterial );
+					AGO_vCreatePart( AGO_STILL | AGO_XYPLAN | AGO_SCALING_FASTEST |  AGO_SHADE_MID,  &Pos,  NULL,  MTH_M_xConstFloatToReal(0.1f) , MTH_M_xMul(parameter, MTH_M_xConstFloatToReal(0.7f)), MTH_M_xMul(parameter, MTH_M_xConstFloatToReal(0.7f)), hVisualMaterial );
 				}
 				else
 				{
-					AGO_vCreatePart( AGO_STILL | AGO_XYPLAN | AGO_SCALING_FASTEST |  AGO_SHADE_FAST,  &Pos,  NULL,  MTH_M_xConstFloatToReal(0.1f) , MTH_M_xConstFloatToReal(0.05f) * parameter, MTH_M_xConstFloatToReal(0.05f) * parameter, hVisualMaterial );
+					AGO_vCreatePart( AGO_STILL | AGO_XYPLAN | AGO_SCALING_FASTEST |  AGO_SHADE_FAST,  &Pos,  NULL,  MTH_M_xConstFloatToReal(0.1f) , MTH_M_xMul(MTH_M_xConstFloatToReal(0.05f), parameter), MTH_M_xMul(MTH_M_xConstFloatToReal(0.05f), parameter), hVisualMaterial );
 				}
 			}
 			break;
@@ -2284,7 +2288,7 @@ void AGO_vAddParticle(unsigned long PartType,
 		case 49:
 			{
 				AGO_Part *p;
-				p = AGO_vCreatePart( AGO_STILL | AGO_SCALING_XTOY | AGO_SHADE_MEGAFAST,  &Pos,  NULL,  MTH_M_xLongToReal(255), MTH_M_xConstFloatToReal(0.7f) * parameter, MTH_M_xConstFloatToReal(0.7f) * parameter, hVisualMaterial );
+				p = AGO_vCreatePart( AGO_STILL | AGO_SCALING_XTOY | AGO_SHADE_MEGAFAST,  &Pos,  NULL,  MTH_M_xLongToReal(255), MTH_M_xMul(MTH_M_xConstFloatToReal(0.7f), parameter), MTH_M_xMul(MTH_M_xConstFloatToReal(0.7f), parameter), hVisualMaterial );
 				if (p)
 					p->Transparency = MTH_M_xLongToReal(300);
 			}
@@ -2512,7 +2516,7 @@ void AGO_vAddParticleContd(unsigned long PartType,
 #define VECT_132_VALUE MTH_M_xConstFloatToReal(0.5773502691896f)
             MTH_tdxReal Norm;
 
-            scale = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.6f) * parameter, MTH_M_xConstFloatToReal(0.8f) * parameter);
+            scale = FLOAT_RANGED_RANDOM(MTH_M_xMul(MTH_M_xConstFloatToReal(0.6f), parameter), MTH_M_xMul(MTH_M_xConstFloatToReal(0.8f), parameter));
 
             Direction.xX = VECT_132_VALUE * COSINUS(XAngle) - VECT_132_VALUE * SINUS(YAngle);
             Direction.xY = VECT_132_VALUE * SINUS(XAngle) + VECT_132_VALUE * COSINUS(YAngle) + VECT_132_VALUE * COSINUS(ZAngle) - VECT_132_VALUE * SINUS(XAngle);
@@ -3070,7 +3074,7 @@ void __cdecl JFFTXT_vGetStringExtents(tdst_JFFTXT *p, MTH3D_tdstVector *x1, MTH3
     int cx, cy;
     int bCentering = 0;
 
-    pt = (unsigned char *)p->pString;
+    pt = p->pString;
 
     x = p->vPos.xX;
     y = p->vPos.xY;
@@ -3105,7 +3109,7 @@ void __cdecl JFFTXT_vGetStringExtents(tdst_JFFTXT *p, MTH3D_tdstVector *x1, MTH3
 
                     if (MTH_M_bLess(x, x1->xX))
                         x1->xX = x;
-                    y = y + MTH_M_xLongToReal(dy);
+                    y = MTH_M_xAdd(y, MTH_M_xLongToReal(dy));
                     if (y > x2->xY)
                         x2->xY = y;
                 }
@@ -3153,7 +3157,7 @@ void __cdecl JFFTXT_vGetStringExtents(tdst_JFFTXT *p, MTH3D_tdstVector *x1, MTH3
         }
         else
         {
-            x = x + MTH_M_xLongToReal(dx);
+            x = MTH_M_xAdd(x, MTH_M_xLongToReal(dx));
         }
 
         if (MTH_M_bGreater(x, x2->xX))
@@ -3162,11 +3166,11 @@ void __cdecl JFFTXT_vGetStringExtents(tdst_JFFTXT *p, MTH3D_tdstVector *x1, MTH3
         c = JFFTXT_toupper(pt[++i]);
     }
 
-    x1->xX = (x1->xX - MTH_M_xLongToReal(10)) * MTH_M_xConstFloatToReal(0.1f);
-    x1->xY = (x1->xY - MTH_M_xLongToReal(10)) * MTH_M_xConstFloatToReal(0.1f);
-    x2->xX = (x2->xX + MTH_M_xLongToReal(10)) * MTH_M_xConstFloatToReal(0.1f);
+    x1->xX = MTH_M_xMul(MTH_M_xSub(x1->xX, MTH_M_xLongToReal(10)), MTH_M_xConstFloatToReal(0.1f));
+    x1->xY = MTH_M_xMul(x1->xY - MTH_M_xLongToReal(10), MTH_M_xConstFloatToReal(0.1f));
+    x2->xX = MTH_M_xMul(MTH_M_xAdd(x2->xX, MTH_M_xLongToReal(10)), MTH_M_xConstFloatToReal(0.1f));
     /* 0x466088 */
-    x2->xY = (x2->xY + MTH_M_xLongToReal(dy) + MTH_M_xLongToReal(10)) * MTH_M_xConstFloatToReal(0.1f);
+    x2->xY = MTH_M_xMul(MTH_M_xAdd(x2->xY + MTH_M_xLongToReal(dy), MTH_M_xLongToReal(10)), MTH_M_xConstFloatToReal(0.1f));
 }
 
 #define BLUE_R 110
@@ -3229,7 +3233,7 @@ void __cdecl JFFTXT_vDrawString(GLD_tdstViewportAttributes *p_stVpt, tdst_JFFTXT
 
     if (p->bWaveEffect)
     {
-        Waveeffect = MTH_M_xMul(MTH_M_xLongToReal(7), MTH_M_xSin(MTH_M_xMul(g_ffFrameTime, MTH_M_xLongToReal(5))));
+        Waveeffect = MTH_M_xMul(MTH_M_xLongToReal(7), SINUS(MTH_M_xMul(g_ffFrameTime, MTH_M_xLongToReal(5))));
     }
 
     x = p->vPos.xX;
@@ -3332,7 +3336,7 @@ void __cdecl JFFTXT_vDrawString(GLD_tdstViewportAttributes *p_stVpt, tdst_JFFTXT
                 c2 -= 32;
             c2 -= 32;
 
-            hVisualMaterial = GLI_pGetVisualMaterialForLetter(c2 + CurrentOffset);
+            hVisualMaterial = (void *)GLI_pGetVisualMaterialForLetter(c2 + CurrentOffset);
 
             if (hVisualMaterial != NULL)
             {
@@ -3345,7 +3349,7 @@ void __cdecl JFFTXT_vDrawString(GLD_tdstViewportAttributes *p_stVpt, tdst_JFFTXT
                     {
                         GLI_vSetGlobalAlpha(p->ucTransparency >> 1);
 
-                        Waveeffect = MTH_M_xMul(MTH_M_xLongToReal(7), MTH_M_xSin(MTH_M_xMul(g_ffFrameTime, MTH_M_xLongToReal(5))));
+                        Waveeffect = MTH_M_xMul(MTH_M_xLongToReal(7), SINUS(MTH_M_xMul(g_ffFrameTime, MTH_M_xLongToReal(5))));
                     }
                     else
                     {
@@ -3399,42 +3403,52 @@ void AGO_vCreateTriangle(float c1[3], float c2[3], float c3[3], void *VisualMat,
                          float U1, float V1, float U2, float V2, float U3, float V3,
                          float DelayTime, unsigned long Parameter)
 {
-    AGO_Triangles *p;
-    int            i;
+	AGO_Triangles *p;
+	int i;
 
-    if (g_NbAGO_Triangles == MAX_AGO_TRIANGLES)
-    {
-        unsigned long Least = g_pAGO_Triangles[0].CreationTime;
-        int           LeastIndex = 0;
-        for (i = 0; i < MAX_AGO_TRIANGLES; i++)
-            if (g_pAGO_Triangles[i].CreationTime < Least)
-            {
-                Least = g_pAGO_Triangles[i].CreationTime;
-                LeastIndex = i;
-            }
-        p = &g_pAGO_Triangles[LeastIndex];
-    }
-    else
-    {
-        p = &g_pAGO_Triangles[g_NbAGO_Triangles++];
-    }
+	if (g_NbAGO_Triangles==MAX_AGO_TRIANGLES)
+	{
+		unsigned long Least;
+		int LeastIndex=0;
 
-    p->CreationTime = g_AGO_NbEngineFramesSinceStart;
-    for (i = 0; i < 3; i++)
-    {
-        p->c[0][i] = c1[i];
-        p->c[1][i] = c2[i];
-        p->c[2][i] = c3[i];
-    }
-    p->uv[0][0] = U1; p->uv[0][1] = V1;
-    p->uv[1][0] = U2; p->uv[1][1] = V2;
-    p->uv[2][0] = U3; p->uv[2][1] = V3;
-    p->fTransparency  = 255.0f;
-    p->VisualMaterial = VisualMat;
-    p->DelayTime      = (unsigned long)DelayTime;
-    p->type           = 0;
-    if (Parameter & 0x02)
-        p->type |= AGO_TRI_FADE;
+		Least=g_pAGO_Triangles[0].CreationTime;
+
+		for(i=0;i<MAX_AGO_TRIANGLES;i++)
+		{
+			if (g_pAGO_Triangles[i].CreationTime<Least)
+			{
+				Least=g_pAGO_Triangles[i].CreationTime;
+				LeastIndex=i;
+			}
+		}
+		p=&(g_pAGO_Triangles[LeastIndex]);
+	}
+	else
+	{
+		p=&(g_pAGO_Triangles[g_NbAGO_Triangles++]);
+	}
+
+	p->CreationTime=g_AGO_NbEngineFramesSinceStart;
+
+	for(i=0;i<3;i++)
+	{
+		p->c[0][i]=c1[i];
+		p->c[1][i]=c2[i];
+		p->c[2][i]=c3[i];
+	}
+	p->uv[0][0]=U1; p->uv[0][1]=V1;
+	p->uv[1][0]=U2; p->uv[1][1]=V2;
+	p->uv[2][0]=U3; p->uv[2][1]=V3;
+
+	p->fTransparency=255.0f;
+
+	p->VisualMaterial=VisualMat;
+	p->DelayTime=(unsigned long)DelayTime;
+
+	p->type=0;
+
+	if (Parameter & 0x02) p->type|=AGO_TRI_FADE;
+
 }
 
 /* 0x0042A1E0 */

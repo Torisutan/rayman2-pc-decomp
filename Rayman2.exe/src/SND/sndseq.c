@@ -197,7 +197,7 @@ void test_next_element(long voice,SoundParam* par,SndBool bSetParam)
 	if (stActiveSequence[voice].bValid)
 	{
 		if (bSetParam)
-			bRet=SND_fn_bSetParamSnd(stActiveSequence[voice].lCurrentTrackVoice ,(struct _SoundParam *)par);
+			bRet=SND_fn_bSetParamSnd(stActiveSequence[voice].lCurrentTrackVoice ,par);
 		else
 			bRet=SND_fn_bTestIsPlayingSnd(stActiveSequence[voice].lCurrentTrackVoice);
 	}
@@ -226,7 +226,7 @@ long SND_fn_lPlaySeq(tduRefRes res,SoundParam *par,long prio,SND_td_pfn_vSoundCa
 		if (!stActiveSequence[voice].bActive) break;
 	if (voice==NB_MAX_SEQUENCE)
 	{
-		SND_fn_vDisplayErrorEx(E_uwSndTooManySequences,"",SNDERR_DISPLAY_IF_WANTED);
+		SND_M_DisplayErrorEx(E_uwSndTooManySequences,"",SNDERR_DISPLAY_IF_WANTED);
 		return C_PLAY_FAILED;
 	}
 
@@ -240,7 +240,7 @@ long SND_fn_lPlaySeq(tduRefRes res,SoundParam *par,long prio,SND_td_pfn_vSoundCa
 			pstFirstRes=SNDLST2_M_StaticGetFirstElement(&(res.pstPtr->uRes.stSequence.stResList));
 			stActiveSequence[voice].pstRefCurrentRes=pstFirstRes;
 
-			result=SND_fn_lPlaySnd(pstFirstRes->uRes,(struct _SoundParam *)par,prio,NULL,0,&(stActiveSequence[voice].bValid));
+			result = SND_fn_lPlaySnd(pstFirstRes->uRes,par,prio,NULL,0,&(stActiveSequence[voice].bValid));
 
 			if (result!=C_PLAY_FAILED)
 			{
@@ -276,7 +276,7 @@ long SND_fn_lPlaySeq(tduRefRes res,SoundParam *par,long prio,SND_td_pfn_vSoundCa
 		}
 		else
 		{
-			SND_fn_vDisplayError(E_uwSndInvalidStaticParamForResource,"");
+			SND_M_DisplayError(E_uwSndInvalidStaticParamForResource,"");
 			return (C_PLAY_FAILED);
 		}
 	}
@@ -350,7 +350,7 @@ void SND_CALL SND_fn_vNextElement(long voice)
                         if (!sequence_is_finished)
                         {
 
-                          result=SND_fn_lPlaySnd(pstNextRes->uRes,(struct _SoundParam *)stActiveSequence[voice].pstSoundParam,stActiveSequence[voice].lPrio,NULL,0,&(stActiveSequence[voice].bValid));
+                          result=SND_fn_lPlaySnd(pstNextRes->uRes,stActiveSequence[voice].pstSoundParam,stActiveSequence[voice].lPrio,NULL,0,&(stActiveSequence[voice].bValid));
 
 													if (result != C_PLAY_FAILED)
 													{

@@ -68,15 +68,14 @@ void __cdecl fn_vMSSoundFreeInitValueSAI(MS_tdxHandleToMSSound h_MSSound);
 /* 0x00415770 */
 void __cdecl fn_vMSSoundFree(struct tdstEngineObject_ *p_stObject)
 {
-    if (p_stObject == NULL)
-        M_GameFatalError(E_uwGameMiniStructObjectNull);
+	if (p_stObject==NULL)
+		M_GameFatalError(E_uwGameMiniStructObjectNull);
 
-    if (p_stObject->h_MSSound == NULL)
-        M_GameFatalError(E_uwGameMiniStructNull);
+	if (p_stObject->h_MSSound==NULL)
+		M_GameFatalError(E_uwGameMiniStructNull);
 
-    fn_vMSSoundFreeInitValueSAI(p_stObject->h_MSSound);
-    fn_vGameFreeInHLM(p_stObject->h_MSSound);
-    p_stObject->h_MSSound = NULL;
+	fn_vMSSoundFreeInitValueSAI(p_stObject->h_MSSound);
+	M_GameFreeInHLM(p_stObject->h_MSSound);
 }
 
 #include "GAM/InitEnum.h"
@@ -123,27 +122,27 @@ void __cdecl fn_vMSSoundDesinit(struct tdstEngineObject_ *p_stObject, enum tdeOb
 }
 
 /* 0x00415900 */
-void __cdecl fn_vMSSoundCopyClone(struct tdstEngineObject_ *p_stObjectDest, struct tdstEngineObject_ *p_stObjectSrc)
+void __cdecl fn_vMSSoundCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struct tdstEngineObject_ *_p_stObjectSrc)
 {
-    memcpy(p_stObjectDest->h_MSSound,
-           p_stObjectSrc->h_MSSound,
+    memcpy(_p_stObjectDest->h_MSSound,
+           _p_stObjectSrc->h_MSSound,
            fn_ulMicroSizeOf());
 }
 
 /* 0x00415930 */
 int __cdecl fn_bRetRollOffFactor(long _lObj, struct _RollOffParam *_p_stRolloff)
 {
-    MS_tdxHandleToMSSound hMSSound;
+	MS_tdxHandleToMSSound hMSSound;
 
-    if (!_lObj || _lObj == SND_C_OBJET_FANTOME)
-        return FALSE;
+	if(!_lObj || _lObj==SND_C_OBJET_FANTOME)
+		return FALSE;
 
-    hMSSound = M_GetMSHandle((HIE_tdstSuperObject *)_lObj, MSSound);
-    if (!hMSSound)
-        return FALSE;
-    _p_stRolloff->rDistSatur      = hMSSound->stRollOff.rDistSatur;
-    _p_stRolloff->rDistBackGround = hMSSound->stRollOff.rDistBackGround;
-    return TRUE;
+	hMSSound = M_GetMSHandle( (HIE_tdxHandleToSuperObject)_lObj,MSSound );
+	if( !hMSSound )
+		return FALSE;
+	_p_stRolloff->rDistSatur = hMSSound->stRollOff.rDistSatur;
+	_p_stRolloff->rDistBackGround = hMSSound->stRollOff.rDistBackGround;
+	return TRUE;
 }
 
 /* 0x00415960 */
