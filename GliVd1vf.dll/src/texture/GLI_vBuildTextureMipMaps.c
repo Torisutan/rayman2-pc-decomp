@@ -5,6 +5,7 @@
 void GLI_vBuildTextureMipMaps(GLI_tdstTexture *p_stTexture, GrTexInfo *p_stTexInfo)
 {
     void *p_vColorTable;
+    unsigned char *p_ucDest;
     unsigned short uwWidth, uwHeight;
     long lNbLod, lOffset;
 
@@ -26,8 +27,8 @@ void GLI_vBuildTextureMipMaps(GLI_tdstTexture *p_stTexture, GrTexInfo *p_stTexIn
     uwHeight = p_stTexture->uwHeight;
 
     if (p_stTexture->ulTextureCaps & GLI_C_lPaletteTexture) {
-        ((GLI_tdstGlideTexture *)p_stTexture->p_stSpecParam)->stTexInfo.format = GR_TEXFMT_P_8;
         p_vColorTable = p_stTexture->p_vColorTable;
+        ((GLI_tdstGlideTexture *)p_stTexture->p_stSpecParam)->stTexInfo.format = GR_TEXFMT_P_8;
         memcpy(GLI_g_a_ucTextureBuffer, GLI_g_ConvertBufferMipMapping, p_stTexture->uwHeight * p_stTexture->uwWidth);
         lOffset = p_stTexture->uwWidth * p_stTexture->uwHeight;
         while (lNbLod--) {
@@ -35,8 +36,8 @@ void GLI_vBuildTextureMipMaps(GLI_tdstTexture *p_stTexture, GrTexInfo *p_stTexIn
                                                 p_stTexture->uwHeight, p_stTexture->uwWidth);
             p_stTexture->uwHeight >>= 1;
             p_stTexture->uwWidth >>= 1;
-            memcpy(GLI_g_a_ucTextureBuffer + lOffset, GLI_g_ConvertBufferMipMapping,
-                   p_stTexture->uwHeight * p_stTexture->uwWidth);
+            p_ucDest = GLI_g_a_ucTextureBuffer + lOffset;
+            memcpy(p_ucDest, GLI_g_ConvertBufferMipMapping, p_stTexture->uwHeight * p_stTexture->uwWidth);
             lOffset += p_stTexture->uwWidth * p_stTexture->uwHeight;
         }
     } else if (p_stTexture->ulTextureCaps & GLI_C_lAlphaTest) {

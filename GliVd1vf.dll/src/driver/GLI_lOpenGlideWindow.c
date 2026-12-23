@@ -15,8 +15,6 @@ long GLI_lOpenGlideWindow(HWND hwnd, BOOL bFullScreen, long lWidth, long lHeight
     if (xResolution != 0xff)
         lResult = grSstWinOpen((FxU32)hwnd, xResolution, GR_REFRESH_60Hz, GR_COLORFORMAT_ABGR,
                                GR_ORIGIN_UPPER_LEFT, 2, 1);
-    else
-        lResult = lHeight;
     if (lResult) {
         GLI_g_bWindowedMode = !bFullScreen;
         GLI_g_lScreenWidth = lWidth;

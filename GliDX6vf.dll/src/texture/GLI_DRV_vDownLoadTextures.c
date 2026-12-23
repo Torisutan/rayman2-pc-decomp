@@ -1,30 +1,11 @@
 #include "GliDX6vf/GliDX6vf.h"
 #include "GliDX6vf/GliDX6vf_State.h"
 #include "GliDX6vf/GLI_DiagLog.h"
+#include "GliDX6vf/GLI_DX6Types.h"
+#include "GLI.h"
+#include "GLI/Texture.h"
 
 #include <string.h>
-
-#define TEX_AVAILABLE     0x00
-#define TEX_BITMAP        0x08
-#define TEX_COLORTABLE    0x0c
-#define TEX_SPECPARAM     0x10
-#define TEX_CAPS          0x14
-#define TEX_HEIGHT        0x18
-#define TEX_WIDTH         0x1a
-#define TEX_CHROMAKEY     0x2c
-#define TEX_NUMLOD        0x30
-
-#define GLI_C_lNZTexture        0x02
-#define GLI_C_lPaletteTexture   0x80
-
-#define DDSD_SIZE         0x00
-#define DDSD_FLAGS        0x04
-#define DDSD_HEIGHT       0x08
-#define DDSD_WIDTH        0x0c
-#define DDSD_MIPMAPCOUNT  0x18
-#define DDSD_PIXELFORMAT  0x48
-#define DDSD_CAPS         0x68
-#define DDSD_TEXTURESTAGE 0x78
 
 #define TEXTURE_SLOT_SENTINEL   0xc0de0005u
 #define TEXTURE_SLOT_COUNT      0x400
@@ -60,16 +41,16 @@ GLI_DRV_vDownLoadTextures(LONG bRestore, LONG lTextureMode, LONG bReloading)
                 bRestore, lTextureMode, bReloading);
 
     for (slot = 0; slot < TEXTURE_SLOT_COUNT; slot++) {
-        unsigned char *tex;
-        DWORD          desc[0x1f];
-        unsigned char *descb = (unsigned char *)desc;
+        GLI_tdstTexture *tex;
+        GLI_DDSURFACEDESC2 desc;
         DWORD          totalScratch, freeMem, freeMem2, freeMemAfter;
+        void          *level;
         HRESULT        hr, hrCreate;
 
         if (((DWORD *)GLI_g_TextureMemoryChannels)[slot] == TEXTURE_SLOT_SENTINEL) {
             continue;
         }
-        tex = ((unsigned char **)GLI_g_TextureAlreadyRead)[slot];
+        tex = ((GLI_tdstTexture **)GLI_g_TextureAlreadyRead)[slot];
         if (tex == NULL) {
             continue;
         }
@@ -87,59 +68,56 @@ GLI_DRV_vDownLoadTextures(LONG bRestore, LONG lTextureMode, LONG bReloading)
             freeMem = freeMem + freeMem2;
         }
 
-        memset(desc, 0, sizeof(desc));
-        *(DWORD *)(descb + DDSD_SIZE)  = 0x7c;
-        *(DWORD *)(descb + DDSD_FLAGS) = 0x101007;
-        GLI_vSelectPixelFormatForTexture(*(DWORD *)(tex + TEX_CAPS), descb + DDSD_PIXELFORMAT);
-        *(DWORD *)(descb + DDSD_WIDTH)  = *(unsigned short *)(tex + TEX_WIDTH);
-        *(DWORD *)(descb + DDSD_HEIGHT) = *(unsigned short *)(tex + TEX_HEIGHT);
-        *(DWORD *)(descb + DDSD_CAPS)         = 0x4001000;
-        *(DWORD *)(descb + DDSD_TEXTURESTAGE) = (DWORD)stageSelector;
-        if (useMipmap == 0 || *(int *)(tex + TEX_NUMLOD) == 0) {
-            *(DWORD *)(descb + DDSD_MIPMAPCOUNT) = 0;
+        memset(&desc, 0, sizeof(desc));
+        desc.dwSize  = sizeof(desc);
+        desc.dwFlags = 0x101007;
+        GLI_vSelectPixelFormatForTexture(tex->ulTextureCaps, &desc.ddpfPixelFormat);
+        desc.dwWidth  = tex->uwWidth;
+        desc.dwHeight = tex->uwHeight;
+        desc.ddsCaps[0]     = 0x4001000;
+        desc.dwTextureStage = (DWORD)stageSelector;
+        if (useMipmap == 0 || tex->lNumberOfLod == 0) {
+            desc.dwMipMapCount = 0;
         } else {
-            *(DWORD *)(descb + DDSD_CAPS)         = 0x4401008;
-            *(DWORD *)(descb + DDSD_FLAGS)       |= 0x20000;
-            *(DWORD *)(descb + DDSD_MIPMAPCOUNT)  = *(int *)(tex + TEX_NUMLOD) + 1;
+            desc.ddsCaps[0]     = 0x4401008;
+            desc.dwFlags       |= 0x20000;
+            desc.dwMipMapCount  = tex->lNumberOfLod + 1;
         }
-        *(DWORD *)(descb + DDSD_CAPS) |= (DWORD)GLI_ulGetTextureSurfaceCaps(tex, lTextureMode, useSecond);
+        desc.ddsCaps[0] |= (DWORD)GLI_ulGetTextureSurfaceCaps(tex, lTextureMode, useSecond);
 
         hrCreate = VFN(GLI_g_pDirectDraw4, 0x18, PFN_CreateSurface)(
-                GLI_g_pDirectDraw4, desc, &GLI_g_pTexDestSurface, NULL);
+                GLI_g_pDirectDraw4, &desc, &GLI_g_pTexDestSurface, NULL);
         if (hrCreate == CREATESURFACE_RETRY_HR) {
             stageSelector = 1 - stageSelector;
-            *(DWORD *)(descb + DDSD_TEXTURESTAGE) = (DWORD)stageSelector;
+            desc.dwTextureStage = (DWORD)stageSelector;
             hrCreate = VFN(GLI_g_pDirectDraw4, 0x18, PFN_CreateSurface)(
-                    GLI_g_pDirectDraw4, desc, &GLI_g_pTexDestSurface, NULL);
+                    GLI_g_pDirectDraw4, &desc, &GLI_g_pTexDestSurface, NULL);
         }
         if (hrCreate != 0 || GLI_g_pTexDestSurface == NULL) {
             GLI_vTextureLoadError(tex, hrCreate, "Create surface failed");
             continue;
         }
 
-        *(DWORD *)(descb + DDSD_CAPS) = 0x1800;
-        if (useMipmap != 0 && *(int *)(tex + TEX_NUMLOD) != 0) {
-            *(DWORD *)(descb + DDSD_CAPS) = 0x401808;
+        desc.ddsCaps[0] = 0x1800;
+        if (useMipmap != 0 && tex->lNumberOfLod != 0) {
+            desc.ddsCaps[0] = 0x401808;
         }
         hr = VFN(GLI_g_pDirectDraw4, 0x18, PFN_CreateSurface)(
-                GLI_g_pDirectDraw4, desc, &GLI_g_pTexTempSurface, NULL);
+                GLI_g_pDirectDraw4, &desc,&GLI_g_pTexTempSurface, NULL);
         if (hr != 0 || GLI_g_pTexTempSurface == NULL) {
             GLI_vTextureLoadError(tex, hr, "Create surface temp failed");
             continue;
         }
 
-        if (*(DWORD *)(tex + TEX_CAPS) & GLI_C_lPaletteTexture) {
-            unsigned char *entry;
+        if (tex->ulTextureCaps & GLI_C_lPaletteTexture) {
             void *palette;
             int i;
 
-            colorTable = *(unsigned char **)(tex + TEX_COLORTABLE);
-            entry = colorTable;
-            for (i = 0x100; i != 0; i--) {
-                unsigned char b0 = entry[0];
-                entry[0] = entry[2];
-                entry[2] = b0;
-                entry += 4;
+            colorTable = tex->p_vColorTable;
+            for (i = 0; i < 256; i++) {
+                unsigned char b0 = colorTable[i * 4];
+                colorTable[i * 4] = colorTable[i * 4 + 2];
+                colorTable[i * 4 + 2] = b0;
             }
 
             hr = VFN(GLI_g_pDirectDraw4, 0x14, PFN_CreatePalette)(
@@ -149,33 +127,33 @@ GLI_DRV_vDownLoadTextures(LONG bRestore, LONG lTextureMode, LONG bReloading)
             hr = VFN(palette, 0x08, PFN_Release)(palette);
         }
 
-        if ((*(DWORD *)(tex + TEX_CAPS) & GLI_C_lNZTexture) != 0 &&
+        if ((tex->ulTextureCaps & GLI_C_lNZTexture) != 0 &&
             GLI_lApplyTextureColorKey(tex, GLI_g_pTexDestSurface) == 0) {
             GLI_vTextureLoadError(tex, hr, "SetColorKey failed");
             continue;
         }
 
-        if (GLI_lConvertTexturePixels(*(unsigned int **)(tex + TEX_BITMAP), GLI_g_pTexTempSurface, tex) == 0) {
+        if (GLI_lConvertTexturePixels(tex->p_vBitMap,GLI_g_pTexTempSurface, tex) == 0) {
             GLI_vTextureLoadError(tex, hr, "Copy bitmap failed");
             continue;
         }
 
         if (useMipmap != 0) {
-            unsigned short mipWidth  = *(unsigned short *)(tex + TEX_WIDTH);
-            unsigned short mipHeight = *(unsigned short *)(tex + TEX_HEIGHT);
-            long           levels    = *(long *)(tex + TEX_NUMLOD);
-            void          *level     = GLI_g_pTexTempSurface;
+            unsigned short mipWidth  = tex->uwWidth;
+            unsigned short mipHeight = tex->uwHeight;
+            long           levels    = tex->lNumberOfLod;
             DWORD          caps[4];
 
+            level = GLI_g_pTexTempSurface;
             hr = 0;
             while (levels--) {
-                if (*(DWORD *)(tex + TEX_CAPS) & GLI_C_lPaletteTexture) {
+                if (tex->ulTextureCaps & GLI_C_lPaletteTexture) {
                     GLI_g_DivideBitmapSurfaceBy2Palette(
                         GLI_g_ConvertBufferMipMapping, colorTable, mipHeight, mipWidth);
-                } else if (*(DWORD *)(tex + TEX_CAPS) & GLI_C_lNZTexture) {
+                } else if (tex->ulTextureCaps & GLI_C_lNZTexture) {
                     GLI_g_DivideBitmapSurfaceBy2NonZero(
                         GLI_g_ConvertBufferMipMapping, GLI_g_ConvertBufferMipMapping,
-                        mipHeight, mipWidth, *(DWORD *)(tex + TEX_CHROMAKEY));
+                        mipHeight, mipWidth, tex->ulChromakeyColorRGBA);
                 } else {
                     GLI_g_DivideBitmapSurfaceBy2(
                         GLI_g_ConvertBufferMipMapping, GLI_g_ConvertBufferMipMapping,
@@ -220,9 +198,10 @@ GLI_DRV_vDownLoadTextures(LONG bRestore, LONG lTextureMode, LONG bReloading)
 
         do {
 
-        } while ((LONG)VFN(GLI_g_pTexTempTexture, 0x08, PFN_Release)(GLI_g_pTexTempTexture) > 0);
-        *(void **)(tex + TEX_SPECPARAM) = GLI_g_pTexDestTexture;
-        *(DWORD *)(tex + TEX_AVAILABLE) = 1;
+            hrCreate = VFN(GLI_g_pTexTempTexture, 0x08, PFN_Release)(GLI_g_pTexTempTexture);
+        } while (hrCreate > 0);
+        tex->p_stSpecParam = GLI_g_pTexDestTexture;
+        tex->bIsAvailable = 1;
 
         GLI_QueryAvailableVidMem(GLI_g_pDirectDraw4, 0x10405000, &totalScratch, &freeMemAfter);
         if (useSecond != 0) {

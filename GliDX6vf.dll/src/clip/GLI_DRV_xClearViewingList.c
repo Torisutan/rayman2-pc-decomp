@@ -2,8 +2,6 @@
 #include "GliDX6vf/GliDX6vf_State.h"
 #include "GliDX6vf/clip_staging.h"
 
-#define M_ZList ((GLI_tdstZListe *)GLI_g_GliBigGlobals->p_TheZListe)
-
 void __cdecl GLI_DRV_xClearViewingList(void)
 {
     unsigned long i;
@@ -17,5 +15,3 @@ void __cdecl GLI_DRV_xClearViewingList(void)
         }
     }
 }
-
-#undef M_ZList

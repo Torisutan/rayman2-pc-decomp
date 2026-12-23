@@ -27,6 +27,9 @@
 
 #define GLI_D3DCULL_NONE             1
 
+#define GLI_D3DCLEAR_TARGET          0x00000001u
+#define GLI_D3DCLEAR_ZBUFFER         0x00000002u
+
 #define GLI_D3DTSS_COLOROP           1
 #define GLI_D3DTSS_COLORARG1         2
 #define GLI_D3DTSS_COLORARG2         3

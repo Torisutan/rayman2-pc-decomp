@@ -33,6 +33,8 @@ typedef struct GLI_tdstZListe_
     unsigned char *p_ucAllocBase;
 } GLI_tdstZListe;
 
+#define M_ZList ((GLI_tdstZListe *)GLI_g_GliBigGlobals->p_TheZListe)
+
 /* 0x100011b0 */
 void __cdecl GLI_InsertListNode(unsigned int param_1);
 

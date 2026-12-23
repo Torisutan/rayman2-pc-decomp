@@ -18,7 +18,7 @@
 "name": "GLI_InterpolatePackedColor",
 "src": "clip/GLI_InterpolatePackedColor.c",
 "len": 229,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10001140",
@@ -53,14 +53,14 @@
 "name": "GLI_FinalizeSpriteStaging",
 "src": "clip/clip_draw.c",
 "len": 976,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x100016F0",
 "name": "GLI_DrawStagedLine",
 "src": "clip/clip_draw.c",
 "len": 404,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10001890",
@@ -88,14 +88,14 @@
 "name": "GLI_PL_DrawTriangle",
 "src": "clip/clip_draw.c",
 "len": 606,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10001BE0",
 "name": "GLI_PL_DrawWiredTriangle",
 "src": "clip/clip_draw.c",
 "len": 621,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10001E50",
@@ -109,7 +109,7 @@
 "name": "GLI_PL_AddTriangleToZList",
 "src": "clip/clip_draw.c",
 "len": 691,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x100021A0",
@@ -151,7 +151,7 @@
 "name": "GLI_DRV_xSendListToViewport",
 "src": "clip/GLI_DRV_xSendListToViewport.c",
 "len": 434,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10002EE0",
@@ -249,7 +249,7 @@
 "name": "GLI_PL_XSignAndGate",
 "src": "clip/clip_pipeline_labels.c",
 "len": 66,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10003900",
@@ -270,7 +270,7 @@
 "name": "GLI_PL_YSignAndGate",
 "src": "clip/clip_pipeline_labels.c",
 "len": 66,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x100039B0",
@@ -291,7 +291,7 @@
 "name": "GLI_PL_XYGate",
 "src": "clip/clip_pipeline_labels.c",
 "len": 120,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10003A90",
@@ -312,14 +312,14 @@
 "name": "GLI_PL_ZNearClip",
 "src": "clip/clip_pipeline_labels.c",
 "len": 1340,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x100040A0",
 "name": "GLI_PL_FlagClip",
 "src": "clip/clip_pipeline_labels.c",
 "len": 1937,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10004840",
@@ -333,28 +333,28 @@
 "name": "GLI_PL_YMaxClip",
 "src": "clip/clip_pipeline_labels.c",
 "len": 1391,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10005320",
 "name": "GLI_PL_XMaxClip",
 "src": "clip/clip_pipeline_labels.c",
 "len": 1389,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10005890",
 "name": "GLI_PL_YMinClip",
 "src": "clip/clip_pipeline_labels.c",
 "len": 1389,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10005E00",
 "name": "GLI_PL_FlagClipComposite",
 "src": "clip/clip_pipeline_labels.c",
 "len": 3148,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10006A50",
@@ -480,7 +480,7 @@
 "name": "GLI_DRV_vDoOpaqueTextureSelection",
 "src": "texture/GLI_DRV_vDoOpaqueTextureSelection.c",
 "len": 856,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10008170",
@@ -529,7 +529,7 @@
 "name": "GLI_DRV_lGetSizeOfTexture",
 "src": "driver/GLI_DRV_lGetSizeOfTexture.c",
 "len": 144,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10008630",
@@ -543,14 +543,14 @@
 "name": "GLI_DRV_vDownLoadTextures",
 "src": "texture/GLI_DRV_vDownLoadTextures.c",
 "len": 467,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x100088F0",
 "name": "GLI_vBuildTextureMipMaps",
 "src": "texture/GLI_vBuildTextureMipMaps.c",
 "len": 1018,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10008CF0",
@@ -613,7 +613,7 @@
 "name": "GLI_DRV_bPrepareForGliWindowed",
 "src": "device/GLI_DRV_bPrepareForGliWindowed.c",
 "len": 504,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10009150",
@@ -634,7 +634,7 @@
 "name": "GLI_vCopyBackBufferToWindow",
 "src": "device/GLI_vCopyBackBufferToWindow.c",
 "len": 452,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10009380",
@@ -669,7 +669,7 @@
 "name": "GLI_lOpenGlideWindow",
 "src": "driver/GLI_lOpenGlideWindow.c",
 "len": 135,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10009630",

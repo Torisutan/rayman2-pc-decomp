@@ -12,6 +12,8 @@
 
 #define GLI_VERTEX_STRIDE_SHIFT 5
 
+#define M_StagedKey(i) (*(unsigned int *)(GLI_g_pStagingCursor + ((i) << GLI_VERTEX_STRIDE_SHIFT) + 0x0c))
+
 #define GLI_CTX_FLAGS2_LIST_MODE_BIT   0x8000u
 #define GLI_CTX_FLAGS1_CLEAR_BIT2_MASK 0xfffffffdu
 #define GLI_CTX_FLAGS1_NODE_FLAGS_MASK 0xf7ffffffu
@@ -20,15 +22,13 @@
 static void __cdecl GLI_PipelineAdvanceCursor60(void);
 static void __cdecl GLI_PipelineListAppend(void);
 
-#define M_ZList ((GLI_tdstZListe *)GLI_g_GliBigGlobals->p_TheZListe)
 #define M_ZSel  (GLI_g_GliBigGlobals->ulCurrentZTable)
 
 void __cdecl GLI_InsertListNode(unsigned int param_1)
 {
-    long bucket;
+    unsigned short bucket;
 
-    bucket = ((param_1 >> 16) - GLI_BUCKET_KEY_SUBTRACT) & GLI_BUCKET_KEY_MASK;
-    bucket &= 0xffff;
+    bucket = (unsigned short)(((param_1 >> 16) - GLI_BUCKET_KEY_SUBTRACT) & GLI_BUCKET_KEY_MASK);
 
     if (M_ZList->a_lMinBucket[M_ZSel] > bucket) {
         M_ZList->a_lMinBucket[M_ZSel] = bucket;
@@ -58,41 +58,25 @@ static void __cdecl GLI_PipelineAdvanceCursor60(void)
 /* 0x100014f0 */
 static void __cdecl GLI_PipelineListAppend(void)
 {
-    GLI_tdstInternalGlobalValuesFor3dEngine *ctx = GLI_g_GliBigGlobals;
-    GLI_tdstZListe *list_block = (GLI_tdstZListe *)ctx->p_TheZListe;
-    unsigned char *alloc_cur, *alloc_bnd, *limit;
-    unsigned int   v0, v1, v2, key;
-    unsigned char *stage;
+    unsigned int key;
 
 #ifdef GLI_DX6_FIXES
 
-    if (list_block == NULL) {
+    if (M_ZList == NULL) {
         GLI_g_pStagingCursor += 0x60;
         return;
     }
 #endif
 
-    alloc_bnd  = list_block->p_ucAllocBase;
-    limit      = alloc_bnd + GLI_LIST_TRIANGLE_BOUND_ADDEND;
-    alloc_cur  = list_block->p_ucAllocCursor;
+    if (M_ZList->p_ucAllocCursor <= M_ZList->p_ucAllocBase + GLI_LIST_TRIANGLE_BOUND_ADDEND) {
+        memcpy(M_ZList->p_ucAllocCursor, GLI_g_pStagingCursor, 0x60);
 
-    if (alloc_cur > limit) {
-        return;
+        key = (M_StagedKey(0) < M_StagedKey(1)) ? M_StagedKey(0) : M_StagedKey(1);
+        key = (key <= M_StagedKey(2)) ? key : M_StagedKey(2);
+        GLI_InsertListNode(key);
+
+        M_ZList->p_ucAllocCursor += 0x60;
     }
-
-    memcpy(alloc_cur, GLI_g_pStagingCursor, 0x60);
-
-    stage = GLI_g_pStagingCursor;
-    v0  = *(unsigned int *)(stage + 0x0c);
-    v1  = *(unsigned int *)(stage + 0x2c);
-    key = v0;
-    if (v0 >= v1) key = v1;
-    v2  = *(unsigned int *)(stage + 0x4c);
-    if (key > v2) key = v2;
-
-    GLI_InsertListNode(key);
-
-    M_ZList->p_ucAllocCursor += 0x60;
 }
 
 /* 0x100012f0 */

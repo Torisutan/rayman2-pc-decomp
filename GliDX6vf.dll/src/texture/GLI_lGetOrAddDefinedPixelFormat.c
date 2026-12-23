@@ -13,10 +13,12 @@ unsigned char __cdecl GLI_lGetOrAddDefinedPixelFormat(void *pixelFormat)
 #endif
 
     index = GLI_lFindDefinedPixelFormat(pixelFormat);
-    if (index == -1) {
-        GLI_vDerivePixelFormatRecord(definedFormat, pixelFormat);
-        index = (long)((GLI_AddDefinedPixelFormatFunction)GLI_g_AddDefinedPixelFormat)(definedFormat);
-        index &= (index == -1) - 1;
-    }
+    if (index != -1)
+        return (unsigned char)index;
+
+    GLI_vDerivePixelFormatRecord(definedFormat, pixelFormat);
+    index = ((GLI_AddDefinedPixelFormatFunction)GLI_g_AddDefinedPixelFormat)(definedFormat);
+    if (index == -1)
+        return 0;
     return (unsigned char)index;
 }

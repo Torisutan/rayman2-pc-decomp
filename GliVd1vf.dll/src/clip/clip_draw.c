@@ -19,11 +19,10 @@ void GLI_vSnapVertex(GrVertex *p_stVertex)
 }
 
 #define GLI_M_ColorAndUVOfVertex(i) \
-    p_ucColor = (unsigned char *)&GLI_g_a_stStagingVertex[i].r; \
-    GLI_g_a_stStagingVertex[i].g = (float)p_ucColor[1]; \
-    GLI_g_a_stStagingVertex[i].b = (float)p_ucColor[0]; \
-    GLI_g_a_stStagingVertex[i].a = (float)p_ucColor[3]; \
-    GLI_g_a_stStagingVertex[i].r = (float)p_ucColor[2]; \
+    GLI_g_a_stStagingVertex[i].g = (float)((unsigned char *)&GLI_g_a_stStagingVertex[i].r)[1]; \
+    GLI_g_a_stStagingVertex[i].b = (float)((unsigned char *)&GLI_g_a_stStagingVertex[i].r)[0]; \
+    GLI_g_a_stStagingVertex[i].a = (float)((unsigned char *)&GLI_g_a_stStagingVertex[i].r)[3]; \
+    GLI_g_a_stStagingVertex[i].r = (float)((unsigned char *)&GLI_g_a_stStagingVertex[i].r)[2]; \
     GLI_g_a_stStagingVertex[i].tmuvtx[GLI_g_xCurrentTMU].sow = \
         GLI_g_a_stStagingVertex[i].oow * GLI_g_GliBigGlobals->fMulV * GLI_g_a_stStagingVertex[i].tmuvtx[GLI_g_xCurrentTMU].sow; \
     GLI_g_a_stStagingVertex[i].tmuvtx[GLI_g_xCurrentTMU].tow = \
@@ -39,8 +38,6 @@ void GLI_vSnapVertex(GrVertex *p_stVertex)
 
 void GLI_FinalizeSpriteStaging(void)
 {
-    unsigned char *p_ucColor;
-
     GLI_vSnapVertex(&GLI_g_a_stStagingVertex[0]);
     GLI_vSnapVertex(&GLI_g_a_stStagingVertex[1]);
     GLI_vSnapVertex(&GLI_g_a_stStagingVertex[2]);
@@ -69,8 +66,6 @@ void GLI_FinalizeSpriteStaging(void)
 
 void GLI_DrawStagedLine(void)
 {
-    unsigned char *p_ucColor;
-
     GLI_vSnapVertex(&GLI_g_a_stStagingVertex[0]);
     GLI_vSnapVertex(&GLI_g_a_stStagingVertex[1]);
     GLI_g_a_stStagingVertex[0].x -= GLI_C_xVertexUnSnap;
@@ -114,8 +109,6 @@ void GLI_vAppendTriangleTerminals(void)
 
 void GLI_PL_DrawTriangle(void)
 {
-    unsigned char *p_ucColor;
-
     GLI_M_UnSnapVertices();
     GLI_M_ColorAndUVOfVertex(0);
     GLI_M_ColorAndUVOfVertex(1);
@@ -125,8 +118,6 @@ void GLI_PL_DrawTriangle(void)
 
 void GLI_PL_DrawWiredTriangle(void)
 {
-    unsigned char *p_ucColor;
-
     GLI_M_UnSnapVertices();
     GLI_M_ColorAndUVOfVertex(0);
     GLI_M_ColorAndUVOfVertex(1);
@@ -149,7 +140,6 @@ void GLI_PL_SnapVertices(void)
 
 void GLI_PL_AddTriangleToZList(void)
 {
-    unsigned char *p_ucColor;
     unsigned long ulKey;
 
     if (((GLI_tdstZListe *)GLI_g_GliBigGlobals->p_TheZListe)->p_ucAllocCursor >

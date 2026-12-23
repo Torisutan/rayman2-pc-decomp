@@ -194,8 +194,9 @@ def main():
     rsp = os.path.join(out, "link.rsp")
     with open(rsp, "w") as f:
         f.write("\n".join('"%s"' % obj_path(out, s) for s in tus) + "\n")
+    # /OPT:NOICF: the original keeps byte-identical functions apart
     cmd = [os.path.join(a.vc5, "bin", "link.exe"), "/NOLOGO", "/DLL", "/MACHINE:IX86", "/SUBSYSTEM:WINDOWS",
-           "/BASE:0x10000000", "/MAP:" + os.path.join(out, "GliDX6vf.map"), "/OUT:" + dll, "@" + rsp,
+           "/BASE:0x10000000", "/OPT:NOICF", "/MAP:" + os.path.join(out, "GliDX6vf.map"), "/OUT:" + dll, "@" + rsp,
            "msvcrt.lib", "kernel32.lib", "user32.lib", lib]
     p = subprocess.run(cmd, cwd=out, env=vc5_env(a), capture_output=True, text=True, errors="replace")
     if p.returncode or not os.path.exists(dll):

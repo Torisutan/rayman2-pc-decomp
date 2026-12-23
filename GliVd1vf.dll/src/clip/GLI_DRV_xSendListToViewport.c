@@ -2,9 +2,11 @@
 
 #define GLI_C_lViewingListGlobalAlpha 0x43000000
 
+#define M_ZListe ((GLI_tdstZListe *)GLI_g_GliBigGlobals->p_TheZListe)
+
 __declspec(dllexport) void __cdecl GLI_DRV_xSendListToViewport(void *pVpt)
 {
-    long lSelector;
+    unsigned long ulSelector;
     GLI_tdstZListeNode **p_pBucket, **p_pLastBucket;
     GLI_tdstZListeNode *p_stNode;
 
@@ -17,14 +19,12 @@ __declspec(dllexport) void __cdecl GLI_DRV_xSendListToViewport(void *pVpt)
     GLI_ResetStagingCursor();
     GLI_vSetNoAlphaTestNoZWrite();
 
-    for (lSelector = 0; lSelector < GLI_C_lZListeNbSelectors; lSelector++) {
-        GLI_tdstZListe *p_stZList = (GLI_tdstZListe *)GLI_g_GliBigGlobals->p_TheZListe;
-
-        if (p_stZList->a_lMaxBucket[lSelector] < p_stZList->a_lMinBucket[lSelector])
+    for (ulSelector = 0; ulSelector < GLI_C_lZListeNbSelectors; ulSelector++) {
+        if (M_ZListe->a_lMaxBucket[ulSelector] < M_ZListe->a_lMinBucket[ulSelector])
             continue;
-        p_pBucket = p_stZList->a_a_pBucket[lSelector];
-        p_pLastBucket = p_pBucket + p_stZList->a_lMaxBucket[lSelector];
-        for (p_pBucket += p_stZList->a_lMinBucket[lSelector]; p_pBucket <= p_pLastBucket; p_pBucket++) {
+        p_pBucket = M_ZListe->a_a_pBucket[ulSelector];
+        p_pLastBucket = p_pBucket + M_ZListe->a_lMaxBucket[ulSelector];
+        for (p_pBucket += M_ZListe->a_lMinBucket[ulSelector]; p_pBucket <= p_pLastBucket; p_pBucket++) {
             for (p_stNode = *p_pBucket; p_stNode != NULL; p_stNode = p_stNode->p_stNext) {
                 if (GLI_g_GliBigGlobals->p_stCurrentTexture != p_stNode->p_stTexture ||
                     (unsigned int)GLI_g_GliBigGlobals->lCurrentDrawMask != p_stNode->ulDrawMask ||

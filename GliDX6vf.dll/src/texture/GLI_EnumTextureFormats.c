@@ -1,24 +1,22 @@
 #include "GliDX6vf/GliDX6vf.h"
 #include "GliDX6vf/GliDX6vf_State.h"
+#include "GliDX6vf/GLI_DX6Types.h"
 
 #define GLI_DDPF_ALPHAPIXELS 0x00000001u
 #define GLI_DDPF_PALETTEINDEXED8 0x00000020u
 #define GLI_DDPF_RGB 0x00000040u
 
-#define GLI_DDPF_FLAGS_OFFSET 0x04
-#define GLI_DDPF_RGB_BITCOUNT_OFFSET 0x0c
-#define GLI_DDPF_G_MASK_OFFSET 0x14
-#define GLI_DDPF_A_MASK_OFFSET 0x1c
+#define M_ulTextureCaps (((DWORD *)GLI_g_GliCaps)[2])
 
-#define GLI_CAPS_FEATURES_OFFSET 0x08
-
-#define GLI_DWORD_AT(base, offset) (*(DWORD *)((unsigned char *)(base) + (offset)))
+#define M_Select(place)       GLI_g_SelectedTextureFormats[place] = (unsigned char)i
+#define M_SelectIfFree(place) if (GLI_g_SelectedTextureFormats[place] == 0xff) M_Select(place)
+#define M_Is1555(format)      ((format)->dwRGBAlphaBitMask == 1 || (format)->dwRGBAlphaBitMask == 0x8000)
 
 static HRESULT CALLBACK GLI_EnumTextureFormatsCallback(void *pixelFormat, void *context)
 {
     (void)context;
 
-    if ((GLI_DWORD_AT(pixelFormat, GLI_DDPF_FLAGS_OFFSET) & 0x000e0000u) != 0) {
+    if ((((GLI_DDPIXELFORMAT *)pixelFormat)->dwFlags & 0x000e0000u) != 0) {
         return 1;
     }
 
@@ -38,9 +36,7 @@ int __cdecl GLI_EnumTextureFormats(void)
     HRESULT result;
     long lCount;
     long i;
-    unsigned char ucFallback;
-    unsigned char *pFormat;
-    DWORD ulFlags;
+    GLI_DDPIXELFORMAT *pFormat;
 
     GLI_g_TextureFormatCount = 0;
     result = GLI_g_pDirect3DDevice3->lpVtbl->EnumTextureFormats(
@@ -49,7 +45,6 @@ int __cdecl GLI_EnumTextureFormats(void)
         return result;
     }
 
-    i = 0;
     memset(GLI_g_SelectedTextureFormats, 0xff, GLI_TEXTURE_FORMAT_SELECTED_COUNT);
 
     lCount = (long)GLI_g_TextureFormatCount;
@@ -57,56 +52,65 @@ int __cdecl GLI_EnumTextureFormats(void)
     if (lCount > GLI_TEXTURE_FORMAT_RECORD_COUNT)
         lCount = GLI_TEXTURE_FORMAT_RECORD_COUNT;
 #endif
-    if (lCount > 0) {
-        ucFallback = GLI_g_SelectedTextureFormats[0];
-        do {
-            pFormat = GLI_g_TextureFormats[i];
-            ulFlags = GLI_DWORD_AT(pFormat, GLI_DDPF_FLAGS_OFFSET);
-            if (ulFlags & GLI_DDPF_RGB) {
-                if (GLI_DWORD_AT(pFormat, GLI_DDPF_RGB_BITCOUNT_OFFSET) == 32) {
-                    if (ulFlags & GLI_DDPF_ALPHAPIXELS)
-                        GLI_g_SelectedTextureFormats[5] = (unsigned char)i;
-                    else
-                        GLI_g_SelectedTextureFormats[4] = (unsigned char)i;
-                } else if (GLI_DWORD_AT(pFormat, GLI_DDPF_RGB_BITCOUNT_OFFSET) == 16) {
-                    if (ulFlags & GLI_DDPF_ALPHAPIXELS) {
-                        if (GLI_DWORD_AT(pFormat, GLI_DDPF_A_MASK_OFFSET) != 0xf000 &&
-                            GLI_DWORD_AT(pFormat, GLI_DDPF_A_MASK_OFFSET) != 0xf) {
-                            if (GLI_DWORD_AT(pFormat, GLI_DDPF_A_MASK_OFFSET) == 1 ||
-                                GLI_DWORD_AT(pFormat, GLI_DDPF_A_MASK_OFFSET) == 0x8000)
-                                GLI_g_SelectedTextureFormats[1] = (unsigned char)i;
-                            else if (ucFallback == 0xff)
-                                ucFallback = (unsigned char)i;
-                        } else
-                            ucFallback = (unsigned char)i;
-                    } else {
-
-                        if (GLI_DWORD_AT(pFormat, GLI_DDPF_G_MASK_OFFSET) == 0x7e0)
-                            GLI_g_SelectedTextureFormats[2] = (unsigned char)i;
-                        else if (GLI_DWORD_AT(pFormat, GLI_DDPF_G_MASK_OFFSET) == 0x3e0) {
-                            if (GLI_g_SelectedTextureFormats[2] != 0xff)
-                                GLI_g_SelectedTextureFormats[2] = (unsigned char)i;
-                        } else
-                            continue;
-                        if (ucFallback == 0xff)
-                            ucFallback = (unsigned char)i;
-                        if (GLI_g_SelectedTextureFormats[1] == 0xff)
-                            GLI_g_SelectedTextureFormats[1] = (unsigned char)i;
+    for (i = 0; i < lCount; i++)
+    {
+        pFormat = (GLI_DDPIXELFORMAT *)GLI_g_TextureFormats[i];
+        if (pFormat->dwFlags & GLI_DDPF_RGB)
+        {
+            if (pFormat->dwRGBBitCount == 32)
+            {
+                if (pFormat->dwFlags & GLI_DDPF_ALPHAPIXELS)
+                    M_Select(5);
+                else
+                    M_Select(4);
+            }
+            else if (pFormat->dwRGBBitCount == 16)
+            {
+                if (pFormat->dwFlags & GLI_DDPF_ALPHAPIXELS)
+                {
+                    if (pFormat->dwRGBAlphaBitMask == 0xf000 || pFormat->dwRGBAlphaBitMask == 0xf)
+                        M_Select(0);
+                    else if (!M_Is1555(pFormat))
+                    {
+                        M_SelectIfFree(0);
                     }
-                } else if (GLI_DWORD_AT(pFormat, GLI_DDPF_RGB_BITCOUNT_OFFSET) == 8 &&
-                           (ulFlags & GLI_DDPF_PALETTEINDEXED8)) {
-                    GLI_g_SelectedTextureFormats[3] = (unsigned char)i;
+                    else if (M_Is1555(pFormat))
+                        M_Select(1);
+                    else
+                    {
+
+                        M_SelectIfFree(0);
+                        M_SelectIfFree(1);
+                    }
+                }
+                else
+                {
+                    if (pFormat->dwGBitMask == 0x7e0)
+                    {
+                        M_Select(2);
+                        M_SelectIfFree(0);
+                        M_SelectIfFree(1);
+                    }
+                    else if (pFormat->dwGBitMask == 0x3e0)
+                    {
+
+                        if (GLI_g_SelectedTextureFormats[2] != 0xff)
+                            M_Select(2);
+                        M_SelectIfFree(0);
+                        M_SelectIfFree(1);
+                    }
                 }
             }
-        } while (++i < lCount);
-        GLI_g_SelectedTextureFormats[0] = ucFallback;
+            else if (pFormat->dwRGBBitCount == 8)
+            {
+                if (pFormat->dwFlags & GLI_DDPF_PALETTEINDEXED8)
+                    M_Select(3);
+            }
+        }
     }
 
-    if (GLI_g_SelectedTextureFormats[3] == 0xff &&
-        ((GLI_DWORD_AT(GLI_g_GliCaps, GLI_CAPS_FEATURES_OFFSET) & 1) != 0)) {
-        GLI_DWORD_AT(GLI_g_GliCaps, GLI_CAPS_FEATURES_OFFSET) =
-            GLI_DWORD_AT(GLI_g_GliCaps, GLI_CAPS_FEATURES_OFFSET) - 1;
-    }
+    if (GLI_g_SelectedTextureFormats[3] == 0xff && (M_ulTextureCaps & 1))
+        M_ulTextureCaps -= 1;
 
     return 0;
 }

@@ -9,16 +9,22 @@
 #define M_TMU(i) (GLI_g_a_stStagingVertex[i].tmuvtx[GLI_g_xCurrentTMU])
 #define M_lBits(xFloat) (*(long *)&(xFloat))
 
+#define M_NotAllNegative(Coord) \
+    ((M_lBits(M_GV(0).Coord) & M_lBits(M_GV(1).Coord) & M_lBits(M_GV(2).Coord) & 0x80000000) == 0)
+#define M_NotAllBeyond(Coord, xGate) \
+    (M_lBits(M_GV(0).Coord) <= M_lBits(xGate) || M_lBits(M_GV(1).Coord) <= M_lBits(xGate) || \
+     M_lBits(M_GV(2).Coord) <= M_lBits(xGate))
+
 void GLI_PL_BackfaceCullA(void)
 {
-    float xCross = (M_GV(0).x - M_GV(1).x) * (M_GV(2).y - M_GV(1).y) - (M_GV(0).y - M_GV(1).y) * (M_GV(2).x - M_GV(1).x);
+    float xCross = (M_GV(2).y - M_GV(1).y) * (M_GV(0).x - M_GV(1).x) - (M_GV(2).x - M_GV(1).x) * (M_GV(0).y - M_GV(1).y);
     if (xCross < 0.0f) return;
     GLI_PIPELINE_ADVANCE_AND_CALL();
 }
 
 void GLI_PL_BackfaceCullB(void)
 {
-    float xCross = (M_GV(0).x - M_GV(1).x) * (M_GV(2).y - M_GV(1).y) - (M_GV(0).y - M_GV(1).y) * (M_GV(2).x - M_GV(1).x);
+    float xCross = (M_GV(2).y - M_GV(1).y) * (M_GV(0).x - M_GV(1).x) - (M_GV(2).x - M_GV(1).x) * (M_GV(0).y - M_GV(1).y);
     if (xCross > 0.0f) return;
     GLI_PIPELINE_ADVANCE_AND_CALL();
 }
@@ -104,15 +110,9 @@ void GLI_PL_CulledVertexCheck(void)
 
 void GLI_PL_XSignAndGate(void)
 {
-    long lGate;
-    long lX0 = M_lBits(M_GV(0).x);
-    long lX1 = M_lBits(M_GV(1).x);
-    long lX2 = M_lBits(M_GV(2).x);
-
-    if (lX0 & lX1 & lX2 & 0x80000000) return;
-    lGate = M_lBits(GLI_g_ClipXGate);
-    if (lX0 > lGate && lX1 > lGate && lX2 > lGate) return;
-    GLI_PIPELINE_ADVANCE_AND_CALL();
+    if (M_NotAllNegative(x) && M_NotAllBeyond(x, GLI_g_ClipXGate)) {
+        GLI_PIPELINE_ADVANCE_AND_CALL();
+    }
 }
 
 void GLI_PL_XGateReject(void)
@@ -132,15 +132,9 @@ void GLI_PL_XSignCheck(void)
 
 void GLI_PL_YSignAndGate(void)
 {
-    long lY0 = M_lBits(M_GV(0).y);
-    long lY1 = M_lBits(M_GV(1).y);
-    long lY2 = M_lBits(M_GV(2).y);
-    long lGate;
-
-    if (lY0 & lY1 & lY2 & 0x80000000) return;
-    lGate = M_lBits(GLI_g_ClipYGate);
-    if (lY0 > lGate && lY1 > lGate && lY2 > lGate) return;
-    GLI_PIPELINE_ADVANCE_AND_CALL();
+    if (M_NotAllNegative(y) && M_NotAllBeyond(y, GLI_g_ClipYGate)) {
+        GLI_PIPELINE_ADVANCE_AND_CALL();
+    }
 }
 
 void GLI_PL_YGateReject(void)
@@ -161,21 +155,10 @@ void GLI_PL_YGateReject2(void)
 
 void GLI_PL_XYGate(void)
 {
-    long lX0 = M_lBits(M_GV(0).x);
-    long lX2 = M_lBits(M_GV(2).x);
-    long lX1 = M_lBits(M_GV(1).x);
-    long lY0, lY1, lY2, lGate;
-
-    if (lX0 & lX1 & lX2 & 0x80000000) return;
-    lY0 = M_lBits(M_GV(0).y);
-    lY1 = M_lBits(M_GV(1).y);
-    lY2 = M_lBits(M_GV(2).y);
-    if (lY0 & lY1 & lY2 & 0x80000000) return;
-    lGate = M_lBits(GLI_g_ClipXGate);
-    if (!(lX0 <= lGate || lX1 <= lGate || lX2 <= lGate)) return;
-    lGate = M_lBits(GLI_g_ClipYGate);
-    if (!(lY0 <= lGate || lY1 <= lGate || lY2 <= lGate)) return;
-    GLI_PIPELINE_ADVANCE_AND_CALL();
+    if (M_NotAllNegative(x) && M_NotAllNegative(y) &&
+        M_NotAllBeyond(x, GLI_g_ClipXGate) && M_NotAllBeyond(y, GLI_g_ClipYGate)) {
+        GLI_PIPELINE_ADVANCE_AND_CALL();
+    }
 }
 
 void GLI_PL_LoadVertex(void)
@@ -207,7 +190,7 @@ void GLI_PL_Next(void)
 
 #define M_UV(i) ((GLI_tdst2DUVValues *)GLI_g_pUVSrc[i])
 #define M_CtxVertex(i) (&GLI_g_GliBigGlobals->GLI_TurnedScaledDisplecedPoint[i])
-#define M_CameraNear (GLI_g_GliBigGlobals->p_stCurrentCamera->xNear)
+#define M_CameraNear GLI_g_GliBigGlobals->p_stCurrentCamera->xNear
 void GLI_PL_ZNearClip(void)
 {
     GrVertex a_stOut[4];
@@ -223,9 +206,9 @@ void GLI_PL_ZNearClip(void)
         return;
     }
 
-    ulFlags = (unsigned long)M_lBits(M_GV(2).oow) >> 31;
-    nOut = 0;
     ulPrev = 2;
+    ulFlags = (unsigned long)M_lBits(M_GV(ulPrev).oow) >> 31;
+    nOut = 0;
     for (ulCur = 0; ulCur < 3; ulCur++) {
         ulFlags = (ulFlags << 1) | ((unsigned long)M_lBits(M_GV(ulCur).oow) >> 31);
         switch (ulFlags & 3) {
@@ -277,8 +260,8 @@ void GLI_PL_ZNearClip(void)
         GLI_g_pUVSrc[0] = &a_stOut[0].tmuvtx[GLI_g_xCurrentTMU].sow;
         GLI_g_pUVSrc[1] = &a_stOut[2].tmuvtx[GLI_g_xCurrentTMU].sow;
         GLI_g_pUVSrc[2] = &a_stOut[3].tmuvtx[GLI_g_xCurrentTMU].sow;
-        pSave = ++GLI_g_pPipelineCursor;
-        (*pSave)();
+        pSave = GLI_g_pPipelineCursor;
+        GLI_PIPELINE_ADVANCE_AND_CALL();
         M_GV(0) = a_stOut[0];
         M_GV(1) = a_stOut[1];
         M_GV(2) = a_stOut[2];
@@ -286,7 +269,7 @@ void GLI_PL_ZNearClip(void)
         GLI_g_pUVSrc[0] = &a_stOut[0].tmuvtx[GLI_g_xCurrentTMU].sow;
         GLI_g_pUVSrc[1] = &a_stOut[1].tmuvtx[GLI_g_xCurrentTMU].sow;
         GLI_g_pUVSrc[2] = &a_stOut[2].tmuvtx[GLI_g_xCurrentTMU].sow;
-        (*pSave)();
+        GLI_PIPELINE_ADVANCE_AND_CALL();
     } else if (nOut == 3) {
         M_GV(0) = a_stOut[0];
         M_GV(1) = a_stOut[1];
@@ -300,8 +283,8 @@ void GLI_PL_ZNearClip(void)
 #undef M_CameraNear
 #undef M_CtxVertex
 
-#define M_CoordMinusBound(v, b) ((v) - (b))
-#define M_BoundMinusCoord(v, b) ((b) - (v))
+#define M_CoordMinusBound(v, b) v - b
+#define M_BoundMinusCoord(v, b) b - v
 
 #define GLI_M_DefinePlaneClip(Name, Coord, M_Dist, xBound) \
 void Name(void) \
@@ -316,9 +299,11 @@ void Name(void) \
     GLI_tdst2DUVValues *pSrc; \
     GLI_PipelineLabel *pSave; \
  \
-    if ((((unsigned long)(M_Dist(M_lBits(M_GV(0).Coord), M_lBits(xBound)) | M_lBits(M_GV(0).Coord)) >> 31) \
-         + ((unsigned long)(M_Dist(M_lBits(M_GV(1).Coord), M_lBits(xBound)) | M_lBits(M_GV(1).Coord)) >> 31) \
-         + ((unsigned long)(M_Dist(M_lBits(M_GV(2).Coord), M_lBits(xBound)) | M_lBits(M_GV(2).Coord)) >> 31)) == 0) { \
+    nOut = 0; \
+    nOut += (unsigned long)(M_Dist(M_lBits(M_GV(0).Coord), M_lBits(xBound)) | M_lBits(M_GV(0).Coord)) >> 31; \
+    nOut += (unsigned long)(M_Dist(M_lBits(M_GV(1).Coord), M_lBits(xBound)) | M_lBits(M_GV(1).Coord)) >> 31; \
+    nOut += (unsigned long)(M_Dist(M_lBits(M_GV(2).Coord), M_lBits(xBound)) | M_lBits(M_GV(2).Coord)) >> 31; \
+    if (nOut == 0) { \
         GLI_PIPELINE_ADVANCE_AND_CALL(); \
         return; \
     } \
@@ -346,7 +331,7 @@ void Name(void) \
             a_fRecip[nOut] = 1.0f / a_stOut[nOut].oow; \
             a_stOut[nOut].Coord = xBound; \
             M_lBits(a_stOut[nOut].r) = GLI_InterpolatePackedColor(M_lBits(M_GV(ulCur).r), M_lBits(M_GV(ulPrev).r), \
-                                                                  fT * M_GV(ulPrev).oow / a_stOut[nOut].oow); \
+                                                                  fT * a_fRecip[nOut] * M_GV(ulPrev).oow); \
             a_stUV[nOut].xU = (M_UV(ulPrev)->xU - M_UV(ulCur)->xU) * fT + M_UV(ulCur)->xU; \
             a_stUV[nOut].xV = (M_UV(ulPrev)->xV - M_UV(ulCur)->xV) * fT + M_UV(ulCur)->xV; \
             nOut++; \
@@ -365,14 +350,14 @@ void Name(void) \
             a_fRecip[nOut] = 1.0f / a_stOut[nOut].oow; \
             a_stOut[nOut].Coord = xBound; \
             M_lBits(a_stOut[nOut].r) = GLI_InterpolatePackedColor(M_lBits(M_GV(ulPrev).r), M_lBits(M_GV(ulCur).r), \
-                                                                  fT * M_GV(ulCur).oow / a_stOut[nOut].oow); \
+                                                                  fT * a_fRecip[nOut] * M_GV(ulCur).oow); \
             a_stUV[nOut].xU = (M_UV(ulCur)->xU - M_UV(ulPrev)->xU) * fT + M_UV(ulPrev)->xU; \
             a_stUV[nOut].xV = (M_UV(ulCur)->xV - M_UV(ulPrev)->xV) * fT + M_UV(ulPrev)->xV; \
             nOut++; \
             break; \
         } \
-        ulPrev = ulCur; \
         fPrev = fCur; \
+        ulPrev = ulCur; \
     } \
  \
     for (i = 0; i < nOut; i++) { \
@@ -387,8 +372,8 @@ void Name(void) \
         GLI_g_pUVSrc[0] = &a_stUV[0].xU; \
         GLI_g_pUVSrc[1] = &a_stUV[2].xU; \
         GLI_g_pUVSrc[2] = &a_stUV[3].xU; \
-        pSave = ++GLI_g_pPipelineCursor; \
-        (*pSave)(); \
+        pSave = GLI_g_pPipelineCursor; \
+        GLI_PIPELINE_ADVANCE_AND_CALL(); \
         M_GV(0) = a_stOut[0]; \
         M_GV(1) = a_stOut[1]; \
         M_GV(2) = a_stOut[2]; \
@@ -396,7 +381,7 @@ void Name(void) \
         GLI_g_pUVSrc[1] = &a_stUV[1].xU; \
         GLI_g_pUVSrc[2] = &a_stUV[2].xU; \
         GLI_g_pPipelineCursor = pSave; \
-        (*pSave)(); \
+        GLI_PIPELINE_ADVANCE_AND_CALL(); \
     } else if (nOut == 3) { \
         M_GV(0) = a_stOut[0]; \
         M_GV(1) = a_stOut[1]; \
@@ -416,22 +401,26 @@ void Name(void) \
 #define M_PlaneNX (GLI_g_GliBigGlobals->stWaterPlanNormale.xX)
 #define M_PlaneNY (GLI_g_GliBigGlobals->stWaterPlanNormale.xY)
 #define M_PlaneNZ (GLI_g_GliBigGlobals->stWaterPlanNormale.xZ)
+
+#define M_PlaneDistance(p) \
+    ((p)->xZ * M_PlaneNZ + ((((p)->xY) * M_PlaneNY) + ((p)->xX * M_PlaneNX)) - M_PlaneA)
 #define M_TMUUV(stVertex) (*(GLI_tdst2DUVValues *)&(stVertex).tmuvtx[GLI_g_xCurrentTMU].sow)
 void GLI_PL_FlagClip(void)
 {
     GrVertex a_stOut[4];
     short a_sOutIndex[4];
     short a_sIndex[3];
-    short *pSaveIndex;
-    GLI_tdstAligned3DVector *pIn, *pOut, *pNew;
     GLI_tdstAligned2DVector *pProj;
-    float fT, fCur, fPrev, fDist;
-    unsigned long ulFlags, nOut, ulCur, ulPrev, nOutside;
-    short sNew;
     GLI_PipelineLabel *pSave;
+    GLI_tdstAligned3DVector *pIn, *pOut, *pNew;
+    short *pIndex, *pSaveIndex;
+    short sNew;
+    float fDist, fT, fCur, fPrev;
+    unsigned long ulFlags, nOut, nOutside, ulCur, ulPrev;
 
-    nOutside = ((unsigned long)M_lBits(M_Flag(GLI_g_pIndexArray[0])) >> 31)
-               + ((unsigned long)M_lBits(M_Flag(GLI_g_pIndexArray[1])) >> 31)
+    pIndex = GLI_g_pIndexArray;
+    nOutside = ((unsigned long)M_lBits(M_Flag(pIndex[0])) >> 31)
+               + ((unsigned long)M_lBits(M_Flag(pIndex[1])) >> 31)
                + ((unsigned long)M_lBits(M_Flag(GLI_g_pIndexArray[2])) >> 31);
     if (nOutside == 3 || nOutside == 0) {
         GLI_PIPELINE_ADVANCE_AND_CALL();
@@ -443,7 +432,7 @@ void GLI_PL_FlagClip(void)
     sNew = ((GEO_tdstGeometricObject *)GLI_g_GliBigGlobals->p_stObj)->xNbPoints;
     pNew = M_CtxVertex(sNew);
     pProj = M_CtxProjected(sNew);
-    fPrev = M_Flag(GLI_g_pIndexArray[2]);
+    fPrev = *(GLI_g_GliBigGlobals->GLI_aDEF_xWaterPlaneDepth + pIndex[2]);
     ulFlags = (unsigned long)M_lBits(fPrev) >> 31;
     ulPrev = 2;
     for (ulCur = 0; ulCur < 3; ulCur++) {
@@ -457,8 +446,7 @@ void GLI_PL_FlagClip(void)
             pNew->xX = (pOut->xX - pIn->xX) * fT + pIn->xX;
             pNew->xY = (pOut->xY - pIn->xY) * fT + pIn->xY;
             pNew->xZ = (pOut->xZ - pIn->xZ) * fT + pIn->xZ;
-            fDist = M_PlaneNX * pNew->xX + M_PlaneNY * pNew->xY + M_PlaneNZ * pNew->xZ - M_PlaneA;
-            pNew->xX -= fDist * M_PlaneNX;
+            pNew->xX -= (fDist = M_PlaneDistance(pNew)) * M_PlaneNX;
             pNew->xY -= M_PlaneNY * fDist;
             pNew->xZ -= M_PlaneNZ * fDist;
             a_stOut[nOut].x = pProj->xX;
@@ -487,8 +475,7 @@ void GLI_PL_FlagClip(void)
             pNew->xX = (pOut->xX - pIn->xX) * fT + pIn->xX;
             pNew->xY = (pOut->xY - pIn->xY) * fT + pIn->xY;
             pNew->xZ = (pOut->xZ - pIn->xZ) * fT + pIn->xZ;
-            fDist = M_PlaneNX * pNew->xX + M_PlaneNY * pNew->xY + M_PlaneNZ * pNew->xZ - M_PlaneA;
-            pNew->xX -= fDist * M_PlaneNX;
+            pNew->xX -= (fDist = M_PlaneDistance(pNew)) * M_PlaneNX;
             pNew->xY -= M_PlaneNY * fDist;
             pNew->xZ -= M_PlaneNZ * fDist;
             a_stOut[nOut].x = pProj->xX;
@@ -505,8 +492,8 @@ void GLI_PL_FlagClip(void)
             pProj++;
             break;
         }
-        ulPrev = ulCur;
         fPrev = fCur;
+        ulPrev = ulCur;
     }
 
     GLI_g_pIndexArray = a_sIndex;
@@ -578,18 +565,19 @@ void GLI_PL_FlagClipComposite(void)
 {
     GrVertex a_stFront[4];
     GrVertex a_stBack[4];
+    unsigned long ulFlags, nFront, nBack, nOutside, ulCur, ulPrev;
+    short *pIndex, *pSaveIndex;
+    GLI_tdstAligned3DVector *pIn, *pOut, *pNew;
+    float fDist, fT, fCur, fPrev;
     short a_sFrontIndex[4];
     short a_sBackIndex[4];
     short a_sIndex[3];
-    short *pSaveIndex;
-    GLI_tdstAligned3DVector *pIn, *pOut, *pNew;
-    GLI_tdstAligned2DVector *pProj;
-    float fT, fCur, fPrev, fDist;
-    unsigned long ulFlags, nFront, nBack, ulCur, ulPrev, nOutside;
-    short sNew;
     GLI_PipelineLabel *pSave;
+    GLI_tdstAligned2DVector *pProj;
+    short sNew;
 
-    nOutside = ((unsigned long)M_lBits(M_Flag(GLI_g_pIndexArray[0])) >> 31)
+    pIndex = GLI_g_pIndexArray;
+    nOutside = ((unsigned long)M_lBits(M_Flag(pIndex[0])) >> 31)
                + ((unsigned long)M_lBits(M_Flag(GLI_g_pIndexArray[1])) >> 31)
                + ((unsigned long)M_lBits(M_Flag(GLI_g_pIndexArray[2])) >> 31);
     if (nOutside == 3 || nOutside == 0) {
@@ -597,13 +585,13 @@ void GLI_PL_FlagClipComposite(void)
         return;
     }
 
-    pSaveIndex = GLI_g_pIndexArray;
     nFront = 0;
     nBack = 0;
     sNew = ((GEO_tdstGeometricObject *)GLI_g_GliBigGlobals->p_stObj)->xNbPoints;
+    pSaveIndex = GLI_g_pIndexArray;
     pNew = M_CtxVertex(sNew);
     pProj = M_CtxProjected(sNew);
-    fPrev = M_Flag(GLI_g_pIndexArray[2]);
+    fPrev = *(GLI_g_GliBigGlobals->GLI_aDEF_xWaterPlaneDepth + pIndex[2]);
     ulFlags = (unsigned long)M_lBits(fPrev) >> 31;
     ulPrev = 2;
     for (ulCur = 0; ulCur < 3; ulCur++) {
@@ -617,8 +605,8 @@ void GLI_PL_FlagClipComposite(void)
             pNew->xX = (pOut->xX - pIn->xX) * fT + pIn->xX;
             pNew->xY = (pOut->xY - pIn->xY) * fT + pIn->xY;
             pNew->xZ = (pOut->xZ - pIn->xZ) * fT + pIn->xZ;
-            fDist = M_PlaneNX * pNew->xX + M_PlaneNY * pNew->xY + M_PlaneNZ * pNew->xZ - M_PlaneA;
-            pNew->xX -= fDist * M_PlaneNX;
+            pNew->xX -= (fDist = pNew->xZ * M_PlaneNZ + ((pNew->xY) * M_PlaneNY + (pNew->xX * M_PlaneNX))
+                                 - M_PlaneA) * M_PlaneNX;
             pNew->xY -= M_PlaneNY * fDist;
             pNew->xZ -= M_PlaneNZ * fDist;
             GLI_ProjNearPlaneCallback(GLI_g_GliBigGlobals->p_stCurrentCamera, 1, &pNew->xX, pProj);
@@ -633,12 +621,12 @@ void GLI_PL_FlagClipComposite(void)
                                            M_GV(ulPrev).oow * fT / a_stFront[nFront].oow);
             a_stFront[nFront].tmuvtx[GLI_g_xCurrentTMU].sow = (M_UV(ulPrev)->xU - M_UV(ulCur)->xU) * fT + M_UV(ulCur)->xU;
             a_stFront[nFront].tmuvtx[GLI_g_xCurrentTMU].tow = (M_UV(ulPrev)->xV - M_UV(ulCur)->xV) * fT + M_UV(ulCur)->xV;
-            a_stBack[nBack].tmuvtx[GLI_g_xCurrentTMU].sow = (M_UV(ulPrev)->xU - M_UV(ulCur)->xU) * fT + M_UV(ulCur)->xU;
-            a_stBack[nBack].tmuvtx[GLI_g_xCurrentTMU].tow = (M_UV(ulPrev)->xV - M_UV(ulCur)->xV) * fT + M_UV(ulCur)->xV;
+            a_stBack[nBack].tmuvtx[GLI_g_xCurrentTMU].sow = ((M_UV(ulPrev)->xU - M_UV(ulCur)->xU) * fT) + M_UV(ulCur)->xU;
+            a_stBack[nBack].tmuvtx[GLI_g_xCurrentTMU].tow = ((M_UV(ulPrev)->xV - M_UV(ulCur)->xV) * fT) + M_UV(ulCur)->xV;
             a_sBackIndex[nBack] = sNew;
+            nBack++;
             a_sFrontIndex[nFront] = sNew;
             nFront++;
-            nBack++;
             sNew++;
             pNew++;
             pProj++;
@@ -656,8 +644,8 @@ void GLI_PL_FlagClipComposite(void)
             pNew->xX = (pOut->xX - pIn->xX) * fT + pIn->xX;
             pNew->xY = (pOut->xY - pIn->xY) * fT + pIn->xY;
             pNew->xZ = (pOut->xZ - pIn->xZ) * fT + pIn->xZ;
-            fDist = M_PlaneNX * pNew->xX + M_PlaneNY * pNew->xY + M_PlaneNZ * pNew->xZ - M_PlaneA;
-            pNew->xX -= fDist * M_PlaneNX;
+            pNew->xX -= (fDist = pNew->xZ * M_PlaneNZ + ((pNew->xY) * M_PlaneNY + (pNew->xX * M_PlaneNX))
+                                 - M_PlaneA) * M_PlaneNX;
             pNew->xY -= M_PlaneNY * fDist;
             pNew->xZ -= M_PlaneNZ * fDist;
             GLI_ProjNearPlaneCallback(GLI_g_GliBigGlobals->p_stCurrentCamera, 1, &pNew->xX, pProj);
@@ -672,12 +660,12 @@ void GLI_PL_FlagClipComposite(void)
                                            M_GV(ulCur).oow * fT / a_stFront[nFront].oow);
             a_stFront[nFront].tmuvtx[GLI_g_xCurrentTMU].sow = (M_UV(ulCur)->xU - M_UV(ulPrev)->xU) * fT + M_UV(ulPrev)->xU;
             a_stFront[nFront].tmuvtx[GLI_g_xCurrentTMU].tow = (M_UV(ulCur)->xV - M_UV(ulPrev)->xV) * fT + M_UV(ulPrev)->xV;
-            a_stBack[nBack].tmuvtx[GLI_g_xCurrentTMU].sow = (M_UV(ulCur)->xU - M_UV(ulPrev)->xU) * fT + M_UV(ulPrev)->xU;
-            a_stBack[nBack].tmuvtx[GLI_g_xCurrentTMU].tow = (M_UV(ulCur)->xV - M_UV(ulPrev)->xV) * fT + M_UV(ulPrev)->xV;
+            a_stBack[nBack].tmuvtx[GLI_g_xCurrentTMU].sow = ((M_UV(ulCur)->xU - M_UV(ulPrev)->xU) * fT) + M_UV(ulPrev)->xU;
+            a_stBack[nBack].tmuvtx[GLI_g_xCurrentTMU].tow = ((M_UV(ulCur)->xV - M_UV(ulPrev)->xV) * fT) + M_UV(ulPrev)->xV;
             a_sBackIndex[nBack] = sNew;
+            nBack++;
             a_sFrontIndex[nFront] = sNew;
             nFront++;
-            nBack++;
             sNew++;
             pNew++;
             pProj++;
@@ -689,8 +677,8 @@ void GLI_PL_FlagClipComposite(void)
             nBack++;
             break;
         }
-        ulPrev = ulCur;
         fPrev = fCur;
+        ulPrev = ulCur;
     }
 
     GLI_g_pIndexArray = a_sIndex;
@@ -713,6 +701,7 @@ void GLI_PL_FlagClipComposite(void)
 #undef M_SendTriangleAndRestore
 #undef M_SetTriangle
 #undef M_TMUUV
+#undef M_PlaneDistance
 #undef M_PlaneNZ
 #undef M_PlaneNY
 #undef M_PlaneNX

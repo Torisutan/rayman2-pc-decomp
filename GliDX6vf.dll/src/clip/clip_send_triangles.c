@@ -58,9 +58,8 @@ GLI_DRV_xSendElementTIToClip_TRIANGLES(void *element, GLI_tdstInternalGlobalValu
 
     ctx18 = ctx->lClippingModeMask;
     {
-        unsigned int low_nibble = ctx18 & 0xfu;
-        if (low_nibble != 0) {
-            if (low_nibble == 0xfu) {
+        if (ctx18 & 0xfu) {
+            if ((ctx18 & 0xfu) == 0xfu) {
 
                 GLI_g_PipelineLabels[GLI_g_PipelineCount++] = GLI_PL_XYGate;
                 bitmask |= 0x20u;
@@ -150,11 +149,6 @@ GLI_DRV_xSendElementTIToClip_TRIANGLES(void *element, GLI_tdstInternalGlobalValu
         switch (ctx18 & 0x30u) {
         case 0:
             break;
-        case 0x20:
-            GLI_g_PipelineLabels[GLI_g_PipelineCount++] = GLI_PL_XMaxClip;
-            bitmask |= 0x20000u;
-            GLI_g_PipelineBitmask = bitmask;
-            break;
         case 0x30:
 
             GLI_g_PipelineLabels[GLI_g_PipelineCount++] = GLI_PL_XMaxClip;
@@ -165,16 +159,16 @@ GLI_DRV_xSendElementTIToClip_TRIANGLES(void *element, GLI_tdstInternalGlobalValu
             bitmask |= 0x40000u;
             GLI_g_PipelineBitmask = bitmask;
             break;
+        case 0x20:
+            GLI_g_PipelineLabels[GLI_g_PipelineCount++] = GLI_PL_XMaxClip;
+            bitmask |= 0x20000u;
+            GLI_g_PipelineBitmask = bitmask;
+            break;
         }
 
         ctx18 = ctx->lClippingModeMask;
         switch (ctx18 & 0xc0u) {
         case 0:
-            break;
-        case 0x40:
-            GLI_g_PipelineLabels[GLI_g_PipelineCount++] = GLI_PL_YMaxClip;
-            bitmask |= 0x100000u;
-            GLI_g_PipelineBitmask = bitmask;
             break;
         case 0xc0:
 
@@ -184,6 +178,11 @@ GLI_DRV_xSendElementTIToClip_TRIANGLES(void *element, GLI_tdstInternalGlobalValu
         case 0x80:
             GLI_g_PipelineLabels[GLI_g_PipelineCount++] = GLI_PL_YMinClip;
             bitmask |= 0x200000u;
+            GLI_g_PipelineBitmask = bitmask;
+            break;
+        case 0x40:
+            GLI_g_PipelineLabels[GLI_g_PipelineCount++] = GLI_PL_YMaxClip;
+            bitmask |= 0x100000u;
             GLI_g_PipelineBitmask = bitmask;
             break;
         }
@@ -227,15 +226,12 @@ GLI_DRV_xSendElementTIToClip_TRIANGLES(void *element, GLI_tdstInternalGlobalValu
     GLI_g_pAltIndexArray = (short *)((GEO_tdstElementIndexedTriangles *)element)->d_stListOfFacesTripledIndexUV;
 
     {
-        short tri_count = ((GEO_tdstElementIndexedTriangles *)element)->xNbFaces;
-        if (tri_count != 0) {
-            int n = (int)tri_count;
-            do {
-                GLI_g_pPipelineCursor = GLI_g_PipelineLabels;
-                (*GLI_g_PipelineLabels[0])();
-                GLI_g_pIndexArray    = (short *)((unsigned char *)GLI_g_pIndexArray    + 6);
-                GLI_g_pAltIndexArray = (short *)((unsigned char *)GLI_g_pAltIndexArray + 6);
-            } while (--n != 0);
+        ACP_tdxIndex xNbFaces = ((GEO_tdstElementIndexedTriangles *)element)->xNbFaces;
+        while (xNbFaces--) {
+            GLI_g_pPipelineCursor = GLI_g_PipelineLabels;
+            (*GLI_g_PipelineLabels[0])();
+            GLI_g_pIndexArray    += 3;
+            GLI_g_pAltIndexArray += 3;
         }
     }
 

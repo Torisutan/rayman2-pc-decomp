@@ -8,8 +8,8 @@ __declspec(dllexport) long __cdecl GLI_DRV_lGetSizeOfTexture(GLI_tdstTexture *p_
     long lMin;
     unsigned long ulRatio;
 
-    uwWidth = p_stTexture->uwWidth;
     uwHeight = p_stTexture->uwHeight;
+    uwWidth = p_stTexture->uwWidth;
     lSize = uwWidth * uwHeight;
     if (uwHeight > uwWidth)
         ulRatio = uwHeight / uwWidth;

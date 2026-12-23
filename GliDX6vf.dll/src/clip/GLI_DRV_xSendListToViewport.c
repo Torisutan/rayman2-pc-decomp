@@ -13,7 +13,7 @@
 
 __declspec(dllexport) void __cdecl GLI_DRV_xSendListToViewport(void *pVpt)
 {
-    long           lSelector;
+    unsigned long  lSelector;
 #ifdef GLI_DX6_FIXES
 
     unsigned long  drainedNodes = 0;
@@ -34,15 +34,12 @@ __declspec(dllexport) void __cdecl GLI_DRV_xSendListToViewport(void *pVpt)
     GLI_ApplyViewingListInitialRenderState();
 
     for (lSelector = 0; lSelector < GLI_C_lZListeNbSelectors; lSelector++) {
-        GLI_tdstZListe *zlist = (GLI_tdstZListe *)GLI_CTXP->p_TheZListe;
-
-        if (zlist->a_lMaxBucket[lSelector] >= zlist->a_lMinBucket[lSelector]) {
-            GLI_tdstZListeNode **bucketArray = zlist->a_a_pBucket[lSelector];
-            long minBucket = zlist->a_lMinBucket[lSelector];
-            long maxBucket = zlist->a_lMaxBucket[lSelector];
+        if (M_ZList->a_lMaxBucket[lSelector] >= M_ZList->a_lMinBucket[lSelector]) {
+            GLI_tdstZListeNode **bucketArray = M_ZList->a_a_pBucket[lSelector];
+            GLI_tdstZListeNode **pLastBucket = bucketArray + M_ZList->a_lMaxBucket[lSelector];
             GLI_tdstZListeNode **pBucket;
 
-            for (pBucket = bucketArray + minBucket; pBucket <= bucketArray + maxBucket; pBucket++) {
+            for (pBucket = bucketArray + M_ZList->a_lMinBucket[lSelector]; pBucket <= pLastBucket; pBucket++) {
                 GLI_tdstZListeNode *node;
 
                 for (node = *pBucket; node != NULL; node = node->p_stNext) {

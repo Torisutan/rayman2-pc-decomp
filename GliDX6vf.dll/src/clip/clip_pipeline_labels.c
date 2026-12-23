@@ -1,12 +1,21 @@
-#include "GliDX6vf/GliDX6vf_State.h"
-#include "GliDX6vf/clip_staging.h"
+#include "GliDX6vf/GliDX6vf.h"
+#include "GLI.h"
 #include "GEO.h"
 #include "GLI/Camera.h"
+#include "GliDX6vf/GliDX6vf_State.h"
+#include "GliDX6vf/clip_staging.h"
 
 #define GLI_CLIP_ONE        1.0f
 
 #define GLI_PIPELINE_ADVANCE_AND_CALL() \
     do { GLI_g_pPipelineCursor++; (*GLI_g_pPipelineCursor)(); } while (0)
+
+#define M_StagedLong(ofs) (*(long *)(GLI_g_pStagingCursor + (ofs)))
+#define M_NotAllNegative(ofs) \
+    ((M_StagedLong(ofs) & M_StagedLong((ofs) + 0x20) & M_StagedLong((ofs) + 0x40) & 0x80000000) == 0)
+#define M_NotAllBeyond(ofs, xGate) \
+    (M_StagedLong(ofs) <= *(long *)&(xGate) || M_StagedLong((ofs) + 0x20) <= *(long *)&(xGate) || \
+     M_StagedLong((ofs) + 0x40) <= *(long *)&(xGate))
 
 void __cdecl GLI_PL_BackfaceCullA(void)
 {
@@ -94,10 +103,7 @@ void __cdecl GLI_PL_LoadColorsFromElement(void)
 
 void __cdecl GLI_PL_BackfaceCull(void)
 {
-    if ((*(unsigned int *)(GLI_g_pStagingCursor + 0x0c) &
-         *(unsigned int *)(GLI_g_pStagingCursor + 0x2c) &
-         *(unsigned int *)(GLI_g_pStagingCursor + 0x4c) &
-         0x80000000u) == 0) {
+    if (M_NotAllNegative(0x0c)) {
         GLI_PIPELINE_ADVANCE_AND_CALL();
     }
 }
@@ -115,16 +121,9 @@ void __cdecl GLI_PL_CulledVertexCheck(void)
 
 void __cdecl GLI_PL_XSignAndGate(void)
 {
-    unsigned int gate;
-    unsigned char *stg = (unsigned char *)GLI_g_pStagingCursor;
-    unsigned int v1x = *(unsigned int *)(stg + 0x20);
-    unsigned int v2x = *(unsigned int *)(stg + 0x40);
-    unsigned int v0x = *(unsigned int *)(stg + 0x00);
-    if ((v0x & v1x & v2x) & 0x80000000u) return;
-    gate = *(unsigned int *)&GLI_g_ClipXGate;
-
-    if ((int)v0x > (int)gate && (int)v1x > (int)gate && (int)v2x > (int)gate) return;
-    GLI_PIPELINE_ADVANCE_AND_CALL();
+    if (M_NotAllNegative(0x00) && M_NotAllBeyond(0x00, GLI_g_ClipXGate)) {
+        GLI_PIPELINE_ADVANCE_AND_CALL();
+    }
 }
 
 void __cdecl GLI_PL_XGateReject(void)
@@ -139,25 +138,16 @@ void __cdecl GLI_PL_XGateReject(void)
 
 void __cdecl GLI_PL_XSignCheck(void)
 {
-    unsigned char *stg = (unsigned char *)GLI_g_pStagingCursor;
-    unsigned int v0x = *(unsigned int *)(stg + 0x00);
-    unsigned int v1x = *(unsigned int *)(stg + 0x20);
-    unsigned int v2x = *(unsigned int *)(stg + 0x40);
-    if ((v0x & v1x & v2x) & 0x80000000u) return;
-    GLI_PIPELINE_ADVANCE_AND_CALL();
+    if (M_NotAllNegative(0x00)) {
+        GLI_PIPELINE_ADVANCE_AND_CALL();
+    }
 }
 
 void __cdecl GLI_PL_YSignAndGate(void)
 {
-    unsigned char *stg = (unsigned char *)GLI_g_pStagingCursor;
-    unsigned int v0y = *(unsigned int *)(stg + 0x04);
-    unsigned int v1y = *(unsigned int *)(stg + 0x24);
-    unsigned int v2y = *(unsigned int *)(stg + 0x44);
-    unsigned int gate;
-    if ((v0y & v1y & v2y) & 0x80000000u) return;
-    gate = *(unsigned int *)&GLI_g_ClipYGate;
-    if ((int)v0y > (int)gate && (int)v1y > (int)gate && (int)v2y > (int)gate) return;
-    GLI_PIPELINE_ADVANCE_AND_CALL();
+    if (M_NotAllNegative(0x04) && M_NotAllBeyond(0x04, GLI_g_ClipYGate)) {
+        GLI_PIPELINE_ADVANCE_AND_CALL();
+    }
 }
 
 void __cdecl GLI_PL_YGateReject(void)
@@ -182,26 +172,10 @@ void __cdecl GLI_PL_YGateReject2(void)
 
 void __cdecl GLI_PL_XYGate(void)
 {
-    unsigned char *buf = (unsigned char *)GLI_g_pStagingCursor;
-    unsigned int x0 = *(unsigned int *)(buf + 0x00);
-    unsigned int x2 = *(unsigned int *)(buf + 0x40);
-    unsigned int x1 = *(unsigned int *)(buf + 0x20);
-    unsigned int y0, y1, y2, gate;
-
-    if ((x0 & x2 & x1) & 0x80000000u) return;
-
-    y0 = *(unsigned int *)(buf + 0x04);
-    y1 = *(unsigned int *)(buf + 0x24);
-    y2 = *(unsigned int *)(buf + 0x44);
-    if ((y2 & y1 & y0) & 0x80000000u) return;
-
-    gate = *(unsigned int *)&GLI_g_ClipXGate;
-    if (!((int)x0 <= (int)gate || (int)x1 <= (int)gate || (int)x2 <= (int)gate)) return;
-
-    gate = *(unsigned int *)&GLI_g_ClipYGate;
-    if (!((int)y0 <= (int)gate || (int)y1 <= (int)gate || (int)y2 <= (int)gate)) return;
-
-    GLI_PIPELINE_ADVANCE_AND_CALL();
+    if (M_NotAllNegative(0x00) && M_NotAllNegative(0x04) &&
+        M_NotAllBeyond(0x00, GLI_g_ClipXGate) && M_NotAllBeyond(0x04, GLI_g_ClipYGate)) {
+        GLI_PIPELINE_ADVANCE_AND_CALL();
+    }
 }
 
 void __cdecl GLI_PL_LoadVertex(void)
@@ -249,7 +223,7 @@ void __cdecl GLI_PL_CopyFog(void)
 #define M_BITS(xFloat) (*(unsigned int *)&(xFloat))
 #define M_Ctx GLI_g_GliBigGlobals
 #define M_CtxVertex(i) (&M_Ctx->GLI_TurnedScaledDisplecedPoint[i])
-#define M_CameraNear (M_Ctx->p_stCurrentCamera->xNear)
+#define M_CameraNear M_Ctx->p_stCurrentCamera->xNear
 void __cdecl GLI_PL_ZNearClip(void)
 {
     GLI_tdstTLVertex a_stOut[4];
@@ -268,16 +242,17 @@ void __cdecl GLI_PL_ZNearClip(void)
     if (((M_BITS(M_V[0].rhw) | M_BITS(M_V[1].rhw) | M_BITS(M_V[2].rhw)) & 0x80000000) == 0)
         goto passthrough;
 
-    ulFlags = M_BITS(M_V[2].rhw) >> 31;
-    nOut = 0;
     ulPrev = 2;
+    ulFlags = M_BITS(M_V[ulPrev].rhw) >> 31;
+    nOut = 0;
     for (ulCur = 0; ulCur < 3; ulCur++) {
         ulFlags = (ulFlags << 1) | (M_BITS(M_V[ulCur].rhw) >> 31);
         switch (ulFlags & 3) {
         case 2:
             pIn = M_CtxVertex(GLI_g_pIndexArray[ulCur]);
             pOut = M_CtxVertex(GLI_g_pIndexArray[ulPrev]);
-            fT = (M_CameraNear - pIn->xZ) / (pOut->xZ - pIn->xZ);
+            fT = M_CameraNear - pIn->xZ;
+            fT /= pOut->xZ - pIn->xZ;
             stIn.xX = (pOut->xX - pIn->xX) * fT + pIn->xX;
             stIn.xY = (pOut->xY - pIn->xY) * fT + pIn->xY;
             stIn.xZ = M_Ctx->fZClipping;
@@ -299,7 +274,8 @@ void __cdecl GLI_PL_ZNearClip(void)
         case 1:
             pIn = M_CtxVertex(GLI_g_pIndexArray[ulPrev]);
             pOut = M_CtxVertex(GLI_g_pIndexArray[ulCur]);
-            fT = (M_CameraNear - pIn->xZ) / (pOut->xZ - pIn->xZ);
+            fT = M_CameraNear - pIn->xZ;
+            fT /= pOut->xZ - pIn->xZ;
             stIn.xX = (pOut->xX - pIn->xX) * fT + pIn->xX;
             stIn.xY = (pOut->xY - pIn->xY) * fT + pIn->xY;
             stIn.xZ = M_Ctx->fZClipping;
@@ -366,19 +342,23 @@ passthrough:
 #define M_PlaneNX (M_Ctx->stWaterPlanNormale.xX)
 #define M_PlaneNY (M_Ctx->stWaterPlanNormale.xY)
 #define M_PlaneNZ (M_Ctx->stWaterPlanNormale.xZ)
+
+#define M_PlaneDistance(p) \
+    ((p)->xZ * M_PlaneNZ + ((((p)->xY) * M_PlaneNY) + ((p)->xX * M_PlaneNX)) - M_PlaneA)
 void __cdecl GLI_PL_FlagClip(void)
 {
     GLI_tdstTLVertex a_stOut[4];
     short a_sOutIndex[4];
     short a_sIndex[3];
-    short *pSaveIndex;
-    GLI_tdstAligned3DVector *pIn, *pOut, *pNew;
     GLI_tdstAligned2DVector *pProj;
-    float fT, fCur, fPrev, fDist;
-    unsigned long ulFlags, nOut, ulCur, ulPrev, nOutside;
-    short sNew;
     GLI_PipelineLabel *pSave;
+    GLI_tdstAligned3DVector *pIn, *pOut, *pNew;
+    short *pIndex, *pSaveIndex;
+    short sNew;
+    float fDist, fT, fCur, fPrev;
+    unsigned long ulFlags, nOut, nOutside, ulCur, ulPrev;
 
+    pIndex = GLI_g_pIndexArray;
     nOutside = (M_BITS(M_Flag(GLI_g_pIndexArray[0])) >> 31) + (M_BITS(M_Flag(GLI_g_pIndexArray[1])) >> 31)
                + (M_BITS(M_Flag(GLI_g_pIndexArray[2])) >> 31);
     if (nOutside == 3 || nOutside == 0) {
@@ -391,7 +371,7 @@ void __cdecl GLI_PL_FlagClip(void)
     sNew = ((GEO_tdstGeometricObject *)M_Ctx->p_stObj)->xNbPoints;
     pNew = M_CtxVertex(sNew);
     pProj = M_CtxProjected(sNew);
-    fPrev = M_Flag(GLI_g_pIndexArray[2]);
+    fPrev = *(M_Ctx->GLI_aDEF_xWaterPlaneDepth + pIndex[2]);
     ulFlags = M_BITS(fPrev) >> 31;
     ulPrev = 2;
     for (ulCur = 0; ulCur < 3; ulCur++) {
@@ -405,8 +385,7 @@ void __cdecl GLI_PL_FlagClip(void)
             pNew->xX = (pOut->xX - pIn->xX) * fT + pIn->xX;
             pNew->xY = (pOut->xY - pIn->xY) * fT + pIn->xY;
             pNew->xZ = (pOut->xZ - pIn->xZ) * fT + pIn->xZ;
-            fDist = M_PlaneNX * pNew->xX + M_PlaneNY * pNew->xY + M_PlaneNZ * pNew->xZ - M_PlaneA;
-            pNew->xX -= fDist * M_PlaneNX;
+            pNew->xX -= (fDist = M_PlaneDistance(pNew)) * M_PlaneNX;
             pNew->xY -= M_PlaneNY * fDist;
             pNew->xZ -= M_PlaneNZ * fDist;
             a_stOut[nOut].sx = pProj->xX;
@@ -437,8 +416,7 @@ void __cdecl GLI_PL_FlagClip(void)
             pNew->xX = (pOut->xX - pIn->xX) * fT + pIn->xX;
             pNew->xY = (pOut->xY - pIn->xY) * fT + pIn->xY;
             pNew->xZ = (pOut->xZ - pIn->xZ) * fT + pIn->xZ;
-            fDist = M_PlaneNX * pNew->xX + M_PlaneNY * pNew->xY + M_PlaneNZ * pNew->xZ - M_PlaneA;
-            pNew->xX -= fDist * M_PlaneNX;
+            pNew->xX -= (fDist = M_PlaneDistance(pNew)) * M_PlaneNX;
             pNew->xY -= M_PlaneNY * fDist;
             pNew->xZ -= M_PlaneNZ * fDist;
             a_stOut[nOut].sx = pProj->xX;
@@ -457,8 +435,8 @@ void __cdecl GLI_PL_FlagClip(void)
             pProj++;
             break;
         }
-        ulPrev = ulCur;
         fPrev = fCur;
+        ulPrev = ulCur;
     }
 
     GLI_g_pIndexArray = a_sIndex;
@@ -499,8 +477,8 @@ void __cdecl GLI_PL_FlagClip(void)
     GLI_g_pIndexArray = pSaveIndex;
 }
 
-#define M_CoordMinusBound(v, b) ((v) - (b))
-#define M_BoundMinusCoord(v, b) ((b) - (v))
+#define M_CoordMinusBound(v, b) v - b
+#define M_BoundMinusCoord(v, b) b - v
 
 #define GLI_M_DefinePlaneClip(Name, Coord, M_Dist, xBound) \
 void __cdecl Name(void) \
@@ -515,9 +493,11 @@ void __cdecl Name(void) \
     GLI_tdst2DUVValues *pSrc; \
     GLI_PipelineLabel *pSave; \
  \
-    if ((((M_Dist(M_BITS(M_V[0].Coord), M_BITS(xBound)) | M_BITS(M_V[0].Coord)) >> 31) \
-         + ((M_Dist(M_BITS(M_V[1].Coord), M_BITS(xBound)) | M_BITS(M_V[1].Coord)) >> 31) \
-         + ((M_Dist(M_BITS(M_V[2].Coord), M_BITS(xBound)) | M_BITS(M_V[2].Coord)) >> 31)) == 0) \
+    nOut = 0; \
+    nOut += (M_Dist(M_BITS(M_V[0].Coord), M_BITS(xBound)) | M_BITS(M_V[0].Coord)) >> 31; \
+    nOut += (M_Dist(M_BITS(M_V[1].Coord), M_BITS(xBound)) | M_BITS(M_V[1].Coord)) >> 31; \
+    nOut += (M_Dist(M_BITS(M_V[2].Coord), M_BITS(xBound)) | M_BITS(M_V[2].Coord)) >> 31; \
+    if (nOut == 0) \
         goto passthrough; \
  \
     for (i = 0; i < 3; i++) { \
@@ -643,17 +623,18 @@ void __cdecl GLI_PL_FlagClipComposite(void)
 {
     GLI_tdstTLVertex a_stFront[4];
     GLI_tdstTLVertex a_stBack[4];
+    unsigned long ulFlags, nFront, nBack, nOutside, ulCur, ulPrev;
+    short *pIndex, *pSaveIndex;
+    GLI_tdstAligned3DVector *pIn, *pOut, *pNew;
+    float fDist, fT, fCur, fPrev;
     short a_sFrontIndex[4];
     short a_sBackIndex[4];
     short a_sIndex[3];
-    short *pSaveIndex;
-    GLI_tdstAligned3DVector *pIn, *pOut, *pNew;
-    GLI_tdstAligned2DVector *pProj;
-    float fT, fCur, fPrev, fDist;
-    unsigned long ulFlags, nFront, nBack, ulCur, ulPrev, nOutside;
-    short sNew;
     GLI_PipelineLabel *pSave;
+    GLI_tdstAligned2DVector *pProj;
+    short sNew;
 
+    pIndex = GLI_g_pIndexArray;
     nOutside = (M_BITS(M_Flag(GLI_g_pIndexArray[0])) >> 31) + (M_BITS(M_Flag(GLI_g_pIndexArray[1])) >> 31)
                + (M_BITS(M_Flag(GLI_g_pIndexArray[2])) >> 31);
     if (nOutside == 3 || nOutside == 0) {
@@ -667,7 +648,7 @@ void __cdecl GLI_PL_FlagClipComposite(void)
     sNew = ((GEO_tdstGeometricObject *)M_Ctx->p_stObj)->xNbPoints;
     pNew = M_CtxVertex(sNew);
     pProj = M_CtxProjected(sNew);
-    fPrev = M_Flag(GLI_g_pIndexArray[2]);
+    fPrev = *(M_Ctx->GLI_aDEF_xWaterPlaneDepth + pIndex[2]);
     ulFlags = M_BITS(fPrev) >> 31;
     ulPrev = 2;
     for (ulCur = 0; ulCur < 3; ulCur++) {
@@ -681,8 +662,8 @@ void __cdecl GLI_PL_FlagClipComposite(void)
             pNew->xX = (pOut->xX - pIn->xX) * fT + pIn->xX;
             pNew->xY = (pOut->xY - pIn->xY) * fT + pIn->xY;
             pNew->xZ = (pOut->xZ - pIn->xZ) * fT + pIn->xZ;
-            fDist = M_PlaneNX * pNew->xX + M_PlaneNY * pNew->xY + M_PlaneNZ * pNew->xZ - M_PlaneA;
-            pNew->xX -= fDist * M_PlaneNX;
+            pNew->xX -= (fDist = pNew->xZ * M_PlaneNZ + ((pNew->xY) * M_PlaneNY + (pNew->xX * M_PlaneNX))
+                                 - M_PlaneA) * M_PlaneNX;
             pNew->xY -= M_PlaneNY * fDist;
             pNew->xZ -= M_PlaneNZ * fDist;
             GLI_ProjNearPlaneCallback(M_Ctx->p_stCurrentCamera, 1, &pNew->xX, pProj);
@@ -700,9 +681,9 @@ void __cdecl GLI_PL_FlagClipComposite(void)
             a_stBack[nBack].tu = (M_UV(ulPrev)->xU - M_UV(ulCur)->xU) * fT + M_UV(ulCur)->xU;
             a_stBack[nBack].tv = (M_UV(ulPrev)->xV - M_UV(ulCur)->xV) * fT + M_UV(ulCur)->xV;
             a_sBackIndex[nBack] = sNew;
+            nBack++;
             a_sFrontIndex[nFront] = sNew;
             nFront++;
-            nBack++;
             sNew++;
             pNew++;
             pProj++;
@@ -720,8 +701,8 @@ void __cdecl GLI_PL_FlagClipComposite(void)
             pNew->xX = (pOut->xX - pIn->xX) * fT + pIn->xX;
             pNew->xY = (pOut->xY - pIn->xY) * fT + pIn->xY;
             pNew->xZ = (pOut->xZ - pIn->xZ) * fT + pIn->xZ;
-            fDist = M_PlaneNX * pNew->xX + M_PlaneNY * pNew->xY + M_PlaneNZ * pNew->xZ - M_PlaneA;
-            pNew->xX -= fDist * M_PlaneNX;
+            pNew->xX -= (fDist = pNew->xZ * M_PlaneNZ + ((pNew->xY) * M_PlaneNY + (pNew->xX * M_PlaneNX))
+                                 - M_PlaneA) * M_PlaneNX;
             pNew->xY -= M_PlaneNY * fDist;
             pNew->xZ -= M_PlaneNZ * fDist;
             GLI_ProjNearPlaneCallback(M_Ctx->p_stCurrentCamera, 1, &pNew->xX, pProj);
@@ -739,9 +720,9 @@ void __cdecl GLI_PL_FlagClipComposite(void)
             a_stBack[nBack].tu = (M_UV(ulCur)->xU - M_UV(ulPrev)->xU) * fT + M_UV(ulPrev)->xU;
             a_stBack[nBack].tv = (M_UV(ulCur)->xV - M_UV(ulPrev)->xV) * fT + M_UV(ulPrev)->xV;
             a_sBackIndex[nBack] = sNew;
+            nBack++;
             a_sFrontIndex[nFront] = sNew;
             nFront++;
-            nBack++;
             sNew++;
             pNew++;
             pProj++;
@@ -753,8 +734,8 @@ void __cdecl GLI_PL_FlagClipComposite(void)
             nBack++;
             break;
         }
-        ulPrev = ulCur;
         fPrev = fCur;
+        ulPrev = ulCur;
     }
 
     GLI_g_pIndexArray = a_sIndex;
@@ -776,6 +757,7 @@ void __cdecl GLI_PL_FlagClipComposite(void)
 }
 #undef M_SendTriangleAndRestore
 #undef M_SetTriangle
+#undef M_PlaneDistance
 #undef M_PlaneNZ
 #undef M_PlaneNY
 #undef M_PlaneNX

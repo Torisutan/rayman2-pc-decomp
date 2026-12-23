@@ -70,8 +70,8 @@ __declspec(dllexport) void __cdecl GLI_DRV_vSendSpriteToClip(float *param_1, flo
     GLI_g_a_stStagingVertex[2].y = p_stCorner[2].xY;
     GLI_g_a_stStagingVertex[3].x = p_stCorner[3].xX;
     GLI_g_a_stStagingVertex[3].y = p_stCorner[3].xY;
-    GLI_g_a_stStagingVertex[0].oow = GLI_g_a_stStagingVertex[1].oow =
-        GLI_g_a_stStagingVertex[2].oow = GLI_g_a_stStagingVertex[3].oow = param_2;
+    GLI_g_a_stStagingVertex[3].oow = GLI_g_a_stStagingVertex[2].oow =
+        GLI_g_a_stStagingVertex[1].oow = GLI_g_a_stStagingVertex[0].oow = param_2;
 
     M_lBits(GLI_g_a_stStagingVertex[0].r) = p_stGlobals->ulColorInitForSprite;
     M_lBits(GLI_g_a_stStagingVertex[1].r) = p_stGlobals->ulColorInitForSprite;

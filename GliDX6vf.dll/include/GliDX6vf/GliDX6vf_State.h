@@ -238,7 +238,15 @@ struct GLI_IDirect3DViewport3 {
 
 typedef struct GLI_DDCAPS_DX6 {
     DWORD dwSize;
-    unsigned char payload[GLI_DDCAPS_DX6_SIZE - sizeof(DWORD)];
+    DWORD dwCaps;
+    DWORD dwCaps2;
+    DWORD dwCKeyCaps;
+    DWORD dwFXCaps;
+    DWORD dwFXAlphaCaps;
+    DWORD dwPalCaps;
+    DWORD dwSVCaps;
+    DWORD dwDepthsAndRops[83];
+    DWORD ddsCaps[4];
 } GLI_DDCAPS_DX6;
 
 extern GUID GLI_g_DirectDrawGuid;

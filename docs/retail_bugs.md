@@ -5,16 +5,18 @@ the original binary that this decompilation keeps so the build stays byte-identi
 belong after the match (a source port fixes them in its own tree). Source of each row: a
 comment `RETAIL BUG: ...` at the given file:line.
 
-49 entries.
+51 entries.
 
 module | function | retail address | file:line | note
 ---|---|---|---|---
+GliDX6vf.dll | GLI_lDeviceUsesVideoMemory | 0x10008590 | GliDX6vf/src/device/GLI_CreateOrResetDevice.c:167 | RETAIL BUG (kept): only the first of the four caps words is set, the others are stack rest
+GliDX6vf.dll | GLI_EnumTextureFormats | 0x10007E10 | GliDX6vf/src/texture/GLI_EnumTextureFormats.c:98 | RETAIL BUG (kept): the test is the wrong way round, 555 only replaces a format already found and never fills a free place
 GliVd1vf.dll | GLI_DRV_vSendSingleLineToClip | 0x10002C30 | GliVd1vf/src/clip/GLI_DRV_vSendSingleLineToClip.c:15 | RETAIL BUG: the line is kept only inside 640x480, whatever the resolution; a line that reaches beyond it on a larger screen is not drawn; kept until match.
 GliVd1vf.dll | GLI_DRV_vSendSpriteToClip | 0x10002200 | GliVd1vf/src/clip/GLI_DRV_vSendSpriteToClip.c:53 | RETAIL BUG: the screen is taken as 640x480 whatever the resolution; a turned sprite that reaches beyond it on a larger screen is not drawn; kept until match.
 GliVd1vf.dll | GLI_DRV_vSendSpriteToClipWithColors | 0x100025F0 | GliVd1vf/src/clip/GLI_DRV_vSendSpriteToClipWithColors.c:54 | RETAIL BUG: the screen is taken as 640x480 whatever the resolution; a turned sprite that reaches beyond it on a larger screen is not drawn; kept until match.
 GliVd1vf.dll | GLI_DRV_bLockDevice | 0x10009380 | GliVd1vf/src/device/GLI_DRV_bLockDevice.c:3 | RETAIL BUG: info.size is never set (Glide 2.x does not read it)
 GliVd1vf.dll | GLI_DRV_vFlipDevice | 0x10009820 | GliVd1vf/src/device/GLI_DRV_vFlipDevice.c:3 | RETAIL BUG: the engine calls it with no argument: lSwapInterval is the caller's stack word
-GliVd1vf.dll | GLI_lOpenGlideWindow | 0x100095A0 | GliVd1vf/src/driver/GLI_lOpenGlideWindow.c:3 | RETAIL BUG: with no Glide resolution of that size, it returns lHeight (non zero: "opened")
+GliVd1vf.dll | GLI_lOpenGlideWindow | 0x100095A0 | GliVd1vf/src/driver/GLI_lOpenGlideWindow.c:3 | RETAIL BUG (kept): with no Glide resolution of that size lResult is never set; the retail code reads the stack slot of lHeight for it (non zero: "opened")
 Rayman2.exe | AGO_ulGetElderOne | 0x00460020 | Rayman2/src/AGO/AGO.c:528 | * RETAIL BUG (verified from the 0x460020 listing): the scan condition compiled as `(ulType != AGO_STILL) \| AGO_REMANANCE3` (CPA operator-precedence error — `!=` binds tighter than `\|`). `\| 0x60000000` is always nonzero, so the search loop always runs to AGO_MAX_NUMBER_OF_AGOS and the function ALWAYS returns -1 — particle recycling at the pool cap never triggers, and the comparison/ `0x100000...
 Rayman2.exe | AGO_vAddParticleContd | 0x004648B0 | Rayman2/src/AGO/AGO.c:3159 | RETAIL BUG: `p->ulType == AGO_STILL \| AGO_REMANANCE3` (operator precedence) is `(ulType == 0) \| 0x60000000`, always true, so the type filter never filters; every map-monde call; kept until match.
 Rayman2.exe | AGO_Define_OrthogonalVectors | 0x004656E0 | Rayman2/src/AGO/AGO.c:3324 | the norms differ from CPA (see RETAIL BUG).

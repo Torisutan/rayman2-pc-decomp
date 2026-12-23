@@ -5,41 +5,28 @@
 #define GLI_INTERP_LO       0.02f
 #define GLI_INTERP_BIAS   (-49152.0f)
 
-unsigned int __cdecl GLI_InterpolatePackedColor(unsigned int param_1,
-                                                 unsigned int param_2,
-                                                 float param_3)
+#define M_ColorPart(bit, shift, mask) \
+    ((coefBits & (bit)) ? ((color2 >> (shift)) & (mask)) : ((color1 >> (shift)) & (mask)))
+
+unsigned int __cdecl GLI_InterpolatePackedColor(unsigned int color1,
+                                                 unsigned int color2,
+                                                 float coef)
 {
-    union { float f; unsigned int u; } conv;
-    unsigned int bits;
-    unsigned int t, sum;
+    unsigned long coefBits;
+    unsigned int  color;
 
-    if (param_3 >= GLI_INTERP_HI) return param_2;
-    if (param_3 <= GLI_INTERP_LO) return param_1;
+    if (coef >= GLI_INTERP_HI) return color2;
+    if (coef <= GLI_INTERP_LO) return color1;
 
-    conv.f = param_3 - GLI_INTERP_BIAS;
-    bits = conv.u;
+    coef = coef - GLI_INTERP_BIAS;
+    coefBits = *(unsigned long *)&coef;
 
-    t = param_2;
-    if ((bits & 0x80) == 0) t = param_1;
-    sum = (t >> 1) & 0x7f7f7f7fu;
-    t = param_2;
-    if ((bits & 0x40) == 0) t = param_1;
-    sum += (t >> 2) & 0x3f3f3f3fu;
-    t = param_2;
-    if ((bits & 0x20) == 0) t = param_1;
-    sum += (t >> 3) & 0x1f1f1f1fu;
-    t = param_2;
-    if ((bits & 0x10) == 0) t = param_1;
-    sum += (t >> 4) & 0x0f0f0f0fu;
-    t = param_2;
-    if ((bits & 0x08) == 0) t = param_1;
-    sum += (t >> 5) & 0x07070707u;
-    t = param_2;
-    if ((bits & 0x04) == 0) t = param_1;
-    sum += (t >> 6) & 0x03030303u;
-
-    if ((bits & 0x02) != 0) {
-        return sum + (param_2 >> 7 & 0x01010101u);
-    }
-    return sum + (param_1 >> 7 & 0x01010101u);
+    color  = M_ColorPart(0x80, 1, 0x7f7f7f7f);
+    color += M_ColorPart(0x40, 2, 0x3f3f3f3f);
+    color += M_ColorPart(0x20, 3, 0x1f1f1f1f);
+    color += M_ColorPart(0x10, 4, 0x0f0f0f0f);
+    color += M_ColorPart(0x08, 5, 0x07070707);
+    color += M_ColorPart(0x04, 6, 0x03030303);
+    color += M_ColorPart(0x02, 7, 0x01010101);
+    return color;
 }

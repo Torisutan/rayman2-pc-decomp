@@ -13,7 +13,8 @@ typedef struct GLI_tdstTMUMemory_
 
 __declspec(dllexport) void __cdecl GLI_DRV_vDownLoadTextures(void)
 {
-    GLI_tdstTMUMemory a_stMemory[2 * GLIDE_NUM_TMU + 1];
+    GLI_tdstTMUMemory a_stMemory[2 * (GR_TMU2 + 1)];
+    GLI_tdstTMUMemory *p_stMemory;
     GLI_tdstTexture *p_stTexture;
     GLI_tdstGlideTexture *p_stGlide;
     long lNbMemory, lMemory, lStep, i;
@@ -24,13 +25,13 @@ __declspec(dllexport) void __cdecl GLI_DRV_vDownLoadTextures(void)
     lNbMemory = 0;
     for (lTMU = 0; lTMU < GLI_g_lNbTMU; lTMU++) {
         a_stMemory[lNbMemory].xTMU = lTMU;
-        a_stMemory[lNbMemory].ulMinAddress = a_stMemory[lNbMemory].ulNextAddress = grTexMinAddress(lTMU);
+        a_stMemory[lNbMemory].ulNextAddress = a_stMemory[lNbMemory].ulMinAddress = grTexMinAddress(lTMU);
         lMax = grTexMaxAddress(lTMU);
         if (lMax > GLI_C_ulTMUBank) {
             a_stMemory[lNbMemory].ulMaxAddress = GLI_C_ulTMUBank;
             lNbMemory++;
             a_stMemory[lNbMemory].xTMU = lTMU;
-            a_stMemory[lNbMemory].ulMinAddress = a_stMemory[lNbMemory].ulNextAddress = GLI_C_ulTMUBank;
+            a_stMemory[lNbMemory].ulNextAddress = a_stMemory[lNbMemory].ulMinAddress = GLI_C_ulTMUBank;
         }
         a_stMemory[lNbMemory].ulMaxAddress = lMax;
         lNbMemory++;
@@ -53,15 +54,15 @@ __declspec(dllexport) void __cdecl GLI_DRV_vDownLoadTextures(void)
         GLI_vFillTexInfo(p_stTexture, &p_stGlide->stTexInfo);
         GLI_vBuildTextureMipMaps(p_stTexture, &p_stGlide->stTexInfo);
         ulSize = grTexTextureMemRequired(p_stGlide->ulEvenOdd, &p_stGlide->stTexInfo);
-        for (lMemory = 0; lMemory < lNbMemory; lMemory++)
-            if ((long)ulSize < (long)(a_stMemory[lMemory].ulMaxAddress - a_stMemory[lMemory].ulNextAddress))
+        for (lMemory = 0, p_stMemory = a_stMemory; lMemory < lNbMemory; lMemory++, p_stMemory++)
+            if ((long)ulSize < (long)(p_stMemory->ulMaxAddress - p_stMemory->ulNextAddress))
                 break;
         if (lMemory == lNbMemory)
             continue;
         p_stTexture->bIsAvailable = TRUE;
-        p_stGlide->xTMU = a_stMemory[lMemory].xTMU;
-        p_stGlide->ulStartAddress = a_stMemory[lMemory].ulNextAddress;
-        a_stMemory[lMemory].ulNextAddress += ulSize;
+        p_stGlide->xTMU = p_stMemory->xTMU;
+        p_stGlide->ulStartAddress = p_stMemory->ulNextAddress;
+        p_stMemory->ulNextAddress += ulSize;
         grTexDownloadMipMap(p_stGlide->xTMU, p_stGlide->ulStartAddress, p_stGlide->ulEvenOdd, &p_stGlide->stTexInfo);
         if (i >= lStep) {
             GLI_g_AddToProgressBar(1);

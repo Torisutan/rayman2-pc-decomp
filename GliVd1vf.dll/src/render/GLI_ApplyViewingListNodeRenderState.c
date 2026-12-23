@@ -88,12 +88,11 @@ void GLI_ApplyViewingListNodeRenderState(GLI_tdstInternalGlobalValuesFor3dEngine
     }
 
     if (p_stGlobals->p_stCurrentTexture->ulTextureCaps & GLI_C_lNZTexture) {
-        unsigned long ulKey;
-
         grChromakeyMode(GR_CHROMAKEY_ENABLE);
-        ulKey = p_stGlobals->p_stCurrentTexture->ulChromakeyColorRGBA;
 
-        grChromakeyValue((ulKey & 0xF8FCF8) | (((ulKey >> 1 & 0x6000) | (ulKey & 0xE000E0)) >> 5));
+        grChromakeyValue((p_stGlobals->p_stCurrentTexture->ulChromakeyColorRGBA & 0xF8FCF8)
+                         | (((p_stGlobals->p_stCurrentTexture->ulChromakeyColorRGBA >> 1 & 0x6000)
+                             | (p_stGlobals->p_stCurrentTexture->ulChromakeyColorRGBA & 0xE000E0)) >> 5));
     } else {
         grChromakeyMode(GR_CHROMAKEY_DISABLE);
     }
@@ -105,14 +104,14 @@ void GLI_ApplyViewingListNodeRenderState(GLI_tdstInternalGlobalValuesFor3dEngine
         case 0:
             grTexClampMode(GLI_g_xCurrentTMU, GR_TEXTURECLAMP_CLAMP, GR_TEXTURECLAMP_CLAMP);
             break;
+        case 3:
+            grTexClampMode(GLI_g_xCurrentTMU, GR_TEXTURECLAMP_WRAP, GR_TEXTURECLAMP_WRAP);
+            break;
         case 1:
             grTexClampMode(GLI_g_xCurrentTMU, GR_TEXTURECLAMP_CLAMP, GR_TEXTURECLAMP_WRAP);
             break;
         case 2:
             grTexClampMode(GLI_g_xCurrentTMU, GR_TEXTURECLAMP_WRAP, GR_TEXTURECLAMP_CLAMP);
-            break;
-        case 3:
-            grTexClampMode(GLI_g_xCurrentTMU, GR_TEXTURECLAMP_WRAP, GR_TEXTURECLAMP_WRAP);
             break;
         }
     }

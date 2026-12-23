@@ -39,9 +39,9 @@ __declspec(dllexport) void __cdecl GLI_DRV_xSendSingleTriangleToClip_TRIANGLES(v
     GLI_g_a_stStagingVertex[2].y = p_stVertex[2].xY;
     GLI_g_a_stStagingVertex[2].oow = p_stVertex[2].xOoZ;
 
-    *(unsigned long *)&GLI_g_a_stStagingVertex[0].r =
+    *(unsigned long *)&GLI_g_a_stStagingVertex[2].r =
     *(unsigned long *)&GLI_g_a_stStagingVertex[1].r =
-    *(unsigned long *)&GLI_g_a_stStagingVertex[2].r = 0xFFFFFFFF;
+    *(unsigned long *)&GLI_g_a_stStagingVertex[0].r = 0xFFFFFFFF;
     GLI_g_pUVSrc[0] = &p_stUV[0].xU;
     GLI_g_pUVSrc[1] = &p_stUV[1].xU;
     GLI_g_pUVSrc[2] = &p_stUV[2].xU;

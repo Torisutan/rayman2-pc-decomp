@@ -2,6 +2,7 @@
 #include "GliDX6vf/GliDX6vf_State.h"
 #include "GliDX6vf/GLI_DiagLog.h"
 #include "GliDX6vf/GLI_DX6Constants.h"
+#include "GliDX6vf/GLI_DX6Types.h"
 
 #include <string.h>
 
@@ -30,21 +31,6 @@
 
 #define GLI_E_FAIL ((HRESULT)0x80004005u)
 
-typedef struct GLI_DDSCAPS2 {
-    DWORD dwCaps;
-    DWORD dwCaps2;
-    DWORD dwCaps3;
-    DWORD dwCaps4;
-} GLI_DDSCAPS2;
-
-typedef struct GLI_DDPIXELFORMAT {
-    DWORD words[8];
-} GLI_DDPIXELFORMAT;
-
-typedef struct GLI_DDSURFACEDESC2 {
-    DWORD words[31];
-} GLI_DDSURFACEDESC2;
-
 typedef struct GLI_D3DVIEWPORT2 {
     DWORD dwSize;
     DWORD dwX;
@@ -66,16 +52,9 @@ static const GUID GLI_g_IID_IDirect3D3 = {
     {0xa9, 0xb4, 0x00, 0xaa, 0x00, 0xc0, 0x99, 0x3e}
 };
 
-#define GLI_GetSurfaceMemoryCaps() \
-    ((unsigned char)GLI_lDeviceUsesVideoMemory() != 0 ? (GLI_DDSCAPS_LOCALVIDMEM | GLI_DDSCAPS_VIDEOMEMORY) \
-                                                      : GLI_DDSCAPS_SYSTEMMEMORY)
-#define GLI_GetAvailableVidMem(total, freeBytes) \
-    GLI_QueryAvailableVidMem(GLI_g_pDirectDraw4, GLI_DDSCAPS_VIDEOMEMORY, (total), (freeBytes))
-#define GLI_SetSurfaceDescDword(desc, byteOffset, value) \
-    ((desc)->words[(byteOffset) / sizeof(DWORD)] = (value))
-#define GLI_CopyPixelFormatToDesc(desc, pixelFormat) \
-    memcpy(&(desc)->words[0x48 / sizeof(DWORD)], (pixelFormat), sizeof(*(pixelFormat)))
-#define GLI_SetDescCaps(desc, caps) GLI_SetSurfaceDescDword((desc), 0x68, (caps))
+#define M_SurfaceMemoryCaps() \
+    ((unsigned char)GLI_lDeviceUsesVideoMemory() ? (GLI_DDSCAPS_LOCALVIDMEM | GLI_DDSCAPS_VIDEOMEMORY) \
+                                                 : GLI_DDSCAPS_SYSTEMMEMORY)
 
 int __cdecl GLI_CreateOrResetDevice(HWND hwnd, BOOL fullscreen, LONG width, LONG height, LONG bpp)
 {
@@ -85,7 +64,7 @@ int __cdecl GLI_CreateOrResetDevice(HWND hwnd, BOOL fullscreen, LONG width, LONG
     DWORD freeVidMem;
     GLI_D3DVIEWPORT2 viewport;
     GLI_DDSURFACEDESC2 desc;
-    GLI_DDSCAPS2 caps;
+    DWORD caps[4];
     GLI_DDPIXELFORMAT zPixelFormat;
 
     GLI_DiagLog("CreateOrResetDevice ENTER hwnd=%p fullscreen=%d w=%ld h=%ld bpp=%ld",
@@ -105,7 +84,7 @@ int __cdecl GLI_CreateOrResetDevice(HWND hwnd, BOOL fullscreen, LONG width, LONG
     GLI_DiagLog("CreateOrResetDevice QueryInterface(IDirect3D3) hr=0x%08x pD3D3=%p",
                 (unsigned int)hr, (void *)GLI_g_pDirect3D3);
     if (hr < 0) {
-        goto done;
+        return hr;
     }
 
     memset(&zPixelFormat, 0, sizeof(zPixelFormat));
@@ -115,8 +94,8 @@ int __cdecl GLI_CreateOrResetDevice(HWND hwnd, BOOL fullscreen, LONG width, LONG
         GLI_EnumZBufferFormatsCallback,
         &zPixelFormat);
     GLI_DiagLog("CreateOrResetDevice EnumZBufferFormats picked dwSize=0x%lx (need 0x20)",
-                (unsigned long)zPixelFormat.words[0]);
-    if (zPixelFormat.words[0] != 0x20u) {
+                (unsigned long)zPixelFormat.dwSize);
+    if (zPixelFormat.dwSize != sizeof(zPixelFormat)) {
         return GLI_E_FAIL;
     }
 
@@ -127,7 +106,7 @@ int __cdecl GLI_CreateOrResetDevice(HWND hwnd, BOOL fullscreen, LONG width, LONG
             (fullscreen ? (GLI_DDSCL_FULLSCREEN | GLI_DDSCL_EXCLUSIVE) : GLI_DDSCL_NORMAL));
     GLI_DiagLog("CreateOrResetDevice SetCooperativeLevel hr=0x%08x", (unsigned int)hr);
     if (hr < 0) {
-        goto done;
+        return hr;
     }
 
     if (fullscreen) {
@@ -140,9 +119,11 @@ int __cdecl GLI_CreateOrResetDevice(HWND hwnd, BOOL fullscreen, LONG width, LONG
             0);
         GLI_DiagLog("CreateOrResetDevice SetDisplayMode hr=0x%08x", (unsigned int)hr);
         if (hr < 0) {
-            goto done;
+            return hr;
         }
+    }
 
+    if (fullscreen) {
         SetRect(&GLI_g_ClientRect, 0, 0, width, height);
         GLI_g_ScreenRect = GLI_g_ClientRect;
     } else {
@@ -158,18 +139,17 @@ int __cdecl GLI_CreateOrResetDevice(HWND hwnd, BOOL fullscreen, LONG width, LONG
                 GLI_g_ScreenRect.right, GLI_g_ScreenRect.bottom);
 
     memset(&desc, 0, sizeof(desc));
-    GLI_SetSurfaceDescDword(&desc, 0x00, 0x7c);
-    GLI_SetSurfaceDescDword(&desc, 0x04, GLI_DDSD_CAPS);
-    GLI_SetDescCaps(&desc, GLI_DDSCAPS_PRIMARYSURFACE);
+    desc.dwSize = sizeof(desc);
+    desc.dwFlags = GLI_DDSD_CAPS;
+    desc.ddsCaps[0] = GLI_DDSCAPS_PRIMARYSURFACE;
     if (fullscreen) {
-        GLI_SetSurfaceDescDword(&desc, 0x04, GLI_DDSD_CAPS | GLI_DDSD_BACKBUFFERCOUNT);
-        GLI_SetDescCaps(&desc, GLI_DDSCAPS_PRIMARYSURFACE | GLI_DDSCAPS_FLIP |
-            GLI_DDSCAPS_COMPLEX | GLI_DDSCAPS_3DDEVICE);
-        GLI_SetSurfaceDescDword(&desc, 0x14, 1);
+        desc.dwFlags |= GLI_DDSD_BACKBUFFERCOUNT;
+        desc.ddsCaps[0] |= GLI_DDSCAPS_FLIP | GLI_DDSCAPS_COMPLEX | GLI_DDSCAPS_3DDEVICE;
+        desc.dwBackBufferCount = 1;
     }
-    GLI_SetDescCaps(&desc, desc.words[0x68 / sizeof(DWORD)] | GLI_GetSurfaceMemoryCaps());
+    desc.ddsCaps[0] |= M_SurfaceMemoryCaps();
 
-    GLI_GetAvailableVidMem(&totalVidMem, &freeVidMem);
+    GLI_QueryAvailableVidMem(GLI_g_pDirectDraw4, GLI_DDSCAPS_VIDEOMEMORY, &totalVidMem, &freeVidMem);
     hr = GLI_g_pDirectDraw4->lpVtbl->CreateSurface(
         GLI_g_pDirectDraw4,
         &desc,
@@ -178,40 +158,44 @@ int __cdecl GLI_CreateOrResetDevice(HWND hwnd, BOOL fullscreen, LONG width, LONG
     GLI_DiagLog("CreateOrResetDevice CreateSurface(primary) hr=0x%08x surf=%p (vidmem free=%lu)",
                 (unsigned int)hr, (void *)GLI_g_pPrimarySurface, (unsigned long)freeVidMem);
     if (hr != 0) {
-        goto done;
+        return hr;
     }
 
-    GLI_GetAvailableVidMem(&totalVidMem, &freeVidMem);
+    GLI_QueryAvailableVidMem(GLI_g_pDirectDraw4, GLI_DDSCAPS_VIDEOMEMORY, &totalVidMem, &freeVidMem);
     if (fullscreen) {
-        memset(&caps, 0, sizeof(caps));
-        caps.dwCaps = GLI_DDSCAPS_BACKBUFFER;
+
+#ifdef GLI_DX6_FIXES
+        memset(caps, 0, sizeof(caps));
+#endif
+        caps[0] = GLI_DDSCAPS_BACKBUFFER;
         hr = GLI_g_pPrimarySurface->lpVtbl->GetAttachedSurface(
             GLI_g_pPrimarySurface,
-            &caps,
+            caps,
             &GLI_g_pBackBufferSurface);
         GLI_DiagLog("CreateOrResetDevice GetAttachedSurface(back) hr=0x%08x surf=%p",
                     (unsigned int)hr, (void *)GLI_g_pBackBufferSurface);
         if (hr != 0) {
-            goto done;
+            return hr;
         }
     } else {
-        clipper = NULL;
-        hr = GLI_g_pDirectDraw4->lpVtbl->CreateClipper(GLI_g_pDirectDraw4, 0, &clipper, NULL);
+        hr =GLI_g_pDirectDraw4->lpVtbl->CreateClipper(GLI_g_pDirectDraw4, 0, &clipper, NULL);
         GLI_DiagLog("CreateOrResetDevice CreateClipper hr=0x%08x clipper=%p",
                     (unsigned int)hr, (void *)clipper);
         if (hr != 0) {
-            goto done;
+            return hr;
         }
         clipper->lpVtbl->SetHWnd(clipper, 0, hwnd);
         GLI_g_pPrimarySurface->lpVtbl->SetClipper(GLI_g_pPrimarySurface, clipper);
         if (clipper != NULL) {
             clipper->lpVtbl->Release(clipper);
+            clipper = NULL;
         }
 
-        GLI_SetSurfaceDescDword(&desc, 0x04, GLI_DDSD_CAPS | GLI_DDSD_HEIGHT | GLI_DDSD_WIDTH);
-        GLI_SetSurfaceDescDword(&desc, 0x08, (DWORD)GLI_g_ClientRect.bottom);
-        GLI_SetSurfaceDescDword(&desc, 0x0c, (DWORD)GLI_g_ClientRect.right);
-        GLI_SetDescCaps(&desc, GLI_DDSCAPS_OFFSCREENPLAIN | GLI_DDSCAPS_3DDEVICE | GLI_GetSurfaceMemoryCaps());
+        desc.dwFlags = GLI_DDSD_CAPS | GLI_DDSD_HEIGHT | GLI_DDSD_WIDTH;
+        desc.dwWidth = GLI_g_ClientRect.right;
+        desc.dwHeight = GLI_g_ClientRect.bottom;
+        desc.ddsCaps[0] = GLI_DDSCAPS_OFFSCREENPLAIN | GLI_DDSCAPS_3DDEVICE;
+        desc.ddsCaps[0] |= M_SurfaceMemoryCaps();
         hr = GLI_g_pDirectDraw4->lpVtbl->CreateSurface(
             GLI_g_pDirectDraw4,
             &desc,
@@ -220,15 +204,16 @@ int __cdecl GLI_CreateOrResetDevice(HWND hwnd, BOOL fullscreen, LONG width, LONG
         GLI_DiagLog("CreateOrResetDevice CreateSurface(back, windowed) hr=0x%08x surf=%p",
                     (unsigned int)hr, (void *)GLI_g_pBackBufferSurface);
         if (hr != 0) {
-            goto done;
+            return hr;
         }
     }
 
-    GLI_SetSurfaceDescDword(&desc, 0x04, GLI_DDSD_CAPS | GLI_DDSD_HEIGHT | GLI_DDSD_WIDTH | GLI_DDSD_PIXELFORMAT);
-    GLI_SetSurfaceDescDword(&desc, 0x08, (DWORD)(GLI_g_ScreenRect.bottom - GLI_g_ScreenRect.top));
-    GLI_SetSurfaceDescDword(&desc, 0x0c, (DWORD)(GLI_g_ScreenRect.right - GLI_g_ScreenRect.left));
-    GLI_CopyPixelFormatToDesc(&desc, &zPixelFormat);
-    GLI_SetDescCaps(&desc, GLI_DDSCAPS_ZBUFFER | GLI_GetSurfaceMemoryCaps());
+    desc.dwFlags = GLI_DDSD_CAPS | GLI_DDSD_HEIGHT | GLI_DDSD_WIDTH | GLI_DDSD_PIXELFORMAT;
+    desc.ddsCaps[0] = GLI_DDSCAPS_ZBUFFER;
+    desc.ddsCaps[0] |= M_SurfaceMemoryCaps();
+    desc.dwWidth = GLI_g_ScreenRect.right - GLI_g_ScreenRect.left;
+    desc.dwHeight = GLI_g_ScreenRect.bottom - GLI_g_ScreenRect.top;
+    desc.ddpfPixelFormat = zPixelFormat;
     hr = GLI_g_pDirectDraw4->lpVtbl->CreateSurface(
         GLI_g_pDirectDraw4,
         &desc,
@@ -237,14 +222,14 @@ int __cdecl GLI_CreateOrResetDevice(HWND hwnd, BOOL fullscreen, LONG width, LONG
     GLI_DiagLog("CreateOrResetDevice CreateSurface(zbuffer) hr=0x%08x surf=%p",
                 (unsigned int)hr, (void *)GLI_g_pZBufferSurface);
     if (hr != 0) {
-        goto done;
+        return hr;
     }
 
-    GLI_GetAvailableVidMem(&totalVidMem, &freeVidMem);
+    GLI_QueryAvailableVidMem(GLI_g_pDirectDraw4, GLI_DDSCAPS_VIDEOMEMORY, &totalVidMem, &freeVidMem);
     hr = GLI_g_pBackBufferSurface->lpVtbl->AddAttachedSurface(GLI_g_pBackBufferSurface, GLI_g_pZBufferSurface);
     GLI_DiagLog("CreateOrResetDevice AddAttachedSurface(z->back) hr=0x%08x", (unsigned int)hr);
     if (hr != 0) {
-        goto done;
+        return hr;
     }
 
     hr = GLI_g_pDirect3D3->lpVtbl->CreateDevice(
@@ -256,8 +241,18 @@ int __cdecl GLI_CreateOrResetDevice(HWND hwnd, BOOL fullscreen, LONG width, LONG
     GLI_DiagLog("CreateOrResetDevice CreateDevice hr=0x%08x device=%p",
                 (unsigned int)hr, (void *)GLI_g_pDirect3DDevice3);
     if (hr < 0) {
-        goto done;
+        return hr;
     }
+
+    memset(&viewport, 0, sizeof(viewport));
+    viewport.dwSize = sizeof(viewport);
+    viewport.dwWidth = GLI_g_ScreenRect.right - GLI_g_ScreenRect.left;
+    viewport.dwHeight = GLI_g_ScreenRect.bottom - GLI_g_ScreenRect.top;
+    viewport.dvClipX = -1.0f;
+    viewport.dvClipWidth = 2.0f;
+    viewport.dvClipY = 1.0f;
+    viewport.dvClipHeight = 2.0f;
+    viewport.dvMaxZ = 1.0f;
 
     hr = GLI_g_pDirect3D3->lpVtbl->CreateViewport(
         GLI_g_pDirect3D3,
@@ -266,20 +261,11 @@ int __cdecl GLI_CreateOrResetDevice(HWND hwnd, BOOL fullscreen, LONG width, LONG
     GLI_DiagLog("CreateOrResetDevice CreateViewport hr=0x%08x viewport=%p",
                 (unsigned int)hr, (void *)GLI_g_pDirect3DViewport3);
     if (hr < 0) {
-        goto done;
+        return hr;
     }
 
     GLI_g_pDirect3DDevice3->lpVtbl->AddViewport(GLI_g_pDirect3DDevice3, GLI_g_pDirect3DViewport3);
 
-    memset(&viewport, 0, sizeof(viewport));
-    viewport.dwSize = 0x2c;
-    viewport.dwWidth = (DWORD)(GLI_g_ScreenRect.right - GLI_g_ScreenRect.left);
-    viewport.dwHeight = (DWORD)(GLI_g_ScreenRect.bottom - GLI_g_ScreenRect.top);
-    viewport.dvClipX = -1.0f;
-    viewport.dvClipY = 1.0f;
-    viewport.dvClipWidth = 2.0f;
-    viewport.dvClipHeight = 2.0f;
-    viewport.dvMaxZ = 1.0f;
     GLI_g_pDirect3DViewport3->lpVtbl->SetViewport2(GLI_g_pDirect3DViewport3, &viewport);
     GLI_g_pDirect3DDevice3->lpVtbl->SetCurrentViewport(GLI_g_pDirect3DDevice3, GLI_g_pDirect3DViewport3);
 
@@ -301,8 +287,5 @@ int __cdecl GLI_CreateOrResetDevice(HWND hwnd, BOOL fullscreen, LONG width, LONG
     GLI_g_pDirect3DDevice3->lpVtbl->SetRenderState(GLI_g_pDirect3DDevice3, GLI_D3DRS_ALPHAREF, 0xc0);
 
     GLI_DiagLog("CreateOrResetDevice SUCCESS — viewport/device/render-states set");
-    hr = 0;
-
-done:
-    return hr;
+    return 0;
 }

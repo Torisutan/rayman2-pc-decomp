@@ -1,9 +1,7 @@
 #include "GliDX6vf/GliDX6vf.h"
 #include "GliDX6vf/GliDX6vf_State.h"
 #include "GliDX6vf/GLI_DiagLog.h"
-
-#define GLI_D3DCLEAR_TARGET 0x00000001u
-#define GLI_D3DCLEAR_ZBUFFER 0x00000002u
+#include "GliDX6vf/GLI_DX6Constants.h"
 
 __declspec(dllexport) void __cdecl
 GLI_DRV_vClearDevice(int clearZBuffer, int clearColor, unsigned int color)
@@ -18,9 +16,9 @@ GLI_DRV_vClearDevice(int clearZBuffer, int clearColor, unsigned int color)
     GLI_DiagLog("vClearDevice z=%d c=%d color=0x%08x viewport=%p",
                 clearZBuffer, clearColor, color, (void *)GLI_g_pDirect3DViewport3);
 
-    clearColorValue = ((color & 0x000000ffu) << 16) |
+    clearColorValue = (unsigned char)(color >> 16) |
                       (color & 0x0000ff00u) |
-                      ((color >> 16) & 0x000000ffu);
+                      ((color & 0x000000ffu) << 16);
 
     flags = ((clearZBuffer != 0) ? GLI_D3DCLEAR_ZBUFFER : 0u) |
             ((clearColor != 0) ? GLI_D3DCLEAR_TARGET : 0u);

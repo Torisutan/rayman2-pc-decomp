@@ -18,7 +18,7 @@
 "name": "GLI_InterpolatePackedColor",
 "src": "clip/GLI_InterpolatePackedColor.c",
 "len": 229,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10001140",
@@ -32,7 +32,7 @@
 "name": "GLI_InsertListNode",
 "src": "clip/clip_staging.c",
 "len": 307,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x100012F0",
@@ -95,7 +95,7 @@
 "name": "GLI_PipelineListAppend",
 "src": "clip/clip_staging.c",
 "len": 106,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10001560",
@@ -137,14 +137,14 @@
 "name": "GLI_DRV_xSendListToViewport",
 "src": "clip/GLI_DRV_xSendListToViewport.c",
 "len": 434,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10002140",
 "name": "GLI_DRV_xSendElementTIToClip_TRIANGLES",
 "src": "clip/clip_send_triangles.c",
 "len": 1545,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10002750",
@@ -172,7 +172,7 @@
 "name": "GLI_PL_BackfaceCullB",
 "src": "clip/clip_pipeline_labels.c",
 "len": 75,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10002820",
@@ -221,21 +221,21 @@
 "name": "GLI_PL_BackfaceCull",
 "src": "clip/clip_pipeline_labels.c",
 "len": 42,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10002AC0",
 "name": "GLI_PL_CulledVertexCheck",
 "src": "clip/clip_pipeline_labels.c",
 "len": 75,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10002B10",
 "name": "GLI_PL_XSignAndGate",
 "src": "clip/clip_pipeline_labels.c",
 "len": 63,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10002B50",
@@ -249,7 +249,7 @@
 "name": "GLI_PL_XSignCheck",
 "src": "clip/clip_pipeline_labels.c",
 "len": 41,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10002BB0",
@@ -277,7 +277,7 @@
 "name": "GLI_PL_XYGate",
 "src": "clip/clip_pipeline_labels.c",
 "len": 110,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10002CC0",
@@ -298,14 +298,14 @@
 "name": "GLI_PL_ZNearClip",
 "src": "clip/clip_pipeline_labels.c",
 "len": 1466,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10003410",
 "name": "GLI_PL_FlagClip",
 "src": "clip/clip_pipeline_labels.c",
 "len": 2086,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10003C40",
@@ -319,7 +319,7 @@
 "name": "GLI_PL_YMaxClip",
 "src": "clip/clip_pipeline_labels.c",
 "len": 1655,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10004940",
@@ -403,7 +403,7 @@
 "name": "GLI_ReadDirectDrawCaps",
 "src": "device/GLI_ReadDirectDrawCaps.c",
 "len": 580,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10007630",
@@ -452,28 +452,28 @@
 "name": "GLI_vDerivePixelFormatRecord",
 "src": "texture/GLI_vDerivePixelFormatRecord.c",
 "len": 238,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10007D50",
 "name": "GLI_lFindDefinedPixelFormat",
 "src": "texture/GLI_lFindDefinedPixelFormat.c",
 "len": 111,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10007DC0",
 "name": "GLI_lGetOrAddDefinedPixelFormat",
 "src": "texture/GLI_lGetOrAddDefinedPixelFormat.c",
 "len": 66,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10007E10",
 "name": "GLI_EnumTextureFormats",
 "src": "texture/GLI_EnumTextureFormats.c",
 "len": 314,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x10007F50",
@@ -494,14 +494,14 @@
 "name": "GLI_vSelectTextureFormats",
 "src": "texture/GLI_vSelectTextureFormats.c",
 "len": 684,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x100082A0",
 "name": "GLI_ulGetTextureMemoryCost",
 "src": "texture/GLI_ulGetTextureMemoryCost.c",
 "len": 78,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x100082F0",
@@ -746,14 +746,14 @@
 "name": "GLI_lApplyTextureColorKey",
 "src": "texture/GLI_lApplyTextureColorKey.c",
 "len": 287,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x1000A0E0",
 "name": "GLI_DRV_vDownLoadTextures",
 "src": "texture/GLI_DRV_vDownLoadTextures.c",
 "len": 1359,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x1000A630",
@@ -851,7 +851,7 @@
 "name": "GLI_DRV_vClearDevice",
 "src": "device/GLI_DRV_vClearDevice.c",
 "len": 86,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x1000AC60",
@@ -886,7 +886,7 @@
 "name": "GLI_CreateOrResetDevice",
 "src": "device/GLI_CreateOrResetDevice.c",
 "len": 1506,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x1000B3F0",
