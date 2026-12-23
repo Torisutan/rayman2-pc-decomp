@@ -277,7 +277,7 @@ void GLI_xAdjustCameraToViewport2 ( GLD_tdstDeviceAttributes *p_stDev,
                 MTH_M_xMul(MTH_M_xMul(MTH_M_xLongToReal(p_stVpt->dwWidth), p_stDev->xInvPixelDimensionX), MTH_C_Inv2),
                 MTH_M_xCoTan(MTH_M_xMul(p_stCam->xAlphaX, MTH_C_Inv2)));
             p_stCam->stScale.xX = MTH_M_xMul(MTH_M_xNeg(MTH_M_xInv(p_stDev->xInvPixelDimensionX)),
-                MTH_M_xDiv(xVptWidthInPix, MTH_M_xLongToReal(p_stVpt->dwWidth)));
+                (MTH_M_xDiv(xVptWidthInPix, MTH_M_xLongToReal(p_stVpt->dwWidth))));
             xHeightForAlphaY = MTH_M_xMul(MTH_M_xMul(MTH_C_2, p_stCam->xScreen), MTH_M_xTan(MTH_M_xMul(p_stCam->xAlphaY, MTH_C_Inv2)));
             p_stCam->stScale.xY = MTH_M_xNeg(MTH_M_xDiv(xVptHeightInPix, xHeightForAlphaY));
 

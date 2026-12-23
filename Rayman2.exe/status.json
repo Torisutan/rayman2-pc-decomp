@@ -6549,7 +6549,7 @@
 "name": "GLI_xAdjustCameraToViewport2",
 "src": "src/GLI/Camera.c",
 "len": 1440,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x00423050",

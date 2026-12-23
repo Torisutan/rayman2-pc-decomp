@@ -3658,7 +3658,7 @@
 "name": "FUN_10007e60",
 "src": "sndwave.c",
 "len": 1084,
-"verdict": "MISMATCH"
+"verdict": "EXACT"
 },
 {
 "addr": "0x100082A0",

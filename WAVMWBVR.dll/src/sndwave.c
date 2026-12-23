@@ -196,7 +196,7 @@ void FUN_10007e60(SND_pc_tdstReverbParam *pParam,long lFreq)
 		pCoef[0] = -(sin(lHalf * fLow * 3.1415) / ((float)lHalf * 3.1415));
 		break;
 	case 2:
-		pCoef[lHalf] = (double)(fHigh - fLow);
+		pCoef[lHalf] = (fHigh - fLow);
 		for (i = 1; i < lHalf; i++)
 			pCoef[lHalf + i] = pCoef[lHalf - i] = (sin(i * fHigh * 3.1415) - sin(i * fLow * 3.1415)) / ((float)i * 3.1415);
 		pCoef[0] = (sin(lHalf * fHigh * 3.1415) - sin(lHalf * fLow * 3.1415)) / ((float)lHalf * 3.1415);
@@ -222,7 +222,7 @@ void FUN_10007e60(SND_pc_tdstReverbParam *pParam,long lFreq)
 				if ((j - i) % 2)
 				{
 					if (j != 0)
-						dSum += ((sin(j * fHigh * 3.1415) - sin(j * fLow * 3.1415)) / ((float)j * 3.1415)) * (-4.0 / ((j - i) * 3.1415));
+						dSum += (((sin(j * fHigh * 3.1415) - sin(j * fLow * 3.1415)) / ((float)j * 3.1415))) * (-4.0 / ((j - i) * 3.1415));
 					else
 						dSum += (fHigh - fLow) * (-4.0 / ((j - i) * 3.1415));
 				}
