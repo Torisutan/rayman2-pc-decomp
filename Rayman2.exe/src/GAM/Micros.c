@@ -153,7 +153,7 @@ unsigned char RetObjetSonoreREVERBAnim(long indice)
 }
 
 /* 0x0040A0A0 */
-void __cdecl RetObjetSonoreExtraCoefAnim(long indice, SND_tduRefEvt evt, long *pitch, long *pan, long *vol)
+void __cdecl RetObjetSonoreExtraCoefAnim(long indice, SND_tduRefEvt evt, SndReal *pitch, SndReal *pan, SndReal *vol)
 {
 	DNM_tdstDynamics *p_stDynamics;
 
@@ -289,7 +289,7 @@ long __cdecl RetObjetSonoreSwitchAnim(long indice, long toto)
     }
 }
 /* 0x0040A1F0 */
-int __cdecl RetObjetSonoreLinkAnim(long objet, long micro)
+SndBool __cdecl RetObjetSonoreLinkAnim(long objet, long micro)
 {
     HIE_tdxHandleToSuperObject hObjectSector,hMicroSector,hSuperObj;
     unsigned long ulI;
@@ -342,7 +342,7 @@ void __cdecl RetObjetInfoAnim(HIE_tdstSuperObject *hObj, char *pszBuffer, int iS
 }
 /* 0x0040A350 */
 void __cdecl RetObjetSonoreExtraCoefMusic(long indice, SND_tduRefEvt evt,
-                                          long *pitch, long *pan, long *vol)
+                                          SndReal *pitch, SndReal *pan, SndReal *vol)
 {
     struct tdstEngineObject_ *p_stEngineMicro;
     MTH3D_tdstVector stMicroPosition;
