@@ -2712,13 +2712,14 @@ tdstNodeInterpret *__cdecl fn_p_stChangePersoHorizSighting(
         POS_fn_vGetRotationVector ( HIE_fn_hGetSuperObjectGlobalMatrix ( hNewSuperObjPerso ) , & p_stTmpV0 , & p_stTmpV1 , & p_stTmpV2 );
         MTH3D_M_vNegVector ( &stSightVector , p_stTmpV1 ) ;
         stSightVector.xZ = MTH_C_ZERO ;
-        if (MTH3D_M_bIsNullVector(&stSightVector))
+
+        if ( MTH3D_M_bIsNullVector ( & stSightVector ) )
+        {
             stSightVector = *p_stTmpV2;
+        }
     }
 
-    {
-        MTH3D_M_vMulScalarVector(&stSightVector, MTH_fn_fInvSquareRootOpt(MTH3D_M_xSqrVector(&stSightVector)), &stSightVector);
-    }
+    MTH3D_M_vQuickNormalizeVector(&stSightVector , &stSightVector );
 
     stXvect.xZ = MTH_C_ZERO;
     MTH3D_M_vSetBaseKVector(&stZvect);
