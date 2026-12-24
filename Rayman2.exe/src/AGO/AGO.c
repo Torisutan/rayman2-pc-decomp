@@ -561,7 +561,7 @@ void AGO_vDisplayIcones(GLD_tdstViewportAttributes *p_stVpt)
         if ((!g_stEngineStructure.bEngineFrozen) || ((i > 14) && (i < 25)))
             if (g_TheIcones[i].Transparency > 0)
             {
-                GLI_vSetGlobalAlpha((float)g_TheIcones[i].Transparency);
+                GLI_vSetGlobalAlpha(g_TheIcones[i].Transparency);
                 GLI_vDraw2DSpriteWithPercent(p_stVpt,
                     g_TheIcones[i].Coords[0], g_TheIcones[i].Coords[1],
                     g_TheIcones[i].Coords[2], g_TheIcones[i].Coords[3],
@@ -591,7 +591,7 @@ void AGO_vDisplayGAUGES(GLD_tdstViewportAttributes *p_stVpt)
 			if (MTH_M_bGreater(diffx, diffy))
 			{
 				position = pG->Coords[0] + MTH_M_xDiv(pG->Position * diffx, MTH_M_xLongToReal(100));
-				GLI_vSetGlobalAlpha(MTH_M_xLongToReal(pG->Transparency));
+				GLI_vSetGlobalAlpha(pG->Transparency);
 
 				GLI_vDraw2DSpriteWithPercent(	p_stVpt,
 									pG->Coords[0],
@@ -614,7 +614,7 @@ void AGO_vDisplayGAUGES(GLD_tdstViewportAttributes *p_stVpt)
 			else
 			{
 				position = pG->Coords[3] - MTH_M_xDiv(pG->Position * diffy, MTH_M_xLongToReal(100));
-				GLI_vSetGlobalAlpha(MTH_M_xLongToReal(pG->Transparency));
+				GLI_vSetGlobalAlpha(pG->Transparency);
 
 				GLI_vDraw2DSpriteWithPercent(	p_stVpt,
 									pG->Coords[0],
@@ -1690,7 +1690,7 @@ void CreateType35AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirec
 	cos1 = COSINUS(Mul1);
 	sin1 = SINUS(Mul1);
 
-	stV3.xX = cos1 * stV1.xX + sin1 * stV2.xX;
+	stV3.xX = MTH_M_xMulAddMul(cos1, stV1.xX, sin1, stV2.xX);
 	stV3.xY = cos1 * stV1.xY + sin1 * stV2.xY;
 	stV3.xZ = cos1 * stV1.xZ + sin1 * stV2.xZ;
 
@@ -1698,11 +1698,11 @@ void CreateType35AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirec
 
 	if ((Mul2 < MTH_C_ONE) && (AGO_g_OddFrame))
 	{
-		Mul2 = Mul2 * parameter;
+		Mul2 = MTH_M_xMul(Mul2, parameter);
 	}
 	else
 	{
-		Mul2 = MTH_C_ONE / MTH_M_xSqrt(Mul2) * parameter;
+		Mul2 = MTH_M_xMul(MTH_M_xInvSqrt(Mul2), parameter);
 	}
 	Pos.xX = Mul2 * stV3.xX + p_stDirection->xX;
 	Pos.xY = Mul2 * stV3.xY + p_stDirection->xY;

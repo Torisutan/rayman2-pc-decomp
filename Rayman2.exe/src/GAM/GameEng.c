@@ -565,7 +565,7 @@ void fn_vReputCharacterSuperObjectAtTheWorld(HIE_tdxHandleToSuperObject h_SupObj
 
 void fn_vRecurseDestructChildLink(HIE_tdstSuperObject *_hSuperObjRoot)
 {
-    HIE_tdstSuperObject *hChild, *hNextChild, *hPlatformChild, *hPlatformNextChild;
+    HIE_tdxHandleToSuperObject hChild,hNextChild,hPlatformChild,hPlatformNextChild;
 
     for (hChild = _hSuperObjRoot->hFirstElementDyn,
          hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild);
@@ -585,7 +585,7 @@ void fn_vRecurseDestructChildLink(HIE_tdstSuperObject *_hSuperObjRoot)
                  hPlatformNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hPlatformChild))
             {
                 if ( HIE_fn_ulGetSuperObjectType(hPlatformChild)==HIE_C_ulActor )
-                    HIE_fn_vChangeFather(hPlatformChild, _hSuperObjRoot, 0  );
+                    HIE_fn_vChangeFather(hPlatformChild,_hSuperObjRoot, FALSE);
             }
         }
     }
@@ -616,6 +616,8 @@ void fn_vDestructAllFatherSonLinks(void)
 
 void fn_vDisplayAll(void)
 {
+    PRF_fn_vStartChrono( PRF_C_ulFctDisplaySpecific, PRF_C_pvSendToList );
+    PRF_fn_vStartChrono( PRF_C_ulFctDisplay, PRF_C_pvDisplaySendToList );
 
     GLI_xSendListToViewport(&g_stEngineStructure.stViewportAttr);
 
@@ -629,9 +631,16 @@ void fn_vDisplayAll(void)
     /* 0x403290 */
     CAM_vDisplayInfo();
 
+    PRF_fn_vStopChrono( PRF_C_ulFctDisplaySpecific, PRF_C_pvSendToList );
+    PRF_fn_vStartChrono( PRF_C_ulFctMainMisc, NULL );
+
     GAM_PC_M_bReleaseDrawSemaphore(g_stEngineStructure.hDrawSem);
 
     GLI_PC_fn_vEndScene(g_stEngineStructure.hGLDDevice);
+
+    PRF_fn_vStopChrono( PRF_C_ulFctMainMisc, NULL );
+    PRF_fn_vStartChrono( PRF_C_ulFctDisplaySpecific, PRF_C_pvSendToList );
+    PRF_fn_vStopChrono( PRF_C_ulFctDisplaySpecific, PRF_C_pvSendToList );
 }
 
 long GAM_fn_lGetNbPersoActivableInSector(HIE_tdstSuperObject *hSector)
@@ -685,11 +694,7 @@ void fn_vClearDynamicHierarchy(HIE_tdstSuperObject *_hSOCurrentSector)
     long                 i;
     char                 cCounter;
 
-    for (hCharacter = gp_stDynamicWorld->hFirstElementDyn,
-         hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter);
-         hCharacter != (HIE_tdstSuperObject *)0;
-         hCharacter = hNextCharacter,
-         hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter))
+    HIE_M_ForEachMovingChildOf(gp_stDynamicWorld,hCharacter,hNextCharacter,i)
     {
         if (( HIE_fn_ulGetSuperObjectType(hCharacter)==HIE_C_ulActor ) &&
             !CAM_fn_bSuperObjectIsACamera(hCharacter))
