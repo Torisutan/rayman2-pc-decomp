@@ -208,7 +208,7 @@ GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue);
 
 GLD_tdhViewport fn_hGetGLDViewport(unsigned long _ulValue);
 
-/* 0x00401310 */
+/* 0x00401340 */
 void GAM_PC_fn_vOneTrameWithPauseHandshake(void)
 {
 
