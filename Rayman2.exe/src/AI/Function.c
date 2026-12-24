@@ -235,13 +235,8 @@ long WPG_fn_lNumberOfWaypointOfGraph (WP_tdHandleOfGraph hGraph) {
 #include "PO/POProto.h"
 #include "PCS/PCS_Prt.h"
 
-#define AI_FR2_xDegToRad     (0.017453292f)   /* 0x49cccc */
-#define AI_FR2_xHalf         (0.5f)           /* 0x49cc9c */
-#define AI_FR2_xPiBy2        (1.5707964f)     /* 0x49ccb4 */
 #define AI_FR2_dColinearEps  (0.002)          /* 0x49ccd0 */
-#define AI_FR2_xInfinitPlus  (3.4028220e38f)  /* 0x49ccbc */
 #define AI_FR2_xInfinitMinus (-1.70141102e38f) /* 0x49ccc0 */
-#define AI_FR2_xBigNeg       (-3.40282205e38f) /* 0x49ccb8 */
 
 #include "SCT/SectExt.h"
 
@@ -259,7 +254,6 @@ extern char		TEXT_gc_ViewportFixed;
 
 #define AI_TA_xInv640  (0.0015625f)     /* 0x49cca4 */
 #define AI_TA_xInv480  (0.0020833334f)  /* 0x49cca8 */
-#define AI_TA_xInv1000 (0.001f)         /* 0x49ccac */
 #define AI_TA_xHalf    (0.5f)           /* 0x49cc9c */
 
 #include "GAM/TextFrmt.h"
@@ -1098,7 +1092,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4TextAffiche(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
     tdstGetSetParam    stParam;
-    long                  lEvent = 0;
+    long ulEvent = 0 ;
     tdstEngineObject              *p_stEngineObject        = NULL ;
     HIE_tdxHandleToSuperObject    p_SuperObjPersoGenerated = NULL ,
     p_SuperObjPersoTreated   = NULL;
@@ -1157,7 +1151,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4TextAffiche(
             break ;
         }
 
-        M_Full_GetSetParam_Integer(p_stValue, lEvent );
+        M_Full_GetSetParam_Integer(p_stValue, ulEvent );
         return fn_p_stSkipThisArgument(p_stTree) ;
     }
     SAF_M_AssertWithMsg(strlen(p_szString) < sizeof(szCopy),  "Erreur Interne: la fonction ne peut traiter une chaine aussi longue");
@@ -1223,12 +1217,12 @@ tdstNodeInterpret *__cdecl fn_p_stCode4TextAffiche(
         wPositionInString = g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].wCurrentLetterInString;
 
         bFirstTime = g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].bFirstInit;
-        lEvent = g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulEvent;
+        ulEvent = g_stInfoTextAffiche[ ucNumberOfCurrentTextAffiche ].ulEvent;
 
         if ( wPositionInString >= (short)strlen(p_szString) )
         {
 
-            M_Full_GetSetParam_Integer(p_stValue, lEvent );
+            M_Full_GetSetParam_Integer(p_stValue, ulEvent );
             return(p_stTree);
         }
     }
@@ -1271,12 +1265,12 @@ tdstNodeInterpret *__cdecl fn_p_stCode4TextAffiche(
                     if ( !ulDelay )
                     {
                         wPositionInString = -1;
-                        lEvent = TFMT_wPositionModulesAccordingToText2(&stStatus, p_SuperObjPersoGenerated, p_szString, lStart, lEnd, &bFirstTime, &wPositionInString, &ulDelay);
+                        ulEvent = TFMT_wPositionModulesAccordingToText2(&stStatus, p_SuperObjPersoGenerated, p_szString, lStart, lEnd, &bFirstTime, &wPositionInString, &ulDelay);
                         wPositionInString = strlen(p_szString);
                     }
                     else
                     {
-                        lEvent = TFMT_wPositionModulesAccordingToText2(&stStatus, p_SuperObjPersoGenerated, p_szString, lStart, lEnd, &bFirstTime, &wPositionInString, &ulDelay);
+                        ulEvent = TFMT_wPositionModulesAccordingToText2(&stStatus, p_SuperObjPersoGenerated, p_szString, lStart, lEnd, &bFirstTime, &wPositionInString, &ulDelay);
                     }
 
                     if( ulDelay != ulTmpDelay )
@@ -1344,68 +1338,70 @@ tdstNodeInterpret *__cdecl fn_p_stCode4TextAffiche(
     else
     {
 
-        ulTimer      = g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulTimer;
-        ulDeltaTimer = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount-ulTimer;
-
-        p_SuperObjPersoGenerated = p_SuperObjPersoTreated;
-        bFirstTime               = g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].bFirstInit;
-
-        if ( ulDeltaTimer>=ulDelay)
         {
-            unsigned long ulTmpDelay = g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulCurrentDelay;
-            ulDelay = ulTmpDelay;
 
-            if (!ulDelay)
+            ulTimer      = g_stInfoTextAffiche[ ucNumberOfCurrentTextAffiche ].ulTimer;
+            ulDeltaTimer = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount-ulTimer;
+
+            p_SuperObjPersoGenerated = p_SuperObjPersoTreated;
+            bFirstTime               = g_stInfoTextAffiche[ ucNumberOfCurrentTextAffiche ].bFirstInit;
+
+            if ( ulDeltaTimer>=ulDelay)
             {
-                while( (wPositionInString<(short)strlen(p_szString)) && (!ulDelay) )
+                unsigned long ulTmpDelay = g_stInfoTextAffiche[ ucNumberOfCurrentTextAffiche ].ulCurrentDelay;
+                ulDelay = ulTmpDelay;
+
+                if (!ulDelay)
                 {
-                    lEvent = TFMT_wPositionModulesAccordingToText2(&stStatus, p_SuperObjPersoGenerated, p_szString, lStart, lEnd, &bFirstTime, &wPositionInString, &ulDelay);
+                    while( (wPositionInString<(short)strlen(p_szString)) && (!ulDelay) )
+                    {
+                        ulEvent = TFMT_wPositionModulesAccordingToText2(&stStatus, p_SuperObjPersoGenerated, p_szString, lStart, lEnd, &bFirstTime, &wPositionInString, &ulDelay);
+                    }
                 }
+                else
+                {
+                    ulEvent = TFMT_wPositionModulesAccordingToText2(&stStatus, p_SuperObjPersoGenerated, p_szString, lStart, lEnd, &bFirstTime, &wPositionInString, &ulDelay);
+                }
+                g_stInfoTextAffiche[ ucNumberOfCurrentTextAffiche ].ulTimer = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+
+                if( ulDelay != ulTmpDelay )
+                {
+                    if((int) ulDelay < 0)
+                        ulDelay = -((int)ulDelay);
+                    else
+                        g_stInfoTextAffiche[ ucNumberOfCurrentTextAffiche ].ulCurrentDelay = ulDelay;
+                }
+                g_stInfoTextAffiche[ ucNumberOfCurrentTextAffiche ].ulTimer = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
             }
             else
             {
-                lEvent = TFMT_wPositionModulesAccordingToText2(&stStatus, p_SuperObjPersoGenerated, p_szString, lStart, lEnd, &bFirstTime, &wPositionInString, &ulDelay);
-            }
-            g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulTimer = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
-
-            if( ulDelay != ulTmpDelay )
-            {
-                if((int) ulDelay < 0)
-                    ulDelay = -((int)ulDelay);
-                else
-                    g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulCurrentDelay = ulDelay;
-            }
-            g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulTimer = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
-        }
-        else
-        {
-            if (lEvent)
-            {
-                register unsigned long  ulTmpDelay = g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulCurrentDelay;
-                unsigned long  ulCptDelay = ulTmpDelay;
-
-                lEvent = TFMT_wPositionModulesAccordingToText2(&stStatus, p_SuperObjPersoGenerated, p_szString, lStart, lEnd, &bFirstTime, &wPositionInString, &ulCptDelay);
-                if( ulCptDelay != ulTmpDelay )
+                if (ulEvent)
                 {
-                    if((int) ulCptDelay < 0)
-                        ulCptDelay = -((int)ulCptDelay);
-                    else
-                        g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulCurrentDelay = ulCptDelay;
-                    ulDelay = ulCptDelay;
+                    register unsigned long  ulTmpDelay = g_stInfoTextAffiche[ ucNumberOfCurrentTextAffiche ].ulCurrentDelay;
+                    unsigned long  ulCptDelay = ulTmpDelay;
+
+                    ulEvent = TFMT_wPositionModulesAccordingToText2(&stStatus, p_SuperObjPersoGenerated, p_szString, lStart, lEnd, &bFirstTime, &wPositionInString, &ulCptDelay);
+                    if( ulCptDelay != ulTmpDelay )
+                    {
+                        if((int) ulCptDelay < 0)
+                            ulCptDelay = -((int)ulCptDelay);
+                        else
+                            g_stInfoTextAffiche[ ucNumberOfCurrentTextAffiche ].ulCurrentDelay = ulCptDelay;
+                        ulDelay = ulCptDelay;
+                    }
                 }
             }
         }
-
     }
 
     g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].bFirstInit             = bFirstTime;
-    g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].ulEvent                = lEvent;
+    g_stInfoTextAffiche[ ucNumberOfCurrentTextAffiche ].ulEvent                = ulEvent;
     g_stInfoTextAffiche[ucNumberOfCurrentTextAffiche].wCurrentLetterInString = wPositionInString;
 
     M_Full_GetSetParam_Integer( &stParam, ulDelay );
     ucDelayId = fn_ucSetDsgVar(ucDelayId, 0, AI_M_stGetMindOfSuperObj(p_SuperObjPerso), &stParam);
 
-    M_Full_GetSetParam_Integer(p_stValue, lEvent);
+    M_Full_GetSetParam_Integer(p_stValue, ulEvent);
     return(p_stTree);
 }
 
@@ -1926,7 +1922,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4PersoLePlusProche(
             xCosXoY = M_ReturnParam_xValue(&stParam);
             SAF_M_AssertWithMsg(
                 MTH_M_bGreaterZero(xCosXoY) && MTH_M_bLessEqual(xCosXoY, MTH_M_xConstFloatToReal(180.0f)),
-                "L'angle horizontal doit etre compris entre 0? exclus et 180? inclus !"
+                "L'angle horizontal doit etre compris entre 0deg exclus et 180deg inclus !"
             );
             xCosXoY = MTH_M_xCos(MTH_M_xDegToRad(xCosXoY));
 
@@ -1934,7 +1930,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4PersoLePlusProche(
             xSinYoZ = M_ReturnParam_xValue(&stParam);
             SAF_M_AssertWithMsg(
                 MTH_M_bGreaterZero(xSinYoZ) && MTH_M_bLessEqual(xSinYoZ, MTH_M_xConstFloatToReal(90.0f)),
-                "L'angle vertical doit etre compris entre 0? exclus et 90? inclus !"
+                "L'angle vertical doit etre compris entre 0deg exclus et 90deg inclus !"
             );
             xSinYoZ = MTH_M_xSin(MTH_M_xDegToRad(xSinYoZ));
         }

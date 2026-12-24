@@ -400,6 +400,7 @@ void raj_soundparam_theme(active_theme* theme,struct _SoundParam* par)
 /* 0x00459950 */
 long SND_fn_lPlayTheme(long canal,tduRefRes theme_res,struct _SoundParam* par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback,SndBool* valid)
 {
+	tdstTypeThemeMem   *pstThemeRes;
 	SoundParam		*pstSoundPar;
 	active_theme		*theme=&g_stTheme;
 	tduRefRes		FirstRes,NextRes;
@@ -424,6 +425,7 @@ long SND_fn_lPlayTheme(long canal,tduRefRes theme_res,struct _SoundParam* par,lo
 	pstSoundPar=SND_fn_pCreateSoundParam(par->iNbLinks);
 #endif
 	memcpy(pstSoundPar,par,SND_M_lGetSizeOfSoundParam(par));
+	pstThemeRes=&(theme_res.pstPtr->uRes.stTheme);
 
 	if (theme->bActive)
 	{/* 0x004599CD */
