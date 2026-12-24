@@ -1453,7 +1453,7 @@ void CreateType5AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirect
 }
 
 /* 0x00461D80 */
-void CreateType8AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+void CreateType8AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, MTH_tdxReal parameter)
 {
 	MTH3D_tdstVector Pos;
 	MTH3D_tdstVector Direction;
@@ -1610,7 +1610,7 @@ void CreateType52AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirec
 }
 
 /* 0x00462460 */
-void CreateType60AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+void CreateType60AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, MTH_tdxReal parameter)
 {
 	MTH3D_tdstVector Pos;
 	MTH3D_tdstVector Direction;
@@ -1634,7 +1634,7 @@ void CreateType60AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirec
 }
 
 /* 0x00462580 */
-void CreateType62AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+void CreateType62AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, MTH_tdxReal parameter)
 {
 	MTH3D_tdstVector Pos;
 	MTH3D_tdstVector Direction;
@@ -1667,7 +1667,7 @@ void CreateType62AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirec
 
 /* 0x004626B0 */
 void CreateType35AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
-                       void *hVisualMaterial, float parameter)
+                       void *hVisualMaterial, MTH_tdxReal parameter)
 {
 	MTH3D_tdstVector Pos;
 	MTH3D_tdstVector Direction;
@@ -1772,7 +1772,7 @@ void CreateType158AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDire
 
 /* 0x00462A90 */
 void CreateType21AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
-                       void *hVisualMaterial, float parameter)
+                       void *hVisualMaterial, MTH_tdxReal parameter)
 {
 	MTH3D_tdstVector Pos;
 	MTH3D_tdstVector Direction;
@@ -1823,7 +1823,7 @@ void CreateType65AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirec
 
 /* 0x00462C50 */
 void CreateType28AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
-                       void *hVisualMaterial, float parameter)
+                       void *hVisualMaterial, MTH_tdxReal parameter)
 {
 	MTH3D_tdstVector Pos;
 	MTH3D_tdstVector Direction;
@@ -1844,7 +1844,7 @@ void CreateType28AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirec
 
 /* 0x00462E30 */
 void CreateType67AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
-                       void *hVisualMaterial, float parameter)
+                       void *hVisualMaterial, MTH_tdxReal parameter)
 {
 	MTH3D_tdstVector Pos;
 	MTH3D_tdstVector Direction;
@@ -2373,7 +2373,7 @@ void AGO_vAddParticleContd(unsigned long PartType,
                            MTH3D_tdstVector *p_stPosition,
                            MTH3D_tdstVector *p_stDirection,
                            void *hVisualMaterial,
-                           float parameter)
+                           MTH_tdxReal parameter)
 {
     int i;
     MTH_tdxReal scale;

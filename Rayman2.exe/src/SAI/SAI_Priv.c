@@ -67,7 +67,7 @@ SAI_tdxHandleToListEntry __cdecl SAI_fn_hCreateAListEntry(void)
 
 
 void __cdecl SAI_fn_vIsolateAllListEntryByMemoryLevel(
-    SAI_tdstInternalStructure *p_stInternalStructure, unsigned char ucMemoryLevel)
+    struct SAI_tdstInternalStructure_ *p_stInternalStructure, unsigned char ucMemoryLevel)
 {
  SAI_tdstListEntry * p_stPreviousListEntry = NULL;
  SAI_tdstListEntry * p_stListEntry         = p_stInternalStructure -> p_stFirstEntry;
@@ -137,7 +137,7 @@ SAI_tdeFlags __cdecl SAI_fn_eVerifyFlags(SAI_tdeFlags eFlags)
 
 
 SAI_tdxHandleToListEntry __cdecl fn_hSearchAnElementInList(
-    SAI_tdstInternalStructure *p_stInternalStructure,
+    struct SAI_tdstInternalStructure_ *p_stInternalStructure,
     void *p_vData, SAI_tdeFlags eUserFlags)
 {
  SAI_tdxHandleToListEntry hListEntry = p_stInternalStructure -> p_stFirstEntry;;
@@ -161,7 +161,7 @@ SAI_tdxHandleToListEntry __cdecl fn_hSearchAnElementInList(
 
 
 unsigned char __cdecl SAI_fn_bFreeAnElementFromList(
-    SAI_tdstInternalStructure *p_stInternalStructure, void *p_stData, SAI_tdeFlags eUserFlags)
+    struct SAI_tdstInternalStructure_ *p_stInternalStructure, void *p_stData, SAI_tdeFlags eUserFlags)
 {
  SAI_tdstListEntry * p_stPreviousListEntry = NULL;
  SAI_tdstListEntry * p_stListEntry         = p_stInternalStructure -> p_stFirstEntry;
@@ -212,7 +212,7 @@ unsigned char __cdecl SAI_fn_bFreeAnElementFromList(
 
 
 unsigned char __cdecl SAI_fn_bInsertAnElementInList(
-    SAI_tdstInternalStructure *p_stInternalStructure,
+    struct SAI_tdstInternalStructure_ *p_stInternalStructure,
     void *p_stData, unsigned long ulSizeOfData,
     SAI_tdeFlags eTypeOfData, SAI_tdeFlags eUserFlags)
 {
@@ -382,7 +382,7 @@ unsigned char __cdecl SAI_fn_bRestoreAnElementFromList(SAI_tdxHandleToListEntry 
 
 
 unsigned char __cdecl SAI_fn_bInitAllTableWhen(
-    SAI_tdstInternalStructure *p_stInternalStructure, SAI_tdeFlags eUserFlags)
+    struct SAI_tdstInternalStructure_ *p_stInternalStructure, SAI_tdeFlags eUserFlags)
 {
     SAI_tdxHandleToListEntry hListEntry = p_stInternalStructure->p_stFirstEntry;
 
