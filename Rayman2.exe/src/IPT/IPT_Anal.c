@@ -1,4 +1,3 @@
-#define IPT_ANAL_DEFINES_PREDICATES
 #include "IPT/IPT.h"
 #include "IPT/Specif/PC_Kwan.h"
 #include "IPT/IPT_Anal.h"
@@ -16,13 +15,8 @@
 #include "GLI/GLD.h"
 #include "FIL/FIL_Pub.h"
 
-long __cdecl IPT_fn_bIsJustValidated(IPT_tdstEntryElement *_hEntryElement);
-
 #include "GAM/STRUCTUR/Engmode.h"
 #include <limits.h>
-
-long __cdecl IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement);
-long __cdecl IPT_fn_bIsInvalidated(IPT_tdstEntryElement *_hEntryElement);
 
 unsigned char __cdecl IPT_fn_bIsEntryActionValid(IPT_tdstEntryElement *_hEntryElement);
 
@@ -66,56 +60,48 @@ void __cdecl IPT_fn_vReadInput(void)
             {
                 ucIsActionValid = IPT_fn_bIsEntryActionValid(hEntryElement);
 
-                if (ucIsActionValid == IPT_C_TRUE && (unsigned char)IPT_fn_bIsValidated(hEntryElement))
+                if (ucIsActionValid == IPT_C_TRUE && IPT_fn_bIsValidated(hEntryElement))
                 {
                     lState = hEntryElement->lState + 1;
                     if (lState > LONG_MAX)
                         lState = LONG_MAX;
                     hEntryElement->lState = lState;
                 }
-                else if (ucIsActionValid == IPT_C_FALSE && (unsigned char)IPT_fn_bIsInvalidated(hEntryElement))
+                else if (ucIsActionValid == IPT_C_FALSE && IPT_fn_bIsInvalidated(hEntryElement))
                 {
                     lState = hEntryElement->lState - 1;
                     if (lState < LONG_MIN)
                         lState = LONG_MIN;
                     hEntryElement->lState = lState;
                 }
-                else if (ucIsActionValid == IPT_C_FALSE && (unsigned char)IPT_fn_bIsValidated(hEntryElement))
+                else if (ucIsActionValid == IPT_C_FALSE && IPT_fn_bIsValidated(hEntryElement))
                     hEntryElement->lState = -1;
-                else if (ucIsActionValid == IPT_C_TRUE && (unsigned char)IPT_fn_bIsInvalidated(hEntryElement))
+                else if (ucIsActionValid == IPT_C_TRUE && IPT_fn_bIsInvalidated(hEntryElement))
                     hEntryElement->lState = 1;
             }
         }
     }
 }
 
-long __cdecl IPT_fn_bIsJustValidated(IPT_tdxHandleToEntryElement _hEntryElement)
+/* 0x0042E850 */
+unsigned char __cdecl IPT_fn_bIsJustValidated(IPT_tdxHandleToEntryElement _hEntryElement)
 {
-    if (_hEntryElement != NULL && _hEntryElement->lState == 1)
-        return IPT_C_TRUE;
-    return IPT_C_FALSE;
+    return(((_hEntryElement != NULL) && (_hEntryElement->lState == 1)) ? IPT_C_TRUE : IPT_C_FALSE);
 }
 
-long __cdecl IPT_fn_bIsValidated(IPT_tdxHandleToEntryElement _hEntryElement)
+unsigned char __cdecl IPT_fn_bIsValidated(IPT_tdxHandleToEntryElement _hEntryElement)
 {
-    if (_hEntryElement != NULL && _hEntryElement->lState > 0)
-        return IPT_C_TRUE;
-    return IPT_C_FALSE;
+    return (((_hEntryElement != NULL) && (_hEntryElement->lState > 0)) ? IPT_C_TRUE : IPT_C_FALSE);
 }
 
-long __cdecl IPT_fn_bIsJustInvalidated(IPT_tdxHandleToEntryElement _hEntryElement)
+unsigned char __cdecl IPT_fn_bIsJustInvalidated(IPT_tdxHandleToEntryElement _hEntryElement)
 {
-    if (_hEntryElement != NULL && _hEntryElement->lState == -1)
-        return IPT_C_TRUE;
-    return IPT_C_FALSE;
+    return (((_hEntryElement != NULL) && (_hEntryElement->lState == -1)) ? IPT_C_TRUE : IPT_C_FALSE);
 }
 
-long __cdecl IPT_fn_bIsInvalidated(IPT_tdxHandleToEntryElement _hEntryElement)
+unsigned char __cdecl IPT_fn_bIsInvalidated(IPT_tdxHandleToEntryElement _hEntryElement)
 {
-
-    if (_hEntryElement != NULL && _hEntryElement->lState >= 0)
-        return IPT_C_FALSE;
-    return IPT_C_TRUE;
+    return (((_hEntryElement == NULL) || (_hEntryElement->lState < 0)) ? IPT_C_TRUE : IPT_C_FALSE);
 }
 
 float __cdecl IPT_fn_lGetAnalogicValue(IPT_tdxHandleToEntryElement _hEntryElement)

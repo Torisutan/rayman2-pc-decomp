@@ -361,7 +361,7 @@ void fn_vDesInitDeadLoop(void)
 extern int iNumLoop;
 
 /* 0x004013c0 */
-void fn_vInitSoundStruct(unsigned long *p_aContext);
+void fn_vInitSoundStruct(void *SndInit);
 
 /* 0x004013e0 */
 void *fn_hGetDrawSemaphore(void);
