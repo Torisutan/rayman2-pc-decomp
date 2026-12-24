@@ -45,12 +45,12 @@ void MOR_fn_vDoMorph(ACP_tdxIndex _xIndex);
 PO_tdxHandleToPhysicalObject __cdecl MOR_fn_hGetMorphedObject(short _xIndex);
 
 /* 0x00444030 */
-unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy(
-    HIE_tdstSuperObject *hSuperObject, void *p_stPhysicalObjectToRemove,
+ACP_tdxBool __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy(
+    HIE_tdxHandleToSuperObject hSuperObject, void *p_stPhysicalObjectToRemove,
     void *p_stPhysicalObjectToPut);
 
 /* 0x004440d0 */
-ACP_tdxHandleOfObject __cdecl MOR_fn_xCopyGeometricObjectForMorph(struct GEO_tdstGeometricObject_ *_pGeometricObjectToCopy);
+ACP_tdxHandleOfObject __cdecl MOR_fn_xCopyGeometricObjectForMorph(GEO_tdstGeometricObject *_pGeometricObjectToCopy);
 /* 0x004444a0 */
 void __cdecl MOR_fn_vDeleteGeometricObject(ACP_tdxHandleOfObject *_ppGeometricObject);
 /* 0x00444570 */

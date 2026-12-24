@@ -349,9 +349,11 @@ void __cdecl GAM_PC_fn_vSetDisplayFullScreen(unsigned long bFullScreen)
 /* 0x004013c0 */
 void fn_vInitSoundStruct(void *SndInit)
 {
-    ((unsigned long *)SndInit)[0] = (unsigned long)(GAM_PC_g_hInstance);
-    ((unsigned long *)SndInit)[1] = (unsigned long)(*g_hWnd);
-    ((unsigned long *)SndInit)[2] = 0;
+    SND_tdstInitStruct *pInitStruct = SndInit;
+
+    pInitStruct->hProcessInstance = GAM_PC_g_hInstance;
+    pInitStruct->hMainWindow = *g_hWnd;
+    pInitStruct->hMutexDX = NULL;
 }
 
 /* 0x004013e0 */

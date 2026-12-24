@@ -40,8 +40,8 @@ SndBool SND_fn_bLoadResBinarySnd(tdstBlockResourceDisk *disk,tdstBlockResourceMe
 void SND_fn_vUnLoadResSnd(tdstBlockResourceMem* mem);
 void SND_fn_vStopBeforeUnLoadResSnd(tdstBlockResourceMem* mem);
 
-void __cdecl SND_fn_vCopySoundParam(struct _SoundParam *pDest,
-                                    struct _SoundParam *pSrc);
+void __cdecl SND_fn_vCopySoundParam(SoundParam *pDest,
+                                    SoundParam *pSrc);
 
 void __cdecl   invalidate_ptrvalid_snd(long voice);
 
