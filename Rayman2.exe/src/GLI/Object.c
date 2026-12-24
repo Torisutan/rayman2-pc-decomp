@@ -2,6 +2,7 @@
 #include "GLI/Vpt3D.h"
 #include "GLI/VisuSet.h"
 #include "PO/POStruc.h"
+#include "GLI/Cache.h"
 #include "GLI/Object.h"
 #include "GLI/Specif/PC_Globals.h"
 #include "GLI/matstack.h"
@@ -47,7 +48,6 @@ void __cdecl GLI_ComputeClippingMask(struct GLI_tdstInternalGlobalValuesFor3dEng
 
 #include "GLI/u_Draw.h"
 #include "GLI/Specif/PC_Object.h"
-#include "GLI/object.h"
 
 void __cdecl GLI_vSetGlobalAlpha(float xAlpha)
 {

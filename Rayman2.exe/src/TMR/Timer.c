@@ -33,15 +33,12 @@ unsigned char TMR_PC_g_aucCpuVendor[16];
 long TMR_PC_g_ulCpuSignature;   /* 0x00516160 */
 
 #include <string.h>
-#include "ERM/CpaError.h"
-#include "TMR/errTmr.h"
 
 #include <mmsystem.h>
 
 #ifdef WIN32
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
-#include <mmsystem.h>
 #endif
 
 void __cdecl fn_vAddTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)

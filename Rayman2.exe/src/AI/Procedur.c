@@ -38,12 +38,10 @@ void *MMG_PC_g_pvTamperExitC;     /* 0x00510C4C */
 #include <ctype.h>
 #include <math.h>
 #include <stdio.h>
-#include <string.h>
 #include <stdlib.h>
 #include "AI/DataRay2.h"
 #include "AI/Procedur.h"
 #include "AI/GSParam.h"
-#include "GAM/Actions/StdGame.h"
 #include "GAM/PlayAnim.h"
 #include "GAM/Actions/cineinfo.h"
 #include "GAM/ToolCam.h"
@@ -65,7 +63,6 @@ void *MMG_PC_g_pvTamperExitC;     /* 0x00510C4C */
 #include "MEC/MECPfm.h"
 #include "AI/WPgraphe.h"
 #include "GAM/Actions/MSlight.h"
-#include "AI/CAM_Tool.h"
 #include "GEO/GeoObj.h"
 #include "MEC/DNMSurSt.h"
 #include "MEC/MECTools.h"
@@ -100,7 +97,6 @@ tdstNodeInterpret *__cdecl fn_p_stSubHitPointsMax( HIE_tdstSuperObject *p_SuperO
 #include <windows.h>
 #include <shellapi.h>
 
-#include "AI/AI_Struc.h"
 #include "AI/List.h"
 #include "HIE/HieSpObj.h"
 #include "SPO/HieDef.h"
@@ -381,21 +377,17 @@ tdstNodeInterpret *GlobalLoopTree[GlobalLoopMax];
 
 #define AI_C_EM_ModeStoppingProgram  2
 
-#include "GAM/Actions/3dData.h"
-
+/* 0x00472450 */
 extern void fn_vAskToDisplayVignette(char *szName);
 
 #include "AI/ActConst.h"
 #define AI_C_VALID_GET  1
-#include "AI/DsgMem.h"
 
 #include "GLI/Material.h"
 
 #include "AGO/AGO_pub.h"
 
 #include "GAM/GamOpt.h"
-
-#include "AI/GSParam.h"
 
 #include "SND/sound3D.h"
 
@@ -406,11 +398,7 @@ extern void fn_vAskToDisplayVignette(char *szName);
 
 #include "GEO/Element.h"
 
-#include "AI/AI_Struc.h"
-#include "AI/List.h"
-#include "GAM/PlayAnim.h"
 #include "AI/CAM_Base.h"
-#include "HIE/HieSpObj.h"
 
 #include "RAY/Specif/PC_Light.h"
 #include "SPO/HieExt.h"
@@ -425,8 +413,6 @@ extern void fn_vAskToDisplayVignette(char *szName);
 #include "GAM/STRUCTUR/Engmode.h"
 
 #include "MEC/dnmdynam.h"
-
-#include "GAM/Micros.h"
 
 #include "SND/sndldbin.h"
 #include "SND/Specif/PC_Sndldbin.h"
@@ -6009,8 +5995,6 @@ tdstNodeInterpret *__cdecl fn_p_stSaveCurrentSoundRequest(
 	return(p_stTree);
 }
 
-#include "GAM/STRUCTUR/Engmode.h"
-
 /* 0x00470000 */
 tdstNodeInterpret *__cdecl fn_p_stMiscProtectProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
@@ -6764,8 +6748,6 @@ break;
 	fn_vMSLightSetRLIParameter ( hMSLight, lNbRLI, lIndex1, lIndex2, lPercent) ;
 	return p_stTree;
 }
-
-#include "GAM/PlayAnim/PlayAnim.h"
 
 tdstNodeInterpret *__cdecl fn_p_stManageFrame(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
