@@ -5,7 +5,7 @@ the original binary that this decompilation keeps so the build stays byte-identi
 belong after the match (a source port fixes them in its own tree). Source of each row: a
 comment `RETAIL BUG: ...` at the given file:line.
 
-54 entries.
+55 entries.
 
 module | function | retail address | file:line | note
 ---|---|---|---|---
@@ -61,5 +61,6 @@ Rayman2.exe | MGT_fn_bMorphMagnetModif | 0x004417A0 | Rayman2/src/MGT/MGTMain.c:
 Rayman2.exe | MGT_fn_bMorphMagnetModif | 0x004417A0 | Rayman2/src/MGT/MGTMain.c:667 | RETAIL BUG, kept: not set when the magnet is inactive
 Rayman2.exe | MGT_fn_bMorphMagnetModif | 0x004417A0 | Rayman2/src/MGT/MGTMain.c:739 | RETAIL BUG, kept: never read, the loop takes p_stPosition
 Rayman2.exe | (file level) | 0x0044F530 | Rayman2/src/MMG/Specif/PC_DscFile.c:158 | lMode 0 is not reached by any caller: retail skips the path build there and opens an uninitialised buffer, so the C here is not defined for it (RETAIL BUG: lMode 0 opens a path from an unset stack buffer; latent, no caller passes 0; kept until match). Caller: SNA_fn_vOpenDscFileForReading (this file, EXACT wrapper, passes lMode = its ulArg); SNA_fn_vOpenDscFileForReading is called with 1 from f...
+Rayman2.exe | MOR_fn_xCopyGeometricObjectForMorph | 0x004440D0 | Rayman2/src/MOR/u_morph.c:693 | RETAIL BUG: 0xC bytes are allocated and copied (iOS too), the size of one cone; the element GEO_tdstElementCones has 8 (both ports allocate 8), so 4 bytes behind it are read; every morph copy of an object with cones; kept until match.
 Rayman2.exe | SND_fn_vEnterCriticalSectionThreadSnd_ | 0x00454AD0 | Rayman2/src/SND/SndThrd.c:177 | NULL mutex handle reports E_uwSndThreadMultiThreadDetectedError(0x1C) passing the (still uninitialized) stack buffer — transcribed faithfully (RETAIL BUG: the error report gets an unset string; only when the sound mutex was never created; kept until match); a failed wait calls GetLastError() (result discarded by retail), formats the last recorded lock site and reports E_uwSndThreadDeadLockError...
 WAVMWBVR.dll | SND_pc_fn_ulWaveOutThread | 0x100093C0 | SndWav/src/sndwave.c:1041 | RETAIL BUG (kept): the second index is not wrapped, i can pass the end of the array

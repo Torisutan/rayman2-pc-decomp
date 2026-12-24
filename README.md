@@ -8,9 +8,9 @@ MD5 `ef4954015d8b67e3534c9dc40ca3ad6e`). The goal is C source that rebuilds a **
 
 **`Rayman2.exe`**: the census of the retail code section (0x00401000..0x0049C000, 2026-12-24) finds **3167 functions**. 65 are library code (C runtime, import thunks) that the linker supplies; the other **3102 are game code, and all of them have C source**. **3076 are byte-exact** (99.2%; 97% of the 601,999 bytes of game code) and 26 are not yet.
 
-The source holds 3280 C functions (`Rayman2.exe/status.json`): where the linker folded identical functions into one retail function, each C function is listed with that address. So `status.json` counts 3254 byte-exact entries: the 3076 byte-exact retail functions above, plus 178 more C functions that share an address with one of them.
+The source holds 3281 C functions (`Rayman2.exe/status.json`): where the linker folded identical functions into one retail function, each C function is listed with that address. So `status.json` counts 3255 byte-exact entries: the 3076 byte-exact retail functions above, plus 179 more C functions that share an address with one of them.
 
-**3054 of the 3054 linked game functions are in retail order** (100.0%): the longest run of them, taken in the order of our link, whose retail addresses rise; functions the linker folded into one are left out. A byte-identical exe needs all of them there.
+**3053 of the 3053 linked game functions are in retail order** (100.0%): the longest run of them, taken in the order of our link, whose retail addresses rise; functions the linker folded into one are left out. A byte-identical exe needs all of them there.
 
 | Module | Functions | Byte-exact | In retail order |
 |---|---:|---:|---:|
@@ -20,7 +20,7 @@ The source holds 3280 C functions (`Rayman2.exe/status.json`): where the linker 
 | GLI | 301 | 295 | 298 |
 | MEC | 118 | 117 | 116 |
 | MMG | 113 | 107 | 113 |
-| GEO | 83 | 83 | 82 |
+| GEO | 83 | 83 | 81 |
 | IPT | 71 | 69 | 70 |
 | HIE | 53 | 53 | 53 |
 | AGO | 52 | 52 | 52 |
