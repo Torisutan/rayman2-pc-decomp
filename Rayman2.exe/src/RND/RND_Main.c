@@ -127,16 +127,9 @@ long RND_fn_lGetLongRandomValue(RND_tdxHandleToRandomIndex _lIndexNumber,long _l
 MTH_tdxReal __cdecl RND_fn_xGetRealRandomValue(RND_tdxHandleToRandomIndex _lIndexNumber,
                                                MTH_tdxReal _xMin, MTH_tdxReal _xMax)
 {
-    MTH_tdxReal xValue;
+ MTH_tdxReal xValue;
 
-    xValue = MTH_M_xAdd(_xMin,
-             MTH_M_xMul(MTH_M_xMul(MTH_M_xSub(_xMax, _xMin),
-                 RND_g_stRandomStructure.p_ulTable[RND_g_stRandomStructure.a_ulIndex[_lIndexNumber]]),
-                 RND_g_stRandomStructure.xInverseMaxValueInTable));
-
-    RND_g_stRandomStructure.a_ulIndex[_lIndexNumber]++;
-    if (RND_g_stRandomStructure.a_ulIndex[_lIndexNumber] >= RND_g_stRandomStructure.ulSizeOfTable)
-        RND_g_stRandomStructure.a_ulIndex[_lIndexNumber] = 0;
-
-    return (xValue);
+ xValue = MTH_M_xAdd(_xMin, MTH_M_xMul(MTH_M_xMul(MTH_M_xSub(_xMax, _xMin), RND_M_ulGetRandomValue(_lIndexNumber)), RND_g_stRandomStructure.xInverseMaxValueInTable));
+ RND_M_vIncIndex(_lIndexNumber);
+ return (xValue);
 }
