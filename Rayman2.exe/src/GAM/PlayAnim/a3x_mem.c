@@ -68,30 +68,23 @@ void fn_v_InitInterpol(void)
 {
 
     unsigned char  ucSavedMode;
-    int            iStack;
-    unsigned long *pulCount;
-    int            iRemaining;
+    unsigned short uwNumStack;
 
-    char szMsg[52];
+    char szMsg[50];
 
-    if (g_bRealTimeAnimationLoad != 0 || SNA_fn_ucGetLoadType() == 1)
-        goto build_sine_table;
-
+    if (!g_bRealTimeAnimationLoad && SNA_fn_ucGetLoadType() != 1)
+    {
     ucSavedMode = g_ucGEOMMemMallocMode;
     GEO_xSelectMemoryChannel(1);
 
-    iStack     = 0;
-    pulCount   = &tdstStacks[eStackA3dGENERAL].ulMaxPos;
-    iRemaining = 12;
-    do {
-        if (*pulCount == 0) {
-            sprintf(szMsg, "To Load Animation All stacks must be sized, correct Game.dsc for stack %d", iStack);
+    for (uwNumStack = 0; uwNumStack < 12; uwNumStack++)
+    {
+        if (tdstStacks[uwNumStack].ulMaxPos == 0)
+        {
+            sprintf(szMsg, "To Load Animation All stacks must be sized, correct Game.dsc for stack %d", uwNumStack);
             Erm_M_UpdateLastError(Game, C_ucErmDefaultChannel, E_uwGameErrorWhileLoadingAnimation, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, szMsg);
         }
-        iStack++;
-        pulCount += sizeof(tdstStackInfos) / sizeof(unsigned long);
-        iRemaining--;
-    } while (iRemaining != 0);
+    }
 
     GEO_M_CPAMalloc(p_stA3dGENERAL, tdstA3dGENERAL *, tdstStacks[eStackA3dGENERAL].ulMaxPos * sizeof(tdstA3dGENERAL), E_uwGEONotEnoughtMemory);
     GEO_M_CPAMalloc(p_a3_xVectors, tdxVector3 *, tdstStacks[eStackVertexes].ulMaxPos * sizeof(tdxVector3), E_uwGEONotEnoughtMemory);
@@ -107,7 +100,7 @@ void fn_v_InitInterpol(void)
     GEO_M_CPAMalloc(p_stMorphData, tdstMorphData *, tdstStacks[eStackMorphData].ulMaxPos * sizeof(tdstMorphData), E_uwGEONotEnoughtMemory);
 
     GEO_xSelectMemoryChannel(ucSavedMode);
+    }
 
-build_sine_table:
     fn_v_InitSinTab();
 }

@@ -283,32 +283,6 @@ static unsigned long AI_fn_ulQuickSqrtBits(float xSq)
        + (int)MTH_g_a2048_fSquareRootTable[(ulBits & 0xffe000) >> 0xd]);
 }
 
-static const MTH3D_tdstVector *AI_fn_p_xComputePersoGlobalCenter(HIE_tdstSuperObject *p_SuperObj, MTH3D_tdstVector *p_stLocal)
-{
-    POS_tdstCompletePosition *hGlobalMatrix;
-    GEO_tdxHandleToBoundingSphere hBoundingSphere;
-
-    hGlobalMatrix   = HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObj);
-    hBoundingSphere = (GEO_tdxHandleToBoundingSphere)HIE_fn_hGetSuperObjectBoundingVolume(p_SuperObj);
-
-    if (hBoundingSphere == (GEO_tdxHandleToBoundingSphere)0)
-        return &hGlobalMatrix->stTranslationVectorPriv;
-
-    p_stLocal->xX = hBoundingSphere->stCenterPoint.xZ * hGlobalMatrix->stRotationMatrixPriv.stCol_2.xX
-                  + hBoundingSphere->stCenterPoint.xY * hGlobalMatrix->stRotationMatrixPriv.stCol_1.xX
-                  + hBoundingSphere->stCenterPoint.xX * hGlobalMatrix->stRotationMatrixPriv.stCol_0.xX
-                  + hGlobalMatrix->stTranslationVectorPriv.xX;
-    p_stLocal->xY = hBoundingSphere->stCenterPoint.xZ * hGlobalMatrix->stRotationMatrixPriv.stCol_2.xY
-                  + hBoundingSphere->stCenterPoint.xY * hGlobalMatrix->stRotationMatrixPriv.stCol_1.xY
-                  + hBoundingSphere->stCenterPoint.xX * hGlobalMatrix->stRotationMatrixPriv.stCol_0.xY
-                  + hGlobalMatrix->stTranslationVectorPriv.xY;
-    p_stLocal->xZ = hBoundingSphere->stCenterPoint.xZ * hGlobalMatrix->stRotationMatrixPriv.stCol_2.xZ
-                  + hBoundingSphere->stCenterPoint.xY * hGlobalMatrix->stRotationMatrixPriv.stCol_1.xZ
-                  + hBoundingSphere->stCenterPoint.xX * hGlobalMatrix->stRotationMatrixPriv.stCol_0.xZ
-                  + hGlobalMatrix->stTranslationVectorPriv.xZ;
-    return p_stLocal;
-}
-
 #include "GAM/HitPts.h"
 
 #include "HIE/HieSpObj.h"
@@ -1819,7 +1793,6 @@ void fn_vInternGetZDxCenter(
 ACP_tdxBool __cdecl fn_vGetZoneCenter(ACP_tdxHandleOfObject _hGeoObj, MTH3D_tdstVector *_hZoneCenter)
 {
     ACP_tdxBool bZoneIsValid;
-    ACP_tdxIndex *p_xListOfTypes = _hGeoObj->d_xListOfElementsTypes;
 
     switch ( *_hGeoObj->d_xListOfElementsTypes )
     {
@@ -5168,10 +5141,9 @@ tdstNodeInterpret *__cdecl fn_p_stComputeXor(
 tdstNodeInterpret *__cdecl fn_p_stComputeNot(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
-    unsigned long         ulModule;
     tdstGetSetParam    stParam;
 
-    ulModule = (unsigned long)MMG_PC_fn_hGetModuleHandleA(NULL);
+    MMG_PC_fn_hGetModuleHandleA(NULL);
 
     M_EvalNextParameter(&stParam);
     M_GetSetParam_lValue(p_stValue) = (long)~(unsigned long)M_GetSetParam_lValue(&stParam);
