@@ -10,6 +10,7 @@
 #include "GAM/PlayAnim.h"
 #include "SPO/HieDef.h"
 #include "MTH/MTH_flt.h"
+#include "Safe.h"
 
 HIE_tdxHandleToSuperObject   gp_SuperObjPersoGenerated[MAX_TEXTAFFICHE];
 BOOL g_bFreeTextAfficheBlocs[MAX_TEXTAFFICHE];
@@ -984,6 +985,7 @@ unsigned char TFMT_ucNumberOfCurrentTextAffiche( HIE_tdstSuperObject *p_SuperObj
             return i;
         }
     }
+	SAF_M_AssertWithMsg(FALSE, "Erreur interne dans TFMT_ucNumberOfCurrentTextAffiche!" );
 
     return i ;
 }
