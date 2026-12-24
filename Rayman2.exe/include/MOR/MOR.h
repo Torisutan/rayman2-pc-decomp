@@ -46,8 +46,8 @@ PO_tdxHandleToPhysicalObject __cdecl MOR_fn_hGetMorphedObject(ACP_tdxIndex _xInd
 
 /* 0x00444030 */
 ACP_tdxBool __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy(
-    HIE_tdxHandleToSuperObject hSuperObject, void *p_stPhysicalObjectToRemove,
-    void *p_stPhysicalObjectToPut);
+    HIE_tdxHandleToSuperObject hSuperObject, PO_tdxHandleToPhysicalObject p_stPhysicalObjectToRemove,
+    PO_tdxHandleToPhysicalObject p_stPhysicalObjectToPut);
 
 /* 0x004440d0 */
 ACP_tdxHandleOfObject __cdecl MOR_fn_xCopyGeometricObjectForMorph(GEO_tdstGeometricObject *_pGeometricObjectToCopy);
