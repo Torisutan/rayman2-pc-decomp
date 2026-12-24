@@ -184,9 +184,9 @@ void HIE_fn_vPseudoIsolate(HIE_tdstSuperObject *_hSprObj)
 	LST2_M_DynamicSetNextElement(_hSprObj,hNext);
 }
 
-unsigned char __cdecl HIE_fn_bIsSuperObjectValid(HIE_tdstSuperObject *_hSprObj)
+unsigned char __cdecl HIE_fn_bIsSuperObjectValid(HIE_tdxHandleToSuperObject hSuperObject)
 {
-    return (unsigned char)(_hSprObj != (HIE_tdstSuperObject *)0);
+	return (hSuperObject)!=HIE_C_InvalidSuperObject;
 }
 
 /* 0x0042dd10 */
